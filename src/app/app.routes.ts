@@ -1888,6 +1888,16 @@ export const routes: Routes = [
         data: { applicationId: 'educore', title: 'Partner | School', organizationHeader: true },
         loadChildren: () => import('./features/educore/educore.routes').then((m) => m.EDUCORE_ROUTES),
     },
+    // -----------------------------------------------------
+    // ABOUT OUR SCHOOL / ABOUT US (ZEB-PLT-ARC-008): staff read it;
+    // aboutPageAction decides who edits.
+    // -----------------------------------------------------
+    {
+        path: 'partner/org/:organizationId/about',
+        canActivate: [authGuard, partnerOrganizationGuard],
+        data: { title: 'Partner | About', organizationHeader: true },
+        loadChildren: () => import('./features/about/about.routes').then((m) => m.ABOUT_ROUTES),
+    },
     {
         // The address in a tag's QR code: opens the item, after sign-in if needed.
         path: 't/:orgKey/:tag',

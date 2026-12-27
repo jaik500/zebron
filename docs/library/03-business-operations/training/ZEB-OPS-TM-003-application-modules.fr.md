@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.45
+version: 1.46
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -616,6 +616,42 @@ savoir quel rôle fait quoi.
    urgent, un administrateur de la plateforme désactive le compte.
 4. Sa page vient d’une offre d’emploi. Le portail ne montre que les organisations qui
    ont fait une demande et ont été approuvées.
+
+**Deuxième partie : la page À propos de nous (staging seulement, 15 minutes)**
+
+**Objectif :** aider une organisation à publier sa mission et sa vision, et
+laisser le chef d’établissement écrire la page.
+
+1. Comme propriétaire : tableau de bord, carte **À propos de notre école** (ou
+   **À propos de nous**), **Modifier**, **Pour une école**.
+2. Ouvrez **Mission**, écrivez deux phrases en français, appuyez sur **Publier**.
+   Montrez la page : ceux qui lisent en anglais voient le texte français.
+3. Ouvrez **Règlement intérieur**, écrivez trois lignes, **Publier**. Changez une
+   ligne, **Publier** encore, puis **Versions publiées** : les deux y sont.
+4. **Qui peut modifier cette page → Désigner une personne** : le chef
+   d’établissement. Connectez-vous avec son compte et écrivez **Vision** sur un
+   téléphone, avec **Prendre une photo**.
+5. Comme enseignant : la page s’ouvre, sans **Modifier** et sans brouillons.
+
+**Exercice (staging) :** dans votre école de test, ajoutez un onglet « Sport »
+avec une section et la photo d’un bâtiment, masquez-la, affichez-la, supprimez
+la section et rétablissez-la.
+
+**Erreurs fréquentes :** enregistrer un brouillon et attendre que le personnel le
+voie (appuyez sur **Publier**) ; une photo avec des élèves reconnaissables ;
+croire que les parents ou les visiteurs voient la page.
+
+**Contrôle**
+
+1. Le chef d’établissement n’est pas administrateur. Comment peut-il écrire la page ?
+2. Un enseignant dit que la page est vide. Que vérifiez-vous d’abord ?
+3. L’école demande quelles règles valaient le mois dernier. Où sont-elles ?
+
+**Réponses**
+
+1. Le propriétaire ou un administrateur le désigne dans **Qui peut modifier cette page**.
+2. Si quelque chose est publié : un brouillon n’est vu que par les rédacteurs.
+3. Dans la section de règles, sous **Versions publiées**, chacune avec sa date.
 
 **En savoir plus :** UM-001 ; [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md)
 (en anglais). Articles : « Partner roles: what each role can do », « Inviting people
@@ -1682,4 +1718,5 @@ school, from the switch to the class lists (whole process) ».
 | 1.42 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, quatrième partie : les bulletins dans EduCore (staging seulement). Approbation du propriétaire nécessaire |
 | 1.43 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 9 et 15 : le quiz de la semaine, des questions au résultat (staging seulement). Approbation du propriétaire nécessaire |
 | 1.44 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine est sur zebron.org (ZEB-PLT-RN-146), sans prix. Approbation du propriétaire nécessaire |
-| 1.45 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : le puzzle de Zebron Kids (staging seulement). Approbation du propriétaire nécessaire |
+| 1.45 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11, deuxième partie : la page À propos de nous (staging seulement). Approbation du propriétaire nécessaire |
+| 1.46 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : le puzzle de Zebron Kids (staging seulement). Approbation du propriétaire nécessaire |

@@ -56,6 +56,13 @@ interface WorkspaceLink {
           }
         }
 
+        @if (access.seesAboutPage()) {
+          <a mat-menu-item [routerLink]="base() + '/about'" routerLinkActive="!bg-teal-50" ariaCurrentWhenActive="page" class="!border-t !border-gray-100">
+            <mat-icon aria-hidden="true">info</mat-icon>
+            <span>{{ (organizationStore.hasActiveApplication('educore') ? 'About our school' : 'About us') | t }}</span>
+          </a>
+        }
+
         @if (administration().length) {
           <p class="border-t border-gray-100 px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-gray-500">{{ 'Administration' | t }}</p>
           @for (link of administration(); track link.id) {
@@ -71,7 +78,7 @@ interface WorkspaceLink {
 })
 export class WorkspaceNavComponent {
   protected readonly organizationStore = inject(OrganizationContextStore);
-  private readonly access = inject(PartnerAccessService);
+  protected readonly access = inject(PartnerAccessService);
   private readonly registry = inject(ApplicationRegistryService);
 
   protected readonly base = computed(() => `/partner/org/${this.organizationStore.selectedOrganizationId()}`);

@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.7
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -61,6 +61,11 @@ The band with the school's name, the school year and your role stays at the top 
 | **Subjects** | Names in French and English, usual coefficient, **Still taught** |
 | **Marking scale** | Numbers or letters, highest mark, pass mark, the letter and word of each range. Below it, **Marks of a term**: what teachers enter, and how much each counts (chapter 9) |
 | **People** | Roles, and the classes and subjects of each teacher (chapter 7) |
+
+**Mission, vision and rules of the school:** press **About our school**, in the
+row of tabs or under **Settings → School**. The page belongs to the
+organization: its owner, its administrators and the people they name write it,
+and all staff read it. How to write it: ZEB-PLT-UM-001, chapter 5.
 
 **A new school year:** press **New school year**, check the dates, **Save**. Add
 its classes under **Classes** (choose the new year). Then press **Make it the
@@ -277,3 +282,4 @@ yourself.
 | 0.5 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 9: marks, averages, ranks and closing a term (staging only) |
 | 0.6 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 9: pictures from staging |
 | 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 10: report cards; the school's name stays at the top; pictures from staging |
+| 0.8 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 3: the page About our school, with mission, vision, team and rules (staging only) |

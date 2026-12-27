@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.90
+version: 1.91
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -144,6 +144,11 @@ card to open it.
 > **If it doesn't work:** "The signed-in account does not match…": sign in with
 > the invited address (**Use Another Account**). "No longer available": ask for
 > a new invitation. "Already been accepted": you are already a member.
+
+**About your organization** (trial site only for now): if you are staff, the card
+**About us**, or **About our school**, opens your organization's mission,
+vision, team and rules. Choose a tab at the top; **Print** prints the tab you
+have open. Rules show the date since when they are in force.
 
 ## 7. Jobs
 
@@ -857,4 +862,5 @@ ticket at `/support`.
 | 1.88 | 2026-12-27 | Zebron platform team (written with Claude) | §8: the search box of the learning games is on zebron.org. Owner approval needed |
 | 1.88 | 2026-12-27 | Zebron owner | Approved 1.85 to 1.88 ("Approve 1.85 to 1.88") |
 | 1.89 | 2026-12-27 | Zebron platform team (written with Claude) | §9: Quiz of the Week. Owner approval needed |
-| 1.90 | 2026-12-27 | Zebron platform team (written with Claude) | Learning games for children: the jigsaw puzzle and the map of Cameroon (staging only). Owner approval needed |
+| 1.90 | 2026-12-27 | Zebron platform team (written with Claude) | §6: reading the page About us / About our school (staging only). Owner approval needed |
+| 1.91 | 2026-12-27 | Zebron platform team (written with Claude) | Learning games for children: the jigsaw puzzle and the map of Cameroon (staging only). Owner approval needed |

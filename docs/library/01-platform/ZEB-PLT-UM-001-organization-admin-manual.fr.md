@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.32
+version: 1.33
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-05
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-27
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -179,6 +179,57 @@ La page **Administration** a une barre de recherche (sur téléphone, l’icône
 loupe en haut à droite). Tapez une section (*bannières*, *audit*, *inviter*,
 *couleur*, *contrat*, *messagerie*), une application, ou le nom ou l’e-mail
 d’une personne, puis Entrée.
+
+### La page À propos de nous (À propos de notre école)
+
+> Pour l’instant sur le site d’essai de Zebron seulement, pas encore sur
+> zebron.org.
+
+Chaque organisation a une page pour sa **mission, sa vision, sa devise, ses
+valeurs, son équipe et ses règles**. Celle d’une école s’appelle **À propos de
+notre école**, celle d’une autre organisation **À propos de nous**. Ouvrez-la
+par sa carte du tableau de bord ou par le bouton **Espace de travail** ; une école la
+trouve aussi dans EduCore, dans la rangée d’onglets et dans **Paramètres →
+École**. Le personnel et les rôles au-dessus la lisent. Les personnes
+extérieures et les membres hors personnel ne la voient pas.
+
+**L’écrire (propriétaires, administrateurs et rédacteurs désignés)**
+
+1. Ouvrez la page et appuyez sur **Modifier**. La première fois, choisissez
+   **Pour une école** ou **Pour une autre organisation** : les onglets et les
+   sections sont alors prêts.
+2. Appuyez sur une section, par exemple **Mission**. Choisissez **Français** ou
+   **English** en haut, puis écrivez. Avec une seule langue, tout le monde voit
+   celle-là.
+3. **Prendre une photo** (sur un téléphone) ou **Choisir des photos**. Vous
+   pouvez tourner ou recadrer une photo et écrire ce qu’elle montre. Aucune
+   photo où un élève est reconnaissable, aucun nom d’élève.
+4. **Enregistrer comme brouillon** la garde pour les rédacteurs. **Publier** la
+   montre au personnel.
+5. **Aperçu** montre la page telle que le personnel la verra. **Tout publier**
+   publie tout ce qui attend.
+
+| Pour | Faites ceci |
+| --- | --- |
+| Désactiver ou réactiver toute la page | Propriétaire ou administrateur : décochez ou cochez **Montrer cette page au personnel**. Rien n’est perdu, et les rédacteurs peuvent continuer à écrire |
+| Ajouter votre onglet ou votre section | **Ajouter un onglet**, **Ajouter une section**, et choisissez son type : texte, liste de points, photos, personnes, hymne ou poème |
+| Changer l’ordre, masquer ou supprimer | **⋮** à côté de l’onglet ou de la section. L’effet est immédiat |
+| Réserver une section aux rédacteurs | **⋮ → Pour les rédacteurs seulement** |
+| Rétablir une section supprimée | **Sections supprimées → Rétablir**, pendant 30 jours |
+| Laisser le chef d’établissement écrire | Propriétaire ou administrateur : **Qui peut modifier cette page → Désigner une personne** |
+| Voir les règles d’une date passée | Ouvrez la section de règles, **Versions publiées** |
+| Imprimer les règles | Sur la page, ouvrez l’onglet et appuyez sur **Imprimer** |
+
+Les sections vides ne s’affichent pas. Les règles disent **En vigueur depuis le**
+avec leur date ; chaque version publiée est gardée. Limites : 12 onglets, 20
+sections par onglet, 20 000 lettres par section, 200 personnes, 20 photos par
+section et 200 en tout.
+
+> **En cas de problème :** « Quelqu’un d’autre a modifié cette section
+> entre-temps » : copiez votre texte, rechargez la page et refaites votre
+> modification. « Vous ne pouvez pas modifier cette page » : un propriétaire ou
+> un administrateur vous désigne comme rédacteur. Une photo non envoyée reste à
+> l’écran avec **Réessayer**.
 
 ## 6. Personnes et rôles
 
@@ -763,3 +814,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.31 | 2026-12-26 | Zebron owner | Approuvé 1.26 à 1.31 ("Approve both") |
 | 1.32 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Page Tarifs : la devise se choisit dans l’en-tête de la page, sous ⋮ sur téléphone. Approbation du propriétaire nécessaire |
 | 1.32 | 2026-12-26 | Zebron owner | Approuvé 1.32 ("Approve these too") |
+| 1.33 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : la page À propos de nous / À propos de notre école (staging seulement). Approbation du propriétaire nécessaire |

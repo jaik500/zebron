@@ -29,6 +29,7 @@ rules_version = '2';
 //   organizations/{organizationId}/inventory/{itemId}/{personId}/{file}
 //                                                       condition photos in Assets & Inventory
 //   organizations/{organizationId}/products/{file}      pictures of products (Zebron POS, Assets & Inventory)
+//   organizations/{organizationId}/about/staff/{file}   photos on the About page, for staff
 service firebase.storage {
   match /b/{bucket}/o {
 
@@ -253,6 +254,15 @@ service firebase.storage {
       allow create: if isPlatformAdmin() && isBlogImage();
       allow update: if false;
       allow delete: if isPlatformAdmin();
+    }
+
+    // ------------------------------------------------------------
+    // ABOUT PAGE PHOTOS (ZEB-PLT-ARC-008)
+    // ------------------------------------------------------------
+    // Written only by aboutPageAction. Staff and above open them; they are
+    // never listed, and never public.
+    match /organizations/{organizationId}/about/staff/{fileName} {
+      allow get: if signedIn() && (isPlatformAdmin() || organizationRank(organizationId) >= 2);
     }
 
     // ------------------------------------------------------------
