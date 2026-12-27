@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.90
+version: 1.92
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -943,3 +943,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.88 | 2026-12-27 | Zebron owner | Approuvé 1.85 à 1.88 ("Approve 1.85 to 1.88") |
 | 1.89 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : Quiz de la semaine. Approbation du propriétaire nécessaire |
 | 1.90 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : lire la page À propos de nous / À propos de notre école (staging seulement). Approbation du propriétaire nécessaire |
+| 1.92 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : le bouton Quiz de l’accueil de RondConnect. Approbation du propriétaire nécessaire |
