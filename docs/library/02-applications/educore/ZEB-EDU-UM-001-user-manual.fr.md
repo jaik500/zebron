@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -28,10 +28,10 @@ Aux personnes qui gèrent une école dans Zebron EduCore. Anglais : `ZEB-EDU-UM-
 | Rôle | Ce que vous pouvez faire | À lire |
 | --- | --- | --- |
 | **Propriétaire de l’école** | Tout, et donner tous les rôles | Tout |
-| **Chef d’établissement** | Paramètres, classes, élèves ; donner les rôles secrétaire et enseignant ; voir les frais | Tout |
+| **Chef d’établissement** | Paramètres, classes, élèves ; donner les rôles secrétaire et enseignant ; notes, moyennes et clôture d’un trimestre ; voir les frais | Tout |
 | **Secrétaire** | Ajouter, importer, changer de classe et modifier les élèves | Chapitres 5 et 6 |
 | **Intendant** | Fixer les frais, enregistrer les paiements, donner les reçus ; voir les élèves et les contacts de leurs parents | Chapitres 5 et 8 |
-| **Enseignant** | Voir les élèves de vos propres classes | Chapitre 5 |
+| **Enseignant** | Voir les élèves de vos propres classes ; saisir les notes de vos matières | Chapitres 5 et 9 |
 
 Un rôle dans EduCore est séparé du rôle dans l’organisation. Un administrateur
 de l’organisation sans rôle dans l’école ne voit aucun élève. Seul le
@@ -58,7 +58,7 @@ des notes sur 20. Tout peut être modifié.
 | **École** | Nom, ville, langue principale, début des matricules |
 | **Années et trimestres** | Les années, leurs trimestres (1 à 6) et l’année en cours |
 | **Matières** | Noms en français et en anglais, coefficient habituel, **Encore enseignée** |
-| **Barème des notes** | Chiffres ou lettres, note maximale, note de passage, lettre et mention de chaque tranche. Les notes viendront plus tard et l’utiliseront |
+| **Barème des notes** | Chiffres ou lettres, note maximale, note de passage, lettre et mention de chaque tranche. En dessous, **Notes d’un trimestre** : ce que les enseignants saisissent, et combien chaque note compte (chapitre 9) |
 | **Personnes** | Les rôles, et les classes et matières de chaque enseignant (chapitre 7) |
 
 **Une nouvelle année scolaire :** appuyez sur **Nouvelle année scolaire**,
@@ -186,15 +186,60 @@ pour l’enlever.
 Un élève qui **change de classe** doit les frais de la nouvelle classe. Un élève
 **parti** n’est plus dans **Qui doit** : ouvrez-le sous **Élèves → Élèves partis**.
 
-## 9. En cas de problème
+## 9. Notes
+
+Les enseignants saisissent les notes des matières qu’ils enseignent. Le propriétaire et
+le chef d’établissement peuvent saisir toutes les notes, et voient les moyennes et les
+rangs. Les secrétaires et les intendants ne voient aucune note.
+
+**Avant les premières notes** (propriétaire ou chef d’établissement) : **Paramètres → Barème des notes**.
+
+1. Vérifiez la note maximale et la note de passage. La note maximale ne peut plus changer dès qu’une note est saisie dans l’année scolaire.
+2. Sous **Notes d’un trimestre**, écrivez ce que les enseignants saisissent et combien cela compte : Contrôles 30 et Examen 70, ou Séquence 1 et Séquence 2 qui comptent 1 chacune. **Enregistrer.**
+
+**Saisir les notes** (enseignant)
+
+1. **Notes** : choisissez la classe, le trimestre et la matière.
+2. Tapez les notes. 12,5 et 12.5 sont pareils. La touche Entrée passe à l’élève suivant.
+3. Appuyez sur **Enregistrer**. Seul ce que vous avez changé est enregistré : un collègue peut travailler en même temps.
+
+| Ce que vous faites | Ce que cela veut dire |
+| --- | --- |
+| Laisser vide | La note manque encore. L’élève n’a pas encore de moyenne dans cette matière |
+| Taper 0 | Un zéro. Il compte |
+| Appuyer sur **Abs.** | Absence justifiée. Elle ne compte pas |
+
+**Moyennes et rangs** (propriétaire ou chef d’établissement) : **Notes → Moyennes et
+rangs** montre la moyenne de la classe, la plus forte et la plus faible, combien ont
+atteint la note de passage, les notes encore manquantes par matière, puis chaque élève
+par rang. Appuyez sur un élève pour voir ses matières. « Provisoire » veut dire qu’il
+manque des notes. Deux moyennes égales ont le même rang, et le rang suivant est sauté :
+1, 2, 2, 4.
+
+Le calcul : la moyenne d’une matière suit ce que vous avez fixé sous **Notes d’un
+trimestre** ; la moyenne générale suit les coefficients de la classe. Les deux ont deux
+décimales.
+
+**Clôturer le trimestre** (propriétaire ou chef d’établissement), quand toutes les notes
+sont saisies : même page, **Clôturer le trimestre**. Les résultats sont définitifs et
+personne ne peut changer une note. S’il manque des notes, cochez **Clôturer même s’il
+manque des notes** : elles ne comptent pas.
+
+**Corriger une note après la clôture :** écrivez pourquoi, appuyez sur **Rouvrir le
+trimestre**, corrigez la note, puis clôturez de nouveau.
+
+**Un élève qui change de classe** au milieu d’un trimestre n’emporte pas ses notes : le
+chef d’établissement saisit dans la nouvelle classe ce qui doit compter.
+
+## 10. En cas de problème
 
 Chaque message se termine par un code d’erreur, par exemple (ZEDU-PUP-002).
 Faites ce que dit le message. Si cela n’aide pas, écrivez à l’assistance avec le
 code, la page et l’heure. N’envoyez ni noms ni images d’élèves.
 
-## 10. Pas encore disponible
+## 11. Pas encore disponible
 
-L’argent de toute l’école sur une page, les rappels aux parents, les notes, les bulletins, les présences, une page pour les parents,
+L’argent de toute l’école sur une page, les rappels aux parents, les bulletins, la moyenne de l’année, les présences, une page pour les parents,
 le déplacement d’une classe entière, le travail sans connexion, et l’export ou
 la suppression des données de l’école par vous-même.
 
@@ -206,3 +251,4 @@ la suppression des données de l’école par vous-même.
 | 0.2 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Images de staging ; classes montrées par niveau (chapitre 4) |
 | 0.3 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 8 : frais, paiements et reçus (staging seulement) |
 | 0.4 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 8 : images de staging |
+| 0.5 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 9 : notes, moyennes, rangs et clôture d’un trimestre (staging seulement) |
