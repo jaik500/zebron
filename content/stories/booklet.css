@@ -1,0 +1,19 @@
+@page { size: A5; margin: 16mm 15mm 18mm; @bottom-center { content: counter(page); font: 9pt Georgia, serif; color: #475569; } }
+body { margin: 0; color: #1f2937; font: 12.5pt/1.6 Georgia, "Times New Roman", serif; }
+h1, h2, h3, .over, .place { color: #0b2a42; }
+h1 { margin: 0 0 14mm; font-size: 27pt; line-height: 1.15; }
+h2 { margin: 0; font-size: 20pt; line-height: 1.2; }
+h3 { margin: 5mm 0 1.5mm; font-size: 12pt; break-after: avoid; }
+p { margin: 0 0 2.6mm; orphans: 2; widows: 2; }
+.cover { padding-top: 34mm; }
+.cover ol { margin: 0 0 16mm; padding-left: 7mm; font-size: 14pt; line-height: 1.8; }
+.over { margin-bottom: 3mm; font-size: 11pt; color: #0f766e; font-weight: bold; }
+.about { font-size: 10.5pt; color: #475569; }
+article { break-before: page; }
+.place { margin: 1.5mm 0 7mm; font-style: italic; color: #0f766e; }
+.break { text-align: center; margin: 4mm 0; color: #0f766e; break-after: avoid; }
+.talk { margin-top: 8mm; padding-top: 1mm; border-top: 1.5pt solid #0f766e; font-size: 11.5pt; }
+.talk ol { margin: 0; padding-left: 6mm; }
+.talk li { margin-bottom: 1.5mm; break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; break-inside: avoid; }
+th, td { text-align: left; padding: 1mm 0; border-bottom: .5pt solid #cbd5e1; }

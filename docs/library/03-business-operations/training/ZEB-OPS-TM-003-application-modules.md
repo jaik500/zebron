@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.30
+version: 1.31
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -99,6 +99,9 @@ notifications and your WhatsApp number".
 2. A resource page: **Verified by Zebron** with its date, **Before you go**,
    **Report a problem**.
 3. The Tax & Pay Calculator, Zebron Kids, the blog, reviews on the home page.
+   Zebron Stories (staging only): open /stories, read one story, change the
+   language, then open the booklet with **Get the booklet (PDF)**. Show the line
+   that says who wrote the stories.
 4. As an administrator: the **Reported problems** and **Due for review**
    filters in Admin → Resources.
 
@@ -1427,3 +1430,4 @@ switch to the class lists (whole process)".
 | 1.28 | 2026-12-26 | Zebron owner | Approved 1.17 to 1.25, 1.27, 1.28 ("Approve them all") |
 | 1.29 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18, second part: fees and receipts (staging only). Owner approval needed |
 | 1.30 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18: pictures of the fees. Owner approval needed |
+| 1.31 | 2026-12-26 | Zebron platform team (written with Claude) | Module 2: Zebron Stories (staging only). Owner approval needed |

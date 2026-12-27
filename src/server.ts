@@ -27,6 +27,7 @@ import { registerInsightsRoutes } from './server/insights-routes';
 import { registerPricing } from './server/pricing';
 import { registerSiteStatus } from './server/site-status';
 import { refuseBadAddress } from './server/bad-address';
+import { STORIES, shelfPath, storiesOpen, storyPath } from './app/features/stories/stories';
 
 /**
  * Initialize Firebase Admin for server-side operations.
@@ -196,6 +197,12 @@ app.use((_req, res, next) => {
 });
 
 app.use(refuseBadAddress);
+
+// The booklets, like the pages, are not on this site until the stories are open.
+app.use('/stories', (req, res, next) => {
+  if (!storiesOpen() && req.path.endsWith('.pdf')) res.status(404).type('text').send('Not found');
+  else next();
+});
 
 /**
  * Convert a Firestore Timestamp or Date into an ISO timestamp.
@@ -812,6 +819,15 @@ const SITEMAP_CACHE_MS = 60 * 60 * 1000;
 let sitemapCache: { xml: string; createdAt: number } | null = null;
 let sitemapLoading: Promise<string> | null = null;
 
+/** The shelf and every story, once they are open on this site. */
+function storySitemapUrls(): string {
+  if (!storiesOpen()) return '';
+  return (['stories', 'cm'] as const)
+    .flatMap((area) => [shelfPath(area), ...STORIES.map((story) => storyPath(story, area))])
+    .map((path) => `  <url>\n    <loc>https://zebron.org${path}</loc>\n  </url>\n`)
+    .join('');
+}
+
 async function sitemapXml(): Promise<string> {
   if (sitemapCache && Date.now() - sitemapCache.createdAt < SITEMAP_CACHE_MS) {
     return sitemapCache.xml;
@@ -968,7 +984,7 @@ async function buildSitemap(): Promise<string> {
   <url>
     <loc>https://zebron.org/cm/jeux</loc>
   </url>
-  <url>
+${storySitemapUrls()}  <url>
     <loc>https://zebron.org/contact</loc>
   </url>
   <url>

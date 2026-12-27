@@ -45,6 +45,7 @@ import { ClosedPageComponent } from './core/site-status/closed-page.component';
 import { blockedPage } from './core/site-status/site-status';
 import { SiteStatusService } from './core/site-status/site-status.service';
 import { isKidsRoute } from './features/kids/kids-games';
+import { isStoriesRoute } from './features/stories/stories';
 import { TranslatePipe } from './core/i18n/translate.pipe';
 
 @Component({
@@ -314,9 +315,9 @@ export class App {
     return /^\/book\//.test(url);
   }
 
-  /** Messages pages, and the kids games (no chat for children: docs/KIDS-GAMES-PLAN.md). */
+  /** Messages pages, the kids games and the stories (no chat for children: docs/KIDS-GAMES-PLAN.md). */
   private isChatRoute(url: string): boolean {
-    return /\/community\/chat(?:[/?#]|$)/.test(url) || isKidsRoute(url);
+    return /\/community\/chat(?:[/?#]|$)/.test(url) || isKidsRoute(url) || isStoriesRoute(url);
   }
 
   private organizationIdFrom(url: string): string | null {

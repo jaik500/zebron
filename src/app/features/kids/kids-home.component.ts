@@ -19,6 +19,8 @@ import {
   starsFor,
 } from './kids-games';
 import { fill, kidsText } from './kids-games.i18n';
+import { shelfPath, storiesOpen } from '../stories/stories';
+import { storiesText } from '../stories/stories.i18n';
 
 const AGE_BANDS: KidsAges[] = ['4-7', '8-12'];
 
@@ -117,6 +119,19 @@ export function deviceStorage(): Storage | null {
         </section>
       }
 
+      @if (storiesPath) {
+        <div class="zb-page pb-8">
+          <a [routerLink]="storiesPath" class="flex min-w-0 items-center gap-4 rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-sm transition hover:border-brand" data-testid="kids-stories">
+            <span aria-hidden="true" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-4xl">📖</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-xl font-black leading-tight text-navy">{{ stories().kidsTitle }}</span>
+              <span class="mt-1 block text-base text-slate-700">{{ stories().kidsText }}</span>
+            </span>
+            <mat-icon aria-hidden="true" class="shrink-0 text-brand">arrow_forward</mat-icon>
+          </a>
+        </div>
+      }
+
       <!-- ======================= PARENTS ======================= -->
       <section class="zb-page pb-12 pt-2" aria-labelledby="kids-parents">
         <div class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
@@ -147,6 +162,9 @@ export class KidsHomeComponent {
   private readonly seo = inject(SeoService);
   private readonly area: KidsArea = inject(ActivatedRoute).snapshot.data['kidsArea'] === 'cm' ? 'cm' : 'kids';
 
+  /** The shelf of stories; null while the stories are not open on this site. */
+  protected readonly storiesPath = storiesOpen() ? shelfPath(this.area === 'cm' ? 'cm' : 'stories') : null;
+  protected readonly stories = computed(() => storiesText(this.language()));
   protected readonly bands = AGE_BANDS;
   protected readonly tile = BAND_TILE;
   protected readonly language = computed(() => kidsLanguage(this.localization.language()));

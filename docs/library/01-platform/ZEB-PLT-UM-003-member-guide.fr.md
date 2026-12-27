@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.76
+version: 1.77
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -426,6 +426,24 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
 - Le bouton quiz écrit des questions à partir de ce que vous lisez (jusqu’à 10
   quiz par jour).
 
+### Histoires pour les enfants
+
+*En staging seulement pour le moment.*
+
+Trois histoires nouvelles du Cameroun pour les enfants de 7 à 12 ans environ, sur
+**/cm/histoires** (ou **/stories**, dans la langue du site). Aucun compte n’est
+nécessaire.
+
+- Touchez une histoire pour la lire. **Read in English** / **Lire en français**
+  change la langue.
+- Chaque histoire se termine par des questions pour en parler. **Histoire
+  suivante** ouvre la prochaine.
+- **Ouvrir le livret (PDF)** ouvre les trois histoires, à imprimer ou à garder
+  pour les lire sans connexion.
+
+Ce sont des histoires nouvelles, pas des contes traditionnels, écrites avec
+l’aide de l’intelligence artificielle.
+
 ## 9. La communauté (RondConnect)
 
 - **RondConnect** (`/community`), la communauté publique de Zebron (appelée
@@ -835,3 +853,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.75 | 2026-12-26 | Zebron owner | Approuvé 1.75 ("Approve these too") |
 | 1.76 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : les fichiers PowerPoint dans Mes documents, conservés en PDF. Approbation du propriétaire nécessaire |
 | 1.76 | 2026-12-26 | Zebron owner | Approuvé 1.76 ("Approve both") |
+| 1.77 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : les histoires pour les enfants, en staging seulement. Approbation du propriétaire nécessaire |

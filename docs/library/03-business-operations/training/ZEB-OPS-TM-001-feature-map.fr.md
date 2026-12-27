@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.22
+version: 1.23
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -47,6 +47,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Ressources et bootcamps | Annuaire de services, avec les numéros d’urgence de chaque pays | Tout le monde | /resources, /bootcamps, /cm/ressources | ✔ | 2 | UM-003 §11 |
 | Calculateur d'impôts et de salaire | Estime le salaire et l’impôt | Tout le monde | /tax-calculator | ✔ | 2 | Page Toutes les applications |
 | Zebron Kids | Jeux éducatifs, sans compte | Enfants | /kids, /cm/jeux | ✔ | 2 | Article « Zebron Kids » |
+| Histoires Zebron | Trois histoires à lire ou à imprimer, sans compte | Enfants, parents, enseignants | /stories, /cm/histoires | **S** | 2 | Article « Zebron Stories » |
 | Blog | Actualités et guides, avec commentaires | Tout le monde | /blog | ✔ | 2 | UM-003 §10 |
 | Avis de la page d’accueil | Les gens notent Zebron, l’équipe approuve | Personnes connectées | Page d’accueil | ✔ | 2 | UM-002 §10 |
 | Dons | Dons ponctuels par carte | Tout le monde | /donate | ✔ | 2 | Article « Outside services Zebron depends on » |
@@ -190,3 +191,4 @@ les organisations :
 | 1.21 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | PowerPoint dans Mes documents. Approbation du propriétaire nécessaire |
 | 1.21 | 2026-12-26 | Zebron owner | Approuvé 1.3 à 1.19, 1.21 ("Approve them all") |
 | 1.22 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : frais et reçus, en staging seulement. Approbation du propriétaire nécessaire |
+| 1.23 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Histoires Zebron, en staging seulement. Approbation du propriétaire nécessaire |
