@@ -25,7 +25,7 @@ language: en
 
 **Why.** To give students a reason to come back to Zebron several times a week, and to learn something each time. Later, sponsors can pay for the prizes because the game is educational.
 
-**The money.** Playing is always free. Points are not worth a fixed amount of cash; they decide the ranking. The best 20 players of a four-week season meet in a live final, and the final decides who wins. The prizes are fixed in advance: 134,000 FCFA a season in our example. Zebron can never owe more than it announced.
+**The money.** Playing is always free. Points of the game are not worth a fixed amount of cash; they decide the ranking. In the weekly quiz, once prizes begin, five winners each receive points worth 500 FCFA that they can redeem. The best 20 players of a four-week season meet in a live final, and the final decides who wins. The prizes are fixed in advance: 134,000 FCFA a season in our example. Zebron can never owe more than it announced.
 
 **A smaller first step.** Before the game, a **weekly quiz in RondConnect**: five questions, open for 24 hours, one try. Everyone with five right answers earns a badge. It needs only five questions a week and tells us whether students want this at all. Section 17 describes it.
 
@@ -678,7 +678,7 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 
 ## 18. Decisions for the owner
 
-**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, both kinds of points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2); 5 winners in the weekly quiz, each with points worth 500 FCFA that can be redeemed (section 17.3).
+**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, all points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2); 5 winners in the weekly quiz, each with points worth 500 FCFA that can be redeemed (section 17.3).
 
 | No. | Question | Recommendation |
 | --- | --- | --- |
