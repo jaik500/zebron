@@ -47,6 +47,14 @@ export const FR_ABOUT: Readonly<Record<string, string>> = {
   'All staff will see “{name}” at once. Continue?': 'Tout le personnel verra « {name} » immédiatement. Continuer ?',
   'Delete “{name}”? You can bring it back for {days} days.': 'Supprimer « {name} » ? Vous pourrez la rétablir pendant {days} jours.',
 
+  'Show this page to staff': 'Montrer cette page au personnel',
+  'Switched off, the page disappears for staff at once. Nothing is lost: you can go on writing and switch it on again. To hide only a tab or a section, use its menu.':
+    'Désactivée, la page disparaît aussitôt pour le personnel. Rien n’est perdu : vous pouvez continuer à écrire et la réactiver. Pour masquer seulement un onglet ou une section, utilisez son menu.',
+  'This page is switched off: staff do not see it. What you publish waits until an owner or administrator switches it on.':
+    'Cette page est désactivée : le personnel ne la voit pas. Ce que vous publiez attend qu’un propriétaire ou un administrateur l’active.',
+  'This page is switched off: staff do not see it. Press Edit to work on it or to switch it on.': 'Cette page est désactivée : le personnel ne la voit pas. Appuyez sur Modifier pour y travailler ou pour l’activer.',
+  'Your organization has switched this page off.': 'Votre organisation a désactivé cette page.',
+
   'Who may edit this page': 'Qui peut modifier cette page',
   'Owners and administrators always may. Name others here, for example the head. They can write and publish, but not name anyone.':
     'Les propriétaires et les administrateurs le peuvent toujours. Désignez ici d’autres personnes, par exemple le chef d’établissement. Elles peuvent écrire et publier, mais ne désignent personne.',

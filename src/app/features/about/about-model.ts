@@ -51,6 +51,8 @@ export interface Setup {
   template: 'school' | 'organization';
   tabs: Tab[];
   editors: { uid: string; name: string }[];
+  /** Switched off by the organization: staff do not see the page. */
+  off: boolean;
 }
 export interface EditorPage {
   setup: Setup | null;
@@ -73,6 +75,7 @@ export interface ViewTab {
 export interface View {
   template: string;
   editors: string[];
+  off: boolean;
   tabs: ViewTab[];
 }
 export interface Version {

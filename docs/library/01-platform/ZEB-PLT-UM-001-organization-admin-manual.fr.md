@@ -211,6 +211,7 @@ extérieures et les membres hors personnel ne la voient pas.
 
 | Pour | Faites ceci |
 | --- | --- |
+| Désactiver ou réactiver toute la page | Propriétaire ou administrateur : décochez ou cochez **Montrer cette page au personnel**. Rien n’est perdu, et les rédacteurs peuvent continuer à écrire |
 | Ajouter votre onglet ou votre section | **Ajouter un onglet**, **Ajouter une section**, et choisissez son type : texte, liste de points, photos, personnes, hymne ou poème |
 | Changer l’ordre, masquer ou supprimer | **⋮** à côté de l’onglet ou de la section. L’effet est immédiat |
 | Réserver une section aux rédacteurs | **⋮ → Pour les rédacteurs seulement** |

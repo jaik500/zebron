@@ -57,6 +57,12 @@ describe('About page: what staff read', () => {
     expect(shown(change('mission', (section) => filled(section, 'Teach.')), hidden)).toEqual([]);
   });
 
+  it('is empty when the organization switched the page off', () => {
+    const view = staffView({ ...setup, off: true }, change('mission', (section) => filled(section, 'SECRET')));
+    expect(view).toMatchObject({ off: true, tabs: [] });
+    expect(JSON.stringify(view)).not.toContain('SECRET');
+  });
+
   it('names the largest sections when the page is too large', () => {
     const large = change('history', (section) => filled(section, 'é'.repeat(500_000)));
     try {

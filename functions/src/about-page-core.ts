@@ -37,9 +37,12 @@ export interface Section {
   deletedAt: number | null;
 }
 export interface Editor {uid: string; name: string}
-export interface Setup {template: "school" | "organization"; tabs: Tab[]; editors: Editor[]}
+export interface Setup {template: "school" | "organization"; tabs: Tab[]; editors: Editor[];
+  /** The organization switched the whole page off: only the editors open it. */
+  off: boolean;
+}
 export interface ViewSection {id: string; kind: Kind; rules: boolean; content: Content; publishedAt: number; version: number}
-export interface View {tabs: {id: string; title: Names; sections: ViewSection[]}[]; editors: string[]; template: string}
+export interface View {tabs: {id: string; title: Names; sections: ViewSection[]}[]; editors: string[]; template: string; off: boolean}
 
 export const LIMITS = {tabs: 12, sections: 20, letters: 20000, title: 80, line: 160, duties: 1000, caption: 200, people: 200, sectionPhotos: 20, photos: 200, editors: 20} as const;
 /** One Firestore document holds 1 MiB; publishing refuses well before. */
@@ -93,7 +96,7 @@ export function newSection(id: string, tab: string, order: number, kind: Kind, t
 export function startPage(template: Setup["template"]): {setup: Setup; sections: Section[]} {
   const tabs = TEMPLATES[template];
   return {
-    setup: {template, tabs: tabs.map(({id, en, fr}) => ({id, title: {en, fr}, hidden: false})), editors: []},
+    setup: {template, tabs: tabs.map(({id, en, fr}) => ({id, title: {en, fr}, hidden: false})), editors: [], off: false},
     sections: tabs.flatMap((tab) => tab.sections.map(([id, kind, en, fr], index) => newSection(id, tab.id, index, kind, {en, fr}, tab.rules === true))),
   };
 }
@@ -194,7 +197,8 @@ export function staffView(setup: Setup, sections: readonly Section[]): View {
   return {
     template: setup.template,
     editors: setup.editors.map((editor) => editor.uid),
-    tabs: setup.tabs.filter((tab) => !tab.hidden).map((tab) => ({
+    off: setup.off,
+    tabs: setup.off ? [] : setup.tabs.filter((tab) => !tab.hidden).map((tab) => ({
       id: tab.id,
       title: tab.title,
       sections: inOrder(sections, tab.id)

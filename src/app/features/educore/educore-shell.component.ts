@@ -12,6 +12,8 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PageBarComponent } from '../../shared/components/page-bar/page-bar.component';
 import { ROLE_LABELS } from './educore-model';
 import { EDUCORE_STYLES } from './educore-ui';
+import { PartnerAccessService } from '../../core/services/partner-access.service';
+import { PartnerOrganizationContextService } from '../../core/services/partner-organization-context.service';
 import { EducoreService } from './educore.service';
 import { SchoolFormComponent } from './settings/school-form.component';
 
@@ -58,11 +60,13 @@ import { SchoolFormComponent } from './settings/school-form.component';
                 <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]" [class]="tabs().length > 4 ? 'max-sm:!hidden' : ''">{{ tab.icon }}</mat-icon>{{ tab.label | t }}
               </a>
             }
-            <!-- The organization's own page: mission, vision, team, rules. -->
-            <a [routerLink]="['/partner/org', educore.organizationId(), 'about']" data-testid="tab-about"
-              class="inline-flex shrink-0 items-center gap-1.5 border-b-2 border-transparent px-2 py-2.5 text-sm font-semibold text-slate-600 hover:text-brand sm:px-3">
-              <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]" [class]="tabs().length > 4 ? 'max-sm:!hidden' : ''">info</mat-icon>{{ 'About our school' | t }}
-            </a>
+            <!-- The organization's own page: mission, vision, team, rules. A plain member with a role here reads it too. -->
+            @if (aboutPage()) {
+              <a [routerLink]="['/partner/org', educore.organizationId(), 'about']" data-testid="tab-about"
+                class="inline-flex shrink-0 items-center gap-1.5 border-b-2 border-transparent px-2 py-2.5 text-sm font-semibold text-slate-600 hover:text-brand sm:px-3">
+                <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]" [class]="tabs().length > 4 ? 'max-sm:!hidden' : ''">info</mat-icon>{{ 'About our school' | t }}
+              </a>
+            }
           </div>
         </nav>
       }
@@ -93,6 +97,10 @@ import { SchoolFormComponent } from './settings/school-form.component';
 })
 export class EducoreShellComponent {
   protected readonly educore = inject(EducoreService);
+  private readonly access = inject(PartnerAccessService);
+  private readonly organization = inject(PartnerOrganizationContextService).organization;
+  /** The organization can switch its page off; owners and administrators still find it. */
+  protected readonly aboutPage = computed(() => this.access.can('organization.configure') || this.organization()?.aboutPage === 'on');
   private readonly router = inject(Router);
   private readonly params = toSignal(inject(ActivatedRoute).paramMap);
   private readonly url = toSignal(

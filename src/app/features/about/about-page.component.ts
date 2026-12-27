@@ -41,6 +41,9 @@ import { AboutService } from './about.service';
             </div>
           }
           @default {
+            @if (view()?.off) {
+              <p class="mb-3 mt-0 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900" role="note" data-testid="about-off">{{ (mayEdit() ? 'This page is switched off: staff do not see it. Press Edit to work on it or to switch it on.' : 'Your organization has switched this page off.') | t }}</p>
+            } @else {
             @if (view()?.tabs; as tabs) {
               @if (tabs.length) {
                 <app-about-tabs [organizationId]="organizationId()" [organization]="store.selectedOrganizationName()" [heading]="heading() | t" [tabs]="tabs" />
@@ -49,6 +52,7 @@ import { AboutService } from './about.service';
               }
             } @else {
               <ng-container [ngTemplateOutlet]="empty" />
+            }
             }
           }
         }

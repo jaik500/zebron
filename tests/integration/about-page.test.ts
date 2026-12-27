@@ -119,6 +119,23 @@ describe('aboutPageAction', () => {
     expect(await shown()).toEqual(['mission']);
   });
 
+  it('switches the whole page off and on, by owners and administrators only', async () => {
+    const flag = async () => (await org().get()).get('aboutPage');
+    expect(await flag()).toBe('on');
+    await call('owner', 'setEditors', { uids: ['head'] });
+    page = await save('owner', page, 'mission', 'Text', {}, true);
+    for (const uid of ['head', 'manager']) expect(await refusal(call(uid, 'switchPage', { on: false }))).toBe('ZPLT-ABT-001');
+    await call('admin', 'switchPage', { on: false });
+    expect(await flag()).toBe('off');
+    expect(await view()).toMatchObject({ off: true, tabs: [] });
+    // The editors go on: what they publish shows once the page is on again.
+    page = await save('head', page, 'vision', 'Later', {}, true);
+    expect(await shown()).toEqual([]);
+    await call('owner', 'switchPage', { on: true });
+    expect(await flag()).toBe('on');
+    expect(await shown()).toEqual(['mission', 'vision']);
+  });
+
   it('adds, orders and removes tabs and sections of its own', async () => {
     page = await call('owner', 'addTab', { title: { en: 'Sport', fr: '' } });
     const tab = page.setup.tabs.at(-1).id;

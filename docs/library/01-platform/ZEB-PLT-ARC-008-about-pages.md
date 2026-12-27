@@ -208,6 +208,7 @@ Each phase is tested on staging, documented with pictures in English and French,
 | Editing | Editors read drafts through the function, not through access rules: `aboutSections`, `aboutVersions` and `aboutViews/setup` (template, tabs, editors) have no rule at all |
 | Photos | The browser sends the small photo to the function, which writes it to Storage. Nobody writes there directly. Files no longer used are removed on the next save; a photo sent but never saved goes after a day |
 | What acts at once | Order, hiding, audience and deletion. Texts go from draft to published |
+| Switching off | The owner's wish (27 December 2026): owners and administrators switch the whole page off or on (`switchPage`); tabs and sections are hidden one by one. The organization carries `aboutPage: on / off`, set by the function, so menus need no extra read. Staff see the card once the page is started and switched on |
 | Agreement of people in photos | A notice in phase 1. The tick **The people in this photo agree** comes with the public page (phase 2), when it decides something |
 | Who sees a section | **All staff** or **editors only**. **Public** comes with phase 2 |
 | Two people at once | A section carries a revision number: the second save is refused, and the text stays on the screen |

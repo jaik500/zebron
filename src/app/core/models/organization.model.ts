@@ -67,6 +67,9 @@ export interface Organization {
   /** Cameroon: NIU and RCCM numbers. */
   taxIds?: { niu: string | null; rccm: string | null } | null;
 
+  /** The page About us / About our school: missing until somebody starts it (functions/src/about-page.ts). */
+  aboutPage?: 'on' | 'off';
+
   /**
    * New organization lifecycle state.
    */

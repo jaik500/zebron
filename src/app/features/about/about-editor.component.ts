@@ -65,6 +65,9 @@ const STATES: Record<State, { label: string; style: string }> = {
             <p class="card m-0 p-5 text-sm text-slate-600">{{ 'Nothing to preview yet.' | t }}</p>
           }
         } @else {
+          @if (setup()!.off) {
+            <p class="mb-3 mt-0 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900" role="note">{{ 'This page is switched off: staff do not see it. What you publish waits until an owner or administrator switches it on.' | t }}</p>
+          }
           @for (tab of tabs(); track tab.id; let first = $first; let last = $last) {
             <section class="card mb-4 p-3 sm:p-4" [attr.data-testid]="'edit-tab-' + tab.id">
               <div class="mb-2 flex items-center gap-1">
@@ -152,6 +155,12 @@ const STATES: Record<State, { label: string; style: string }> = {
             </details>
           }
           @if (page()?.mayNameEditors) {
+            <section class="card mb-4 p-4" data-testid="about-switch">
+              <label class="flex min-h-11 cursor-pointer items-center gap-3 text-base font-bold text-navy">
+                <input type="checkbox" class="h-5 w-5" [checked]="!setup()!.off" [disabled]="busy()" (change)="switchPage($event)" data-testid="about-switch-box" />{{ 'Show this page to staff' | t }}
+              </label>
+              <p class="mb-0 mt-1 text-sm text-slate-600">{{ 'Switched off, the page disappears for staff at once. Nothing is lost: you can go on writing and switch it on again. To hide only a tab or a section, use its menu.' | t }}</p>
+            </section>
             <app-about-editors [organizationId]="organizationId()" [editors]="setup()!.editors" (pageChange)="page.set($event)" />
           }
         }
@@ -235,6 +244,10 @@ export class AboutEditorComponent {
     }
   }
 
+  protected async switchPage(event: Event): Promise<void> {
+    const box = event.target as HTMLInputElement;
+    if (!(await this.run('switchPage', { on: box.checked }))) box.checked = !this.setup()?.off;
+  }
   protected arrange(section: Section, data: Record<string, unknown>): void {
     void this.run('arrangeSection', { sectionId: section.id, ...data });
   }

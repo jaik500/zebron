@@ -56,7 +56,7 @@ interface WorkspaceLink {
           }
         }
 
-        @if (access.isStaffOrAbove()) {
+        @if (access.seesAboutPage()) {
           <a mat-menu-item [routerLink]="base() + '/about'" routerLinkActive="!bg-teal-50" ariaCurrentWhenActive="page" class="!border-t !border-gray-100">
             <mat-icon aria-hidden="true">info</mat-icon>
             <span>{{ (organizationStore.hasActiveApplication('educore') ? 'About our school' : 'About us') | t }}</span>

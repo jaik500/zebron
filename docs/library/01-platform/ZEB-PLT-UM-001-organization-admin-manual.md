@@ -136,7 +136,7 @@ your role:
 | Card | Who sees it |
 | --- | --- |
 | Application cards (Community, Test Center, Knowledge Center…) | Everyone. Staff and above see a **gear** (management); members an **arrow**. **Learn more** shows what the application is for |
-| **About us** or **About our school** | Staff and above (trial site only for now) |
+| **About us** or **About our school** | Owners and administrators; staff once the page is started and switched on (trial site only for now) |
 | **Administration** | Managers, administrators, owners |
 | **Employees** | Managers, administrators, owners |
 | **Mailbox** | Managers and above, and staff given a departmental mailbox |
@@ -188,6 +188,7 @@ members who are not staff, do not see it.
 
 | To | Do this |
 | --- | --- |
+| Switch the whole page off or on | Owner or administrator: untick or tick **Show this page to staff**. Nothing is lost, and editors can go on writing |
 | Add your own tab or section | **Add a tab**, **Add a section**, and choose its kind: text, list of points, photos, people, anthem or poem |
 | Change the order, hide or delete | **⋮** beside the tab or section. This acts at once |
 | Keep a section to the editors | **⋮ → For the editors only** |

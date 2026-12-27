@@ -1109,10 +1109,10 @@ protected readonly dashboardCards = computed<DashboardCard[]>(() => {
     return [...this.dashboardCards(), ...this.aboutCard()];
   });
 
-  /** About our school / About us: not an application, every organization has it. For staff and above. */
+  /** About our school / About us: not an application, every organization has it and can switch it off. */
   private readonly aboutCard = computed<DashboardCard[]>(() => {
     const organizationId = this.organizationStore.selectedOrganizationId();
-    if (!organizationId || !this.access.isStaffOrAbove()) return [];
+    if (!organizationId || !this.access.seesAboutPage()) return [];
     return [{
       id: 'about',
       title: this.organizationStore.hasActiveApplication('educore') ? 'About our school' : 'About us',

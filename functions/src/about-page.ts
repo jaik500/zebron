@@ -94,6 +94,8 @@ async function change(context: Context, edit: (page: Page, transaction: Transact
       if (left.length && !section.rules) dropped.set(section.id, [...new Set(left)]);
     }
     if (!same(before.setup, page.setup)) transaction.set(setupRef(organization), page.setup);
+    // On the organization itself, which every page has loaded: menus show the page without another read.
+    if (before.setup.off !== page.setup.off) transaction.update(organization, {aboutPage: page.setup.off ? "off" : "on"});
     const view = staffView(page.setup, page.sections);
     if (!same(staffView(before.setup, before.sections), view)) {
       checkSize(view);
@@ -182,6 +184,7 @@ const ACTIONS: Record<string, Action> = {
     await getFirestore().runTransaction(async (transaction) => {
       if ((await transaction.get(setupRef(organization))).exists) return;
       transaction.set(setupRef(organization), page.setup);
+      transaction.update(organization, {aboutPage: "on"});
       transaction.set(staffRef(organization), {...staffView(page.setup, page.sections), updatedAt: Date.now()});
       for (const section of page.sections) transaction.set(organization.collection("aboutSections").doc(section.id), section);
     });
@@ -273,6 +276,17 @@ const ACTIONS: Record<string, Action> = {
     page.setup.tabs.splice(index, 1);
     return {action: "deleted", label: tab.title.en || tab.title.fr, summary: `Tab "${tab.title.en || tab.title.fr}" deleted from the About page`};
   }),
+
+  /** The whole page on or off for staff. Nothing is lost: the editors go on writing. */
+  switchPage: async (context, data) => {
+    if (!context.administrator) throw refuse();
+    return edits((_context, page) => {
+      const off = data.on !== true;
+      if (page.setup.off === off) return null;
+      page.setup.off = off;
+      return {action: "updated", label: "About page", summary: `The About page is switched ${off ? "off: staff no longer see it" : "on for staff"}`, notice: true};
+    })(context, data);
+  },
 
   setEditors: async (context, data) => {
     if (!context.administrator) throw refuse();
