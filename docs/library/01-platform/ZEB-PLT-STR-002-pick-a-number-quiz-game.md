@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.8
+version: 0.9
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -425,7 +425,7 @@ Checking teachers get access to the questions of their own subject only, and nev
 | Season length | 4 weeks | 1 week | 12 weeks |
 | Weekly quiz: number of winners | 5 | 0 (no prizes) | 20 |
 | Weekly quiz: prize for each | 500 points (500 FCFA) | 100 | 5,000 |
-| Prize points: smallest amount to redeem | 500 | 100 | 5,000 |
+| Prize points: smallest amount to redeem | 500 | 100 | 500 (never higher, so that nobody's saved points get stuck) |
 | Badges needed for the live final | 3 | 0 | 6 |
 | Weekly quizzes looked at | 8 | 4 | 12 |
 
@@ -496,7 +496,7 @@ Checking teachers get access to the questions of their own subject only, and nev
 - App Check enforced on `pickAction` before the first prize. The runbook (ZEB-PLT-SEC-001) describes how to switch it on; its current state must be checked first.
 - Dates of birth and numbers never appear in logs, in the ranking or in exports, except the number in the payment list.
 
-**How long data is kept (proposal):** answers in detail 90 days after the season; points and badges while the account exists; number and date of birth until 6 months after the last season played; payment records as long as accounting requires. Deleting the account deletes the player's data except payment records. ZEB-PLT-SEC-002 and the privacy policy are updated before step 1, and again before the first prize.
+**How long data is kept (proposal):** answers in detail 90 days after the season; points and badges while the account exists; number and date of birth until 6 months after the last season played; payment records as long as accounting requires. Deleting the account deletes the player's data except payment records; a balance of prize points is settled first (section 17.3). ZEB-PLT-SEC-002 and the privacy policy are updated before step 1, and again before the first prize.
 
 ## 15. Running costs
 
@@ -618,14 +618,35 @@ The number of winners and the amount are **settings** (section 12.1). They are a
 
 The reason for a separate balance: the campaign's reward points have no fixed value. 300 points are worth 1,000 FCFA at Bronze, only the highest tier counts, and it is paid once, after the campaign. Adding 500 points there would lift a winner straight past Bronze and be worth more than 500 FCFA.
 
+**Decided by the owner, the same day** ("They may decide to accumulate their points and redeeem a bigger amount"):
+
+- Members can save their prize points and redeem them later: **all or a part, from 500 points**.
+- Example: three wins are 1,500 points. The member redeems 1,000 now and keeps 500.
+- Saved points stay until they are redeemed. They do not expire.
+
+**What this means for Zebron's money.** Every point not yet redeemed is money Zebron owes.
+
+- When the winners of a quiz are named, the money for their points is set aside: at most 2,500 FCFA a quiz. It is used for nothing else.
+- Admin shows three totals: won, paid, and **still owed**. The amount set aside must never be less than the amount still owed.
+- If nobody ever redeemed, the amount owed would be 10,000 FCFA after four weeks and 130,000 FCFA after a year, before fees. It can never be more than the prizes announced.
+- If the weekly quiz ends one day, the points already won can still be redeemed.
+
 **Proposed for the rest** (decision 16; told to the owner, who has not objected)
 
-- The member presses **Redeem** from 500 points, at any time, also when the campaign is off. Someone who wins twice can redeem 1,000 at once, which saves a transfer.
+- The member presses **Redeem** at any time, also when the campaign is off.
 - Zebron pays by hand to the checked Mobile Money number, airtime first. Players aged 15 to 17 receive airtime or data only.
 - Every win and every payment is one record. The balance is always the sum of the records, so it can be checked. Asking to redeem sets the points aside at once; if Zebron refuses, they come back with the reason. Nothing can be paid twice.
 - Prize points cannot be bought, sold or given to someone else, and do not count for rankings, tiers or badges.
-- **They do not expire** while the account exists. Someone who deletes their account is told first that a balance is left.
-- **For Zebron, a balance is money owed.** The 2,500 FCFA of a quiz are set aside when it closes, not when people ask. Admin shows the total still owed.
+
+**What happens to a balance when the account ends** (a proposal, open: decision 17)
+
+| Case | Proposal |
+| --- | --- |
+| The member deletes the account | They are shown the balance first and can redeem all of it, even below 500 points. The account is deleted once it is paid. If they choose not to redeem, they confirm that they give the points up |
+| Zebron suspects cheating | The balance is frozen while a person looks at it. The member has 7 days to answer (section 4.3) |
+| Cheating is confirmed | Points won by cheating are cancelled, and the money goes to the prizes of a later quiz. **Points won honestly before are still paid.** Money already paid is not asked back |
+| The member is excluded for another reason | The balance is paid; an exclusion does not cancel a prize that was fairly won |
+| The account has been silent for a long time | Nothing changes: the points stay. A reminder once a year |
 
 **Still open**
 
@@ -680,7 +701,7 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 
 ## 18. Decisions for the owner
 
-**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, all points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2); 5 winners in the weekly quiz, each with 500 prize points that can be redeemed, a separate balance at 1 point = 1 FCFA (section 17.3).
+**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, all points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2); 5 winners in the weekly quiz, each with 500 prize points that can be redeemed, a separate balance at 1 point = 1 FCFA, saved as long as the member likes and redeemed in full or in part from 500 points (section 17.3).
 
 | No. | Question | Recommendation |
 | --- | --- | --- |
@@ -699,7 +720,8 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 | 13 | How do badges qualify a player for the live final? | 3 weekly quiz badges from the last 8 quizzes, checked when the season closes. Everyone may play the ranked games (section 6.2) |
 | 14 | Who changes the durations and the weekly prize? | Zebron's platform administrators. Managers only if organizations later run quizzes in their own community |
 | 15 | Are redeemed points paid in airtime or Mobile Money? | Airtime first |
-| 16 | Are prize points redeemed from 500 at any time, paid by hand, with airtime or data only for ages 15 to 17, and without an end date? | Yes (section 17.3) |
+| 16 | Are prize points paid by hand, with airtime or data only for ages 15 to 17? | Yes (section 17.3) |
+| 17 | What happens to a balance when an account is deleted or excluded for cheating? | Deleted: redeem everything first, even below 500. Cheating: cancel only the points won by cheating, pay the others (section 17.3) |
 
 ## 19. Phases
 
@@ -734,3 +756,4 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | 0.6 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decision: 5 winners of 500 FCFA each in the weekly quiz, both as settings (sections 12.1 and 17.3). Open: how they are chosen, when prizes begin, airtime or Mobile Money (decisions 3, 4 and 15) |
 | 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decision: weekly winners receive points worth 500 FCFA that can be redeemed. Recommendation: a balance of its own, prize points, 1 point = 1 FCFA (sections 6.1 and 17.3, decision 16) |
 | 0.8 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: prize points are a separate balance, 1 point = 1 FCFA. The other details of redeeming stay proposals (decision 16) |
+| 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: prize points can be saved up and redeemed in full or in part from 500. Added: the money still owed. Open: a balance when an account is deleted or excluded (decision 17) |
