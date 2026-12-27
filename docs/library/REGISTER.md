@@ -193,6 +193,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-141 | 2026-12-27: compact Kids games page with a search box | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-141-2026-12-27.md` |
 | ZEB-PLT-RN-142 | 2026-12-27: Zebron's own, smaller icon file | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-142-2026-12-27.md` |
 | ZEB-PLT-RN-143 | 2026-12-27: EduCore preview for platform administrators | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-143-2026-12-27.md` |
+| ZEB-PLT-RN-144 | 2026-12-27: EduCore report cards | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-144-2026-12-27.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
