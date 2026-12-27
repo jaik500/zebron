@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.92
+version: 1.93
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -437,8 +437,7 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
 
 Cinq petits jeux gratuits pour les enfants de 4 à 12 ans, sur **/cm/jeux** (ou
 **/kids**, dans la langue du site) : compter, la première lettre, le tour du
-Cameroun, les comptes au marché en FCFA et un puzzle (en staging seulement pour
-l’instant). Aucun compte n’est nécessaire, il n’y
+Cameroun, les comptes au marché en FCFA et un puzzle. Aucun compte n’est nécessaire, il n’y
 a pas de publicité et rien n’est envoyé.
 
 - **Chercher un jeu**, en haut, trouve un jeu par son nom ou un mot de sa carte,
@@ -955,3 +954,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.90 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : lire la page À propos de nous / À propos de notre école (staging seulement). Approbation du propriétaire nécessaire |
 | 1.91 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | Jeux éducatifs : le puzzle et la carte du Cameroun (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.92 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : le bouton Quiz de l’accueil de RondConnect. Approbation du propriétaire nécessaire |
+| 1.93 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : le puzzle et la carte du Cameroun sont sur zebron.org (ZEB-PLT-RN-147). Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.92
+version: 1.93
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -389,7 +389,7 @@ each, 100 documents, 500 MB in all).
 
 Five small free games for children of 4 to 12, at **/kids** (or **/cm/jeux**,
 French first): counting, first letters, a tour of Cameroon, market sums in
-FCFA and a jigsaw puzzle (on staging only for now). No account is needed, there are no ads and nothing is sent.
+FCFA and a jigsaw puzzle. No account is needed, there are no ads and nothing is sent.
 
 - **Search the games**, at the top, finds a game by its name or a word on its
   card, in English or French. On a phone, tap the magnifier first.
@@ -867,3 +867,4 @@ ticket at `/support`.
 | 1.90 | 2026-12-27 | Zebron platform team (written with Claude) | §6: reading the page About us / About our school (staging only). Owner approval needed |
 | 1.91 | 2026-12-27 | Zebron platform team (written with Claude) | Learning games for children: the jigsaw puzzle and the map of Cameroon (staging only). Owner approval needed |
 | 1.92 | 2026-12-27 | Zebron platform team (written with Claude) | §9: the Quiz button on RondConnect's home page. Owner approval needed |
+| 1.93 | 2026-12-27 | Zebron platform team (written with Claude) | Learning games: the jigsaw puzzle and the map of Cameroon are on zebron.org (ZEB-PLT-RN-147). Owner approval needed |

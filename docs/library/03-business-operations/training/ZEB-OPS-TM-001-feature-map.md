@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.34
+version: 1.35
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -45,7 +45,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Resources and bootcamps | Directory of services, with each country's emergency numbers | Everyone | /resources, /bootcamps, /cm/ressources | ✔ | 2 | UM-003 §11 |
 | Tax & Pay Calculator | Estimates pay and tax | Everyone | /tax-calculator | ✔ | 2 | All apps page |
 | Zebron Kids | Learning games, no account | Children | /kids, /cm/jeux | ✔ | 2 | Article "Zebron Kids" |
-| Zebron Kids: jigsaw puzzle | Puzzles of 4 to 25 pieces, six pictures, and the map of the 10 regions of Cameroon | Children | /kids/puzzle, /cm/jeux/puzzle | **S** | 2 | Articles "Zebron Kids" and "Training: help a child with the jigsaw puzzle" |
+| Zebron Kids: jigsaw puzzle | Puzzles of 4 to 25 pieces, six pictures, and the map of the 10 regions of Cameroon | Children | /kids/puzzle, /cm/jeux/puzzle | ✔ | 2 | Articles "Zebron Kids" and "Training: help a child with the jigsaw puzzle" |
 | Zebron Stories | Six stories to read, listen to or print, no account | Children, parents, teachers | /stories, /cm/histoires | ✔ | 2 | Article "Zebron Stories" |
 | Blog | News and guides, with comments | Everyone | /blog | ✔ | 2 | UM-003 §10 |
 | Home page reviews | People rate Zebron, staff approve | Signed-in people | Home page | ✔ | 2 | UM-002 §10 |
@@ -204,3 +204,4 @@ For organizations:
 | 1.32 | 2026-12-27 | Zebron platform team (written with Claude) | The weekly quiz is on zebron.org (ZEB-PLT-RN-146), prizes off. Owner approval needed |
 | 1.33 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school, on staging only. Owner approval needed |
 | 1.34 | 2026-12-27 | Zebron platform team (written with Claude) | The jigsaw puzzle of Zebron Kids, on staging only. Owner approval needed |
+| 1.35 | 2026-12-27 | Zebron platform team (written with Claude) | The jigsaw puzzle of Zebron Kids is on zebron.org (ZEB-PLT-RN-147). Owner approval needed |

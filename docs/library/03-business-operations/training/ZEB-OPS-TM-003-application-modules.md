@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.47
+version: 1.48
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -102,7 +102,7 @@ notifications and your WhatsApp number".
    Zebron Kids: open /kids, find a game with **Search the games** (on a
    phone, the magnifier), play one round, change the language, and show **Clear
    my stars**. Nothing is sent, not even what is typed in the search.
-   Jigsaw puzzle (**S**, staging only): open /kids/puzzle, do **The market** with
+   Jigsaw puzzle: open /kids/puzzle, do **The market** with
    4 pieces by dragging, then again by tapping a piece and its place; show
    **Show the picture**, and on a phone the pieces that come one by one. Then do **The map of
    Cameroon**: after each region Zebron tells its capital.
@@ -1621,3 +1621,4 @@ switch to the class lists (whole process)".
 | 1.45 | 2026-12-27 | Zebron platform team (written with Claude) | Module 11, second part: the page About us (staging only). Owner approval needed |
 | 1.46 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: the jigsaw puzzle of Zebron Kids (staging only). Owner approval needed |
 | 1.47 | 2026-12-27 | Zebron platform team (written with Claude) | Module 9: the Quiz button on the home page. Owner approval needed |
+| 1.48 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: the jigsaw puzzle of Zebron Kids is on zebron.org (ZEB-PLT-RN-147). Owner approval needed |
