@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.13
+version: 0.14
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -82,8 +82,9 @@ The targets below are proposals for a four-week pilot. We have no earlier figure
 | Under 15 | Yes, and Zebron Kids is made for them | No | No |
 | Zebron staff, question writers and checkers, and their households | Yes | No | No |
 
+- **The table is about the number game.** The weekly quiz is open to every member with an account, also under 15 and outside Cameroon, with badges. Only the pick for a prize has conditions (section 17.4).
 - **Country:** prizes are for people living in Cameroon. Others may play and see their points.
-- **What we ask for:** in the steps without prizes, only a nickname, the language, and "I am 15 or older". The date of birth and the Mobile Money number are asked only when prizes begin. An identity document is only looked at, by finalists on a video call; Zebron does not keep a copy.
+- **What we ask for:** in the steps without prizes, only a nickname, the language, and one tap: "I am 15 or older" or "I am younger". The date of birth and the Mobile Money number are asked only when prizes begin. An identity document is only looked at, by finalists on a video call; Zebron does not keep a copy.
 - **What others see:** the nickname, points and badges, and for winners the prize (section 17.5). Never the age, school, photo, real name or profile. Players write no messages to each other in the game.
 - **If a player aged 15 to 17 wins one of the top three prizes:** the same value in airtime, data or school costs, never cash. Whether a parent may receive it is decided before the first such prize.
 - **Personal data of minors:** recent summaries of Cameroon's Law No. 2024/017 say that everyone under 18 is a minor, with a parent's consent needed in some cases. That is one more reason to ask for almost nothing in steps 1 and 2.
@@ -703,6 +704,36 @@ Later, a Zebron accessory or a sponsor's gift can take the place of one of the f
 - After the pick: "You won 500 points!" or "Not this time. Try again next week!" (the second text depends on decision 18). The points are on the rewards page at once.
 - With more than 100 numbers, the member can also type a number.
 
+**Before the pick: the details for a prize**
+
+**Decided by the owner, 27 December 2026:** "You can play with incomplete profile but if you qualify for the draw, you need to complete your profile before you draw".
+
+*Proposed for the details* (told to the owner, not yet confirmed: decision 20)
+
+- **What is asked:** nickname, date of birth, the player's own Cameroon MTN or Orange number, and the rules accepted. No photo, school or address.
+- **What we call it:** "Your details for the prize", not "Complete your profile". Otherwise people will think of their RondConnect profile and start filling in work and education.
+- **Told in advance:** before the first question, the quiz says: "To win a prize you must be 15 or older, live in Cameroon and have your own MTN or Orange number. Everyone can play and earn badges."
+- **Asked once** and kept private (section 14). Someone who already joined the rewards campaign sees those details and only confirms them. The number is checked as there: one account per number, and by hand before a payment.
+- **Not done when picking closes:** the pick is lost for that week, the badge stays. The reminder of the day before says exactly what is missing.
+- **The number already belongs to another account:** "This number is already used by another account." The player can give another number of their own or write to support while picking is open.
+- **The date of birth says under 15:** no pick. "You can pick from the day you turn 15. Your badge stays."
+
+**How many hidden numbers are there?** Not simply "everyone with five out of five":
+
+- **The problem:** the quantity must be fixed before the first pick, or the winning numbers could not be locked. But some people give their date of birth only when they come to pick, so at that moment we do not know everyone's age.
+- **The solution:** a number is made for everyone with five out of five, **except** those we already know cannot pick: people who tapped "I am younger" or gave a date of birth under 15, people whose Zebron country is not Cameroon, staff and question writers. This costs the player one tap and no private details.
+- **Someone who turns out later to be too young, or never completes the details,** leaves a number unpicked. It is treated like any other unpicked number (decision 18), so no prize is lost.
+- Where this plan says "qualified people", it means the people a number was made for.
+
+**Members outside Cameroon** (open: decision 21)
+
+| Choice | Good | Less good |
+| --- | --- | --- |
+| **A. They play and earn badges, but do not pick** (recommended) | Clear; prizes can be paid by airtime or Mobile Money; only the rules of Cameroon and of the owner's country to check | Some will be disappointed, so it is said before the first question |
+| B. They pick too, and prizes are paid in another way | Open to all | Other ways to pay cost more than a prize of 500 FCFA is worth, and each country has its own rules on prizes |
+
+With choice A, both conditions count: Cameroon as the country of the account **and** a Cameroon number. Someone abroad who still has a Cameroon number does not pick; someone who moves to Cameroon changes the country of their account first.
+
 **The calendar: "a week or less" has a limit.** Everything must be finished before the next weekly quiz:
 
 | | Example | Time |
@@ -796,7 +827,7 @@ With choice A:
 | --- | --- |
 | Nobody has five out of five | No picking. The prizes go to the next week. Four out of five does not qualify |
 | Fewer people than prizes | Every number wins; the prizes left over go to the next week |
-| A qualified person does not pick in time | Their chance is over. For a winning number left over, see decision 18 |
+| A qualified person does not pick in time, or has not given the details | Their chance is over; the badge stays. For a winning number left over, see decision 18 |
 | The connection drops during the pick | The pick is saved on the server first. On return, the page shows the number and the result |
 | The winner is under 18 | Airtime, data or an accessory, never cash. A parent's agreement if the check of section 16.2 says so |
 | Someone is under 15, staff, or has two accounts | They get no number. Found out after a win: the points are cancelled with the reason (section 17.3) and the prize goes to the next quiz |
@@ -818,10 +849,11 @@ With choice A:
 - Durations are settings that an administrator can change (section 12.1).
 - One page, `/rewards/me`, for badges, all points and redeeming. Only reward points can be redeemed, not quiz points or badges (section 6.1).
 - Badges qualify players for the big prizes, in principle (section 6.2).
-- In the weekly quiz, everyone with five out of five picks a hidden number, and 5 numbers win (section 17.4).
+- In the weekly quiz, everyone with five out of five who may win a prize picks a hidden number, and 5 numbers win (section 17.4).
 - Each win is 500 prize points: a separate balance, 1 point = 1 FCFA, saved as long as the member likes and redeemed in full or in part from 500 points (section 17.3).
 - Members can redeem before deleting their account. Points won by cheating are cancelled (section 17.3).
 - Winners are shown in the game by nickname, never by real name (section 17.5).
+- Anyone can play the weekly quiz with an incomplete profile. Whoever qualifies gives the missing details before picking a number (section 17.4).
 
 **Still to decide**
 
@@ -846,6 +878,8 @@ With choice A:
 | 17 | Do we agree on the details: a balance under 500 can be redeemed in full at deletion, points won honestly are still paid after cheating, and every cancellation is recorded with its reason? | Yes (section 17.3) |
 | 18 | What happens to a winning number that nobody picked: a draw among those who picked and did not win, the next quiz, or nobody? | The draw, right after closing (section 17.4) |
 | 19 | The winners' list: do we agree on the details, and that it says "500 points added" and one total for all, not "Paid"? | Yes (section 17.5) |
+| 20 | Do we agree on the details before a pick: nickname, date of birth, own MTN or Orange number, rules accepted; under 15 plays but does not pick? | Yes (section 17.4) |
+| 21 | Members outside Cameroon: do they pick? | No: they play and earn badges (section 17.4) |
 
 ## 19. Phases
 
@@ -885,3 +919,4 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | 0.11 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: everyone with five out of five picks a hidden number online, and 5 of them win. Section 17.4 rewritten; it replaces the server's draw and its reserves. Winners no longer wait four weeks. Decision 4 changed, decision 18 added |
 | 0.12 | 2026-12-27 | Zebron platform team (written with Claude) | Decision 18 (still open): the recommendation for a winning number nobody picked is now a draw among those who picked and did not win |
 | 0.13 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: winners are shown in the game by nickname, never by real name (section 17.5; the later parts are renumbered). Recommendation: no "Paid" label. Decision 19 added |
+| 0.14 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: the weekly quiz is open with an incomplete profile; the details are needed before the pick (section 17.4). Added: how many hidden numbers are made, and members outside Cameroon. Decisions 20 and 21 added |
