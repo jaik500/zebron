@@ -699,6 +699,8 @@ là. La publication qui annonce un quiz a aussi un lien, et l’adresse est
 `/community/quiz`. Il n’y
 a pas de quiz chaque semaine ; la page indique quand le prochain ouvre.
 
+![La carte de l’accueil de RondConnect avec Photo, Ressource, Sondage et Quiz](/images/guide/quiz/home-button.fr.png)
+
 - **Jouer** : choisissez une réponse à chaque question, puis appuyez sur
   **Envoyer mes réponses**. Ensuite, rien ne peut être modifié. La page montre
   le temps qui reste.

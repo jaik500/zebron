@@ -464,8 +464,10 @@ correctly to a report.
    **Restore**.
 6. **Rewards**: what the page says when no campaign is open.
 7. **Quiz of the Week**: the **Quiz** button on the home page, after **Poll**
-   (/community/quiz); one try, badges on **My
-   points**. Prizes are not switched on: do not promise them.
+   (/community/quiz); one try, badges on **My points**. Prizes are not
+   switched on: do not promise them.
+
+   ![The card on RondConnect's home page with Photo, Resource, Poll and Quiz](/images/guide/quiz/home-button.en.png)
 
    ![A quiz question with four choices; the chosen one is green](/images/guide/quiz/play.en.png)
 
