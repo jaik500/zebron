@@ -22,9 +22,11 @@ import {
   tierFor,
 } from './rewards.model';
 import { RewardsService } from './rewards.service';
+import { QuizPointsComponent } from './quiz-points.component';
 
 /**
- * /rewards/me: the member's points, tier and progress to the next one,
+ * /rewards/me: the Quiz of the Week and prize points (quiz-points.component.ts,
+ * for everyone), then the campaign: the member's points, tier and progress to the next one,
  * points by action, the last 14 days, active days this week and their
  * invitation link. Reads: the program, the member's record and up to 14
  * ledger entries.
@@ -32,7 +34,7 @@ import { RewardsService } from './rewards.service';
 @Component({
   selector: 'app-my-points',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DecimalPipe, RouterLink, MatIconModule, TranslatePipe],
+  imports: [DecimalPipe, RouterLink, MatIconModule, TranslatePipe, QuizPointsComponent],
   template: `
     <div class="mt-16">
       <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
@@ -48,6 +50,7 @@ import { RewardsService } from './rewards.service';
       </header>
 
       <div class="zb-page py-4 sm:py-6">
+        <app-quiz-points />
         @if (loading()) {
           <p class="text-sm text-slate-500">{{ 'Loading…' | t }}</p>
         } @else if (!member()?.enrolled || !program()) {

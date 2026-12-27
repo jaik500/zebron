@@ -46,6 +46,7 @@ import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "./form-guard";
 import { platformMailboxSender } from "./inbound-email";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { deleteReviewsOf } from "./reviews";
+import { checkQuizPointsSettled, forgetQuizPlayer } from "./weekly-quiz";
 import { isPlatformAdminProfile } from "./user-claims";
 import { cleanWhatsAppNumber, whatsappNumberOf } from "./push-notifications";
 
@@ -714,12 +715,16 @@ export const deleteUser = onCall(
       );
     }
 
+    // Prize points of the weekly quiz are money Zebron owes: they are settled first.
+    await checkQuizPointsSettled(userId);
+
     try {
       /**
        * What they wrote in reviews goes first, so nothing stays public under
        * their name; if it fails the account is still there to try again.
        */
       await deleteReviewsOf(userId);
+      await forgetQuizPlayer(userId);
 
       /**
        * Delete the Firebase Authentication account.
@@ -2972,3 +2977,7 @@ export {
 
 // RondConnect rewards (Cameroon launch campaign, docs/CAMEROON-LAUNCH-REWARDS-PROPOSAL.md).
 export {computeRewardPoints, rewardsAction, rewardsAdminAction} from "./rewards";
+// The weekly quiz in RondConnect (ZEB-PLT-STR-002, phase 1).
+export {weeklyQuizAction} from "./weekly-quiz";
+export {weeklyQuizAdminAction} from "./weekly-quiz-admin";
+export {weeklyQuizTick} from "./weekly-quiz-job";

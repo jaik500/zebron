@@ -122,6 +122,17 @@ const CARDS: Omit<ConfigurationFeature, 'applicationName'>[] = [
     keywords: ['rewards', 'recompenses', 'points', 'campaign', 'payout', 'mobile money', 'airtime', 'cameroon', 'tiers'],
   },
   {
+    key: 'weekly-quiz',
+    applicationKey: 'core',
+    name: 'Pick a Number',
+    description:
+      'The weekly quiz in RondConnect: questions, who qualified, picked and won, prize points to pay, reports and settings.',
+    icon: 'quiz',
+    type: 'settings',
+    route: '/admin/quiz',
+    keywords: ['quiz', 'pick a number', 'numero', 'questions', 'winners', 'gagnants', 'prize points', 'badges', 'airtime', 'rondconnect'],
+  },
+  {
     key: 'groups-moderation',
     applicationKey: 'core',
     name: 'Groups',
