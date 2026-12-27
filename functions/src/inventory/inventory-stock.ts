@@ -11,6 +11,7 @@ import {Context, ID, audit, id, need, notFound, settingsOf, storeOf} from "./inv
 import {CURRENCIES, Data, InventoryError, RANK, cleanDate, cleanNote, cleanNumber, cleanText, formatTag, searchTerms, sortName, takeTags} from "./inventory-core";
 import {dropProductPhoto, keepProductPhoto, productPhotoPath, withPhoto} from "./inventory-photos";
 import {Home, Writes} from "./inventory-store";
+import {needApprovedDevice} from "./till-devices";
 import {
   ADJUST_REASONS, Batch, MAX_LINK_LINES, MAX_MOVE_LINES, MOVE_KINDS, REFUND_METHODS, StockItemFields, StockMoveKind, Unit, addBatch, allocate, arrivedBatches,
   averageCost, checkMoveLines, checkQty, checkStockItem, mainCode, moveChange, planRefund, readBatches, readNames, refuseBelowZero, round3, signalChange, takeFirst,
@@ -551,6 +552,7 @@ async function refundSale(context: Context, data: Data): Promise<Data> {
   const {home, caller} = context;
   if (!context.pos) throw new InventoryError("ZINV-RFD-003", "Zebron POS is not switched on for this organization.");
   const store = await storeOf(home, data.storeId);
+  await needApprovedDevice(context, store.id, data);
   const refundId = requestOf(data.requestId);
   const saleId = id(data.saleId);
   const method = REFUND_METHODS.find((entry) => entry === data.method);
@@ -629,6 +631,6 @@ export const STOCK_ACTIONS: Record<string, (context: Context, data: Data) => Pro
   saveStockItem, saveProductPhoto, giveCodes, linkProducts, saveLevels, stockMove, sendTransfer, receiveTransfer, cancelTransfer, saveBatches, refundSale,
 };
 /** What Zebron POS may use without Assets & Inventory. */
-export const POS_ACTIONS = ["stockMove", "refundSale", "saveProductPhoto", "salesFigures", "salesExported"];
+export const POS_ACTIONS = ["stockMove", "refundSale", "saveProductPhoto", "salesFigures", "salesExported", "approveTill", "blockTill", "acceptSale", "checkTills"];
 /** What belongs to the till also with Assets & Inventory on: the organization's limits for Zebron POS apply. */
-export const TILL_ACTIONS = ["refundSale", "saveProductPhoto", "salesFigures", "salesExported"];
+export const TILL_ACTIONS = POS_ACTIONS.filter((action) => action !== "stockMove");

@@ -14,6 +14,7 @@
  *   tickets (support tickets linked to an item, ticket-links.ts)         staff
  *   requests, approvals, orders, deliveries, suppliers                   inventory-purchasing.ts
  *   problems, planned changes, services, response times                  inventory-service-desk.ts
+ *   approved devices of the tills, late sales                            till-devices.ts
  *
  * Each call costs 4 reads to check who calls (sign-in role, organization
  * switch) plus what the action needs; no emails or SMS are ever sent.
@@ -47,6 +48,7 @@ import {SALES_ACTIONS} from "./inventory-sales";
 import {DESK_ACTIONS} from "./inventory-service-desk";
 import {POS_ACTIONS, STOCK_ACTIONS, TILL_ACTIONS} from "./inventory-stock";
 import {Home, Writes, dataHome, keyOf, today} from "./inventory-store";
+import {DEVICE_ACTIONS} from "./till-devices";
 import {notifyPeople, organizationLanguage} from "./inventory-notify";
 import {countRepair, ticketOfItem, ticketsOfItem} from "./ticket-links";
 
@@ -730,7 +732,7 @@ const ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> =
   unlink: (context, data) => changeLink(context, data, "unlink"),
   linkNote: (context, data) => changeLink(context, data, "note"),
   ...STOCK_ACTIONS, ...COUNT_ACTIONS, ...DAILY_ACTIONS, ...PURCHASE_ACTIONS, ...DESK_ACTIONS, ...INVOICE_ACTIONS,
-  ...AUTOMATION_ACTIONS, ...BASELINE_ACTIONS, ...FOUND_ACTIONS, ...SALES_ACTIONS,
+  ...AUTOMATION_ACTIONS, ...BASELINE_ACTIONS, ...FOUND_ACTIONS, ...SALES_ACTIONS, ...DEVICE_ACTIONS,
 };
 
 export async function runInventoryAction(request: CallableRequest<unknown>): Promise<Data> {
@@ -741,7 +743,7 @@ export async function runInventoryAction(request: CallableRequest<unknown>): Pro
   if (!request.auth) throw new HttpsError("unauthenticated", "You must be signed in.");
   let limited = false;
   try {
-    const [caller, {home, inventory, pos, access}] = await Promise.all([
+    const [caller, {home, inventory, pos, access, tillCheckOff}] = await Promise.all([
       loadOrganizationCaller(request, organizationId, RANK.member, "You are not a member of this organization."),
       dataHome(organizationId),
     ]);
@@ -754,7 +756,7 @@ export async function runInventoryAction(request: CallableRequest<unknown>): Pro
     const levels = access[!inventory || TILL_ACTIONS.includes(String(data.op)) ? "pos" : "assets-inventory"];
     const [rank, deleting] = [effectiveRank(roleRank, levels), deletingRank(roleRank, levels)];
     limited = rank < roleRank || deleting < roleRank;
-    return await action({home, caller, rank, deletingRank: deleting, access: levels, inventory, pos}, data);
+    return await action({home, caller, rank, deletingRank: deleting, access: levels, inventory, pos, tillCheckOff}, data);
   } catch (error) {
     if (limited && error instanceof InventoryError && error.id === "ZINV-ACC-003") throw asHttpsError(refuseLimited());
     throw asHttpsError(error);

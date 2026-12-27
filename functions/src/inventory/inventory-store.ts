@@ -25,7 +25,7 @@ export interface Home {
  * on, and who may use each (its levels, ZEB-PLT-ARC-005 section 4.1). One
  * read: the shared database's tenants/{organizationId}.
  */
-export async function dataHome(organizationId: string): Promise<{home: Home; inventory: boolean; pos: boolean; access: Record<"pos" | "assets-inventory", ApplicationAccess>}> {
+export async function dataHome(organizationId: string): Promise<{home: Home; inventory: boolean; pos: boolean; access: Record<"pos" | "assets-inventory", ApplicationAccess>; tillCheckOff: unknown}> {
   const directory = await getFirestore(DIRECTORY_DATABASE).doc(`tenants/${organizationId}`).get();
   const databaseId = directory.get("dataHome");
   const db = getFirestore(isApplicationDatabase("pos", databaseId) ? databaseId : DIRECTORY_DATABASE);
@@ -34,6 +34,7 @@ export async function dataHome(organizationId: string): Promise<{home: Home; inv
     access: {"pos": accessOf("pos", levels["pos"]), "assets-inventory": accessOf("assets-inventory", levels["assets-inventory"])},
     home: {organizationId, db, tenant: db.doc(`tenants/${organizationId}`), organizationName: String(directory.get("name") ?? "")},
     inventory: directory.get("inventory") === true, pos: directory.get("active") === true,
+    tillCheckOff: directory.get("tillCheckOff"),
   };
 }
 
