@@ -743,10 +743,10 @@ Proposed (6 Dec 2026, awaiting the owner's decisions): grow the public
 Community into a country-first professional network (profiles, communities,
 company pages), then a freelance services marketplace, reviews, payments and
 products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
-**Zebron EduCore** (school management; steps 1 to 3, with fees and marks, in the code since 26 December 2026, **offered on
+**Zebron EduCore** (school management; steps 1 to 4, with fees, marks and report cards, in the code since 27 December 2026, **offered on
 staging only, invented pupils only**; on zebron.org since 27 December 2026 a preview that only platform administrators see and use):
 schools, years and terms, subjects with coefficients, classes, marking scale, five roles per
-school, pupils one by one or from CSV, fees and receipts, marks with averages, ranks and closing a term. Pages `src/app/features/educore/`
+school, pupils one by one or from CSV, fees and receipts, marks with averages, ranks and closing a term, report cards published in fixed versions and printed by class (step 4, on staging only). Pages `src/app/features/educore/`
 (`/partner/org/{org}/educore`); one callable `educoreAction` (`functions/src/educore/`)
 makes every write. Data in `tenants/{orgId}/schools/{school}` of the business data home,
 rules and indexes in the **zebron-pos repository**. Roles are in `staff/{uid}` of the school;

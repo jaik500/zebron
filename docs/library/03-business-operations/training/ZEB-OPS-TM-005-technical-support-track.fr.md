@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.19
+version: 1.20
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -402,6 +402,8 @@ transmettez le contact au propriétaire de Zebron.
 | Le matricule est déjà utilisé (ZEDU-PUP-002) | Laissez-le vide, ou corrigez-le. Les élèves partis gardent le leur |
 | Je suis enseignant et Notes dit que mon rôle ne le permet pas (ZEDU-ACC-002) | Le chef d’établissement ouvre l’enseignant dans **Paramètres → Personnes** et appuie sur **Enregistrer** |
 | Je ne peux pas changer une note (ZEDU-MRK-002) | Le trimestre est clôturé. Le chef d’établissement le rouvre, avec une raison. L’assistance ne change jamais une note |
+| Une note est fausse sur un bulletin imprimé | Le chef d’établissement rouvre le trimestre avec une raison, la note est corrigée, le trimestre clôturé et la classe publiée de nouveau : version 2. L’assistance ne change jamais un bulletin |
+| Il n’y a pas de bouton **Publier** | Le trimestre est ouvert, ou rien n’a changé depuis la dernière version |
 | Supprimer un élève | Impossible à l’écran. **Marquer comme parti**, raison **Ajouté par erreur** |
 | Un enseignant voit une autre classe | Transmettez en urgence (sécurité), avec l’école et la classe, sans noms d’élèves |
 
@@ -929,3 +931,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.18 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Les heures du magasin aussi dans Mobile money et Clôturer la journée. Approbation du propriétaire nécessaire |
 | 1.18 | 2026-12-26 | Zebron owner | Approuvé 1.18 ("Approve both") |
 | 1.19 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : deux questions sur les notes (staging seulement). Approbation du propriétaire nécessaire |
+| 1.20 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : deux questions sur les bulletins (staging seulement). Approbation du propriétaire nécessaire |

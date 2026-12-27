@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.41
+version: 1.42
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1421,10 +1421,33 @@ do you answer?
 count. (b) 4. (c) Support never changes a mark. The teacher corrects it; if the term is
 closed, the head opens it again first.
 
+**Fourth part: report cards** (30 minutes)
+
+**Demonstrate**
+
+1. As teacher: **Marks**, tick **Show the remarks for the report cards**, write one, **Save**.
+2. As head: close the term, then **Marks → Report cards**. Write a comment, **Save**, **Preview**.
+3. **Publish**, then **Print the class**, in French and in English. One page for each pupil.
+4. Open the term again, correct a mark, close, **Publish**. Show version 2, then version 1 on the pupil's page.
+
+**Exercise (staging)**
+
+1. Publish the report cards of a class with three invented pupils, and keep them as PDF.
+2. Press **Publish** a second time. What do you see, and why?
+3. Correct one mark. Which cards change?
+
+**Check:** (a) A parent holds a card with another average than the school's. Where do you look?
+(b) Who sees report cards? (c) Does Zebron send them to parents?
+
+**Answers:** exercise 2: the button is gone, because nothing changed since. Exercise 3: the whole
+class gets version 2, because ranks and the class average can change. (a) The version at the foot
+of the card; the newest counts. (b) The owner and the head. (c) No, the school hands out the paper.
+
 **Read more:** [the manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md),
 [error catalogue](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
-Articles (staging): "EduCore: marks, averages, ranks and closing a term", "Training: a term of marks, from
-the settings to the final results (whole process)", "EduCore: fees, payments and receipts", "Training: fees from the fee list to the
+Articles (staging): "EduCore: report cards, comments, publishing and printing", "Training: report cards in EduCore,
+from the closed term to the paper (owner, head)", "EduCore: marks, averages, ranks and closing a term", "Training: a term of marks, from
+the settings to the printed report cards (whole process)", "EduCore: fees, payments and receipts", "Training: fees from the fee list to the
 cash box (whole process)", "EduCore: open a school and set it up", "EduCore: roles, and who sees
 what", "EduCore: add, import, move and find pupils", "Training: a new school, from the
 switch to the class lists (whole process)".
@@ -1482,3 +1505,4 @@ switch to the class lists (whole process)".
 | 1.39 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: Zebron Kids step by step, with its search box (search on staging only). Owner approval needed |
 | 1.40 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: search box of Zebron Stories released. Owner approval needed |
 | 1.41 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: search box of Zebron Kids released. Owner approval needed |
+| 1.42 | 2026-12-27 | Zebron platform team (written with Claude) | Module 18, fourth part: report cards in EduCore (staging only). Owner approval needed |
