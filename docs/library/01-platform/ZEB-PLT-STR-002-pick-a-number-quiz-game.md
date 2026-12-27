@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.9
+version: 0.10
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -468,7 +468,7 @@ Checking teachers get access to the questions of their own subject only, and nev
 | `pickPlayers/{uid}` | Nickname, date of birth, language, best game per day, season points, badges with their dates, streaks, quiz points, whether badges show on the profile, games started today, ids seen with the day |
 | `pickGames/{gameId}` | Player, season, the times in force when it started, level, lives, points, helps, the four boards (ids), the open question with its opening time, order of the choices and right answer, and past answers with times |
 | `pickSeasons/{seasonId}` | Dates, the durations copied when it opened, prizes, sponsor, rules version, budget state; the first 100 and the points spread, written by the nightly job |
-| `pickPrizePoints/{recordId}` | One record per win (`{weekId}_{uid}`, so a win cannot be credited twice) and per request: member, points, state (asked, paid, refused), who approved, reference of the payment. The balance on the player's record changes in the same transaction |
+| `pickPrizePoints/{recordId}` | One record per win (`{weekId}_{uid}`, so a win cannot be credited twice) and per request: member, points, state (asked, paid, refused), who approved, reference of the payment; and one per cancellation or points given up, with the reason and who decided. The balance on the player's record changes in the same transaction |
 | `pickNumbers/{+237…}` | One account per number, as `rewardPayoutNumbers` |
 | `pickReports`, `pickPrizes`, `pickAudit` | Reports, payments, and who did what in the admin page |
 
@@ -638,14 +638,24 @@ The reason for a separate balance: the campaign's reward points have no fixed va
 - Every win and every payment is one record. The balance is always the sum of the records, so it can be checked. Asking to redeem sets the points aside at once; if Zebron refuses, they come back with the reason. Nothing can be paid twice.
 - Prize points cannot be bought, sold or given to someone else, and do not count for rankings, tiers or badges.
 
-**What happens to a balance when the account ends** (a proposal, open: decision 17)
+**What happens to a balance when the account ends**
+
+**Decided by the owner, 27 December 2026:**
+
+- **Before an account is deleted,** the member is told about their prize points and can redeem them first.
+- **Prize points won by cheating are cancelled.**
+
+**Proposed for the details** (decision 17)
 
 | Case | Proposal |
 | --- | --- |
-| The member deletes the account | They are shown the balance first and can redeem all of it, even below 500 points. The account is deleted once it is paid. If they choose not to redeem, they confirm that they give the points up |
-| Zebron suspects cheating | The balance is frozen while a person looks at it. The member has 7 days to answer (section 4.3) |
-| Cheating is confirmed | Points won by cheating are cancelled, and the money goes to the prizes of a later quiz. **Points won honestly before are still paid.** Money already paid is not asked back |
-| The member is excluded for another reason | The balance is paid; an exclusion does not cancel a prize that was fairly won |
+| Less than 500 points at deletion | The member can redeem the whole balance, whatever its size. The 500 limit does not apply this one time |
+| The member does not want to redeem | They confirm that they give the points up. The account is then deleted |
+| The member redeems first | The account is deleted once the payment is made or refused |
+| Cheating is suspected | The balance is frozen while a person looks at it. The member has 7 days to answer (section 4.3) |
+| Cheating is confirmed | Only the points won by cheating are cancelled; points won honestly before are still paid. Money already paid is not asked back. The money set aside goes to the prizes of a later quiz |
+| Every cancellation | It is a record of its own: how many points, from which quiz, the reason, who decided and when. The winning record is never erased. The member sees the reason on the rewards page |
+| Excluded for another reason | The balance is paid; an exclusion does not cancel a prize that was fairly won |
 | The account has been silent for a long time | Nothing changes: the points stay. A reminder once a year |
 
 **Still open**
@@ -701,7 +711,7 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 
 ## 18. Decisions for the owner
 
-**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, all points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2); 5 winners in the weekly quiz, each with 500 prize points that can be redeemed, a separate balance at 1 point = 1 FCFA, saved as long as the member likes and redeemed in full or in part from 500 points (section 17.3).
+**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, all points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2); 5 winners in the weekly quiz, each with 500 prize points that can be redeemed, a separate balance at 1 point = 1 FCFA, saved as long as the member likes and redeemed in full or in part from 500 points; members can redeem before deleting their account, and points won by cheating are cancelled (section 17.3).
 
 | No. | Question | Recommendation |
 | --- | --- | --- |
@@ -721,7 +731,7 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 | 14 | Who changes the durations and the weekly prize? | Zebron's platform administrators. Managers only if organizations later run quizzes in their own community |
 | 15 | Are redeemed points paid in airtime or Mobile Money? | Airtime first |
 | 16 | Are prize points paid by hand, with airtime or data only for ages 15 to 17? | Yes (section 17.3) |
-| 17 | What happens to a balance when an account is deleted or excluded for cheating? | Deleted: redeem everything first, even below 500. Cheating: cancel only the points won by cheating, pay the others (section 17.3) |
+| 17 | Do we agree on the details: a balance under 500 can be redeemed in full at deletion, points won honestly are still paid after cheating, and every cancellation is recorded with its reason? | Yes (section 17.3) |
 
 ## 19. Phases
 
@@ -757,3 +767,4 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decision: weekly winners receive points worth 500 FCFA that can be redeemed. Recommendation: a balance of its own, prize points, 1 point = 1 FCFA (sections 6.1 and 17.3, decision 16) |
 | 0.8 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: prize points are a separate balance, 1 point = 1 FCFA. The other details of redeeming stay proposals (decision 16) |
 | 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: prize points can be saved up and redeemed in full or in part from 500. Added: the money still owed. Open: a balance when an account is deleted or excluded (decision 17) |
+| 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: members can redeem before deleting their account; prize points won by cheating are cancelled. Decision 17 now covers only the details |
