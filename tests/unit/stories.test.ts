@@ -1,8 +1,12 @@
+import '@angular/compiler';
+
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { BOOKLETS, STORIES, StoryLanguage, isStoriesRoute, nextStory, shelfPath, storyBySlug, storyPath } from '../../src/app/features/stories/stories';
 import { STORIES_CONTENT } from '../../src/app/features/stories/stories-content';
+import { storySearchItems } from '../../src/app/features/stories/stories-search';
+import { scoreItem, searchWords } from '../../src/app/features/search/site-search.service';
 import { storiesText } from '../../src/app/features/stories/stories.i18n';
 
 const LANGUAGES: StoryLanguage[] = ['en', 'fr'];
@@ -65,6 +69,19 @@ describe('Zebron Stories', () => {
     for (const language of LANGUAGES) {
       expect(existsSync(`public${BOOKLETS[language]}`)).toBe(true);
       for (const story of STORIES) expect(storiesText(language).teasers[story.key]).toBeTruthy();
+    }
+  });
+
+  it('is found in the site search by its title in either language, and opens in the visitor’s', () => {
+    for (const language of LANGUAGES) {
+      for (const story of STORIES) expect(story.titles[language]).toBe(STORIES_CONTENT[story.key][language].title);
+      const find = (query: string) => storySearchItems(language).filter((item) => scoreItem(item, searchWords(query))).map((item) => item.route);
+      const [parrot, thunder, seat] = STORIES.map((story) => storyPath(story, language === 'fr' ? 'cm' : 'stories'));
+      for (const query of ['parrot', 'perroquet', 'The Parrot Who Told Everyone', 'Le perroquet qui disait tout']) expect(find(query)).toEqual([parrot]);
+      for (const query of ['thunder', 'tonnerre', 'How far is the thunder?', 'à quelle distance est le tonnerre ?']) expect(find(query)).toEqual([thunder]);
+      for (const query of ['The seat by the window', 'fenetre']) expect(find(query)).toEqual([seat]);
+      expect(find('stories')).toHaveLength(STORIES.length);
+      expect(find('tax calculator')).toEqual([]);
     }
   });
 

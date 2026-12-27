@@ -10,6 +10,8 @@ export type StoriesArea = 'stories' | 'cm';
 
 export interface Story {
   key: StoryKey;
+  /** As in the booklets (a test compares them); here so that the site search need not load the text. */
+  titles: Record<StoryLanguage, string>;
   /** Address under /stories. */
   slugEn: string;
   /** Address under /cm/histoires. */
@@ -20,9 +22,9 @@ export interface Story {
 }
 
 export const STORIES: readonly Story[] = [
-  { key: 'parrot', slugEn: 'the-parrot-who-told-everyone', slugFr: 'le-perroquet-qui-disait-tout', emoji: '🦜', minutes: 6 },
-  { key: 'thunder', slugEn: 'how-far-is-the-thunder', slugFr: 'a-quelle-distance-est-le-tonnerre', emoji: '⛈️', minutes: 7 },
-  { key: 'window-seat', slugEn: 'the-seat-by-the-window', slugFr: 'la-place-pres-de-la-fenetre', emoji: '🚂', minutes: 8 },
+  { key: 'parrot', titles: { en: 'The Parrot Who Told Everyone', fr: 'Le perroquet qui disait tout' }, slugEn: 'the-parrot-who-told-everyone', slugFr: 'le-perroquet-qui-disait-tout', emoji: '🦜', minutes: 6 },
+  { key: 'thunder', titles: { en: 'How Far Is the Thunder?', fr: 'À quelle distance est le tonnerre\u00a0?' }, slugEn: 'how-far-is-the-thunder', slugFr: 'a-quelle-distance-est-le-tonnerre', emoji: '⛈️', minutes: 7 },
+  { key: 'window-seat', titles: { en: 'The Seat by the Window', fr: 'La place près de la fenêtre' }, slugEn: 'the-seat-by-the-window', slugFr: 'la-place-pres-de-la-fenetre', emoji: '🚂', minutes: 8 },
 ];
 
 /** The booklets with the three stories, to print or keep. */

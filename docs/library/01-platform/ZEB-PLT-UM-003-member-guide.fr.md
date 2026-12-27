@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.78
+version: 1.79
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -96,7 +96,8 @@ guide est `ZEB-PLT-UM-003-member-guide.md`.
 ![Les applications sur un téléphone : la recherche « tarifs » trouve la carte Tarifs Zebron](/images/guide/pricing/all-apps.fr.png)
 
 - **Rechercher** : tapez dans la case de l’accueil et appuyez sur Entrée. La
-  recherche trouve les outils et pages, ressources, bootcamps, cours, articles
+  recherche trouve les outils et pages, histoires pour les enfants (par leur
+  titre, en français ou en anglais), ressources, bootcamps, cours, articles
   de blog (tout le texte) et articles d’aide. Chaque mot doit correspondre ;
   les petits mots sont ignorés et les accents ne comptent pas (**pele** trouve
   **Pelé**). Les pastilles n’affichent qu’un type de résultat. Les emplois ont
@@ -857,3 +858,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.76 | 2026-12-26 | Zebron owner | Approuvé 1.76 ("Approve both") |
 | 1.77 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : les histoires pour les enfants, en staging seulement. Approbation du propriétaire nécessaire |
 | 1.78 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : les histoires pour les enfants sont sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.79 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : la recherche trouve chaque histoire pour les enfants par son titre. Approbation du propriétaire nécessaire |
