@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.17
+version: 0.18
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -978,7 +978,7 @@ Each phase is tested on staging in French and English on a phone, documented wit
 
 ### 19.1 What is built
 
-On 27 December 2026 the owner ordered phase 1. It holds everything decided for the weekly quiz, including the prize part, which **starts switched off**. The owner turns it on, after the check of section 16.2. No quiz opens on zebron.org before a teacher has checked its questions.
+On 27 December 2026 the owner ordered phase 1. It holds everything decided for the weekly quiz, including the prize part, which **starts switched off**. The owner turns it on, after the check of section 16.2. No quiz opens on zebron.org before a teacher has checked its questions. Phase 1 is on zebron.org since 27 December 2026 (ZEB-PLT-RN-146), prizes off and no quiz planned.
 
 Built: the quiz page, badges and streaks, prize points and **Redeem** on `/rewards/me`, the pick of a hidden number, details before the pick, nicknames, badges only outside Cameroon, the settings, reports, payments by hand, and the page of each quiz in Admin.
 
@@ -1028,3 +1028,4 @@ Still to do before the first prize: section 16.2, and App Check.
 | 0.15 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: members outside Cameroon play for badges only. Decision 21 is now how Zebron decides that someone is in Cameroon; decisions 22 and 23 added |
 | 0.16 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's requirement: an Admin page for each weekly quiz (section 12.2), also in steps 1 and 3 of section 19. Decision 24 added |
 | 0.17 | 2026-12-27 | Zebron platform team (written with Claude) | Phase 1 built, prizes switched off (section 19.1, with the choices made while building) |
+| 0.18 | 2026-12-27 | Zebron platform team (written with Claude) | Phase 1 tested on staging and released (ZEB-PLT-RN-146), prizes off |

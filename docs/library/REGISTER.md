@@ -36,7 +36,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-UM-003 | Member guide | 1.89 | Approved (1.89 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-TM-001 | Training: Configure your organization from start to finish | 0.5 | Draft (awaiting owner approval) | Public | en, fr | 2027-06-23 | `01-platform/ZEB-PLT-TM-001-configure-your-organization.md`, `.fr.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |
-| ZEB-PLT-STR-002 | Pick a Number / Choisis ton numéro: educational quiz game, and a weekly quiz in RondConnect (plan) | 0.17 | Draft (weekly quiz built, prizes off; the game is for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-STR-002-pick-a-number-quiz-game.md` |
+| ZEB-PLT-STR-002 | Pick a Number / Choisis ton numéro: educational quiz game, and a weekly quiz in RondConnect (plan) | 0.18 | Draft (weekly quiz built, prizes off; the game is for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-STR-002-pick-a-number-quiz-game.md` |
 | ZEB-PLT-ENV-001 | Environments (development, staging, production) | — | Existing, not yet in the standard format | Internal | en | — | `docs/ENVIRONMENTS.md` |
 | ZEB-PLT-SEC-001 | Scaling and security runbook | — | Existing, not yet in the standard format | Internal | en | — | `docs/SCALING-AND-SECURITY-RUNBOOK.md` |
 | ZEB-PLT-SEC-002 | Record of processing: what Zebron stores, where, why and for how long | 0.6 | Draft (for the lawyer's review) | Internal | en | — | `01-platform/ZEB-PLT-SEC-002-record-of-processing.md` |
@@ -195,6 +195,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-143 | 2026-12-27: EduCore preview for platform administrators | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-143-2026-12-27.md` |
 | ZEB-PLT-RN-144 | 2026-12-27: EduCore report cards | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-144-2026-12-27.md` |
 | ZEB-PLT-RN-145 | 2026-12-27: faster home page | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-145-2026-12-27.md` |
+| ZEB-PLT-RN-146 | 2026-12-27: Quiz of the Week, prizes off | `59229377` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-146-2026-12-27.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
