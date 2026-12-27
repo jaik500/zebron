@@ -6,9 +6,9 @@
  *      Zebron POS gets "Can use the till" (organizationMemberships.canUseTill).
  *      Someone who already has a choice, yes or no, keeps it.
  *   B. tenants/{org} in the zebron-pos database gets tillStaff (those people)
- *      and tillCheckOff: the stores that already have tills. Their devices are
- *      not checked until an administrator switches it on. A store without a
- *      till starts checked. An organization that already has a field keeps it.
+ *      and tillCheckOff: every store there is today. Their devices are not
+ *      checked until an administrator switches it on; a store opened later
+ *      starts checked. An organization that already has a field keeps it.
  *
  * Run it after the rules, the functions and the till app are released, and
  * again at any time: it changes nothing twice.
@@ -67,15 +67,11 @@ for (const tenant of (await pos.collection("tenants").get()).docs) {
   const homeId = tenant.get("dataHome") || "zebron-pos";
   const data = homeOf(homeId).doc(tenant.ref.path);
   const stores = await data.collection("stores").select().get();
-  const withTills = [];
-  for (const store of stores.docs) {
-    if (!(await store.ref.collection("registers").limit(1).get()).empty) withTills.push(store.id);
-  }
   const fields = {
     ...(tenant.get("tillStaff") ? {} : { tillStaff }),
-    ...(tenant.get("tillCheckOff") ? {} : { tillCheckOff: withTills }),
+    ...(tenant.get("tillCheckOff") ? {} : { tillCheckOff: stores.docs.map((store) => store.id) }),
   };
-  console.log(`${org}: ${given} given the till, ${Object.keys(tillStaff).length} listed; ${stores.size} stores, not checked: ${withTills.join(", ") || "none"}${Object.keys(fields).length ? "" : " (fields already there)"}`);
+  console.log(`${org}: ${given} given the till, ${Object.keys(tillStaff).length} listed; ${stores.size} stores not checked${Object.keys(fields).length ? "" : " (fields already there)"}`);
   if (APPLY && Object.keys(fields).length) {
     await tenant.ref.update(fields);
     if (homeId !== "zebron-pos") await data.update(fields);

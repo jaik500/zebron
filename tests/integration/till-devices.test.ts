@@ -160,8 +160,8 @@ describe('till security', () => {
 
   it('existing shops keep selling: the script gives staff the till and leaves their stores unchecked', async () => {
     await tenant().set({ active: true, name: 'Shop', dataHome: 'zebron-pos' });
+    // Ready to open tomorrow, nothing sold yet: it must open without a manager too.
     await shop('new').set({ name: 'New' });
-    await shop().collection('registers').doc('C1').set({ lastSeq: 40 });
     await member('off').set({ userId: 'off', organizationId: ORG, role: 'org_staff', active: true, canUseTill: false });
     // Before the script nothing is written behind its back.
     await syncTillPerson('staff', ORG);
@@ -172,7 +172,7 @@ describe('till security', () => {
     run();
     expect((await tenant().get()).get('tillStaff')).toBeUndefined();
     run('--apply');
-    expect((await tenant().get()).data()).toMatchObject({ tillStaff: { staff: true, off: false }, tillCheckOff: ['shop'] });
+    expect((await tenant().get()).data()).toMatchObject({ tillStaff: { staff: true, off: false }, tillCheckOff: ['new', 'shop'] });
     expect((await member('staff').get()).get('canUseTill')).toBe(true);
     expect((await member('member').get()).get('canUseTill')).toBeUndefined();
     // Again: nothing changes, also not a store switched on in between.
