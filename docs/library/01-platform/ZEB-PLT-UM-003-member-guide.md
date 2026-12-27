@@ -597,8 +597,10 @@ dates, the points and the rules. When no campaign is running, the page says
 
 ### Quiz of the Week
 
-A free school quiz in RondConnect: five questions, one try. Open it from the
-post that announces it, or at `/community/quiz`. There is not a quiz every
+A free school quiz in RondConnect: five questions, one try. Press **Quiz**
+on RondConnect's home page, in the card **Share something with the
+community…**, after **Poll**; it is always there. The post that announces a
+quiz has a link too, and the address is `/community/quiz`. There is not a quiz every
 week; the page says when the next one opens.
 
 - **Play**: choose an answer for each question, then press **Send my

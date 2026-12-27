@@ -678,7 +678,10 @@ ouvertes pour le moment.**
 ### Quiz de la semaine
 
 Un quiz scolaire gratuit dans RondConnect : cinq questions, un seul essai.
-Ouvrez-le depuis la publication qui l’annonce, ou sur `/community/quiz`. Il n’y
+Appuyez sur **Quiz** sur l’accueil de RondConnect, dans la carte **Partagez
+quelque chose avec la communauté…**, après **Sondage** ; le bouton est toujours
+là. La publication qui annonce un quiz a aussi un lien, et l’adresse est
+`/community/quiz`. Il n’y
 a pas de quiz chaque semaine ; la page indique quand le prochain ouvre.
 
 - **Jouer** : choisissez une réponse à chaque question, puis appuyez sur
