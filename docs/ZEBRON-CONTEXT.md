@@ -345,7 +345,12 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   (`pos-tenants.ts`): copy whether an organization may use the POS into
   `tenants/{orgId}` of the `zebron-pos` database. The POS app itself is the
   separate private repository https://github.com/jaik500/zebron-pos (folder
-  `zebron-pos` next to this one) (see the `dev-zebron-pos` article)
+  `zebron-pos` next to this one) (see the `dev-zebron-pos` article).
+  **Approved tills** (staging since 27 December 2026, ZEB-POS-ARC-001): a till sells
+  only on its approved device (`tillDevices`), and Staff only with
+  `organizationMemberships.canUseTill` (copied to `tenants/{orgId}.tillStaff`);
+  stores in `tillCheckOff` are not checked. Release order: rules, functions, till app,
+  `scripts/migrate-till-security.mjs`, website
 - **Backups:** startPlatformBackup, refreshPlatformBackup (platform admins),
   runPlatformBackup (trigger on platformBackups), scheduledPlatformBackup
   (Mondays 03:15 ET; keeps the newest 8). See `functions/src/platform-backups.ts`

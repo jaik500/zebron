@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.14
+version: 1.15
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -19,7 +19,7 @@ language: fr
 
 ## 1. À qui s'adresse ce manuel
 
-- **Caissiers** : les personnes qui ont le rôle **Personnel** dans votre
+- **Caissiers** : les personnes qui ont le rôle **Personnel** et **Peut utiliser la caisse** dans votre
   organisation sur Zebron. Vous vendez, encaissez et imprimez les reçus.
 - **Gérants** : les personnes qui ont le rôle **Gestionnaire**,
   **Administrateur** ou **Propriétaire**. Vous préparez aussi le magasin, les
@@ -44,7 +44,7 @@ Gérants, en plus :
 
 - Créer le magasin et remplir ses informations
 - Ajouter et importer les produits, avec leurs noms en français et en anglais et leurs photos
-- Nommer chaque caisse et installer l'imprimante
+- Approuver l’appareil de chaque caisse, la nommer et installer l'imprimante
 - Contrôler les paiements mobile money
 - Lire le journal
 - Comparer les ventes avec les périodes passées (en test)
@@ -58,6 +58,11 @@ Gérants, en plus :
 - **Zebron POS activé** pour votre organisation. Le propriétaire le demande
   dans Zebron (**Contrat et facturation → Applications → Zebron POS →
   Demander**) et Zebron l'approuve.
+- **Peut utiliser la caisse**, pour les personnes au rôle Personnel (en test) : un
+  gérant le coche sur leur ligne dans Zebron (**Administration → Personnel et
+  accès**). Gestionnaires, administrateurs et propriétaires l’ont toujours.
+- **Un appareil approuvé** (en test) : chaque caisse est un appareil approuvé par un
+  gérant (chapitre 10).
 - **Un ordinateur ou une tablette avec Chrome** à la caisse. Un lecteur de
   codes-barres et une imprimante de reçus Epson TM-T20IV sont recommandés,
   mais pas obligatoires.
@@ -111,6 +116,15 @@ connecter.
 >   ancien stock. Fermez la caisse et rouvrez-la une fois : une ancienne version
 >   est encore ouverte. La version du 23 décembre 2026 et les suivantes n’en ont
 >   pas besoin.
+> - « Vous ne pouvez pas utiliser la caisse » (ZPOS-DEV-001). Demandez à un gérant
+>   de cocher **Peut utiliser la caisse** pour vous dans Zebron.
+> - « Cet appareil n’est pas encore une caisse » (ZPOS-DEV-002). Appelez un gérant,
+>   qui se connecte sur cet appareil et l’approuve (chapitre 10).
+> - « Cette caisse est maintenant sur un autre appareil » (ZPOS-DEV-003) ou « Cet
+>   appareil est bloqué » (ZPOS-DEV-004). Vendez sur l’autre appareil. Laissez
+>   celui-ci allumé, avec internet, jusqu’à l’envoi de ses dernières ventes.
+> - « La caisse est ouverte dans une autre fenêtre » (ZPOS-DEV-005). Revenez à
+>   l’autre fenêtre, ou cliquez sur **Utiliser la caisse ici**.
 > - « Aucun magasin. Demandez à un responsable d'ouvrir Zebron POS et d'en
 >   créer un. » Un gérant doit d'abord créer le magasin (chapitre 10).
 
@@ -119,8 +133,11 @@ connecter.
 - **Une personne, un compte.** Chaque vente est enregistrée au nom de la personne
   connectée. Ne partagez jamais un mot de passe et ne l'écrivez pas à la caisse.
 - Un gérant invite chaque caissier dans Zebron, sur la page d'administration de
-  l'organisation, avec le rôle **Personnel**. Le caissier choisit lui-même son
-  mot de passe.
+  l'organisation, avec le rôle **Personnel** et **Peut utiliser la caisse** coché.
+  Le caissier choisit lui-même son mot de passe.
+- Le personnel qui ne vend pas, comme le service client, ne reçoit pas **Peut utiliser
+  la caisse**. Une nouvelle personne ne l’a pas tant qu’un gérant ne l’a pas coché.
+  Décochez-le pour empêcher quelqu’un de vendre sans le retirer.
 - **À la fin du service**, cliquez sur **Se déconnecter** (sur un téléphone :
   **⋮**, puis **Se déconnecter**) ; la personne suivante
   se connecte. **Si internet est coupé, ne vous déconnectez pas :** personne ne
@@ -148,7 +165,7 @@ Les ventes déjà faites sont quand même envoyées.
 
 Cliquez sur **⋮** tout à droite de la barre du haut. Les caissiers voient
 **Caisse**, **Trouver un article** et **Paramètres**. Les gérants voient aussi **Produits**,
-**Journal**, **Performance**, **Mobile money** et **Clôturer la journée**.
+**Journal**, **Performance**, **Mobile money**, **Clôturer la journée** et **Caisses**.
 
 ![La barre du haut et le menu d’un gérant](/images/guide/pos/menu.fr.png)
 
@@ -261,7 +278,9 @@ Le reçu s'imprime et, pour les espèces, le tiroir s'ouvre.
 ## 8. Les reçus
 
 Chaque reçu a un numéro comme **DLA001-C1-000042** : le code du magasin, le
-nom de la caisse et le compteur propre à la caisse. Les reçus
+nom de la caisse et le compteur propre à la caisse. Quand une caisse a changé
+d’appareil, des lettres suivent son nom (**DLA001-C1B-000001**) : aucun numéro ne sert
+deux fois. Les reçus
 imprimés sur l'imprimante Epson portent aussi un code-barres de ce numéro.
 
 ![Un reçu, avec son numéro, le nom du caissier, le total et la monnaie](/images/guide/pos/receipt.fr.png)
@@ -297,6 +316,9 @@ caisse), ou le nombre de ventes refusées.
 Chaque vente est d'abord enregistrée sur la caisse elle-même, puis envoyée
 automatiquement au retour d'internet, même après la fermeture du navigateur
 ou le redémarrage de l'ordinateur. Une vente n'est jamais comptée deux fois.
+
+**Après 3 jours** avec des ventes non envoyées, une ligne jaune vous demande de
+connecter la caisse à internet. Vous pouvez continuer à vendre.
 
 Cliquez sur le compteur dans la barre du haut pour ouvrir
 **Ventes non envoyées** :
@@ -334,12 +356,49 @@ au retour d'internet.
 
 ![Les premières informations du magasin. Le pied de reçu, le taux de TVA et la langue du reçu sont plus bas](/images/guide/pos/store-settings.fr.png)
 
-**Chaque caisse** : sur la caisse elle-même, **⋮ → Paramètres → Cette caisse**
+**Chaque caisse** (en test) : approuvez son appareil, sur l’appareil lui-même, avec
+internet
 
-1. Donnez-lui son propre **Nom de la caisse**, par exemple `C1`, `C2`. Ce nom
-   fait partie de chaque numéro de reçu : deux caisses ne doivent jamais avoir
-   le même nom.
-2. Cliquez sur **Enregistrer**.
+1. Connectez-vous comme gérant. La page **Utiliser cet appareil comme caisse**
+   s’ouvre ; sinon, **⋮ → Caisses → Utiliser cet appareil comme caisse**.
+2. Choisissez la **Caisse**, ou **Une nouvelle caisse…** et donnez-lui un nom court
+   comme `C2`. Ce nom fait partie de chaque numéro de reçu.
+3. Tapez le **Nom de cet appareil**, par exemple « Comptoir principal ».
+4. Cliquez sur **Approuver cet appareil**, puis déconnectez-vous. Les caissiers se
+   connectent comme d’habitude.
+
+Une caisse est un seul appareil, et un seul navigateur sur cet appareil. Un téléphone
+ou un autre ordinateur ne peut pas ouvrir la caisse, même avec le mot de passe d’un
+caissier.
+
+**Remplacer une caisse en panne**
+
+1. Sur le nouvel appareil, connectez-vous comme gérant et choisissez la même
+   **Caisse**.
+2. Cochez **Déplacer cette caisse**, nommez l’appareil et cliquez sur **Approuver cet
+   appareil**. Vendez.
+3. Les reçus continuent avec de nouvelles lettres (`C1`, puis `C1B`) et repartent
+   à 1. Prévenez votre comptable.
+4. Si l’ancien appareil marche encore, laissez-le allumé avec internet jusqu’à l’envoi
+   de ses dernières ventes. Elles arrivent une seule fois, à vérifier.
+
+**⋮ → Caisses** montre chaque caisse avec son appareil, qui l’a approuvé, son dernier
+contact et ce qu’il lui restait à envoyer.
+
+- **Bloquer** arrête un appareil, par exemple perdu. Sans internet, il ne le sait pas
+  encore ; il s’arrête dès qu’il est en ligne.
+- **Ventes tardives à vérifier** : ventes envoyées en retard par un appareil arrêté, ou
+  par quelqu’un qui ne peut plus vendre. Elles comptent déjà. Comparez chacune au reçu
+  ou à l’argent, ajoutez une note si besoin et cliquez sur **Accepter**.
+- **Contrôle des appareils** : dans un magasin qui avait déjà des caisses, il est
+  désactivé au départ, et toutes continuent de vendre. Approuvez l’appareil de chaque
+  caisse ; puis un administrateur ou le propriétaire clique sur **Activer le
+  contrôle**. Si une caisse est bloquée et qu’aucun gérant ne peut venir, ils peuvent
+  le désactiver.
+
+> **N’effacez pas les données du navigateur d’une caisse** et n’utilisez pas de fenêtre
+> privée : Zebron voit alors un nouvel appareil, à approuver de nouveau, et les ventes
+> non envoyées sont perdues.
 
 ## 11. Les produits (gérants)
 
@@ -419,7 +478,8 @@ statut.
 **Par caissier** et minute par minute. **Actualiser** et **Exporter** sont dans
 l’en-tête vert. Dans la ligne en dessous, choisissez le jour, filtrez par caisse ou par caissier, ou
 cochez **Seulement annulations, retraits et réimpressions**. Les ventes faites
-hors ligne apparaissent une fois envoyées par la caisse.
+hors ligne apparaissent une fois envoyées par la caisse. **Tardive, à vérifier** marque
+une vente à accepter dans **⋮ → Caisses**.
 
 Le jour et les heures sont ceux du magasin, même si vous regardez depuis un
 autre pays. C’est pareil dans **Mobile money** et **Clôturer la journée**.
@@ -440,6 +500,9 @@ connexion)
    **Rembourser**. Un reçu s'imprime.
 
 ![Un des deux produits est rapporté et remboursé en espèces](/images/guide/pos/refund.fr.png)
+
+Faites le remboursement sur une caisse, pas sur un autre appareil : l’argent sort du
+tiroir de cette caisse.
 
 La vente elle-même ne change pas, et la même marchandise ne peut pas être
 remboursée deux fois. Les remboursements en espèces baissent les espèces
@@ -541,8 +604,15 @@ La caisse le reçoit la prochaine fois qu'elle est en ligne, dans l'heure. Se
 déconnecter et se reconnecter l'applique tout de suite.
 
 **Deux caisses peuvent-elles avoir le même nom ?**
-Non. Chaque caisse doit avoir son propre nom, sinon les numéros de reçu se
-mélangeraient.
+Non. Chaque caisse a son propre nom et son propre appareil.
+
+**Un caissier peut-il vendre sur son téléphone ?**
+Non, sauf si un gérant approuve ce téléphone comme caisse.
+
+**L’appareil dit qu’il n’est pas une caisse, mais il l’était hier.**
+Les données de son navigateur ont été effacées, ou c’est un autre navigateur ou une
+fenêtre privée. Utilisez le navigateur habituel, ou demandez à un gérant d’approuver
+l’appareil de nouveau.
 
 **Un produit n'a pas de photo sur une caisse.**
 Cette caisse ne l'a pas encore téléchargée. Laissez-la en ligne quelques minutes. Si
@@ -569,7 +639,7 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 ## 18. Documents liés
 
 - ZEB-POS-SOP-001 Ouvrir un magasin pour la journée (prévu)
-- ZEB-POS-ERR-001 Catalogue des erreurs (prévu)
+- ZEB-POS-ERR-001 Catalogue des erreurs (interne, pour l’assistance)
 
 ## Historique des révisions
 
@@ -596,3 +666,4 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 | 1.13 | 2026-12-26 | Zebron owner | Approuvé 1.12 à 1.13 ("Approve both") |
 | 1.14 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Paramètres : nouvelles images avec les en-têtes colorés de Magasin et Cette caisse. Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-26 | Zebron owner | Approuvé 1.14 ("Approve it") |
+| 1.15 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §1, §3 à §5, §8 à §10, §13, §16 : appareils approuvés, **Peut utiliser la caisse**, remplacer une caisse, ventes tardives, rappel après 3 jours (en test). Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.40
+version: 1.41
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -726,6 +726,27 @@ No, they sell as before. 3. Does Zebron translate the names? No. 4. The product 
 linked to the catalogue: where is the picture changed? In **Assets and inventory →
 Stock**, once for all stores. 5. May a shop copy pictures from the internet? No, its own
 photos only.
+
+**Approved tills and Can use the till** (staging only)
+
+*Demonstrate:* in **Administration → Staff & Access Management**, show **Can use the
+till** on the cashier's line. On the till, as manager: **⋮ → Tills → Use this device as
+a till**, name the device, **Approve this device**. In a private window, which is
+another device for Zebron, sign in as the cashier: "This device is not a till yet"
+(when the check is on).
+
+*Exercise:* replace a till. In a second browser, sign in as manager, choose the same
+till, tick **Move this till** and approve. Sell one product: what does the receipt
+number start with? In the first browser, what does the till say? Then block the second
+device in **⋮ → Tills**, and put the first one back.
+
+*Check:* 1. A cashier installs the till on their phone. Can they sell? Not until a
+manager approves that phone. 2. Why do the receipts say C1B? The till moved to another
+device; new letters mean that no number is used twice. 3. The old till had 3 sales that
+were not sent. Are they lost? No: when it is online they arrive once, marked for review.
+4. A shop had tills before this change. Do they stop? No. The check is off until an
+administrator switches it on. 5. No manager can come and the till is not approved? An
+administrator or owner switches the check off from any device.
 
 **Read more:** POS manual §4 to §14. Articles: "Zebron POS: the till for your
 shop", "Zebron POS: closing the day (cash count and Z report)", "Zebron POS:
@@ -1481,3 +1502,4 @@ switch to the class lists (whole process)".
 | 1.38 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: search box of Zebron Stories (staging only). Owner approval needed |
 | 1.39 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: Zebron Kids step by step, with its search box (search on staging only). Owner approval needed |
 | 1.40 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: search box of Zebron Stories released. Owner approval needed |
+| 1.41 | 2026-12-27 | Zebron platform team (written with Claude) | Module 13: approved tills and **Can use the till** (staging only). Owner approval needed |
