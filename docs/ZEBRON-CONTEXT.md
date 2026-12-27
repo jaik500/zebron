@@ -366,7 +366,9 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 - **Zebron Kids (educational games):** free games for children at `/kids`
   (site language) and `/cm/jeux` (French first): Count the fruit and First
   letter (ages 4–7), Cameroon tour and Market sums in FCFA (8–12). Children's privacy rule: no
-  accounts, no typing, no server calls, no ads or trackers, the help
+  accounts, no typing in the games, no server calls (the search box of the
+  landing page filters in the browser; `HeaderSearchComponent`, shared with
+  Zebron Stories), no ads or trackers, the help
   assistant hidden on these pages (`isKidsRoute` in `app.ts`); the best
   score of each game stays in `localStorage` (`zebron.kids.progress`).
   Code `features/kids` (logic in `kids-games.ts`, tests

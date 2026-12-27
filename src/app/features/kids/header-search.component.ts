@@ -16,8 +16,8 @@ import { MatIconModule } from '@angular/material/icon';
       #openSearch
       type="button"
       (click)="start()"
-      class="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 text-white hover:bg-always-white/10 sm:hidden"
-      [class.hidden]="searching()"
+      class="ml-auto h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 text-white hover:bg-always-white/10 sm:hidden"
+      [class]="searching() ? 'hidden' : 'inline-flex'"
       [attr.aria-label]="label()"
       aria-expanded="false"
       [attr.data-testid]="testId() + '-open'"
