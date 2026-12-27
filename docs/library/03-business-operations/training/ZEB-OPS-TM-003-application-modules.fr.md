@@ -489,6 +489,8 @@ bien réagir à un signalement.
 7. **Quiz de la semaine** (staging seulement) : /community/quiz, un seul essai, badges
    dans **Mes points**. Les prix ne sont pas activés : ne les promettez pas.
 
+   ![Une question du quiz avec quatre choix ; le choix fait est en vert](/images/guide/quiz/play.fr.png)
+
 **Exercice (staging)**, à deux
 
 1. Publiez, commentez, connectez-vous et écrivez un message à votre binôme.

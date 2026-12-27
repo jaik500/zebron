@@ -459,6 +459,8 @@ correctly to a report.
 7. **Quiz of the Week** (staging only): /community/quiz, one try, badges on **My
    points**. Prizes are not switched on: do not promise them.
 
+   ![A quiz question with four choices; the chosen one is green](/images/guide/quiz/play.en.png)
+
 **Exercise (staging)**, in pairs
 
 1. Publish a post, comment, connect, and send a message to your partner.
