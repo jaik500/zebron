@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.12
+version: 0.13
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -84,7 +84,7 @@ The targets below are proposals for a four-week pilot. We have no earlier figure
 
 - **Country:** prizes are for people living in Cameroon. Others may play and see their points.
 - **What we ask for:** in the steps without prizes, only a nickname, the language, and "I am 15 or older". The date of birth and the Mobile Money number are asked only when prizes begin. An identity document is only looked at, by finalists on a video call; Zebron does not keep a copy.
-- **What others see:** the nickname, points and badges. Never the age, school, photo, real name or profile. Players write no messages to each other in the game.
+- **What others see:** the nickname, points and badges, and for winners the prize (section 17.5). Never the age, school, photo, real name or profile. Players write no messages to each other in the game.
 - **If a player aged 15 to 17 wins one of the top three prizes:** the same value in airtime, data or school costs, never cash. Whether a parent may receive it is decided before the first such prize.
 - **Personal data of minors:** recent summaries of Cameroon's Law No. 2024/017 say that everyone under 18 is a minor, with a parent's consent needed in some cases. That is one more reason to ask for almost nothing in steps 1 and 2.
 
@@ -401,7 +401,7 @@ One page, **Admin → Pick a Number**, for platform administrators only:
 | Tab | What it does |
 | --- | --- |
 | Questions | Search, write, import from a spreadsheet, check, withdraw; results of each question; how many are ready per level and subject |
-| Reports | Questions players reported: agree (withdraw and give extra games) or refuse with a reason |
+| Reports | Questions players reported: agree (withdraw and give extra games) or refuse with a reason. Reported nicknames: keep or replace |
 | Settings | Durations, section 12.1 |
 | Season | Dates, prizes, sponsor, rules version; open, pause, close. It refuses to open without enough questions or without a budget |
 | Players | Flags with the reason, history, exclude or readmit with a note |
@@ -597,7 +597,7 @@ Read in `src/app/shared/polls/`, `functions/src/polls.ts` and the `polls` part o
 | `pickWeekly/{weekId}` | The five question ids, opening and closing times, state, totals, prizes, draw record |
 | `pickWeekly/{weekId}/entries/{uid}` | Answers, time, score after closing, entry number. Creating it a second time is refused, which gives "one try" |
 
-The hidden numbers add `pickWeekly/{weekId}/numbers/{n}` (who picked it and when, created once, so two people cannot take the same number) and the fingerprint and locked list on the week's record. One function, `weeklyQuizAction` (`state`, `submit`, `pick`), and one job at closing time that marks the entries. The post itself is an ordinary post with a link card. Badges and streaks are kept in `pickPlayers`, together with those of the game. The page `/rewards/me` asks for them through one call (`state`), not from the database. Running cost for 1,000 people a week: a few cents a month (estimate, with the prices of section 15).
+The hidden numbers add `pickWeekly/{weekId}/numbers/{n}` (who picked it and when, created once, so two people cannot take the same number), and `pickNames/{name}` keeps nicknames unique. The winners' list is one small record per week, sent without any account id. The week's record also holds the fingerprint and the locked list. One function, `weeklyQuizAction` (`state`, `submit`, `pick`), and one job at closing time that marks the entries. The post itself is an ordinary post with a link card. Badges and streaks are kept in `pickPlayers`, together with those of the game. The page `/rewards/me` asks for them through one call (`state`), not from the database. Running cost for 1,000 people a week: a few cents a month (estimate, with the prices of section 15).
 
 **Questions:** 5 a week, so 20 for the four weeks and about 260 a year. They come from the same store as the game (section 9) and are used only once here; afterwards they become practice questions.
 
@@ -734,7 +734,7 @@ With choice A:
 2. **After the quiz,** the list of qualified people is locked, and its number is published: that is how many hidden numbers there are.
 3. **The winning numbers** are calculated from the secret code and the locked list. They are fixed before the first pick and cannot be changed.
 4. **Only the server knows them.** The Admin page does not show them before closing, and no reply to a browser contains them.
-5. **After closing,** the code, the winning numbers, all picks (by nickname) and the result of any draw are published. Anyone with some technical knowledge can repeat the calculation.
+5. **After closing,** the code, the winning numbers, which numbers were picked, the winners by nickname and the result of any draw are published. The nicknames of people who did not win are not shown. Anyone with some technical knowledge can repeat the calculation.
 6. **The record** keeps all of it, with the times. Nobody can change it in the Admin page.
 
 **What this does not prove:** that Zebron added no false entries. Two people check the list of qualified people before picking opens. And someone with full access to Zebron's servers could in theory work out the numbers early; that is one more reason why staff cannot take part.
@@ -743,7 +743,54 @@ With choice A:
 
 **How it looks matters.** Hidden winning numbers can remind parents and schools of a scratch card. So: only a right answer opens the page, nothing is ever paid to pick, no "almost!" messages, no spinning, coins or sounds.
 
-### 17.5 Unclear cases
+### 17.5 Showing who won
+
+**Decided by the owner, 27 December 2026:** the winners are shown in the game by **nickname, never by real name**, "so other payers know users actually win".
+
+```
+ WINNERS                      Quiz of 12 February
++------------------------------------------------+
+| Winning numbers: 3 · 11 · 17 · 28 · 36          |
+|                                                |
+| No. 3    Etoile237       500 points added      |
+| No. 11   Player 4821     500 points added      |
+| No. 17   MathsQueen      500 points added      |
+| ...                                            |
+| Your number: 22 · Not this time                |
+| [ Earlier weeks ]                              |
++------------------------------------------------+
+```
+
+(The names are invented.)
+
+**Proposed for the details** (told to the owner, not yet confirmed: decision 19)
+
+- The list appears when picking closes: nickname, number, prize and week. All winning numbers are shown then, so everyone can check their own.
+- Earlier weeks stay visible. We suggest that after 12 months the nicknames become "A player", while numbers and prizes stay.
+- Signed-in members see the list. Search engines do not.
+- **Before the pick,** the page says: "If you win, your nickname will be shown to other members." with a link to change it.
+- Someone who gives no nickname, or prefers not to be recognized, is shown as "Player" and a random four-digit number. It has nothing to do with the number they pick.
+- **Nicknames** are unique and checked for insults, phone numbers, email addresses and links. The page asks people not to use their own full name or another person's. No program can recognize every real name, so every nickname in the list has **Report**, and an administrator can replace it.
+- A nickname can be changed once a month. The list then shows the new one.
+
+**Should the list say "Paid"? No, we recommend leaving it out.**
+
+- Points can be saved up. A win of February may be redeemed in June, together with two others, or only in part. Nobody could say which win was paid.
+- For months a win would stand there without "Paid", and people would think that Zebron does not pay. That is the opposite of what the owner wants.
+- It would also show others when somebody received money.
+
+**Instead:** each win says **"500 points added"**, which is true at once. Above the list stands one total for everyone: "Redeemed by winners so far: 14,500 FCFA" (an example). It is shown once at least 5 different people have redeemed, so that it tells nothing about one person.
+
+**When something changes later**
+
+| Case | What the list shows |
+| --- | --- |
+| The account is deleted | "Former player" in place of the nickname. Number, prize and week stay |
+| The win is cancelled for cheating | The nickname disappears. The line says "Win cancelled", and where the prize went. The reason is told only to the player: the list accuses nobody in public |
+| The player has a complaint open | The line stays as it is until the decision |
+| A nickname was replaced after a report | The neutral name |
+
+### 17.6 Unclear cases
 
 | Case | Rule |
 | --- | --- |
@@ -759,13 +806,24 @@ With choice A:
 | Answers sent after closing | Not accepted; the server's clock decides |
 | Zebron was down during the 24 hours | The quiz stays open longer, and the post says so |
 
-### 17.6 Should it come first?
+### 17.7 Should it come first?
 
 **Yes.** It needs 20 questions instead of 200, no clock, no lives and no ranking, and it brings people to RondConnect. Its limit: it shows whether students like answering questions with us, not whether they like the number game. The pilot of the game still has to show that.
 
 ## 18. Decisions for the owner
 
-**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, all points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2); in the weekly quiz, everyone with five out of five picks a hidden number, and 5 numbers win (section 17.4), each with 500 prize points that can be redeemed, a separate balance at 1 point = 1 FCFA, saved as long as the member likes and redeemed in full or in part from 500 points; members can redeem before deleting their account, and points won by cheating are cancelled (section 17.3).
+**Already decided by the owner (27 December 2026)**
+
+- No lawyer at this stage (section 16.2).
+- Durations are settings that an administrator can change (section 12.1).
+- One page, `/rewards/me`, for badges, all points and redeeming. Only reward points can be redeemed, not quiz points or badges (section 6.1).
+- Badges qualify players for the big prizes, in principle (section 6.2).
+- In the weekly quiz, everyone with five out of five picks a hidden number, and 5 numbers win (section 17.4).
+- Each win is 500 prize points: a separate balance, 1 point = 1 FCFA, saved as long as the member likes and redeemed in full or in part from 500 points (section 17.3).
+- Members can redeem before deleting their account. Points won by cheating are cancelled (section 17.3).
+- Winners are shown in the game by nickname, never by real name (section 17.5).
+
+**Still to decide**
 
 | No. | Question | Recommendation |
 | --- | --- | --- |
@@ -787,6 +845,7 @@ With choice A:
 | 16 | Are prize points paid by hand, with airtime or data only for ages 15 to 17? | Yes (section 17.3) |
 | 17 | Do we agree on the details: a balance under 500 can be redeemed in full at deletion, points won honestly are still paid after cheating, and every cancellation is recorded with its reason? | Yes (section 17.3) |
 | 18 | What happens to a winning number that nobody picked: a draw among those who picked and did not win, the next quiz, or nobody? | The draw, right after closing (section 17.4) |
+| 19 | The winners' list: do we agree on the details, and that it says "500 points added" and one total for all, not "Paid"? | Yes (section 17.5) |
 
 ## 19. Phases
 
@@ -825,3 +884,4 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: members can redeem before deleting their account; prize points won by cheating are cancelled. Decision 17 now covers only the details |
 | 0.11 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: everyone with five out of five picks a hidden number online, and 5 of them win. Section 17.4 rewritten; it replaces the server's draw and its reserves. Winners no longer wait four weeks. Decision 4 changed, decision 18 added |
 | 0.12 | 2026-12-27 | Zebron platform team (written with Claude) | Decision 18 (still open): the recommendation for a winning number nobody picked is now a draw among those who picked and did not win |
+| 0.13 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: winners are shown in the game by nickname, never by real name (section 17.5; the later parts are renumbered). Recommendation: no "Paid" label. Decision 19 added |
