@@ -11,6 +11,8 @@ p { margin: 0 0 2.6mm; orphans: 2; widows: 2; }
 .about { font-size: 10.5pt; color: #475569; }
 article { break-before: page; }
 .place { margin: 1.5mm 0 7mm; font-style: italic; color: #0f766e; }
+.picture { margin: 0 0 6mm; }
+.picture img { display: block; width: 100%; border-radius: 3mm; }
 .break { text-align: center; margin: 4mm 0; color: #0f766e; break-after: avoid; }
 .talk { margin-top: 8mm; padding-top: 1mm; border-top: 1.5pt solid #0f766e; font-size: 11.5pt; }
 .talk ol { margin: 0; padding-left: 6mm; }

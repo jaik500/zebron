@@ -12,7 +12,11 @@ import { splitSentences } from '../../src/app/features/documents/reader-speech';
 import { storiesText } from '../../src/app/features/stories/stories.i18n';
 
 const LANGUAGES: StoryLanguage[] = ['en', 'fr'];
-const SOURCES = { en: 'content/stories/three-stories.en.html', fr: 'content/stories/trois-histoires.fr.html' };
+const SOURCES = {
+  en: ['content/stories/three-stories.en.html', 'content/stories/three-more-stories.en.html'],
+  fr: ['content/stories/trois-histoires.fr.html', 'content/stories/trois-autres-histoires.fr.html'],
+};
+const booklet = (language: StoryLanguage, number: number) => readFileSync(SOURCES[language][number - 1], 'utf8');
 const plain = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, '');
 
 describe('Zebron Stories', () => {
@@ -34,8 +38,8 @@ describe('Zebron Stories', () => {
   });
 
   it.each(LANGUAGES)('shows the booklet word for word (%s)', (language) => {
-    const source = plain(readFileSync(SOURCES[language], 'utf8'));
     for (const story of STORIES) {
+      const source = plain(booklet(language, story.booklet));
       const { title, place, body, talk } = STORIES_CONTENT[story.key][language];
       for (const paragraph of body.split(/<hr>|<\/p>/).map(plain).filter(Boolean)) expect(source).toContain(paragraph);
       for (const part of [title, place, talk]) expect(source).toContain(plain(part));
@@ -44,9 +48,11 @@ describe('Zebron Stories', () => {
   });
 
   it.each(LANGUAGES)('contains only simple HTML and no review wording (%s)', (language) => {
-    const text = readFileSync(SOURCES[language], 'utf8');
-    expect(text).not.toMatch(/for review|samples|pour être relues|exemples/i);
-    expect(text).toMatch(/artificial intelligence|intelligence artificielle/);
+    for (let number = 1; number <= BOOKLETS.length; number++) {
+      const text = booklet(language, number);
+      expect(text).not.toMatch(/for review|samples|draft|pour être relues|exemples|brouillon/i);
+      expect(text).toMatch(/artificial intelligence|intelligence artificielle/);
+    }
     for (const story of STORIES) {
       const { body, talk } = STORIES_CONTENT[story.key][language];
       const tags = [...(body + talk).matchAll(/<\/?([a-z0-9]+)([^>]*)>/g)];
@@ -67,9 +73,21 @@ describe('Zebron Stories', () => {
     }
   });
 
+  it('describes each drawing in both languages, and keeps it out of the text', () => {
+    expect(STORIES.filter((story) => STORIES_CONTENT[story.key].en.picture).map((story) => story.key)).toEqual(['calabash', 'stream', 'weaver']);
+    for (const story of STORIES) {
+      const { en, fr } = STORIES_CONTENT[story.key];
+      expect(en.picture?.src).toBe(fr.picture?.src);
+      if (!en.picture || !fr.picture) continue;
+      expect(existsSync(`public${en.picture.src}`)).toBe(true);
+      expect(en.picture.alt).not.toBe(fr.picture.alt);
+      for (const { picture } of [en, fr]) expect(picture!.alt.length).toBeGreaterThan(40);
+    }
+  });
+
   it('has a booklet and a teaser in each language', () => {
     for (const language of LANGUAGES) {
-      expect(existsSync(`public${BOOKLETS[language]}`)).toBe(true);
+      for (const files of BOOKLETS) expect(existsSync(`public${files[language]}`)).toBe(true);
       for (const story of STORIES) expect(storiesText(language).teasers[story.key]).toBeTruthy();
     }
   });
@@ -82,6 +100,10 @@ describe('Zebron Stories', () => {
       for (const query of ['parrot', 'perroquet', 'The Parrot Who Told Everyone', 'Le perroquet qui disait tout']) expect(find(query)).toEqual([parrot]);
       for (const query of ['thunder', 'tonnerre', 'How far is the thunder?', 'à quelle distance est le tonnerre ?']) expect(find(query)).toEqual([thunder]);
       for (const query of ['The seat by the window', 'fenetre']) expect(find(query)).toEqual([seat]);
+      const [calabash, stream, weaver] = STORIES.slice(3).map((story) => storyPath(story, language === 'fr' ? 'cm' : 'stories'));
+      for (const query of ['calabash', 'calebasse']) expect(find(query)).toEqual([calabash]);
+      for (const query of ['Ewane', 'missing stream', 'ruisseau']) expect(find(query)).toEqual([stream]);
+      for (const query of ['weaver', 'tisserand', 'spider']) expect(find(query)).toEqual([weaver]);
       expect(find('stories')).toHaveLength(STORIES.length);
       expect(find('tax calculator')).toEqual([]);
     }

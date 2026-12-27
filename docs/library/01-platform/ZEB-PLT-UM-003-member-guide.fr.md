@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.81
+version: 1.82
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -429,7 +429,7 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
 
 ### Histoires pour les enfants
 
-Trois histoires nouvelles du Cameroun pour les enfants de 7 à 12 ans environ, sur
+Six histoires nouvelles du Cameroun pour les enfants de 7 à 12 ans environ, sur
 **/cm/histoires** (ou **/stories**, dans la langue du site). Aucun compte n’est
 nécessaire.
 
@@ -440,8 +440,8 @@ nécessaire.
   manque quand l’appareil n’a pas de voix dans cette langue.
 - Chaque histoire se termine par des questions pour en parler. **Histoire
   suivante** ouvre la prochaine.
-- **Ouvrir le livret (PDF)** ouvre les trois histoires, à imprimer ou à garder
-  pour les lire sans connexion.
+- **Livret 1 (PDF)** et **Livret 2 (PDF)** contiennent trois histoires chacun,
+  à imprimer ou à garder pour les lire sans connexion.
 
 ![Les histoires sur un téléphone : le bouton de langue et la première histoire](/images/guide/stories/shelf.fr.png)
 
@@ -449,8 +449,8 @@ nécessaire.
 
 ![La fin d’une histoire : les questions, qui l’a écrite, et l’histoire suivante](/images/guide/stories/end-of-story.fr.png)
 
-Ce sont des histoires nouvelles, pas des contes traditionnels, écrites avec
-l’aide de l’intelligence artificielle.
+Ce sont des histoires nouvelles, pas des contes traditionnels. Les histoires et
+les dessins ont été faits avec l’aide de l’intelligence artificielle.
 
 ## 9. La communauté (RondConnect)
 
@@ -865,4 +865,5 @@ sinon ouvrez une demande sur `/support`.
 | 1.78 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : les histoires pour les enfants sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.79 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : la recherche trouve chaque histoire pour les enfants par son titre. Approbation du propriétaire nécessaire |
 | 1.80 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : écouter une histoire. Approbation du propriétaire nécessaire |
-| 1.81 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : nouvelle image des histoires, avec leur en-tête plus petit. Approbation du propriétaire nécessaire |
+| 1.81 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : trois autres histoires, avec des dessins, et un deuxième livret (staging seulement). Approbation du propriétaire nécessaire |
+| 1.82 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : nouvelle image des histoires, avec leur en-tête plus petit. Approbation du propriétaire nécessaire |
