@@ -3,7 +3,7 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.7
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -42,6 +42,7 @@ Rules: ZEB-GOV-STD-001 §11. Add platform errors here as they get IDs.
 | ZPLT-DOC-006 | 30 presentations converted in one day | Low |
 | ZPLT-DOC-007 | The conversion to PDF did not work | Medium |
 | ZPLT-INS-001 | The Management dashboard cannot load its numbers | Low |
+| ZPLT-ABT-001 to 021 | About us / About our school: what cannot be done, and why | Low |
 | ZPLT-QUZ-001 to 025 | Quiz of the Week: what a member cannot do, and why | Low |
 | ZPLT-QUZ-030 to 052 | Admin → Pick a Number: what an administrator cannot do, and why | Low |
 | ZPLT-EMP-001 | An employee document's file did not finish uploading | Low |
@@ -630,6 +631,41 @@ ZEB-PLT-UM-002 §15.
 
 ---
 
+## ZPLT-ABT-001 to 021: the page About us / About our school
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (dashboard card **About us** or **About our school**; EduCore) |
+| Severity | Low |
+| Where | /partner/org/{id}/about and /about/edit |
+| Since | 2026-12-27 (staging only) |
+
+| Error ID | Message shown | What to do |
+| --- | --- | --- |
+| ZPLT-ABT-001 | "You cannot change this page. Ask the owner or an administrator of your organization." | An owner or administrator names the person under **Who may edit this page** |
+| ZPLT-ABT-002 | "Someone else changed this section in the meantime. Copy your text, reload the page, and make your change again." | Copy the text, reload, make the change again |
+| ZPLT-ABT-003 | "This no longer exists. Reload the page." | Reload: someone deleted it, or an old page is open |
+| ZPLT-ABT-004 | "Something in this form is not valid. Reload the page and try again." | Reload: an old page is open |
+| ZPLT-ABT-005 | "This text is too long: {letters} letters, and at most {max} are allowed." | Shorten the text or divide it into two sections |
+| ZPLT-ABT-006 | "Write a name first." | Write a name in French or English |
+| ZPLT-ABT-007 | "A photo is missing. Add it again." | Add the photo again |
+| ZPLT-ABT-008 | "A section holds at most {max} photos." | Use a second section for more photos |
+| ZPLT-ABT-009 | "The team holds at most {max} people." | Take off people who left |
+| ZPLT-ABT-010 | "Every person needs a name." | Write the name of each person |
+| ZPLT-ABT-011 | "The page holds at most {max} tabs." | Delete an empty tab |
+| ZPLT-ABT-012 | "A tab holds at most {max} sections." | Use another tab |
+| ZPLT-ABT-013 | "The page holds at most {max} photos." | Remove photos no longer needed |
+| ZPLT-ABT-014 | "The page is too large to publish. Shorten its largest sections: {sections}." | Shorten the sections named in the message |
+| ZPLT-ABT-015 | "This tab still has sections. Move or delete them first." | Move or delete the sections of the tab |
+| ZPLT-ABT-016 | "The page needs at least one tab." | Add another tab first |
+| ZPLT-ABT-017 | "At most {max} people can be named." | Remove an editor who no longer writes |
+| ZPLT-ABT-018 | "Only people of your organization can be named." | Invite the person to the organization first |
+| ZPLT-ABT-019 | "The photo could not be saved. Use a JPEG, PNG or WebP picture of at most 1 MB." | Choose another picture; if it repeats, look at the function's log |
+| ZPLT-ABT-020 | "This organization is not active." | The organization is suspended: see Admin → Organizations |
+| ZPLT-ABT-021 | "This page is for the staff of the organization." | Correct for members who are not staff |
+
+---
+
 ## ZPLT-QUZ-001 to 052: the weekly quiz
 
 | Field | Value |
@@ -709,3 +745,4 @@ ZEB-PLT-UM-002 §15.
 | 0.5 | 2026-12-23 | Zebron platform team (written with Claude) | ZPLT-ACC-001 to 008 (application access by role) |
 | 0.6 | 2026-12-26 | Zebron platform team (written with Claude) | ZPLT-DOC-001 to 007 (PowerPoint files in My documents) |
 | 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | ZPLT-QUZ-001 to 052 (weekly quiz) |
+| 0.8 | 2026-12-27 | Zebron platform team (written with Claude) | ZPLT-ABT-001 to 021: the page About us / About our school (staging only) |

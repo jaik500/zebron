@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.32
+version: 1.33
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-05
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-27
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -136,6 +136,7 @@ your role:
 | Card | Who sees it |
 | --- | --- |
 | Application cards (Community, Test Center, Knowledge Center…) | Everyone. Staff and above see a **gear** (management); members an **arrow**. **Learn more** shows what the application is for |
+| **About us** or **About our school** | Staff and above (trial site only for now) |
 | **Administration** | Managers, administrators, owners |
 | **Employees** | Managers, administrators, owners |
 | **Mailbox** | Managers and above, and staff given a departmental mailbox |
@@ -160,6 +161,49 @@ The **Administration** page has a **Search this page** bar (on phones, the
 search icon at the top right). Type a section (*banners*, *audit*, *invite*,
 *color*, *contract*, *mail*), an application, or a person's name or email, and
 press Enter.
+
+### The page About us (About our school)
+
+> On Zebron's trial site only for now, not yet on zebron.org.
+
+Every organization has one page for its **mission, vision, motto, values, team
+and rules**. A school's page is called **About our school**, any other
+organization's **About us**. Open it from its card on the dashboard or from the
+**Workspace** button; a school also finds it in EduCore, in the row of tabs and
+under **Settings → School**. Staff and above read it. People outside, and
+members who are not staff, do not see it.
+
+**Write it (owners, administrators and the editors they name)**
+
+1. Open the page and press **Edit**. The first time, choose **For a school** or
+   **For another organization**: the tabs and sections are then ready.
+2. Press a section, for example **Mission**. Choose **Français** or **English**
+   at the top and write. With one language only, everybody sees that one.
+3. **Take a photo** (on a phone) or **Choose photos**. You can turn or cut a
+   photo and write what it shows. Add no photo in which a pupil can be
+   recognized, and no pupil's name.
+4. **Save as draft** keeps it for the editors. **Publish** shows it to staff.
+5. **Preview** shows the page as staff will see it. **Publish all** publishes
+   everything that waits.
+
+| To | Do this |
+| --- | --- |
+| Add your own tab or section | **Add a tab**, **Add a section**, and choose its kind: text, list of points, photos, people, anthem or poem |
+| Change the order, hide or delete | **⋮** beside the tab or section. This acts at once |
+| Keep a section to the editors | **⋮ → For the editors only** |
+| Bring back a deleted section | **Deleted sections → Bring back**, for 30 days |
+| Let the head write | Owner or administrator: **Who may edit this page → Name a person** |
+| See the rules of an earlier date | Open the rules section, **Published versions** |
+| Print the rules | On the page, open the tab and press **Print** |
+
+Empty sections do not show. Rules say **In force since** with their date; every
+published version is kept. Limits: 12 tabs, 20 sections in a tab, 20,000 letters
+in a section, 200 people, 20 photos in a section and 200 in all.
+
+> **If it doesn't work:** "Someone else changed this section in the meantime":
+> copy your text, reload the page, and make your change again. "You cannot
+> change this page": an owner or administrator names you as editor. A photo that
+> was not sent stays on the screen with **Try again**.
 
 ## 6. People and roles
 
@@ -689,3 +733,4 @@ reason on that page; contact Zebron.
 | 1.31 | 2026-12-26 | Zebron owner | Approved 1.26 to 1.31 ("Approve both") |
 | 1.32 | 2026-12-26 | Zebron platform team (written with Claude) | Prices page: the currency is chosen in the page's header, under ⋮ on phones. Owner approval needed |
 | 1.32 | 2026-12-26 | Zebron owner | Approved 1.32 ("Approve these too") |
+| 1.33 | 2026-12-27 | Zebron platform team (written with Claude) | §5: the page About us / About our school (staging only). Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-008
 title: "About pages for schools and organizations (plan)"
 application: Platform
 type: Architecture
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # About pages for schools and organizations (plan)
 
-**Status:** the owner accepted the seven decisions in section 10 on 27 December 2026. Nothing is built. Building starts after the report cards of EduCore (step 4).
+**Status:** the owner accepted the seven decisions in section 10 on 27 December 2026. **Phase 1 is built** and waits for its check on staging; it is not on zebron.org. What differs from the first plan is in section 14.
 
 ## 1. The goal
 
@@ -199,9 +199,26 @@ Each phase is tested on staging, documented with pictures in English and French,
 - A photo from the camera and one from the files, on a real Android phone; sideways photos stand upright; the place is gone from the file; a staff photo's address is refused to a visitor.
 - Text with HTML or a script is shown as plain text.
 
+## 14. As built (phase 1, 27 December 2026)
+
+| Subject | How it is |
+| --- | --- |
+| Code | Pages `src/app/features/about/`; function `aboutPageAction` (`functions/src/about-page.ts`, rules of the page in `about-page-core.ts`) |
+| Reading | Staff and above, and platform administrators, read `aboutViews/staff` in one read. A plain member with a role in an EduCore school reads the same page through the function. Other members (learners) see nothing |
+| Editing | Editors read drafts through the function, not through access rules: `aboutSections`, `aboutVersions` and `aboutViews/setup` (template, tabs, editors) have no rule at all |
+| Photos | The browser sends the small photo to the function, which writes it to Storage. Nobody writes there directly. Files no longer used are removed on the next save; a photo sent but never saved goes after a day |
+| What acts at once | Order, hiding, audience and deletion. Texts go from draft to published |
+| Agreement of people in photos | A notice in phase 1. The tick **The people in this photo agree** comes with the public page (phase 2), when it decides something |
+| Who sees a section | **All staff** or **editors only**. **Public** comes with phase 2 |
+| Two people at once | A section carries a revision number: the second save is refused, and the text stays on the screen |
+| Deleting an organization | No automatic deletion of a whole organization exists yet (ZEB-PLT-SEC-002): the page is deleted by hand with its other data |
+
+**Tests:** `tests/unit/about-page-core.test.ts`, `tests/unit/about-page-french.test.ts`, `tests/integration/about-page.test.ts`, `tests/firestore/about-page.rules.test.ts`, `tests/storage/about-photos.storage.rules.test.ts`.
+
 ## Revision history
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-27 | Zebron platform team (written with Claude) | First version, for the owner's decision |
 | 0.2 | 2026-12-27 | Zebron platform team (written with Claude) | The owner accepted the seven decisions |
+| 0.3 | 2026-12-27 | Zebron platform team (written with Claude) | Section 14: phase 1 as built |

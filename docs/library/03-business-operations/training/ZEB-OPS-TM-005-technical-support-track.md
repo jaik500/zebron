@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.21
+version: 1.22
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -393,6 +393,9 @@ contact to the Zebron owner.
 | I cannot change a mark (ZEDU-MRK-002) | The term is closed. The head opens it again, with a reason. Support never changes a mark |
 | A mark on a printed report card is wrong | The head opens the term again with a reason, the mark is corrected, the term closed, and the class published again: version 2. Support never changes a card |
 | There is no button **Publish** | The term is open, or nothing changed since the last version |
+| Where does the school write its mission and vision? | **About our school**, on the dashboard and in EduCore's tabs. Owner, administrators and the editors they name write it (staging only) |
+| Staff do not see what was written on About our school | It is a draft: the editor presses **Publish**. Or the section is hidden or for the editors only |
+| I cannot change About our school (ZPLT-ABT-001) | The owner or an administrator names the person under **Who may edit this page** |
 | Delete a pupil | Not possible from the screen. **Mark as left**, reason **Added by mistake** |
 | A teacher sees another class | Escalate as urgent (security), with the school and the class, without names of pupils |
 
@@ -914,3 +917,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.19 | 2026-12-26 | Zebron platform team (written with Claude) | EduCore: two questions about marks (staging only). Owner approval needed |
 | 1.20 | 2026-12-27 | Zebron platform team (written with Claude) | EduCore: two questions about report cards (staging only). Owner approval needed |
 | 1.21 | 2026-12-27 | Zebron platform team (written with Claude) | Questions about the Quiz of the Week (staging only). Owner approval needed |
+| 1.22 | 2026-12-27 | Zebron platform team (written with Claude) | Three questions about the page About our school (staging only). Owner approval needed |

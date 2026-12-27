@@ -762,6 +762,11 @@ production the web registry and the provisioning policy keep it switched off, `a
 to platform administrators, `educoreAction` refuses everyone else, and `stagingOnly` keeps its help
 articles out. Before the first real pupil: the lawyer's opinion on Law No. 2024/017, and export and
 deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001.
+**About us / About our school** (phase 1, on staging only): every organization's page for mission, vision, team and
+rules at `/partner/org/{org}/about` (`/edit` to write). Pages `src/app/features/about/`; one callable
+`aboutPageAction` makes every write. Staff read one document, `organizations/{org}/aboutViews/staff`; drafts
+(`aboutSections`), rule versions (`aboutVersions`) and tabs and editors (`aboutViews/setup`) have no access rule.
+Photos: Storage `organizations/{org}/about/staff/`. The public page is phase 2. Plan ZEB-PLT-ARC-008.
 **Zebron Assets & Inventory** (phases 1 and 2 on zebron.org since 23 Dec 2026,
 switched on per organization by Zebron; phase 1b since ZEB-PLT-RN-097; phase 3 since ZEB-PLT-RN-100; phase 4 since ZEB-PLT-RN-102; phase 5 since ZEB-PLT-RN-103), one paid application: light asset management
 with a configuration database (equipment, software, licences, services,

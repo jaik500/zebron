@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.89
+version: 1.90
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -156,6 +156,12 @@ la **flèche** d’une carte pour l’ouvrir.
 > **En cas de problème :** le compte connecté ne correspond pas : connectez-vous
 > avec l’adresse invitée (**Utiliser un autre compte**). Invitation plus
 > disponible : demandez-en une nouvelle. Déjà acceptée : vous êtes déjà membre.
+
+**À propos de votre organisation** (site d’essai seulement pour l’instant) : si
+vous faites partie du personnel, la carte **À propos de nous**, ou **À propos de
+notre école**, ouvre la mission, la vision, l’équipe et les règles de votre
+organisation. Choisissez un onglet en haut ; **Imprimer** imprime l’onglet
+ouvert. Les règles indiquent depuis quand elles sont en vigueur.
 
 ## 7. Emplois
 
@@ -926,3 +932,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.88 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la recherche des jeux éducatifs est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.88 | 2026-12-27 | Zebron owner | Approuvé 1.85 à 1.88 ("Approve 1.85 to 1.88") |
 | 1.89 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : Quiz de la semaine. Approbation du propriétaire nécessaire |
+| 1.90 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : lire la page À propos de nous / À propos de notre école (staging seulement). Approbation du propriétaire nécessaire |
