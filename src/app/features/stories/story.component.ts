@@ -66,6 +66,9 @@ import { StoryListenComponent } from './story-listen.component';
       </header>
 
       <article class="mx-auto max-w-2xl px-5 py-6 text-slate-900 sm:py-8">
+        @if (content().picture; as picture) {
+          <img [src]="picture.src" [alt]="picture.alt" width="800" height="480" class="mb-4 block h-auto w-full rounded-3xl" data-testid="story-picture" />
+        }
         <app-story-listen [root]="text" [storyKey]="story().key" [language]="language()" />
         <div #text class="zb-story" [innerHTML]="content().body" data-testid="story-text"></div>
         <section class="zb-story mt-6 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6" [innerHTML]="content().talk" data-testid="story-talk"></section>

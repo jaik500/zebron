@@ -76,16 +76,27 @@ import { storiesText } from './stories.i18n';
         <section class="mt-6 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6" aria-labelledby="stories-booklet">
           <h2 id="stories-booklet" class="text-lg font-black text-navy">{{ t().bookletTitle }}</h2>
           <p class="mt-1 max-w-3xl text-base leading-relaxed text-slate-700">{{ t().bookletText }}</p>
-          <a
-            [href]="booklet()"
-            target="_blank"
-            rel="noopener"
-            class="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:border-brand hover:text-brand"
-            data-testid="stories-booklet"
-          >
-            <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">picture_as_pdf</mat-icon>
-            {{ t().bookletLink }}
-          </a>
+          <ul class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2" role="list">
+            @for (booklet of booklets(); track booklet.href) {
+              <li class="flex">
+                <a
+                  [href]="booklet.href"
+                  target="_blank"
+                  rel="noopener"
+                  class="flex min-w-0 flex-1 items-start gap-2 rounded-xl border border-slate-300 px-4 py-3 text-slate-700 transition hover:border-brand hover:text-brand"
+                  data-testid="stories-booklet"
+                >
+                  <mat-icon aria-hidden="true" class="!h-5 !w-5 shrink-0 !text-[20px]">picture_as_pdf</mat-icon>
+                  <span class="min-w-0">
+                    <span class="block text-sm font-semibold">{{ booklet.label }}</span>
+                    @for (title of booklet.titles; track title) {
+                      <span class="mt-0.5 block text-sm leading-snug text-slate-600">{{ title }}</span>
+                    }
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
           <h2 class="mt-6 text-lg font-black text-navy">{{ t().parentsTitle }}</h2>
           <p class="mt-1 max-w-3xl text-base leading-relaxed text-slate-700">{{ t().parentsText }}</p>
           <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{{ t().about }}</p>
@@ -106,7 +117,13 @@ export class StoriesShelfComponent {
   protected readonly gamesPath = this.area === 'cm' ? '/cm/jeux' : '/kids';
   protected readonly language = computed(() => kidsLanguage(this.localization.language()));
   protected readonly t = computed(() => storiesText(this.language()));
-  protected readonly booklet = computed(() => BOOKLETS[this.language()]);
+  protected readonly booklets = computed(() =>
+    BOOKLETS.map((files, index) => ({
+      href: files[this.language()],
+      label: this.t().bookletLink.replace('{n}', String(index + 1)),
+      titles: STORIES.filter((story) => story.booklet === index + 1).map((story) => story.titles[this.language()]),
+    })),
+  );
   protected readonly stories = computed(() =>
     STORIES.map((story) => {
       const { title, place } = STORIES_CONTENT[story.key][this.language()];

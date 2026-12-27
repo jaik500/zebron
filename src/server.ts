@@ -198,9 +198,9 @@ app.use((_req, res, next) => {
 
 app.use(refuseBadAddress);
 
-// The booklets, like the pages, are not on this site until the stories are open.
+// The booklets and drawings, like the pages, are not on this site until the stories are open.
 app.use('/stories', (req, res, next) => {
-  if (!storiesOpen() && req.path.endsWith('.pdf')) res.status(404).type('text').send('Not found');
+  if (!storiesOpen() && /\.(pdf|svg)$/.test(req.path)) res.status(404).type('text').send('Not found');
   else next();
 });
 

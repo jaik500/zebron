@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.80
+version: 1.81
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -382,7 +382,7 @@ each, 100 documents, 500 MB in all).
 
 ### Stories for children
 
-Three new stories from Cameroon for children of about 7 to 12, at **/stories**
+Six new stories from Cameroon for children of about 7 to 12, at **/stories**
 (or **/cm/histoires**, French first). No account is needed.
 
 - Tap a story to read it. **Lire en français** / **Read in English** changes the
@@ -392,8 +392,8 @@ Three new stories from Cameroon for children of about 7 to 12, at **/stories**
   is missing when your device has no voice in that language.
 - Each story ends with questions to talk about. **Next story** opens the next
   one.
-- **Get the booklet (PDF)** opens the three stories to print, or to save and
-  read without a connection.
+- **Booklet 1 (PDF)** and **Booklet 2 (PDF)** hold three stories each, to
+  print, or to save and read without a connection.
 
 ![The shelf of stories on a phone: the language button and the first story](/images/guide/stories/shelf.en.png)
 
@@ -401,8 +401,8 @@ Three new stories from Cameroon for children of about 7 to 12, at **/stories**
 
 ![The end of a story: the questions, who wrote it, and the next story](/images/guide/stories/end-of-story.en.png)
 
-They are new stories, not traditional tales, written with the help of
-artificial intelligence.
+They are new stories, not traditional tales. The stories and the drawings were
+made with the help of artificial intelligence.
 
 ## 9. The community (RondConnect)
 
@@ -784,3 +784,4 @@ ticket at `/support`.
 | 1.78 | 2026-12-26 | Zebron platform team (written with Claude) | §8: stories for children released on zebron.org. Owner approval needed |
 | 1.79 | 2026-12-26 | Zebron platform team (written with Claude) | §4: the search finds each story for children by its title. Owner approval needed |
 | 1.80 | 2026-12-26 | Zebron platform team (written with Claude) | §8: listen to a story. Owner approval needed |
+| 1.81 | 2026-12-26 | Zebron platform team (written with Claude) | §8: three more stories, with drawings, and a second booklet (staging only). Owner approval needed |
