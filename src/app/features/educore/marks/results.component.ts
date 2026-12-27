@@ -30,7 +30,7 @@ import { MarksNavComponent } from './marks-nav.component';
           <select [ngModel]="termId()" (ngModelChange)="choose({ term: $event })" data-testid="results-term">@for (item of educore.year()?.terms ?? []; track item.id) { <option [value]="item.id">{{ educore.name(item) }}</option> }</select>
         </label>
       </div>
-      @if (error()) { <p class="error mt-3" role="alert" data-testid="results-error">{{ error() }}</p> }
+      @if (error()) { <p class="error !mt-3" role="alert" data-testid="results-error">{{ error() }}</p> }
       @if (loading()) {
         <div class="mt-3 h-40 animate-pulse rounded-2xl bg-slate-100" aria-hidden="true"></div>
       } @else if (!educore.classes().length) {
@@ -48,7 +48,7 @@ import { MarksNavComponent } from './marks-nav.component';
         @if (!closed() && found.missing) {
           <section class="card mt-3 p-3 sm:max-w-2xl sm:p-4" data-testid="results-missing">
             <h2 class="text-navy">{{ 'Marks still missing: {count}' | t: { count: found.missing } }}</h2>
-            <ul class="lines mt-1 text-sm">
+            <ul class="lines !mt-1 text-sm">
               @for (subject of found.subjects; track subject.id) {
                 @if (subject.missing) {
                   <li><a class="flex min-h-9 items-center justify-between gap-3 hover:text-brand" [routerLink]="[educore.base(), 'marks']" [queryParams]="{ class: classId(), term: termId(), subject: subject.id }"><span>{{ educore.name(subject) }}</span><span class="inline-flex items-center font-semibold">{{ subject.missing }}<mat-icon class="text-slate-400" aria-hidden="true">chevron_right</mat-icon></span></a></li>
@@ -57,7 +57,7 @@ import { MarksNavComponent } from './marks-nav.component';
             </ul>
           </section>
         }
-        <ul class="card lines mt-3 overflow-hidden" data-testid="results-list">
+        <ul class="card lines !mt-3 overflow-hidden" data-testid="results-list">
           @for (pupil of found.pupils; track pupil.id) {
             <li>
               <button type="button" class="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-slate-50 sm:px-4" (click)="open.set(open() === pupil.id ? '' : pupil.id)" [attr.aria-expanded]="open() === pupil.id" data-testid="results-row">
@@ -70,7 +70,7 @@ import { MarksNavComponent } from './marks-nav.component';
               </button>
               @if (open() === pupil.id) {
                 <table class="w-full border-t border-slate-200 bg-slate-50 text-sm" data-testid="results-subjects">
-                  <thead><tr class="text-xs text-slate-600"><th class="px-3 py-1.5 text-left font-semibold sm:px-4">{{ 'Subject' | t }}</th><th class="px-2 py-1.5 text-right font-semibold">{{ 'Coefficient' | t }}</th><th class="px-2 py-1.5 text-right font-semibold">{{ 'Average' | t }}</th><th class="px-3 py-1.5 text-right font-semibold sm:px-4">{{ 'Rank' | t }}</th></tr></thead>
+                  <thead><tr class="text-xs text-slate-600"><th class="px-3 py-1.5 text-left font-semibold sm:px-4">{{ 'School subject' | t }}</th><th class="px-2 py-1.5 text-right font-semibold">{{ 'Coefficient' | t }}</th><th class="px-2 py-1.5 text-right font-semibold">{{ 'Average' | t }}</th><th class="px-3 py-1.5 text-right font-semibold sm:px-4">{{ 'Rank' | t }}</th></tr></thead>
                   <tbody>
                     @for (item of pupil.subjects; track item.id; let index = $index) {
                       <tr class="border-t border-slate-200"><td class="px-3 py-1.5 sm:px-4">{{ educore.name(found.subjects[index]) }}</td><td class="px-2 py-1.5 text-right">{{ educore.mark(found.subjects[index].coefficient) }}</td><td class="px-2 py-1.5 text-right font-semibold">{{ show(item.average) }}</td><td class="px-3 py-1.5 text-right sm:px-4">{{ item.rank || '–' }}</td></tr>

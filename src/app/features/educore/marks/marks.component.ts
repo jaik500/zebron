@@ -28,11 +28,11 @@ import { MarksNavComponent } from './marks-nav.component';
         <label class="field">{{ 'Term' | t }}
           <select #terms (change)="choose('term', terms, termId())" data-testid="marks-term">@for (item of educore.year()?.terms ?? []; track item.id) { <option [value]="item.id" [selected]="item.id === termId()">{{ educore.name(item) }}</option> }</select>
         </label>
-        <label class="field col-span-2 sm:col-span-1">{{ 'Subject' | t }}
+        <label class="field col-span-2 sm:col-span-1">{{ 'School subject' | t }}
           <select #subjectList (change)="choose('subject', subjectList, subjectId())" data-testid="marks-subject">@for (item of subjects(); track item.id) { <option [value]="item.id" [selected]="item.id === subjectId()">{{ educore.name(item) }}</option> }</select>
         </label>
       </div>
-      @if (error()) { <p class="error mt-3" role="alert" data-testid="marks-error">{{ error() }}</p> }
+      @if (error()) { <p class="error !mt-3" role="alert" data-testid="marks-error">{{ error() }}</p> }
       @if (loading()) {
         <div class="mt-3 h-40 animate-pulse rounded-2xl bg-slate-100" aria-hidden="true"></div>
       } @else if (!educore.classes().length) {
@@ -42,13 +42,13 @@ import { MarksNavComponent } from './marks-nav.component';
       } @else if (shown()) {
         @if (closed()) { <p class="m-0 mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="marks-closed">{{ 'This term is closed for this class. The head can open it again.' | t }}</p> }
         @else { <p class="hint m-0 mt-3">{{ 'Marks out of {max}. Leave a mark empty when it is still missing; type 0 for a zero. Press Abs. when the pupil was absent with a good reason: it does not count.' | t: { max: max() } }}</p> }
-        <ul class="card lines mt-2 overflow-hidden" data-testid="marks-list">
+        <ul class="card lines !mt-2 overflow-hidden" data-testid="marks-list">
           @for (pupil of pupils(); track pupil.id; let row = $index) {
             <li class="grid gap-x-4 gap-y-1.5 px-3 py-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:px-4" data-testid="marks-row">
               <div class="flex items-baseline justify-between gap-3">
                 <span class="min-w-0 text-sm font-semibold text-navy" translate="no">{{ fullName(pupil) }}</span>
                 <span class="shrink-0 text-sm sm:w-28 sm:text-right" data-testid="marks-average">
-                  @if (average(pupil.id); as value) { <span class="text-xs text-slate-500">{{ 'Average' | t }}</span> <strong>{{ educore.average(value.average) }}</strong> }
+                  @if (average(pupil.id); as value) { <span class="mr-1.5 text-xs text-slate-500">{{ 'Average' | t }}</span> <strong>{{ educore.average(value.average) }}</strong> }
                 </span>
               </div>
               <div class="flex flex-wrap gap-2">
@@ -69,7 +69,7 @@ import { MarksNavComponent } from './marks-nav.component';
           } @empty { <li class="p-4 text-sm">{{ 'No pupil in this class yet.' | t }}</li> }
         </ul>
         @if (!closed() && pupils().length) {
-          <div class="sticky bottom-0 z-10 mt-3 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white px-3 py-2">
+          <div class="sticky bottom-[var(--zb-app-nav-offset,0px)] z-10 mt-3 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white py-2 pl-3 pr-20 transition-[bottom] duration-300 motion-reduce:transition-none">
             <button type="button" class="btn btn-main" (click)="save()" [disabled]="busy() || !changes().length || bad() > 0" data-testid="marks-save">{{ (busy() ? 'Saving…' : 'Save') | t }}</button>
             <p class="m-0 min-w-0 flex-1 text-sm" role="status" data-testid="marks-status">
               @if (bad()) { <span class="text-red-700">{{ 'A mark goes from 0 to {max}, with two decimals at most.' | t: { max: max() } }}</span> }
