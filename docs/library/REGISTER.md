@@ -187,6 +187,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-136 | 2026-12-26: the till's Settings headings | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-136-2026-12-26.md` |
 | ZEB-PLT-RN-137 | 2026-12-26: listen to stories, find them by title | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-137-2026-12-26.md` |
 | ZEB-PLT-RN-138 | 2026-12-26: three more stories, second booklet | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-138-2026-12-26.md` |
+| ZEB-PLT-RN-139 | 2026-12-26: compact stories header | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-139-2026-12-26.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
