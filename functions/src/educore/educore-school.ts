@@ -1,9 +1,9 @@
 /* eslint-disable max-len */
 /** Zebron EduCore: a school, its years, subjects, classes, marking scale and people. */
-import {FieldPath, FieldValue, getFirestore} from "firebase-admin/firestore";
+import {DocumentSnapshot, FieldPath, FieldValue, getFirestore} from "firebase-admin/firestore";
 import {OrganizationCaller} from "../organization-caller";
 import {
-  Data, EducoreError, LIMITS, Role, STARTING_SCALE, STARTING_SUBJECTS, checkClass, checkRoles, checkScale, checkSchool, checkSubject, checkTeaching, checkYear, mayGive,
+  Data, EducoreError, LIMITS, Role, STARTING_PARTS, STARTING_SCALE, STARTING_SUBJECTS, Scale, Teaching, checkClass, checkRoles, checkScale, checkSchool, checkSubject, checkTeaching, checkYear, markKeys, mayGive,
 } from "./educore-core";
 import {Context, Home, audit, gone, id, need, newId, rolesOf} from "./educore-store";
 
@@ -24,7 +24,7 @@ export async function createSchool(home: Home, caller: OrganizationCaller, data:
     const firstYear = ref.collection("years").doc();
     transaction.set(firstYear, {...year, updatedAt: now()});
     transaction.set(ref, {
-      ...school, scale: STARTING_SCALE, currentYearId: firstYear.id, nextNumber: 1, pupilCount: 0, memberUids: [],
+      ...school, scale: STARTING_SCALE, markParts: STARTING_PARTS, currentYearId: firstYear.id, nextNumber: 1, pupilCount: 0, memberUids: [],
       createdBy: caller.uid, createdAt: now(), updatedAt: now(),
     });
     STARTING_SUBJECTS.forEach((subject, index) => transaction.set(ref.collection("subjects").doc(`start-${index + 1}`), {...subject, active: true, updatedAt: now()}));
@@ -45,6 +45,11 @@ async function saveSchool(context: Context, data: Data): Promise<Data> {
 async function saveScale(context: Context, data: Data): Promise<Data> {
   need(context, "settings");
   const scale = checkScale(data.scale);
+  const max = (context.schoolData.scale as Scale).max;
+  if (scale.max !== max) {
+    const used = await context.school.collection("marks").where("yearId", "==", String(context.schoolData.currentYearId)).limit(1).get();
+    if (!used.empty) throw new EducoreError("ZEDU-SET-007", "Marks out of {max} were already entered this school year, so the highest mark stays.", "failed-precondition", {max});
+  }
   await context.school.update({scale, updatedAt: now()});
   await audit(context.home, context.caller, "updated", "scale", context.school.id, String(context.schoolData.name), `Marking scale changed (out of ${scale.max}, pass mark ${scale.pass})`, true);
   return {ok: true};
@@ -60,6 +65,12 @@ async function saveYear(context: Context, data: Data): Promise<Data> {
     if (data.yearId && !all.docs.some((item) => item.id === ref.id)) throw gone();
     if (!data.yearId && all.size >= LIMITS.years) throw limit(LIMITS.years);
     if (all.docs.some((item) => item.id !== ref.id && item.get("name") === year.name)) throw new EducoreError("ZEDU-SET-004", "There is already one with this name.", "already-exists");
+    const terms = new Set(year.terms.map((term) => term.id));
+    const removed = ((all.docs.find((item) => item.id === ref.id)?.get("terms") ?? []) as {id: string}[]).filter((term) => !terms.has(term.id));
+    for (const term of removed) {
+      const used = await transaction.get(context.school.collection("marks").where("termId", "==", term.id).limit(1));
+      if (!used.empty) throw new EducoreError("ZEDU-SET-006", "Marks were entered in a term you removed, so it stays.", "failed-precondition");
+    }
     transaction.set(ref, {...year, updatedAt: now()});
     if (!school.get("currentYearId")) transaction.update(context.school, {currentYearId: ref.id, updatedAt: now()});
   });
@@ -95,6 +106,9 @@ async function saveSubject(context: Context, data: Data): Promise<Data> {
   return {subjectId: ref.id};
 }
 
+/** The marks a teacher may read in the other classes. */
+const otherKeys = (teacher: DocumentSnapshot, classId: string): string[] => ((teacher.get("markKeys") ?? []) as string[]).filter((key) => !key.startsWith(`${classId}_`));
+
 async function saveClass(context: Context, data: Data): Promise<Data> {
   need(context, "settings");
   const classes = context.school.collection("classes");
@@ -114,13 +128,14 @@ async function saveClass(context: Context, data: Data): Promise<Data> {
     const teachers = before.exists ? (await transaction.get(context.school.collection("staff").where("classIds", "array-contains", ref.id))).docs : [];
     transaction.set(ref, {...values, yearId, pupilCount: before.get("pupilCount") ?? 0, updatedAt: now()});
     for (const teacher of teachers) {
-      const teaching = (teacher.get("teaching") as {classId: string; subjectIds: string[]}[]).flatMap((item) => {
+      const teaching = (teacher.get("teaching") as Teaching[]).flatMap((item) => {
         if (item.classId !== ref.id || !item.subjectIds.length) return [item];
         const left = item.subjectIds.filter((subject) => offered.includes(subject));
         // Nothing left to teach there: the link goes (an empty list would mean the whole class).
         return left.length ? [{...item, subjectIds: left}] : [];
       });
-      transaction.update(teacher.ref, {teaching, classIds: teaching.map((item) => item.classId), updatedAt: now()});
+      const here = markKeys(teaching.filter((item) => item.classId === ref.id), new Map([[ref.id, offered]]));
+      transaction.update(teacher.ref, {teaching, classIds: teaching.map((item) => item.classId), markKeys: [...otherKeys(teacher, ref.id), ...here], updatedAt: now()});
     }
     return values.name;
   });
@@ -140,7 +155,7 @@ async function deleteClass(context: Context, data: Data): Promise<Data> {
     transaction.delete(context.school.collection("classFees").doc(ref.id));
     for (const teacher of teachers.docs) {
       const teaching = (teacher.get("teaching") as {classId: string}[]).filter((item) => item.classId !== ref.id);
-      transaction.update(teacher.ref, {teaching, classIds: teaching.map((item) => item.classId), updatedAt: now()});
+      transaction.update(teacher.ref, {teaching, classIds: teaching.map((item) => item.classId), markKeys: otherKeys(teacher, ref.id), updatedAt: now()});
     }
     return String(found.get("name"));
   });
@@ -183,7 +198,7 @@ async function saveStaff(context: Context, data: Data): Promise<Data> {
     if (!before.exists && all.size >= LIMITS.staff) throw limit(LIMITS.staff);
     const offered = new Map(classes.docs.map((item) => [item.id, ((item.get("subjects") ?? []) as {subjectId: string}[]).map((subject) => subject.subjectId)]));
     const teaching = roles.includes("teacher") ? checkTeaching(data.teaching, offered) : [];
-    transaction.set(ref, {name, roles, teaching, classIds: teaching.map((item) => item.classId), updatedBy: context.caller.uid, updatedAt: now()});
+    transaction.set(ref, {name, roles, teaching, classIds: teaching.map((item) => item.classId), markKeys: markKeys(teaching, offered), updatedBy: context.caller.uid, updatedAt: now()});
     transaction.update(context.school, {memberUids: FieldValue.arrayUnion(uid)});
   });
   await audit(context.home, context.caller, "updated", "staff", uid, name, `Roles in ${context.schoolData.name}: ${roles.join(", ")}`, true);

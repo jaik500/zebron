@@ -3,7 +3,7 @@ id: ZEB-EDU-ERR-001
 title: "Zebron EduCore: Error catalogue"
 application: Zebron EduCore
 type: Error catalogue
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -38,6 +38,8 @@ number.
 | ZEDU-SET-003 | A limit is reached | Low |
 | ZEDU-SET-004 | The name is already used | Low |
 | ZEDU-SET-005 | The class was used | Low |
+| ZEDU-SET-006 | A removed term has marks | Low |
+| ZEDU-SET-007 | The highest mark cannot change now | Low |
 | ZEDU-PUP-001 | Something is wrong in the pupil form | Low |
 | ZEDU-PUP-002 | The number is used | Low |
 | ZEDU-PUP-003 | Already left | Low |
@@ -49,6 +51,13 @@ number.
 | ZEDU-FEE-003 | More than what is left | Low |
 | ZEDU-FEE-004 | Already cancelled | Low |
 | ZEDU-FEE-005 | The discount is too large | Low |
+| ZEDU-MRK-001 | Something is wrong in a mark, or a reason is missing | Low |
+| ZEDU-MRK-002 | The term is closed | Low |
+| ZEDU-MRK-003 | Marks are missing | Low |
+| ZEDU-MRK-004 | No marks at all | Low |
+| ZEDU-MRK-005 | A pupil is no longer in the class | Low |
+| ZEDU-MRK-006 | The term is not closed | Low |
+| ZEDU-MRK-007 | The kinds of marks changed | Low |
 
 ---
 
@@ -205,6 +214,42 @@ number.
 **Diagnostic steps (support):** None.
 
 **Resolution:** By design: the history of the pupils names it.
+
+## ZEDU-SET-006: A removed term has marks
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "Marks were entered in a term you removed, so it stays." |
+| Where | Settings, Years and terms |
+
+**Possible causes:** somebody removed a term in which a teacher already entered marks.
+
+**What the person can do:** Keep the term. Its name and dates can be changed.
+
+**Diagnostic steps (support):** None: the marks are the school's.
+
+**Resolution:** None needed.
+
+**Must never happen:** Marks that belong to no term.
+
+## ZEDU-SET-007: The highest mark cannot change now
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "Marks out of {max} were already entered this school year, so the highest mark stays." |
+| Where | Settings, Marking scale |
+
+**Possible causes:** marks exist in the current school year.
+
+**What the person can do:** Keep the highest mark until the next school year. The pass mark, letters and words can change.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** None needed.
+
+**Must never happen:** A mark of 15 that was out of 20 and is now out of 100.
 
 ## ZEDU-PUP-001: Something is wrong in the pupil form
 
@@ -396,9 +441,130 @@ number.
 
 **Must never happen:** A discount larger than the fees.
 
+## ZEDU-MRK-001: Something is wrong in a mark, or a reason is missing
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "A mark goes from 0 to {max}." · "There is no mark to save." · "Write why the term is opened again." |
+| Where | Marks; Averages and ranks |
+
+**Possible causes:** a mark is too high or is not a number; or no reason was written.
+
+**What the person can do:** Correct what the message names. 12,5 and 12.5 are both accepted.
+
+**Diagnostic steps (support):** None. Never enter or change a mark for a school.
+
+**Resolution:** None needed.
+
+**Must never happen:** A mark above the highest one.
+
+## ZEDU-MRK-002: The term is closed
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "This term is closed for this class. The head can open it again." |
+| Where | Marks; Averages and ranks |
+
+**Possible causes:** the head closed the term, perhaps while the page was open.
+
+**What the person can do:** Ask the head. They open the term again under **Marks → Averages and ranks**, with a reason.
+
+**Diagnostic steps (support):** Ask for the class and the term, no names. Never ask to open it for the school.
+
+**Resolution:** None needed.
+
+**Must never happen:** A mark that changes after closing.
+
+## ZEDU-MRK-003: Marks are missing
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "Marks still missing: {count}. Enter them, or say that they do not count." |
+| Where | Close the term |
+
+**Possible causes:** teachers have not finished.
+
+**What the person can do:** Enter them, or tick **Close although marks are missing**.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** None needed.
+
+**Must never happen:** A term closed with missing marks without the head saying so.
+
+## ZEDU-MRK-004: No marks at all
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "No mark was entered for this class in this term." |
+| Where | Close the term |
+
+**Possible causes:** the wrong class or term is chosen, or nobody entered marks.
+
+**What the person can do:** Check the class and the term.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** None needed.
+
+## ZEDU-MRK-005: A pupil is no longer in the class
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "A pupil is not in this class any more. Reload the page." |
+| Where | Marks |
+
+**Possible causes:** the secretary moved the pupil or marked them as left while the page was open.
+
+**What the person can do:** Note the marks not saved, reload the page and enter them again.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** None needed.
+
+**Must never happen:** Marks saved for a pupil of another class.
+
+## ZEDU-MRK-006: The term is not closed
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "This term is not closed for this class." |
+| Where | Open the term again |
+
+**Possible causes:** a colleague already opened it.
+
+**What the person can do:** Reload the page.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** None needed.
+
+## ZEDU-MRK-007: The kinds of marks changed
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "The kinds of marks were changed under Settings. Reload the page." |
+| Where | Marks |
+
+**Possible causes:** the head changed **Marks of a term** while the page was open.
+
+**What the person can do:** Note the marks not saved, reload the page and enter them again.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** None needed.
+
 ## Revision history
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First version, for step 1 |
 | 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | ZEDU-FEE-001 to 005 (fees) |
+| 0.3 | 2026-12-26 | Zebron platform team (written with Claude) | ZEDU-SET-006, 007 and ZEDU-MRK-001 to 007 (marks) |

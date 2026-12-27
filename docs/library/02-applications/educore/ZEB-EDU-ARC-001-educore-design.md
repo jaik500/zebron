@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-001
 title: "Zebron EduCore (design)"
 application: Zebron EduCore
 type: Architecture
-version: 0.5
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -70,7 +70,8 @@ it, because it would work again if the person came back.**
 | See birth date, sex, and the parent's name and telephone | ✔ | ✔ | ✔ | ✔ | – |
 | Add, change, import, move pupils, mark as left | ✔ | ✔ | ✔ | – | – |
 | Fee lists, payments, receipts, discounts (step 2, section 11) | ✔ | see | – | ✔ | – |
-| Marks (step 3) | ✔ | ✔ | – | – | their classes and subjects |
+| Enter marks (step 3, section 12) | ✔ | ✔ | – | – | their classes and subjects |
+| Averages and ranks; close a term and open it again | ✔ | ✔ | – | – | – |
 
 ## 3. Where the data lives
 
@@ -99,7 +100,7 @@ its school by its address, and exporting or deleting a school is one path.
 | `…/years/{year}` | `name`, `startsOn`, `endsOn`, `terms[]`: `id`, `en`, `fr`, `startsOn`, `endsOn` |
 | `…/subjects/{subject}` | `en`, `fr`, `coefficient` (usual value), `active` |
 | `…/classes/{class}` | `yearId`, `name`, `sortName`, `subjects[]`: `subjectId`, `coefficient`; `pupilCount` |
-| `…/staff/{uid}` | `name`, `roles[]`, `teaching[]`: `classId`, `subjectIds[]`; `classIds[]` (from `teaching`, for the rules) |
+| `…/staff/{uid}` | `name`, `roles[]`, `teaching[]`: `classId`, `subjectIds[]`; `classIds[]` and `markKeys[]` (from `teaching`, for the rules) |
 | `…/pupils/{pupil}` | `number`, `lastName`, `firstName`, `sortName`, `search[]`, `status` (`active`, `left`), `classId` (empty once left), `yearId`, `enrolments[]`: `yearId`, `classId`, `className`, `from`, `to`; `leftOn`, `leftReason` |
 | `…/pupilDetails/{pupil}` | `birthDate`, `sex`, `guardianName`, `guardianPhone`: apart, because a rule opens or closes a whole document and teachers do not need these |
 | `…/pupilNumbers/{number}` | `pupilId`. Keeps numbers unique; browsers cannot read it |
@@ -119,8 +120,7 @@ the organization names a pupil by school number, never by name.
 
 | Step | Will add |
 | --- | --- |
-| Marks | `marks/{year_term_class_subject}`: one document per class, subject and term, so a teacher writes one document and a class's averages need few reads |
-| Report cards | `reportCards/{id}`: a copy of names, coefficients, scale and marks, so that it never changes |
+| Report cards | `reportCards/{id}`, made from the results kept when a term is closed (`classResults`, section 12), so that it never changes |
 
 `enrolments` says which class a pupil was in at any date, so a term's results stay
 with the class of that term after a move.
@@ -161,6 +161,9 @@ In `firestore.rules` of the `zebron-pos` repository, under
 | `pupilDetails` | owner, head, registrar, bursar |
 | `staff` | owner, head; everyone their own |
 | `classFees`, `pupilAccounts`, `payments` | owner, head, bursar |
+| `marks` | owner, head; a teacher: where `key` (class and subject) is in their `markKeys` |
+| `classTerms` | owner, head; a teacher: their classes |
+| `classResults` | owner, head |
 | `pupilNumbers` | nobody |
 
 A teacher who loses a class loses its pupils at once: the rule reads the
@@ -179,7 +182,9 @@ school's initial, name and year, and tabs with a red line under the open one.
 | Import | `import` | owner, head, registrar |
 | Classes, by level in school order (the level is read from the name, not stored) | `classes`, `classes/{id}` | all roles |
 | Fees: who owes, payments of a day, fee lists, a pupil's fees, a receipt | `fees`, `fees/day`, `fees/lists`, `fees/pupil/{id}`, `fees/receipt/{id}` | owner, bursar; the head reads |
-| Settings: school, years and terms, subjects, marking scale, people | `settings` | owner, head |
+| Marks: a class in one subject and term | `marks` | owner, head; a teacher in their subjects |
+| Averages and ranks, closing a term | `marks/results` | owner, head |
+| Settings: school, years and terms, subjects, marking scale and marks of a term, people | `settings` | owner, head |
 
 French and English, from 375 px wide.
 
@@ -207,6 +212,7 @@ French and English, from 375 px wide.
 | Pupils in one class | 200 |
 | Lines in one import file | 1,000 |
 | Lines in one fee list; one amount | 12; 10,000,000 FCFA |
+| Kinds of marks in a term | 6 |
 
 Cost of the usual actions: opening EduCore 4 to 6 reads, a class list one read per
 pupil, adding a pupil 7 reads and 5 writes. Lists are read when opened,
@@ -217,8 +223,8 @@ never listened to.
 1. **Export and deletion of EduCore data** by the organization come with step
    5. Until then Zebron would have to do it by hand. It must exist before a real pupil.
 2. A pupil's record cannot be deleted from the screen, only marked as left.
-3. Changing the marking scale or a coefficient in the middle of a term will
-   change that term's averages until the term is closed (step 3).
+3. Changing the pass mark, a coefficient or the marks of a term changes the
+   averages of every open term. Closed terms keep theirs (section 12).
 4. EduCore pages do not follow the dark mode yet.
 5. No connection, no EduCore: the visits decide whether marks must work offline.
 
@@ -228,6 +234,7 @@ never listened to.
 | --- | --- |
 | `tests/rules/educore.rules.test.ts` (zebron-pos repository) | A teacher reads only their classes and pupils, and no contact details; another organization reads nothing; nobody writes |
 | `tests/integration/educore-action.test.ts` | Who may do what; numbers stay unique; import adds nothing twice; deletion of the other applications leaves the school |
+| `tests/unit/educore-marks.test.ts` | Averages and ranks against sums done by hand, for a Francophone and an Anglophone class; ties, rounding, absent, missing; the web and server copies are the same code |
 | `tests/unit/educore.test.ts` | Checks of each form and file; French for every message; the name in one place; not on production |
 
 **On staging, 26 December 2026** (Collège Démo Kolaba, invented pupils): the owner
@@ -297,6 +304,60 @@ Usual names of the parts (registration, instalments) are kept in both languages
 - FCFA only. No file to export. No opening balance for a school that starts in
   the middle of a year: record what was already paid as one payment.
 
+## 12. Marks (step 3)
+
+### 12.1 Data
+
+| Document | Fields |
+| --- | --- |
+| school | `markParts[]`: `id`, `en`, `fr`, `weight`: what a teacher enters in a term, 1 to 6 kinds. Starts with Tests 30 and Exam 70, as in the preview |
+| `…/marks/{class}_{term}_{subject}` | `yearId`, `classId`, `termId`, `subjectId`, `key` ("class_subject"), `marks`: by pupil, then by kind: a number or `"abs"`; who saved last |
+| `…/classTerms/{class}_{term}` | `closed`, when and by whom; when it was opened again, by whom and why |
+| `…/classResults/{class}_{term}` | Only while a term is closed: averages, ranks, names, coefficients, scale and kinds of marks of that day |
+
+### 12.2 Decisions
+
+| Question | Choice | Why |
+| --- | --- | --- |
+| Average of a subject | The kinds of marks by their weight, on two decimals | Tests and an exam, or sequences that count the same, with one setting |
+| General average | The rounded subject averages by their coefficient, on two decimals | A parent can check it with the numbers on the paper |
+| Rounding | Halves go up, counted in hundredths | 10.905 is 10.91, never 10.90 because of the computer |
+| Ranks | 1, 2, 2, 4 | Two equal averages share a rank |
+| An empty mark | Missing: the subject has no average yet and the pupil is "Not final" | A forgotten mark must not look like a zero |
+| A zero | Typed as 0 | |
+| Absent with a good reason (**Abs.**) | Does not count; if every mark is Abs., the subject does not count | Schools may do otherwise: to ask during the visits |
+| Where are the averages? | Nowhere while the term is open: worked out when read | Never out of date |
+| Closing | By class and term, by the owner or the head. Marks missing: only after saying that they do not count | |
+| After closing | No mark can change. The copy keeps the coefficients of the day | Report cards (step 4) are made from it |
+| A correction | The term is opened again with a reason, the copy goes, and closing makes a new one | The history says who and why |
+| Two people at once | Only changed marks are sent and merged. Closing and saving exclude each other in a transaction | |
+| Highest mark | Cannot change in a year that has marks (ZEDU-SET-007) | 15 would mean something else |
+
+The audit log names the class, the subject, and how many marks were entered or
+changed: never a pupil, a mark or the reason.
+
+The calculation is `educore-results.ts`, the same code on the server and in the web.
+
+Cost: opening the marks of a class costs one read per pupil and two; saving one read
+per changed pupil and five, and one write; the results one read per pupil and per subject;
+closed results two reads.
+
+### 12.3 After an update from step 2
+
+`markKeys` is written when a teacher's roles or a class's subjects are saved. A
+teacher linked before step 3 sees "Your role in this school does not allow this"
+under Marks until the head opens them under **Settings → People** and saves.
+
+### 12.4 Not done, and known limits
+
+- **Marks do not follow a pupil who changes class** in the middle of a term. The new
+  class starts without them; the head enters what should count.
+- Report cards, remarks and printing are step 4. The rules of real schools (absence,
+  ranking a pupil without some subjects, sequences) must be compared with a blank
+  Francophone and a blank Anglophone report card first.
+- No yearly average, no import of marks from a spreadsheet, no work without a connection.
+- A teacher does not see the averages of the other subjects or the ranks.
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -306,3 +367,4 @@ Usual names of the parts (registration, instalments) are kept in both languages
 | 0.3 | 2026-12-26 | Zebron platform team (written with Claude) | Section 11: fees, payments and receipts (step 2) |
 | 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | Fees: what was checked on staging; usual names in both languages |
 | 0.5 | 2026-12-26 | Zebron platform team (written with Claude) | Fees checked on staging as head and as teacher |
+| 0.6 | 2026-12-26 | Zebron platform team (written with Claude) | Section 12: marks, averages, ranks and closing a term (step 3) |

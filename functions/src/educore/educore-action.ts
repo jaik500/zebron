@@ -9,6 +9,8 @@
  *   saveClass, deleteClass, people, saveStaff, removeStaff     owner, head      (educore-school.ts)
  *   savePupil, movePupil, leavePupil, checkPupils, importPupils owner, head, registrar (educore-pupils.ts)
  *   saveFees, recordPayment, cancelPayment, saveDiscount       owner, bursar    (educore-fees.ts)
+ *   saveMarks                                                  owner, head, and teachers in their subjects (educore-marks.ts)
+ *   saveParts, closeTerm, reopenTerm                           owner, head      (educore-marks.ts)
  *
  * No email or SMS is ever sent.
  */
@@ -18,11 +20,12 @@ import {CallableRequest, HttpsError, onCall} from "firebase-functions/v2/https";
 import {ORGANIZATION_ROLE_RANK, loadOrganizationCaller} from "../organization-caller";
 import {Data, EducoreError, refuseRole} from "./educore-core";
 import {FEE_ACTIONS} from "./educore-fees";
+import {MARK_ACTIONS} from "./educore-marks";
 import {PUPIL_ACTIONS} from "./educore-pupils";
 import {SCHOOL_ACTIONS, createSchool} from "./educore-school";
 import {ID, educoreHome, gone, id, rolesOf} from "./educore-store";
 
-const ACTIONS = {...SCHOOL_ACTIONS, ...PUPIL_ACTIONS, ...FEE_ACTIONS};
+const ACTIONS = {...SCHOOL_ACTIONS, ...PUPIL_ACTIONS, ...FEE_ACTIONS, ...MARK_ACTIONS};
 
 export async function runEducoreAction(request: CallableRequest<unknown>): Promise<Data> {
   const data = (request.data ?? {}) as Data;
