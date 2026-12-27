@@ -947,6 +947,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                          gap-1
                          px-2
                          py-2"
+                  [class]="showQuiz ? fourOnPhones : ''"
                 >
 
                   <button
@@ -998,6 +999,27 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                     {{ 'Poll' | t }}
 
                   </button>
+
+
+                  <!-- A page, not a post: the Quiz of the Week. -->
+                  @if (showQuiz) {
+                    <a
+                      mat-button
+                      routerLink="/community/quiz"
+                      class="!text-brand
+                             hover:!bg-brand-soft"
+                      [attr.aria-label]="'Quiz of the Week' | t"
+                      data-testid="home-quiz"
+                    >
+
+                      <mat-icon>
+                        quiz
+                      </mat-icon>
+
+                      {{ 'Quiz' | t }}
+
+                    </a>
+                  }
 
                 </div>
 
@@ -1300,6 +1322,14 @@ export class CommunityHomeComponent
   /** This page is a community's page (/community/communities/:communityId). */
   protected readonly groupPage =
     !!this.communityScope.communityId();
+
+  /** Quiz beside Photo, Resource and Poll: on RondConnect's own home page only. */
+  protected readonly showQuiz =
+    !this.groupPage && !this.communityScope.isOrganizationCommunity();
+
+  /** Phones: smaller text and spaces, so that four fit on one line at 320 px, also in French. */
+  protected readonly fourOnPhones =
+    'max-sm:!gap-0 max-sm:justify-between max-sm:!px-1 max-sm:[&>.mat-mdc-button]:!min-w-0 max-sm:[&>.mat-mdc-button]:!px-1 max-sm:[&>.mat-mdc-button]:!text-[13px] max-sm:[&_.mat-icon]:!mr-1';
 
   protected readonly groupTab =
     signal<CommunityGroupTab>('posts');
