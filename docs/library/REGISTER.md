@@ -182,6 +182,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-131 | 2026-12-26: Mobile money, Close the day, Products and Find an item on the till | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-131-2026-12-26.md` |
 | ZEB-PLT-RN-132 | 2026-12-26: help articles and pictures of the till | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-132-2026-12-26.md` |
 | ZEB-PLT-RN-133 | 2026-12-26: school fees guides, switched off | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-133-2026-12-26.md` |
+| ZEB-PLT-RN-134 | 2026-12-26: stories for children | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-134-2026-12-26.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
