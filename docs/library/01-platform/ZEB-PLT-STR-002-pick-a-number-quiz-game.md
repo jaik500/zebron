@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.14
+version: 0.15
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -246,7 +246,7 @@ Speed never decides, because it would reward the faster network.
 | --- | --- |
 | Prizes | Yes. They do not depend on how many qualify |
 | Age | Yes, with a limit: players aged 15 to 17 can qualify, but receive airtime, data or school costs, never cash. The word "cash" must not be used to attract them |
-| Country | Members outside Cameroon earn badges but cannot qualify for prizes (section 3). The page must tell them |
+| Country | Members outside Cameroon play for badges only, so their badges should not qualify them for the live final (decision 22). The page must tell them |
 | Cheating | **Only partly.** The weekly quiz is open for 24 hours without a clock, so friends can share answers. A badge shows that someone takes part regularly, not that they know the answers alone. It makes a second account more work, but the live final remains the real test |
 | First season with airtime | Not needed there: the prizes are small. We show players whether they **would** have qualified, and learn if 3 is the right number |
 
@@ -725,14 +725,27 @@ Later, a Zebron accessory or a sponsor's gift can take the place of one of the f
 - **Someone who turns out later to be too young, or never completes the details,** leaves a number unpicked. It is treated like any other unpicked number (decision 18), so no prize is lost.
 - Where this plan says "qualified people", it means the people a number was made for.
 
-**Members outside Cameroon** (open: decision 21)
+**Members outside Cameroon**
 
-| Choice | Good | Less good |
+**Decided by the owner, 27 December 2026:** "Yes,outside cameroon, they play for badge only". They play the weekly quiz and earn badges and streaks. They do not pick a number and win no prize points.
+
+- No hidden number is made for them, so they do not change anyone's chance.
+- The quiz says it before the first question. After five out of five they see: "5 out of 5! You earned your badge. Prizes are for members in Cameroon."
+
+**How Zebron decides that someone is in Cameroon** (proposal, open: decision 21)
+
+| Step | What is checked | Why there |
 | --- | --- | --- |
-| **A. They play and earn badges, but do not pick** (recommended) | Clear; prizes can be paid by airtime or Mobile Money; only the rules of Cameroon and of the owner's country to check | Some will be disappointed, so it is said before the first question |
-| B. They pick too, and prizes are paid in another way | Open to all | Other ways to pay cost more than a prize of 500 FCFA is worth, and each country has its own rules on prizes |
+| When the quiz closes | The **country of the account** is Cameroon | The quantity of hidden numbers is fixed then, and most people have not given a phone number yet |
+| Before the pick | The player gives **their own Cameroon MTN or Orange number**, one account per number | As in the rewards campaign |
+| Before a payment | A person checks the number by hand | As in the rewards campaign |
 
-With choice A, both conditions count: Cameroon as the country of the account **and** a Cameroon number. Someone abroad who still has a Cameroon number does not pick; someone who moves to Cameroon changes the country of their account first.
+- **Both are needed.** The number alone comes too late for the count; the country alone can be chosen by anyone.
+- **Not the phone's location** and not the internet address: both can be wrong or changed, and the location is private information that we do not need.
+- Changing the country of the account after a quiz has closed has no effect on that quiz.
+- **What this does not catch:** someone abroad who kept a Cameroon number and leaves their account on Cameroon. For prizes of 500 FCFA we accept that. For the live final the country is asked on the video call.
+
+**Do their badges open the door to the big prizes?** (open: decision 22) Recommended: **no.** The live final is about cash, and "badge only" would no longer be true. They can play the number game, see their points and earn its badges; the ranking for the final passes over them. A game for everyone without a prize could come later.
 
 **The calendar: "a week or less" has a limit.** Everything must be finished before the next weekly quiz:
 
@@ -854,6 +867,7 @@ With choice A:
 - Members can redeem before deleting their account. Points won by cheating are cancelled (section 17.3).
 - Winners are shown in the game by nickname, never by real name (section 17.5).
 - Anyone can play the weekly quiz with an incomplete profile. Whoever qualifies gives the missing details before picking a number (section 17.4).
+- Members outside Cameroon play the weekly quiz for badges and streaks only: no pick, no prize points (section 17.4).
 
 **Still to decide**
 
@@ -879,7 +893,9 @@ With choice A:
 | 18 | What happens to a winning number that nobody picked: a draw among those who picked and did not win, the next quiz, or nobody? | The draw, right after closing (section 17.4) |
 | 19 | The winners' list: do we agree on the details, and that it says "500 points added" and one total for all, not "Paid"? | Yes (section 17.5) |
 | 20 | Do we agree on the details before a pick: nickname, date of birth, own MTN or Orange number, rules accepted; under 15 plays but does not pick? | Yes (section 17.4) |
-| 21 | Members outside Cameroon: do they pick? | No: they play and earn badges (section 17.4) |
+| 21 | How do we decide that someone is in Cameroon? | The country of the account, and their own checked Cameroon MTN or Orange number. Not the phone's location (section 17.4) |
+| 22 | Can the badges of members outside Cameroon qualify them for the live final? | No (section 17.4) |
+| 23 | From what age may someone have a Zebron account? Under this plan, children under 15 who have one can play the weekly quiz for badges, and the draft terms of use (ZEB-PLT-POL-001) leave the age blank | Settle it before the first quiz |
 
 ## 19. Phases
 
@@ -920,3 +936,4 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | 0.12 | 2026-12-27 | Zebron platform team (written with Claude) | Decision 18 (still open): the recommendation for a winning number nobody picked is now a draw among those who picked and did not win |
 | 0.13 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: winners are shown in the game by nickname, never by real name (section 17.5; the later parts are renumbered). Recommendation: no "Paid" label. Decision 19 added |
 | 0.14 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: the weekly quiz is open with an incomplete profile; the details are needed before the pick (section 17.4). Added: how many hidden numbers are made, and members outside Cameroon. Decisions 20 and 21 added |
+| 0.15 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: members outside Cameroon play for badges only. Decision 21 is now how Zebron decides that someone is in Cameroon; decisions 22 and 23 added |
