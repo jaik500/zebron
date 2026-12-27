@@ -442,7 +442,8 @@ a pas de publicité et rien n’est envoyé.
 - Touchez un jeu pour jouer : 10 questions, sans chronomètre.
 - **Puzzle** : choisissez 4, 9, 16 ou 25 pièces et une image. Glissez une pièce à sa
   place, ou touchez la pièce, puis sa place. **Voir l’image** aide. Sur un
-  téléphone, une nouvelle pièce arrive chaque fois qu’une pièce est placée.
+  téléphone, une nouvelle pièce arrive chaque fois qu’une pièce est placée. **La
+  carte du Cameroun** est un puzzle des 10 régions ; il dit la capitale de chacune.
 - Les étoiles gagnées
   restent sur cet appareil ; **Effacer mes étoiles**, en bas, les enlève.
 
@@ -451,6 +452,8 @@ a pas de publicité et rien n’est envoyé.
 ![Le mot mangue tapé dans la recherche : il reste un jeu](/images/guide/kids/search.fr.png)
 
 ![Un puzzle de 9 pièces sur un téléphone, avec des pièces en place](/images/guide/kids/puzzle.fr.png)
+
+![Le puzzle de la carte sur un téléphone, avec cinq régions en place](/images/guide/kids/map.fr.png)
 
 ### Histoires pour les enfants
 
@@ -940,4 +943,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.88 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la recherche des jeux éducatifs est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.88 | 2026-12-27 | Zebron owner | Approuvé 1.85 à 1.88 ("Approve 1.85 to 1.88") |
 | 1.89 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : Quiz de la semaine. Approbation du propriétaire nécessaire |
-| 1.90 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | Jeux éducatifs : le puzzle (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.90 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | Jeux éducatifs : le puzzle et la carte du Cameroun (en staging seulement). Approbation du propriétaire nécessaire |

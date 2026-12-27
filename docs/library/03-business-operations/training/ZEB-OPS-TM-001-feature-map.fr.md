@@ -47,7 +47,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Ressources et bootcamps | Annuaire de services, avec les numéros d’urgence de chaque pays | Tout le monde | /resources, /bootcamps, /cm/ressources | ✔ | 2 | UM-003 §11 |
 | Calculateur d'impôts et de salaire | Estime le salaire et l’impôt | Tout le monde | /tax-calculator | ✔ | 2 | Page Toutes les applications |
 | Zebron Kids | Jeux éducatifs, sans compte | Enfants | /kids, /cm/jeux | ✔ | 2 | Article « Zebron Kids » |
-| Zebron Kids : puzzle | Puzzles de 4 à 25 pièces, six images | Enfants | /kids/puzzle, /cm/jeux/puzzle | **S** | 2 | Articles « Zebron Kids » et « Training: help a child with the jigsaw puzzle » |
+| Zebron Kids : puzzle | Puzzles de 4 à 25 pièces, six images, et la carte des 10 régions du Cameroun | Enfants | /kids/puzzle, /cm/jeux/puzzle | **S** | 2 | Articles « Zebron Kids » et « Training: help a child with the jigsaw puzzle » |
 | Histoires Zebron | Six histoires à lire, à écouter ou à imprimer, sans compte | Enfants, parents, enseignants | /stories, /cm/histoires | ✔ | 2 | Article « Zebron Stories » |
 | Blog | Actualités et guides, avec commentaires | Tout le monde | /blog | ✔ | 2 | UM-003 §10 |
 | Avis de la page d’accueil | Les gens notent Zebron, l’équipe approuve | Personnes connectées | Page d’accueil | ✔ | 2 | UM-002 §10 |

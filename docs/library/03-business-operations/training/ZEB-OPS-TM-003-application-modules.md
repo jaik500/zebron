@@ -104,7 +104,11 @@ notifications and your WhatsApp number".
    my stars**. Nothing is sent, not even what is typed in the search.
    Jigsaw puzzle (**S**, staging only): open /kids/puzzle, do **The market** with
    4 pieces by dragging, then again by tapping a piece and its place; show
-   **Show the picture**, and on a phone the pieces that come one by one.
+   **Show the picture**, and on a phone the pieces that come one by one. Then do **The map of
+   Cameroon**: after each region Zebron tells its capital.
+
+   ![The map puzzle on a phone, with five regions in place](/images/guide/kids/map.en.png)
+
    Zebron Stories: open /stories, find a story with **Search the stories**
    (on a phone, the magnifier), read it, tap **Listen** (it needs a
    voice in that language on the device), change the

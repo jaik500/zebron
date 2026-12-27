@@ -393,7 +393,8 @@ FCFA and a jigsaw puzzle (on staging only for now). No account is needed, there 
 - Tap a game to play: 10 questions, no timer.
 - **Jigsaw puzzle**: choose 4, 9, 16 or 25 pieces and a picture. Drag a piece to its
   place, or tap the piece and then its place. **Show the picture** helps. On a
-  phone, a new piece comes each time one is placed.
+  phone, a new piece comes each time one is placed. **The map of Cameroon** is a
+  puzzle of the 10 regions; it tells the capital of each one.
 - The stars won stay on this device;
   **Clear my stars**, at the bottom, removes them.
 
@@ -402,6 +403,8 @@ FCFA and a jigsaw puzzle (on staging only for now). No account is needed, there 
 ![The word mango typed in the search: one game is left](/images/guide/kids/search.en.png)
 
 ![A puzzle of 9 pieces on a phone, with some pieces in place](/images/guide/kids/puzzle.en.png)
+
+![The map puzzle on a phone, with five regions in place](/images/guide/kids/map.en.png)
 
 ### Stories for children
 
@@ -854,4 +857,4 @@ ticket at `/support`.
 | 1.88 | 2026-12-27 | Zebron platform team (written with Claude) | §8: the search box of the learning games is on zebron.org. Owner approval needed |
 | 1.88 | 2026-12-27 | Zebron owner | Approved 1.85 to 1.88 ("Approve 1.85 to 1.88") |
 | 1.89 | 2026-12-27 | Zebron platform team (written with Claude) | §9: Quiz of the Week. Owner approval needed |
-| 1.90 | 2026-12-27 | Zebron platform team (written with Claude) | Learning games for children: the jigsaw puzzle (staging only). Owner approval needed |
+| 1.90 | 2026-12-27 | Zebron platform team (written with Claude) | Learning games for children: the jigsaw puzzle and the map of Cameroon (staging only). Owner approval needed |

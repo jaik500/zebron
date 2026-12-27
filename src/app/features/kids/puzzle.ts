@@ -2,9 +2,10 @@
  * The jigsaw puzzle of Zebron Kids: levels, pictures, the shape of the pieces
  * and where they lie. Pure logic, no Angular (tests/unit/kids-puzzle.test.ts).
  *
- * Everything is measured in picture units: a picture is 400 x 300. The page
- * turns units into percentages, so the puzzle fits any screen.
+ * Everything is measured in picture units: a picture is 400 x 300, the map of
+ * Cameroon 400 x MAP_HEIGHT. The page turns units into percentages, so the puzzle fits any screen.
  */
+import { MAP_REGIONS, MapRegion } from './cameroon-map';
 import { KidsAges, KidsLanguage, Random, shuffle } from './kids-games';
 
 export const PICTURE_WIDTH = 400;
@@ -97,6 +98,11 @@ export interface PuzzlePiece {
   path: string;
   /** Its turn when the loose pieces are laid out, mixed. */
   order: number;
+  /** How far from its place it still snaps. */
+  snapX: number;
+  snapY: number;
+  /** Map puzzle only. */
+  region?: MapRegion;
 }
 
 type Point = readonly [number, number];
@@ -164,8 +170,55 @@ export function makePieces(level: PuzzleLevel, random: Random = Math.random): Pu
       height,
       path,
       order,
+      snapX: width * 0.6,
+      snapY: height * 0.6,
     };
   });
+}
+
+/** The map puzzle: the 10 regions of Cameroon. */
+export const CAMEROON_MAP = {
+  fr: 'La carte du Cameroun',
+  en: 'The map of Cameroon',
+  score: 9,
+  wideTray: { cols: 4, rows: 3, rowHeight: 140, scale: 1 },
+  phoneTray: { cols: 4, rows: 1, rowHeight: 122, scale: 1 },
+} as const;
+
+export function regionName(region: MapRegion, language: KidsLanguage): string {
+  return language === 'fr' ? region.fr : region.en;
+}
+
+/** The regions as pieces, mixed. */
+export function makeMapPieces(random: Random = Math.random): PuzzlePiece[] {
+  const turns = shuffle(MAP_REGIONS.map((_, i) => i), random);
+  return MAP_REGIONS.map((region, id) => {
+    const points = region.points.split(',').map((point) => point.split(' ').map(Number));
+    const xs = points.map((point) => point[0]);
+    const ys = points.map((point) => point[1]);
+    const x = Math.min(...xs);
+    const y = Math.min(...ys);
+    return {
+      id,
+      row: 0,
+      col: id,
+      x,
+      y,
+      width: Math.max(...xs) - x,
+      height: Math.max(...ys) - y,
+      path: `M${region.points}Z`,
+      order: turns[id],
+      snapX: 22,
+      snapY: 22,
+      region,
+    };
+  });
+}
+
+/** How large a loose piece is drawn: regions differ in size, so each one fits its spot (with room for its name). */
+export function looseScale(piece: PuzzlePiece, tray: PuzzleTray): number {
+  if (!piece.region) return tray.scale;
+  return Math.min(1, (PICTURE_WIDTH / tray.cols - 14) / piece.width, (tray.rowHeight - 34) / piece.height);
 }
 
 /** The pieces on the tray, by spot (null: an empty spot); the ones that do not fit wait. */
@@ -193,8 +246,8 @@ export function spotCenter(spot: number, tray: PuzzleTray): { x: number; y: numb
 /** Close enough to snap: the middle of the piece is over its own place, or just beside it. */
 export function isNear(piece: PuzzlePiece, centerX: number, centerY: number): boolean {
   return (
-    Math.abs(centerX - (piece.x + piece.width / 2)) <= piece.width * 0.6 &&
-    Math.abs(centerY - (piece.y + piece.height / 2)) <= piece.height * 0.6
+    Math.abs(centerX - (piece.x + piece.width / 2)) <= piece.snapX &&
+    Math.abs(centerY - (piece.y + piece.height / 2)) <= piece.snapY
   );
 }
 

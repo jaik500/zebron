@@ -112,7 +112,7 @@ taken from any existing game.
 | 4 | **Au marché / Market sums**: add up market prices in FCFA (plantains, tomatoes, bread, beignets…), then work out the change from a 500 coin or a 1 000, 2 000 or 5 000 note. Questions 1–4: two items; 5–7: two items and change; 8–10: three items and change. Prices are multiples of 25 FCFA, shown in the site's FCFA format (`formatMoney`). | 8–12 | Arithmetic | **Built** |
 | 5 | **Mots jumeaux / Word twins**: match a French word to its English twin (pairs of cards). | 8–12 | Vocabulary | Idea |
 | 6 | **Les formes / Shapes**: find the circle, triangle, square in a simple picture. | 4–7 | Shapes, words | Idea |
-| 7 | **La carte / The map**: tap the region on a drawn map of Cameroon (and of the 50 US states). | 8–12 | Geography | Idea |
+| 7 | **La carte / The map**: tap the region on a drawn map of Cameroon (and of the 50 US states). | 8–12 | Geography | Cameroon built as a map puzzle (11, §12); US states: idea |
 | 8 | **Petit à grand / Small to big**: put 3–5 numbers or animals in order. | 4–7 | Numbers | Idea |
 | 9 | **Les tables / Times tables**: a calm practice of one table at a time, with stars. | 8–12 | Arithmetic | Idea |
 | 11 | **Puzzle / Jigsaw puzzle**: 4, 9, 16 or 25 interlocking pieces; six drawings by category (Cameroon, nature, school and sport). See §12. | 4–12 | Shapes, observation | **Built, staging only** |
@@ -166,7 +166,7 @@ Nothing below is built unless it says so.
 | --- | --- |
 | Levels Easy, Medium, Hard, Expert | **Built**: 4, 9, 16 and 25 pieces, all open |
 | Categories | **Built** with six pictures: Cameroon, nature, school and sport. African culture, technology and landmarks need more drawings |
-| Map of Cameroon: put the 10 regions back | Asked by the owner. Needs an accurate map Zebron may use. Candidate: geoBoundaries, Cameroon ADM1 (Creative Commons Attribution 3.0, from a Wikimedia map: credit needed) |
+| Map of Cameroon: put the 10 regions back | **Built, staging only**, with the capital of each region. Map: geoBoundaries (Cameroon ADM1), after NordNordWest and Ji-Elle on Wikimedia Commons, Creative Commons Attribution 3.0: the credit under the puzzle must stay |
 | Statue of Rond-Point Deïdo (La Nouvelle Liberté) | Asked by the owner. A modern artist's work (Joseph-Francis Sumégné, 1996). As reported by Wikimedia, section 32 of Law No. 2000/011 allows pictures of works in public places by photo or film, and not for profit without the author: ask the artist or doual'art before drawing it |
 | Puzzle of the day, badges | Suggested next: the same picture for everyone by date, kept on the device |
 | Clock | Only as a choice, for ages 8 to 12 (rule: no time limits, §8) |

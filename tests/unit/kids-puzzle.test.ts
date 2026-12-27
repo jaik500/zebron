@@ -3,7 +3,10 @@ import { describe, expect, it } from 'vitest';
 
 import { gameBySlug, gamePath, starsFor } from '../../src/app/features/kids/kids-games';
 import { kidsText } from '../../src/app/features/kids/kids-games.i18n';
+import { MAP_HEIGHT, MAP_REGIONS } from '../../src/app/features/kids/cameroon-map';
+import { CAMEROON_REGIONS } from '../../src/app/features/kids/kids-games';
 import {
+  CAMEROON_MAP,
   PICTURE_HEIGHT,
   PICTURE_WIDTH,
   PUZZLE_CATEGORIES,
@@ -12,6 +15,8 @@ import {
   PuzzlePiece,
   dealTray,
   isNear,
+  looseScale,
+  makeMapPieces,
   makePieces,
   nextPicture,
   pictureName,
@@ -129,6 +134,53 @@ describe('Kids jigsaw puzzle', () => {
       expect(pictureName(picture, 'fr')).not.toBe(pictureName(picture, 'en'));
     }
     for (const category of PUZZLE_CATEGORIES) expect(PUZZLE_PICTURES.some((p) => p.category === category)).toBe(true);
+  });
+
+  describe('map of Cameroon', () => {
+    const pieces = makeMapPieces(seeded(4));
+    const middle = (p: PuzzlePiece) => [p.x + p.width / 2, p.y + p.height / 2] as const;
+    const placeOf = (fr: string) => pieces.find((p) => p.region!.fr === fr)!;
+
+    it('has the 10 regions, with the names and capitals of the Cameroon tour', () => {
+      const plain = (list: readonly { fr: string; en: string; capital: string }[]) => list.map((r) => [r.fr, r.en, r.capital].join('/')).sort();
+      expect(plain(MAP_REGIONS)).toEqual(plain(CAMEROON_REGIONS));
+      expect(pieces.map((p) => p.order).sort((a, b) => a - b)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    });
+
+    it('puts them where they are: north at the top, the coast on the left', () => {
+      const y = (fr: string) => middle(placeOf(fr))[1];
+      const x = (fr: string) => middle(placeOf(fr))[0];
+      expect(['Extrême-Nord', 'Nord', 'Adamaoua', 'Centre', 'Sud'].map(y)).toEqual(['Extrême-Nord', 'Nord', 'Adamaoua', 'Centre', 'Sud'].map(y).sort((a, b) => a - b));
+      expect(['Sud-Ouest', 'Littoral', 'Centre', 'Est'].map(x)).toEqual(['Sud-Ouest', 'Littoral', 'Centre', 'Est'].map(x).sort((a, b) => a - b));
+      expect(y('Nord-Ouest')).toBeLessThan(y('Ouest'));
+    });
+
+    it('stays on the board, and neighbours share their border', () => {
+      const pointsOf = (fr: string) => new Set(placeOf(fr).region!.points.split(','));
+      for (const p of pieces) {
+        expect(p.x).toBeGreaterThanOrEqual(0);
+        expect(p.x + p.width).toBeLessThanOrEqual(PICTURE_WIDTH);
+        expect(p.y).toBeGreaterThanOrEqual(0);
+        expect(p.y + p.height).toBeLessThanOrEqual(MAP_HEIGHT);
+      }
+      for (const [a, b] of [['Extrême-Nord', 'Nord'], ['Nord', 'Adamaoua'], ['Adamaoua', 'Est'], ['Adamaoua', 'Centre'], ['Centre', 'Est'], ['Centre', 'Sud'], ['Est', 'Sud'], ['Centre', 'Littoral'], ['Littoral', 'Sud-Ouest'], ['Littoral', 'Ouest'], ['Ouest', 'Nord-Ouest'], ['Ouest', 'Sud-Ouest'], ['Nord-Ouest', 'Sud-Ouest']]) {
+        expect([...pointsOf(a)].filter((point) => pointsOf(b).has(point)).length, `${a} and ${b}`).toBeGreaterThanOrEqual(2);
+      }
+    });
+
+    it('snaps a region at its own place only, and fits every one in the tray', () => {
+      for (const piece of pieces) {
+        expect(isNear(piece, ...middle(piece))).toBe(true);
+        for (const other of pieces) if (other !== piece) expect(isNear(piece, ...middle(other)), `${piece.region!.fr} at ${other.region!.fr}`).toBe(false);
+        for (const tray of [CAMEROON_MAP.wideTray, CAMEROON_MAP.phoneTray]) {
+          const scale = looseScale(piece, tray);
+          expect(scale).toBeLessThanOrEqual(1);
+          expect(piece.width * scale).toBeLessThan(PICTURE_WIDTH / tray.cols);
+          expect(piece.height * scale).toBeLessThan(tray.rowHeight);
+        }
+      }
+      expect(starsFor(CAMEROON_MAP.score)).toBe(3);
+    });
   });
 
   it('goes from picture to picture and back to the first', () => {
