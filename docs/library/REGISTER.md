@@ -191,6 +191,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-139 | 2026-12-26: compact stories header | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-139-2026-12-26.md` |
 | ZEB-PLT-RN-140 | 2026-12-27: search on the stories page, false offline message | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-140-2026-12-27.md` |
 | ZEB-PLT-RN-141 | 2026-12-27: compact Kids games page with a search box | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-141-2026-12-27.md` |
+| ZEB-PLT-RN-142 | 2026-12-27: Zebron's own, smaller icon file | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-142-2026-12-27.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
