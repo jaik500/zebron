@@ -24,7 +24,7 @@ export interface GuideArticle {
   stagingOnly?: true;
 }
 
-export const GUIDE_EDITION = 480;
+export const GUIDE_EDITION = 481;
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
@@ -3155,6 +3155,17 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     audience: ["admin"],
     tags: ["training","process","owner","export","delete","data","leave","inventory"],
     content: "**Who it is for:** owners, and the administrators who help them. **Time:** 10 minutes.\n\n**At the end you can** take a full copy of your inventory, ask Zebron to delete it, and change your mind in time.\n\n# What you need\n\n- The Owner role to delete. An administrator can export.\n- A computer with room for the file, and a safe place to keep it.\n\n# The process\n\n| Step | Who | Where | What others then see | Complete when |\n| --- | --- | --- | --- | --- |\n| 1. Finish what is open: counts, deliveries, equipment to take back | Manager | **Assets and inventory** | Nothing special | Nothing is left to do |\n| 2. Export | Owner or administrator | **Administration → Your data → Export inventory data** | A line in the audit log | The zip opens on your computer |\n| 3. Check the copy | The same person | The CSV files | Nothing | Your equipment is in `cis.csv` |\n| 4. Ask for the deletion | Owner | **Delete the inventory data…**, type the name, **Delete in 30 days** | Assets & Inventory is switched off for everyone | The card shows a date |\n| 5. Wait 30 days, or cancel | Owner | **Cancel the deletion** | The application is back | The card says the data was deleted, with the date |\n\n![The card Your data: Export inventory data, and the date of a deletion that can still be cancelled](/images/guide/organizations/your-data-inventory.en.png)\n\n# Practice (nothing is deleted)\n\n1. Do step 2 and open the zip. Read the README.\n2. Open `cis.csv` in a spreadsheet and find one item you know.\n3. Press **Delete the inventory data…**, look at what is asked, then press **Cancel**. Do not type the name.\n\n# Common mistakes\n\n- **Deleting before exporting.** The export still works during the 30 days, not after.\n- **Looking for sales in the file.** They are in **Export POS data**.\n- **Sending the zip by email.** It names people. Keep it where only a few can open it.\n- **Asking for the deletion to free space or start again.** Everyone loses the application at once. Ask support first.\n\n# Check yourself\n\n- Can an administrator delete the data? No, only an owner.\n- We use the till too. Does it stop? No. Its products, prices and stock stay.\n- When can I still change my mind? Until the date on the card.\n- Can Zebron bring it back later? No.\n\nMore: the article **Export or delete your inventory data**."
+  },
+  {
+    slug: "educore-preview",
+    title: "EduCore on zebron.org: a preview for platform administrators",
+    summary: "How a Zebron platform administrator switches on and tries the school application EduCore on zebron.org, who can see it, and why only invented pupils may be entered.",
+    applicationKey: "platform",
+    contentType: "how-to",
+    category: "Platform Administration",
+    audience: ["support"],
+    tags: ["educore","school","preview","administrators","evaluate","demo","pupils"],
+    content: "# What it is\n\n**Zebron EduCore** is Zebron's school application: schools, classes, pupils, fees with receipts, and marks with averages and ranks. It is **not offered to customers yet**. On zebron.org only Zebron's **platform administrators** can see and open it, to evaluate it. Report cards are not built yet.\n\nEvery page shows this note: \"Preview for Zebron administrators only. Customers cannot see or use it. Enter invented pupils only, never a real one.\"\n\n> Never enter a real pupil, parent, phone number or photo. The lawyer's opinion on the protection of children's data comes first.\n\n# Switch it on\n\n1. Open an organization that **you own**.\n2. Open **Contract & Billing → Applications**, find **Zebron EduCore** and send the request.\n3. Open **Admin → Partner Requests** and approve the request.\n4. Open the organization's dashboard. The card **Zebron EduCore** is there.\n5. Press it, give the school an invented name, and press **Open the school**.\n\n# Who sees it\n\n| Person | What they see |\n| --- | --- |\n| Platform administrator who owns the organization | Everything |\n| Platform administrator without a role in the school | \"You have no role in a school of this organization\" |\n| Anyone else, also the organization's administrators | Nothing: no card, no page, and the server refuses |\n\nGive no role in the school to a person who is not a platform administrator.\n\n# Show it to a customer\n\nShow it on your own screen, signed in as yourself. Never give your sign-in to a customer. Say that it is not finished and that report cards are still to come.\n\n# Take it away\n\nOpen **Admin → Organizations → View/Edit → Applications** and suspend **Zebron EduCore**. The invented school stays stored, and comes back with **Resume**.",
   },
   {
     slug: "educore-set-up-a-school",

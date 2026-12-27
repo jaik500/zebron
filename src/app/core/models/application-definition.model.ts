@@ -66,6 +66,12 @@ export interface ApplicationDefinition {
   route: string;
 
   /**
+   * While `enabled` is false, Zebron's platform administrators can still open
+   * the application to evaluate it; nobody else sees it.
+   */
+  adminPreview?: boolean;
+
+  /**
    * Whether the application is currently available
    * in the platform catalog.
    */

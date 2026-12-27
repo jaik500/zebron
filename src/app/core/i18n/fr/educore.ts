@@ -3,6 +3,9 @@ export const FR_EDUCORE: Readonly<Record<string, string>> = {
   'Partner | School': 'Partenaire | École',
   'School year {name}': 'Année scolaire {name}',
   'The school could not be opened. Check your connection and try again.': 'L’école n’a pas pu être ouverte. Vérifiez votre connexion et réessayez.',
+  'Preview for Zebron administrators only.': 'Aperçu réservé aux administrateurs de Zebron.',
+  'Customers cannot see or use it. Enter invented pupils only, never a real one.': 'Les clients ne peuvent ni le voir ni l’utiliser. Saisissez seulement des élèves inventés, jamais un vrai.',
+  "This application is a preview for Zebron's administrators only.": 'Cette application est un aperçu réservé aux administrateurs de Zebron.',
   'The school application is not switched on for this organization.': 'L’application scolaire n’est pas activée pour cette organisation.',
   'This application is not switched on for this organization.': 'Cette application n’est pas activée pour cette organisation.',
   'You have no role in a school of this organization. Ask the owner or the head to give you one, under Settings, People.':
