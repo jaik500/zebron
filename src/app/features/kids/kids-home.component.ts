@@ -18,6 +18,8 @@ import {
   readProgress,
   starsFor,
 } from './kids-games';
+import { HeaderSearchComponent } from './header-search.component';
+import { filterGames } from './kids-filter';
 import { fill, kidsText } from './kids-games.i18n';
 import { shelfPath, storiesOpen } from '../stories/stories';
 import { storiesText } from '../stories/stories.i18n';
@@ -46,86 +48,81 @@ export function deviceStorage(): Storage | null {
  */
 @Component({
   selector: 'app-kids-home',
-  imports: [RouterLink, MatIconModule],
+  imports: [RouterLink, MatIconModule, HeaderSearchComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="mt-16 bg-amber-50">
-      <!-- ======================= HERO ======================= -->
-      <section class="relative overflow-hidden bg-navy text-white">
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0">
-          <div class="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-[#FCD116]/20"></div>
-          <div class="absolute -bottom-16 left-1/3 h-40 w-40 rounded-full bg-[#12BFC3]/20"></div>
-        </div>
-        <div class="zb-page relative py-10 sm:py-14">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="inline-flex items-center gap-2 rounded-full bg-always-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#FCD116]">
-              <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">sports_esports</mat-icon>
-              {{ t().eyebrow }}
-            </p>
+    <div class="mt-16 bg-amber-50" [attr.lang]="language()">
+      <header class="bg-navy text-white">
+        <div class="zb-page py-2.5 sm:py-3">
+          <div class="flex items-center gap-2 sm:gap-3">
+            <h1 class="text-xl font-black leading-tight sm:text-2xl" [class]="searching() ? 'max-sm:sr-only' : ''">{{ t().title }}</h1>
+            <app-header-search [label]="t().search" [closeLabel]="t().searchClose" testId="kids-search" [(query)]="query" [(searching)]="searching" />
             <button
               type="button"
               (click)="switchLanguage()"
-              class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/25 px-4 text-sm font-semibold text-white transition hover:bg-always-white/10"
+              class="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-white/25 px-4 text-sm font-semibold text-white transition hover:bg-always-white/10 max-sm:px-3"
+              [attr.lang]="language() === 'fr' ? 'en' : 'fr'"
+              [attr.aria-label]="t().otherLanguage"
+              data-testid="kids-language"
             >
               <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">translate</mat-icon>
-              {{ t().otherLanguage }}
+              <span class="sm:hidden">{{ t().otherLanguageShort }}</span>
+              <span class="max-sm:hidden">{{ t().otherLanguage }}</span>
             </button>
           </div>
-          <h1 class="mt-5 text-4xl font-black leading-tight sm:text-5xl">{{ t().title }}</h1>
-          <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">{{ t().intro }}</p>
-          <ul class="mt-6 flex flex-wrap gap-2" role="list">
-            @for (promise of promises(); track promise) {
-              <li class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-bold text-navy">
-                <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] text-brand">check_circle</mat-icon>
-                {{ promise }}
-              </li>
-            }
-          </ul>
+          <p class="mt-1 text-sm leading-snug text-white/85">{{ t().intro }} <strong class="text-white">{{ t().promises }}</strong></p>
         </div>
-      </section>
+      </header>
 
       <!-- ======================= GAMES BY AGE ======================= -->
-      @for (band of bands; track band) {
-        <section class="zb-page py-8 sm:py-10" [attr.aria-labelledby]="'kids-band-' + band">
-          <h2 [id]="'kids-band-' + band" class="flex flex-wrap items-baseline gap-x-3 text-2xl font-black text-navy">
-            {{ t().agesTitle[band] }}
-            <span class="text-base font-bold text-brand">{{ t().ages[band] }}</span>
-          </h2>
-          <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            @for (game of gamesFor(band); track game.key) {
-              <a
-                [routerLink]="link(game)"
-                class="group flex min-w-0 flex-col rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-sm transition hover:border-brand hover:shadow-md focus-visible:border-brand"
-              >
-                <span class="flex items-center gap-4">
-                  <span aria-hidden="true" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-4xl {{ tile[band] }}">{{ game.emoji }}</span>
-                  <span class="min-w-0 text-xl font-black leading-tight text-navy">{{ t().games[game.key].title }}</span>
-                </span>
-                <span class="mt-3 flex-1 text-base leading-relaxed text-slate-700">{{ t().games[game.key].text }}</span>
-                <span class="mt-4 flex items-center justify-between gap-3">
-                  <span class="flex items-center" role="img" [attr.aria-label]="starsLabel(game)">
-                    @for (i of [0, 1, 2]; track i) {
-                      <mat-icon aria-hidden="true" [class.text-amber-500]="i < stars(game)" [class.text-slate-300]="i >= stars(game)">{{ i < stars(game) ? 'star' : 'star_border' }}</mat-icon>
-                    }
-                  </span>
-                  <span class="inline-flex min-h-12 items-center gap-1 rounded-full bg-brand px-5 text-base font-bold text-white transition group-hover:bg-navy">
-                    {{ t().play }}
-                    <mat-icon aria-hidden="true">play_arrow</mat-icon>
-                  </span>
-                </span>
-              </a>
-            }
-          </div>
-        </section>
-      }
+      <div class="zb-page py-3 sm:py-5">
+        <p class="sr-only" role="status">{{ query().trim() && games().length ? found() : '' }}</p>
+        @if (!games().length) {
+          <p class="rounded-2xl border border-slate-200 bg-white p-4 text-base text-slate-700" role="status" data-testid="kids-none">{{ t().noGame }}</p>
+        }
+        <div class="grid grid-cols-1 gap-x-6 gap-y-4 lg:grid-cols-2">
+          @for (band of bands(); track band.ages) {
+            <section class="min-w-0" [attr.aria-labelledby]="'kids-band-' + band.ages">
+              <h2 [id]="'kids-band-' + band.ages" class="flex flex-wrap items-baseline gap-x-2 text-lg font-black leading-tight text-navy sm:text-xl">
+                {{ t().agesTitle[band.ages] }}
+                <span class="text-sm font-bold text-brand">{{ t().ages[band.ages] }}</span>
+              </h2>
+              <div class="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                @for (game of band.games; track game.key) {
+                  <a
+                    [routerLink]="link(game)"
+                    class="group flex min-w-0 items-center gap-3 rounded-2xl border-2 border-slate-200 bg-white p-3 shadow-sm transition hover:border-brand hover:shadow-md focus-visible:border-brand"
+                    data-testid="kids-game-card"
+                  >
+                    <span aria-hidden="true" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl {{ tile[band.ages] }}">{{ game.emoji }}</span>
+                    <span class="min-w-0 flex-1">
+                      <span class="block text-lg font-black leading-tight text-navy">{{ t().games[game.key].title }}</span>
+                      <span class="mt-0.5 block text-sm leading-snug text-slate-700">{{ t().games[game.key].text }}</span>
+                      <span class="mt-1 flex items-center" role="img" [attr.aria-label]="starsLabel(game)">
+                        @for (i of [0, 1, 2]; track i) {
+                          <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]" [class.text-amber-500]="i < stars(game)" [class.text-slate-300]="i >= stars(game)">{{ i < stars(game) ? 'star' : 'star_border' }}</mat-icon>
+                        }
+                      </span>
+                    </span>
+                    <span class="inline-flex h-12 min-w-12 shrink-0 items-center justify-center gap-1 rounded-full bg-brand text-base font-bold text-white transition group-hover:bg-navy lg:px-4">
+                      <span class="max-lg:sr-only">{{ t().play }}</span>
+                      <mat-icon aria-hidden="true">play_arrow</mat-icon>
+                    </span>
+                  </a>
+                }
+              </div>
+            </section>
+          }
+        </div>
+      </div>
 
       @if (storiesPath) {
-        <div class="zb-page pb-8">
-          <a [routerLink]="storiesPath" class="flex min-w-0 items-center gap-4 rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-sm transition hover:border-brand" data-testid="kids-stories">
-            <span aria-hidden="true" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-4xl">📖</span>
+        <div class="zb-page pb-4">
+          <a [routerLink]="storiesPath" class="flex min-w-0 items-center gap-3 rounded-2xl border-2 border-slate-200 bg-white p-3 shadow-sm transition hover:border-brand" data-testid="kids-stories">
+            <span aria-hidden="true" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-3xl">📖</span>
             <span class="min-w-0 flex-1">
-              <span class="block text-xl font-black leading-tight text-navy">{{ stories().kidsTitle }}</span>
-              <span class="mt-1 block text-base text-slate-700">{{ stories().kidsText }}</span>
+              <span class="block text-lg font-black leading-tight text-navy">{{ stories().kidsTitle }}</span>
+              <span class="mt-0.5 block text-sm leading-snug text-slate-700">{{ stories().kidsText }}</span>
             </span>
             <mat-icon aria-hidden="true" class="shrink-0 text-brand">arrow_forward</mat-icon>
           </a>
@@ -133,14 +130,14 @@ export function deviceStorage(): Storage | null {
       }
 
       <!-- ======================= PARENTS ======================= -->
-      <section class="zb-page pb-12 pt-2" aria-labelledby="kids-parents">
-        <div class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
+      <section class="zb-page pb-8" aria-labelledby="kids-parents">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
           <h2 id="kids-parents" class="flex items-center gap-2 text-lg font-black text-navy">
             <mat-icon aria-hidden="true" class="text-brand">family_restroom</mat-icon>
             {{ t().parentsTitle }}
           </h2>
-          <p class="mt-2 max-w-3xl text-base leading-relaxed text-slate-700">{{ t().parentsText }}</p>
-          <div class="mt-4 flex flex-wrap items-center gap-3">
+          <p class="mt-1 max-w-3xl text-base leading-relaxed text-slate-700">{{ t().parentsText }}</p>
+          <div class="mt-3 flex flex-wrap items-center gap-3">
             <button
               type="button"
               (click)="clearStars()"
@@ -165,11 +162,17 @@ export class KidsHomeComponent {
   /** The shelf of stories; null while the stories are not open on this site. */
   protected readonly storiesPath = storiesOpen() ? shelfPath(this.area === 'cm' ? 'cm' : 'stories') : null;
   protected readonly stories = computed(() => storiesText(this.language()));
-  protected readonly bands = AGE_BANDS;
   protected readonly tile = BAND_TILE;
   protected readonly language = computed(() => kidsLanguage(this.localization.language()));
   protected readonly t = computed(() => kidsText(this.language()));
-  protected readonly promises = computed(() => [this.t().promiseNoAccount, this.t().promiseNoAds, this.t().promiseNothingSent]);
+  protected readonly searching = signal(false);
+  protected readonly query = signal('');
+  protected readonly games = computed(() => filterGames(KIDS_GAMES, this.query()));
+  protected readonly found = computed(() => fill(this.t().found, { n: this.games().length }));
+  /** The age bands that have a game to show. */
+  protected readonly bands = computed(() =>
+    AGE_BANDS.map((ages) => ({ ages, games: this.games().filter((game) => game.ages === ages) })).filter((band) => band.games.length > 0),
+  );
   /** Best scores on this device (read in the browser after the first render). */
   protected readonly progress = signal<KidsProgress>({});
   protected readonly cleared = signal(false);
@@ -201,10 +204,6 @@ export class KidsHomeComponent {
         },
       });
     });
-  }
-
-  protected gamesFor(band: KidsAges): KidsGame[] {
-    return KIDS_GAMES.filter((game) => game.ages === band);
   }
 
   protected link(game: KidsGame): string {

@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 
 import { CountryService } from '../../core/country/country.service';
 import { LocalizationService } from '../../core/services/localization.service';
 import { SeoService } from '../../core/services/seo.service';
+import { HeaderSearchComponent } from '../kids/header-search.component';
 import { kidsLanguage } from '../kids/kids-games';
 import { BOOKLETS, STORIES, StoriesArea, shelfPath, storyPath } from './stories';
 import { STORIES_CONTENT } from './stories-content';
@@ -14,7 +15,7 @@ import { storiesText } from './stories.i18n';
 /** The shelf of Zebron Stories: /stories (site language) and /cm/histoires (French first). */
 @Component({
   selector: 'app-stories-shelf',
-  imports: [RouterLink, MatIconModule],
+  imports: [RouterLink, MatIconModule, HeaderSearchComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mt-16 min-h-[70vh] bg-amber-50" [attr.lang]="language()">
@@ -22,52 +23,7 @@ import { storiesText } from './stories.i18n';
         <div class="zb-page py-2.5 sm:py-3">
           <div class="flex items-center gap-2 sm:gap-3">
             <h1 class="text-xl font-black leading-tight sm:text-2xl" [class]="searching() ? 'max-sm:sr-only' : ''">{{ t().title }}</h1>
-            <!-- On a phone the line has no room for the box: the magnifier opens it over the title. -->
-            <button
-              #openSearch
-              type="button"
-              (click)="startSearch()"
-              class="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 text-white hover:bg-always-white/10 sm:hidden"
-              [class.hidden]="searching()"
-              [attr.aria-label]="t().search"
-              aria-expanded="false"
-              data-testid="stories-search-open"
-            >
-              <mat-icon aria-hidden="true">search</mat-icon>
-            </button>
-            <form
-              role="search"
-              (submit)="$event.preventDefault(); box.blur()"
-              class="relative min-w-0 flex-1 sm:ml-auto sm:block sm:max-w-72"
-              [class.hidden]="!searching()"
-            >
-              <mat-icon aria-hidden="true" class="pointer-events-none absolute left-3 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] text-white/85">search</mat-icon>
-              <input
-                #box
-                type="text"
-                inputmode="search"
-                enterkeyhint="search"
-                autocomplete="off"
-                maxlength="60"
-                [value]="query()"
-                (input)="query.set(box.value)"
-                (keydown.escape)="endSearch()"
-                [placeholder]="t().search"
-                [attr.aria-label]="t().search"
-                class="h-11 w-full rounded-full border border-white/25 bg-always-white/10 pl-10 pr-11 text-base text-white placeholder:text-white/75 focus:border-white focus:outline-none focus:ring-1 focus:ring-white"
-                data-testid="stories-search"
-              />
-              <button
-                type="button"
-                (click)="endSearch()"
-                class="absolute right-0 top-0 inline-flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-always-white/10"
-                [class]="query() ? '' : 'sm:hidden'"
-                [attr.aria-label]="t().searchClose"
-                data-testid="stories-search-close"
-              >
-                <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">close</mat-icon>
-              </button>
-            </form>
+            <app-header-search [label]="t().search" [closeLabel]="t().searchClose" testId="stories-search" [(query)]="query" [(searching)]="searching" />
             <button
               type="button"
               (click)="switchLanguage()"
@@ -172,8 +128,6 @@ export class StoriesShelfComponent {
   protected readonly searching = signal(false);
   protected readonly query = signal('');
   protected readonly found = computed(() => this.t().found.replace('{n}', String(this.stories().length)));
-  private readonly box = viewChild.required<ElementRef<HTMLInputElement>>('box');
-  private readonly openSearch = viewChild.required<ElementRef<HTMLButtonElement>>('openSearch');
   protected readonly stories = computed(() =>
     filterStories(STORIES, this.query(), this.language()).map((story) => {
       const { title, place } = STORIES_CONTENT[story.key][this.language()];
@@ -211,20 +165,6 @@ export class StoriesShelfComponent {
         },
       });
     });
-  }
-
-  protected startSearch(): void {
-    this.searching.set(true);
-    // Once the box is shown.
-    setTimeout(() => this.box().nativeElement.focus());
-  }
-
-  /** Empties the box; on a phone, closes it too. */
-  protected endSearch(): void {
-    const phone = this.searching();
-    this.query.set('');
-    this.searching.set(false);
-    setTimeout(() => (phone ? this.openSearch() : this.box()).nativeElement.focus());
   }
 
   protected switchLanguage(): void {
