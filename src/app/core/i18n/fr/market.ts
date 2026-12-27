@@ -169,6 +169,21 @@ export const FR_MARKET: Readonly<Record<string, string>> = {
   Cover: 'Couverture',
   'Make photo {n} the cover': 'Mettre la photo {n} en couverture',
   'Remove photo {n}': 'Retirer la photo {n}',
+  'Move photo {n} earlier': 'Avancer la photo {n}',
+  'Move photo {n} later': 'Reculer la photo {n}',
+  Adjust: 'Ajuster',
+  'Adjust photo {n}': 'Ajuster la photo {n}',
+  'This saved photo could not be opened. Check your connection, or remove it and add it again.':
+    'Cette photo enregistrée n’a pas pu s’ouvrir. Vérifiez votre connexion, ou retirez-la et ajoutez-la à nouveau.',
+  // The photo editor for an item (photo-editor-dialog.component.ts, listing)
+  'Adjust photo': 'Ajuster la photo',
+  'The whole photo shows on a white square. Drag the sides only to trim the edges.':
+    'La photo entière s’affiche sur un carré blanc. Faites glisser les côtés seulement pour couper les bords.',
+  'In the list': 'Dans la liste',
+  'Fill the square': 'Remplir le carré',
+  Zoom: 'Zoom',
+  'This part of the photo is small and may look blurry.': 'Cette partie de la photo est petite et peut paraître floue.',
+  'Skip all': 'Tout passer',
   'Preparing…': 'Préparation…',
   'Add photos': 'Ajouter des photos',
   'For example: Samsung Galaxy A14, 128 GB': 'Par exemple : Samsung Galaxy A14, 128 Go',

@@ -1,14 +1,18 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Injector, OnDestroy, afterNextRender, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { HotToastService } from '@ngxpert/hot-toast';
+import { firstValueFrom } from 'rxjs';
 
 import { CountryService } from '../../core/country/country.service';
 import { WORLD_COUNTRY_CODES, countryName } from '../../core/country/world';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { AuthService } from '../../core/services/auth.service';
+import type { PhotoEditorAnswer, PhotoEditorData, PhotoEditorDialogComponent } from '../community/components/post-attachments/photo-editor-dialog.component';
+import { PhotoEdits, isUnedited, noEdits } from '../community/components/post-attachments/photo-edit';
 import { CompanyFollowService } from '../companies/company-page.service';
 import {
   MARKET_CATEGORIES,
@@ -21,9 +25,10 @@ import {
   VEHICLE_ORIGINS,
   VEHICLE_TRANSMISSIONS,
   VEHICLE_TYPES,
+  priceText,
   titleForCategory,
 } from './market.model';
-import { MarketSeller, MarketService } from './market.service';
+import { MARKET_PHOTO_SIDE, MARKET_PHOTO_TARGET_BYTES, MarketSeller, MarketService } from './market.service';
 
 /** Cities offered while typing (any city can be typed). */
 const CAMEROON_CITIES = [
@@ -37,6 +42,10 @@ interface PhotoSlot {
   /** Picked now, shrunk, not uploaded yet. */
   prepared?: { blob: Blob; width: number; height: number };
   previewUrl: string;
+  /** What Adjust starts from: the picked file, or the stored photo once it was downloaded. */
+  file?: File;
+  /** The changes made to `file` so far. */
+  edits?: PhotoEdits;
 }
 
 /**
@@ -45,7 +54,9 @@ interface PhotoSlot {
  * (the date of birth given for Services, or a new one) and accepts the
  * prohibited items list. Photos (up to 5) are shrunk in the browser to about
  * 150 KB each and uploaded when the item is saved; marketItemAction checks
- * everything again.
+ * everything again. Photos that are not square open in the photo editor of
+ * Community posts (`listing` mode) one after the other, and can be skipped;
+ * every photo, saved ones too, can be adjusted again.
  */
 @Component({
   selector: 'app-market-sell',
@@ -99,21 +110,38 @@ interface PhotoSlot {
           <fieldset>
             <legend class="text-sm font-semibold text-navy">{{ 'Photos ({n} of {max})' | t: { n: photos().length, max: maxPhotos } }}</legend>
             <p class="text-xs text-slate-500">{{ 'The first photo is shown in the list. Clear photos in daylight sell faster.' | t }}</p>
-            <ul class="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5">
+            <ul class="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3">
               @for (p of photos(); track p.previewUrl; let i = $index) {
-                <li class="relative aspect-square overflow-hidden rounded-xl bg-brand-soft">
-                  <img [src]="p.previewUrl" [alt]="'Photo {n}' | t: { n: i + 1 }" class="h-full w-full object-cover" />
-                  @if (i === 0) { <span class="absolute bottom-1 left-1 rounded-full bg-navy/80 px-2 text-xs font-semibold text-white">{{ 'Cover' | t }}</span> }
-                  <span class="absolute right-1 top-1 flex gap-1">
-                    @if (i > 0) {
-                      <button type="button" (click)="makeCover(i)" class="flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-navy" [attr.aria-label]="'Make photo {n} the cover' | t: { n: i + 1 }">
-                        <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] !leading-none">star</mat-icon>
+                <li class="min-w-0" data-testid="market-photo">
+                  <!-- Cut to a square, as in the list. -->
+                  <div class="relative aspect-square overflow-hidden rounded-xl border border-brand-line-soft bg-brand-soft">
+                    <img [src]="p.previewUrl" [alt]="'Photo {n}' | t: { n: i + 1 }" class="h-full w-full object-cover" />
+                    @if (i === 0) {
+                      <span class="absolute bottom-1 left-1 rounded-full bg-navy/80 px-2 text-xs font-semibold text-white">{{ 'Cover' | t }}</span>
+                    } @else {
+                      <button type="button" (click)="makeCover(i)" [disabled]="busy()" class="absolute left-1 top-1 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-navy" [title]="'Make photo {n} the cover' | t: { n: i + 1 }" [attr.aria-label]="'Make photo {n} the cover' | t: { n: i + 1 }">
+                        <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">star</mat-icon>
                       </button>
                     }
-                    <button type="button" (click)="removePhoto(i)" class="flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-red-700" [attr.aria-label]="'Remove photo {n}' | t: { n: i + 1 }">
-                      <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] !leading-none">close</mat-icon>
+                    <button type="button" (click)="removePhoto(i)" [disabled]="busy()" class="absolute right-1 top-1 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-red-700" [title]="'Remove photo {n}' | t: { n: i + 1 }" [attr.aria-label]="'Remove photo {n}' | t: { n: i + 1 }">
+                      <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">close</mat-icon>
                     </button>
-                  </span>
+                  </div>
+                  <div class="mt-1 flex items-center">
+                    @if (photos().length > 1) {
+                      <button type="button" (click)="movePhoto(i, -1)" [disabled]="busy() || i === 0" [attr.data-move]="i + ':-1'" class="flex h-10 min-w-0 flex-1 items-center justify-center rounded-lg text-brand hover:bg-brand-soft disabled:opacity-40 disabled:hover:bg-transparent !w-8 !flex-none" [title]="'Move photo {n} earlier' | t: { n: i + 1 }" [attr.aria-label]="'Move photo {n} earlier' | t: { n: i + 1 }">
+                        <mat-icon aria-hidden="true">chevron_left</mat-icon>
+                      </button>
+                    }
+                    <button type="button" (click)="adjust(i)" [disabled]="busy() || openingEditor()" class="flex h-10 min-w-0 flex-1 items-center justify-center rounded-lg text-brand hover:bg-brand-soft disabled:opacity-40 disabled:hover:bg-transparent gap-0.5 text-sm font-semibold" [attr.aria-label]="'Adjust photo {n}' | t: { n: i + 1 }" data-testid="market-photo-adjust">
+                      <mat-icon aria-hidden="true" class="shrink-0 !h-5 !w-5 !text-[20px] !leading-none">crop_rotate</mat-icon><span class="truncate">{{ 'Adjust' | t }}</span>
+                    </button>
+                    @if (photos().length > 1) {
+                      <button type="button" (click)="movePhoto(i, 1)" [disabled]="busy() || i === photos().length - 1" [attr.data-move]="i + ':1'" class="flex h-10 min-w-0 flex-1 items-center justify-center rounded-lg text-brand hover:bg-brand-soft disabled:opacity-40 disabled:hover:bg-transparent !w-8 !flex-none" [title]="'Move photo {n} later' | t: { n: i + 1 }" [attr.aria-label]="'Move photo {n} later' | t: { n: i + 1 }">
+                        <mat-icon aria-hidden="true">chevron_right</mat-icon>
+                      </button>
+                    }
+                  </div>
                 </li>
               }
               @if (photos().length < maxPhotos) {
@@ -126,6 +154,7 @@ interface PhotoSlot {
                 </li>
               }
             </ul>
+            <p class="sr-only" role="status">{{ moved() ? ('Photo {n} of {total}' | t: { n: moved(), total: photos().length }) : '' }}</p>
           </fieldset>
 
           <label class="block text-sm font-semibold text-navy">{{ 'Title' | t }}
@@ -276,6 +305,9 @@ export class MarketSellComponent implements OnDestroy {
   private readonly i18n = inject(I18nService);
   private readonly router = inject(Router);
   private readonly toast = inject(HotToastService);
+  private readonly dialog = inject(MatDialog);
+  private readonly injector = inject(Injector);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly visitorCountry = inject(CountryService).country;
 
   protected readonly categories = MARKET_CATEGORIES;
@@ -286,6 +318,10 @@ export class MarketSellComponent implements OnDestroy {
   protected readonly loading = signal(true);
   protected readonly busy = signal(false);
   protected readonly preparing = signal(false);
+  /** The photo editor, or a saved photo, is being downloaded. */
+  protected readonly openingEditor = signal(false);
+  /** The new place (from 1) of the photo moved last, for screen readers. */
+  protected readonly moved = signal(0);
   protected readonly seller = signal<MarketSeller | null>(null);
   protected readonly photos = signal<PhotoSlot[]>([]);
   protected readonly companies = signal<{ id: string; name: string }[]>([]);
@@ -336,7 +372,7 @@ export class MarketSellComponent implements OnDestroy {
   protected vehiclePapers: '' | 'yes' | 'no' = '';
   /** The id photos are uploaded under (a new id for a new item). */
   private itemId = '';
-  private removedStored: MarketPhoto[] = [];
+  private closed = false;
 
   constructor() {
     effect(() => {
@@ -347,6 +383,7 @@ export class MarketSellComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.closed = true;
     this.photos().forEach((p) => p.prepared && URL.revokeObjectURL(p.previewUrl));
   }
 
@@ -421,33 +458,127 @@ export class MarketSellComponent implements OnDestroy {
 
   protected async pick(event: Event): Promise<void> {
     const inputEl = event.target as HTMLInputElement;
-    const files = Array.from(inputEl.files ?? []).slice(0, MAX_MARKET_PHOTOS - this.photos().length);
+    const picked = Array.from(inputEl.files ?? []);
+    const files = picked.slice(0, MAX_MARKET_PHOTOS - this.photos().length);
     inputEl.value = '';
     if (!files.length) return;
+    if (files.length < picked.length) this.toast.info(this.i18n.t('Add at most 5 photos.'));
+    const toAdjust: PhotoSlot[] = [];
     this.preparing.set(true);
     try {
       for (const file of files) {
         try {
           const prepared = await this.market.preparePhoto(file);
-          this.photos.update((list) => [...list, { prepared, previewUrl: prepared.previewUrl }]);
+          if (this.closed) return URL.revokeObjectURL(prepared.previewUrl);
+          const slot: PhotoSlot = { prepared, previewUrl: prepared.previewUrl, file };
+          this.photos.update((list) => [...list, slot]);
+          // The list cuts photos to a square: offer to choose what stays.
+          if (Math.abs(prepared.width - prepared.height) > 0.02 * prepared.width) toAdjust.push(slot);
         } catch (error) {
-          this.toast.error(this.i18n.t(error instanceof Error ? error.message : 'This photo could not be opened. Try another one.'));
+          const message = this.i18n.t(error instanceof Error ? error.message : 'This photo could not be opened. Try another one.');
+          this.toast.error(picked.length > 1 ? `${file.name}: ${message}` : message);
         }
       }
     } finally {
       this.preparing.set(false);
     }
+    for (const [index, slot] of toAdjust.entries()) {
+      if (!(await this.openEditor(slot, { n: index + 1, total: toAdjust.length }))) return;
+    }
+  }
+
+  protected async adjust(index: number): Promise<void> {
+    await this.openEditor(this.photos()[index]);
+  }
+
+  /** Opens a photo in the editor (downloaded on first use); false when the ones after it should not open. */
+  private async openEditor(slot: PhotoSlot, turn?: { n: number; total: number }): Promise<boolean> {
+    if (this.openingEditor() || this.closed) return false;
+    this.openingEditor.set(true);
+    let file: File;
+    let Editor: typeof PhotoEditorDialogComponent;
+    try {
+      ({ PhotoEditorDialogComponent: Editor } = await import('../community/components/post-attachments/photo-editor-dialog.component'));
+    } catch {
+      this.openingEditor.set(false);
+      this.toast.error(this.i18n.t('The photo editor could not be opened. Check your connection and try again.'));
+      return false;
+    }
+    try {
+      file = slot.file ?? (await this.market.storedPhotoFile(slot.previewUrl));
+    } catch {
+      this.toast.error(this.i18n.t('This saved photo could not be opened. Check your connection, or remove it and add it again.'));
+      return false;
+    } finally {
+      this.openingEditor.set(false);
+    }
+    if (this.closed) return false;
+
+    const answer = await firstValueFrom(
+      this.dialog
+        .open<PhotoEditorDialogComponent, PhotoEditorData, PhotoEditorAnswer>(Editor, {
+          data: {
+            file,
+            edits: slot.edits ?? noEdits(),
+            maxBytes: MARKET_PHOTO_TARGET_BYTES,
+            maxSide: MARKET_PHOTO_SIDE,
+            listing: { title: this.title.trim(), price: this.previewPrice(), turn },
+          },
+          width: '40rem',
+          maxWidth: 'calc(100vw - 1rem)',
+          maxHeight: 'calc(100dvh - 1rem)',
+          autoFocus: 'dialog',
+          disableClose: true, // a drag that ends outside must not lose the changes; Cancel, Skip and Esc close it
+        })
+        .afterClosed(),
+    );
+    if (answer === 'skip-all') return false;
+    if (!answer) return !this.closed;
+    // Left the page meanwhile, or a saved photo with nothing changed: keep what is there.
+    if (this.closed || (slot.stored && isUnedited(answer.edits))) {
+      URL.revokeObjectURL(answer.previewUrl);
+      return !this.closed;
+    }
+    const { edits, previewUrl, blob, width, height } = answer;
+    if (slot.prepared) URL.revokeObjectURL(slot.previewUrl);
+    this.photos.update((list) => list.map((other) => (other === slot ? { prepared: { blob, width, height }, previewUrl, file, edits } : other)));
+    return true;
+  }
+
+  /** The price typed so far, as the list will show it; empty when there is none yet. */
+  private previewPrice(): string {
+    const price = Number(this.price ?? 0);
+    if (!price && !this.negotiable && this.category !== 'free') return '';
+    const { category, negotiable, currency } = this;
+    return this.i18n.t(priceText({ category, price, negotiable, currency }, this.i18n.language()));
   }
 
   protected removePhoto(index: number): void {
     const slot = this.photos()[index];
     if (slot.prepared) URL.revokeObjectURL(slot.previewUrl);
-    if (slot.stored) this.removedStored.push(slot.stored);
     this.photos.update((list) => list.filter((_, i) => i !== index));
   }
 
   protected makeCover(index: number): void {
     this.photos.update((list) => [list[index], ...list.filter((_, i) => i !== index)]);
+  }
+
+  /** Swaps a photo with the one before or after it; the button keeps the focus. */
+  protected movePhoto(index: number, by: -1 | 1): void {
+    const to = index + by;
+    this.photos.update((list) => {
+      const next = [...list];
+      [next[index], next[to]] = [next[to], next[index]];
+      return next;
+    });
+    this.moved.set(to + 1);
+    afterNextRender(
+      () => {
+        const button = (way: number) => this.host.nativeElement.querySelector<HTMLButtonElement>(`[data-move="${to}:${way}"]:not(:disabled)`);
+        (button(by) ?? button(-by))?.focus();
+      },
+      { injector: this.injector },
+    );
   }
 
   protected async save(): Promise<void> {
@@ -485,7 +616,6 @@ export class MarketSellComponent implements OnDestroy {
         });
         // Stored photos taken out are deleted by the server; the slots now hold what was saved.
         this.photos.set(photos.map((stored) => ({ stored, previewUrl: stored.url })));
-        this.removedStored = [];
         this.toast.success(this.i18n.t(this.id() ? 'Changes saved.' : 'Your item is listed.'));
         await this.router.navigate(['/market', id]);
       } catch (error) {
