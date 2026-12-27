@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.32
+version: 1.33
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1490,6 +1490,10 @@ transaction.
 1. Comme enseignant : **Notes**. Choisissez la classe, le trimestre et la matière. Tapez une note, appuyez sur Entrée, sur **Abs.** pour un élève, puis **Enregistrer**.
 2. Comme chef d’établissement : **Notes → Moyennes et rangs**. Montrez les notes manquantes par matière, puis ouvrez un élève.
 3. **Clôturer le trimestre**. Comme enseignant, montrez qu’aucune note ne peut changer. Comme chef d’établissement, rouvrez-le avec une raison.
+
+![La page Notes pour la 6e A en mathématiques : chaque élève avec un champ Contrôles et un champ Examen, le bouton Abs., la moyenne, et Enregistrer en bas](/images/guide/educore/marks-enter.fr.png)
+
+![Moyennes et rangs de la 6e A : la moyenne de la classe 12,61, une note encore manquante en EPS, puis le premier élève avec la moyenne et le rang de chaque matière](/images/guide/educore/marks-results.fr.png)
 4. **Paramètres → Barème des notes** : montrez **Notes d’un trimestre**, et combien chaque note compte.
 
 **Exercice (staging)**
@@ -1559,3 +1563,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.30 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18 : images des frais. Approbation du propriétaire nécessaire |
 | 1.31 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, troisième partie : les notes dans EduCore (staging seulement). Approbation du propriétaire nécessaire |
 | 1.32 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : Histoires Zebron (staging seulement). Approbation du propriétaire nécessaire |
+| 1.33 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Notes dans EduCore : images de staging. Approbation du propriétaire nécessaire |

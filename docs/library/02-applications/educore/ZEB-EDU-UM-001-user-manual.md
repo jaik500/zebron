@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.5
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -200,11 +200,15 @@ enter any mark, and see the averages and ranks. Registrars and bursars see no ma
 | Type 0 | A zero. It counts |
 | Press **Abs.** | Absent with a good reason. It does not count |
 
+![The page Marks for 6e A in Mathematics: each pupil with a field for Tests and one for Exam, the button Abs., the average, and Save at the bottom](/images/guide/educore/marks-enter.en.png)
+
 **Averages and ranks** (owner or head): **Marks → Averages and ranks** shows the
 class average, the highest and lowest, how many reached the pass mark, the marks
 still missing by subject, then each pupil by rank. Press a pupil to see the subjects.
 "Not final" means that marks are missing. Two equal averages share a rank, and the
 next rank is skipped: 1, 2, 2, 4.
+
+![Averages and ranks of 6e A: the class average 12.61, one mark still missing in Sport, then the first pupil with the average and rank of each subject](/images/guide/educore/marks-results.en.png)
 
 How it is worked out: the average of a subject uses what you set under **Marks of a
 term**; the general average uses the coefficients of the class. Both have two decimals.
@@ -212,6 +216,8 @@ term**; the general average uses the coefficients of the class. Both have two de
 **Close the term** (owner or head), when every mark is in: same page, **Close the
 term**. The results are final and nobody can change a mark. If marks are missing, tick
 **Close although marks are missing**: they do not count.
+
+![The end of the page: the last pupils by rank, the box Close although marks are missing, and the button Close the term](/images/guide/educore/marks-close.en.png)
 
 **Correct a mark after closing:** write why, press **Open the term again**, correct the
 mark, and close the term again.
@@ -240,3 +246,4 @@ yourself.
 | 0.3 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 8: fees, payments and receipts (staging only) |
 | 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 8: pictures from staging |
 | 0.5 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 9: marks, averages, ranks and closing a term (staging only) |
+| 0.6 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 9: pictures from staging |
