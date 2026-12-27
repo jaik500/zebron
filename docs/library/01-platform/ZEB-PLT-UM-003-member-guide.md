@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.86
+version: 1.87
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -416,6 +416,8 @@ Six new stories from Cameroon for children of about 7 to 12, at **/stories**
 
 ![The shelf of stories on a phone: the language button and the first story](/images/guide/stories/shelf.en.png)
 
+![The search box open on a phone: two stories have the word goat](/images/guide/stories/search.en.png)
+
 ![A story with its drawing, and the Listen bar under it](/images/guide/stories/drawing.en.png)
 
 ![A story being read aloud: the Listen bar and the sentence marked in green](/images/guide/stories/listen.en.png)
@@ -812,3 +814,4 @@ ticket at `/support`.
 | 1.84 | 2026-12-27 | Zebron owner | Approved 1.77 to 1.84 ("approve"; asked for 1.83, whose text is the same as 1.84) |
 | 1.85 | 2026-12-27 | Zebron platform team (written with Claude) | §8: search box on the shelf of stories (staging only). Owner approval needed |
 | 1.86 | 2026-12-27 | Zebron platform team (written with Claude) | §8: learning games for children, with their search box (search on staging only). Owner approval needed |
+| 1.87 | 2026-12-27 | Zebron platform team (written with Claude) | §8: the search box of the stories is on zebron.org; its picture. Owner approval needed |

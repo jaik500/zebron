@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.39
+version: 1.40
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -112,7 +112,7 @@ responsable.
    jeu** (**S** ; sur un téléphone, la loupe), jouez une partie, changez la langue
    et montrez **Effacer mes étoiles**. Rien n’est envoyé, pas même ce qu’on tape
    dans la recherche. Histoires Zebron : ouvrez /cm/histoires, trouvez une histoire avec
-   **Chercher une histoire** (**S** ; sur un téléphone, la loupe), lisez-la,
+   **Chercher une histoire** (sur un téléphone, la loupe), lisez-la,
    touchez **Écouter** (il faut une voix dans cette langue sur l’appareil),
    changez la langue, puis ouvrez le livret avec **Livret 1 (PDF)**. Montrez la ligne qui dit qui a écrit les histoires.
 
@@ -1578,3 +1578,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.37 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : le deuxième livret des Histoires Zebron sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.38 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : recherche dans les Histoires Zebron (staging seulement). Approbation du propriétaire nécessaire |
 | 1.39 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : Zebron Kids étape par étape, avec sa recherche (recherche en staging seulement). Approbation du propriétaire nécessaire |
+| 1.40 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : recherche dans les Histoires Zebron sur zebron.org. Approbation du propriétaire nécessaire |
