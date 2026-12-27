@@ -2,6 +2,9 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  DOCUMENT,
+  Injector,
+  afterNextRender,
   computed,
   effect,
   inject,
@@ -16,7 +19,7 @@ import {
   RouterOutlet,
 } from '@angular/router';
 
-import { filter } from 'rxjs';
+import { filter, first } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { FooterComponent } from './core/components/footer/footer.components';
@@ -185,6 +188,8 @@ export class App {
   /** A navigation is under way (lazy page code or a route resolver still loading). */
   protected readonly navigating = computed(() => !!this.router.currentNavigation());
   private readonly destroyRef = inject(DestroyRef);
+  private readonly document = inject(DOCUMENT);
+  private readonly injector = inject(Injector);
   private readonly localization = inject(LocalizationService);
   private readonly claimsSync = inject(ClaimsSyncService);
   /** Started here so the installed-app / browser mark (back arrows) stays current on every page. */
@@ -272,6 +277,16 @@ export class App {
       this.auth.firebaseUser();
       untracked(() => void this.branding.applyTheme(organizationId));
     });
+
+    // The first page is on screen: show it if index.html was hiding the home page (zb-home-wait).
+    this.router.events
+      .pipe(
+        first((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() =>
+        afterNextRender(() => this.document.documentElement.classList.remove('zb-home-wait'), { injector: this.injector }),
+      );
 
     this.router.events
       .pipe(
