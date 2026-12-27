@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -36,7 +36,7 @@ language: en
 | 1. Weekly quiz | 5 questions a week in RondConnect, for four weeks | None: badges and streaks |
 | 2. Pilot of the game | 2 subjects, 200 questions, four weeks | None: points and badges |
 | 3. First prizes | A season of the game with 7 subjects and about 830 questions; small prizes in the weekly quiz | Airtime, Zebron accessories |
-| 4. Cash and sponsors | The live final | Cash, paid by Zebron or sponsors |
+| 4. Cash and sponsors | The live final, for players who earned enough badges | Cash, paid by Zebron or sponsors |
 
 **What needs your attention**
 
@@ -189,7 +189,7 @@ Speed never decides, because it would reward the faster network.
 
 | | |
 | --- | --- |
-| Who | The first 20, after their games are checked |
+| Who | The first 20 of the ranking who have the badges of section 6.2, after their games are checked |
 | Where | Online, on a video call and in the game at the same time. Each finalist shows their face and hands, seen only by Zebron's staff |
 | Identity | Name and date of birth checked on the call. The Mobile Money account must be theirs, or, for a minor, as the rules of the season say |
 | Questions | 15 questions nobody has seen before, plus 10 in reserve. **Everyone gets the same question at the same time.** Finalists take turns to pick the number, so the game keeps its character |
@@ -218,15 +218,45 @@ Speed never decides, because it would reward the faster network.
 1. The page now shows only "You have not joined Zebron rewards yet." to anyone who has not joined. The Quiz part must appear before that check.
 2. **There is no redeeming today.** After the campaign, Zebron pays each member once, by hand, for the highest tier reached. A **Redeem** button needs a request, a check that the same points are not used twice, the budget limit, and an approval in Admin → Rewards. Payment stays by hand.
 
-**Still open: can quiz points be redeemed, or only reward points?** (decision 13) Until the owner answers, only reward points.
+**Decided by the owner, 27 December 2026: only reward points can be redeemed.** Quiz points and badges never are. The reasons: one perfect game is 650 points while Bronze is 300 points for 1,000 FCFA, so the cost would grow with every player; and games played at home would each be worth money, where a second phone cannot be prevented.
 
-| | Only reward points (recommended) | Quiz points too |
+### 6.2 Badges open the door to the big prizes
+
+**Decided in principle by the owner, 27 December 2026:** badges qualify a player for the games with big prizes. In this plan that is the **live final with cash** (step 4). How it works is **not decided yet** (decision 13).
+
+**The rule we recommend:** to be invited to the live final, a player needs **3 badges from the weekly quiz, earned in the last 8 weekly quizzes** before the season closes.
+
+- Everyone may play the ranked games from the first day. The badges are checked **once, when the season closes**.
+- The final then takes the first 20 of the ranking **who have the badges**.
+- A badge gives no points, no better place and no head start in the final.
+- Older badges stay on the page but do not count again.
+- Only badges for five out of five in the weekly quiz count, not those for days played.
+- The number of badges and of quizzes are settings, with the limits and timing of section 12.1. The rule is published before the season opens.
+- Entry stays free, and the prizes stay fixed and announced in advance.
+
+**Checked against the rest of the plan.** The first proposal was 3 badges earned **in the current season**. Two things do not fit:
+
+| Where | Problem | What we changed |
 | --- | --- | --- |
-| For the member | Badges, the ranking and prizes reward the quiz | One simple idea: play, earn, redeem |
-| Cost | Known in advance: fixed prizes | Grows with the number of players, unless limited |
-| Cheating | Cash is decided in the live final | Every game at home is worth money, and a second phone cannot be prevented there |
+| Season of four weeks | It has only 4 weekly quizzes, so 3 of 4 must be perfect. A student who is right 8 times out of 10 manages that about 11 times in 100; one who is right 9 times out of 10, about 46 in 100. A single missed week leaves no room | Count the last 8 quizzes: about 52 and 94 in 100 |
+| Ranking on the 12 best days | If the badges were needed **before** playing, nobody could start before the third week, and 12 days would no longer be possible | Check the badges at the end, not at the start |
 
-**Why the same scale cannot be used:** one perfect game is 650 points, and Bronze is 300 points for 1,000 FCFA. One season gives up to 7,800 points, and Gold is 2,500 points for 7,500 FCFA: 100 such players would cost 750,000 FCFA. **If the answer is yes,** quiz points need their own, much lower value, a limit per person and per season, and a fixed budget. The check of section 16.2 would come before it.
+| Where | Does it fit? |
+| --- | --- |
+| Prizes | Yes. They do not depend on how many qualify |
+| Age | Yes, with a limit: players aged 15 to 17 can qualify, but receive airtime, data or school costs, never cash. The word "cash" must not be used to attract them |
+| Country | Members outside Cameroon earn badges but cannot qualify for prizes (section 3). The page must tell them |
+| Cheating | **Only partly.** The weekly quiz is open for 24 hours without a clock, so friends can share answers. A badge shows that someone takes part regularly, not that they know the answers alone. It makes a second account more work, but the live final remains the real test |
+| First season with airtime | Not needed there: the prizes are small. We show players whether they **would** have qualified, and learn if 3 is the right number |
+
+**Unclear cases**
+
+| Case | Rule |
+| --- | --- |
+| Fewer than 20 qualify | The final is held with those who do, from 5 people. Below 5, the season's prizes go to the next season; the rules say so in advance |
+| A weekly quiz was cancelled or Zebron was down | It does not count among the 8; the quiz before it does |
+| A question in a weekly quiz was wrong | It counts as right for everyone, and badges are given afterwards, before the finalists are named |
+| The weekly quiz has not yet run 8 times | The live final waits until it has |
 
 ## 7. Prizes## 7. Prizes, budget and payment
 
@@ -249,7 +279,7 @@ With 2% for transfer fees (the assumption of the rewards proposal), about 136,70
 - The prizes are written in the rules before the season opens and never grow with the number of players.
 - The money is set aside, or received from the sponsor, **before** the season is announced.
 - A prize that nobody can receive goes to the next season.
-- Nothing is owed for quiz points alone, and they are never sold or given away. Whether they can be redeemed is open (decision 13); this plan is calculated without it. The rules say this in the first lines.
+- Nothing is owed for quiz points alone, and they are never sold or given away. They cannot be redeemed (section 6.1). The rules say this in the first lines.
 
 **Payment:** by hand, as in the rewards program. Zebron exports the list, one person prepares it, a second approves it, and each payment is recorded with its reference. Paid within 14 days after the final. Zebron never asks a player for a fee, a password or a Mobile Money code; the rules page warns about people who do.
 
@@ -393,6 +423,8 @@ Checking teachers get access to the questions of their own subject only, and nev
 | Time per question, level 3 | 25 s | 10 s | 120 s |
 | Time per question, Final | 25 s | 10 s | 120 s |
 | Season length | 4 weeks | 1 week | 12 weeks |
+| Badges needed for the live final | 3 | 0 | 6 |
+| Weekly quizzes looked at | 8 | 4 | 12 |
 
 - **Where:** Admin → Pick a Number → **Settings**. The server refuses a value outside the limits and says which values are allowed.
 - **Who:** Zebron's platform administrators, because the quiz and the game are public. Managers of an organization would get their own settings only if organizations later run quizzes in their own community. That is not part of this plan.
@@ -533,7 +565,7 @@ What we have read so far, which is not the law itself:
 4. After closing, everyone sees the right answers with explanations, their own score, and how many people had five out of five.
 5. Everyone with five out of five earns a badge. Weeks in a row make a **streak**. A week without five out of five ends the streak; the best streak stays on the member's page.
 
-Each person gets the questions and the choices in a different order, so "1B, 2A" is of no use to a friend. The questions themselves can still be shared: with 24 hours and no clock, **friends will help each other**. For badges that does no harm. With prizes it means many people will have five out of five, so prizes must stay small.
+Each person gets the questions and the choices in a different order, so "1B, 2A" is of no use to a friend. The questions themselves can still be shared: with 24 hours and no clock, **friends will help each other**. While badges are only an honor, that does no harm; when they open the door to the final, it is a weakness (section 6.2). With prizes it means many people will have five out of five, so prizes must stay small.
 
 Someone who guesses everything has five right about once in 1,000 tries.
 
@@ -612,7 +644,7 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 
 ## 18. Decisions for the owner
 
-**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, both kinds of points and redeeming (section 6.1).
+**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, both kinds of points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2).
 
 | No. | Question | Recommendation |
 | --- | --- | --- |
@@ -628,7 +660,7 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 | 10 | How do games add up to a season? | The best game of the day, on the 12 best days |
 | 11 | Same questions for everyone in the live final? | Yes |
 | 12 | Do badges show on the RondConnect profile? | Only if the member switches it on |
-| 13 | Can quiz points be redeemed, or only reward points? | Only reward points. If quiz points too: a much lower value, a limit per person and a fixed budget (section 6.1) |
+| 13 | How do badges qualify a player for the live final? | 3 weekly quiz badges from the last 8 quizzes, checked when the season closes. Everyone may play the ranked games (section 6.2) |
 | 14 | Who changes the durations? | Zebron's platform administrators. Managers only if organizations later run quizzes in their own community |
 
 ## 19. Phases
@@ -641,7 +673,7 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | **1. Weekly quiz** | The post, five questions, sending once, results after closing, the Quiz part of `/rewards/me` with badges and streaks, a small Admin page with the opening time as a setting; 20 checked questions | Four quizzes held. A test proves that nobody can learn a right answer or a total before closing. The numbers are in a report |
 | **2. Pilot of the game** | Home, practice, ranked games, points and badges, reports, Admin (questions, reports, results); 200 checked questions, 160 ranked and 40 for practice | A game cannot be cheated by reading the page or changing the clock: tests prove it. Four weeks played, and the measures of section 2 written in a report |
 | **3. First prizes** | The check of section 16.2; **Redeem** on `/rewards/me`, if a rewards campaign is to run; prizes in the weekly quiz; a season of the game with 7 subjects and 800 ranked questions; joining with a number, ranking, flags, prizes by hand; App Check | The season closed on its date, every prize was paid within 14 days and the total equals the announced budget |
-| **4. Cash and sponsors** | The live final, tried once with staff and no prize; sponsor pages and totals; a signed sponsorship agreement | A final was held, winners checked and paid, and the sponsor received a report without personal data |
+| **4. Cash and sponsors** | The badge rule of section 6.2; the live final, tried once with staff and no prize; sponsor pages and totals; a signed sponsorship agreement | A final was held, winners checked and paid, and the sponsor received a report without personal data |
 | **Later, if people ask** | Sets at BEPC, Probatoire, Baccalauréat and GCE level; school against school; playing a friend | Each has its own short plan |
 
 ## 20. Related documents
@@ -660,3 +692,4 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | 0.2 | 2026-12-27 | Zebron platform team (written with Claude) | The weekly quiz in RondConnect (section 17) added as the first step, from the owner's idea. No lawyer at this stage, by the owner's decision: the list of legal questions is replaced by a short note on what to check before the first prize (section 16.2). Steps renumbered |
 | 0.3 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's requirement: durations are settings (section 12.1). Recommendation on where badges are kept (section 6.1). Decisions 12 and 13 added |
 | 0.4 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decision: one page, `/rewards/me`, for badges, quiz points, reward points and redeeming, in place of a separate badges page (section 6.1). Open: whether quiz points can be redeemed (decision 13). Decisions 12 to 14 rewritten |
+| 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decisions: only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2, with a check against the rest of the plan). Decision 13 is now how they qualify |
