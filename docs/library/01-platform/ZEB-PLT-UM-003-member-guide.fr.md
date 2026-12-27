@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.79
+version: 1.80
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -435,6 +435,9 @@ nécessaire.
 
 - Touchez une histoire pour la lire. **Read in English** / **Lire en français**
   change la langue.
+- **Écouter** lit l’histoire à voix haute avec la voix du téléphone et marque
+  la phrase lue. **Pause**, retour d’une phrase, ou **Lentement**. Le bouton
+  manque quand l’appareil n’a pas de voix dans cette langue.
 - Chaque histoire se termine par des questions pour en parler. **Histoire
   suivante** ouvre la prochaine.
 - **Ouvrir le livret (PDF)** ouvre les trois histoires, à imprimer ou à garder
@@ -859,3 +862,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.77 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : les histoires pour les enfants, en staging seulement. Approbation du propriétaire nécessaire |
 | 1.78 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : les histoires pour les enfants sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.79 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : la recherche trouve chaque histoire pour les enfants par son titre. Approbation du propriétaire nécessaire |
+| 1.80 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : écouter une histoire. Approbation du propriétaire nécessaire |
