@@ -62,7 +62,7 @@ export class NotificationCenterService {
 
   async markRead(item: ListedNotification): Promise<void> {
     if (item.read) return;
-    if (item.source === 'rondconnect') {
+    if (item.activity) {
       await this.community.markAsRead(item.id);
       return;
     }
@@ -76,13 +76,13 @@ export class NotificationCenterService {
     if (!uid) return;
     await Promise.all([
       tab === 'all' || tab === 'rondconnect' ? this.community.markAllAsRead(uid) : null,
-      tab === 'rondconnect' ? null : this.learning.markAllRead(tab === 'all' ? undefined : new Set(this.items().filter((item) => inTab(item, tab)).map((item) => item.id))),
+      this.learning.markAllRead(tab === 'all' ? undefined : new Set(this.items().filter((item) => !item.activity && inTab(item, tab)).map((item) => item.id))),
     ]);
   }
 
-  /** Every application but RondConnect, whose notifications are deleted after 180 days. */
+  /** Every update; RondConnect activity is deleted after 180 days. */
   async remove(item: ListedNotification): Promise<void> {
     const update = this.learning.items().find((entry) => entry.id === item.id);
-    if (item.source !== 'rondconnect' && update) await this.learning.remove(update);
+    if (!item.activity && update) await this.learning.remove(update);
   }
 }

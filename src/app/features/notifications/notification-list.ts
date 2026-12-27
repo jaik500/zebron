@@ -53,6 +53,8 @@ export interface ListedNotification {
   key: string;
   id: string;
   source: NotificationSource;
+  /** RondConnect activity (communityNotifications); false: an update (users/{uid}/notifications), also the quiz of RondConnect. */
+  activity: boolean;
   title: string;
   body: string;
   /** An address in Zebron, or null when there is nothing to open. */
@@ -97,6 +99,7 @@ export function listNotifications(
       key: `rondconnect:${item.id}`,
       id: item.id,
       source: 'rondconnect' as const,
+      activity: true,
       title: item.message,
       body: '',
       link: communityLink(item),
@@ -110,6 +113,7 @@ export function listNotifications(
       key: `${sourceOf(item)}:${item.id}`,
       id: item.id,
       source: sourceOf(item),
+      activity: false,
       title: item.title,
       body: item.body,
       link: item.link === '/notifications' ? null : item.link,
