@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.87
+version: 1.88
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -815,3 +815,4 @@ ticket at `/support`.
 | 1.85 | 2026-12-27 | Zebron platform team (written with Claude) | §8: search box on the shelf of stories (staging only). Owner approval needed |
 | 1.86 | 2026-12-27 | Zebron platform team (written with Claude) | §8: learning games for children, with their search box (search on staging only). Owner approval needed |
 | 1.87 | 2026-12-27 | Zebron platform team (written with Claude) | §8: the search box of the stories is on zebron.org; its picture. Owner approval needed |
+| 1.88 | 2026-12-27 | Zebron platform team (written with Claude) | §8: the search box of the learning games is on zebron.org. Owner approval needed |

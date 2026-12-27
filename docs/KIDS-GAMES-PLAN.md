@@ -1,6 +1,6 @@
 # Zebron Kids: educational games plan
 
-- **Status:** on staging with 4 games (Market sums added 6 December 2026). Written 6 December 2026.
+- **Status:** on zebron.org with 4 games (Market sums added 6 December 2026). Written 6 December 2026.
 - **Owner decisions pending:** see "Open questions" at the end. Everything
   else below is a default chosen while the owner was away; change it freely.
 
