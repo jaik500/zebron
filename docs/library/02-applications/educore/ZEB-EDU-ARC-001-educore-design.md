@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-001
 title: "Zebron EduCore (design)"
 application: Zebron EduCore
 type: Architecture
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -280,8 +280,10 @@ classes; payments in cash, by MTN MoMo and by bank, each with its own receipt; a
 payment above what is left refused; a wrong payment cancelled with a reason; a
 discount refused without a reason; the money of the day right after the cancelled
 receipt; the settings refused. Seen in English and French at 375 px and 1280 px.
-Not tried there by hand: the fees as head, teacher or registrar (covered by the
-rules tests), and a receipt on paper.
+The head saw every page and could only read and print. The teacher had no tab Fees,
+and all five fees pages were refused by their address (ZEDU-ACC-002). Not tried
+there by hand: the fees as registrar (covered by the rules tests), and a receipt on
+paper.
 
 Usual names of the parts (registration, instalments) are kept in both languages
 (`FEE_NAMES`, `feeNames` in `educore-model.ts`); any other name is shown as typed.
@@ -303,3 +305,4 @@ Usual names of the parts (registration, instalments) are kept in both languages
 | 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | A school opens with its first school year; classes by level; what was checked on staging |
 | 0.3 | 2026-12-26 | Zebron platform team (written with Claude) | Section 11: fees, payments and receipts (step 2) |
 | 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | Fees: what was checked on staging; usual names in both languages |
+| 0.5 | 2026-12-26 | Zebron platform team (written with Claude) | Fees checked on staging as head and as teacher |
