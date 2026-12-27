@@ -122,7 +122,7 @@ import { NotificationSettingsComponent } from './notification-settings.component
               <li class="flex items-start" [class.bg-brand-soft]="!item.read">
                 <ng-template #row>
                   <span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-soft text-sm font-semibold text-brand" aria-hidden="true">
-                    @if (item.source !== 'rondconnect') {
+                    @if (!item.activity) {
                       <mat-icon class="!h-5 !w-5 !text-[20px]">{{ item.icon }}</mat-icon>
                     } @else if (item.actorPhotoUrl) {
                       <img loading="lazy" decoding="async" [src]="item.actorPhotoUrl" alt="" class="h-full w-full object-cover" />
@@ -165,7 +165,7 @@ import { NotificationSettingsComponent } from './notification-settings.component
                     <ng-container [ngTemplateOutlet]="row" />
                   </button>
                 }
-                @if (item.source !== 'rondconnect') {
+                @if (!item.activity) {
                   <button type="button" (click)="remove(item)" [attr.aria-label]="'Remove' | t" [title]="'Remove' | t"
                     class="mr-1 mt-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700">
                     <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">close</mat-icon>

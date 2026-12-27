@@ -137,9 +137,9 @@ type Tab = 'quizzes' | 'prizes' | 'reports' | 'settings';
                 <ul class="mt-3 divide-y divide-gray-100">
                   @for (item of asked(); track item.id) {
                     <li class="flex flex-wrap items-center gap-3 py-3 text-sm">
-                      <span class="min-w-0 flex-1">
+                      <span class="min-w-0 flex-1 basis-full sm:basis-0">
                         <span class="block font-semibold text-[#032D42]">{{ item.points | number }} FCFA · {{ item.name }}{{ item.minor ? ' · under 18' : '' }}</span>
-                        <span class="block text-gray-600">{{ item.operator === 'orange' ? 'Orange' : 'MTN' }} {{ item.payoutNumber }} · asked {{ item.at | date: 'd MMM y' }}</span>
+                        <span class="block text-gray-600">{{ item.operator === 'orange' ? 'Orange' : 'MTN' }} <span class="whitespace-nowrap">{{ item.payoutNumber }}</span> · asked {{ item.at | date: 'd MMM y' }}</span>
                       </span>
                       <button mat-flat-button type="button" (click)="paid(item)" [disabled]="busy()">Paid</button>
                       <button mat-stroked-button type="button" (click)="refuse(item)" [disabled]="busy()">Refuse</button>

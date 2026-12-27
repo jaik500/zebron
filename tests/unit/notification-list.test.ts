@@ -21,6 +21,13 @@ describe('listNotifications', () => {
     expect(list.filter((item) => inTab(item, 'rondconnect'))).toHaveLength(2);
   });
 
+  it('shows the quiz under RondConnect, but keeps it apart from its activity', () => {
+    const quiz = { id: 'w1_result', kind: 'quiz', title: 'q', body: '', link: '/community/quiz', read: false, createdAt: new Date('2026-12-16T10:00:00Z') } as never;
+    const list = listNotifications([community('1', '2026-12-17T10:00:00Z')], [quiz], () => 'quiz');
+    expect(list.map((item) => [item.source, item.activity])).toEqual([['rondconnect', true], ['rondconnect', false]]);
+    expect(list[1].icon).toBe('quiz');
+  });
+
   it('shows one without a time yet first', () => {
     const list = listNotifications([community('old', '2026-12-17T10:00:00Z'), community('new', null)], [], () => '');
     expect(list[0].id).toBe('new');
@@ -39,6 +46,7 @@ describe('the application of each update', () => {
     expect(sourceOf(update('jobs'))).toBe('jobs');
     expect(sourceOf(update('support'))).toBe('support');
     expect(sourceOf(update('bookings'))).toBe('appointments');
+    expect(sourceOf(update('quiz'))).toBe('rondconnect');
     expect(sourceOf(update('other'))).toBe('other');
     expect(sourceOf(update('inventory', 'inventory_assigned_e1'))).toBe('inventory');
     expect(sourceOf(update('inventory', 'inventory_request_r1_1_0'))).toBe('inventory');

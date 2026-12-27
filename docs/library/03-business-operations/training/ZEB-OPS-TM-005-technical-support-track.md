@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.22
+version: 1.23
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -399,7 +399,7 @@ contact to the Zebron owner.
 | Delete a pupil | Not possible from the screen. **Mark as left**, reason **Added by mistake** |
 | A teacher sees another class | Escalate as urgent (security), with the school and the class, without names of pupils |
 
-### Quiz of the Week questions (staging only)
+### Quiz of the Week questions
 
 | Question | Answer |
 | --- | --- |
@@ -917,4 +917,5 @@ number of sales, exact message, and "nothing was cleared".
 | 1.19 | 2026-12-26 | Zebron platform team (written with Claude) | EduCore: two questions about marks (staging only). Owner approval needed |
 | 1.20 | 2026-12-27 | Zebron platform team (written with Claude) | EduCore: two questions about report cards (staging only). Owner approval needed |
 | 1.21 | 2026-12-27 | Zebron platform team (written with Claude) | Questions about the Quiz of the Week (staging only). Owner approval needed |
-| 1.22 | 2026-12-27 | Zebron platform team (written with Claude) | Three questions about the page About our school (staging only). Owner approval needed |
+| 1.22 | 2026-12-27 | Zebron platform team (written with Claude) | The weekly quiz is on zebron.org (ZEB-PLT-RN-146), prizes off. Owner approval needed |
+| 1.23 | 2026-12-27 | Zebron platform team (written with Claude) | Three questions about the page About our school (staging only). Owner approval needed |

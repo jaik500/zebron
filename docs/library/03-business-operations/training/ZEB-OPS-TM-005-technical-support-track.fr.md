@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.22
+version: 1.23
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -410,7 +410,7 @@ transmettez le contact au propriétaire de Zebron.
 | Supprimer un élève | Impossible à l’écran. **Marquer comme parti**, raison **Ajouté par erreur** |
 | Un enseignant voit une autre classe | Transmettez en urgence (sécurité), avec l’école et la classe, sans noms d’élèves |
 
-### Questions sur le Quiz de la semaine (staging seulement)
+### Questions sur le Quiz de la semaine
 
 | Question | Réponse |
 | --- | --- |
@@ -949,4 +949,5 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.19 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : deux questions sur les notes (staging seulement). Approbation du propriétaire nécessaire |
 | 1.20 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : deux questions sur les bulletins (staging seulement). Approbation du propriétaire nécessaire |
 | 1.21 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur le Quiz de la semaine (staging seulement). Approbation du propriétaire nécessaire |
-| 1.22 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Trois questions sur la page À propos de notre école (staging seulement). Approbation du propriétaire nécessaire |
+| 1.22 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine est sur zebron.org (ZEB-PLT-RN-146), sans prix. Approbation du propriétaire nécessaire |
+| 1.23 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Trois questions sur la page À propos de notre école (staging seulement). Approbation du propriétaire nécessaire |

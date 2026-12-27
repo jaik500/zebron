@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.32
+version: 1.33
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -87,7 +87,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | People and connections | Professional profiles, network, recommendations | Signed-in people | /community/people, /community/network | ✔ | 9 | UM-003 §9 |
 | Communities and groups | Official hubs, and circles made by members | Signed-in people | /community/groups | ✔ | 9 | UM-003 §9 |
 | Rewards | Points campaign for Cameroon, only while one is open | Members in Cameroon | /rewards | ✔ | 9 | UM-003 §9 |
-| Quiz of the Week | Five questions, one try, badges; prizes are not switched on | Signed-in people | /community/quiz | **S** | 9 | UM-003 §9 |
+| Quiz of the Week | Five questions, one try, badges; prizes are not switched on | Signed-in people | /community/quiz | ✔ | 9 | UM-003 §9 |
 | Market | Members sell goods; no payment on Zebron | Sellers 18+ | /market | ✔ | 10 | UM-003 §7 |
 | Services | Members offer services; no payment on Zebron | Sellers 15+ in Cameroon, 18+ elsewhere | /services | ✔ | 10 | UM-003 §7 |
 
@@ -141,7 +141,7 @@ For organizations:
 | Users, organizations, requests | Accounts, approvals, suspensions | Platform administrators | /admin/users, /admin/organizations | ✔ | 15 | UM-002 §6 |
 | Moderation | Reports on posts, groups, services, items | Platform administrators | RondConnect, Groups, Services, Market cards | ✔ | 15 | UM-002 §11 |
 | Control Center, country profiles | Status, switches, security, emergency numbers | Platform administrators | /admin/configuration | ✔ | 15 | UM-002 §4, §5 |
-| Pick a Number (weekly quiz) | Prepare quizzes, see who qualified, answer reports | Platform administrators | /admin/quiz | **S** | 15 | UM-002 §11 |
+| Pick a Number (weekly quiz) | Prepare quizzes, see who qualified, answer reports | Platform administrators | /admin/quiz | ✔ | 15 | UM-002 §11 |
 | Prices | Packages and prices on the public page /pricing: draft, preview, publish | Platform administrators; the Zebron owner decides the prices | /admin/pricing | ✔ | 15 | UM-002 §4 |
 | Resources, jobs, content | Listings, jobs, blog, articles, home page look | Platform administrators | Admin dashboard | ✔ | 15 | UM-002 §8, §9, §12 |
 | Partnerships | Agreement templates and records | Platform administrators | /admin/business | ✔ | 15 | UM-002 §18 |
@@ -200,4 +200,5 @@ For organizations:
 | 1.29 | 2026-12-27 | Zebron platform team (written with Claude) | EduCore: preview on zebron.org for platform administrators only. Owner approval needed |
 | 1.30 | 2026-12-27 | Zebron platform team (written with Claude) | EduCore: report cards, on staging only. Owner approval needed |
 | 1.31 | 2026-12-27 | Zebron platform team (written with Claude) | The Quiz of the Week and Admin → Pick a Number, on staging only. Owner approval needed |
-| 1.32 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school, on staging only. Owner approval needed |
+| 1.32 | 2026-12-27 | Zebron platform team (written with Claude) | The weekly quiz is on zebron.org (ZEB-PLT-RN-146), prizes off. Owner approval needed |
+| 1.33 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school, on staging only. Owner approval needed |

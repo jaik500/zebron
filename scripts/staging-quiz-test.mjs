@@ -5,6 +5,7 @@
 //   node scripts/staging-quiz-test.mjs answer     six demo people answer; five have five right answers
 //   node scripts/staging-quiz-test.mjs next       move on: open -> checking -> picking -> finished, without waiting for days
 //   node scripts/staging-quiz-test.mjs pick       three of them give their details and pick a number
+//   node scripts/staging-quiz-test.mjs refuse     Grace refuses the requests to redeem; no money is paid
 //   node scripts/staging-quiz-test.mjs report     show the quiz and the points
 //   node scripts/staging-quiz-test.mjs off        prizes off again
 //   node scripts/staging-quiz-test.mjs admin-off  take Grace's role away again
@@ -161,6 +162,16 @@ async function pick() {
   }
 }
 
+/** "Paid" without a reference must not be accepted; then each request is refused and the points come back. */
+async function refuse() {
+  for (const item of (await manage('requests')).asked) {
+    await manage('answerRequest', { id: item.id, paid: true, method: 'airtime' })
+      .then(() => { throw new Error('Paid was accepted without a reference.'); }, (error) => console.log('Not accepted:', error.message));
+    await manage('answerRequest', { id: item.id, paid: false, reason: 'Test on staging' });
+    console.log(`${item.name}: ${item.points} points refused`);
+  }
+}
+
 async function report() {
   const { settings, quizzes, money, waiting } = await manage('overview');
   console.log('Prizes', settings.prizesOn ? 'on' : 'off', JSON.stringify({ money, waiting }));
@@ -185,7 +196,7 @@ async function setAdmin(on) {
   console.log(`${ADMIN} is ${on ? 'now' : 'no longer'} a platform administrator of ${PROJECT_ID}`);
 }
 
-const steps = { open, answer, next, pick, report, off, admin: () => setAdmin(true), 'admin-off': () => setAdmin(false) };
+const steps = { open, answer, next, pick, refuse, report, off, admin: () => setAdmin(true), 'admin-off': () => setAdmin(false) };
 const step = steps[process.argv[2]];
 if (!step) {
   console.log(`Use: ${Object.keys(steps).join(', ')}`);

@@ -107,3 +107,8 @@ export function timeLeft(ms: number): { text: string; params: Record<string, num
   if (hours) return { text: '{h} h {m} min left', params: { h: hours, m: minutes % 60 } };
   return minutes ? { text: '{m} min left', params: { m: minutes } } : { text: 'Less than a minute left', params: {} };
 }
+
+/** Firebase ends a refusal with its HTTP status (" [409]"). Without it the text is found in French. */
+export function withoutStatus(message: string): string {
+  return message.replace(/\s*\[\d{3}\]$/, '');
+}

@@ -608,6 +608,9 @@ week; the page says when the next one opens.
 
 - **Play**: choose an answer for each question, then press **Send my
   answers**. After that nothing can be changed. The page shows the time left.
+
+![A quiz question with four choices; the chosen one is green](/images/guide/quiz/play.en.png)
+
 - **Results**: about 10 minutes after closing you see your score, the right
   answers with an explanation, and how many people had five right. Nobody
   sees anything before.
@@ -622,6 +625,10 @@ week; the page says when the next one opens.
   before you pick. Winners are shown by nickname, never by real name. Points
   are redeemed on **My points** and paid by hand within 14 days; under 18,
   in airtime or data only. Everyone else plays for badges.
+
+![Pick your number: numbers already taken are struck out, the chosen one is green](/images/guide/quiz/pick.en.png)
+
+![The winners, shown by nickname, with their numbers](/images/guide/quiz/winners.en.png)
 
 ## 10. The blog
 
@@ -656,7 +663,7 @@ their service.
 
 - **Notifications**: the **bell** in the top bar, on every page, counts what
   is new. It opens one list where each notification shows its application:
-  **RondConnect** (comments, replies, likes, follows, connections),
+  **RondConnect** (comments, replies, likes, follows, connections, the quiz),
   **Learning** (courses, assignments, due dates), **Jobs**, **Assets and
   inventory**, **Help desk**, **Support requests** and **Appointments**. The
   filters show **All** and only the applications you have something from.
