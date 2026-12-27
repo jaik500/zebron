@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.11
+version: 0.12
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -700,7 +700,7 @@ Later, a Zebron accessory or a sponsor's gift can take the place of one of the f
 - 5 people or fewer qualify: every number wins. Prizes left over go to the next quiz.
 - While it is open, the page shows which numbers are taken, but **not how many prizes are left**. That is shown after closing. Winners may of course tell their friends; that changes nobody's fair chance at the start.
 - Open for **3 days**, a setting. A notification when it opens, and one the day before it closes to those who have not picked.
-- After the pick: "You won 500 points!" or "Not this time. Try again next week!" The points are on the rewards page at once.
+- After the pick: "You won 500 points!" or "Not this time. Try again next week!" (the second text depends on decision 18). The points are on the rewards page at once.
 - With more than 100 numbers, the member can also type a number.
 
 **The calendar: "a week or less" has a limit.** Everything must be finished before the next weekly quiz:
@@ -717,9 +717,16 @@ So with one quiz a week, 7 days are not possible: 5 are, or 6 without the day fo
 
 | Choice | Good | Less good |
 | --- | --- | --- |
-| **A. The prize goes to the next quiz** (recommended) | Simple; no extra cost; "6 numbers win this week" brings people back | Some weeks have fewer than 5 winners |
-| B. The server draws it among those who picked and did not win | Always 5 winners | A second, less visible draw; "Try again next week" would no longer be true |
-| C. Zebron keeps the money | Costs least | Looks unfair |
+| **A. A draw after closing** among those who picked and did not win (recommended) | All 5 prizes are given every week when at least 5 people picked; it rewards those who came back | A second step to explain, and a second result to announce |
+| B. The prize goes to the next quiz | Simple; "6 numbers win this week" brings people back | Some weeks have fewer than 5 winners |
+| C. Nobody wins it | Costs least | Looks unfair |
+
+With choice A:
+
+- The server draws once, right after closing, with the same secret code as the winning numbers, so that this result can be checked in the same way.
+- One prize per person: someone who already won is not in the draw.
+- If fewer than 5 people picked, each of them wins, and what is left goes to the next quiz.
+- The message after a pick that did not win changes, because the week is not over: "Not this time. Prizes nobody picked are drawn on Wednesday at 18:00." The words "Try again next week!" come after that draw.
 
 **How people can trust it**
 
@@ -727,7 +734,7 @@ So with one quiz a week, 7 days are not possible: 5 are, or 6 without the day fo
 2. **After the quiz,** the list of qualified people is locked, and its number is published: that is how many hidden numbers there are.
 3. **The winning numbers** are calculated from the secret code and the locked list. They are fixed before the first pick and cannot be changed.
 4. **Only the server knows them.** The Admin page does not show them before closing, and no reply to a browser contains them.
-5. **After closing,** the code, the winning numbers and all picks (by nickname) are published. Anyone with some technical knowledge can repeat the calculation.
+5. **After closing,** the code, the winning numbers, all picks (by nickname) and the result of any draw are published. Anyone with some technical knowledge can repeat the calculation.
 6. **The record** keeps all of it, with the times. Nobody can change it in the Admin page.
 
 **What this does not prove:** that Zebron added no false entries. Two people check the list of qualified people before picking opens. And someone with full access to Zebron's servers could in theory work out the numbers early; that is one more reason why staff cannot take part.
@@ -779,7 +786,7 @@ So with one quiz a week, 7 days are not possible: 5 are, or 6 without the day fo
 | 15 | Are redeemed points paid in airtime or Mobile Money? | Airtime first |
 | 16 | Are prize points paid by hand, with airtime or data only for ages 15 to 17? | Yes (section 17.3) |
 | 17 | Do we agree on the details: a balance under 500 can be redeemed in full at deletion, points won honestly are still paid after cheating, and every cancellation is recorded with its reason? | Yes (section 17.3) |
-| 18 | What happens to a winning number that nobody picked? | The prize goes to the next quiz (section 17.4) |
+| 18 | What happens to a winning number that nobody picked: a draw among those who picked and did not win, the next quiz, or nobody? | The draw, right after closing (section 17.4) |
 
 ## 19. Phases
 
@@ -817,3 +824,4 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: prize points can be saved up and redeemed in full or in part from 500. Added: the money still owed. Open: a balance when an account is deleted or excluded (decision 17) |
 | 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: members can redeem before deleting their account; prize points won by cheating are cancelled. Decision 17 now covers only the details |
 | 0.11 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: everyone with five out of five picks a hidden number online, and 5 of them win. Section 17.4 rewritten; it replaces the server's draw and its reserves. Winners no longer wait four weeks. Decision 4 changed, decision 18 added |
+| 0.12 | 2026-12-27 | Zebron platform team (written with Claude) | Decision 18 (still open): the recommendation for a winning number nobody picked is now a draw among those who picked and did not win |
