@@ -58,6 +58,11 @@ import { SchoolFormComponent } from './settings/school-form.component';
                 <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]" [class]="tabs().length > 4 ? 'max-sm:!hidden' : ''">{{ tab.icon }}</mat-icon>{{ tab.label | t }}
               </a>
             }
+            <!-- The organization's own page: mission, vision, team, rules. -->
+            <a [routerLink]="['/partner/org', educore.organizationId(), 'about']" data-testid="tab-about"
+              class="inline-flex shrink-0 items-center gap-1.5 border-b-2 border-transparent px-2 py-2.5 text-sm font-semibold text-slate-600 hover:text-brand sm:px-3">
+              <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]" [class]="tabs().length > 4 ? 'max-sm:!hidden' : ''">info</mat-icon>{{ 'About our school' | t }}
+            </a>
           </div>
         </nav>
       }

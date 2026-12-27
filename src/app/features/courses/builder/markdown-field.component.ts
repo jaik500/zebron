@@ -97,7 +97,7 @@ const TOOLS: FormatTool[] = [
         ></textarea>
       }
     </div>
-    <p class="mt-1 text-xs text-slate-500">{{ 'Select text, then use the buttons to format it. Preview shows it the way learners will see it.' | t }}</p>
+    <p class="mt-1 text-xs text-slate-500">{{ help() | t }}</p>
   `,
   styles: [
     `
@@ -130,12 +130,15 @@ export class MarkdownFieldComponent {
   readonly placeholder = input('');
   /** Tips are short: no headings, code blocks or tables. */
   readonly compact = input(false);
+  /** False outside lessons: no code buttons. */
+  readonly code = input(true);
+  readonly help = input('Select text, then use the buttons to format it. Preview shows it the way learners will see it.');
   readonly valueChange = output<string>();
 
   protected readonly id = `md-${Math.random().toString(36).slice(2, 9)}`;
   protected readonly preview = signal(false);
   protected readonly tools = computed(() =>
-    this.compact() ? TOOLS.filter((tool) => !['h1', 'h2', 'codeblock', 'table'].includes(tool.key)) : TOOLS,
+    TOOLS.filter((tool) => !(this.compact() && ['h1', 'h2', 'codeblock', 'table'].includes(tool.key)) && !(!this.code() && ['code', 'codeblock'].includes(tool.key))),
   );
   protected readonly previewHtml = computed(() => (this.preview() ? renderKnowledgeContent(this.value()) : ''));
 

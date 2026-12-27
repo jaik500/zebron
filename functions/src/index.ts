@@ -2981,3 +2981,4 @@ export {computeRewardPoints, rewardsAction, rewardsAdminAction} from "./rewards"
 export {weeklyQuizAction} from "./weekly-quiz";
 export {weeklyQuizAdminAction} from "./weekly-quiz-admin";
 export {weeklyQuizTick} from "./weekly-quiz-job";
+export {aboutPageAction} from "./about-page";

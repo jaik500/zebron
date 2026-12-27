@@ -702,6 +702,10 @@ allow list: if false;
 allow create, update: if canManageBranding() && validBranding();
 allow delete: if isPlatformAdmin();
 }
+match /organizations/{organizationId}/aboutViews/staff {
+allow get: if isOrganizationStaffOrAbove(organizationId)
+&& (isPlatformAdmin() || isOrganizationConfigurable(organizationId));
+}
 match /organizations/{organizationId}/groups/{groupId}/members/{membershipId} {
 allow get: if isPlatformAdmin()
 || (

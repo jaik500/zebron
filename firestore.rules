@@ -1109,6 +1109,16 @@ service cloud.firestore {
       allow delete: if isPlatformAdmin();
     }
 
+    /*
+     * About our school / About us (ZEB-PLT-ARC-008): the page as staff read
+     * it, in one document. Drafts, versions and editors have no rule: only
+     * aboutPageAction (functions/src/about-page.ts) reads and writes them.
+     */
+    match /organizations/{organizationId}/aboutViews/staff {
+      allow get: if isOrganizationStaffOrAbove(organizationId)
+        && (isPlatformAdmin() || isOrganizationConfigurable(organizationId));
+    }
+
     // ============================================================
     // GROUP MEMBERSHIPS
     // ============================================================
