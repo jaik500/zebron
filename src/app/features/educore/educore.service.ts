@@ -6,7 +6,8 @@ import { httpsCallable } from 'firebase/functions';
 
 import { I18nService } from '../../core/i18n/i18n.service';
 import { firebaseApp, firebaseAuth, firebaseFunctions } from '../../core/services/firebase-config';
-import { FeeLine, MAY, OFFICE, Payment, Pupil, PupilAccount, PupilDetails, ROLES, Right, Role, School, SchoolClass, StaffPerson, Subject, Teaching, TwoNames, Year, byName, inSchoolOrder, matches, searchTerm, startingYear } from './educore-model';
+import { ClosedResults, FeeLine, MAY, OFFICE, Payment, Pupil, PupilAccount, PupilDetails, ROLES, Right, Role, STARTING_PARTS, School, SchoolClass, StaffPerson, Subject, Teaching, TwoNames, Year, byName, inSchoolOrder, matches, searchTerm, startingYear } from './educore-model';
+import { PupilMarks } from './educore-results';
 
 type Data = Record<string, unknown>;
 /** The shared database of business data; an organization can have its own (tenants/{org}.dataHome). */
@@ -28,6 +29,7 @@ export const requestId = (): string => crypto.randomUUID().replace(/-/g, '').sli
 const toSchool = (id: string, data: DocumentData): School => ({
   id, name: text(data['name']), town: text(data['town']), language: text(data['language']) || 'fr', numberPrefix: text(data['numberPrefix']),
   currentYearId: text(data['currentYearId']), pupilCount: number(data['pupilCount']), scale: data['scale'],
+  markParts: list(data['markParts']).length ? list(data['markParts']) : [...STARTING_PARTS],
 });
 const toClass = (id: string, data: DocumentData): SchoolClass => ({
   id, yearId: text(data['yearId']), name: text(data['name']), sortName: text(data['sortName']), subjects: list(data['subjects']), pupilCount: number(data['pupilCount']),
@@ -284,6 +286,36 @@ export class EducoreService {
     const found = await getDoc(this.document('payments', id));
     return found.exists() ? toPayment(found.id, found.data()) : null;
   }
+
+  // ---------------------------------------------------------- marks (owner, head; a teacher in their own subjects)
+
+  /** One subject of a class in a term, by pupil. Asked by its key, as the rules check it. */
+  async marksOf(classId: string, termId: string, subjectId: string): Promise<Record<string, PupilMarks>> {
+    const found = await getDocs(query(this.collection('marks'), where('key', '==', `${classId}_${subjectId}`), where('termId', '==', termId)));
+    return (found.docs[0]?.get('marks') ?? {}) as Record<string, PupilMarks>;
+  }
+  /** Every subject of a class in a term (owner and head). */
+  async marksOfTerm(classId: string, termId: string): Promise<Record<string, Record<string, PupilMarks>>> {
+    const found = await getDocs(query(this.collection('marks'), where('classId', '==', classId), where('termId', '==', termId)));
+    return Object.fromEntries(found.docs.map((item) => [text(item.get('subjectId')), (item.get('marks') ?? {}) as Record<string, PupilMarks>]));
+  }
+  /** The terms closed for a class. */
+  async closedTerms(classId: string): Promise<Set<string>> {
+    const found = await getDocs(query(this.collection('classTerms'), where('classId', '==', classId)));
+    return new Set(found.docs.filter((item) => item.get('closed') === true).map((item) => text(item.get('termId'))));
+  }
+  async closedResults(classId: string, termId: string): Promise<ClosedResults | null> {
+    const found = await getDoc(this.document('classResults', `${classId}_${termId}`));
+    return found.exists() ? (found.data() as ClosedResults) : null;
+  }
+  /** 12.5 as the person writes it; an average always with two decimals. */
+  mark(value: number): string {
+    return value.toLocaleString(this.locale(), { maximumFractionDigits: 2, useGrouping: false });
+  }
+  average(value: number): string {
+    return value.toLocaleString(this.locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false });
+  }
+
   money(amount: number): string {
     return `${amount.toLocaleString(this.locale())}\u00a0FCFA`;
   }

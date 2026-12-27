@@ -159,7 +159,7 @@ interface Draft {
         @if (draft().lines.length) {
           <label class="field">{{ (draft().kind === 'adjusted' && draft().why === 'other' ? 'Note' : 'Note (optional)') | t }}<input name="note" maxlength="300" [ngModel]="draft().note" (ngModelChange)="set({ note: $event })" /></label>
           @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
-          <div class="sticky bottom-0 -mx-2 flex gap-2 border-t border-slate-200 bg-white px-2 py-3 sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
+          <div class="sticky bottom-[var(--zb-app-nav-offset,0px)] z-10 -mx-2 flex flex-wrap gap-2 border-t border-slate-200 bg-white py-3 pl-2 pr-20 transition-[bottom] duration-300 motion-reduce:transition-none sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
             <button type="submit" class="btn btn-main flex-1 sm:flex-none" [disabled]="busy()" data-testid="move-save">{{ (busy() ? 'Saving…' : draft().kind === 'transfer' ? 'Send' : 'Save') | t }} ({{ draft().lines.length }})</button>
             <button type="button" class="btn" (click)="clear()" [disabled]="busy()">{{ 'Start again' | t }}</button>
           </div>

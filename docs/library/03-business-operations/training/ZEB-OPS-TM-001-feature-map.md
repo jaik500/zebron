@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.22
+version: 1.25
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -45,6 +45,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Resources and bootcamps | Directory of services, with each country's emergency numbers | Everyone | /resources, /bootcamps, /cm/ressources | ✔ | 2 | UM-003 §11 |
 | Tax & Pay Calculator | Estimates pay and tax | Everyone | /tax-calculator | ✔ | 2 | All apps page |
 | Zebron Kids | Learning games, no account | Children | /kids, /cm/jeux | ✔ | 2 | Article "Zebron Kids" |
+| Zebron Stories | Three stories to read or print, no account | Children, parents, teachers | /stories, /cm/histoires | ✔ | 2 | Article "Zebron Stories" |
 | Blog | News and guides, with comments | Everyone | /blog | ✔ | 2 | UM-003 §10 |
 | Home page reviews | People rate Zebron, staff approve | Signed-in people | Home page | ✔ | 2 | UM-002 §10 |
 | Donations | One-time gifts by card | Everyone | /donate | ✔ | 2 | Article "Outside services Zebron depends on" |
@@ -114,7 +115,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Refunds and Adjust stock at the till | Refund goods of a receipt; correct stock with a reason | Managers | Till: **Journal**, **Products** | ✔ | 13 | POS manual §11, §13 |
 | Sales performance: sales over time, compared with before and last year | By store, till and cashier, with a file for Excel. No profit and no best products yet | Managers | Till: **Performance** | ✔ | 13 | POS manual §13.1 |
 | Product pictures, **Find an item**, names in French and English | Pictures at the till for cashiers who do not know the goods; each till shows the name in its language | Staff see; managers add | Till: **Find an item**, **Products**; **Assets and inventory → Stock** | ✔ | 13, 17 | POS manual §6, §11 |
-| Zebron EduCore: schools, classes, roles and pupils | A school with its years, subjects and coefficients; pupils one by one or from a spreadsheet; a teacher sees only their classes. Fees by class, payments with a printed receipt, who owes, the money of a day. No marks or report cards yet | School owner, head, registrar, bursar, teacher (roles given in the school) | Dashboard card, only on staging | **S** | 18 | [Manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md) |
+| Zebron EduCore: schools, classes, roles and pupils | A school with its years, subjects and coefficients; pupils one by one or from a spreadsheet; a teacher sees only their classes. Fees by class, payments with a printed receipt, who owes, the money of a day. Marks, averages, ranks, closing a term. No report cards yet | School owner, head, registrar, bursar, teacher (roles given in the school) | Dashboard card, only on staging | **S** | 18 | [Manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md) |
 
 > **Zebron POS:** its live website opened on 5 December 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)); no
@@ -187,3 +188,6 @@ For organizations:
 | 1.21 | 2026-12-26 | Zebron platform team (written with Claude) | PowerPoint in My documents. Owner approval needed |
 | 1.21 | 2026-12-26 | Zebron owner | Approved 1.3 to 1.19, 1.21 ("Approve them all") |
 | 1.22 | 2026-12-26 | Zebron platform team (written with Claude) | EduCore: fees and receipts, on staging only. Owner approval needed |
+| 1.23 | 2026-12-26 | Zebron platform team (written with Claude) | EduCore: marks, on staging only. Owner approval needed |
+| 1.24 | 2026-12-26 | Zebron platform team (written with Claude) | Zebron Stories, on staging only. Owner approval needed |
+| 1.25 | 2026-12-26 | Zebron platform team (written with Claude) | Zebron Stories released. Owner approval needed |

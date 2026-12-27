@@ -19,6 +19,8 @@ import { legacyJobSearch } from './features/jobs/job-search-params';
 import { jobResolver } from './features/jobs/resolvers/job.resolver';
 import { publicBlogFeedResolver, publicBlogPostResolver } from './features/blog/blog-public.resolvers';
 import { publicCourseCatalogResolver, publicCourseResolver } from './features/courses/course-public.resolvers';
+import { storiesOpen } from './features/stories/stories';
+import { storyExists } from './features/stories/story-exists.guard';
 import { cameroonFrontDoorGuard } from './core/country/cameroon-front-door.guard';
 export const routes: Routes = [
     // =====================================================
@@ -80,6 +82,37 @@ export const routes: Routes = [
     { path: 'jeux', redirectTo: 'cm/jeux', pathMatch: 'full' },
     { path: 'games', redirectTo: 'kids', pathMatch: 'full' },
     { path: 'cameroon', redirectTo: 'cm', pathMatch: 'full' },
+    // -----------------------------------------------------
+    // ZEBRON STORIES: stories for children (no account, nothing
+    // sent). /stories follows the site language, /cm/histoires is
+    // French first. Staging only while storiesOpen() says so.
+    // -----------------------------------------------------
+    {
+        path: 'stories',
+        data: { title: 'Zebron | Kids stories', storiesArea: 'stories' },
+        canMatch: [storiesOpen],
+        loadComponent: () => import('./features/stories/stories-shelf.component').then((m) => m.StoriesShelfComponent),
+    },
+    {
+        path: 'stories/:slug',
+        data: { title: 'Zebron | Kids stories', storiesArea: 'stories' },
+        canMatch: [storiesOpen],
+        canActivate: [storyExists],
+        loadComponent: () => import('./features/stories/story.component').then((m) => m.StoryComponent),
+    },
+    {
+        path: 'cm/histoires',
+        data: { title: 'Zebron | Kids stories', storiesArea: 'cm' },
+        canMatch: [storiesOpen],
+        loadComponent: () => import('./features/stories/stories-shelf.component').then((m) => m.StoriesShelfComponent),
+    },
+    {
+        path: 'cm/histoires/:slug',
+        data: { title: 'Zebron | Kids stories', storiesArea: 'cm' },
+        canMatch: [storiesOpen],
+        canActivate: [storyExists],
+        loadComponent: () => import('./features/stories/story.component').then((m) => m.StoryComponent),
+    },
     // -----------------------------------------------------
     // LOGIN
     // -----------------------------------------------------

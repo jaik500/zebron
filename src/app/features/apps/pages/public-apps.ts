@@ -4,6 +4,8 @@
  * Admin → Configuration. Text is English; French is in core/i18n/fr/apps.ts.
  */
 
+import { storiesOpen } from '../../stories/stories';
+
 export interface PublicAppGroup {
   key: string;
   title: string;
@@ -44,6 +46,20 @@ export const PUBLIC_APP_GROUPS: PublicAppGroup[] = [
 export function isListed(app: PublicApp, isAvailable: (featureKey: string) => boolean, pricesPublished: boolean): boolean {
   return (!app.featureKey || isAvailable(app.featureKey)) && (!app.needsPrices || pricesPublished);
 }
+
+/** Listed while the stories are open (storiesOpen). */
+const STORIES_APP: PublicApp = {
+  key: "stories",
+  group: "tools",
+  title: "Stories for children",
+  description: "New stories from Cameroon for children of about 7 to 12, to read on the phone or print. No account, no ads.",
+  audience: "For children, parents and teachers",
+  action: "Read",
+  icon: "menu_book",
+  route: "/stories",
+  requiresSignIn: false,
+  keywords: ["children", "kids", "stories", "reading", "books", "histoires", "contes", "enfants", "lire"],
+};
 
 export const PUBLIC_APPS: PublicApp[] = [
   {
@@ -232,6 +248,7 @@ export const PUBLIC_APPS: PublicApp[] = [
     requiresSignIn: false,
     keywords: ["children", "kids", "games", "learning", "school", "jeux", "enfants"],
   },
+  ...(storiesOpen() ? [STORIES_APP] : []),
   {
     key: "prices",
     group: "organizations",

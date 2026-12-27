@@ -15,7 +15,7 @@ import { EducoreService } from '../educore.service';
   imports: [FormsModule, MatIconModule, TranslatePipe],
   template: `
     <form class="card grid gap-4 p-4 sm:p-5" (ngSubmit)="save()" data-testid="scale-form">
-      <div><h2 class="text-navy">{{ 'Marking scale' | t }}</h2><p class="hint m-0">{{ 'Marks and report cards come later. They will use this scale.' | t }}</p></div>
+      <div><h2 class="text-navy">{{ 'Marking scale' | t }}</h2><p class="hint m-0">{{ 'The marks and averages of every class use this scale.' | t }}</p></div>
       <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <label class="field col-span-2 sm:col-span-1">{{ 'Results are shown as' | t }}
           <select name="kind" [(ngModel)]="scale.kind"><option value="numbers">{{ 'Numbers' | t }}</option><option value="letters">{{ 'Letters' | t }}</option></select>

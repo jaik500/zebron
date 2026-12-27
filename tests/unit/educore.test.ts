@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import * as server from '../../functions/src/educore/educore-core';
 import { EDUCORE_NAME as SERVER_NAME } from '../../functions/src/educore/educore-name';
 import { EDUCORE_NAME } from '../../src/app/core/config/educore-name';
+import { FR_EDUCORE } from '../../src/app/core/i18n/fr/educore';
 import { FRENCH as FRENCH } from '../../src/app/core/i18n/fr';
 import { pupilTemplate, readPupils } from '../../src/app/features/educore/educore-csv';
 import { GUIDE_ARTICLES } from '../../src/app/features/admin/pages/knowledge/guide-import/guide-articles';
@@ -37,14 +38,18 @@ describe('EduCore: the web copy matches the server', () => {
     const source = readdirSync(folder).map((file) => readFileSync(`${folder}/${file}`, 'utf8')).join('\n');
     const messages = [
       ...[...source.matchAll(/EducoreError\(\s*"ZEDU-[A-Z]+-\d+",\s*"([^"]+)"/g)].map((match) => match[1]),
-      ...[...source.matchAll(/\b(?:wrong|required|twoNames|checkReason)\([^"\n]*"([^"]+)"\)/g)].map((match) => match[1]),
+      ...[...source.matchAll(/\b(?:wrong|required|twoNames|checkReason)\([^"\n]*"([^"]+)"\)/g)].map((match) => match[1]).filter((text) => !text.startsWith('ZEDU-')),
     ];
     expect(messages.length).toBeGreaterThan(40);
     const labels = [web.ROLE_LABELS, web.ROLE_HINTS, web.LEFT_LABELS, web.PAY_LABELS].flatMap((list) => Object.values(list));
-    const files = ['educore-csv.ts', 'educore-shell.component.ts', 'settings/settings.component.ts', 'fees/fees-nav.component.ts'].map((file) => readFileSync(`src/app/features/educore/${file}`, 'utf8')).join('\n');
+    const files = ['educore-csv.ts', 'educore-shell.component.ts', 'settings/settings.component.ts', 'fees/fees-nav.component.ts', 'marks/marks-nav.component.ts'].map((file) => readFileSync(`src/app/features/educore/${file}`, 'utf8')).join('\n');
     const texts = [...files.matchAll(/(?:text|label): (?:named \? )?'([^']+)'(?: : '([^']+)')?/g)].flatMap((match) => [match[1], match[2]]).filter(Boolean);
     expect(texts.length).toBeGreaterThan(10);
     expect([...messages, ...labels, ...texts].filter((text) => !french[text])).toEqual([]);
+  });
+
+  it('shows its own French words, not those of another part of the site', () => {
+    expect(Object.entries(FR_EDUCORE).filter(([text, word]) => french[text] !== word)).toEqual([]);
   });
 });
 

@@ -1,0 +1,75 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+import { BOOKLETS, STORIES, StoryLanguage, isStoriesRoute, nextStory, shelfPath, storyBySlug, storyPath } from '../../src/app/features/stories/stories';
+import { STORIES_CONTENT } from '../../src/app/features/stories/stories-content';
+import { storiesText } from '../../src/app/features/stories/stories.i18n';
+
+const LANGUAGES: StoryLanguage[] = ['en', 'fr'];
+const SOURCES = { en: 'content/stories/three-stories.en.html', fr: 'content/stories/trois-histoires.fr.html' };
+const plain = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, '');
+
+describe('Zebron Stories', () => {
+  it('finds a story by its English or French address only', () => {
+    for (const story of STORIES) {
+      expect(storyBySlug(story.slugEn)).toBe(story);
+      expect(storyBySlug(story.slugFr.toUpperCase())).toBe(story);
+      expect(storyPath(story, 'stories')).toBe(`/stories/${story.slugEn}`);
+      expect(storyPath(story, 'cm')).toBe(`${shelfPath('cm')}/${story.slugFr}`);
+    }
+    expect(storyBySlug('unknown')).toBeUndefined();
+    expect(storyBySlug(null)).toBeUndefined();
+    expect(new Set(STORIES.flatMap((story) => [story.slugEn, story.slugFr])).size).toBe(STORIES.length * 2);
+  });
+
+  it('goes through every story and starts again', () => {
+    expect(nextStory(STORIES[0])).toBe(STORIES[1]);
+    expect(nextStory(STORIES[STORIES.length - 1])).toBe(STORIES[0]);
+  });
+
+  it.each(LANGUAGES)('shows the booklet word for word (%s)', (language) => {
+    const source = plain(readFileSync(SOURCES[language], 'utf8'));
+    for (const story of STORIES) {
+      const { title, place, body, talk } = STORIES_CONTENT[story.key][language];
+      for (const paragraph of body.split(/<hr>|<\/p>/).map(plain).filter(Boolean)) expect(source).toContain(paragraph);
+      for (const part of [title, place, talk]) expect(source).toContain(plain(part));
+      expect(body.match(/<p>/g)!.length).toBeGreaterThan(20);
+    }
+  });
+
+  it.each(LANGUAGES)('contains only simple HTML and no review wording (%s)', (language) => {
+    const text = readFileSync(SOURCES[language], 'utf8');
+    expect(text).not.toMatch(/for review|samples|pour être relues|exemples/i);
+    expect(text).toMatch(/artificial intelligence|intelligence artificielle/);
+    for (const story of STORIES) {
+      const { body, talk } = STORIES_CONTENT[story.key][language];
+      const tags = [...(body + talk).matchAll(/<\/?([a-z0-9]+)([^>]*)>/g)];
+      for (const [, tag, attributes] of tags) {
+        expect(['p', 'hr', 'em', 'strong', 'h3', 'ol', 'li', 'table', 'tr', 'th', 'td']).toContain(tag);
+        expect(['', ' scope="col"']).toContain(attributes);
+      }
+    }
+  });
+
+  it('gives a reading time a child of 7 to 12 can keep (90 to 130 words a minute)', () => {
+    for (const story of STORIES) {
+      for (const language of LANGUAGES) {
+        const pace = STORIES_CONTENT[story.key][language].words / story.minutes;
+        expect(pace).toBeGreaterThan(90);
+        expect(pace).toBeLessThan(130);
+      }
+    }
+  });
+
+  it('has a booklet and a teaser in each language', () => {
+    for (const language of LANGUAGES) {
+      expect(existsSync(`public${BOOKLETS[language]}`)).toBe(true);
+      for (const story of STORIES) expect(storiesText(language).teasers[story.key]).toBeTruthy();
+    }
+  });
+
+  it('knows its own pages', () => {
+    for (const url of ['/stories', '/stories/x?a=1', '/cm/histoires', '/cm/histoires#top']) expect(isStoriesRoute(url)).toBe(true);
+    for (const url of ['/', '/storiesx', '/cm', '/blog/stories']) expect(isStoriesRoute(url)).toBe(false);
+  });
+});

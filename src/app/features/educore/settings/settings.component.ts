@@ -6,6 +6,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { EDUCORE_STYLES } from '../educore-ui';
 import { EducoreService } from '../educore.service';
+import { PartsSettingsComponent } from './parts-settings.component';
 import { PeopleSettingsComponent } from './people-settings.component';
 import { ScaleSettingsComponent } from './scale-settings.component';
 import { SchoolFormComponent } from './school-form.component';
@@ -24,7 +25,7 @@ const SECTIONS = [
   selector: 'app-educore-settings',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatIconModule, RouterLink, TranslatePipe, PeopleSettingsComponent, ScaleSettingsComponent, SchoolFormComponent, SubjectSettingsComponent, YearSettingsComponent],
+  imports: [MatIconModule, RouterLink, TranslatePipe, PartsSettingsComponent, PeopleSettingsComponent, ScaleSettingsComponent, SchoolFormComponent, SubjectSettingsComponent, YearSettingsComponent],
   template: `
     @if (!educore.may('settings')) {
       <p class="card m-0 p-5 text-sm">{{ 'Your role in this school does not allow this.' | t }} <span translate="no">(ZEDU-ACC-002)</span></p>
@@ -38,7 +39,7 @@ const SECTIONS = [
       @switch (section()) {
         @case ('years') { <app-year-settings /> }
         @case ('subjects') { <app-subject-settings /> }
-        @case ('marks') { <app-scale-settings /> }
+        @case ('marks') { <app-scale-settings /><app-parts-settings /> }
         @case ('people') { <app-people-settings /> }
         @default {
           <section class="card p-4 sm:p-5">

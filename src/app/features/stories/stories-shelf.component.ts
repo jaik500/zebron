@@ -1,0 +1,152 @@
+import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+
+import { CountryService } from '../../core/country/country.service';
+import { LocalizationService } from '../../core/services/localization.service';
+import { SeoService } from '../../core/services/seo.service';
+import { kidsLanguage } from '../kids/kids-games';
+import { BOOKLETS, STORIES, StoriesArea, shelfPath, storyPath } from './stories';
+import { STORIES_CONTENT } from './stories-content';
+import { storiesText } from './stories.i18n';
+
+/** The shelf of Zebron Stories: /stories (site language) and /cm/histoires (French first). */
+@Component({
+  selector: 'app-stories-shelf',
+  imports: [RouterLink, MatIconModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="mt-16 min-h-[70vh] bg-amber-50" [attr.lang]="language()">
+      <header class="bg-navy text-white">
+        <div class="zb-page py-6 sm:py-8">
+          <div class="flex items-center justify-between gap-3">
+            <h1 class="text-2xl font-black leading-tight sm:text-4xl">{{ t().title }}</h1>
+            <button
+              type="button"
+              (click)="switchLanguage()"
+              class="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-white/25 px-4 text-sm font-semibold text-white transition hover:bg-always-white/10"
+              [attr.lang]="language() === 'fr' ? 'en' : 'fr'"
+              data-testid="stories-language"
+            >
+              <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">translate</mat-icon>
+              {{ t().otherLanguage }}
+            </button>
+          </div>
+          <p class="mt-3 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">{{ t().intro }}</p>
+          <ul class="mt-4 flex flex-wrap gap-2" role="list">
+            @for (promise of t().promises; track promise) {
+              <li class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-sm font-bold text-navy">
+                <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] text-brand">check_circle</mat-icon>
+                {{ promise }}
+              </li>
+            }
+          </ul>
+        </div>
+      </header>
+
+      <div class="zb-page py-6 sm:py-8">
+        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          @for (story of stories(); track story.key) {
+            <li class="flex">
+              <a
+                [routerLink]="story.link"
+                class="group flex min-w-0 flex-1 flex-col rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-sm transition hover:border-brand hover:shadow-md focus-visible:border-brand"
+                data-testid="story-card"
+              >
+                <span class="flex items-center gap-4">
+                  <span aria-hidden="true" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-4xl">{{ story.emoji }}</span>
+                  <span class="min-w-0">
+                    <span class="block text-xl font-black leading-tight text-navy">{{ story.title }}</span>
+                    <span class="mt-1 block text-sm text-slate-600">{{ story.place }}</span>
+                  </span>
+                </span>
+                <span class="mt-3 flex-1 text-base leading-relaxed text-slate-700">{{ story.teaser }}</span>
+                <span class="mt-4 flex items-center justify-between gap-3">
+                  <span class="text-sm text-slate-600">{{ story.time }}</span>
+                  <span class="inline-flex min-h-12 items-center gap-1 rounded-full bg-brand px-5 text-base font-bold text-white transition group-hover:bg-navy">
+                    {{ t().read }}
+                    <mat-icon aria-hidden="true">menu_book</mat-icon>
+                  </span>
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+
+        <section class="mt-6 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6" aria-labelledby="stories-booklet">
+          <h2 id="stories-booklet" class="text-lg font-black text-navy">{{ t().bookletTitle }}</h2>
+          <p class="mt-1 max-w-3xl text-base leading-relaxed text-slate-700">{{ t().bookletText }}</p>
+          <a
+            [href]="booklet()"
+            target="_blank"
+            rel="noopener"
+            class="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:border-brand hover:text-brand"
+            data-testid="stories-booklet"
+          >
+            <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">picture_as_pdf</mat-icon>
+            {{ t().bookletLink }}
+          </a>
+          <h2 class="mt-6 text-lg font-black text-navy">{{ t().parentsTitle }}</h2>
+          <p class="mt-1 max-w-3xl text-base leading-relaxed text-slate-700">{{ t().parentsText }}</p>
+          <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{{ t().about }}</p>
+          <a [routerLink]="gamesPath" class="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand hover:underline">
+            <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">sports_esports</mat-icon>
+            {{ t().games }}
+          </a>
+        </section>
+      </div>
+    </div>
+  `,
+})
+export class StoriesShelfComponent {
+  private readonly localization = inject(LocalizationService);
+  private readonly seo = inject(SeoService);
+  private readonly area: StoriesArea = inject(ActivatedRoute).snapshot.data['storiesArea'] === 'cm' ? 'cm' : 'stories';
+
+  protected readonly gamesPath = this.area === 'cm' ? '/cm/jeux' : '/kids';
+  protected readonly language = computed(() => kidsLanguage(this.localization.language()));
+  protected readonly t = computed(() => storiesText(this.language()));
+  protected readonly booklet = computed(() => BOOKLETS[this.language()]);
+  protected readonly stories = computed(() =>
+    STORIES.map((story) => {
+      const { title, place } = STORIES_CONTENT[story.key][this.language()];
+      return {
+        key: story.key, emoji: story.emoji, title, place,
+        link: storyPath(story, this.area),
+        teaser: this.t().teasers[story.key],
+        time: this.t().minutes.replace('{n}', String(story.minutes)),
+      };
+    }),
+  );
+
+  constructor() {
+    if (this.area === 'cm') {
+      // Like /cm: Cameroon and French for this visit, unless the person chose otherwise.
+      inject(CountryService).useForVisit('CM');
+      this.localization.useLanguageForVisit('fr');
+    }
+    effect(() => {
+      const text = this.t();
+      const path = shelfPath(this.area);
+      this.seo.setPage({
+        title: text.seoTitle,
+        description: text.seoDescription,
+        path,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: text.seoTitle,
+          description: text.seoDescription,
+          url: `https://zebron.org${path}`,
+          inLanguage: this.language(),
+          audience: { '@type': 'PeopleAudience', suggestedMinAge: 7, suggestedMaxAge: 12 },
+          isAccessibleForFree: true,
+        },
+      });
+    });
+  }
+
+  protected switchLanguage(): void {
+    this.localization.chooseLanguage(this.language() === 'fr' ? 'en-US' : 'fr');
+  }
+}

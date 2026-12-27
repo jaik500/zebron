@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.4
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -27,10 +27,10 @@ People who run a school in Zebron EduCore. French: `ZEB-EDU-UM-001-user-manual.f
 | Role | What you can do | Read |
 | --- | --- | --- |
 | **School owner** | Everything, and give every role | All |
-| **Head** | Settings, classes, pupils; give the roles registrar and teacher; see the fees | All |
+| **Head** | Settings, classes, pupils; give the roles registrar and teacher; marks, averages and closing a term; see the fees | All |
 | **Registrar** | Add, import, move and change pupils | Chapters 5 and 6 |
 | **Bursar** | Set the fees, record payments, give receipts; see the pupils and their parents' contacts | Chapters 5 and 8 |
-| **Teacher** | See the pupils of your own classes | Chapter 5 |
+| **Teacher** | See the pupils of your own classes; enter the marks of your subjects | Chapters 5 and 9 |
 
 A role in EduCore is separate from the role in the organization. An
 administrator of the organization without a role in the school sees no pupil.
@@ -57,7 +57,7 @@ organization, 10 at most). Choose the school at the top right.
 | **School** | Name, town, main language, start of the pupil numbers |
 | **Years and terms** | Years, their 1 to 6 terms, and the current year |
 | **Subjects** | Names in French and English, usual coefficient, **Still taught** |
-| **Marking scale** | Numbers or letters, highest mark, pass mark, the letter and word of each range. Marks come later and will use it |
+| **Marking scale** | Numbers or letters, highest mark, pass mark, the letter and word of each range. Below it, **Marks of a term**: what teachers enter, and how much each counts (chapter 9) |
 | **People** | Roles, and the classes and subjects of each teacher (chapter 7) |
 
 **A new school year:** press **New school year**, check the dates, **Save**. Add
@@ -178,15 +178,62 @@ year and why. It comes off the last instalments. Write 0 to take it away.
 A pupil who **changes class** owes the fees of the new class. A pupil who **left**
 is no longer under **Who owes**: open them under **Pupils → Pupils who left**.
 
-## 9. When something goes wrong
+## 9. Marks
+
+Teachers enter the marks of the subjects they teach. The owner and the head can
+enter any mark, and see the averages and ranks. Registrars and bursars see no marks.
+
+**Before the first marks** (owner or head): **Settings → Marking scale**.
+
+1. Check the highest mark and the pass mark. The highest mark cannot change once a mark is entered in the school year.
+2. Under **Marks of a term**, write what teachers enter and how much each counts: Tests 30 and Exam 70, or Sequence 1 and Sequence 2 that count 1 each. **Save.**
+
+**Enter marks** (teacher)
+
+1. **Marks**: choose the class, the term and the subject.
+2. Type the marks. 12,5 and 12.5 are the same. The Enter key goes to the next pupil.
+3. Press **Save**. Only what you changed is saved, so a colleague can work at the same time.
+
+| What you do | What it means |
+| --- | --- |
+| Leave it empty | The mark is still missing. The pupil has no average in this subject yet |
+| Type 0 | A zero. It counts |
+| Press **Abs.** | Absent with a good reason. It does not count |
+
+![The page Marks for 6e A in Mathematics: each pupil with a field for Tests and one for Exam, the button Abs., the average, and Save at the bottom](/images/guide/educore/marks-enter.en.png)
+
+**Averages and ranks** (owner or head): **Marks → Averages and ranks** shows the
+class average, the highest and lowest, how many reached the pass mark, the marks
+still missing by subject, then each pupil by rank. Press a pupil to see the subjects.
+"Not final" means that marks are missing. Two equal averages share a rank, and the
+next rank is skipped: 1, 2, 2, 4.
+
+![Averages and ranks of 6e A: the class average 12.61, one mark still missing in Sport, then the first pupil with the average and rank of each subject](/images/guide/educore/marks-results.en.png)
+
+How it is worked out: the average of a subject uses what you set under **Marks of a
+term**; the general average uses the coefficients of the class. Both have two decimals.
+
+**Close the term** (owner or head), when every mark is in: same page, **Close the
+term**. The results are final and nobody can change a mark. If marks are missing, tick
+**Close although marks are missing**: they do not count.
+
+![The end of the page: the last pupils by rank, the box Close although marks are missing, and the button Close the term](/images/guide/educore/marks-close.en.png)
+
+**Correct a mark after closing:** write why, press **Open the term again**, correct the
+mark, and close the term again.
+
+**A pupil who changes class** in the middle of a term does not take their marks along:
+the head enters in the new class what should count.
+
+## 10. When something goes wrong
 
 Every message ends with an error ID, for example (ZEDU-PUP-002). Do what the
 message says. If it does not help, write to support with the ID, the page and
 the time. Do not send names or pictures of pupils.
 
-## 10. Not there yet
+## 11. Not there yet
 
-The money of the whole school on one page, reminders to parents, marks, report cards, attendance, a page for parents, moving a whole class,
+The money of the whole school on one page, reminders to parents, report cards, the average of the year, attendance, a page for parents, moving a whole class,
 working without a connection, and exporting or deleting the school's data
 yourself.
 
@@ -198,3 +245,5 @@ yourself.
 | 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | Pictures from staging; classes shown by level (chapter 4) |
 | 0.3 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 8: fees, payments and receipts (staging only) |
 | 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 8: pictures from staging |
+| 0.5 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 9: marks, averages, ranks and closing a term (staging only) |
+| 0.6 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 9: pictures from staging |

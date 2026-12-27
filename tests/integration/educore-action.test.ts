@@ -313,6 +313,123 @@ describe("educoreAction", () => {
     });
   });
 
+  describe("marks", () => {
+    let term = "";
+    let yearId = "";
+    const marksId = (subjectId: string, classId = a) => `marks/${classId}_${term}_${subjectId}`;
+    const save = (uid: string, subjectId: string, marks: Record<string, Record<string, unknown>>, classId = a) => call(uid, "saveMarks", { classId, termId: term, subjectId, marks });
+    const close = (uid = "head", extra: Record<string, unknown> = {}) => call(uid, "closeTerm", { classId: a, termId: term, ...extra });
+    beforeEach(async () => {
+      yearId = (await school().get()).get("currentYearId");
+      term = (await read(`years/${yearId}`)).terms[0].id;
+      for (const [id, name] of [["p1", "Secretname"], ["p2", "Second"]]) await call("registrar", "savePupil", { requestId: id, classId: a, pupil: pupil(name) });
+    });
+
+    it("are entered by the owner, the head, and a teacher in their own subjects", async () => {
+      const row = { p1: { tests: 12 } };
+      for (const uid of ["owner", "head", "teacher"]) await save(uid, "start-1", row);
+      for (const uid of ["bursar", "registrar", "admin"]) expect(await refusal(save(uid, "start-1", row)), uid).toBe("ZEDU-ACC-002");
+      expect(await refusal(save("teacher", "start-2", row))).toBe("ZEDU-ACC-002");
+      expect(await refusal(save("teacher", "start-1", row, b))).toBe("ZEDU-ACC-002");
+      // Not a subject of that class.
+      expect(await refusal(save("head", "start-2", row, b))).toBe("ZEDU-SET-002");
+      for (const op of ["closeTerm", "reopenTerm"]) for (const uid of ["teacher", "bursar", "registrar"]) expect(await refusal(call(uid, op, { classId: a, termId: term, reason: "x" })), `${uid} ${op}`).toBe("ZEDU-ACC-002");
+      expect(await refusal(call("teacher", "saveParts", { parts: [{ en: "All", weight: 1 }] }))).toBe("ZEDU-ACC-002");
+    });
+
+    it("keep the work of two people at the same moment, and take a mark away", async () => {
+      await Promise.all([save("teacher", "start-1", { p1: { tests: 12.5 } }), save("head", "start-1", { p2: { tests: "abs" } }), save("owner", "start-1", { p1: { exam: 0 } })]);
+      expect(await read(marksId("start-1"))).toMatchObject({ key: `${a}_start-1`, termId: term, marks: { p1: { tests: 12.5, exam: 0 }, p2: { tests: "abs" } } });
+      await save("teacher", "start-1", { p1: { tests: null } });
+      expect((await read(marksId("start-1"))).marks).toEqual({ p1: { exam: 0 }, p2: { tests: "abs" } });
+    });
+
+    it("refuse what cannot be a mark, an unknown part, and a pupil of another class", async () => {
+      for (const mark of [-1, 20.5, "12", "x", {}, true]) expect(await refusal(save("teacher", "start-1", { p1: { tests: mark } })), String(mark)).toBe("ZEDU-MRK-001");
+      expect(await refusal(save("teacher", "start-1", {}))).toBe("ZEDU-MRK-001");
+      expect(await refusal(save("teacher", "start-1", { p1: { other: 5 } }))).toBe("ZEDU-MRK-007");
+      await call("registrar", "movePupil", { pupilId: "p2", classId: b });
+      expect(await refusal(save("teacher", "start-1", { p1: { tests: 5 }, p2: { tests: 5 } }))).toBe("ZEDU-MRK-005");
+      expect(await read(marksId("start-1"))).toBeUndefined();
+    });
+
+    it("are final when the term is closed, and open again with a reason", async () => {
+      expect(await refusal(close())).toBe("ZEDU-MRK-004");
+      await save("head", "start-1", { p1: { tests: 10, exam: 15 }, p2: { tests: 8, exam: 8 } });
+      await save("head", "start-2", { p1: { tests: 12, exam: 12 }, p2: { tests: 14 } });
+      expect(await refusal(close())).toBe("ZEDU-MRK-003");
+      await close("head", { anyway: true });
+      const results = await read(`classResults/${a}_${term}`);
+      expect(results).toMatchObject({ className: "6e A", missing: 1, scale: { max: 20 } });
+      // 6e A: maths counts 5, French 4. p1: maths 3 + 10.5 = 13.5, French 12, so (67.5 + 48) / 9 = 12.83.
+      expect(results.pupils.find((item: Result) => item.id === "p1").average).toBe(12.83);
+      expect(await read(`classTerms/${a}_${term}`)).toMatchObject({ closed: true, classId: a });
+      expect(await refusal(save("owner", "start-1", { p1: { tests: 20 } }))).toBe("ZEDU-MRK-002");
+      expect(await refusal(close())).toBe("ZEDU-MRK-002");
+
+      // A coefficient changed later does not change what was closed.
+      await call("head", "saveClass", { classId: a, class: { name: "6e A", subjects: [{ ...MATHS, coefficient: 1 }, FRENCH] } });
+      expect((await read(`classResults/${a}_${term}`)).pupils.find((item: Result) => item.id === "p1").average).toBe(12.83);
+
+      const again = (reason: string) => call("head", "reopenTerm", { classId: a, termId: term, reason });
+      expect(await refusal(again(" "))).toBe("ZEDU-MRK-001");
+      await again("A mark was wrong");
+      expect(await refusal(again("Twice"))).toBe("ZEDU-MRK-006");
+      expect(await read(`classResults/${a}_${term}`)).toBeUndefined();
+      await save("teacher", "start-1", { p1: { tests: 11 } });
+    });
+
+    it("never slip in while the term is being closed", async () => {
+      for (const subject of ["start-1", "start-2"]) await save("head", subject, { p1: { tests: 10, exam: 10 }, p2: { tests: 10, exam: 10 } });
+      const [saved] = await Promise.allSettled([save("teacher", "start-1", { p1: { tests: 20, exam: 20 } }), close()]);
+      const kept = (await read(`classResults/${a}_${term}`)).pupils.find((item: Result) => item.id === "p1").subjects[0].average;
+      const stored = (await read(marksId("start-1"))).marks.p1.tests;
+      expect([kept, stored]).toEqual(saved.status === "fulfilled" ? [20, 20] : [10, 10]);
+    });
+
+    it("protect the term, the highest mark and what a part is", async () => {
+      const parts = [{ id: "tests", en: "Sequence 1", fr: "Séquence 1", weight: 1 }, { en: "", fr: "Séquence 2", weight: 1 }];
+      await call("head", "saveParts", { parts });
+      expect((await school().get()).get("markParts")).toMatchObject([{ id: "tests", weight: 1 }, { fr: "Séquence 2" }]);
+      expect(await refusal(call("head", "saveParts", { parts: [] }))).toBe("ZEDU-SET-001");
+      expect(await refusal(call("head", "saveParts", { parts: [{ en: "A", weight: 0 }] }))).toBe("ZEDU-SET-001");
+      const scale = (await school().get()).get("scale");
+      const wider = { ...scale, max: 100, pass: 50 };
+      await call("head", "saveScale", { scale: wider });
+      await call("head", "saveScale", { scale });
+      await save("teacher", "start-1", { p1: { tests: 10 } });
+      expect(await refusal(call("head", "saveScale", { scale: wider }))).toBe("ZEDU-SET-007");
+      await call("head", "saveScale", { scale: { ...scale, pass: 12 } });
+      expect(await refusal(call("head", "saveYear", { yearId, year: { ...YEAR, terms: [{ en: "New", fr: "", startsOn: "2026-09-07", endsOn: "2026-12-18" }] } }))).toBe("ZEDU-SET-006");
+      await call("head", "saveYear", { yearId, year: { ...YEAR, terms: [{ ...YEAR.terms[0], id: term, en: "Term one" }] } });
+    });
+
+    it("are open to a teacher for exactly the subjects they teach now", async () => {
+      const keys = async () => [...(await read("staff/teacher")).markKeys].sort();
+      const of = (...pairs: string[][]) => pairs.map(([classId, subject]) => `${classId}_${subject}`).sort();
+      expect(await keys()).toEqual(of([a, "start-1"]));
+      // The whole class (primary school), then a subject more in that class.
+      await call("head", "saveStaff", { uid: "teacher", roles: ["teacher"], teaching: [{ classId: a, subjectIds: [] }, { classId: b, subjectIds: ["start-1"] }] });
+      expect(await keys()).toEqual(of([a, "start-1"], [a, "start-2"], [b, "start-1"]));
+      await call("head", "saveClass", { classId: a, class: { name: "6e A", subjects: [FRENCH, { subjectId: "start-3", coefficient: 3 }] } });
+      expect(await keys()).toEqual(of([a, "start-2"], [a, "start-3"], [b, "start-1"]));
+      await call("owner", "deleteClass", { classId: b });
+      expect(await keys()).toEqual(of([a, "start-2"], [a, "start-3"]));
+      await save("teacher", "start-3", { p1: { tests: 9 } });
+      await call("head", "saveStaff", { uid: "teacher", roles: ["registrar"] });
+      expect(await keys()).toEqual([]);
+    });
+
+    it("write no pupil's name and no mark in the organization's audit log", async () => {
+      await save("teacher", "start-1", { p1: { tests: 13.37 } });
+      await save("teacher", "start-1", { p1: { tests: 14.41 } });
+      await close("head", { anyway: true });
+      await call("head", "reopenTerm", { classId: a, termId: term, reason: "Private reason" });
+      const text = JSON.stringify((await getFirestore().collection(`organizations/${ORG}/auditLogs`).get()).docs.map((item) => item.data()));
+      expect(text).not.toMatch(/Secretname|Private reason|13\.37|14\.41/);
+    });
+  });
+
   describe("beside the other applications of the organization", () => {
     const pupils = async () => (await school().collection("pupils").get()).size;
     const extra = async () => {

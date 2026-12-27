@@ -58,6 +58,11 @@ export const serverRoutes: ServerRoute[] = [
   // Zebron Kids landing pages (the games themselves are random: browser).
   { path: 'kids', renderMode: RenderMode.Server },
   { path: 'cm/jeux', renderMode: RenderMode.Server },
+  // Zebron Stories: rendered on the server so the text is there at once and Google reads it.
+  { path: 'stories', renderMode: RenderMode.Server },
+  { path: 'stories/:slug', renderMode: RenderMode.Server },
+  { path: 'cm/histoires', renderMode: RenderMode.Server },
+  { path: 'cm/histoires/:slug', renderMode: RenderMode.Server },
   { path: 'blog', renderMode: RenderMode.Server },
   { path: 'blog/manage', renderMode: RenderMode.Client },
   { path: 'blog/write', renderMode: RenderMode.Client },

@@ -3,6 +3,9 @@ import { Routes } from '@angular/router';
 const data = { applicationId: 'educore', title: 'Partner | School', organizationHeader: true };
 
 /** /partner/org/:organizationId/educore (ZEB-EDU-ARC-001 section 6). */
+/** Marks typed but not saved: the page asks first. */
+const canDeactivate = [(page: { canLeave?: () => boolean }) => page?.canLeave?.() ?? true];
+
 export const EDUCORE_ROUTES: Routes = [
   {
     path: '',
@@ -14,6 +17,8 @@ export const EDUCORE_ROUTES: Routes = [
       { path: 'import', data, loadComponent: () => import('./pages/pupil-import.component').then((m) => m.PupilImportComponent) },
       { path: 'classes', data, loadComponent: () => import('./pages/classes.component').then((m) => m.ClassesComponent) },
       { path: 'classes/:classId', data, loadComponent: () => import('./pages/class.component').then((m) => m.ClassComponent) },
+      { path: 'marks', data, canDeactivate, loadComponent: () => import('./marks/marks.component').then((m) => m.MarksComponent) },
+      { path: 'marks/results', data, loadComponent: () => import('./marks/results.component').then((m) => m.ResultsComponent) },
       { path: 'fees', data, loadComponent: () => import('./fees/fees.component').then((m) => m.FeesComponent) },
       { path: 'fees/day', data, loadComponent: () => import('./fees/fees-day.component').then((m) => m.FeesDayComponent) },
       { path: 'fees/lists', data, loadComponent: () => import('./fees/fee-lists.component').then((m) => m.FeeListsComponent) },

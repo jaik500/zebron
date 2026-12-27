@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.30
+version: 1.34
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -99,6 +99,12 @@ notifications and your WhatsApp number".
 2. A resource page: **Verified by Zebron** with its date, **Before you go**,
    **Report a problem**.
 3. The Tax & Pay Calculator, Zebron Kids, the blog, reviews on the home page.
+   Zebron Stories: open /stories, read one story, change the
+   language, then open the booklet with **Get the booklet (PDF)**. Show the line
+   that says who wrote the stories.
+
+   ![The end of a story: the questions, who wrote it, and the next story](/images/guide/stories/end-of-story.en.png)
+
 4. As an administrator: the **Reported problems** and **Due for review**
    filters in Admin → Resources.
 
@@ -1378,9 +1384,38 @@ you look?
 it with the reason, record 5,000. Support never does it for them. (c) The pupil's receipts;
 if none, the bursar looks for the paper receipt or the transaction number.
 
+**Third part: marks** (30 minutes)
+
+**Demonstrate**
+
+1. As teacher: **Marks**. Choose the class, the term and the subject. Type a mark, press Enter, press **Abs.** for one pupil, **Save**.
+2. As head: **Marks → Averages and ranks**. Show the missing marks by subject, then open a pupil.
+3. **Close the term**. As teacher, show that no mark can change. As head, open it again with a reason.
+
+![The page Marks for 6e A in Mathematics: each pupil with a field for Tests and one for Exam, the button Abs., the average, and Save at the bottom](/images/guide/educore/marks-enter.en.png)
+
+![Averages and ranks of 6e A: the class average 12.61, one mark still missing in Sport, then the first pupil with the average and rank of each subject](/images/guide/educore/marks-results.en.png)
+4. **Settings → Marking scale**: show **Marks of a term**, and how much each counts.
+
+**Exercise (staging)**
+
+1. Enter Tests 12 and Exam 15 for an invented pupil. With 30 and 70, what is the average?
+2. Leave one mark empty. What does the head see?
+3. Close the term with that mark missing. Read the message, then close it anyway.
+4. Open the term again, with the reason "Practice".
+
+**Check:** (a) What is the difference between empty, 0 and Abs.? (b) Two pupils are second.
+What is the next rank? (c) A teacher writes "I made a mistake, please change the mark". What
+do you answer?
+
+**Answers:** exercise 1: 3.6 + 10.5 = 14.10. (a) Empty is missing, 0 counts, Abs. does not
+count. (b) 4. (c) Support never changes a mark. The teacher corrects it; if the term is
+closed, the head opens it again first.
+
 **Read more:** [the manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md),
 [error catalogue](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
-Articles (staging): "EduCore: fees, payments and receipts", "Training: fees from the fee list to the
+Articles (staging): "EduCore: marks, averages, ranks and closing a term", "Training: a term of marks, from
+the settings to the final results (whole process)", "EduCore: fees, payments and receipts", "Training: fees from the fee list to the
 cash box (whole process)", "EduCore: open a school and set it up", "EduCore: roles, and who sees
 what", "EduCore: add, import, move and find pupils", "Training: a new school, from the
 switch to the class lists (whole process)".
@@ -1427,3 +1462,7 @@ switch to the class lists (whole process)".
 | 1.28 | 2026-12-26 | Zebron owner | Approved 1.17 to 1.25, 1.27, 1.28 ("Approve them all") |
 | 1.29 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18, second part: fees and receipts (staging only). Owner approval needed |
 | 1.30 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18: pictures of the fees. Owner approval needed |
+| 1.31 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18, third part: marks in EduCore (staging only). Owner approval needed |
+| 1.32 | 2026-12-26 | Zebron platform team (written with Claude) | Module 2: Zebron Stories (staging only). Owner approval needed |
+| 1.33 | 2026-12-26 | Zebron platform team (written with Claude) | EduCore marks: pictures from staging. Owner approval needed |
+| 1.34 | 2026-12-26 | Zebron platform team (written with Claude) | Module 2: Zebron Stories released. Owner approval needed |

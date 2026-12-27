@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.76
+version: 1.78
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -378,6 +378,25 @@ each, 100 documents, 500 MB in all).
 - **⋮ → Keep on this device** to read without a connection.
 - **Quiz me on this part** writes questions from what you're reading (up to 10
   quizzes a day).
+
+### Stories for children
+
+Three new stories from Cameroon for children of about 7 to 12, at **/stories**
+(or **/cm/histoires**, French first). No account is needed.
+
+- Tap a story to read it. **Lire en français** / **Read in English** changes the
+  language.
+- Each story ends with questions to talk about. **Next story** opens the next
+  one.
+- **Get the booklet (PDF)** opens the three stories to print, or to save and
+  read without a connection.
+
+![The shelf of stories on a phone: the language button and the first story](/images/guide/stories/shelf.en.png)
+
+![The end of a story: the questions, who wrote it, and the next story](/images/guide/stories/end-of-story.en.png)
+
+They are new stories, not traditional tales, written with the help of
+artificial intelligence.
 
 ## 9. The community (RondConnect)
 
@@ -755,3 +774,5 @@ ticket at `/support`.
 | 1.75 | 2026-12-26 | Zebron owner | Approved 1.75 ("Approve these too") |
 | 1.76 | 2026-12-26 | Zebron platform team (written with Claude) | §8: PowerPoint files in My documents, kept as a PDF. Owner approval needed |
 | 1.76 | 2026-12-26 | Zebron owner | Approved 1.76 ("Approve both") |
+| 1.77 | 2026-12-26 | Zebron platform team (written with Claude) | §8: stories for children, on staging only. Owner approval needed |
+| 1.78 | 2026-12-26 | Zebron platform team (written with Claude) | §8: stories for children released on zebron.org. Owner approval needed |

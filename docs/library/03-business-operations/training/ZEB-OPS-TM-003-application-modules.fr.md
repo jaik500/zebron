@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.30
+version: 1.34
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -108,7 +108,12 @@ responsable.
 2. La page d’une ressource : **Vérifiée par Zebron** avec sa date, **Avant de vous
    déplacer**, **Signaler un problème**.
 3. Le Calculateur d'impôts et de salaire, Zebron Kids, le blog, les avis de la page
-   d’accueil.
+   d’accueil. Histoires Zebron : ouvrez /cm/histoires, lisez
+   une histoire, changez la langue, puis ouvrez le livret avec **Ouvrir le livret
+   (PDF)**. Montrez la ligne qui dit qui a écrit les histoires.
+
+   ![La fin d’une histoire : les questions, qui l’a écrite, et l’histoire suivante](/images/guide/stories/end-of-story.fr.png)
+
 4. En tant qu’administrateur : les filtres **Reported problems** et **Due for
    review** dans Admin → Resources.
 
@@ -1478,9 +1483,38 @@ avec la raison, enregistre 5 000. L’assistance ne le fait jamais à sa place. 
 de l’élève ; s’il n’y en a pas, l’intendant cherche le reçu papier ou le numéro de
 transaction.
 
+**Troisième partie : les notes** (30 minutes)
+
+**Démonstration**
+
+1. Comme enseignant : **Notes**. Choisissez la classe, le trimestre et la matière. Tapez une note, appuyez sur Entrée, sur **Abs.** pour un élève, puis **Enregistrer**.
+2. Comme chef d’établissement : **Notes → Moyennes et rangs**. Montrez les notes manquantes par matière, puis ouvrez un élève.
+3. **Clôturer le trimestre**. Comme enseignant, montrez qu’aucune note ne peut changer. Comme chef d’établissement, rouvrez-le avec une raison.
+
+![La page Notes pour la 6e A en mathématiques : chaque élève avec un champ Contrôles et un champ Examen, le bouton Abs., la moyenne, et Enregistrer en bas](/images/guide/educore/marks-enter.fr.png)
+
+![Moyennes et rangs de la 6e A : la moyenne de la classe 12,61, une note encore manquante en EPS, puis le premier élève avec la moyenne et le rang de chaque matière](/images/guide/educore/marks-results.fr.png)
+4. **Paramètres → Barème des notes** : montrez **Notes d’un trimestre**, et combien chaque note compte.
+
+**Exercice (staging)**
+
+1. Saisissez Contrôles 12 et Examen 15 pour un élève inventé. Avec 30 et 70, quelle est la moyenne ?
+2. Laissez une note vide. Que voit le chef d’établissement ?
+3. Clôturez le trimestre avec cette note manquante. Lisez le message, puis clôturez quand même.
+4. Rouvrez le trimestre, avec la raison « Exercice ».
+
+**Contrôle :** (a) Quelle différence entre vide, 0 et Abs. ? (b) Deux élèves sont deuxièmes.
+Quel est le rang suivant ? (c) Un enseignant écrit : « Je me suis trompé, changez la note ».
+Que répondez-vous ?
+
+**Réponses :** exercice 1 : 3,6 + 10,5 = 14,10. (a) Vide : la note manque ; 0 compte ; Abs. ne
+compte pas. (b) 4. (c) L’assistance ne change jamais une note. L’enseignant la corrige ; si le
+trimestre est clôturé, le chef d’établissement le rouvre d’abord.
+
 **En savoir plus :** [le manuel](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.fr.md),
 [catalogue des erreurs](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
-Articles (staging, en anglais) : « EduCore: fees, payments and receipts », « Training: fees from
+Articles (staging, en anglais) : « EduCore: marks, averages, ranks and closing a term », « Training: a
+term of marks, from the settings to the final results (whole process) », « EduCore: fees, payments and receipts », « Training: fees from
 the fee list to the cash box (whole process) », « EduCore: open a school and set it up », « EduCore: roles,
 and who sees what », « EduCore: add, import, move and find pupils », « Training: a new
 school, from the switch to the class lists (whole process) ».
@@ -1527,3 +1561,7 @@ school, from the switch to the class lists (whole process) ».
 | 1.28 | 2026-12-26 | Zebron owner | Approuvé 1.17 à 1.25, 1.27, 1.28 ("Approve them all") |
 | 1.29 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, deuxième partie : frais et reçus (staging seulement). Approbation du propriétaire nécessaire |
 | 1.30 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18 : images des frais. Approbation du propriétaire nécessaire |
+| 1.31 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, troisième partie : les notes dans EduCore (staging seulement). Approbation du propriétaire nécessaire |
+| 1.32 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : Histoires Zebron (staging seulement). Approbation du propriétaire nécessaire |
+| 1.33 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Notes dans EduCore : images de staging. Approbation du propriétaire nécessaire |
+| 1.34 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : Histoires Zebron sur zebron.org. Approbation du propriétaire nécessaire |
