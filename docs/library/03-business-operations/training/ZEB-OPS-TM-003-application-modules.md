@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.44
+version: 1.49
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1579,3 +1579,4 @@ switch to the class lists (whole process)".
 | 1.42 | 2026-12-27 | Zebron platform team (written with Claude) | Module 18, fourth part: report cards in EduCore (staging only). Owner approval needed |
 | 1.43 | 2026-12-27 | Zebron platform team (written with Claude) | Module 9 and module 15: the weekly quiz, from the questions to the result (staging only). Owner approval needed |
 | 1.44 | 2026-12-27 | Zebron platform team (written with Claude) | The weekly quiz is on zebron.org (ZEB-PLT-RN-146), prizes off. Owner approval needed |
+| 1.49 | 2026-12-27 | Zebron platform team (written with Claude) | Module 9: the Quiz button on the home page. Owner approval needed |
