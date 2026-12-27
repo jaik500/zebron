@@ -64,8 +64,9 @@ browser (each round is random).
 
 - **No accounts.** The games never ask to sign in and never read who is
   signed in.
-- **No personal data.** Nothing is typed by the child: no names, no ages, no
-  free text.
+- **No personal data.** Nothing is typed by the child in a game: no names, no
+  ages. The search box above the games only filters the cards in the browser;
+  what is typed there is never sent, kept or logged.
 - **No chat.** The help assistant ("Ask for help") is hidden on /kids and
   /cm/jeux pages. No community, comments or sharing links inside the games.
 - **No ads, no sponsored placements, no outside trackers.** Zebron loads no

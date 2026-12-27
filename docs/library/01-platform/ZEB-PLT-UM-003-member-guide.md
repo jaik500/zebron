@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.85
+version: 1.86
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -379,6 +379,19 @@ each, 100 documents, 500 MB in all).
 - **⋮ → Keep on this device** to read without a connection.
 - **Quiz me on this part** writes questions from what you're reading (up to 10
   quizzes a day).
+
+### Learning games for children
+
+Four small free games for children of 4 to 12, at **/kids** (or **/cm/jeux**,
+French first): counting, first letters, a tour of Cameroon and market sums in
+FCFA. No account is needed, there are no ads and nothing is sent.
+
+- **Search the games**, at the top, finds a game by its name or a word on its
+  card, in English or French. On a phone, tap the magnifier first.
+- **Jouer en français** / **Play in English** changes the language (**Français**
+  / **English** on a phone).
+- Tap a game to play: 10 questions, no timer. The stars won stay on this device;
+  **Clear my stars**, at the bottom, removes them.
 
 ### Stories for children
 
@@ -794,3 +807,4 @@ ticket at `/support`.
 | 1.84 | 2026-12-26 | Zebron platform team (written with Claude) | §8: the three more stories and the second booklet released. Owner approval needed |
 | 1.84 | 2026-12-27 | Zebron owner | Approved 1.77 to 1.84 ("approve"; asked for 1.83, whose text is the same as 1.84) |
 | 1.85 | 2026-12-27 | Zebron platform team (written with Claude) | §8: search box on the shelf of stories (staging only). Owner approval needed |
+| 1.86 | 2026-12-27 | Zebron platform team (written with Claude) | §8: learning games for children, with their search box (search on staging only). Owner approval needed |
