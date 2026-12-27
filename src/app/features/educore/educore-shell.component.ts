@@ -31,9 +31,10 @@ import { SchoolFormComponent } from './settings/school-form.component';
         </p>
       }
       @if (educore.state() === 'ready' && educore.school(); as school) {
-        <header class="bg-always-navy text-white" data-testid="school-band">
-          <div class="mx-auto flex max-w-7xl items-center gap-3 px-2 py-3 sm:px-6 lg:px-8">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-always-white text-lg font-bold text-always-navy" aria-hidden="true">{{ school.name.charAt(0) }}</span>
+        <!-- Stays under Zebron's own header (56 px) while the page scrolls. -->
+        <header class="sticky top-14 z-20 bg-always-navy text-white print:static" data-testid="school-band">
+          <div class="mx-auto flex max-w-7xl items-center gap-3 px-2 py-1.5 sm:px-6 sm:py-2 lg:px-8">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-always-white text-base font-bold text-always-navy" aria-hidden="true">{{ school.name.charAt(0) }}</span>
             <div class="min-w-0 flex-1">
               <p class="m-0 truncate text-base font-bold" translate="no">{{ school.name }}</p>
               <p class="m-0 text-xs text-slate-200">

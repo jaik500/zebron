@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.19
+version: 1.20
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -391,6 +391,8 @@ contact to the Zebron owner.
 | The number is already used (ZEDU-PUP-002) | Leave the number empty, or correct it. Pupils who left keep theirs |
 | I am a teacher and Marks says my role does not allow it (ZEDU-ACC-002) | The head opens the teacher under **Settings → People** and presses **Save** |
 | I cannot change a mark (ZEDU-MRK-002) | The term is closed. The head opens it again, with a reason. Support never changes a mark |
+| A mark on a printed report card is wrong | The head opens the term again with a reason, the mark is corrected, the term closed, and the class published again: version 2. Support never changes a card |
+| There is no button **Publish** | The term is open, or nothing changed since the last version |
 | Delete a pupil | Not possible from the screen. **Mark as left**, reason **Added by mistake** |
 | A teacher sees another class | Escalate as urgent (security), with the school and the class, without names of pupils |
 
@@ -897,3 +899,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.18 | 2026-12-26 | Zebron platform team (written with Claude) | The shop's hours in Mobile money and Close the day too. Owner approval needed |
 | 1.18 | 2026-12-26 | Zebron owner | Approved 1.18 ("Approve both") |
 | 1.19 | 2026-12-26 | Zebron platform team (written with Claude) | EduCore: two questions about marks (staging only). Owner approval needed |
+| 1.20 | 2026-12-27 | Zebron platform team (written with Claude) | EduCore: two questions about report cards (staging only). Owner approval needed |

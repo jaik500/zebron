@@ -93,6 +93,27 @@ describe('EduCore: averages', () => {
   });
 });
 
+describe('EduCore: the report card', () => {
+  it('adds up to the general average with the numbers on the paper', () => {
+    const marks = { maths: { p: { tests: 10, exam: 15 } }, french: { p: { tests: 12, exam: 12 } }, art: { p: { tests: 'abs' as const, exam: 'abs' as const } } };
+    const pupil = results({ pupils: people('p'), subjects: [subject('maths', 5), subject('french', 4), subject('art', 1.5)], parts, marks, pass: 10, final: true }).pupils[0];
+    const sums = model.cardPoints(pupil.subjects.map((item, index) => ({ ...item, coefficient: [5, 4, 1.5][index] })));
+    // 13.5 x 5 = 67.5 and 12 x 4 = 48: 115.5 over 9 is 12.83. Art does not count.
+    expect(sums).toEqual({ points: [67.5, 48, null], total: 115.5, coefficients: 9 });
+    expect(pupil.average).toBe(Math.round((sums.total / sums.coefficients) * 100) / 100);
+    expect(model.cardPoints([])).toEqual({ points: [], total: 0, coefficients: 0 });
+  });
+
+  it('has every printed word in both languages', () => {
+    for (const [word, names] of Object.entries(model.CARD_WORDS)) expect(Boolean(names.en && names.fr), word).toBe(true);
+  });
+
+  it('cuts a remark at its length, and an empty one takes it away', () => {
+    expect(core.checkTexts({ a: ' x  y ', b: '   ', c: 5, d: 'z'.repeat(70) }, 60)).toEqual({ a: 'x y', b: null, c: null, d: 'z'.repeat(60) });
+    for (const value of [undefined, null, 'x', ['x']]) expect(core.checkTexts(value, 60)).toEqual({});
+  });
+});
+
 describe('EduCore: what a teacher types', () => {
   it('reads a comma or a point, empty, absent, and refuses the rest', () => {
     const read = (typed: string) => model.readMark(typed, 20);

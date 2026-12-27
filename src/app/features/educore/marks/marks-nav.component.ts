@@ -4,7 +4,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { EducoreService } from '../educore.service';
 
-/** The two views of the marks, for those who see the results. A teacher only enters marks. */
+/** The three views of the marks, for those who see the results. A teacher only enters marks. */
 @Component({
   selector: 'app-marks-nav',
   standalone: true,
@@ -24,5 +24,5 @@ import { EducoreService } from '../educore.service';
 })
 export class MarksNavComponent {
   protected readonly educore = inject(EducoreService);
-  protected readonly views = [{ path: '', label: 'Enter marks' }, { path: 'results', label: 'Averages and ranks' }];
+  protected readonly views = [{ path: '', label: 'Enter marks' }, { path: 'results', label: 'Averages and ranks' }, { path: 'cards', label: 'Report cards' }];
 }

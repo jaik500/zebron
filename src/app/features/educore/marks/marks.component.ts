@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { Pupil, currentTerm, fullName, readMark, schoolDay } from '../educore-model';
+import { LIMITS, Pupil, currentTerm, fullName, readMark, schoolDay } from '../educore-model';
 import { ABSENT, Mark, PupilMarks, subjectAverage } from '../educore-results';
 import { EDUCORE_STYLES } from '../educore-ui';
 import { EducoreService } from '../educore.service';
@@ -42,6 +42,7 @@ import { MarksNavComponent } from './marks-nav.component';
       } @else if (shown()) {
         @if (closed()) { <p class="m-0 mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="marks-closed">{{ 'This term is closed for this class. The head can open it again.' | t }}</p> }
         @else { <p class="hint m-0 mt-3">{{ 'Marks out of {max}. Leave a mark empty when it is still missing; type 0 for a zero. Press Abs. when the pupil was absent with a good reason: it does not count.' | t: { max: max() } }}</p> }
+        @if (pupils().length) { <label class="mt-2 inline-flex items-center gap-2 text-sm"><input type="checkbox" class="h-4 w-4" [checked]="withRemarks()" (change)="withRemarks.set(!withRemarks())" data-testid="remarks-show" />{{ 'Show the remarks for the report cards' | t }}</label> }
         <ul class="card lines !mt-2 overflow-hidden" data-testid="marks-list">
           @for (pupil of pupils(); track pupil.id; let row = $index) {
             <li class="grid gap-x-4 gap-y-1.5 px-3 py-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:px-4" data-testid="marks-row">
@@ -65,15 +66,19 @@ import { MarksNavComponent } from './marks-nav.component';
                   </div>
                 }
               </div>
+              @if (withRemarks()) {
+                <input class="h-9 w-full rounded-lg border border-slate-300 bg-white px-2 text-sm text-navy disabled:bg-slate-50 sm:col-span-2" autocomplete="off" [maxLength]="remarkLength" [value]="remarks()[pupil.id] ?? ''" [disabled]="closed()"
+                  [placeholder]="'Remark' | t" [attr.aria-label]="('Remark' | t) + ', ' + fullName(pupil)" (input)="remark(pupil.id, $event)" data-testid="remark" />
+              }
             </li>
           } @empty { <li class="p-4 text-sm">{{ 'No pupil in this class yet.' | t }}</li> }
         </ul>
         @if (!closed() && pupils().length) {
           <div class="sticky bottom-[var(--zb-app-nav-offset,0px)] z-10 mt-3 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white py-2 pl-3 pr-20 transition-[bottom] duration-300 motion-reduce:transition-none">
-            <button type="button" class="btn btn-main" (click)="save()" [disabled]="busy() || !changes().length || bad() > 0" data-testid="marks-save">{{ (busy() ? 'Saving…' : 'Save') | t }}</button>
+            <button type="button" class="btn btn-main" (click)="save()" [disabled]="busy() || !unsaved() || bad() > 0" data-testid="marks-save">{{ (busy() ? 'Saving…' : 'Save') | t }}</button>
             <p class="m-0 min-w-0 flex-1 text-sm" role="status" data-testid="marks-status">
               @if (bad()) { <span class="text-red-700">{{ 'A mark goes from 0 to {max}, with two decimals at most.' | t: { max: max() } }}</span> }
-              @else if (changes().length) { {{ 'Not saved yet: {count}' | t: { count: changes().length } }} }
+              @else if (unsaved()) { {{ 'Not saved yet: {count}' | t: { count: unsaved() } }} }
               @else if (saved()) { <span class="font-semibold text-emerald-700">{{ 'Saved.' | t }}</span> }
               @else if (missing()) { {{ 'Marks still missing: {count}' | t: { count: missing() } }} }
               @else { {{ 'All the marks are in.' | t }} }
@@ -105,6 +110,12 @@ export class MarksComponent {
   /** What each field holds, by "pupil|part". */
   protected readonly cells = signal<Partial<Record<string, string>>>({});
 
+  /** Remarks are shown when asked for, or when there are some. */
+  protected readonly withRemarks = signal(false);
+  protected readonly remarkLength = LIMITS.remark;
+  private readonly storedRemarks = signal<Record<string, string>>({});
+  protected readonly remarks = signal<Record<string, string>>({});
+
   protected readonly parts = computed(() => this.educore.school()?.markParts ?? []);
   protected readonly max = computed(() => this.educore.school()?.scale.max ?? 20);
   private readonly group = computed(() => this.educore.classes().find((item) => item.id === this.query()?.get('class')) ?? this.educore.classes()[0]);
@@ -121,6 +132,8 @@ export class MarksComponent {
     const mark = readMark(this.cells()[`${pupil.id}|${part.id}`] ?? '', this.max());
     return mark === (this.stored()[pupil.id]?.[part.id] ?? null) ? [] : [{ pupilId: pupil.id, part: part.id, mark }];
   })));
+  private readonly remarkChanges = computed(() => this.pupils().filter(({ id }) => (this.remarks()[id] ?? '').trim() !== (this.storedRemarks()[id] ?? '')).map(({ id }) => [id, this.remarks()[id].trim()] as const));
+  protected readonly unsaved = computed(() => this.changes().length + this.remarkChanges().length);
   protected readonly bad = computed(() => this.changes().filter((item) => item.mark === undefined).length);
   protected readonly missing = computed(() => this.pupils().reduce((sum, pupil) => sum + this.parts().filter((part) => this.stored()[pupil.id]?.[part.id] === undefined).length, 0));
   private readonly averages = computed(() => new Map(this.pupils().map((pupil) => {
@@ -161,15 +174,20 @@ export class MarksComponent {
     this.pupils.set([]);
     this.stored.set({});
     this.cells.set({});
+    this.storedRemarks.set({});
+    this.remarks.set({});
     if (!classId || !termId || !subjectId || !this.educore.may('marks')) return this.loading.set(false);
     this.loading.set(true);
     const current = () => classId === this.classId() && termId === this.termId() && subjectId === this.subjectId();
     try {
-      const [pupils, marks, closed] = await Promise.all([this.educore.pupilsOf(classId), this.educore.marksOf(classId, termId, subjectId), this.educore.closedTerms(classId)]);
+      const [pupils, { marks, remarks }, closed] = await Promise.all([this.educore.pupilsOf(classId), this.educore.marksOf(classId, termId, subjectId), this.educore.closedTerms(classId)]);
       if (!current()) return;
       this.pupils.set(pupils);
       this.closed.set(closed.has(termId));
       this.stored.set(marks);
+      this.storedRemarks.set(remarks);
+      this.remarks.set({ ...remarks });
+      if (Object.keys(remarks).length) this.withRemarks.set(true);
       this.cells.set(Object.fromEntries(Object.entries(marks).flatMap(([pupilId, row]) => Object.entries(row).map(([part, mark]) => [`${pupilId}|${part}`, this.show(mark)]))));
       this.shown.set(true);
     } catch (error) {
@@ -189,6 +207,10 @@ export class MarksComponent {
     this.saved.set(false);
     this.cells.update((cells) => ({ ...cells, [key]: typed }));
   }
+  protected remark(pupilId: string, event: Event): void {
+    this.saved.set(false);
+    this.remarks.update((remarks) => ({ ...remarks, [pupilId]: (event.target as HTMLInputElement).value }));
+  }
   /** Enter goes down the list, as on paper. */
   protected next(part: string, row: number, event: Event): void {
     event.preventDefault();
@@ -207,23 +229,27 @@ export class MarksComponent {
 
   /** Used by the route's canDeactivate, and before another class is shown. */
   canLeave(): boolean {
-    return !this.changes().length || confirm(this.i18n.t('Some marks are not saved. Leave without saving them?'));
+    return !this.unsaved() || confirm(this.i18n.t('Some marks are not saved. Leave without saving them?'));
   }
   @HostListener('window:beforeunload', ['$event'])
   protected warn(event: BeforeUnloadEvent): void {
-    if (this.changes().length) event.preventDefault();
+    if (this.unsaved()) event.preventDefault();
   }
 
   protected async save(): Promise<void> {
     const changes = this.changes();
-    if (this.busy() || !changes.length || this.bad()) return;
+    const remarkChanges = this.remarkChanges();
+    if (this.busy() || !this.unsaved() || this.bad()) return;
     const marks: Record<string, Record<string, Mark | null>> = {};
     for (const { pupilId, part, mark } of changes) (marks[pupilId] ??= {})[part] = mark ?? null;
     const place = [this.classId(), this.termId(), this.subjectId()].join();
     this.busy.set(true);
     this.error.set('');
     try {
-      await this.educore.call('saveMarks', { classId: this.classId(), termId: this.termId(), subjectId: this.subjectId(), marks });
+      await this.educore.call('saveMarks', {
+        classId: this.classId(), termId: this.termId(), subjectId: this.subjectId(),
+        ...(changes.length ? { marks } : {}), ...(remarkChanges.length ? { remarks: Object.fromEntries(remarkChanges) } : {}),
+      });
       if (place !== [this.classId(), this.termId(), this.subjectId()].join()) return;
       // What was typed while saving stays "not saved yet".
       this.stored.update((stored) => {
@@ -234,6 +260,7 @@ export class MarksComponent {
         }
         return after;
       });
+      this.storedRemarks.update((stored) => ({ ...stored, ...Object.fromEntries(remarkChanges) }));
       this.saved.set(true);
     } catch (error) {
       this.error.set(this.educore.explain(error));
