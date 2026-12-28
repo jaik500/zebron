@@ -293,6 +293,14 @@ export class MarketService {
     }
   }
 
+  /** A saved photo as a file, so the photo editor can open it (needs the website's address in storage.cors.json). */
+  async storedPhotoFile(url: string): Promise<File> {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Photo not downloaded (${response.status}).`);
+    const blob = await response.blob();
+    return new File([blob], 'photo', { type: blob.type });
+  }
+
   /** Uploads a prepared photo to marketItems/{uid}/{itemId}/ (storage.rules). */
   async uploadPhoto(userId: string, itemId: string, photo: { blob: Blob; width: number; height: number }, index: number): Promise<MarketPhoto> {
     const extension = photo.blob.type === 'image/webp' ? 'webp' : 'jpg';

@@ -18,7 +18,8 @@ export interface CropBox {
   height: number;
 }
 
-export type CropShape = 'free' | 'square' | 'portrait' | 'wide';
+/** `whole`: any crop, shown whole in the middle of a white square (Market photos). */
+export type CropShape = 'free' | 'square' | 'portrait' | 'wide' | 'whole';
 
 export interface PhotoEdits {
   turns: number;
@@ -45,6 +46,7 @@ export const CROP_RATIOS: Record<CropShape, number | null> = {
   square: 1,
   portrait: 4 / 5,
   wide: 16 / 9,
+  whole: null,
 };
 
 /** The crop is never smaller than this part of a side, so its corners stay easy to hold. */
@@ -62,6 +64,7 @@ export function noEdits(): PhotoEdits {
 export function isUnedited(edits: PhotoEdits): boolean {
   const { crop } = edits;
   return (
+    edits.shape !== 'whole' &&
     edits.turns === 0 &&
     !edits.flipped &&
     edits.brightness === 0 &&
@@ -115,6 +118,7 @@ function heightPerWidth(shape: CropShape, view: Size): number | null {
 
 /** Chooses a shape: the largest crop of that shape, as near as possible to the middle of the current one. */
 export function withShape(edits: PhotoEdits, shape: CropShape, photo: Size): PhotoEdits {
+  if (shape === 'whole') return { ...edits, shape, crop: { ...FULL } };
   const slope = heightPerWidth(shape, viewSize(photo, edits.turns));
   if (slope === null) return { ...edits, shape };
   const width = Math.min(1, 1 / slope);
@@ -171,6 +175,46 @@ export function resizeCrop(crop: CropBox, handle: CropHandle, dx: number, dy: nu
   return { x: left ? right - width : crop.x, y: top ? bottom - height : crop.y, width, height };
 }
 
+// ---------- Zoom (set shapes) ----------
+
+/** The largest and smallest width of a crop of this shape, in fractions of the view; null without a set shape. */
+function widthRange(edits: PhotoEdits, photo: Size): { slope: number; most: number; least: number } | null {
+  const slope = heightPerWidth(edits.shape, viewSize(photo, edits.turns));
+  if (slope === null) return null;
+  const most = Math.min(1, 1 / slope);
+  return { slope, most, least: Math.min(most, Math.max(MIN_CROP, MIN_CROP / slope)) };
+}
+
+/** How far the crop is zoomed in: 1 = the largest crop of its shape. */
+export function zoomOf(edits: PhotoEdits, photo: Size): number {
+  const range = widthRange(edits, photo);
+  return range ? Math.max(1, range.most / edits.crop.width) : 1;
+}
+
+/** The closest zoom allowed for this shape (1 = no zoom). */
+export function maxZoom(edits: PhotoEdits, photo: Size): number {
+  const range = widthRange(edits, photo);
+  return range ? range.most / range.least : 1;
+}
+
+/** Zooms around the middle of the crop, staying inside the photo. */
+export function zoomTo(edits: PhotoEdits, photo: Size, zoom: number): PhotoEdits {
+  const range = widthRange(edits, photo);
+  if (!range) return edits;
+  const width = clamp(range.most / zoom, range.least, range.most);
+  const height = Math.min(1, width * range.slope);
+  const { crop } = edits;
+  return {
+    ...edits,
+    crop: {
+      x: clamp(crop.x + crop.width / 2 - width / 2, 0, 1 - width),
+      y: clamp(crop.y + crop.height / 2 - height / 2, 0, 1 - height),
+      width,
+      height,
+    },
+  };
+}
+
 // ---------- Drawing the result ----------
 
 /** The cropped part in whole pixels of the original photo (before turning and flipping). */
@@ -190,7 +234,18 @@ export function sourceBox(edits: PhotoEdits, photo: Size): CropBox {
 /** The finished photo's size: the crop's own pixels, shrunk to fit maxSide, never enlarged. */
 export function resultSize(edits: PhotoEdits, photo: Size, maxSide: number): Size {
   const size = viewSize(sourceBox(edits, photo), edits.turns);
-  return fitWithin(size.width, size.height, maxSide);
+  const fitted = fitWithin(size.width, size.height, maxSide);
+  if (edits.shape !== 'whole') return fitted;
+  const side = Math.max(fitted.width, fitted.height);
+  return { width: side, height: side };
+}
+
+/** Where a part of this size sits, whole and in the middle, on a canvas of size `on`. */
+export function placeWhole(part: Size, on: Size): CropBox {
+  const scale = Math.min(on.width / part.width, on.height / part.height);
+  const width = Math.max(1, Math.round(part.width * scale));
+  const height = Math.max(1, Math.round(part.height * scale));
+  return { x: Math.floor((on.width - width) / 2), y: Math.floor((on.height - height) / 2), width, height };
 }
 
 /** Brightness and contrast as multipliers (1 = unchanged). */

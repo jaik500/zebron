@@ -4,7 +4,7 @@ import { deleteObject, getDownloadURL, ref, uploadBytes } from 'firebase/storage
 import { firebaseStorage } from '../../../../core/services/firebase-config';
 import { CommunityPostImage } from '../../models/community-post.model';
 import { POST_IMAGE_MAX_SIDE, POST_IMAGE_MAX_STORED_BYTES, fitWithin, imageFileProblem } from './post-attachments';
-import { CropBox, PhotoEdits, Size, encodeWithin, isUnedited, levelsTable, resultSize, sourceBox, viewSize } from './photo-edit';
+import { CropBox, PhotoEdits, Size, encodeWithin, isUnedited, levelsTable, placeWhole, resultSize, sourceBox, viewSize } from './photo-edit';
 
 /**
  * Photos in Community posts.
@@ -42,17 +42,18 @@ export class CommunityPostImageService {
   /**
    * The photo with the person's edits, always made from the original file (so
    * editing again loses no quality) and never larger than `maxBytes`, the
-   * size of the same photo without edits. Throws a readable message.
+   * size of the same photo without edits; at most `maxSide` pixels a side.
+   * Throws a readable message.
    */
-  async edit(file: File, edits: PhotoEdits, maxBytes: number): Promise<{ blob: Blob; width: number; height: number; previewUrl: string }> {
-    if (isUnedited(edits)) return this.prepare(file);
+  async edit(file: File, edits: PhotoEdits, maxBytes: number, maxSide = POST_IMAGE_MAX_SIDE): Promise<{ blob: Blob; width: number; height: number; previewUrl: string }> {
+    if (isUnedited(edits) && maxSide === POST_IMAGE_MAX_SIDE) return this.prepare(file);
     const bitmap = await this.open(file);
     try {
       const source = sourceBox(edits, bitmap);
       const result = await encodeWithin(
-        resultSize(edits, bitmap, POST_IMAGE_MAX_SIDE),
+        resultSize(edits, bitmap, maxSide),
         Math.min(maxBytes, POST_IMAGE_MAX_STORED_BYTES),
-        (size, quality) => this.encode(this.draw(bitmap, source, size, edits), quality),
+        (size, quality) => this.encode(this.drawResult(bitmap, source, size, edits), quality),
       );
       if (!result) throw new Error('This photo could not be saved with these changes. Try other ones.');
       return { ...result, previewUrl: URL.createObjectURL(result.blob) };
@@ -80,6 +81,21 @@ export class CommunityPostImageService {
     } catch {
       throw new Error('This photo could not be opened. Try another one.');
     }
+  }
+
+  /** The finished picture: draw(), or for the shape `whole` the whole part in the middle of a white square. */
+  drawResult(photo: ImageBitmap | HTMLCanvasElement, source: CropBox, size: Size, edits: PhotoEdits): HTMLCanvasElement {
+    if (edits.shape !== 'whole') return this.draw(photo, source, size, edits);
+    const place = placeWhole(viewSize(source, edits.turns), size);
+    const canvas = document.createElement('canvas');
+    canvas.width = size.width;
+    canvas.height = size.height;
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('This browser could not prepare the photo.');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, size.width, size.height);
+    context.drawImage(this.draw(photo, source, place, edits), place.x, place.y);
+    return canvas;
   }
 
   /** Draws part of a photo on a new canvas of this size, turned, flipped and lightened as asked. */
