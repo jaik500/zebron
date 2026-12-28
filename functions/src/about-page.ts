@@ -175,6 +175,8 @@ const ACTIONS: Record<string, Action> = {
   load: async (context) => {
     const page = await readPage(context.organization);
     if (!page) return {setup: null, sections: [], mayNameEditors: context.administrator};
+    // Pages started before 28 December 2026 did not say their kind on the organization.
+    if (!(await context.organization.get()).get("aboutPageKind")) await context.organization.update({aboutPageKind: page.setup.template});
     await purge(context, page);
     return editorPage(context, page);
   },
@@ -185,7 +187,7 @@ const ACTIONS: Record<string, Action> = {
     await getFirestore().runTransaction(async (transaction) => {
       if ((await transaction.get(setupRef(organization))).exists) return;
       transaction.set(setupRef(organization), page.setup);
-      transaction.update(organization, {aboutPage: "on"});
+      transaction.update(organization, {aboutPage: "on", aboutPageKind: page.setup.template});
       transaction.set(staffRef(organization), {...staffView(page.setup, page.sections), updatedAt: Date.now()});
       for (const section of page.sections) transaction.set(organization.collection("aboutSections").doc(section.id), section);
     });
