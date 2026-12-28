@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.38
+version: 1.40
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -210,3 +210,4 @@ For organizations:
 | 1.36 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school is on zebron.org (ZEB-PLT-RN-149). Owner approval needed |
 | 1.37 | 2026-12-27 | Zebron platform team (written with Claude) | Adjust photo in Market, on staging only. Owner approval needed |
 | 1.38 | 2026-12-27 | Zebron platform team (written with Claude) | Approved tills and **Can use the till**, on staging only. Owner approval needed |
+| 1.40 | 2026-12-28 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |

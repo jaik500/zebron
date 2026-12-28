@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.35
+version: 1.36
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-05
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -749,3 +749,4 @@ reason on that page; contact Zebron.
 | 1.33 | 2026-12-27 | Zebron platform team (written with Claude) | §5: the page About us / About our school (staging only). Owner approval needed |
 | 1.34 | 2026-12-27 | Zebron platform team (written with Claude) | §5: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |
 | 1.35 | 2026-12-27 | Zebron platform team (written with Claude) | §6: **Can use the till** for people with the Staff role (being tested). Owner approval needed |
+| 1.36 | 2026-12-28 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |

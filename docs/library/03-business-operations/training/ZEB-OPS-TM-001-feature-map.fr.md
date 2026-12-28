@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.38
+version: 1.40
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -213,3 +213,4 @@ les organisations :
 | 1.36 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | La page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149). Approbation du propriétaire nécessaire |
 | 1.37 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Ajuster la photo dans le Marché, en staging seulement. Approbation du propriétaire nécessaire |
 | 1.38 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Caisses approuvées et **Peut utiliser la caisse**, en staging seulement. Approbation du propriétaire nécessaire |
+| 1.40 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |

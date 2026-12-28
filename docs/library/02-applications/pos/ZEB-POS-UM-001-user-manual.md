@@ -3,13 +3,13 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.16
+version: 1.17
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-05
-last_reviewed: 2026-12-05
+last_reviewed: 2026-12-28
 next_review: 2027-06-05
 classification: Public
 language: en
@@ -631,3 +631,4 @@ The product has no English name yet. A manager adds it on the product.
 | 1.14 | 2026-12-26 | Zebron owner | Approved 1.14 ("Approve it") |
 | 1.15 | 2026-12-27 | Zebron platform team (written with Claude) | §1, §3 to §5, §8 to §10, §13, §16: approved devices, **Can use the till**, replacing a till, late sales, the 3-day reminder (being tested). Owner approval needed |
 | 1.16 | 2026-12-28 | Zebron platform team (written with Claude) | §9: waiting sales are tried again by themselves; §10: pictures of moving a till, a replaced till and late sales (being tested). Owner approval needed |
+| 1.17 | 2026-12-28 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |

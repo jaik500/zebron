@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.25
+version: 1.26
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -925,3 +925,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.23 | 2026-12-27 | Zebron platform team (written with Claude) | Three questions about the page About our school (staging only). Owner approval needed |
 | 1.24 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school is on zebron.org (ZEB-PLT-RN-149). Owner approval needed |
 | 1.25 | 2026-12-27 | Zebron platform team (written with Claude) | Four questions about approved tills (staging only). Owner approval needed |
+| 1.26 | 2026-12-28 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |

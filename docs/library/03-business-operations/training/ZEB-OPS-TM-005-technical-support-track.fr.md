@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.25
+version: 1.26
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -957,3 +957,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.23 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Trois questions sur la page À propos de notre école (staging seulement). Approbation du propriétaire nécessaire |
 | 1.24 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | La page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149). Approbation du propriétaire nécessaire |
 | 1.25 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Quatre questions sur les caisses approuvées (staging seulement). Approbation du propriétaire nécessaire |
+| 1.26 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |

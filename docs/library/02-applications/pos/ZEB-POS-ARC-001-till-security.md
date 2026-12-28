@@ -3,7 +3,7 @@ id: ZEB-POS-ARC-001
 title: "Securing the tills: approved devices and people (plan)"
 application: Zebron POS
 type: Architecture
-version: 0.6
+version: 0.7
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -192,3 +192,4 @@ New shops start with the check on. An old version of the till does not send `dev
 | 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | The screen lock: from 1 to 30 minutes, changed only by an owner or an administrator |
 | 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | Phase 1 built and on staging: what was built, the order of release and how to go back |
 | 0.6 | 2026-12-28 | Zebron platform team (written with Claude) | Phase 1 tested on staging: results, what is not tested yet, and the correction of unsent sales after a restart |
+| 0.7 | 2026-12-28 | Zebron platform team (written with Claude) | Phase 1 released (ZEB-PLT-RN-151); the accountant agreed to the new receipt series |
