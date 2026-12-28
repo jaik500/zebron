@@ -776,4 +776,4 @@ reason on that page; contact Zebron.
 | 1.34 | 2026-12-27 | Zebron platform team (written with Claude) | §5: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |
 | 1.35 | 2026-12-27 | Zebron platform team (written with Claude) | §6: **Can use the till** for people with the Staff role (being tested). Owner approval needed |
 | 1.36 | 2026-12-27 | Zebron platform team (written with Claude) | §5: what decides the name About us or About our school. Owner approval needed |
-| 1.37 | 2026-12-27 | Zebron platform team (written with Claude) | §5: My work and My team: tasks, teams (staging only). Owner approval needed |
+| 1.37 | 2026-12-28 | Zebron platform team (written with Claude) | §5: My work and My team: tasks, teams (staging only). Owner approval needed |

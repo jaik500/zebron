@@ -19,12 +19,14 @@ import { httpsCallable } from 'firebase/functions';
 import { firebaseFunctions } from '../../../core/services/firebase-config';
 import { HelpAssistantSettingsService } from '../../../core/services/help-assistant-settings.service';
 import { DEFAULT_HELP_ASSISTANT_SETTINGS } from '../../../core/models/help-assistant-settings.model';
+import { AuthService } from '../../../core/services/auth.service';
 import { PersonalizationService } from '../../../core/services/personalization.service';
 import { CountryService } from '../../../core/country/country.service';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { AssistantVisibilityService } from '../../../core/services/assistant-visibility.service';
 import { AssistantIconComponent } from './assistant-icon.component';
 import { FormattedTextComponent } from '../../../shared/text-format/formatted-text.component';
+import { collectLinks, withoutAdminPages } from '../../../shared/text-format/text-format';
 
 /** Call / Directions / Website / Apply buttons for a resource, program or job. */
 interface AssistantCard {
@@ -64,6 +66,8 @@ interface ChatMessage {
   text: string;
   reply?: AssistantReply;
 }
+
+const NO_LINKS: ReadonlyMap<string, string> = new Map();
 
 const STORAGE_KEY = 'zebron:assistant:';
 
@@ -160,8 +164,8 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               </div>
             } @else {
               <div class="max-w-[95%] rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-sm text-gray-800 shadow-sm">
-                <!-- Links: Zebron pages open in the app (and close the assistant), other sites in a new tab. -->
-                <app-formatted-text class="break-words leading-6" [text]="display(message.text)" [markdownLinks]="true" (click)="closeForLink($event)" />
+                <!-- Links: only addresses found in the sources. Zebron pages open in the app (and close the assistant), other sites in a new tab. -->
+                <app-formatted-text class="break-words leading-6" [text]="display(message.text)" [markdownLinks]="true" [onlyLinks]="linksOf(message.reply)" (click)="closeForLink($event)" />
 
                 @if (cardsOf(message.reply); as cards) {
                   @if (cards.length) {
@@ -188,16 +192,16 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                               </a>
                             }
                             @if (citation.card!.mapsQuery) {
-                              <a [href]="directions(citation.card!.mapsQuery)" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-lg border border-brand/30 bg-white px-2.5 py-1 text-xs font-semibold text-brand hover:bg-teal-50">
+                              <a [href]="directions(citation.card!.mapsQuery)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-brand/30 bg-white px-2.5 py-1 text-xs font-semibold text-brand hover:bg-teal-50">
                                 <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">directions</mat-icon>{{ 'Directions' | t }}
                               </a>
                             }
                             @if (citation.card!.applyUrl) {
-                              <a [href]="citation.card!.applyUrl" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-lg border border-brand/30 bg-white px-2.5 py-1 text-xs font-semibold text-brand hover:bg-teal-50">
+                              <a [href]="citation.card!.applyUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-brand/30 bg-white px-2.5 py-1 text-xs font-semibold text-brand hover:bg-teal-50">
                                 <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">how_to_reg</mat-icon>{{ 'Apply' | t }}
                               </a>
                             } @else if (citation.card!.website) {
-                              <a [href]="citation.card!.website" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-lg border border-brand/30 bg-white px-2.5 py-1 text-xs font-semibold text-brand hover:bg-teal-50">
+                              <a [href]="citation.card!.website" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-brand/30 bg-white px-2.5 py-1 text-xs font-semibold text-brand hover:bg-teal-50">
                                 <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">language</mat-icon>{{ 'Website' | t }}
                               </a>
                             }
@@ -226,7 +230,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                           </button>
                           @if (expanded() === messageIndex + ':' + citation.id) {
                             <div class="mt-1 max-h-60 overflow-y-auto rounded-lg bg-gray-50 p-2 text-xs leading-5 text-gray-700">
-                              <app-formatted-text [text]="citation.content || citation.excerpt" [markdownLinks]="true" (click)="closeForLink($event)" />
+                              <app-formatted-text [text]="citation.content || citation.excerpt" [markdownLinks]="true" [onlyLinks]="linksOf(message.reply)" (click)="closeForLink($event)" />
                               @if (citation.link) {
                                 <a [routerLink]="citation.link.split('?')[0]" [queryParams]="queryOf(citation.link)" class="mt-2 inline-flex items-center gap-1 font-semibold text-brand hover:underline" (click)="open.set(false)">
                                   {{ 'Open page' | t }}
@@ -301,6 +305,7 @@ export class SupportAssistantComponent {
   readonly firstName = input<string | null>(null);
 
   private readonly router = inject(Router);
+  private readonly auth = inject(AuthService);
   private readonly personalization = inject(PersonalizationService);
   private readonly country = inject(CountryService);
   private readonly i18n = inject(I18nService);
@@ -488,6 +493,27 @@ export class SupportAssistantComponent {
       safety: 'Urgent help',
     };
     return labels[kind] ?? 'Zebron';
+  }
+
+  private readonly links = new WeakMap<AssistantReply, { all: ReadonlyMap<string, string>; member: ReadonlyMap<string, string> }>();
+
+  /**
+   * The addresses in an answer's sources: anything else the answer writes stays plain text.
+   * Pages under /admin are links for Zebron administrators only.
+   */
+  protected linksOf(reply: AssistantReply | undefined): ReadonlyMap<string, string> {
+    if (!reply) return NO_LINKS;
+    let links = this.links.get(reply);
+    if (!links) {
+      const sources = reply.citations ?? [];
+      const all = collectLinks(
+        sources.map((source) => source.content || source.excerpt),
+        sources.flatMap(({ link, card }) => [link, card?.website, card?.applyUrl, card?.phone ? `tel:${card.phone}` : null]),
+      );
+      links = { all, member: withoutAdminPages(all) };
+      this.links.set(reply, links);
+    }
+    return this.auth.isAdmin ? links.all : links.member;
   }
 
   /** Resources, programs and jobs the answer points to, shown as action cards. */

@@ -211,4 +211,4 @@ For organizations:
 | 1.36 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school is on zebron.org (ZEB-PLT-RN-149). Owner approval needed |
 | 1.37 | 2026-12-27 | Zebron platform team (written with Claude) | Adjust photo in Market, on staging only. Owner approval needed |
 | 1.38 | 2026-12-27 | Zebron platform team (written with Claude) | Approved tills and **Can use the till**, on staging only. Owner approval needed |
-| 1.39 | 2026-12-27 | Zebron platform team (written with Claude) | My work and My team, on staging only. Owner approval needed |
+| 1.39 | 2026-12-28 | Zebron platform team (written with Claude) | My work and My team, on staging only. Owner approval needed |

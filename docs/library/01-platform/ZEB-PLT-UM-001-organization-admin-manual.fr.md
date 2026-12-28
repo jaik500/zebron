@@ -858,4 +858,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.34 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |
 | 1.35 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : **Peut utiliser la caisse** pour le rôle Personnel (en test). Approbation du propriétaire nécessaire |
 | 1.36 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : ce qui décide du nom À propos de nous ou À propos de notre école. Approbation du propriétaire nécessaire |
-| 1.37 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : Mon travail et Mon équipe : tâches, équipes (staging seulement). Approbation du propriétaire nécessaire |
+| 1.37 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : Mon travail et Mon équipe : tâches, équipes (staging seulement). Approbation du propriétaire nécessaire |

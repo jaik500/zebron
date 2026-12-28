@@ -17,7 +17,7 @@ language: en
 
 # My work: tasks, customer service, objectives and performance (plan)
 
-**Status:** on 27 December 2026 the owner chose **phase 1 first** ("My work and tasks"). It is built and not on staging yet; what differs from the plan is in section 13. The other phases are not built. The decisions are in section 11. Drawings of the screens: `preview/my-work-preview.html`.
+**Status:** on 27 December 2026 the owner chose **phase 1 first** ("My work and tasks"). It is on staging since 27 December 2026, not on zebron.org; what differs from the plan is in section 13. The other phases are not built. The decisions are in section 11. Drawings of the screens: `preview/my-work-preview.html`.
 
 ## 1. The goal
 
@@ -257,4 +257,4 @@ The owner chose the order. For the other decisions phase 1 needs (2, 3, 4 and 7)
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-27 | Zebron platform team (written with Claude) | First version, for the owner's decision |
-| 0.2 | 2026-12-27 | Zebron platform team (written with Claude) | The owner chose phase 1 first; section 13: phase 1 as built (not on staging yet) |
+| 0.2 | 2026-12-27 | Zebron platform team (written with Claude) | The owner chose phase 1 first; section 13: phase 1 as built (staging only) |

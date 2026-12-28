@@ -960,4 +960,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.23 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Trois questions sur la page À propos de notre école (staging seulement). Approbation du propriétaire nécessaire |
 | 1.24 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | La page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149). Approbation du propriétaire nécessaire |
 | 1.25 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Quatre questions sur les caisses approuvées (staging seulement). Approbation du propriétaire nécessaire |
-| 1.26 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur Mon travail (staging seulement). Approbation du propriétaire nécessaire |
+| 1.26 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur Mon travail (staging seulement). Approbation du propriétaire nécessaire |

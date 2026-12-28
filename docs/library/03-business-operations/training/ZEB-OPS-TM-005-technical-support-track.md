@@ -928,4 +928,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.23 | 2026-12-27 | Zebron platform team (written with Claude) | Three questions about the page About our school (staging only). Owner approval needed |
 | 1.24 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school is on zebron.org (ZEB-PLT-RN-149). Owner approval needed |
 | 1.25 | 2026-12-27 | Zebron platform team (written with Claude) | Four questions about approved tills (staging only). Owner approval needed |
-| 1.26 | 2026-12-27 | Zebron platform team (written with Claude) | Questions about My work (staging only). Owner approval needed |
+| 1.26 | 2026-12-28 | Zebron platform team (written with Claude) | Questions about My work (staging only). Owner approval needed |

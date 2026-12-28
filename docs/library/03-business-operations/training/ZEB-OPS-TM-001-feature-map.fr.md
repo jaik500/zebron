@@ -214,4 +214,4 @@ les organisations :
 | 1.36 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | La page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149). Approbation du propriétaire nécessaire |
 | 1.37 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Ajuster la photo dans le Marché, en staging seulement. Approbation du propriétaire nécessaire |
 | 1.38 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Caisses approuvées et **Peut utiliser la caisse**, en staging seulement. Approbation du propriétaire nécessaire |
-| 1.39 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail et Mon équipe, en staging seulement. Approbation du propriétaire nécessaire |
+| 1.39 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail et Mon équipe, en staging seulement. Approbation du propriétaire nécessaire |
