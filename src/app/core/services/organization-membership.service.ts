@@ -176,6 +176,26 @@ export class OrganizationMembershipService {
     );
   }
 
+  /** "Can use the till" of Zebron POS, for someone with the Staff role. */
+  async setCanUseTill(
+    membershipId: string,
+    canUseTill: boolean,
+  ): Promise<void> {
+    const normalizedId =
+      membershipId.trim();
+
+    if (!normalizedId) {
+      throw new Error(
+        'Membership ID is required.',
+      );
+    }
+
+    await this.repository.updateMembership(
+      normalizedId,
+      { canUseTill },
+    );
+  }
+
   async removeMember(
     membershipId: string,
   ): Promise<void> {

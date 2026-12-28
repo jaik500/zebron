@@ -738,11 +738,13 @@ service cloud.firestore {
             rs.get("organizationId", ""),
             rd.get("role", "")
           )
+          && rd.get("canUseTill", false) is bool
           && rd.diff(rs)
             .affectedKeys()
             .hasOnly([
               "role",
               "active",
+              "canUseTill",
               "displayName",
               "email",
               "title",

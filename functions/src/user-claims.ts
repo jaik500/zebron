@@ -4,6 +4,9 @@ import * as logger from "firebase-functions/logger";
 import {onDocumentWritten} from "firebase-functions/v2/firestore";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
 
+import {tillStaffValue} from "./pos-tenant-policy";
+import {syncTillPerson} from "./pos-tenants";
+
 /**
  * Roles on the sign-in token (Firebase Auth custom claims).
  *
@@ -216,12 +219,17 @@ export const syncClaimsOnMembershipWrite = onDocumentWritten(
       before["role"] === after["role"] &&
       before["active"] === after["active"] &&
       before["organizationId"] === after["organizationId"];
-    if (unchanged) return;
-
     const uid = (after?.["userId"] ?? before?.["userId"]) as string | undefined;
     if (!uid) return;
 
-    await syncZebronClaims(uid, "membership");
+    if (!unchanged) await syncZebronClaims(uid, "membership");
+
+    // "Can use the till" of Zebron POS (pos-tenants.ts).
+    const organizationId = (after ?? before)?.["organizationId"];
+    if (typeof organizationId === "string" && organizationId &&
+        tillStaffValue(before) !== tillStaffValue(after)) {
+      await syncTillPerson(uid, organizationId);
+    }
   },
 );
 

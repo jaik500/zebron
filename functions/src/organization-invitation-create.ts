@@ -76,6 +76,7 @@ export const createOrganizationInvitation = onCall(
           organizationId?: unknown;
           email?: unknown;
           role?: unknown;
+          canUseTill?: unknown;
         }
       | undefined;
 
@@ -334,6 +335,10 @@ export const createOrganizationInvitation = onCall(
             email,
             normalizedEmail,
             role,
+            // "Can use the till" of Zebron POS: only for the Staff role,
+            // everyone above may anyway.
+            ...(role === "org_staff" && data?.canUseTill === true ?
+              {canUseTill: true} : {}),
             status: "pending",
             expiresAt,
             createdAt: timestamp,

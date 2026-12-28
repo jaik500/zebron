@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.24
+version: 1.25
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -318,6 +318,10 @@ with Zebron POS alone):
 | Only … in stock here (ZINV-STK-003) | They take away more than is recorded. Count or correct first |
 | Someone recorded a wrong delivery | Nothing is deleted. **Correct the stock** |
 | The refund is refused (ZINV-RFD-004) | The sale is still on an offline till. Bring that till online |
+| You may not use the till (ZPOS-DEV-001; staging only) | A manager ticks **Can use the till** on their line in **Staff & Access Management** |
+| This device is not a till yet (ZPOS-DEV-002; staging only) | A manager signs in on that device and approves it. No manager can come: an administrator or owner uses **⋮ → Tills → Switch the check off**. **Never tell them to clear the browser**: unsent sales would be lost |
+| This till is on another device now, or this device is blocked (ZPOS-DEV-003, 004; staging only) | **⋮ → Tills** says who did it and when. Leave the old device online until its sales are sent. Other numbers: ZEB-POS-ERR-001 |
+| Receipts suddenly start at C1B-000001 (staging only) | Intended: the till moved to another device |
 | **Performance** differs from the Z report | Choose the same day and the same till. Sales that arrived after the close are the difference: the list says so. Anything else: escalate with the store, the day and both totals |
 | **Performance** shows "no comparison" | Intended: no figures for all of those dates |
 | **Performance** lacks the last sales | It stops at the last full hour. Later sales: the **Journal**. Is a till offline? Bring it online |
@@ -920,3 +924,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.22 | 2026-12-27 | Zebron platform team (written with Claude) | The weekly quiz is on zebron.org (ZEB-PLT-RN-146), prizes off. Owner approval needed |
 | 1.23 | 2026-12-27 | Zebron platform team (written with Claude) | Three questions about the page About our school (staging only). Owner approval needed |
 | 1.24 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school is on zebron.org (ZEB-PLT-RN-149). Owner approval needed |
+| 1.25 | 2026-12-27 | Zebron platform team (written with Claude) | Four questions about approved tills (staging only). Owner approval needed |

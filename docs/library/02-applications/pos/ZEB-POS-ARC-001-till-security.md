@@ -3,7 +3,7 @@ id: ZEB-POS-ARC-001
 title: "Securing the tills: approved devices and people (plan)"
 application: Zebron POS
 type: Architecture
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,17 @@ language: en
 
 # Securing the tills: approved devices and people (plan)
 
-**Status:** the owner accepted decisions 1 to 6 in §8 on 25 December 2026, and the limits of the screen lock (6 and 7) on 26 December 2026. Phase 1 is built after the release of product pictures and names, and before the pilot shops. Nothing in it is built, except what §2 says works today.
+**Status:** the owner accepted decisions 1 to 6 in §8 on 25 December 2026, and the limits of the screen lock (6 and 7) on 26 December 2026. **Phase 1 is built and on staging since 27 December 2026; it is not on zebron.org.** Phases 2 to 4 are not built.
+
+**As built (phase 1), where it differs from or completes the plan:**
+
+- The page is **⋮ → Tills** (managers), not inside Settings.
+- The check is per store (`tenants/{org}.tillCheckOff`). Every store that exists at the changeover starts with it off; a store opened later starts with it on. Only an administrator or owner switches it.
+- `tenants/{org}.tillStaff` lists the people with the Staff role; absent, everyone sells as before.
+- A device that takes over a till gets a new series (`C1B`), and a series belongs to one device for ever. The accountant must still agree to this numbering.
+- Late sales arrive with `review: true` and a reason; a manager accepts them with a note.
+- **Order of release:** rules of zebron-pos and of Zebron, functions, till app, `scripts/migrate-till-security.mjs`, then the website. **To go back for one shop:** switch its check off.
+- Error IDs: ZEB-POS-ERR-001.
 
 ## 1. The goal
 
@@ -166,3 +176,4 @@ New shops start with the check on. An old version of the till does not send `dev
 | 0.2 | 2026-12-25 | Zebron platform team (written with Claude) | The owner accepted the six decisions in §8 |
 | 0.3 | 2026-12-25 | Zebron platform team (written with Claude) | Phase 1 also brings the "Can use the till" switch for each person, asked for by the owner |
 | 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | The screen lock: from 1 to 30 minutes, changed only by an owner or an administrator |
+| 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | Phase 1 built and on staging: what was built, the order of release and how to go back |

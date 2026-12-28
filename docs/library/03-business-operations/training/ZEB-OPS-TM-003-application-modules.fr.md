@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.51
+version: 1.52
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -836,6 +836,30 @@ Non, ils se vendent comme avant. 3. Zebron traduit-il les noms ? Non. 4. Le prod
 lié au catalogue : où change-t-on la photo ? Dans **Équipements et inventaire → Stock**,
 une fois pour tous les magasins. 5. Un magasin peut-il copier des images sur internet ?
 Non, seulement ses propres photos.
+
+**Caisses approuvées et Peut utiliser la caisse** (staging seulement)
+
+*Démonstration :* dans **Administration → Personnel et accès**, montrez **Peut utiliser
+la caisse** sur la ligne du caissier. Sur la caisse, comme gérant : **⋮ → Caisses →
+Utiliser cet appareil comme caisse**, nommez l’appareil, **Approuver cet appareil**. Dans
+une fenêtre privée, qui est un autre appareil pour Zebron, connectez-vous comme
+caissier : « Cet appareil n’est pas encore une caisse » (quand le contrôle est activé).
+
+*Exercice :* remplacez une caisse. Dans un second navigateur, connectez-vous comme
+gérant, choisissez la même caisse, cochez **Déplacer cette caisse** et approuvez. Vendez
+un produit : par quoi commence le numéro du reçu ? Que dit la caisse dans le premier
+navigateur ? Bloquez ensuite le second appareil dans **⋮ → Caisses** et remettez le
+premier.
+
+*Contrôle :* 1. Un caissier installe la caisse sur son téléphone. Peut-il vendre ? Pas
+avant qu’un gérant approuve ce téléphone. 2. Pourquoi les reçus disent-ils C1B ? La
+caisse a changé d’appareil ; de nouvelles lettres évitent qu’un numéro serve deux fois.
+3. L’ancienne caisse avait 3 ventes non envoyées. Sont-elles perdues ? Non : dès qu’elle
+est en ligne, elles arrivent une seule fois, à vérifier. 4. Un magasin avait déjà des
+caisses. S’arrêtent-elles ? Non. Le contrôle reste désactivé jusqu’à ce qu’un
+administrateur l’active. 5. Aucun gérant ne peut venir et la caisse n’est pas approuvée ?
+Un administrateur ou le propriétaire désactive le contrôle depuis n’importe quel
+appareil.
 
 **En savoir plus :** manuel POS §4 à §14. Articles : « Zebron POS: the till for your
 shop », « Zebron POS: closing the day (cash count and Z report) », « Zebron POS:
@@ -1741,3 +1765,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.49 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 9 : le bouton Quiz de l’accueil. Approbation du propriétaire nécessaire |
 | 1.50 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11, deuxième partie : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |
 | 1.51 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : ajuster les photos dans le Marché (staging seulement). Approbation du propriétaire nécessaire |
+| 1.52 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : caisses approuvées et **Peut utiliser la caisse** (staging seulement). Approbation du propriétaire nécessaire |

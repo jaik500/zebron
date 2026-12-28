@@ -11,4 +11,6 @@ export interface OrganizationMembership {
   organizationId: string;
   role: OrganizationMembershipRole;
   active: boolean;
+  /** Zebron POS: this person with the Staff role may use the till. Managers and above always may. */
+  canUseTill?: boolean;
 }

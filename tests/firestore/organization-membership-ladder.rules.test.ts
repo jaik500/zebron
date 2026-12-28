@@ -112,6 +112,15 @@ describe('Zebron Firestore Security Rules - membership role ladder', () => {
         await assertSucceeds(updateDoc(doc(as('manager'), `organizationMemberships/${membershipId('staff')}`), { active: false }));
       });
 
+      it('lets managers switch "Can use the till" for people below them, nobody for themselves', async () => {
+        const at = (by: string, uid: string) => doc(as(by), `organizationMemberships/${membershipId(uid)}`);
+        await assertSucceeds(updateDoc(at('manager', 'staff'), { canUseTill: true }));
+        await assertSucceeds(updateDoc(at('admin', 'staff'), { canUseTill: false }));
+        await assertFails(updateDoc(at('manager', 'staff'), { canUseTill: 'yes' }));
+        await assertFails(updateDoc(at('staff', 'staff'), { canUseTill: true }));
+        await assertFails(updateDoc(at('member', 'staff'), { canUseTill: true }));
+      });
+
       it('denies promoting someone to your own role or above', async () => {
         await assertFails(updateDoc(doc(as('manager'), `organizationMemberships/${membershipId('member')}`), { role: 'org_manager' }));
         await assertFails(updateDoc(doc(as('admin'), `organizationMemberships/${membershipId('manager')}`), { role: 'org_admin' }));

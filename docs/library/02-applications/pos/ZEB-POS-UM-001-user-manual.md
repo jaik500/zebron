@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.14
+version: 1.15
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -19,7 +19,7 @@ language: en
 
 ## 1. Who this manual is for
 
-- **Cashiers**: people with the **Staff** role in your organization on Zebron.
+- **Cashiers**: people with the **Staff** role and **Can use the till** in your organization on Zebron.
   You sell, take payments and print receipts.
 - **Managers**: people with the **Manager**, **Administrator** or **Owner**
   role. You also set up the store, products and tills, check mobile money and
@@ -44,7 +44,7 @@ Managers, also:
 
 - Create the store and fill in its details
 - Add and import products, with names in French and English and pictures
-- Name each till and set up the printer
+- Approve the device of each till, name it and set up the printer
 - Check mobile money payments
 - Read the journal
 - Compare the sales with earlier periods (being tested)
@@ -58,6 +58,11 @@ Managers, also:
 - **Zebron POS switched on** for your organization. The owner requests it in
   Zebron (**Contract & Billing → Applications → Zebron POS → Request**) and
   Zebron approves it.
+- **Can use the till**, for people with the Staff role (being tested): a manager
+  ticks it on their line in Zebron (**Administration → Staff & Access
+  Management**). Managers, administrators and owners always have it.
+- **An approved device** (being tested): each till is one device that a manager
+  approved (chapter 10).
 - **A computer or tablet with Chrome** at the till. A barcode scanner and an
   Epson TM-T20IV receipt printer are recommended, but not required.
 - **Internet each time someone signs in.** Once signed in, a cashier can keep
@@ -103,6 +108,15 @@ The till remembers its store: the next person only signs in.
 > - After a change of cashier, the till shows an old price or stock. Close the
 >   till and open it again once: an old version is still open. The version of
 >   23 December 2026 and later ones do not need it.
+> - "You may not use the till" (ZPOS-DEV-001). Ask a manager to tick **Can use
+>   the till** for you in Zebron.
+> - "This device is not a till yet" (ZPOS-DEV-002). Call a manager, who signs in
+>   on this device and approves it (chapter 10).
+> - "This till is on another device now" (ZPOS-DEV-003) or "This device is
+>   blocked" (ZPOS-DEV-004). Sell on the other device. Leave this one on, with
+>   internet, until its last sales are sent.
+> - "The till is open in another window" (ZPOS-DEV-005). Go back to the other
+>   window, or click **Use the till here**.
 > - "No store yet. Ask a manager to open Zebron POS and create one." A
 >   manager must create the store first (chapter 10).
 
@@ -111,8 +125,11 @@ The till remembers its store: the next person only signs in.
 - **One person, one account.** Each sale is recorded under the person signed in.
   Never share a password or write it at the till.
 - A manager invites each cashier in Zebron (**Administration → Staff & Access
-  Management → Invite member**) with the **Staff** role. The cashier chooses
-  their own password.
+  Management → Invite member**) with the **Staff** role and **Can use the till**
+  ticked. The cashier chooses their own password.
+- Staff who do not sell, such as customer service, do not get **Can use the
+  till**. A new person does not have it until a manager ticks it. Untick it to
+  stop someone from selling without removing them.
 - **At the end of a shift**, click **Sign out** (on a phone: **⋮**, then
   **Sign out**); the next person signs in.
   **If the internet is down, do not sign out:** nobody could sign in again until
@@ -138,8 +155,8 @@ Sales you already made are still sent.
 ## 5. Moving between pages
 
 Click **⋮** at the far right of the top bar. Cashiers see **Till**,
-**Find an item** and **Settings**. Managers also see **Products**, **Journal**, **Performance**, **Mobile money** and
-**Close the day**.
+**Find an item** and **Settings**. Managers also see **Products**, **Journal**, **Performance**, **Mobile money**,
+**Close the day** and **Tills**.
 
 ![The top bar and the menu of a manager](/images/guide/pos/menu.en.png)
 
@@ -246,7 +263,8 @@ receipt prints, and for cash the drawer opens.
 ## 8. Receipts
 
 Each receipt has a number such as **DLA001-C1-000042**: the store code, the
-till name and the till's own count. Receipts printed on the Epson
+till name and the till's own count. After a till moved to another device, letters
+follow its name (**DLA001-C1B-000001**), so no number is ever used twice. Receipts printed on the Epson
 printer also have a barcode of that number.
 
 ![A receipt, with its number, the name of the cashier, the total and the change](/images/guide/pos/receipt.en.png)
@@ -280,6 +298,9 @@ Every sale is first saved on the till itself, then sent automatically when the
 internet returns, even after closing the browser or restarting the computer.
 A sale is never counted twice.
 
+**After 3 days** with sales that are not sent, a yellow line asks you to connect the
+till to the internet. You can go on selling.
+
 Click the count in the top bar to open **Unsent sales**:
 
 - **Check and send now** sends again any sale the server does not have.
@@ -312,11 +333,44 @@ back.
 
 ![The first store details. The receipt footer, VAT rate and receipt language are further down](/images/guide/pos/store-settings.en.png)
 
-**Each till**: on the till itself, **⋮ → Settings → This till**
+**Each till** (being tested): approve its device, on the device itself, with
+internet
 
-1. Give it its own **Register name**, for example `C1`, `C2`. The name is part
-   of every receipt number, so two tills must never share a name.
-2. Click **Save**.
+1. Sign in as a manager. The page **Use this device as a till** opens, or open
+   **⋮ → Tills → Use this device as a till**.
+2. Choose the **Till**, or **A new till…** and give it a short name such as `C2`.
+   The name is part of every receipt number.
+3. Type the **Name of this device**, for example "Front counter".
+4. Click **Approve this device**, then sign out. Cashiers sign in as usual.
+
+One till is one device, and one browser on it. A phone or another computer cannot
+open the till, even with a cashier's password.
+
+**Replacing a broken till**
+
+1. On the new device, sign in as a manager and choose the same **Till**.
+2. Tick **Move this till**, name the device and click **Approve this device**. Sell.
+3. Receipts go on with new letters (`C1`, then `C1B`) and start again at 1. Tell
+   your accountant.
+4. If the old device still works, leave it on with internet until its last sales
+   are sent. They arrive once, marked for review.
+
+**⋮ → Tills** shows each till with its device, who approved it, when it was last
+here and what it still had to send.
+
+- **Block** stops a device, for example a lost one. Without internet it does not
+  know yet, and stops when it is online again.
+- **Late sales to review**: sales sent late from a stopped device, or by someone who
+  may no longer sell. They count already. Compare each with the receipt or the
+  money, add a note if needed and click **Accept**.
+- **Check of the devices**: a shop that had tills before this check starts with it
+  off, so every till goes on selling. Approve the device of each till; then an
+  administrator or owner clicks **Switch the check on**. If a till is stuck and no
+  manager can come, they can switch it off again.
+
+> **Do not clear the browser's data on a till**, and do not use a private window:
+> Zebron then sees a new device, which must be approved again, and sales that were
+> not sent are lost.
 
 ## 11. Products (managers)
 
@@ -389,7 +443,7 @@ is a small block with its amount, reference and status.
 **By cashier** and minute by minute. **Refresh** and **Export** are in the green
 header. In the row below it, choose the day, filter by till or cashier, or tick
 **Only cancels, removals and reprints**. Sales made offline appear once the
-till has sent them.
+till has sent them. **Late, to review** marks a sale to accept in **⋮ → Tills**.
 
 The day and the hours are the shop's, also when you look from another country. It
 is the same in **Mobile money** and **Close the day**.
@@ -409,6 +463,9 @@ connection)
 4. Write why the goods come back and click **Refund**. A receipt prints.
 
 ![One of two products comes back, refunded in cash](/images/guide/pos/refund.en.png)
+
+Make the refund on a till, not on another device: the money leaves that till's
+drawer.
 
 The sale itself does not change, and the same goods cannot be refunded twice.
 Cash refunds lower the cash expected at the close and are on the Z report.
@@ -502,7 +559,14 @@ The till picks it up the next time it is online, within an hour. Signing out
 and in again applies it at once.
 
 **Can two tills share a name?**
-No. Each till needs its own name, or receipt numbers would clash.
+No. Each till has its own name and its own device.
+
+**Can a cashier sell on their own phone?**
+No, unless a manager approves that phone as a till.
+
+**The till says it is not a till, but it was yesterday.**
+Its browser data was cleared, or it is another browser or a private window. Use the
+usual one, or ask a manager to approve the device again.
 
 **A product has no picture on one till.**
 That till has not downloaded it yet. Leave it online for a few minutes. If other
@@ -527,7 +591,7 @@ The product has no English name yet. A manager adds it on the product.
 ## 18. Related documents
 
 - ZEB-POS-SOP-001 Opening a store for the day (planned)
-- ZEB-POS-ERR-001 Error catalogue (planned)
+- ZEB-POS-ERR-001 Error catalogue (internal, for support)
 
 ## Revision history
 
@@ -554,3 +618,4 @@ The product has no English name yet. A manager adds it on the product.
 | 1.13 | 2026-12-26 | Zebron owner | Approved 1.12 to 1.13 ("Approve both") |
 | 1.14 | 2026-12-26 | Zebron platform team (written with Claude) | Settings: new pictures with the coloured headers of Store and This till. Owner approval needed |
 | 1.14 | 2026-12-26 | Zebron owner | Approved 1.14 ("Approve it") |
+| 1.15 | 2026-12-27 | Zebron platform team (written with Claude) | §1, §3 to §5, §8 to §10, §13, §16: approved devices, **Can use the till**, replacing a till, late sales, the 3-day reminder (being tested). Owner approval needed |

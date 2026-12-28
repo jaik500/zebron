@@ -278,6 +278,9 @@ export const acceptOrganizationInvitation = onCall(
           organizationId,
           role,
           active: true,
+          // "Can use the till" of Zebron POS, chosen in the invitation.
+          ...(role === "org_staff" && invitation.canUseTill === true ?
+            {canUseTill: true} : {}),
           createdAt: now,
           updatedAt: now,
         },
