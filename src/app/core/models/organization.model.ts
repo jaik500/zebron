@@ -69,6 +69,8 @@ export interface Organization {
 
   /** The page About us / About our school: missing until somebody starts it (functions/src/about-page.ts). */
   aboutPage?: 'on' | 'off';
+  /** The kind chosen when the page was started; it decides the page's name. */
+  aboutPageKind?: 'school' | 'organization';
 
   /**
    * New organization lifecycle state.

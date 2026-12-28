@@ -200,6 +200,13 @@ export class PartnerAccessService {
     () => this.can('organization.configure') || (this.isStaffOrAbove() && this.context.organization()?.aboutPage === 'on'),
   );
 
+  /** Its one name, for the page, the card and the menus: the kind it was started with, before that the business type. */
+  readonly aboutPageName = computed(() => {
+    const organization = this.context.organization();
+    const school = organization?.aboutPageKind ? organization.aboutPageKind === 'school' : organization?.businessType === 'school';
+    return school ? 'About our school' : 'About us';
+  });
+
   readonly isStaffOrAbove = computed(
     () =>
       this.isPlatformAdmin() ||

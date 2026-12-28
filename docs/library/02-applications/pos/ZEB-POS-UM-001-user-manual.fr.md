@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -320,6 +320,9 @@ ou le redémarrage de l'ordinateur. Une vente n'est jamais comptée deux fois.
 **Après 3 jours** avec des ventes non envoyées, une ligne jaune vous demande de
 connecter la caisse à internet. Vous pouvez continuer à vendre.
 
+Avec internet, la caisse envoie elle-même les ventes en attente. Si Zebron ne répond pas
+juste après un redémarrage, elle réessaie après 10 secondes, puis moins souvent (en test).
+
 Cliquez sur le compteur dans la barre du haut pour ouvrir
 **Ventes non envoyées** :
 
@@ -382,6 +385,13 @@ caissier.
 4. Si l’ancien appareil marche encore, laissez-le allumé avec internet jusqu’à l’envoi
    de ses dernières ventes. Elles arrivent une seule fois, à vérifier.
 
+![La caisse C1 est sur un autre appareil : cochez Déplacer cette caisse, puis approuvez](/images/guide/pos/till-move.fr.png)
+
+L’ancien appareil dit alors « Cette caisse est maintenant sur un autre appareil » et ne
+vend plus :
+
+![La caisse remplacée ne vend plus](/images/guide/pos/till-replaced.fr.png)
+
 **⋮ → Caisses** montre chaque caisse avec son appareil, qui l’a approuvé, son dernier
 contact et ce qu’il lui restait à envoyer.
 
@@ -395,6 +405,8 @@ contact et ce qu’il lui restait à envoyer.
   caisse ; puis un administrateur ou le propriétaire clique sur **Activer le
   contrôle**. Si une caisse est bloquée et qu’aucun gérant ne peut venir, ils peuvent
   le désactiver.
+
+![Deux ventes d’une caisse remplacée, à vérifier par le gérant](/images/guide/pos/late-sales.fr.png)
 
 > **N’effacez pas les données du navigateur d’une caisse** et n’utilisez pas de fenêtre
 > privée : Zebron voit alors un nouvel appareil, à approuver de nouveau, et les ventes
@@ -667,3 +679,4 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 | 1.14 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Paramètres : nouvelles images avec les en-têtes colorés de Magasin et Cette caisse. Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-26 | Zebron owner | Approuvé 1.14 ("Approve it") |
 | 1.15 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §1, §3 à §5, §8 à §10, §13, §16 : appareils approuvés, **Peut utiliser la caisse**, remplacer une caisse, ventes tardives, rappel après 3 jours (en test). Approbation du propriétaire nécessaire |
+| 1.16 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : les ventes en attente sont renvoyées automatiquement ; §10 : images du déplacement d’une caisse, d’une caisse remplacée et des ventes tardives (en test). Approbation du propriétaire nécessaire |
