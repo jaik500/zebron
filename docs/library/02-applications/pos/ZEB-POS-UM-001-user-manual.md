@@ -58,10 +58,10 @@ Managers, also:
 - **Zebron POS switched on** for your organization. The owner requests it in
   Zebron (**Contract & Billing → Applications → Zebron POS → Request**) and
   Zebron approves it.
-- **Can use the till**, for people with the Staff role (being tested): a manager
+- **Can use the till**, for people with the Staff role: a manager
   ticks it on their line in Zebron (**Administration → Staff & Access
   Management**). Managers, administrators and owners always have it.
-- **An approved device** (being tested): each till is one device that a manager
+- **An approved device**: each till is one device that a manager
   approved (chapter 10).
 - **A computer or tablet with Chrome** at the till. A barcode scanner and an
   Epson TM-T20IV receipt printer are recommended, but not required.
@@ -302,7 +302,7 @@ A sale is never counted twice.
 till to the internet. You can go on selling.
 
 With internet, the till sends waiting sales by itself. If Zebron does not answer just
-after a restart, the till tries again after 10 seconds, then less often (being tested).
+after a restart, the till tries again after 10 seconds, then less often.
 
 Click the count in the top bar to open **Unsent sales**:
 
@@ -336,7 +336,7 @@ back.
 
 ![The first store details. The receipt footer, VAT rate and receipt language are further down](/images/guide/pos/store-settings.en.png)
 
-**Each till** (being tested): approve its device, on the device itself, with
+**Each till**: approve its device, on the device itself, with
 internet
 
 1. Sign in as a manager. The page **Use this device as a till** opens, or open

@@ -19,7 +19,7 @@ language: en
 
 The messages of the till that carry an error ID. The ID is the same in English
 and French. Version 0.1 has the messages of the approved tills
-(ZEB-POS-ARC-001, phase 1; **on staging only**). Older messages of the till have
+(ZEB-POS-ARC-001, phase 1). Older messages of the till have
 no ID yet, except those of refunds and stock, which come from Assets & Inventory
 (`ZINV-RFD-…`, `ZINV-STK-…`: ZEB-INV-ERR-001).
 

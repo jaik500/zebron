@@ -265,7 +265,7 @@ them to roles below yours. Nobody can change their own role or deactivate
 themselves. The owner role can't be given from the app (see Transfer
 ownership).
 
-**Can use the till** (being tested; organizations with Zebron POS). On the line of
+**Can use the till** (organizations with Zebron POS). On the line of
 each person with the **Staff** role, and in the invitation form for that role, tick
 **Can use the till** for the people who sell. The others do not see Zebron POS and
 cannot open the till. New people do not have it; managers and above always do.

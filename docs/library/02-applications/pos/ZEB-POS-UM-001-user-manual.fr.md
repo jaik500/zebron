@@ -58,10 +58,10 @@ Gérants, en plus :
 - **Zebron POS activé** pour votre organisation. Le propriétaire le demande
   dans Zebron (**Contrat et facturation → Applications → Zebron POS →
   Demander**) et Zebron l'approuve.
-- **Peut utiliser la caisse**, pour les personnes au rôle Personnel (en test) : un
+- **Peut utiliser la caisse**, pour les personnes au rôle Personnel : un
   gérant le coche sur leur ligne dans Zebron (**Administration → Personnel et
   accès**). Gestionnaires, administrateurs et propriétaires l’ont toujours.
-- **Un appareil approuvé** (en test) : chaque caisse est un appareil approuvé par un
+- **Un appareil approuvé** : chaque caisse est un appareil approuvé par un
   gérant (chapitre 10).
 - **Un ordinateur ou une tablette avec Chrome** à la caisse. Un lecteur de
   codes-barres et une imprimante de reçus Epson TM-T20IV sont recommandés,
@@ -321,7 +321,7 @@ ou le redémarrage de l'ordinateur. Une vente n'est jamais comptée deux fois.
 connecter la caisse à internet. Vous pouvez continuer à vendre.
 
 Avec internet, la caisse envoie elle-même les ventes en attente. Si Zebron ne répond pas
-juste après un redémarrage, elle réessaie après 10 secondes, puis moins souvent (en test).
+juste après un redémarrage, elle réessaie après 10 secondes, puis moins souvent.
 
 Cliquez sur le compteur dans la barre du haut pour ouvrir
 **Ventes non envoyées** :
@@ -359,7 +359,7 @@ au retour d'internet.
 
 ![Les premières informations du magasin. Le pied de reçu, le taux de TVA et la langue du reçu sont plus bas](/images/guide/pos/store-settings.fr.png)
 
-**Chaque caisse** (en test) : approuvez son appareil, sur l’appareil lui-même, avec
+**Chaque caisse** : approuvez son appareil, sur l’appareil lui-même, avec
 internet
 
 1. Connectez-vous comme gérant. La page **Utiliser cet appareil comme caisse**

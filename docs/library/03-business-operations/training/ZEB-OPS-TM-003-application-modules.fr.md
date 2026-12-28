@@ -841,7 +841,7 @@ lié au catalogue : où change-t-on la photo ? Dans **Équipements et inventaire
 une fois pour tous les magasins. 5. Un magasin peut-il copier des images sur internet ?
 Non, seulement ses propres photos.
 
-**Caisses approuvées et Peut utiliser la caisse** (staging seulement)
+**Caisses approuvées et Peut utiliser la caisse**
 
 *Démonstration :* dans **Administration → Personnel et accès**, montrez **Peut utiliser
 la caisse** sur la ligne du caissier. Sur la caisse, comme gérant : **⋮ → Caisses →

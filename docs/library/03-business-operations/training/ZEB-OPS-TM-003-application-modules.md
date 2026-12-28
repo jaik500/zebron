@@ -792,7 +792,7 @@ linked to the catalogue: where is the picture changed? In **Assets and inventory
 Stock**, once for all stores. 5. May a shop copy pictures from the internet? No, its own
 photos only.
 
-**Approved tills and Can use the till** (staging only)
+**Approved tills and Can use the till**
 
 *Demonstrate:* in **Administration → Staff & Access Management**, show **Can use the
 till** on the cashier's line. On the till, as manager: **⋮ → Tills → Use this device as

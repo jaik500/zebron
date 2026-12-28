@@ -288,7 +288,7 @@ et seulement vers des rôles inférieurs au vôtre. Personne ne peut changer son
 propre rôle ni se désactiver. Le rôle de propriétaire ne se donne pas depuis
 l’application (voir Transférer la propriété).
 
-**Peut utiliser la caisse** (en test ; organisations avec Zebron POS). Sur la ligne de
+**Peut utiliser la caisse** (organisations avec Zebron POS). Sur la ligne de
 chaque personne au rôle **Personnel**, et dans le formulaire d’invitation pour ce rôle,
 cochez **Peut utiliser la caisse** pour celles qui vendent. Les autres ne voient pas
 Zebron POS et ne peuvent pas ouvrir la caisse. Une nouvelle personne ne l’a pas ; les
