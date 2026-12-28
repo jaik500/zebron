@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.97
+version: 1.98
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -893,4 +893,4 @@ ticket at `/support`.
 | 1.94 | 2026-12-27 | Zebron platform team (written with Claude) | §9: the Quiz button on RondConnect's home page. Owner approval needed |
 | 1.95 | 2026-12-27 | Zebron platform team (written with Claude) | §6: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |
 | 1.96 | 2026-12-27 | Zebron platform team (written with Claude) | §7: adjusting the photos of a Market item. Owner approval needed |
-| 1.97 | 2026-12-27 | Zebron platform team (written with Claude) | §12: a zoomed-in page goes back to the size of the screen after 10 seconds (repaired), when it waits, and Keep my zoom. Owner approval needed |
+| 1.98 | 2026-12-27 | Zebron platform team (written with Claude) | §12: a zoomed-in page goes back to the size of the screen after 10 seconds (repaired), when it waits, and Keep my zoom. Owner approval needed |

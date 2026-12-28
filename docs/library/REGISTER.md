@@ -34,7 +34,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.2 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
 | ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.36 | Approved (1.33 to 1.36 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
 | ZEB-PLT-UM-002 | Platform administrator manual | 1.42 | Approved (1.41 and 1.42 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
-| ZEB-PLT-UM-003 | Member guide | 1.97 | Approved (1.89 to 1.97 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
+| ZEB-PLT-UM-003 | Member guide | 1.98 | Approved (1.89 to 1.98 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-TM-001 | Training: Configure your organization from start to finish | 0.5 | Draft (awaiting owner approval) | Public | en, fr | 2027-06-23 | `01-platform/ZEB-PLT-TM-001-configure-your-organization.md`, `.fr.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |
 | ZEB-PLT-STR-002 | Pick a Number / Choisis ton numéro: educational quiz game, and a weekly quiz in RondConnect (plan) | 0.18 | Draft (weekly quiz built, prizes off; the game is for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-STR-002-pick-a-number-quiz-game.md` |

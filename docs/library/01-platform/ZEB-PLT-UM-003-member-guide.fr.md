@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.97
+version: 1.98
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -981,4 +981,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.94 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : le bouton Quiz de l’accueil de RondConnect. Approbation du propriétaire nécessaire |
 | 1.95 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |
 | 1.96 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : ajuster les photos d’un article du Marché. Approbation du propriétaire nécessaire |
-| 1.97 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : une page agrandie reprend la taille de l’écran après 10 secondes (réparé), quand elle attend, et Garder mon zoom. Approbation du propriétaire nécessaire |
+| 1.98 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : une page agrandie reprend la taille de l’écran après 10 secondes (réparé), quand elle attend, et Garder mon zoom. Approbation du propriétaire nécessaire |
