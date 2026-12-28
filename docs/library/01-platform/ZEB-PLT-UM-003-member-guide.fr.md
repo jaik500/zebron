@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.97
+version: 1.98
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-27
 created: 2026-12-05
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -373,6 +373,13 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
   **›** changent l’ordre, et l’étoile choisit la couverture. Pour ajuster des
   photos déjà publiées : **Mes articles**, **Modifier**, **Ajuster**, puis
   **Enregistrer les modifications** ; ce qui a été coupé ne peut pas revenir.
+
+![Ajuster la photo : le cadre garde une partie carrée, avec Zoom en dessous](/images/guide/market/crop.fr.png)
+
+![Voir la photo entière : le grand réfrigérateur est complet, avec du blanc sur les côtés dans la liste](/images/guide/market/whole.fr.png)
+
+![Les photos dans le formulaire : Ajuster, les flèches, l’étoile et la mention Couverture](/images/guide/market/photos.fr.png)
+
 - **Mes articles :** **Modifier**, **Marquer comme vendu**, **Mettre en
   pause** ou **Republier**, **Renouveler** et **Supprimer**. Un article reste
   en ligne 30 jours ; **Renouveler** apparaît pendant ses 7 derniers jours et
@@ -989,4 +996,5 @@ sinon ouvrez une demande sur `/support`.
 | 1.94 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : le bouton Quiz de l’accueil de RondConnect. Approbation du propriétaire nécessaire |
 | 1.95 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |
 | 1.96 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : ajuster les photos d’un article du Marché. Approbation du propriétaire nécessaire |
-| 1.97 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Mon travail : la liste du jour, les tâches, mon poste (staging seulement). Approbation du propriétaire nécessaire |
+| 1.97 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : images de l’ajustement des photos du Marché. Approbation du propriétaire nécessaire |
+| 1.98 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Mon travail : la liste du jour, les tâches, mon poste (staging seulement). Approbation du propriétaire nécessaire |

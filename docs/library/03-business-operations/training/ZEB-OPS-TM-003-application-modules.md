@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.53
+version: 1.54
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -515,6 +515,10 @@ calls in Messages", "RondConnect groups: create, join and invite".
    **Rotate** and **Skip**; then **Adjust**, **‹ ›** and the star in the form.
 3. Services: **Offer a service**, **Pause**, **Report this service**.
 4. As an administrator: Admin → Market and Admin → Services.
+
+![Adjust photo: the frame keeps a square part of the photo, with Zoom below](/images/guide/market/crop.en.png)
+
+![Show the whole photo: the tall fridge shows complete, with white at the sides in the list](/images/guide/market/whole.en.png)
 
 **Exercise (staging)**
 
@@ -1685,4 +1689,5 @@ switch to the class lists (whole process)".
 | 1.50 | 2026-12-27 | Zebron platform team (written with Claude) | Module 11, second part: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |
 | 1.51 | 2026-12-27 | Zebron platform team (written with Claude) | Module 10: adjusting photos in Market (staging only). Owner approval needed |
 | 1.52 | 2026-12-27 | Zebron platform team (written with Claude) | Module 13: approved tills and **Can use the till** (staging only). Owner approval needed |
-| 1.53 | 2026-12-27 | Zebron platform team (written with Claude) | Module 11, My work and My team (staging only). Owner approval needed |
+| 1.53 | 2026-12-28 | Zebron platform team (written with Claude) | Market module: pictures of adjusting photos. Owner approval needed |
+| 1.54 | 2026-12-28 | Zebron platform team (written with Claude) | Module 11, My work and My team (staging only). Owner approval needed |

@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.53
+version: 1.54
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -547,6 +547,10 @@ groups: create, join and invite ».
    formulaire.
 3. Services : **Proposer un service**, **Pause**, **Signaler ce service**.
 4. En tant qu’administrateur : Admin → Market et Admin → Services.
+
+![Ajuster la photo : le cadre garde une partie carrée, avec Zoom en dessous](/images/guide/market/crop.fr.png)
+
+![Voir la photo entière : le grand réfrigérateur est complet, avec du blanc sur les côtés dans la liste](/images/guide/market/whole.fr.png)
 
 **Exercice (staging)**
 
@@ -1791,4 +1795,5 @@ school, from the switch to the class lists (whole process) ».
 | 1.50 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11, deuxième partie : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |
 | 1.51 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : ajuster les photos dans le Marché (staging seulement). Approbation du propriétaire nécessaire |
 | 1.52 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : caisses approuvées et **Peut utiliser la caisse** (staging seulement). Approbation du propriétaire nécessaire |
-| 1.53 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11, Mon travail et Mon équipe (staging seulement). Approbation du propriétaire nécessaire |
+| 1.53 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Module Marché : images de l’ajustement des photos. Approbation du propriétaire nécessaire |
+| 1.54 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11, Mon travail et Mon équipe (staging seulement). Approbation du propriétaire nécessaire |
