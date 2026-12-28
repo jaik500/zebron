@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.24
+version: 1.25
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -329,6 +329,10 @@ inventaire (les remboursements aussi avec Zebron POS seul) :
 | Seulement … en stock ici (ZINV-STK-003) | On retire plus que ce qui est enregistré. Comptez ou corrigez d’abord |
 | Une livraison a été mal enregistrée | Rien ne se supprime. **Corriger le stock** |
 | Le remboursement est refusé (ZINV-RFD-004) | La vente est encore sur une caisse hors ligne. Remettez cette caisse en ligne |
+| Vous ne pouvez pas utiliser la caisse (ZPOS-DEV-001 ; staging seulement) | Un gérant coche **Peut utiliser la caisse** sur sa ligne dans **Personnel et accès** |
+| Cet appareil n’est pas encore une caisse (ZPOS-DEV-002 ; staging seulement) | Un gérant se connecte sur cet appareil et l’approuve. Aucun gérant ne peut venir : un administrateur ou le propriétaire utilise **⋮ → Caisses → Désactiver le contrôle**. **Ne faites jamais effacer le navigateur** : les ventes non envoyées seraient perdues |
+| Cette caisse est maintenant sur un autre appareil, ou cet appareil est bloqué (ZPOS-DEV-003, 004 ; staging seulement) | **⋮ → Caisses** dit qui l’a fait et quand. Laissez l’ancien appareil en ligne jusqu’à l’envoi de ses ventes. Autres numéros : ZEB-POS-ERR-001 |
+| Les reçus commencent soudain par C1B-000001 (staging seulement) | C’est voulu : la caisse a changé d’appareil |
 | **Performance** diffère du rapport Z | Choisissez le même jour et la même caisse. Les ventes arrivées après la clôture font la différence : la liste le dit. Sinon, transmettez avec le magasin, le jour et les deux totaux |
 | **Performance** affiche « pas de comparaison » | C’est voulu : pas de chiffres à toutes ces dates |
 | Les dernières ventes manquent dans **Performance** | Elle s’arrête à la dernière heure pleine. Pour les suivantes : le **Journal**. Une caisse est-elle hors ligne ? Remettez-la en ligne |
@@ -952,3 +956,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.22 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine est sur zebron.org (ZEB-PLT-RN-146), sans prix. Approbation du propriétaire nécessaire |
 | 1.23 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Trois questions sur la page À propos de notre école (staging seulement). Approbation du propriétaire nécessaire |
 | 1.24 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | La page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149). Approbation du propriétaire nécessaire |
+| 1.25 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Quatre questions sur les caisses approuvées (staging seulement). Approbation du propriétaire nécessaire |

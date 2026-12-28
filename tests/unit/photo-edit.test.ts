@@ -11,14 +11,18 @@ import {
   flip,
   isUnedited,
   levelsTable,
+  maxZoom,
   moveCrop,
   noEdits,
+  placeWhole,
   resizeCrop,
   resultSize,
   rotateRight,
   sourceBox,
   viewSize,
   withShape,
+  zoomOf,
+  zoomTo,
 } from '../../src/app/features/community/components/post-attachments/photo-edit';
 
 const landscape = { width: 4000, height: 3000 };
@@ -191,5 +195,74 @@ describe('size rule: an edited photo is never a larger file than the unedited on
       expect(attempt.scale).toBeLessThanOrEqual(1);
       expect(attempt.quality).toBeLessThanOrEqual(0.85);
     }
+  });
+});
+
+describe('Market: a square with zoom', () => {
+  const photos = [landscape, { width: 3000, height: 4000 }, { width: 1080, height: 1080 }, { width: 8000, height: 1000 }];
+
+  it('always gives a square, at most 1080 pixels a side and never enlarged', () => {
+    for (const photo of photos) {
+      let edits = withShape(noEdits(), 'square', photo);
+      for (let turn = 0; turn < 4; turn++) {
+        for (const zoom of [1, 1.7, 99]) {
+          const size = resultSize(zoomTo(edits, photo, zoom), photo, 1080);
+          expect(Math.abs(size.width - size.height)).toBeLessThanOrEqual(1);
+          expect(size.width).toBeLessThanOrEqual(Math.min(1080, photo.width, photo.height));
+        }
+        edits = rotateRight(edits, photo);
+      }
+    }
+  });
+
+  it('zooms around the middle, and back out to the largest square', () => {
+    const start = withShape(noEdits(), 'square', landscape);
+    expect(zoomOf(start, landscape)).toBeCloseTo(1, 9);
+    const closer = zoomTo(start, landscape, 2);
+    near(closer.crop, { x: 0.3125, y: 0.25, width: 0.375, height: 0.5 });
+    expect(zoomOf(closer, landscape)).toBeCloseTo(2, 9);
+    near(zoomTo(closer, landscape, 1).crop, start.crop);
+  });
+
+  it('stays inside the photo when zooming out from a corner', () => {
+    const corner = { ...withShape(noEdits(), 'square', landscape), crop: { x: 0.7, y: 0.6, width: 0.3, height: 0.4 } };
+    const out = zoomTo(corner, landscape, 1);
+    expect(out.crop.x + out.crop.width).toBeLessThanOrEqual(1 + 1e-9);
+    expect(out.crop.y + out.crop.height).toBeLessThanOrEqual(1 + 1e-9);
+  });
+
+  it('never zooms closer than the smallest crop', () => {
+    for (const photo of photos) {
+      const start = withShape(noEdits(), 'square', photo);
+      const most = maxZoom(start, photo);
+      expect(most).toBeGreaterThanOrEqual(1);
+      expect(zoomOf(zoomTo(start, photo, 99), photo)).toBeCloseTo(most, 9);
+    }
+  });
+
+  it('has no zoom without a set shape', () => {
+    expect(maxZoom(noEdits(), landscape)).toBe(1);
+    expect(zoomTo(noEdits(), landscape, 2)).toEqual(noEdits());
+  });
+});
+
+describe('Market: the whole photo on a square', () => {
+  it('shows everything again after a square crop', () => {
+    const edits = withShape(withShape(noEdits(), 'square', landscape), 'whole', landscape);
+    near(edits.crop, { x: 0, y: 0, width: 1, height: 1 });
+    expect(isUnedited(edits)).toBe(false);
+  });
+
+  it('makes a square as large as the longer side', () => {
+    const whole = withShape(noEdits(), 'whole', landscape);
+    expect(resultSize(whole, landscape, 1080)).toEqual({ width: 1080, height: 1080 });
+    expect(resultSize(rotateRight(whole, landscape), landscape, 1080)).toEqual({ width: 1080, height: 1080 });
+    expect(resultSize(whole, { width: 600, height: 200 }, 1080)).toEqual({ width: 600, height: 600 });
+  });
+
+  it('puts the photo in the middle without stretching it', () => {
+    expect(placeWhole(landscape, { width: 1080, height: 1080 })).toEqual({ x: 0, y: 135, width: 1080, height: 810 });
+    expect(placeWhole({ width: 3000, height: 4000 }, { width: 1080, height: 1080 })).toEqual({ x: 135, y: 0, width: 810, height: 1080 });
+    expect(placeWhole({ width: 500, height: 500 }, { width: 500, height: 500 })).toEqual({ x: 0, y: 0, width: 500, height: 500 });
   });
 });

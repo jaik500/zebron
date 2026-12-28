@@ -27,6 +27,7 @@ import { AuthService } from '../../../../core/services/auth.service';
 import { PageTitleService } from '../../../../core/services/page-title.service';
 import { firebaseFunctions } from '../../../../core/services/firebase-config';
 
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -46,6 +47,7 @@ interface CreateOrganizationInvitationRequest {
   organizationId: string;
   email: string;
   role: Exclude<OrganizationMembershipRole, 'org_owner'>;
+  canUseTill?: boolean;
 }
 
 interface CreateOrganizationInvitationResponse {
@@ -111,7 +113,7 @@ interface PageSearchItem {
   selector: 'app-organization-management',
   standalone: true,
   imports: [
-    TranslatePipe,RouterLink, FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, AnnouncementManagerComponent, OrganizationAuditLogComponent, OrganizationDataExportComponent, SentInvitationsComponent, WorkspaceNavComponent, ApplicationAccessComponent],
+    TranslatePipe,RouterLink, FormsModule, MatButtonModule, MatCheckboxModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, AnnouncementManagerComponent, OrganizationAuditLogComponent, OrganizationDataExportComponent, SentInvitationsComponent, WorkspaceNavComponent, ApplicationAccessComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="min-h-screen bg-gray-50 pt-16" [style]="accentStyle()">
@@ -590,6 +592,11 @@ interface PageSearchItem {
                         </div>
                       </div>
 
+                      @if (posActive() && inviteRole === 'org_staff') {
+                        <mat-checkbox class="mt-2" name="inviteCanUseTill" [(ngModel)]="inviteCanUseTill">{{ 'Can use the till' | t }}</mat-checkbox>
+                        <p class="text-sm text-gray-600">{{ 'For cashiers. Other staff do not see Zebron POS.' | t }}</p>
+                      }
+
                       @if (invitationError()) {
                         <p class="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">{{ invitationError() | t }}</p>
                       }
@@ -710,7 +717,15 @@ interface PageSearchItem {
                               </div>
 
                               @if (canEditMember(member)) {
-                                <div class="flex shrink-0 items-center gap-2">
+                                <div class="flex shrink-0 flex-wrap items-center gap-2">
+                                  @if (posActive() && member.role === 'org_staff') {
+                                    <mat-checkbox
+                                      class="w-full sm:w-auto"
+                                      [checked]="member.canUseTill === true"
+                                      [disabled]="updatingMemberId() === member.id"
+                                      (change)="changeCanUseTill(member, $event.checked)"
+                                    >{{ 'Can use the till' | t }}</mat-checkbox>
+                                  }
                                   <div class="min-w-0 flex-1 sm:w-44 sm:flex-none">
                                     <mat-form-field appearance="outline" class="zb-field zb-field--flush zb-field--dense" subscriptSizing="dynamic">
                                       <mat-label>{{ 'Role' | t }}</mat-label>
@@ -1236,7 +1251,7 @@ export class OrganizationManagementComponent implements OnInit {
     if (this.canManageAnnouncements()) {
       section('banners', 'Dashboard Banners', 'Announce events, new cohorts, graduations and student shout-outs.', 'campaign', 'banners announcements events cohort graduation shout-out whatsapp', { scroll: 'organization-banners', expand: 'announcements' });
     }
-    section('access', 'Staff & Access Management', 'Manage roles, invitations, and organization access.', 'admin_panel_settings', 'staff access roles managers administrators owners permissions', { scroll: 'organization-access-control', expand: 'access' });
+    section('access', 'Staff & Access Management', 'Manage roles, invitations, and organization access.', 'admin_panel_settings', 'staff access roles managers administrators owners permissions till cashier pos', { scroll: 'organization-access-control', expand: 'access' });
     if (this.canManageMembers()) {
       section('invite', 'Invite member', 'Send an invitation by email (and share it on WhatsApp).', 'person_add', 'invite invitation add member staff whatsapp resend cancel expired sent', { scroll: 'organization-access-control', expand: 'access', invite: true });
     }
@@ -1323,6 +1338,7 @@ export class OrganizationManagementComponent implements OnInit {
   protected readonly inviteEmailErrors = inviteEmailErrors;
   protected inviteEmail = '';
   protected inviteRole: Exclude<OrganizationMembershipRole, 'org_owner'> = 'org_member';
+  protected inviteCanUseTill = false;
 
   protected readonly roleGroups: RoleGroup[] = [
     {
@@ -1659,6 +1675,30 @@ export class OrganizationManagementComponent implements OnInit {
     }
   }
 
+  /** "Can use the till" is shown for the Staff role of an organization with Zebron POS. */
+  protected readonly posActive = computed(() => this.organizationStore.hasActiveApplication('pos'));
+
+  /** The till follows within moments; one without a connection, when it is back online. */
+  protected async changeCanUseTill(member: OrganizationMembership, canUseTill: boolean): Promise<void> {
+    if (!this.canEditMember(member)) {
+      return;
+    }
+
+    this.updatingMemberId.set(member.id);
+    this.memberError.set('');
+
+    try {
+      await this.membershipService.setCanUseTill(member.id, canUseTill);
+      this.members.update((list) => list.map((item) => (item.id === member.id ? { ...item, canUseTill } : item)));
+    } catch (error: unknown) {
+      console.error('Failed to change who can use the till.', error);
+      this.memberError.set(this.getErrorMessage(error));
+      await this.loadMembers();
+    } finally {
+      this.updatingMemberId.set(null);
+    }
+  }
+
   protected async toggleMemberActive(member: OrganizationMembership): Promise<void> {
     if (!this.canEditMember(member)) {
       return;
@@ -1807,6 +1847,7 @@ export class OrganizationManagementComponent implements OnInit {
     if (!this.inviteFormVisible()) {
       this.inviteEmail = '';
       this.inviteRole = 'org_member';
+      this.inviteCanUseTill = false;
     }
 
     // Keyboard: into the form when it opens, back to the button when it closes.
@@ -1852,6 +1893,7 @@ export class OrganizationManagementComponent implements OnInit {
         organizationId,
         email,
         role: this.inviteRole,
+        ...(this.posActive() && this.inviteRole === 'org_staff' && this.inviteCanUseTill ? { canUseTill: true } : {}),
       });
 
       if (!result.data.success) {
@@ -1872,7 +1914,7 @@ export class OrganizationManagementComponent implements OnInit {
       ));
 
       // A new, unsent form: only emptying the fields would show the email as missing.
-      form.resetForm({ inviteEmail: '', inviteRole: 'org_member' });
+      form.resetForm({ inviteEmail: '', inviteRole: 'org_member', inviteCanUseTill: false });
       this.invitationsVersion.update((version) => version + 1);
     } catch (error: unknown) {
       console.error('Failed to create organization invitation.', error);

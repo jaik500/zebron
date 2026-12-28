@@ -302,6 +302,8 @@ describe("stock", () => {
   });
 
   it("refunds: goods back in stock or written off, never more than was sold, once", async () => {
+    // A shop whose devices are not checked; till-devices.test.ts has the others.
+    await tenant().update({ tillCheckOff: ["shop"] });
     await sell("s1", "rice", 3);
     const refund = (requestId: string, qty: number, extra: object = {}) => call("manager", "refundSale", {
       requestId, storeId: "shop", saleId: "s1", method: "cash", register: "C1", reason: "Wrong size", lines: [{ index: 0, qty, ...extra }],

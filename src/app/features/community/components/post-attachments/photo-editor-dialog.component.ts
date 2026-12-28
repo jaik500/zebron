@@ -7,6 +7,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { CommunityPostImageService } from './community-post-image.service';
 import {
+  CROP_RATIOS,
   CropHandle,
   CropShape,
   LEVEL_LIMIT,
@@ -15,12 +16,17 @@ import {
   flip,
   isUnedited,
   levels,
+  maxZoom,
   moveCrop,
   noEdits,
   resizeCrop,
+  resultSize,
   rotateRight,
+  sourceBox,
   viewSize,
   withShape,
+  zoomOf,
+  zoomTo,
 } from './photo-edit';
 
 export interface PhotoEditorData {
@@ -30,7 +36,26 @@ export interface PhotoEditorData {
   edits: PhotoEdits;
   /** The photo's size without edits: the result is never larger. */
   maxBytes: number;
+  /** At most this many pixels a side; the size of post photos when left out. */
+  maxSide?: number;
+  /** For an item in Market: see PhotoEditorListing. */
+  listing?: PhotoEditorListing;
 }
+
+/**
+ * Market shows photos as squares, so the result is always one: a square crop
+ * with zoom, or the whole photo on white. Shows how the item will look in the
+ * list; no flip (words would read backwards), brightness or contrast.
+ */
+export interface PhotoEditorListing {
+  title: string;
+  price: string;
+  /** Just picked, one after the other: Skip instead of Cancel. */
+  turn?: { n: number; total: number };
+}
+
+/** Skip all: leave this photo and the ones after it as they are. */
+export type PhotoEditorAnswer = PhotoEditorResult | 'skip-all';
 
 export interface PhotoEditorResult {
   edits: PhotoEdits;
@@ -43,6 +68,11 @@ export interface PhotoEditorResult {
 /** An arrow key moves the crop by this part of the photo; with Shift, five times as far. */
 const KEY_STEP = 0.01;
 
+/** A Market photo with fewer pixels a side than this gets a warning. */
+const SMALL_LISTING_SIDE = 400;
+/** The preview of the list is drawn with this many pixels a side. */
+const PREVIEW_SIDE = 240;
+
 const KEY_DIRECTIONS: Record<string, [number, number]> = {
   ArrowLeft: [-1, 0],
   ArrowRight: [1, 0],
@@ -52,7 +82,8 @@ const KEY_DIRECTIONS: Record<string, [number, number]> = {
 
 /**
  * A small photo editor for a photo being added to a post: crop, rotate,
- * flip, brightness and contrast. Closes with a PhotoEditorResult, or
+ * flip, brightness and contrast; for an item in Market (`listing`), a square
+ * crop with zoom or the whole photo. Closes with a PhotoEditorResult, or
  * nothing when cancelled. Loaded only when someone edits a photo.
  */
 @Component({
@@ -63,7 +94,12 @@ const KEY_DIRECTIONS: Record<string, [number, number]> = {
   template: `
     <h2 mat-dialog-title class="!flex items-center gap-2">
       <mat-icon class="text-brand" aria-hidden="true">crop_rotate</mat-icon>
-      {{ 'Edit photo' | t }}
+      {{ (listing ? 'Adjust photo' : 'Edit photo') | t }}
+      @if (listing?.turn; as turn) {
+        @if (turn.total > 1) {
+          <span class="ml-auto text-sm font-normal text-slate-500" data-testid="photo-turn">{{ 'Photo {n} of {total}' | t: { n: turn.n, total: turn.total } }}</span>
+        }
+      }
     </h2>
 
     <mat-dialog-content class="!max-h-[calc(100dvh-9.5rem)] !px-3 !pt-3 sm:!px-6">
@@ -73,7 +109,11 @@ const KEY_DIRECTIONS: Record<string, [number, number]> = {
 
       @if (picture()) {
         <p id="photo-editor-help" class="mb-2 text-xs text-slate-500">
-          {{ 'Drag the corners to crop and the frame to move it, or use the arrow keys.' | t }}
+          @if (edits().shape === 'whole') {
+            {{ 'The whole photo shows on a white square. Drag the sides only to trim the edges.' | t }}
+          } @else {
+            {{ 'Drag the corners to crop and the frame to move it, or use the arrow keys.' | t }}
+          }
         </p>
 
         <!-- The padding leaves room for the corner handles. -->
@@ -149,7 +189,17 @@ const KEY_DIRECTIONS: Record<string, [number, number]> = {
         </div>
         <p class="sr-only" role="status">{{ announcement().text | t: announcement().values }}</p>
 
-        <div class="mt-3 flex flex-wrap items-center gap-1.5" role="group" [attr.aria-label]="'Crop shape' | t">
+        <div [class]="listing ? 'mt-3 flex items-start gap-3' : 'mt-3'">
+        @if (listing) {
+          <figure class="w-24 shrink-0 sm:w-36" data-testid="listing-preview">
+            <figcaption class="mb-1 text-xs text-slate-500">{{ 'In the list' | t }}</figcaption>
+            <canvas #preview class="block aspect-square w-full rounded-xl border border-brand-line-soft bg-brand-soft" aria-hidden="true"></canvas>
+            @if (listing.price) { <span class="mt-1 block truncate text-sm font-bold text-navy">{{ listing.price }}</span> }
+            @if (listing.title) { <span class="mt-0.5 block truncate text-xs text-navy">{{ listing.title }}</span> }
+          </figure>
+        }
+        <div class="min-w-0 flex-1">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" [attr.aria-label]="'Crop shape' | t">
           @for (shape of shapes; track shape.key) {
             <button
               type="button"
@@ -164,21 +214,47 @@ const KEY_DIRECTIONS: Record<string, [number, number]> = {
           }
         </div>
 
-        <div class="mt-2 flex flex-wrap items-center gap-1.5">
+        @if (closestZoom() > 1.05) {
+          <label class="mt-1 flex min-h-11 min-w-0 items-center gap-3 text-sm text-slate-700">
+            <span class="shrink-0">{{ 'Zoom' | t }}</span>
+            <input
+              type="range"
+              class="h-8 min-w-0 flex-1 accent-brand"
+              min="1"
+              [max]="closestZoom()"
+              step="0.05"
+              [value]="zoom()"
+              [disabled]="saving()"
+              (input)="setZoom($any($event.target).valueAsNumber)"
+              data-testid="crop-zoom"
+            />
+          </label>
+        }
+
+        <div class="mt-2 flex flex-wrap items-center gap-1.5" [class.max-sm:gap-0]="listing">
           <button type="button" [class]="toolClass" [disabled]="saving()" (click)="rotate()">
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">rotate_right</mat-icon>
             {{ 'Rotate' | t }}
           </button>
-          <button type="button" [class]="toolClass" [disabled]="saving()" (click)="mirror()">
-            <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">flip</mat-icon>
-            {{ 'Flip' | t }}
-          </button>
+          @if (!listing) {
+            <button type="button" [class]="toolClass" [disabled]="saving()" (click)="mirror()">
+              <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">flip</mat-icon>
+              {{ 'Flip' | t }}
+            </button>
+          }
           <button type="button" [class]="toolClass" [disabled]="saving() || unedited()" (click)="reset()">
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">restart_alt</mat-icon>
             {{ 'Reset' | t }}
           </button>
         </div>
 
+        @if (tooSmall()) {
+          <p class="mt-1 text-xs text-amber-800" role="status">{{ 'This part of the photo is small and may look blurry.' | t }}</p>
+        }
+        </div>
+        </div>
+
+        @if (!listing) {
         <div class="mt-2 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
           @for (level of levelSliders; track level.key) {
             <label class="flex min-h-10 min-w-0 items-center gap-3 text-sm text-slate-700">
@@ -197,6 +273,7 @@ const KEY_DIRECTIONS: Record<string, [number, number]> = {
             </label>
           }
         </div>
+        }
       } @else if (!error()) {
         <p class="flex items-center justify-center gap-2 py-16 text-sm text-slate-500" role="status">
           <mat-spinner diameter="18"></mat-spinner>
@@ -205,8 +282,13 @@ const KEY_DIRECTIONS: Record<string, [number, number]> = {
       }
     </mat-dialog-content>
 
-    <mat-dialog-actions align="end">
-      <button mat-button type="button" (click)="cancel()">{{ 'Cancel' | t }}</button>
+    <mat-dialog-actions align="end" [class]="listing?.turn ? 'max-sm:!gap-0 max-sm:!px-2' : ''">
+      @if (listing?.turn; as turn) {
+        @if (turn.n < turn.total) {
+          <button mat-button type="button" [disabled]="saving()" (click)="skipAll()" data-testid="photo-skip-all">{{ 'Skip all' | t }}</button>
+        }
+      }
+      <button mat-button type="button" (click)="cancel()" data-testid="photo-editor-cancel">{{ (listing?.turn ? 'Skip' : 'Cancel') | t }}</button>
       <button mat-flat-button type="button" [disabled]="!picture() || saving()" (click)="done()" data-testid="photo-editor-done">
         {{ (saving() ? 'Saving…' : 'Done') | t }}
       </button>
@@ -234,12 +316,15 @@ const KEY_DIRECTIONS: Record<string, [number, number]> = {
   `,
 })
 export class PhotoEditorDialogComponent {
-  private readonly dialogRef = inject<MatDialogRef<PhotoEditorDialogComponent, PhotoEditorResult>>(MatDialogRef);
+  private readonly dialogRef = inject<MatDialogRef<PhotoEditorDialogComponent, PhotoEditorAnswer>>(MatDialogRef);
   private readonly data = inject<PhotoEditorData>(MAT_DIALOG_DATA);
   private readonly imageService = inject(CommunityPostImageService);
 
   private readonly stage = viewChild<ElementRef<HTMLElement>>('stage');
   private readonly canvas = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
+  private readonly preview = viewChild<ElementRef<HTMLCanvasElement>>('preview');
+
+  protected readonly listing = this.data.listing;
 
   /** The upright photo, small enough to draw quickly. */
   protected readonly picture = signal<HTMLCanvasElement | null>(null);
@@ -250,30 +335,47 @@ export class PhotoEditorDialogComponent {
   /** Read out after a crop made with the keyboard. */
   protected readonly announcement = signal<{ text: string; values: number[] }>({ text: '', values: [] });
 
-  protected readonly unedited = computed(() => isUnedited(this.edits()) && this.edits().shape === 'free');
+  /** Where Reset goes back to. */
+  private readonly start = computed(() => (this.listing ? withShape(noEdits(), 'square', this.photo()) : noEdits()));
+  protected readonly unedited = computed(() => {
+    const [edits, start] = [this.edits(), this.start()];
+    if (!this.listing) return isUnedited(edits) && edits.shape === 'free';
+    const sides = ['x', 'y', 'width', 'height'] as const;
+    return edits.shape === start.shape && edits.turns === 0 && sides.every((side) => Math.abs(edits.crop[side] - start.crop[side]) < 0.0005);
+  });
+  protected readonly zoom = computed(() => zoomOf(this.edits(), this.photo()));
+  /** 1 (no slider) except for Market's square. */
+  protected readonly closestZoom = computed(() => (this.listing ? maxZoom(this.edits(), this.photo()) : 1));
+  protected readonly tooSmall = computed(() => !!this.listing && resultSize(this.edits(), this.photo(), SMALL_LISTING_SIDE).width < SMALL_LISTING_SIDE);
   protected readonly view = computed(() => viewSize(this.photo(), this.edits().turns));
-  /** As wide as the dialog, but at most 40% of the screen high. */
-  protected readonly stageWidth = computed(() => `min(100%, ${((40 * this.view().width) / this.view().height).toFixed(2)}dvh)`);
+  /** As wide as the dialog, but at most 40% of the screen high (36% in Market, which shows more below it). */
+  protected readonly stageWidth = computed(() => `min(100%, ${(((this.listing ? 36 : 40) * this.view().width) / this.view().height).toFixed(2)}dvh)`);
   protected readonly filter = computed(() => {
     const { brightness, contrast } = levels(this.edits());
     return brightness === 1 && contrast === 1 ? null : `brightness(${brightness}) contrast(${contrast})`;
   });
   /** A set shape has corners only. */
-  protected readonly handles = computed(() => (this.edits().shape === 'free' ? HANDLES : HANDLES.filter((handle) => handle.corner)));
+  protected readonly handles = computed(() => (CROP_RATIOS[this.edits().shape] === null ? HANDLES : HANDLES.filter((handle) => handle.corner)));
 
   protected readonly levelLimit = LEVEL_LIMIT;
-  protected readonly shapes: readonly { key: CropShape; label: string }[] = [
-    { key: 'free', label: 'Any shape' },
-    { key: 'square', label: 'Square' },
-    { key: 'portrait', label: '4:5' },
-    { key: 'wide', label: '16:9' },
-  ];
+  protected readonly shapes: readonly { key: CropShape; label: string }[] = this.listing
+    ? [
+        { key: 'square', label: 'Fill the square' },
+        { key: 'whole', label: 'Show the whole photo' },
+      ]
+    : [
+        { key: 'free', label: 'Any shape' },
+        { key: 'square', label: 'Square' },
+        { key: 'portrait', label: '4:5' },
+        { key: 'wide', label: '16:9' },
+      ];
   protected readonly levelSliders: readonly { key: 'brightness' | 'contrast'; label: string }[] = [
     { key: 'brightness', label: 'Brightness' },
     { key: 'contrast', label: 'Contrast' },
   ];
   protected readonly toolClass =
-    'inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold text-brand hover:bg-brand-soft disabled:opacity-50 disabled:hover:bg-transparent';
+    (this.listing ? 'px-1.5 sm:px-2.5 ' : 'px-2.5 ') +
+    'inline-flex min-h-9 items-center gap-1.5 rounded-lg text-sm font-semibold text-brand hover:bg-brand-soft disabled:opacity-50 disabled:hover:bg-transparent';
 
   private dragging: { handle: CropHandle | null; x: number; y: number; from: PhotoEdits } | null = null;
 
@@ -281,6 +383,7 @@ export class PhotoEditorDialogComponent {
     this.imageService.openForEditing(this.data.file).then(
       ({ picture, photo }) => {
         this.photo.set(photo);
+        if (this.listing && !this.shapes.some((shape) => shape.key === this.edits().shape)) this.edits.set(this.start());
         this.picture.set(picture);
       },
       (error: unknown) => this.showError(error),
@@ -299,6 +402,19 @@ export class PhotoEditorDialogComponent {
         turns: turns(),
         flipped: flipped(),
       });
+      canvas.width = size.width;
+      canvas.height = size.height;
+      canvas.getContext('2d')?.drawImage(drawn, 0, 0);
+    });
+
+    // Market: the finished photo as the list shows it, while it changes.
+    effect(() => {
+      const canvas = this.preview()?.nativeElement;
+      const picture = this.picture();
+      const edits = this.edits();
+      if (!canvas || !picture) return;
+      const size = resultSize(edits, picture, PREVIEW_SIDE);
+      const drawn = this.imageService.drawResult(picture, sourceBox(edits, picture), size, edits);
       canvas.width = size.width;
       canvas.height = size.height;
       canvas.getContext('2d')?.drawImage(drawn, 0, 0);
@@ -346,6 +462,10 @@ export class PhotoEditorDialogComponent {
     this.edits.update((edits) => withShape(edits, shape, this.photo()));
   }
 
+  protected setZoom(zoom: number): void {
+    this.edits.update((edits) => zoomTo(edits, this.photo(), zoom));
+  }
+
   // ---------- Other tools ----------
 
   protected rotate(): void {
@@ -361,7 +481,7 @@ export class PhotoEditorDialogComponent {
   }
 
   protected reset(): void {
-    this.edits.set(noEdits());
+    this.edits.set(this.start());
   }
 
   // ---------- Close ----------
@@ -370,13 +490,17 @@ export class PhotoEditorDialogComponent {
     this.dialogRef.close();
   }
 
+  protected skipAll(): void {
+    this.dialogRef.close('skip-all');
+  }
+
   protected async done(): Promise<void> {
     if (this.saving()) return;
     this.saving.set(true);
     this.error.set('');
     const edits = this.edits();
     try {
-      this.dialogRef.close({ edits, ...(await this.imageService.edit(this.data.file, edits, this.data.maxBytes)) });
+      this.dialogRef.close({ edits, ...(await this.imageService.edit(this.data.file, edits, this.data.maxBytes, this.data.maxSide)) });
     } catch (error) {
       this.showError(error);
       this.saving.set(false);

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.95
+version: 1.96
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -348,6 +348,18 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
   débattre**, l’état, la ville et le quartier, livraison ou retrait, puis
   **Publier**. Les propriétaires et administrateurs d’une entreprise peuvent
   **Vendre en tant que** leur entreprise.
+- **Ajuster vos photos** (staging seulement pour l’instant) : la liste
+  montre les photos en carré. Une photo qui
+  n’est pas carrée s’ouvre dans **Ajuster la photo** quand vous la
+  choisissez. **Remplir le carré** garde la partie dans le cadre : faites
+  glisser le cadre ou un coin, ou utilisez **Zoom**. **Voir la photo
+  entière** ne coupe rien et place la photo sur un carré blanc. **Pivoter** la
+  tourne, **Réinitialiser** recommence, et **Dans la liste** montre le
+  résultat. **Terminé** garde les changements ; **Passer** laisse la photo
+  telle quelle. Dans le formulaire, **Ajuster** rouvre une photo, **‹** et
+  **›** changent l’ordre, et l’étoile choisit la couverture. Pour ajuster des
+  photos déjà publiées : **Mes articles**, **Modifier**, **Ajuster**, puis
+  **Enregistrer les modifications** ; ce qui a été coupé ne peut pas revenir.
 - **Mes articles :** **Modifier**, **Marquer comme vendu**, **Mettre en
   pause** ou **Republier**, **Renouveler** et **Supprimer**. Un article reste
   en ligne 30 jours ; **Renouveler** apparaît pendant ses 7 derniers jours et
@@ -963,3 +975,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.93 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : le puzzle et la carte du Cameroun sont sur zebron.org (ZEB-PLT-RN-147). Approbation du propriétaire nécessaire |
 | 1.94 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : le bouton Quiz de l’accueil de RondConnect. Approbation du propriétaire nécessaire |
 | 1.95 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |
+| 1.96 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : ajuster les photos d’un article du Marché. Approbation du propriétaire nécessaire |

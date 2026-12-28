@@ -102,6 +102,16 @@ export class PartnerOrganizationContextService {
       return this.normalizeRole(membership?.role);
     });
 
+  /** "Can use the till" of Zebron POS is on for the current user (Staff role). */
+  readonly canUseTill = computed(() =>
+    this.memberships().some(
+      (item) =>
+        item.organizationId === this.organizationId() &&
+        item.active === true &&
+        item.canUseTill === true,
+    ),
+  );
+
   /**
    * Platform administrators and organization owners, administrators,
    * and managers can manage courses.

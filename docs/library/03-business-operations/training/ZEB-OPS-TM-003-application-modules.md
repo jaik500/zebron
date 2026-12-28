@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.50
+version: 1.52
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -510,12 +510,17 @@ calls in Messages", "RondConnect groups: create, join and invite".
 1. Market: city, search, filters, **Is this still available?**, **Make an
    offer**, **Report this item**.
 2. **Sell**: age, prohibited items, photos, **Publish**, **Renew**.
+   Photos (staging only): **Adjust photo** opens for a photo that is not
+   square. Show **Fill the square** with **Zoom**, **Show the whole photo**,
+   **Rotate** and **Skip**; then **Adjust**, **‹ ›** and the star in the form.
 3. Services: **Offer a service**, **Pause**, **Report this service**.
 4. As an administrator: Admin → Market and Admin → Services.
 
 **Exercise (staging)**
 
-1. List an invented used phone in Douala with one photo of an object you own.
+1. List an invented used phone in Douala with two photos of an object you own, one
+   tall and one wide. Fill the square with the first, show the whole of the second,
+   and make the second one the cover.
 2. As a second account, ask if it is available and make an offer.
 3. Mark it as sold. Look at the chat on both sides.
 4. Report a test item, then **Restore** it as administrator.
@@ -525,6 +530,7 @@ calls in Messages", "RondConnect groups: create, join and invite".
 1. "I paid by Mobile Money and the seller disappeared. Refund me."
 2. How long does an item stay listed?
 3. When is an item hidden by itself?
+4. "My fridge is cut off in the list."
 
 **Answers**
 
@@ -534,6 +540,9 @@ calls in Messages", "RondConnect groups: create, join and invite".
 2. 30 days. **Renew** appears in the last 7 days and after it expires.
 3. On its third open report, or at once on a report about a young person's
    safety.
+4. The list shows squares. **My items → Edit → Adjust → Show the whole photo**, then
+   **Save changes**. If the photo was already cut before publishing, they add the
+   original photo again.
 
 **Read more:** UM-003 §7; UM-002 §11. Articles: "Market: buy and sell items near
 you", "Services: find a freelancer or offer your services".
@@ -778,6 +787,27 @@ No, they sell as before. 3. Does Zebron translate the names? No. 4. The product 
 linked to the catalogue: where is the picture changed? In **Assets and inventory →
 Stock**, once for all stores. 5. May a shop copy pictures from the internet? No, its own
 photos only.
+
+**Approved tills and Can use the till** (staging only)
+
+*Demonstrate:* in **Administration → Staff & Access Management**, show **Can use the
+till** on the cashier's line. On the till, as manager: **⋮ → Tills → Use this device as
+a till**, name the device, **Approve this device**. In a private window, which is
+another device for Zebron, sign in as the cashier: "This device is not a till yet"
+(when the check is on).
+
+*Exercise:* replace a till. In a second browser, sign in as manager, choose the same
+till, tick **Move this till** and approve. Sell one product: what does the receipt
+number start with? In the first browser, what does the till say? Then block the second
+device in **⋮ → Tills**, and put the first one back.
+
+*Check:* 1. A cashier installs the till on their phone. Can they sell? Not until a
+manager approves that phone. 2. Why do the receipts say C1B? The till moved to another
+device; new letters mean that no number is used twice. 3. The old till had 3 sales that
+were not sent. Are they lost? No: when it is online they arrive once, marked for review.
+4. A shop had tills before this change. Do they stop? No. The check is off until an
+administrator switches it on. 5. No manager can come and the till is not approved? An
+administrator or owner switches the check off from any device.
 
 **Read more:** POS manual §4 to §14. Articles: "Zebron POS: the till for your
 shop", "Zebron POS: closing the day (cash count and Z report)", "Zebron POS:
@@ -1630,3 +1660,5 @@ switch to the class lists (whole process)".
 | 1.48 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: the jigsaw puzzle of Zebron Kids is on zebron.org (ZEB-PLT-RN-147). Owner approval needed |
 | 1.49 | 2026-12-27 | Zebron platform team (written with Claude) | Module 9: the Quiz button on the home page. Owner approval needed |
 | 1.50 | 2026-12-27 | Zebron platform team (written with Claude) | Module 11, second part: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |
+| 1.51 | 2026-12-27 | Zebron platform team (written with Claude) | Module 10: adjusting photos in Market (staging only). Owner approval needed |
+| 1.52 | 2026-12-27 | Zebron platform team (written with Claude) | Module 13: approved tills and **Can use the till** (staging only). Owner approval needed |
