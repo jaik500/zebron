@@ -41,7 +41,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-STR-002 | Pick a Number / Choisis ton numéro: educational quiz game, and a weekly quiz in RondConnect (plan) | 0.18 | Draft (weekly quiz built, prizes off; the game is for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-STR-002-pick-a-number-quiz-game.md` |
 | ZEB-PLT-ENV-001 | Environments (development, staging, production) | — | Existing, not yet in the standard format | Internal | en | — | `docs/ENVIRONMENTS.md` |
 | ZEB-PLT-SEC-001 | Scaling and security runbook | — | Existing, not yet in the standard format | Internal | en | — | `docs/SCALING-AND-SECURITY-RUNBOOK.md` |
-| ZEB-PLT-SEC-002 | Record of processing: what Zebron stores, where, why and for how long | 0.9 | Draft (for the lawyer's review) | Internal | en | — | `01-platform/ZEB-PLT-SEC-002-record-of-processing.md` |
+| ZEB-PLT-SEC-002 | Record of processing: what Zebron stores, where, why and for how long | 0.10 | Draft (for the lawyer's review) | Internal | en | — | `01-platform/ZEB-PLT-SEC-002-record-of-processing.md` |
 | ZEB-PLT-SEC-003 | Data processing agreement (organizations) | 0.2 | Draft (for the lawyer's review; French after approval) | Public | en | — | `01-platform/ZEB-PLT-SEC-003-data-processing-agreement.md` |
 | ZEB-PLT-SEC-004 | Privacy policy (proposed new text for zebron.org/privacy) | 0.4 | Draft (for the lawyer's review; French after approval) | Public | en | — | `01-platform/ZEB-PLT-SEC-004-privacy-policy.md` |
 | ZEB-PLT-POL-001 | Terms of Use (proposed new text for zebron.org/terms) | 0.1 | Draft (for the lawyer's review; French after approval) | Public | en | — | `01-platform/ZEB-PLT-POL-001-terms-of-use.md` |

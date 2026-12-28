@@ -67,7 +67,11 @@ const nameOf = (user: Data): string => String(user.displayName || [user.firstNam
 const isFrench = (organization: {get: (field: string) => unknown}): boolean => String(organization.get("defaultLanguage") ?? "").toLowerCase().startsWith("fr");
 const staffRole = (membership: {get: (field: string) => unknown}): boolean =>
   membership.get("active") === true && (ORGANIZATION_ROLE_RANK[String(membership.get("role"))] ?? 0) >= RANK.staff;
-const toTask = (id: string, {expireAt: _, ...task}: Data): SavedTask => ({...task, id} as unknown as SavedTask);
+const toTask = (id: string, saved: Data): SavedTask => {
+  const task: Data = {...saved, id};
+  delete task.expireAt;
+  return task as unknown as SavedTask;
+};
 const pageOf = (organizationId: string) => `/partner/org/${organizationId}/work`;
 
 /** Everybody with the Staff role or higher, by name. */
