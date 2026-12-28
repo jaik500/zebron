@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.35
+version: 1.36
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -224,6 +224,10 @@ extérieures et les membres hors personnel ne la voient pas.
 | Laisser le chef d’établissement écrire | Propriétaire ou administrateur : **Qui peut modifier cette page → Désigner une personne** |
 | Voir les règles d’une date passée | Ouvrez la section de règles, **Versions publiées** |
 | Imprimer les règles | Sur la page, ouvrez l’onglet et appuyez sur **Imprimer** |
+
+La page, sa carte et les menus portent le même nom : le type choisi au départ
+(**Pour une école** ou **Pour une autre organisation**) en décide. Avant cela,
+c’est le type d’activité dans les paramètres de l’organisation.
 
 Les sections vides ne s’affichent pas. Les règles disent **En vigueur depuis le**
 avec leur date ; chaque version publiée est gardée. Limites : 12 onglets, 20
@@ -829,3 +833,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.33 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : la page À propos de nous / À propos de notre école (staging seulement). Approbation du propriétaire nécessaire |
 | 1.34 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |
 | 1.35 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : **Peut utiliser la caisse** pour le rôle Personnel (en test). Approbation du propriétaire nécessaire |
+| 1.36 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : ce qui décide du nom À propos de nous ou À propos de notre école. Approbation du propriétaire nécessaire |

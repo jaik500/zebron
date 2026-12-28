@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.35
+version: 1.36
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -202,6 +202,10 @@ members who are not staff, do not see it.
 | Let the head write | Owner or administrator: **Who may edit this page → Name a person** |
 | See the rules of an earlier date | Open the rules section, **Published versions** |
 | Print the rules | On the page, open the tab and press **Print** |
+
+The page, its card and the menus have the same name: the kind you chose when you
+started it (**For a school** or **For another organization**) decides it. Before
+that, the type of business in the organization's settings decides.
 
 Empty sections do not show. Rules say **In force since** with their date; every
 published version is kept. Limits: 12 tabs, 20 sections in a tab, 20,000 letters
@@ -749,3 +753,4 @@ reason on that page; contact Zebron.
 | 1.33 | 2026-12-27 | Zebron platform team (written with Claude) | §5: the page About us / About our school (staging only). Owner approval needed |
 | 1.34 | 2026-12-27 | Zebron platform team (written with Claude) | §5: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |
 | 1.35 | 2026-12-27 | Zebron platform team (written with Claude) | §6: **Can use the till** for people with the Staff role (being tested). Owner approval needed |
+| 1.36 | 2026-12-27 | Zebron platform team (written with Claude) | §5: what decides the name About us or About our school. Owner approval needed |
