@@ -126,6 +126,13 @@ describe('aboutPageAction', () => {
   it('switches the whole page off and on, by owners and administrators only', async () => {
     const flag = async () => (await org().get()).get('aboutPage');
     expect(await flag()).toBe('on');
+    // The kind chosen at the start names the page everywhere; an older page gets it when an editor opens it.
+    const kind = async () => (await org().get()).get('aboutPageKind');
+    const chosen = page.setup.template;
+    expect(await kind()).toBe(chosen);
+    await org().update({ aboutPageKind: null });
+    await call('owner', 'load');
+    expect(await kind()).toBe(chosen);
     await call('owner', 'setEditors', { uids: ['head'] });
     page = await save('owner', page, 'mission', 'Text', {}, true);
     for (const uid of ['head', 'manager']) expect(await refusal(call(uid, 'switchPage', { on: false }))).toBe('ZPLT-ABT-001');

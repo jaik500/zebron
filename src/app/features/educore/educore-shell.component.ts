@@ -64,7 +64,7 @@ import { SchoolFormComponent } from './settings/school-form.component';
             @if (aboutPage()) {
               <a [routerLink]="['/partner/org', educore.organizationId(), 'about']" data-testid="tab-about"
                 class="inline-flex shrink-0 items-center gap-1.5 border-b-2 border-transparent px-2 py-2.5 text-sm font-semibold text-slate-600 hover:text-brand sm:px-3">
-                <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]" [class]="tabs().length > 4 ? 'max-sm:!hidden' : ''">info</mat-icon>{{ 'About our school' | t }}
+                <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]" [class]="tabs().length > 4 ? 'max-sm:!hidden' : ''">info</mat-icon>{{ access.aboutPageName() | t }}
               </a>
             }
           </div>
@@ -97,7 +97,7 @@ import { SchoolFormComponent } from './settings/school-form.component';
 })
 export class EducoreShellComponent {
   protected readonly educore = inject(EducoreService);
-  private readonly access = inject(PartnerAccessService);
+  protected readonly access = inject(PartnerAccessService);
   private readonly organization = inject(PartnerOrganizationContextService).organization;
   /** The organization can switch its page off; owners and administrators still find it. */
   protected readonly aboutPage = computed(() => this.access.can('organization.configure') || this.organization()?.aboutPage === 'on');
