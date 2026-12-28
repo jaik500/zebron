@@ -4,6 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { PartnerAccessService } from '../../../core/services/partner-access.service';
 import { EDUCORE_STYLES } from '../educore-ui';
 import { EducoreService } from '../educore.service';
 import { PartsSettingsComponent } from './parts-settings.component';
@@ -48,7 +49,7 @@ const SECTIONS = [
           </section>
           <a class="card mt-4 flex items-center gap-3 p-4 text-sm hover:text-brand sm:p-5" [routerLink]="['/partner/org', educore.organizationId(), 'about']" data-testid="settings-about">
             <mat-icon aria-hidden="true" class="shrink-0 text-brand">info</mat-icon>
-            <span class="min-w-0 flex-1"><strong class="block">{{ 'About our school' | t }}</strong>{{ 'Mission, vision, motto, team and rules of the school.' | t }}</span>
+            <span class="min-w-0 flex-1"><strong class="block">{{ access.aboutPageName() | t }}</strong>{{ 'Mission, vision, motto, team and rules of the school.' | t }}</span>
             <mat-icon aria-hidden="true" class="shrink-0 text-slate-400">chevron_right</mat-icon>
           </a>
           @if (educore.organizationOwner()) {
@@ -70,6 +71,7 @@ const SECTIONS = [
 })
 export class EducoreSettingsComponent {
   protected readonly educore = inject(EducoreService);
+  protected readonly access = inject(PartnerAccessService);
   private readonly params = toSignal(inject(ActivatedRoute).paramMap);
   protected readonly sections = SECTIONS;
   protected readonly adding = signal(false);

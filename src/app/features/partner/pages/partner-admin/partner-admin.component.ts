@@ -1115,7 +1115,7 @@ protected readonly dashboardCards = computed<DashboardCard[]>(() => {
     if (!organizationId || !this.access.seesAboutPage()) return [];
     return [{
       id: 'about',
-      title: this.organizationStore.hasActiveApplication('educore') ? 'About our school' : 'About us',
+      title: this.access.aboutPageName(),
       description: 'Your mission, vision, values, team and rules, for your staff to read.',
       icon: 'info',
       route: `/partner/org/${organizationId}/about`,
