@@ -1893,6 +1893,13 @@ export const routes: Routes = [
     // aboutPageAction decides who edits.
     // -----------------------------------------------------
     {
+        // My work: tasks, my team, my job. For staff and above: workAction decides.
+        path: 'partner/org/:organizationId/work',
+        canActivate: [authGuard, partnerOrganizationGuard],
+        data: { title: 'Partner | My work', organizationHeader: true },
+        loadChildren: () => import('./features/work/work.routes').then((m) => m.WORK_ROUTES),
+    },
+    {
         path: 'partner/org/:organizationId/about',
         canActivate: [authGuard, partnerOrganizationGuard],
         data: { title: 'Partner | About', organizationHeader: true },

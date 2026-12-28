@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.99
+version: 1.100
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -156,6 +156,19 @@ la **flèche** d’une carte pour l’ouvrir.
 > **En cas de problème :** le compte connecté ne correspond pas : connectez-vous
 > avec l’adresse invitée (**Utiliser un autre compte**). Invitation plus
 > disponible : demandez-en une nouvelle. Déjà acceptée : vous êtes déjà membre.
+
+**Mon travail** : si vous faites partie du personnel, la première carte montre tout
+ce que vous avez à faire : tâches de votre responsable, cours, étapes
+d’intégration, approbations et demandes, avec les retards en haut.
+
+1. Appuyez sur une tâche pour la lire, et sur **Je m’en occupe** quand vous commencez.
+2. Appuyez sur **Terminé** quand elle est finie.
+3. Appuyez sur **Je suis bloqué(e)** si vous ne pouvez pas continuer, et dites
+   pourquoi. La personne qui vous a donné la tâche est prévenue.
+4. **Ajouter une tâche pour moi** est une note privée : personne d’autre ne la voit.
+
+L’onglet **Mon profil** montre votre poste, votre responsable et votre équipe, et
+ouvre votre contrat et votre intégration.
 
 **À propos de votre organisation** : si
 vous faites partie du personnel, la carte **À propos de nous**, ou **À propos de
@@ -992,3 +1005,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.97 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : images de l’ajustement des photos du Marché. Approbation du propriétaire nécessaire |
 | 1.98 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : une page agrandie reprend la taille de l’écran après 10 secondes (réparé), quand elle attend, et Garder mon zoom. Approbation du propriétaire nécessaire |
 | 1.99 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : les liens des sources dans l’assistant d’aide (staging seulement). Approbation du propriétaire nécessaire |
+| 1.100 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Mon travail : la liste du jour, les tâches, mon poste (staging seulement). Approbation du propriétaire nécessaire |
