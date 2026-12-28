@@ -8,6 +8,22 @@ import {
 export const POS_ORGANIZATION_STATUSES = new Set(["active", "onboarding"]);
 
 /**
+ * What the POS database keeps for one membership: true, may use the till;
+ * false, could before (their late sales still arrive, for review); null,
+ * nothing. Managers and above always may, from their role alone.
+ *
+ * @param {Record<string, unknown> | undefined} membership The membership.
+ * @return {boolean | null} The value in tenants/{id}.tillStaff.
+ */
+export function tillStaffValue(
+  membership: Record<string, unknown> | undefined,
+): boolean | null {
+  if (membership?.["role"] !== "org_staff") return null;
+  if (membership["canUseTill"] === true) return membership["active"] === true;
+  return membership["canUseTill"] === false ? false : null;
+}
+
+/**
  * Whether an organization may use Zebron POS (or, with its own entitlement
  * and deletion record, Assets & Inventory).
  *

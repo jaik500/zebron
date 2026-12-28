@@ -3,13 +3,13 @@ id: ZEB-POS-ARC-001
 title: "Securing the tills: approved devices and people (plan)"
 application: Zebron POS
 type: Architecture
-version: 0.4
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
 approved_on:
 created: 2026-12-25
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-28
 next_review:
 classification: Internal
 language: en
@@ -17,7 +17,31 @@ language: en
 
 # Securing the tills: approved devices and people (plan)
 
-**Status:** the owner accepted decisions 1 to 6 in §8 on 25 December 2026, and the limits of the screen lock (6 and 7) on 26 December 2026. Phase 1 is built after the release of product pictures and names, and before the pilot shops. Nothing in it is built, except what §2 says works today.
+**Status:** the owner accepted decisions 1 to 6 in §8 on 25 December 2026, and the limits of the screen lock (6 and 7) on 26 December 2026. **Phase 1 is built and on staging since 27 December 2026; it is not on zebron.org.** Phases 2 to 4 are not built.
+
+**As built (phase 1), where it differs from or completes the plan:**
+
+- The page is **⋮ → Tills** (managers), not inside Settings.
+- The check is per store (`tenants/{org}.tillCheckOff`). Every store that exists at the changeover starts with it off; a store opened later starts with it on. Only an administrator or owner switches it.
+- `tenants/{org}.tillStaff` lists the people with the Staff role; absent, everyone sells as before.
+- A device that takes over a till gets a new series (`C1B`), and a series belongs to one device for ever. The accountant agreed to this numbering (told by the owner, 28 December 2026).
+- Late sales arrive with `review: true` and a reason; a manager accepts them with a note.
+- **Order of release:** rules of zebron-pos and of Zebron, functions, till app, `scripts/migrate-till-security.mjs`, then the website. **To go back for one shop:** switch its check off.
+- Unsent sales: when the server gives no answer although the till is online (just after a restart), the till asks again after 10 seconds, then twice as long each time, up to 10 minutes, only while a sale waits. Found in the test of 28 December 2026; in the till branch `claude/till-security-retry`, which is the version to release.
+- Error IDs: ZEB-POS-ERR-001.
+
+**Tested on staging on 28 December 2026, with two devices (browser tabs on two addresses) and the owner, manager and cashier of the demo shop:**
+
+| Test | Result |
+| --- | --- |
+| Cashier without **Can use the till** | Refused (ZPOS-DEV-001); allowed again within seconds of the tick |
+| Cashier on a device nobody approved | Refused (ZPOS-DEV-002) |
+| Two windows on one device | Only one sells (ZPOS-DEV-005) |
+| Sale without internet, then the till closed and opened | The sale stayed on the till and arrived once |
+| Till moved while the first device was offline with sales waiting | The first device stopped when online again (ZPOS-DEV-003); its two sales arrived once each, for review; the new device's receipts started at C1B-000001; stock went down by exactly the three sales made |
+| Late sales accepted; device blocked; first device approved again | All as planned; the first device went on with its own next number |
+
+**Not tested yet:** opening the till without internet after a restart on a real till (the test browser does not keep the app offline), a real printer, and two physical devices.
 
 ## 1. The goal
 
@@ -154,7 +178,7 @@ New shops start with the check on. An old version of the till does not send `dev
 
 ## 9. To check before building
 
-- With the accountant: whether receipt numbers may continue in a new series when a till is replaced.
+- With the accountant: receipt numbers continue in a new series when a till is replaced. **Agreed** (told by the owner, 28 December 2026).
 - On the devices the pilot shops use: that the browser keeps the till's data after a restart and after days without use.
 - With two pilot shops: how often cashiers change during a day, and whether it happens without internet.
 
@@ -166,3 +190,5 @@ New shops start with the check on. An old version of the till does not send `dev
 | 0.2 | 2026-12-25 | Zebron platform team (written with Claude) | The owner accepted the six decisions in §8 |
 | 0.3 | 2026-12-25 | Zebron platform team (written with Claude) | Phase 1 also brings the "Can use the till" switch for each person, asked for by the owner |
 | 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | The screen lock: from 1 to 30 minutes, changed only by an owner or an administrator |
+| 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | Phase 1 built and on staging: what was built, the order of release and how to go back |
+| 0.6 | 2026-12-28 | Zebron platform team (written with Claude) | Phase 1 tested on staging: results, what is not tested yet, and the correction of unsent sales after a restart |

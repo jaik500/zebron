@@ -30,11 +30,11 @@ export const isDataApplication = (value: unknown): value is DataApplicationId =>
   typeof value === "string" && Object.prototype.hasOwnProperty.call(DATA_APPLICATIONS, value);
 
 /** What the till keeps under each store (the zebron-pos repository). */
-const POS_STORE_COLLECTIONS = ["products", "sales", "stockMovements", "registers", "tillEvents", "dayCloses", "refunds", "settings", "salesFigures", "salesMonths", "salesDays"];
+const POS_STORE_COLLECTIONS = ["products", "sales", "stockMovements", "registers", "tillDevices", "tillEvents", "dayCloses", "refunds", "settings", "salesFigures", "salesMonths", "salesDays"];
 /** The ones Zebron Assets & Inventory works with too: its stock and the stock's history. */
 export const SHARED_WITH_INVENTORY = ["products", "stockMovements"];
 /** The till's own records: a store that has any of them is in use by the till. */
-export const TILL_COLLECTIONS = ["sales", "registers", "tillEvents", "dayCloses", "refunds", "settings"];
+export const TILL_COLLECTIONS = ["sales", "registers", "tillDevices", "tillEvents", "dayCloses", "refunds", "settings"];
 
 /** Assets & Inventory's collections inside documents: tenants/{id}/{collection}/{document}/{these}. */
 export const INVENTORY_NESTED: Readonly<Record<string, readonly string[]>> = {

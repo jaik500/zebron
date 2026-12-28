@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.50
+version: 1.53
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -541,13 +541,22 @@ groups: create, join and invite ».
 1. Marché : ville, recherche, filtres, **Est-ce toujours disponible ?**, **Faire une
    offre**, **Signaler cet article**.
 2. **Vendre** : âge, articles interdits, photos, **Publier**, **Renouveler**.
+   Photos (staging seulement) : **Ajuster la photo** s’ouvre pour une photo qui
+   n’est pas carrée. Montrez **Remplir le carré** avec **Zoom**, **Voir la photo
+   entière**, **Pivoter** et **Passer** ; puis **Ajuster**, **‹ ›** et l’étoile dans le
+   formulaire.
 3. Services : **Proposer un service**, **Pause**, **Signaler ce service**.
 4. En tant qu’administrateur : Admin → Market et Admin → Services.
 
+![Ajuster la photo : le cadre garde une partie carrée, avec Zoom en dessous](/images/guide/market/crop.fr.png)
+
+![Voir la photo entière : le grand réfrigérateur est complet, avec du blanc sur les côtés dans la liste](/images/guide/market/whole.fr.png)
+
 **Exercice (staging)**
 
-1. Mettez en vente à Douala un téléphone d’occasion inventé, avec la photo d’un objet
-   à vous.
+1. Mettez en vente à Douala un téléphone d’occasion inventé, avec deux photos d’un
+   objet à vous, une haute et une large. Remplissez le carré avec la première,
+   montrez toute la seconde, et mettez la seconde en couverture.
 2. Avec un second compte, demandez s’il est disponible et faites une offre.
 3. Marquez-le comme vendu. Regardez la discussion des deux côtés.
 4. Signalez un article d’essai, puis **Restore** en tant qu’administrateur.
@@ -557,6 +566,7 @@ groups: create, join and invite ».
 1. « J’ai payé par Mobile Money et le vendeur a disparu. Remboursez-moi. »
 2. Combien de temps un article reste-t-il en vente ?
 3. Quand un article est-il masqué tout seul ?
+4. « Mon frigo est coupé dans la liste. »
 
 **Réponses**
 
@@ -566,6 +576,9 @@ groups: create, join and invite ».
 2. 30 jours. **Renouveler** apparaît les 7 derniers jours et après l’expiration.
 3. Au troisième signalement ouvert, ou aussitôt si la sécurité d’un jeune est en
    cause.
+4. La liste montre des carrés. **Mes articles → Modifier → Ajuster → Voir la
+   photo entière**, puis **Enregistrer les modifications**. Si la photo était déjà coupée
+   avant la publication, il faut ajouter à nouveau la photo d’origine.
 
 **En savoir plus :** UM-003 §7 ; UM-002 §11. Articles : « Market: buy and sell items
 near you », « Services: find a freelancer or offer your services ».
@@ -827,6 +840,30 @@ Non, ils se vendent comme avant. 3. Zebron traduit-il les noms ? Non. 4. Le prod
 lié au catalogue : où change-t-on la photo ? Dans **Équipements et inventaire → Stock**,
 une fois pour tous les magasins. 5. Un magasin peut-il copier des images sur internet ?
 Non, seulement ses propres photos.
+
+**Caisses approuvées et Peut utiliser la caisse** (staging seulement)
+
+*Démonstration :* dans **Administration → Personnel et accès**, montrez **Peut utiliser
+la caisse** sur la ligne du caissier. Sur la caisse, comme gérant : **⋮ → Caisses →
+Utiliser cet appareil comme caisse**, nommez l’appareil, **Approuver cet appareil**. Dans
+une fenêtre privée, qui est un autre appareil pour Zebron, connectez-vous comme
+caissier : « Cet appareil n’est pas encore une caisse » (quand le contrôle est activé).
+
+*Exercice :* remplacez une caisse. Dans un second navigateur, connectez-vous comme
+gérant, choisissez la même caisse, cochez **Déplacer cette caisse** et approuvez. Vendez
+un produit : par quoi commence le numéro du reçu ? Que dit la caisse dans le premier
+navigateur ? Bloquez ensuite le second appareil dans **⋮ → Caisses** et remettez le
+premier.
+
+*Contrôle :* 1. Un caissier installe la caisse sur son téléphone. Peut-il vendre ? Pas
+avant qu’un gérant approuve ce téléphone. 2. Pourquoi les reçus disent-ils C1B ? La
+caisse a changé d’appareil ; de nouvelles lettres évitent qu’un numéro serve deux fois.
+3. L’ancienne caisse avait 3 ventes non envoyées. Sont-elles perdues ? Non : dès qu’elle
+est en ligne, elles arrivent une seule fois, à vérifier. 4. Un magasin avait déjà des
+caisses. S’arrêtent-elles ? Non. Le contrôle reste désactivé jusqu’à ce qu’un
+administrateur l’active. 5. Aucun gérant ne peut venir et la caisse n’est pas approuvée ?
+Un administrateur ou le propriétaire désactive le contrôle depuis n’importe quel
+appareil.
 
 **En savoir plus :** manuel POS §4 à §14. Articles : « Zebron POS: the till for your
 shop », « Zebron POS: closing the day (cash count and Z report) », « Zebron POS:
@@ -1731,3 +1768,6 @@ school, from the switch to the class lists (whole process) ».
 | 1.48 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : le puzzle de Zebron Kids est sur zebron.org (ZEB-PLT-RN-147). Approbation du propriétaire nécessaire |
 | 1.49 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 9 : le bouton Quiz de l’accueil. Approbation du propriétaire nécessaire |
 | 1.50 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11, deuxième partie : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |
+| 1.51 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : ajuster les photos dans le Marché (staging seulement). Approbation du propriétaire nécessaire |
+| 1.52 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : caisses approuvées et **Peut utiliser la caisse** (staging seulement). Approbation du propriétaire nécessaire |
+| 1.53 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Module Marché : images de l’ajustement des photos. Approbation du propriétaire nécessaire |

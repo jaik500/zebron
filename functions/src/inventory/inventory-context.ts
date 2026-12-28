@@ -22,6 +22,8 @@ export interface Context {
   pos: boolean;
   /** Assets & Inventory is switched on (a till may use a few actions without it). */
   inventory: boolean;
+  /** tenants/{id}.tillCheckOff: the stores whose tills are not checked; missing: none is (till-devices.ts). */
+  tillCheckOff?: unknown;
 }
 
 export const notFound = () => new InventoryError("ZINV-AST-005", "This item no longer exists. Reload the page.", "not-found");

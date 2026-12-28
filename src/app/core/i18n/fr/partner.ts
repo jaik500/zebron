@@ -764,6 +764,8 @@ export const FR_PARTNER: Readonly<Record<string, string>> = {
   "French": "Français",
   "Same article in another language": "Même article dans une autre langue",
   "Readers see the version in their language, with a link to the other.": "Les lecteurs voient la version dans leur langue, avec un lien vers l’autre.",
+  "Can use the till": "Peut utiliser la caisse",
+  "For cashiers. Other staff do not see Zebron POS.": "Pour les caissiers. Le reste du personnel ne voit pas Zebron POS.",
   // Sent invitations (Administration → Staff & Access Management)
   "Sent invitations": "Invitations envoyées",
   "The invitations could not be loaded. Try again.": "Les invitations n’ont pas pu être chargées. Réessayez.",
