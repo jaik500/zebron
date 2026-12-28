@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.96
+version: 1.97
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-27
 created: 2026-12-05
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -322,6 +322,13 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
   **›** change the order, and the star chooses the cover. To adjust photos
   you already published: **My items**, **Edit**, **Adjust**, then **Save
   changes**; parts cut off before cannot come back.
+
+![Adjust photo: the frame keeps a square part of the photo, with Zoom below](/images/guide/market/crop.en.png)
+
+![Show the whole photo: the tall fridge shows complete, with white at the sides in the list](/images/guide/market/whole.en.png)
+
+![The photos in the form: Adjust, the arrows, the star and the Cover label](/images/guide/market/photos.en.png)
+
 - **My items:** **Edit**, **Mark as sold**, **Pause** or **List again**,
   **Renew** and **Delete**. An item is listed for 30 days; **Renew** appears
   in its last 7 days and once it has expired. Up to 30 items listed at once
@@ -888,3 +895,4 @@ ticket at `/support`.
 | 1.94 | 2026-12-27 | Zebron platform team (written with Claude) | §9: the Quiz button on RondConnect's home page. Owner approval needed |
 | 1.95 | 2026-12-27 | Zebron platform team (written with Claude) | §6: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |
 | 1.96 | 2026-12-27 | Zebron platform team (written with Claude) | §7: adjusting the photos of a Market item. Owner approval needed |
+| 1.97 | 2026-12-28 | Zebron platform team (written with Claude) | §7: pictures of adjusting Market photos. Owner approval needed |
