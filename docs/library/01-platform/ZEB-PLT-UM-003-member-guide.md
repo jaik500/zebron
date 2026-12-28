@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.96
+version: 1.97
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -144,6 +144,19 @@ card to open it.
 > **If it doesn't work:** "The signed-in account does not match…": sign in with
 > the invited address (**Use Another Account**). "No longer available": ask for
 > a new invitation. "Already been accepted": you are already a member.
+
+**My work**: if you are staff, the first card shows everything you have to do:
+tasks from your manager, courses, onboarding steps, approvals and requests, with
+what is late at the top.
+
+1. Press a task to read it, and **I am doing it** when you start.
+2. Press **Done** when it is finished.
+3. Press **I am blocked** when you cannot go on, and say why. The person who gave
+   you the task is told.
+4. **Add a task for myself** is a private note: nobody else sees it.
+
+The tab **My profile** shows your job title, manager and team, and opens your
+contract and onboarding.
 
 **About your organization**: if you are staff, the card
 **About us**, or **About our school**, opens your organization's mission,
@@ -888,3 +901,4 @@ ticket at `/support`.
 | 1.94 | 2026-12-27 | Zebron platform team (written with Claude) | §9: the Quiz button on RondConnect's home page. Owner approval needed |
 | 1.95 | 2026-12-27 | Zebron platform team (written with Claude) | §6: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |
 | 1.96 | 2026-12-27 | Zebron platform team (written with Claude) | §7: adjusting the photos of a Market item. Owner approval needed |
+| 1.97 | 2026-12-27 | Zebron platform team (written with Claude) | §6: My work: the list of the day, tasks, my job (staging only). Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.36
+version: 1.37
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -153,6 +153,7 @@ votre rôle :
 | Carte | Qui la voit |
 | --- | --- |
 | Cartes des applications (Communauté, Test Center, Centre de connaissances…) | Tout le monde. Le personnel et au-dessus voient un **engrenage** (gestion), les membres une **flèche**. **En savoir plus** montre à quoi sert l’application |
+| **Mon travail** | Personnel, gestionnaires, administrateurs, propriétaires |
 | **Administration** | Gestionnaires, administrateurs, propriétaires |
 | **Employés** | Gestionnaires, administrateurs, propriétaires |
 | **Messagerie** | Gestionnaires et au-dessus, et le personnel ayant une boîte de service |
@@ -179,6 +180,29 @@ La page **Administration** a une barre de recherche (sur téléphone, l’icône
 loupe en haut à droite). Tapez une section (*bannières*, *audit*, *inviter*,
 *couleur*, *contrat*, *messagerie*), une application, ou le nom ou l’e-mail
 d’une personne, puis Entrée.
+
+### Mon travail et Mon équipe
+
+**Mon travail**, la première carte, montre à chacun ce qu’il a à faire : tâches,
+cours, étapes d’intégration, approbations, services et demandes d’assistance.
+Elle est réservée au rôle Personnel et au-dessus.
+
+Les gestionnaires et au-dessus ont aussi l’onglet **Mon équipe** :
+
+1. **Donner une tâche** : ce qu’il faut faire, qui s’en charge et, si vous le
+   voulez, un jour, **Répéter**, des détails et **Important**. La personne reçoit
+   une notification.
+2. **Personnes** montre combien de tâches de chacun sont ouvertes, en retard et
+   bloquées. Appuyez sur un nom pour ne voir que cette personne.
+3. Appuyez sur une tâche pour lire ses commentaires, la **Modifier**, la confier à
+   quelqu’un d’autre ou **Annuler la tâche**. Seule la personne qui l’a dit
+   qu’elle est terminée.
+4. **Nouvelle équipe** : un nom, un chef et les personnes. Le chef donne et suit
+   les tâches de ces personnes sans être gestionnaire, et n’a aucun autre droit.
+5. Quand quelqu’un part, ses tâches ouvertes apparaissent en haut, sous **Tâches
+   de personnes parties** : confiez-les à quelqu’un d’autre.
+
+Les tâches que chacun note pour soi sont privées : vous ne les voyez pas.
 
 ### La page À propos de nous (À propos de notre école)
 
@@ -834,3 +858,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.34 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |
 | 1.35 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : **Peut utiliser la caisse** pour le rôle Personnel (en test). Approbation du propriétaire nécessaire |
 | 1.36 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : ce qui décide du nom À propos de nous ou À propos de notre école. Approbation du propriétaire nécessaire |
+| 1.37 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : Mon travail et Mon équipe : tâches, équipes (staging seulement). Approbation du propriétaire nécessaire |

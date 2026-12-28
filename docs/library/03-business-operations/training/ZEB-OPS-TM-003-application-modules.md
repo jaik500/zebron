@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.52
+version: 1.53
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -592,6 +592,29 @@ does what.
    an urgent removal, a platform administrator disables the account.
 4. Its page was made from a job. The portal lists only organizations that
    applied and were approved.
+
+**My work and My team (15 minutes, staging only)**
+
+**Goal:** show an organization how a manager gives work and how staff finish it.
+
+1. As manager: dashboard, card **My work**, tab **My team**, **Give a task** to a
+   member of staff, for today.
+2. As that person: open **My work**, press the task, **I am doing it**, then **I am
+   blocked** with a reason.
+3. As manager: the bell shows the reason. Answer with a comment.
+4. As the person: **Done**. The task leaves My team.
+5. As manager: **New team** with a lead who is not a manager. The lead now has the
+   tab **My team** with these people only.
+
+**Exercise (staging):** give a task that repeats every day, finish it, and find the
+next one.
+
+**Common mistakes:** choosing a member who is not staff (they are not in the
+list); looking for objectives or performance reviews (not built).
+
+**Check:** Who sees a task that somebody wrote down for themselves? *Only that
+person, not even the owner.* Who may say that a task is done? *Only the person who
+has it.*
 
 **Second part: the page About us (15 minutes)**
 
@@ -1662,3 +1685,4 @@ switch to the class lists (whole process)".
 | 1.50 | 2026-12-27 | Zebron platform team (written with Claude) | Module 11, second part: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |
 | 1.51 | 2026-12-27 | Zebron platform team (written with Claude) | Module 10: adjusting photos in Market (staging only). Owner approval needed |
 | 1.52 | 2026-12-27 | Zebron platform team (written with Claude) | Module 13: approved tills and **Can use the till** (staging only). Owner approval needed |
+| 1.53 | 2026-12-27 | Zebron platform team (written with Claude) | Module 11, My work and My team (staging only). Owner approval needed |

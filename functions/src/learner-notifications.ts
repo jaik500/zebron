@@ -267,7 +267,7 @@ async function writeDueReminders(): Promise<number> {
 }
 
 /** Same rule as the team progress report (learning-progress.ts). */
-async function courseAssignmentDone(userId: string, organizationId: string, courseId: string, lessonId: string | null): Promise<boolean> {
+export async function courseAssignmentDone(userId: string, organizationId: string, courseId: string, lessonId: string | null): Promise<boolean> {
   const db = getFirestore();
   // Organization courses: "<orgId>__<courseId>"; a Zebron course the organization offers: "<courseId>".
   const ids = [`${organizationId}__${courseId}`, courseId];

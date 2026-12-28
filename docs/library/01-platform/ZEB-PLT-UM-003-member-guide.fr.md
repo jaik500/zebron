@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.96
+version: 1.97
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -156,6 +156,19 @@ la **flèche** d’une carte pour l’ouvrir.
 > **En cas de problème :** le compte connecté ne correspond pas : connectez-vous
 > avec l’adresse invitée (**Utiliser un autre compte**). Invitation plus
 > disponible : demandez-en une nouvelle. Déjà acceptée : vous êtes déjà membre.
+
+**Mon travail** : si vous faites partie du personnel, la première carte montre tout
+ce que vous avez à faire : tâches de votre responsable, cours, étapes
+d’intégration, approbations et demandes, avec les retards en haut.
+
+1. Appuyez sur une tâche pour la lire, et sur **Je m’en occupe** quand vous commencez.
+2. Appuyez sur **Terminé** quand elle est finie.
+3. Appuyez sur **Je suis bloqué(e)** si vous ne pouvez pas continuer, et dites
+   pourquoi. La personne qui vous a donné la tâche est prévenue.
+4. **Ajouter une tâche pour moi** est une note privée : personne d’autre ne la voit.
+
+L’onglet **Mon profil** montre votre poste, votre responsable et votre équipe, et
+ouvre votre contrat et votre intégration.
 
 **À propos de votre organisation** : si
 vous faites partie du personnel, la carte **À propos de nous**, ou **À propos de
@@ -976,3 +989,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.94 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : le bouton Quiz de l’accueil de RondConnect. Approbation du propriétaire nécessaire |
 | 1.95 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |
 | 1.96 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : ajuster les photos d’un article du Marché. Approbation du propriétaire nécessaire |
+| 1.97 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Mon travail : la liste du jour, les tâches, mon poste (staging seulement). Approbation du propriétaire nécessaire |

@@ -5,6 +5,7 @@
  * One file per area keeps reviews manageable.
  */
 import { FR_ABOUT } from './about';
+import { FR_WORK } from './work';
 import { FR_APPOINTMENTS } from './appointments';
 import { FR_APPS } from './apps';
 import { FR_BLOG } from './blog';
@@ -38,6 +39,7 @@ import { FR_TEST_CENTER } from './test-center';
 export const FRENCH: Readonly<Record<string, string>> = {
   // First, so the shared words elsewhere win.
   ...FR_ABOUT,
+  ...FR_WORK,
   ...FR_EDUCORE,
   ...FR_INVENTORY,
   ...FR_INSIGHTS,

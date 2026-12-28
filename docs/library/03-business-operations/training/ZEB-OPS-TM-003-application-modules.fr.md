@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.52
+version: 1.53
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -628,6 +628,31 @@ savoir quel rôle fait quoi.
    urgent, un administrateur de la plateforme désactive le compte.
 4. Sa page vient d’une offre d’emploi. Le portail ne montre que les organisations qui
    ont fait une demande et ont été approuvées.
+
+**Mon travail et Mon équipe (15 minutes, staging seulement)**
+
+**Objectif :** montrer à une organisation comment un gestionnaire donne du travail
+et comment le personnel le termine.
+
+1. Comme gestionnaire : tableau de bord, carte **Mon travail**, onglet **Mon
+   équipe**, **Donner une tâche** à un membre du personnel, pour aujourd’hui.
+2. Avec le compte de cette personne : ouvrez **Mon travail**, appuyez sur la tâche,
+   **Je m’en occupe**, puis **Je suis bloqué(e)** avec une raison.
+3. Comme gestionnaire : la cloche montre la raison. Répondez par un commentaire.
+4. Avec le compte de la personne : **Terminé**. La tâche quitte Mon équipe.
+5. Comme gestionnaire : **Nouvelle équipe** avec un chef qui n’est pas
+   gestionnaire. Le chef a maintenant l’onglet **Mon équipe**, avec ces personnes
+   seulement.
+
+**Exercice (staging) :** donnez une tâche qui se répète chaque jour, terminez-la et
+trouvez la suivante.
+
+**Erreurs fréquentes :** chercher un membre qui n’est pas du personnel (il n’est
+pas dans la liste) ; chercher des objectifs ou des évaluations (pas construits).
+
+**Contrôle :** qui voit une tâche que quelqu’un a notée pour soi ? *Cette personne
+seulement, pas même le propriétaire.* Qui peut dire qu’une tâche est terminée ?
+*Seulement la personne qui l’a.*
 
 **Deuxième partie : la page À propos de nous (15 minutes)**
 
@@ -1766,3 +1791,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.50 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11, deuxième partie : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |
 | 1.51 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : ajuster les photos dans le Marché (staging seulement). Approbation du propriétaire nécessaire |
 | 1.52 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : caisses approuvées et **Peut utiliser la caisse** (staging seulement). Approbation du propriétaire nécessaire |
+| 1.53 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11, Mon travail et Mon équipe (staging seulement). Approbation du propriétaire nécessaire |

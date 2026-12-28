@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.36
+version: 1.37
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -136,6 +136,7 @@ your role:
 | Card | Who sees it |
 | --- | --- |
 | Application cards (Community, Test Center, Knowledge Center…) | Everyone. Staff and above see a **gear** (management); members an **arrow**. **Learn more** shows what the application is for |
+| **My work** | Staff, managers, administrators, owners |
 | **About us** or **About our school** | Owners and administrators; staff once the page is started and switched on |
 | **Administration** | Managers, administrators, owners |
 | **Employees** | Managers, administrators, owners |
@@ -161,6 +162,27 @@ The **Administration** page has a **Search this page** bar (on phones, the
 search icon at the top right). Type a section (*banners*, *audit*, *invite*,
 *color*, *contract*, *mail*), an application, or a person's name or email, and
 press Enter.
+
+### My work and My team
+
+**My work**, the first card, shows each person what they have to do: tasks,
+courses, onboarding steps, approvals, services and support requests. It is for
+the Staff role and above.
+
+Managers and above also have the tab **My team**:
+
+1. **Give a task**: what has to be done, who does it, and if you like a day,
+   **Repeat**, details and **Important**. The person gets a notification.
+2. **People** shows how many tasks each person has open, late and blocked. Press
+   a name to see only that person.
+3. Press a task to read its comments, to **Edit** it, to give it to somebody
+   else, or to **Cancel the task**. Only the person who has it says that it is done.
+4. **New team**: a name, a lead and the people. The lead gives and follows tasks
+   for these people without being a manager, and gets no other right.
+5. When somebody leaves, their open tasks appear at the top, under **Tasks of
+   people who left**: give them to somebody else.
+
+Tasks people write down for themselves are private: you do not see them.
 
 ### The page About us (About our school)
 
@@ -754,3 +776,4 @@ reason on that page; contact Zebron.
 | 1.34 | 2026-12-27 | Zebron platform team (written with Claude) | §5: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |
 | 1.35 | 2026-12-27 | Zebron platform team (written with Claude) | §6: **Can use the till** for people with the Staff role (being tested). Owner approval needed |
 | 1.36 | 2026-12-27 | Zebron platform team (written with Claude) | §5: what decides the name About us or About our school. Owner approval needed |
+| 1.37 | 2026-12-27 | Zebron platform team (written with Claude) | §5: My work and My team: tasks, teams (staging only). Owner approval needed |

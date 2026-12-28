@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-009
 title: "My work: tasks, customer service, objectives and performance (plan)"
 application: Platform
 type: Architecture
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # My work: tasks, customer service, objectives and performance (plan)
 
-**Status:** for the owner's decision. Nothing here is built. The decisions are in section 11. Drawings of the screens: `preview/my-work-preview.html`.
+**Status:** on 27 December 2026 the owner chose **phase 1 first** ("My work and tasks"). It is built and not on staging yet; what differs from the plan is in section 13. The other phases are not built. The decisions are in section 11. Drawings of the screens: `preview/my-work-preview.html`.
 
 ## 1. The goal
 
@@ -232,8 +232,29 @@ Zebron itself is the first real user: its own support requests are answered toda
 - Repeating tasks around the end of a month and of a year, in the organization's time zone.
 - Both languages, dark mode, 320 and 375 px wide.
 
+## 13. As built (phase 1, 27 December 2026)
+
+The owner chose the order. For the other decisions phase 1 needs (2, 3, 4 and 7), the recommendations of section 11 were followed.
+
+| Subject | How it is |
+| --- | --- |
+| Code | Pages `src/app/features/work/`; function `workAction` (`functions/src/work.ts`, rules of tasks and teams in `work-core.ts`) |
+| The list Today | Put together by the function each time the page opens, instead of a second copy in `workViews`: nothing can be out of date, and `firestore.rules` does not grow. The page needs one function run instead of one read |
+| A source that fails | Its name shows on the page; the rest of the list opens |
+| Private tasks | A task somebody writes for themselves is seen by nobody else, also not by the owner. My team says so |
+| Who says how far a task is | Only the person who has it. Others can change, move or cancel it |
+| Files on a task | **Not built.** Later, if people ask |
+| Support requests | Requests assigned to a person show in Today. Answering them as staff comes with phase 2 |
+| Training group assignments | Not in Today yet: only courses and lessons |
+| Late tasks | One notification at 7:00, only on the first morning after the day has passed |
+| Audit log | Tasks given to others, moved and cancelled, and every change of a team. Not: progress and comments |
+| Closed tasks | Deleted after one year |
+
+**Tests:** `tests/unit/work-core.test.ts`, `tests/unit/work-model.test.ts`, `tests/integration/work.test.ts`.
+
 ## Revision history
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-27 | Zebron platform team (written with Claude) | First version, for the owner's decision |
+| 0.2 | 2026-12-27 | Zebron platform team (written with Claude) | The owner chose phase 1 first; section 13: phase 1 as built (not on staging yet) |

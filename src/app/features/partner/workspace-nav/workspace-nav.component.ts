@@ -45,6 +45,12 @@ interface WorkspaceLink {
           <mat-icon aria-hidden="true">space_dashboard</mat-icon>
           <span>{{ 'Dashboard' | t }}</span>
         </a>
+        @if (access.isStaffOrAbove()) {
+          <a mat-menu-item [routerLink]="base() + '/work'" routerLinkActive="!bg-teal-50" ariaCurrentWhenActive="page">
+            <mat-icon aria-hidden="true">task_alt</mat-icon>
+            <span>{{ 'My work' | t }}</span>
+          </a>
+        }
 
         @if (applications().length) {
           <p class="border-t border-gray-100 px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-gray-500">{{ 'Applications' | t }}</p>
