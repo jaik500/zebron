@@ -24,7 +24,7 @@ language: en
 - The page is **⋮ → Tills** (managers), not inside Settings.
 - The check is per store (`tenants/{org}.tillCheckOff`). Every store that exists at the changeover starts with it off; a store opened later starts with it on. Only an administrator or owner switches it.
 - `tenants/{org}.tillStaff` lists the people with the Staff role; absent, everyone sells as before.
-- A device that takes over a till gets a new series (`C1B`), and a series belongs to one device for ever. The accountant must still agree to this numbering.
+- A device that takes over a till gets a new series (`C1B`), and a series belongs to one device for ever. The accountant agreed to this numbering (told by the owner, 28 December 2026).
 - Late sales arrive with `review: true` and a reason; a manager accepts them with a note.
 - **Order of release:** rules of zebron-pos and of Zebron, functions, till app, `scripts/migrate-till-security.mjs`, then the website. **To go back for one shop:** switch its check off.
 - Unsent sales: when the server gives no answer although the till is online (just after a restart), the till asks again after 10 seconds, then twice as long each time, up to 10 minutes, only while a sale waits. Found in the test of 28 December 2026; in the till branch `claude/till-security-retry`, which is the version to release.
@@ -178,7 +178,7 @@ New shops start with the check on. An old version of the till does not send `dev
 
 ## 9. To check before building
 
-- With the accountant: whether receipt numbers may continue in a new series when a till is replaced.
+- With the accountant: receipt numbers continue in a new series when a till is replaced. **Agreed** (told by the owner, 28 December 2026).
 - On the devices the pilot shops use: that the browser keeps the till's data after a restart and after days without use.
 - With two pilot shops: how often cashiers change during a day, and whether it happens without internet.
 
