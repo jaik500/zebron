@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.52
+version: 1.53
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -822,7 +822,9 @@ products", "Training: give your products pictures and two names".
 
 **Demonstrate**
 
-1. **Ask for help**: a question, its sources, **Open a support ticket**.
+1. **Ask for help**: a question, its sources, **Open a support ticket**. Open a
+   source and press a link in it (staging only): a Zebron page opens in place, another
+   website (small arrow) in a new tab.
 2. /support: category, urgency, **Who should help?**
 3. As an organization manager: **Requests from members**, internal note, **Send
    to Zebron Support**.
@@ -1662,3 +1664,4 @@ switch to the class lists (whole process)".
 | 1.50 | 2026-12-27 | Zebron platform team (written with Claude) | Module 11, second part: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |
 | 1.51 | 2026-12-27 | Zebron platform team (written with Claude) | Module 10: adjusting photos in Market (staging only). Owner approval needed |
 | 1.52 | 2026-12-27 | Zebron platform team (written with Claude) | Module 13: approved tills and **Can use the till** (staging only). Owner approval needed |
+| 1.53 | 2026-12-27 | Zebron platform team (written with Claude) | Module 14: links in the help assistant (staging only). Owner approval needed |

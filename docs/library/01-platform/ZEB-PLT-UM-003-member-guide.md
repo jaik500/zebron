@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.96
+version: 1.97
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -732,8 +732,9 @@ their service.
 
 - **Help articles** (Knowledge Center): page addresses in an article are links. They open in a new tab, so the article stays open.
 - **Ask for help** (the robot, bottom right) answers from Zebron's help articles and your
-  organization's, matched to your role, and lists its **sources**. Links in answers and sources open: Zebron pages
-  in place, other websites in a new tab. AI answers can be wrong: check the sources.
+  organization's, matched to your role, and lists its **sources**. Press a source to read it, with its links. Links in answers and sources open: Zebron pages
+  in place, other websites (marked with a small arrow) in a new tab. Only addresses found in the sources are
+  links; do not trust an address shown as ordinary text without checking it. AI answers can be wrong: check the sources.
   To hide the button, press the **×** on its corner; bring it back with **More →
   Show Ask for help** (phones) or **Show Ask for help** in the footer (computers).
 - **Support tickets**: **Help & Support** (dashboard or account menu), **Support
@@ -888,3 +889,4 @@ ticket at `/support`.
 | 1.94 | 2026-12-27 | Zebron platform team (written with Claude) | §9: the Quiz button on RondConnect's home page. Owner approval needed |
 | 1.95 | 2026-12-27 | Zebron platform team (written with Claude) | §6: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |
 | 1.96 | 2026-12-27 | Zebron platform team (written with Claude) | §7: adjusting the photos of a Market item. Owner approval needed |
+| 1.97 | 2026-12-27 | Zebron platform team (written with Claude) | §13: links of the sources in the help assistant (staging only). Owner approval needed |

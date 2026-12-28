@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.52
+version: 1.53
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -875,7 +875,8 @@ products », « Training: give your products pictures and two names ».
 **Démonstration**
 
 1. **Demander de l’aide** : une question, ses sources, puis ouvrir une demande
-   d’assistance.
+   d’assistance. Ouvrez une source et touchez un lien (staging seulement) : une page de Zebron
+   s’ouvre sur place, un autre site (petite flèche) dans un nouvel onglet.
 2. /support : catégorie, urgence, **Qui doit vous aider ?**
 3. En tant que gestionnaire d’une organisation : **Demandes des membres**, note
    interne, **Transmettre à l’assistance Zebron**.
@@ -1766,3 +1767,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.50 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11, deuxième partie : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |
 | 1.51 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : ajuster les photos dans le Marché (staging seulement). Approbation du propriétaire nécessaire |
 | 1.52 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : caisses approuvées et **Peut utiliser la caisse** (staging seulement). Approbation du propriétaire nécessaire |
+| 1.53 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 14 : les liens dans l’assistant d’aide (staging seulement). Approbation du propriétaire nécessaire |

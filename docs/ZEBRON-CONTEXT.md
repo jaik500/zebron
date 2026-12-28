@@ -515,7 +515,10 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   `/admin/knowledge/import-guide`. Each article has an audience (`user`,
   `admin`, `support`, `developer`, `all`) that decides who can read it and
   who the assistant may answer with it. Published articles reach the
-  assistant within about 5 minutes.
+  assistant within about 5 minutes. Links in sources reach the chat
+  (`functions/src/assistant-links.ts`); the window only links addresses
+  found in the answer's sources (`text-format.ts`, `collectLinks`). Article
+  `dev-help-assistant`.
 - **Email:** Resend. Organization mailboxes and departmental mailboxes,
   Zebron's contact mailbox, an outbox processed on a schedule, daily send
   limits.

@@ -24,6 +24,8 @@
  * /images/ folder, so the output is safe to bind with [innerHTML].
  */
 
+import { LINKED_PAGES } from '../../../shared/text-format/zebron-pages';
+
 export function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -38,13 +40,7 @@ export interface KnowledgeContentOptions {
   linkAddresses?: boolean;
 }
 
-/** First parts of the site's own pages: "/apps" in a text is a link, "/etc" is not. */
-export const LINKED_PAGES = [
-  'about', 'accessibility', 'admin', 'apps', 'blog', 'book', 'bootcamps', 'cm', 'community', 'companies', 'contact', 'courses',
-  'documents', 'donate', 'faq', 'find', 'jobs', 'kids', 'knowledge', 'learning', 'login', 'market', 'notifications', 'organizations',
-  'partner', 'pricing', 'privacy', 'profile', 'register', 'resources', 'rewards', 'search', 'services', 'support', 'tax-calculator',
-  'terms', 'test-center', 'verify',
-];
+export { LINKED_PAGES };
 
 /** What follows an address that is only an example: /jobs/{id}, /jobs/:id, /partner/org/<your organization>. */
 const NOT_AN_EXAMPLE = String.raw`(?![\w-]|\/?(?:&lt;|\{|:\w|…|\*)|\/\w|\.\w)`;
