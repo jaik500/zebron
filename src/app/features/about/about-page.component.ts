@@ -92,7 +92,7 @@ export class AboutPageComponent {
   protected readonly printing = signal(false);
   protected readonly heading = computed(() => {
     const template = this.view()?.template;
-    return template === 'school' || (!template && this.organization()?.businessType === 'school') ? 'About our school' : 'About us';
+    return template ? (template === 'school' ? 'About our school' : 'About us') : this.access.aboutPageName();
   });
   protected readonly mayEdit = computed(() => this.access.can('organization.configure') || (this.view()?.editors ?? []).includes(firebaseAuth.currentUser?.uid ?? '-'));
 
