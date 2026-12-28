@@ -2,7 +2,8 @@ import fs from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import * as french from '../../src/app/core/i18n/fr';
+import { FRENCH } from '../../src/app/core/i18n/fr';
+import { FR_WORK } from '../../src/app/core/i18n/fr/work';
 import { sourceOf } from '../../src/app/features/notifications/notification-list';
 import { LINE_KINDS, Line, MISSING, REPEATS, Task, dayText, groupsOf, inOrder, newRequestId, rowsOf, withTask } from '../../src/app/features/work/work-model';
 
@@ -61,7 +62,7 @@ describe('My work: the list', () => {
 
 /** Texts that reach `t` through a variable: the coverage test cannot see them. */
 describe('My work: French', () => {
-  const words = Object.assign({}, ...Object.values(french).filter((value) => typeof value === 'object')) as Record<string, string>;
+  const words = FRENCH as Record<string, string>;
   const missing = (texts: string[]) => texts.filter((text) => !words[text]);
   const parameters = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
 
@@ -71,6 +72,10 @@ describe('My work: French', () => {
     expect(new Set(messages).size).toBeGreaterThanOrEqual(22);
     expect(missing(messages)).toEqual([]);
     for (const message of messages) expect(parameters(words[message])).toEqual(parameters(message));
+  });
+
+  it('is shown as written here, not in the words of another application', () => {
+    expect(Object.keys(FR_WORK).filter((text) => words[text] !== FR_WORK[text])).toEqual([]);
   });
 
   it('has the groups, kinds, tabs and links', () => {

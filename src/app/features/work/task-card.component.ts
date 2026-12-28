@@ -35,7 +35,7 @@ import { WorkStore } from './work.store';
             @if (task().left) { <span class="pill bg-red-50 text-red-800">{{ 'Needs another person' | t }}</span> }
             @if (task().high && task().open) { <span class="pill bg-amber-50 text-amber-900">{{ 'Important' | t }}</span> }
             @if (task().state === 'doing') { <span class="pill bg-teal-50 text-teal-900">{{ 'Doing it' | t }}</span> }
-            @if (task().state === 'blocked') { <span class="pill bg-red-50 text-red-800">{{ 'Blocked' | t }}</span> }
+            @if (task().state === 'blocked') { <span class="pill bg-red-50 text-red-800">{{ 'Is blocked' | t }}</span> }
             @if (task().comments.length) { <span class="inline-flex items-center gap-0.5"><mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">chat_bubble_outline</mat-icon>{{ task().comments.length }}<span class="sr-only">{{ 'Comments' | t }}</span></span> }
           </span>
         </button>
@@ -49,7 +49,7 @@ import { WorkStore } from './work.store';
           @if (editing()) {
             <app-task-form [today]="today()" [task]="task()" [people]="people()" (closed)="editing.set(false)" />
           } @else {
-            @if (task().state === 'blocked') { <p class="m-0 mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-800"><strong>{{ 'Blocked' | t }}:</strong> <span translate="no">{{ task().reason }}</span></p> }
+            @if (task().state === 'blocked') { <p class="m-0 mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-800"><strong>{{ 'Is blocked' | t }}:</strong>&ngsp;<span translate="no">{{ task().reason }}</span></p> }
             @if (task().note) { <p class="m-0 mb-3 whitespace-pre-line break-words text-sm" translate="no">{{ task().note }}</p> }
             @if (!task().own) { <p class="m-0 mb-3 text-xs text-slate-600">{{ 'Given by {name}' | t: { name: task().byName } }}</p> }
 
@@ -86,7 +86,7 @@ import { WorkStore } from './work.store';
             @if (!task().own) {
               <section class="mt-4 border-t border-slate-100 pt-3" [attr.aria-label]="'Comments' | t">
                 @for (item of task().comments; track $index) {
-                  <p class="m-0 mb-2 text-sm"><strong translate="no">{{ item.name }}</strong> <span class="text-xs text-slate-500">{{ item.at | date: 'short' }}</span><br /><span class="whitespace-pre-line break-words" translate="no">{{ item.text }}</span></p>
+                  <p class="m-0 mb-2 text-sm"><strong translate="no">{{ item.name }}</strong>&ngsp;<span class="text-xs text-slate-500">{{ item.at | date: 'short' }}</span><br /><span class="whitespace-pre-line break-words" translate="no">{{ item.text }}</span></p>
                 }
                 <form class="flex items-end gap-2" (ngSubmit)="comment()">
                   <label class="field flex-1">{{ 'Write a comment' | t }}<input name="comment" [(ngModel)]="words" maxlength="500" autocomplete="off" data-testid="task-comment" /></label>

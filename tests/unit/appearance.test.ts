@@ -93,7 +93,7 @@ describe('choice', () => {
   });
 
   it('applies only on converted pages', () => {
-    for (const url of ['/community', '/community/post/abc', '/community?tab=following', '/market/123', '/companies/acme/jobs', '/services', '/rewards/me', '/notifications', '/profile#settings', '/courses/abc/lesson/1', '/test-center/practice', '/jobs', '/jobs/123', '/resources?type=x', '/blog/post', '/knowledge', '/cm', '/cm/jeux', '/login', '/organizations/apply', '/support/tickets/1', '/verify/ABC', '/admin/insights', '/partner/org/acme/inventory', '/partner/org/acme/inventory/item/1?x=1']) {
+    for (const url of ['/community', '/community/post/abc', '/community?tab=following', '/market/123', '/companies/acme/jobs', '/services', '/rewards/me', '/notifications', '/partner/org/acme/work/team', '/profile#settings', '/courses/abc/lesson/1', '/test-center/practice', '/jobs', '/jobs/123', '/resources?type=x', '/blog/post', '/knowledge', '/cm', '/cm/jeux', '/login', '/organizations/apply', '/support/tickets/1', '/verify/ABC', '/admin/insights', '/partner/org/acme/inventory', '/partner/org/acme/inventory/item/1?x=1']) {
       expect(followsAppearance(url), url).toBe(true);
     }
     for (const url of ['/', '', '/admin/market', '/admin/jobs', '/partner/org/acme/community', '/partner/org/acme/courses', '/partner/org/acme/inventory-x', '/communitys', '/cmx', '/jobsite', '/book/zebron', '/dashboard']) {
@@ -132,7 +132,7 @@ describe('script in index.html', () => {
 });
 
 describe('converted pages', () => {
-  const FOLDERS = ['community', 'market', 'companies', 'services', 'rewards', 'notifications', 'profile', 'courses', 'coding-lab', 'documents', 'careers', 'test-center', 'jobs', 'resources', 'bootcamps', 'submissions', 'knowledge', 'blog', 'support', 'contact', 'tax-pay-calculator', 'kids', 'cameroon', 'apps', 'about', 'donate', 'search', 'faq', 'privacy', 'terms', 'policies', 'accessibility', 'auth', 'organizations', 'inventory'].map((name) => `src/app/features/${name}`);
+  const FOLDERS = ['community', 'market', 'companies', 'services', 'rewards', 'notifications', 'work', 'profile', 'courses', 'coding-lab', 'documents', 'careers', 'test-center', 'jobs', 'resources', 'bootcamps', 'submissions', 'knowledge', 'blog', 'support', 'contact', 'tax-pay-calculator', 'kids', 'cameroon', 'apps', 'about', 'donate', 'search', 'faq', 'privacy', 'terms', 'policies', 'accessibility', 'auth', 'organizations', 'inventory'].map((name) => `src/app/features/${name}`);
   const SHARED = ['src/app/shared/components', 'src/app/core/components', 'src/app/shared/polls', 'src/app/shared/text-format', 'src/app/features/support/assistant', 'src/app/shared/list-filter'];
   /**
    * The same in both modes on purpose: logos (Facebook, WhatsApp, the

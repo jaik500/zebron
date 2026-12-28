@@ -69,7 +69,7 @@ export function groupsOf(tasks: readonly Task[], lines: readonly Line[], today: 
   const groups: Group[] = [
     { id: 'late', label: 'Late', entries: [] },
     { id: 'today', label: 'Today', entries: [] },
-    { id: 'waiting', label: 'Waiting for you', entries: [] },
+    { id: 'waiting', label: 'Waits for you', entries: [] },
     { id: 'soon', label: 'Next 7 days', entries: [] },
     { id: 'later', label: 'Later', entries: [] },
     { id: 'someday', label: 'Without a day', entries: [] },

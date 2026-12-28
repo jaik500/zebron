@@ -21,7 +21,7 @@ const TYPES: Record<string, string> = { employee: 'Employee', contractor: 'Indep
       <section class="card mb-3 p-4" data-testid="work-me">
         <h2 class="m-0 text-lg font-bold text-navy" translate="no">{{ page.me.name }}</h2>
         @if (page.me.job; as job) {
-          <p class="m-0 text-sm text-slate-600"><span translate="no">{{ job.title }}</span> · {{ types[job.type] ?? job.type | t }}</p>
+          <p class="m-0 text-sm text-slate-600"><span translate="no">{{ job.title }}</span> · {{ typeName(job.type) | t }}</p>
           <dl class="m-0 mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
             @if (job.startDate) { <dt class="text-slate-600">{{ 'Start date' | t }}</dt><dd class="m-0">{{ job.startDate | date: 'longDate' }}</dd> }
             @if (job.manager) { <dt class="text-slate-600">{{ 'Manager' | t }}</dt><dd class="m-0" translate="no">{{ job.manager }}</dd> }
@@ -50,7 +50,7 @@ const TYPES: Record<string, string> = { employee: 'Employee', contractor: 'Indep
 export class WorkProfileComponent {
   protected readonly store = inject(WorkStore);
   private readonly access = inject(PartnerAccessService);
-  protected readonly types = TYPES;
+  protected readonly typeName = (type: string): string => TYPES[type] ?? type;
   protected readonly links = computed(() => {
     const job = this.store.page()?.me.job;
     const about = { icon: 'info', label: this.access.aboutPageName(), text: 'Mission, team and rules', route: `/partner/org/${this.store.organizationId()}/about`, params: {} };

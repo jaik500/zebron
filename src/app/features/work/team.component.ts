@@ -38,7 +38,7 @@ import { WorkStore } from './work.store';
         <div class="card divide-y divide-slate-100 overflow-hidden">
           @for (row of rows(); track row.uid) {
             <button type="button" class="flex min-h-12 w-full flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2 text-left text-sm hover:bg-slate-50" [class.bg-teal-50]="chosen() === row.uid" [attr.aria-pressed]="chosen() === row.uid" (click)="choose(row.uid)" [attr.data-testid]="'team-person-' + row.uid">
-              <span class="min-w-0 flex-1 break-words font-semibold text-navy" translate="no">{{ row.name }}</span>
+              <span class="min-w-[45%] flex-1 break-words font-semibold text-navy" translate="no">{{ row.name }}</span>
               @if (row.blocked) { <span class="pill bg-red-50 text-red-800">{{ 'Blocked: {count}' | t: { count: row.blocked } }}</span> }
               @if (row.late) { <span class="pill bg-red-50 text-red-800">{{ 'Late: {count}' | t: { count: row.late } }}</span> }
               <span class="pill bg-slate-100 text-slate-700">{{ 'Open: {count}' | t: { count: row.open } }}</span>

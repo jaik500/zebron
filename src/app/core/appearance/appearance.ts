@@ -48,7 +48,7 @@ export const CONVERTED_PATHS = /^\/(community|market|companies|services|rewards|
  * organization's color (_appearance.scss, html.zb-dark.zb-org-theme). The
  * same in src/index.html.
  */
-export const CONVERTED_ORGANIZATION_PATHS = /^\/partner\/org\/[^/?#]+\/inventory(?=[/?#]|$)/;
+export const CONVERTED_ORGANIZATION_PATHS = /^\/partner\/org\/[^/?#]+\/(?:inventory|work)(?=[/?#]|$)/;
 
 export function followsAppearance(url: string): boolean {
   return CONVERTED_PATHS.test(url) || CONVERTED_ORGANIZATION_PATHS.test(url);
