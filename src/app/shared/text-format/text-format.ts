@@ -60,8 +60,8 @@ const PHONE = /(?:(?:\+|00)[1-9](?:[ .()-]{0,2}\d){7,14}|6\d{8}|6\d{2}(?:[ .-]\d
 const WORD = /[\p{L}\p{N}]/u;
 const isWord = (char: string | undefined) => !!char && WORD.test(char);
 
-/** [label](address), the address allowed one level of brackets (Wikipedia pages). */
-const MARKDOWN_LINK = /\[([^\[\]\n]{1,200})\]\(((?:https?:\/\/|mailto:|tel:|\/(?!\/))[^\s()<>]+(?:\([^\s()<>]*\)[^\s()<>]*)*)\)/iy;
+/** [label](address), spaces around the address allowed (the model writes them), and one level of brackets in it (Wikipedia pages). */
+const MARKDOWN_LINK = /\[([^\[\]\n]{1,200})\]\( {0,3}((?:https?:\/\/|mailto:|tel:|\/(?!\/))[^\s()<>]+(?:\([^\s()<>]*\)[^\s()<>]*)*) {0,3}\)/iy;
 
 const PATH = /\/[a-z][\w%./?=&#-]*/iy;
 /** One of Zebron's own pages, with nothing unusual in the address. */
@@ -164,6 +164,15 @@ export function collectLinks(
   return links;
 }
 
+/** The address in the sources that a link stands for, if any. */
+function sourceAddress(href: string, sources: ReadonlyMap<string, string>): string | undefined {
+  const found = sources.get(linkKey(href));
+  if (found) return found;
+  // /find/job in a source, https://zebron.org/find/job in the answer: the same page.
+  const path = pathInZebron(href, 'https://zebron.org');
+  return path ? sources.get(linkKey(path)) : undefined;
+}
+
 /** The same addresses without Zebron's administration pages, for everyone but its administrators. */
 export function withoutAdminPages(links: ReadonlyMap<string, string>): Map<string, string> {
   return new Map([...links].filter(([, href]) => !/^\/admin(?![\w-])/i.test(pathInZebron(href, 'https://zebron.org') ?? href)));
@@ -217,7 +226,7 @@ function inline(text: string, style: Style, options: TextFormatOptions): Message
 
   /** Adds a link, or its words alone when the address is not one of `onlyLinks`. */
   const pushLink = (link: { text: string; href: string }) => {
-    const href = options.onlyLinks ? options.onlyLinks.get(linkKey(link.href)) : link.href;
+    const href = options.onlyLinks ? sourceAddress(link.href, options.onlyLinks) : link.href;
     if (!href) {
       plain += link.text;
       return;

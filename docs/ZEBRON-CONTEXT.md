@@ -773,6 +773,10 @@ production the web registry and the provisioning policy keep it switched off, `a
 to platform administrators, `educoreAction` refuses everyone else, and `stagingOnly` keeps its help
 articles out. Before the first real pupil: the lawyer's opinion on Law No. 2024/017, and export and
 deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001.
+**My work** (phase 1, staging only): staff and above see what they have to do at `/partner/org/{org}/work`; managers and
+team leads give tasks at `/work/team`; `/work/me` is the person's job. Pages `src/app/features/work/`; one callable
+`workAction` reads and writes `organizations/{org}/workTasks` and `workTeams` (no access rule) and gathers courses,
+onboarding, support tickets and inventory work when the page opens; `tellLateWork` runs at 7:00. Plan ZEB-PLT-ARC-009.
 **About us / About our school** (phase 1, live since 27 December 2026): every organization's page for mission, vision, team and
 rules at `/partner/org/{org}/about` (`/edit` to write). Pages `src/app/features/about/`; one callable
 `aboutPageAction` makes every write. Staff read one document, `organizations/{org}/aboutViews/staff`; drafts

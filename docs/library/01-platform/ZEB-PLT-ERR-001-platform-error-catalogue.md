@@ -3,7 +3,7 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.9
+version: 0.10
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -42,6 +42,7 @@ Rules: ZEB-GOV-STD-001 §11. Add platform errors here as they get IDs.
 | ZPLT-DOC-006 | 30 presentations converted in one day | Low |
 | ZPLT-DOC-007 | The conversion to PDF did not work | Medium |
 | ZPLT-INS-001 | The Management dashboard cannot load its numbers | Low |
+| ZPLT-WRK-001 to 022 | My work: what cannot be done with a task or a team, and why | Low |
 | ZPLT-ABT-001 to 021 | About us / About our school: what cannot be done, and why | Low |
 | ZPLT-QUZ-001 to 025 | Quiz of the Week: what a member cannot do, and why | Low |
 | ZPLT-QUZ-030 to 052 | Admin → Pick a Number: what an administrator cannot do, and why | Low |
@@ -631,6 +632,42 @@ ZEB-PLT-UM-002 §15.
 
 ---
 
+## ZPLT-WRK-001 to 022: My work
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (dashboard card **My work**) |
+| Severity | Low |
+| Where | /partner/org/{id}/work, /work/team and /work/me |
+| Since | 2026-12-27 (staging only) |
+
+| Error ID | Message shown | What to do |
+| --- | --- | --- |
+| ZPLT-WRK-001 | "Only managers and team leads can do this." | Correct for staff who lead no team |
+| ZPLT-WRK-002 | "This task or team no longer exists, or it is not yours. Reload the page." | Reload: it was cancelled, deleted, or belongs to somebody else |
+| ZPLT-WRK-003 | "Say in a few words what has to be done." | Write at least two letters |
+| ZPLT-WRK-004 | "Choose a day within the next three years." | Choose another day |
+| ZPLT-WRK-005 | "This day has already passed. Choose today or later." | Choose today or later |
+| ZPLT-WRK-006 | "A task that repeats needs a first day." | Choose a day, or **Does not repeat** |
+| ZPLT-WRK-007 | "Choose what happened with this task." | Reload: an old page is open |
+| ZPLT-WRK-008 | "This task was cancelled." | Give a new task |
+| ZPLT-WRK-009 | "Say what stops you, so somebody can help." | Write the reason |
+| ZPLT-WRK-010 | "Write something first." | Write the comment first |
+| ZPLT-WRK-011 | "This task has {max} comments already. Talk to each other, or start a new task." | Start a new task |
+| ZPLT-WRK-012 | "Give the team a name." | Write a name of at least two letters |
+| ZPLT-WRK-013 | "Choose who leads the team. Only people with the Staff role or higher can." | Choose a lead from the list |
+| ZPLT-WRK-014 | "A team has at most {max} people besides its lead." | Make a second team |
+| ZPLT-WRK-015 | "Somebody on the list no longer has the Staff role. Reload the page." | Reload: a role changed in the meantime |
+| ZPLT-WRK-016 | "This person does not have the Staff role any more. Choose somebody else." | Choose somebody else, or give the person the Staff role |
+| ZPLT-WRK-017 | "This person already has {max} open tasks. Finish or cancel some first." | Finish or cancel old tasks |
+| ZPLT-WRK-018 | "Somebody changed this task in the meantime. Look at it again, then repeat your change." | Look at the task again and repeat the change |
+| ZPLT-WRK-019 | "This task is closed. Open it again first." | The person who has it opens it again with the circle |
+| ZPLT-WRK-020 | "Only the person who has the task can say how far it is." | Ask the person, or cancel the task |
+| ZPLT-WRK-021 | "An organization has at most {max} teams." | Delete a team no longer used |
+| ZPLT-WRK-022 | "This organization is not active." | The organization is suspended: see Admin → Organizations |
+
+---
+
 ## ZPLT-ABT-001 to 021: the page About us / About our school
 
 | Field | Value |
@@ -747,3 +784,4 @@ ZEB-PLT-UM-002 §15.
 | 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | ZPLT-QUZ-001 to 052 (weekly quiz) |
 | 0.8 | 2026-12-27 | Zebron platform team (written with Claude) | ZPLT-ABT-001 to 021: the page About us / About our school (staging only) |
 | 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school is on zebron.org (ZEB-PLT-RN-149) |
+| 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | ZPLT-WRK-001 to 022: My work (staging only) |

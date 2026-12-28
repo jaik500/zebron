@@ -1,6 +1,22 @@
 {
   "indexes": [
     {
+      "collectionGroup": "workTasks",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "assigneeUid", "order": "ASCENDING" },
+        { "fieldPath": "closedOn", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "workTasks",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        { "fieldPath": "open", "order": "ASCENDING" },
+        { "fieldPath": "due", "order": "ASCENDING" }
+      ]
+    },
+    {
       "collectionGroup": "users",
       "queryScope": "COLLECTION",
       "fields": [
@@ -1727,6 +1743,12 @@
     }
   ],
   "fieldOverrides": [
+    {
+      "collectionGroup": "workTasks",
+      "fieldPath": "expireAt",
+      "ttl": true,
+      "indexes": []
+    },
     {
       "collectionGroup": "employees",
       "fieldPath": "deleteAfter",

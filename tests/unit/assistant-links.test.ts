@@ -148,6 +148,17 @@ describe('help assistant links (window)', () => {
     expect(links('https://example.org/apply', new Map())).toEqual([]);
   });
 
+  it('reads the ways the model writes a Zebron page', () => {
+    const sources = collectLinks(['Open /support or Job Finder (/find/job).']);
+    expect(links('Go to [/support]( /support ) or [Jobs](https://zebron.org/find/job): https://www.zebron.org/find/job.', sources)).toEqual([
+      ['/support', '/support'],
+      ['Jobs', '/find/job'],
+      ['https://www.zebron.org/find/job', '/find/job'],
+    ]);
+    expect(shown('Go to [/support]( /support ).', sources)).toBe('Go to /support.');
+    expect(links('[Blog](https://zebron.org/blog) https://zebron.org.evil.example/support', sources)).toEqual([]);
+  });
+
   it('gives administration pages to administrators only', () => {
     const text = 'Topics: /admin/community/topics, https://zebron.org/admin, https://zebron.org/blog and /administration.';
     const all = collectLinks([text]);
