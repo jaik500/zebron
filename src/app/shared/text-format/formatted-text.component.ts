@@ -36,6 +36,7 @@ import { MessagePart, cutBlocks, formatMessage, pathInZebron } from './text-form
     pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 6px 8px; margin: 4px 0; }
     .quote { border-left: 3px solid currentColor; padding-left: 8px; opacity: 0.85; }
     .item { display: flex; gap: 6px; }
+    .item > span:first-child { flex: none; }
     .item > span:last-child { min-width: 0; }
   `,
   template: `
