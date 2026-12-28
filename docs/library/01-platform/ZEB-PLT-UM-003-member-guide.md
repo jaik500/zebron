@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.97
+version: 1.98
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -728,8 +728,13 @@ their service.
   shows what you saw last. Some things still need a connection (new pages,
   calls, **Ask for help**, payments).
 - **Zooming in**: if you zoom in on a phone (two fingers, or the browser zooming
-  into a form field) and leave the screen still for 10 seconds, the page goes
-  back to its normal size so the form fits the screen. Zoom in again any time.
+  into a form field), for example to read a wide table, and then leave the
+  screen still for 10 seconds, the page goes back to the size of the screen, at
+  the same place. Zoom in again any time. It waits while your finger is on the
+  screen, while you fill in a field you can see, while text is selected, and
+  while a window or a photo is open. To keep pages as big as you make them, tick
+  **Profile → Settings → Appearance → Keep my zoom** (phones and tablets; for
+  that device only).
 - **Updates**: when **A new version of Zebron is ready** appears, press
   **Reload**.
 - **Shared computers**: don't install Zebron or keep documents; sign out before
@@ -896,3 +901,4 @@ ticket at `/support`.
 | 1.95 | 2026-12-27 | Zebron platform team (written with Claude) | §6: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |
 | 1.96 | 2026-12-27 | Zebron platform team (written with Claude) | §7: adjusting the photos of a Market item. Owner approval needed |
 | 1.97 | 2026-12-28 | Zebron platform team (written with Claude) | §7: pictures of adjusting Market photos. Owner approval needed |
+| 1.98 | 2026-12-28 | Zebron platform team (written with Claude) | §12: a zoomed-in page goes back to the size of the screen after 10 seconds (repaired), when it waits, and Keep my zoom. Owner approval needed |

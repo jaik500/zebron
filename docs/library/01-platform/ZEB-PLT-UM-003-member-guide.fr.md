@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.97
+version: 1.98
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -816,9 +816,14 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
   demandent une connexion (pages jamais ouvertes, appels, **Demander de
   l’aide**, paiements).
 - **Zoom** : si vous agrandissez la page sur un téléphone (deux doigts, ou le
-  navigateur qui zoome sur un champ de formulaire) et que l’écran reste
-  immobile 10 secondes, la page reprend sa taille normale pour que le
-  formulaire tienne à l’écran. Vous pouvez zoomer à nouveau à tout moment.
+  navigateur qui zoome sur un champ de formulaire), par exemple pour lire un
+  grand tableau, et que l’écran reste ensuite immobile 10 secondes, la page
+  reprend la taille de l’écran, au même endroit. Vous pouvez zoomer à nouveau à
+  tout moment. Elle attend tant que votre doigt est sur l’écran, que vous
+  remplissez un champ visible, que du texte est sélectionné, ou qu’une fenêtre
+  ou une photo est ouverte. Pour garder les pages agrandies, cochez **Profil →
+  Paramètres → Apparence → Garder mon zoom** (téléphones et tablettes ; pour cet
+  appareil seulement).
 - **Mises à jour** : quand le message de nouvelle version apparaît, appuyez sur
   recharger.
 - **Ordinateur partagé** : n’installez pas Zebron et ne gardez pas de
@@ -984,3 +989,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.95 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |
 | 1.96 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : ajuster les photos d’un article du Marché. Approbation du propriétaire nécessaire |
 | 1.97 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : images de l’ajustement des photos du Marché. Approbation du propriétaire nécessaire |
+| 1.98 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : une page agrandie reprend la taille de l’écran après 10 secondes (réparé), quand elle attend, et Garder mon zoom. Approbation du propriétaire nécessaire |

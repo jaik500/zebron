@@ -781,6 +781,9 @@ import { MatButtonModule } from '@angular/material/button';
            ========================================================= -->
       @if (showForm()) {
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="User"
           class="fixed inset-0 z-50
                  overflow-y-auto"
         >
@@ -1307,6 +1310,9 @@ import { MatButtonModule } from '@angular/material/button';
            ========================================================= -->
       @if (userToDelete(); as user) {
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Delete user"
           class="fixed inset-0 z-[60]
                  flex items-center
                  justify-center
