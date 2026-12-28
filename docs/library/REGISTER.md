@@ -199,6 +199,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-146 | 2026-12-27: Quiz of the Week, prizes off | `59229377` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-146-2026-12-27.md` |
 | ZEB-PLT-RN-147 | 2026-12-27: Kids jigsaw puzzles and the map of Cameroon | `dbae7dd0` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-147-2026-12-27.md` |
 | ZEB-PLT-RN-148 | 2026-12-27: Quiz button in RondConnect | `32f91155` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-148-2026-12-27.md` |
+| ZEB-PLT-RN-149 | 2026-12-27: About us / About our school, for every organization | `2c140552` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-149-2026-12-27.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
