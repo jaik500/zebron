@@ -501,6 +501,9 @@ import { MatSelectModule } from '@angular/material/select';
       <!-- Details modal -->
       @if (selectedSubmission()) {
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Submission details"
           class="fixed inset-0 z-50 flex
                  items-center justify-center
                  bg-black/50 p-4"

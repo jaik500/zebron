@@ -487,6 +487,8 @@ export const FR_COMMON: Readonly<Record<string, string>> = {
   'Orange': 'Orange',
   'Green': 'Vert',
   'Brown': 'Marron',
+  'Keep my zoom': 'Garder mon zoom',
+  'When you make a page bigger with two fingers, it stays bigger. Otherwise it goes back to the size of the screen after 10 seconds without a touch. For this device only.': 'Quand vous agrandissez une page avec deux doigts, elle reste agrandie. Sinon, elle reprend la taille de l’écran après 10 secondes sans toucher l’écran. Pour cet appareil seulement.',
   'Choose how Zebron looks. Your choice follows you to your other devices.': 'Choisissez l’apparence de Zebron. Votre choix vous suit sur vos autres appareils.',
   'Used in RondConnect, Market, Companies, Services, Rewards, Notifications and your profile. Other pages stay light for now, and an organization’s pages keep its own color.': 'Utilisé dans RondConnect, le Marché, les Entreprises, les Services, les Récompenses, les Notifications et votre profil. Les autres pages restent claires pour le moment, et les pages d’une organisation gardent sa couleur.',
 };
