@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.67
+version: 1.68
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -909,6 +909,24 @@ were not sent. Are they lost? No: when it is online they arrive once, marked for
 administrator switches it on. 5. No manager can come and the till is not approved? An
 administrator or owner switches the check off from any device.
 
+**Report a problem from the till** (staging only)
+
+*Demonstrate:* put three products in a sale. **⋮ → Report a problem**, **Printer**,
+**Yes**; read **What will be sent** aloud, then **Send**. The sale is still there:
+finish it. As the owner, open **Administration → Support Tickets → Requests from
+members**, answer the ticket and set **Resolved**.
+
+![The form at the till](/images/guide/pos/report-form.en.png)
+
+*Exercise:* switch the connection off, report **Scanner**, find the report on **Unsent
+sales**, switch the connection on and wait for the ticket number. Then report the same
+again: what does the till say?
+
+*Check:* 1. The till cannot sell. Is a report enough? No, the cashier also calls. 2.
+Can a cashier write to Zebron Support from the till? No, only a manager. 3. Does the
+report show what the customer bought? No, never. 4. Why does a ticket name two people?
+A colleague sent a report that was waiting.
+
 **Read more:** POS manual §4 to §14. Articles: "Zebron POS: the till for your
 shop", "Zebron POS: closing the day (cash count and Z report)", "Zebron POS:
 refunds, and correcting stock at the till", "Zebron POS: pictures and names of your
@@ -1809,3 +1827,4 @@ switch to the class lists (whole process)".
 | 1.65 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: reviews of sellers and services, on staging only. Owner approval needed |
 | 1.66 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Owner approval needed |
 | 1.67 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
+| 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Owner approval needed |

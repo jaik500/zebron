@@ -294,7 +294,7 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   sendOrganizationMailboxEmail, sendContactReply, sendNewContactMessage,
   submitContactMessage, receiveInboundEmail (Resend webhook, signature checked),
   getMailAttachmentUrl (fresh Resend link for a received attachment; mail-attachments.ts)
-- **Support:** createSupportTicket (guests allowed), list…SupportTickets,
+- **Support:** createSupportTicket (guests allowed; reports from a till carry `requestId` and `till`, till-report.ts), list…SupportTickets,
   getSupportTicket, addSupportTicketMessage, updateSupportTicket,
   askSupportAssistant (Gemini; emergency numbers and service area from the country profile; sources from the person's country rank first, assistant-country.ts)
 - **Configuration:** updateCountryProfile (platform administrators; country-profiles.ts), pricingAction (platform administrators; pricing.ts, `pricing-core.ts` is a copy of `src/app/core/pricing/pricing-core.ts`)
@@ -352,6 +352,9 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   `tenants/{orgId}` of the `zebron-pos` database. The POS app itself is the
   separate private repository https://github.com/jaik500/zebron-pos (folder
   `zebron-pos` next to this one) (see the `dev-zebron-pos` article).
+  **Report a problem** (ZEB-POS-ARC-004, phase 1, on staging since 31 December 2026): **⋮ → Report
+  a problem** on the till makes a ticket for the shop's managers or Zebron Support; kept in the till's own
+  IndexedDB `zebron-pos-reports` without internet; one report is always one ticket.
   **Approved tills** (live since 28 December 2026, on zebron.org since 31 December, ZEB-POS-ARC-001): a till sells
   only on its approved device (`tillDevices`), and Staff only with
   `organizationMemberships.canUseTill` (copied to `tenants/{orgId}.tillStaff`);

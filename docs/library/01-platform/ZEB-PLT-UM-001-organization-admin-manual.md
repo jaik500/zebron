@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.43
+version: 1.44
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -531,6 +531,16 @@ Owner requests go straight to Zebron. The requester or the owner can
 4. When it ends, the organization is suspended, everyone is emailed, and data
    is kept for 90 days for export.
 
+**Reports from a till** (organizations with Zebron POS; *being tested, not on
+zebron.org yet*)
+
+A cashier who presses **⋮ → Report a problem** at the till sends a ticket to
+your managers: **Administration → Support Tickets → Requests from members**. The
+subject names the till, the shop and the problem. **Can you still sell? No**
+makes it high priority: call the shop first. Answer it, set **Resolved**, or
+press **Send to Zebron Support** when the problem is Zebron's own. A manager can
+do that with a request they sent themselves too.
+
 ## 9. Dashboard banners (managers and above)
 
 1. **Administration → Dashboard Banners → New banner**.
@@ -823,3 +833,4 @@ reason on that page; contact Zebron.
 | 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | §5: Appointments of your staff, My appointments and the reminder (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | §12: reviews of the organization's shop on Market. On staging. Owner approval needed |
 | 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron ticks the account and training steps itself; Assign training? on the record (staging only until released). Owner approval needed |
+| 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §8: reports of a problem from a till (being tested); a manager can pass on their own request. Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.43
+version: 1.44
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -589,6 +589,17 @@ propriétaire peut **Retirer la demande** tant qu’elle est ouverte.
 4. À la fin, l’organisation est suspendue, tout le monde reçoit un e-mail et
    les données sont gardées 90 jours pour export.
 
+**Signalements depuis une caisse** (organisations avec Zebron POS ; *en test, pas
+encore sur zebron.org*)
+
+Un caissier qui clique sur **⋮ → Signaler un problème** à la caisse envoie un
+ticket à vos gestionnaires : **Administration → Demandes d’assistance → Demandes
+des membres**. L’objet nomme la caisse, le magasin et le problème. **Pouvez-vous
+encore vendre ? Non** le rend prioritaire : appelez d’abord le magasin. Répondez,
+mettez **Résolue**, ou cliquez sur **Transmettre à l’assistance Zebron** quand le
+problème vient de Zebron. Un gestionnaire peut aussi le faire pour une demande
+qu’il a envoyée lui-même.
+
 ## 9. Bannières du tableau de bord (gestionnaires et au-dessus)
 
 1. **Administration → Bannières du tableau de bord → Nouvelle bannière**.
@@ -911,3 +922,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : Les rendez-vous de votre personnel, Mes rendez-vous et le rappel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis sur la boutique de l’organisation sur le Marché. Sur staging. Approbation du propriétaire nécessaire |
 | 1.43 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche lui-même les étapes du compte et de la formation ; Assigner une formation ? sur la fiche (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.44 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : signalements d’un problème depuis une caisse (en test) ; un gestionnaire peut transmettre sa propre demande. Approbation du propriétaire nécessaire |
