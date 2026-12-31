@@ -1,8 +1,9 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal, untracked } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, ResolveEnd, Router } from '@angular/router';
 
 import { I18nService } from '../i18n/i18n.service';
+import { isOrganizationPagePath, organizationHeaderTitle } from './organization-header-title';
 import { PartnerOrganizationContextService } from './partner-organization-context.service';
  
 /**
@@ -26,10 +27,17 @@ export class PageTitleService {
   private readonly organizationContext = inject(PartnerOrganizationContextService);
 
   /**
-   * Organization pages (data.organizationHeader) show the organization's
-   * name in the global header; the page itself names the app or task.
+   * Organization pages (/partner/org/:organizationId/...) show the
+   * organization's name in the global header; the page itself names the app
+   * or task. The name comes from the organization already loaded.
    */
   private readonly organizationHeaderId = signal<string | null>(null);
+
+  /** What the organization page asked for with setTitle(), if anything. */
+  private readonly organizationPageTitle = signal<string | null>(null);
+
+  /** Whether the current page belongs to an organization. */
+  readonly organizationPage = computed(() => this.organizationHeaderId() !== null);
 
   private readonly organizationHeaderName = computed(() => {
     const id = this.organizationHeaderId();
@@ -69,10 +77,9 @@ export class PageTitleService {
 
       this.titleState.set(header ?? (routeTitle ? this.headerTitle(routeTitle) : DEFAULT_PAGE_TITLE));
       this.organizationHeaderId.set(
-        this.routeData<boolean>(root, 'organizationHeader')
-          ? this.routeParam(root, 'organizationId')
-          : null,
+        this.isOrganizationPage(root) ? this.routeParam(root, 'organizationId') : null,
       );
+      this.organizationPageTitle.set(null);
 
       if (routeTitle && setDocumentTitle) {
         this.documentTitle.setTitle(this.translateTitle(routeTitle));
@@ -112,6 +119,19 @@ export class PageTitleService {
     return value;
   }
 
+  private isOrganizationPage(snapshot: ActivatedRouteSnapshot): boolean {
+    let route: ActivatedRouteSnapshot | null = snapshot;
+
+    while (route) {
+      if (isOrganizationPagePath(route.routeConfig?.path)) {
+        return true;
+      }
+      route = route.firstChild;
+    }
+
+    return false;
+  }
+
   private routeParam(snapshot: ActivatedRouteSnapshot, name: string): string | null {
     let route: ActivatedRouteSnapshot | null = snapshot;
     let value: string | null = null;
@@ -144,17 +164,27 @@ export class PageTitleService {
    * in the selected language (titles are set in English).
    */
   readonly title = computed(() =>
-    this.organizationHeaderId()
-      ? (this.organizationHeaderName() ?? this.i18n.t('Partner Portal'))
+    this.organizationPage()
+      ? organizationHeaderTitle(
+          this.organizationHeaderName(),
+          this.organizationPageTitle(),
+          this.i18n.t('Partner Portal'),
+        )
       : this.translateTitle(this.titleState()),
   );
  
   /**
    * Set the title displayed in the global header.
-   * A blank title falls back to the default.
+   * A blank title falls back to the default. On organization pages the
+   * header keeps the organization's name: a title is shown there only when
+   * it starts with that name (organization-header-title.ts).
    */
   setTitle(title: string): void {
-    this.organizationHeaderId.set(null);
+    // Pages call this from effects: don't make them depend on the route.
+    if (untracked(this.organizationPage)) {
+      this.organizationPageTitle.set(title);
+      return;
+    }
     this.titleState.set(title.trim() || DEFAULT_PAGE_TITLE);
   }
 
@@ -173,6 +203,7 @@ export class PageTitleService {
    */
   reset(): void {
     this.organizationHeaderId.set(null);
+    this.organizationPageTitle.set(null);
     this.titleState.set(DEFAULT_PAGE_TITLE);
   }
 }
