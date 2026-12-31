@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.37
+version: 1.38
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-05
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-31
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -316,7 +316,7 @@ et seulement vers des rôles inférieurs au vôtre. Personne ne peut changer son
 propre rôle ni se désactiver. Le rôle de propriétaire ne se donne pas depuis
 l’application (voir Transférer la propriété).
 
-**Peut utiliser la caisse** (en test ; organisations avec Zebron POS). Sur la ligne de
+**Peut utiliser la caisse** (organisations avec Zebron POS). Sur la ligne de
 chaque personne au rôle **Personnel**, et dans le formulaire d’invitation pour ce rôle,
 cochez **Peut utiliser la caisse** pour celles qui vendent. Les autres ne voient pas
 Zebron POS et ne peuvent pas ouvrir la caisse. Une nouvelle personne ne l’a pas ; les
@@ -859,3 +859,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.35 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : **Peut utiliser la caisse** pour le rôle Personnel (en test). Approbation du propriétaire nécessaire |
 | 1.36 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : ce qui décide du nom À propos de nous ou À propos de notre école. Approbation du propriétaire nécessaire |
 | 1.37 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : Mon travail et Mon équipe : tâches, équipes (staging seulement). Approbation du propriétaire nécessaire |
+| 1.38 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |

@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.56
+version: 1.57
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-31
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -815,7 +815,7 @@ linked to the catalogue: where is the picture changed? In **Assets and inventory
 Stock**, once for all stores. 5. May a shop copy pictures from the internet? No, its own
 photos only.
 
-**Approved tills and Can use the till** (staging only)
+**Approved tills and Can use the till**
 
 *Demonstrate:* in **Administration → Staff & Access Management**, show **Can use the
 till** on the cashier's line. On the till, as manager: **⋮ → Tills → Use this device as
@@ -1695,3 +1695,4 @@ switch to the class lists (whole process)".
 | 1.54 | 2026-12-27 | Zebron platform team (written with Claude) | Module 14: links in the help assistant (staging only). Owner approval needed |
 | 1.55 | 2026-12-28 | Zebron platform team (written with Claude) | Module 11, My work and My team (staging only). Owner approval needed |
 | 1.56 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: adjusting photos in Market is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |
+| 1.57 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |

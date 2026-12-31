@@ -3,7 +3,7 @@ id: ZEB-POS-ARC-001
 title: "Securing the tills: approved devices and people (plan)"
 application: Zebron POS
 type: Architecture
-version: 0.6
+version: 0.7
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Securing the tills: approved devices and people (plan)
 
-**Status:** the owner accepted decisions 1 to 6 in §8 on 25 December 2026, and the limits of the screen lock (6 and 7) on 26 December 2026. **Phase 1 is built and on staging since 27 December 2026; it is not on zebron.org.** Phases 2 to 4 are not built.
+**Status:** the owner accepted decisions 1 to 6 in §8 on 25 December 2026, and the limits of the screen lock (6 and 7) on 26 December 2026. **Phase 1 is on the live till since 28 December 2026 and on zebron.org since 31 December 2026 (ZEB-PLT-RN-151).** Phases 2 to 4 are not built.
 
 **As built (phase 1), where it differs from or completes the plan:**
 
@@ -27,7 +27,7 @@ language: en
 - A device that takes over a till gets a new series (`C1B`), and a series belongs to one device for ever. The accountant agreed to this numbering (told by the owner, 28 December 2026).
 - Late sales arrive with `review: true` and a reason; a manager accepts them with a note.
 - **Order of release:** rules of zebron-pos and of Zebron, functions, till app, `scripts/migrate-till-security.mjs`, then the website. **To go back for one shop:** switch its check off.
-- Unsent sales: when the server gives no answer although the till is online (just after a restart), the till asks again after 10 seconds, then twice as long each time, up to 10 minutes, only while a sale waits. Found in the test of 28 December 2026; in the till branch `claude/till-security-retry`, which is the version to release.
+- Unsent sales: when the server gives no answer although the till is online (just after a restart), the till asks again after 10 seconds, then twice as long each time, up to 10 minutes, only while a sale waits. Found in the test of 28 December 2026; corrected before the release.
 - Error IDs: ZEB-POS-ERR-001.
 
 **Tested on staging on 28 December 2026, with two devices (browser tabs on two addresses) and the owner, manager and cashier of the demo shop:**
@@ -192,3 +192,4 @@ New shops start with the check on. An old version of the till does not send `dev
 | 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | The screen lock: from 1 to 30 minutes, changed only by an owner or an administrator |
 | 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | Phase 1 built and on staging: what was built, the order of release and how to go back |
 | 0.6 | 2026-12-28 | Zebron platform team (written with Claude) | Phase 1 tested on staging: results, what is not tested yet, and the correction of unsent sales after a restart |
+| 0.7 | 2026-12-31 | Zebron platform team (written with Claude) | Phase 1 released (ZEB-PLT-RN-151); the accountant agreed to the new receipt series |

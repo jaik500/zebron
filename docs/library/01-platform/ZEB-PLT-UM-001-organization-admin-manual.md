@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.37
+version: 1.38
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-05
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-31
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -291,7 +291,7 @@ them to roles below yours. Nobody can change their own role or deactivate
 themselves. The owner role can't be given from the app (see Transfer
 ownership).
 
-**Can use the till** (being tested; organizations with Zebron POS). On the line of
+**Can use the till** (organizations with Zebron POS). On the line of
 each person with the **Staff** role, and in the invitation form for that role, tick
 **Can use the till** for the people who sell. The others do not see Zebron POS and
 cannot open the till. New people do not have it; managers and above always do.
@@ -777,3 +777,4 @@ reason on that page; contact Zebron.
 | 1.35 | 2026-12-27 | Zebron platform team (written with Claude) | §6: **Can use the till** for people with the Staff role (being tested). Owner approval needed |
 | 1.36 | 2026-12-27 | Zebron platform team (written with Claude) | §5: what decides the name About us or About our school. Owner approval needed |
 | 1.37 | 2026-12-28 | Zebron platform team (written with Claude) | §5: My work and My team: tasks, teams (staging only). Owner approval needed |
+| 1.38 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |

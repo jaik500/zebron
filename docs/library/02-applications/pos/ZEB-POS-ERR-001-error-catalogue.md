@@ -3,13 +3,13 @@ id: ZEB-POS-ERR-001
 title: "Zebron POS: Error catalogue"
 application: Zebron POS
 type: Error catalogue
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
 approved_on:
 created: 2026-12-27
-last_reviewed:
+last_reviewed: 2026-12-28
 next_review:
 classification: Internal
 language: en
@@ -19,7 +19,7 @@ language: en
 
 The messages of the till that carry an error ID. The ID is the same in English
 and French. Version 0.1 has the messages of the approved tills
-(ZEB-POS-ARC-001, phase 1; **on staging only**). Older messages of the till have
+(ZEB-POS-ARC-001, phase 1). Older messages of the till have
 no ID yet, except those of refunds and stock, which come from Assets & Inventory
 (`ZINV-RFD-…`, `ZINV-STK-…`: ZEB-INV-ERR-001).
 
@@ -143,3 +143,4 @@ clear the browser's data on a till with unsent sales.**
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-27 | Zebron platform team (written with Claude) | First draft: the messages of the approved tills (ZEB-POS-ARC-001, phase 1), on staging |
+| 0.2 | 2026-12-28 | Zebron platform team (written with Claude) | The messages of the approved tills are on the live till |

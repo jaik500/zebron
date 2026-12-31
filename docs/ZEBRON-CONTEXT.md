@@ -352,7 +352,7 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   `tenants/{orgId}` of the `zebron-pos` database. The POS app itself is the
   separate private repository https://github.com/jaik500/zebron-pos (folder
   `zebron-pos` next to this one) (see the `dev-zebron-pos` article).
-  **Approved tills** (staging since 27 December 2026, ZEB-POS-ARC-001): a till sells
+  **Approved tills** (live since 28 December 2026, on zebron.org since 31 December, ZEB-POS-ARC-001): a till sells
   only on its approved device (`tillDevices`), and Staff only with
   `organizationMemberships.canUseTill` (copied to `tenants/{orgId}.tillStaff`);
   stores in `tillCheckOff` are not checked. Release order: rules, functions, till app,

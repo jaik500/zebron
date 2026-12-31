@@ -3,13 +3,13 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.16
+version: 1.17
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-05
-last_reviewed: 2026-12-05
+last_reviewed: 2026-12-28
 next_review: 2027-06-05
 classification: Public
 language: fr
@@ -58,10 +58,10 @@ Gérants, en plus :
 - **Zebron POS activé** pour votre organisation. Le propriétaire le demande
   dans Zebron (**Contrat et facturation → Applications → Zebron POS →
   Demander**) et Zebron l'approuve.
-- **Peut utiliser la caisse**, pour les personnes au rôle Personnel (en test) : un
+- **Peut utiliser la caisse**, pour les personnes au rôle Personnel : un
   gérant le coche sur leur ligne dans Zebron (**Administration → Personnel et
   accès**). Gestionnaires, administrateurs et propriétaires l’ont toujours.
-- **Un appareil approuvé** (en test) : chaque caisse est un appareil approuvé par un
+- **Un appareil approuvé** : chaque caisse est un appareil approuvé par un
   gérant (chapitre 10).
 - **Un ordinateur ou une tablette avec Chrome** à la caisse. Un lecteur de
   codes-barres et une imprimante de reçus Epson TM-T20IV sont recommandés,
@@ -321,7 +321,7 @@ ou le redémarrage de l'ordinateur. Une vente n'est jamais comptée deux fois.
 connecter la caisse à internet. Vous pouvez continuer à vendre.
 
 Avec internet, la caisse envoie elle-même les ventes en attente. Si Zebron ne répond pas
-juste après un redémarrage, elle réessaie après 10 secondes, puis moins souvent (en test).
+juste après un redémarrage, elle réessaie après 10 secondes, puis moins souvent.
 
 Cliquez sur le compteur dans la barre du haut pour ouvrir
 **Ventes non envoyées** :
@@ -359,7 +359,7 @@ au retour d'internet.
 
 ![Les premières informations du magasin. Le pied de reçu, le taux de TVA et la langue du reçu sont plus bas](/images/guide/pos/store-settings.fr.png)
 
-**Chaque caisse** (en test) : approuvez son appareil, sur l’appareil lui-même, avec
+**Chaque caisse** : approuvez son appareil, sur l’appareil lui-même, avec
 internet
 
 1. Connectez-vous comme gérant. La page **Utiliser cet appareil comme caisse**
@@ -680,3 +680,4 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 | 1.14 | 2026-12-26 | Zebron owner | Approuvé 1.14 ("Approve it") |
 | 1.15 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §1, §3 à §5, §8 à §10, §13, §16 : appareils approuvés, **Peut utiliser la caisse**, remplacer une caisse, ventes tardives, rappel après 3 jours (en test). Approbation du propriétaire nécessaire |
 | 1.16 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : les ventes en attente sont renvoyées automatiquement ; §10 : images du déplacement d’une caisse, d’une caisse remplacée et des ventes tardives (en test). Approbation du propriétaire nécessaire |
+| 1.17 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
