@@ -3,6 +3,7 @@ import { httpsCallable } from 'firebase/functions';
 
 import { firebaseFunctions } from '../../../core/services/firebase-config';
 import { isCountryCode, zebronCountry } from '../../../core/country/country';
+import { type StaffPerson } from './staff-people';
 
 /**
  * Appointments: a business's setup (managers and above) and Zebron's
@@ -249,6 +250,11 @@ export class AppointmentSetupService {
 
   load(organizationId: string): Promise<AppointmentSetup> {
     return this.call('getAppointmentSetup', { organizationId });
+  }
+
+  /** The organization's staff and their sign-in emails, for the Name list. */
+  people(organizationId: string): Promise<StaffPerson[]> {
+    return this.call<unknown, { people: StaffPerson[] }>('getAppointmentSetup', { organizationId, people: true }).then((result) => result.people);
   }
 
   save(

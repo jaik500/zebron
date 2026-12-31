@@ -262,6 +262,13 @@ export const FR_APPOINTMENTS: Readonly<Record<string, string>> = {
   'Marked as a no-show.': 'Marqué comme absent.',
   'Back to confirmed.': 'Revenu à confirmé.',
   'The customer has been emailed.': 'Le client a reçu un courriel.',
+  // The Name list of the Staff tab (setup/staff-name-field.component.ts)
+  'The list could not be loaded. You can type the name.': 'La liste n’a pas pu être chargée. Vous pouvez écrire le nom.',
+  'Already in the list': 'Déjà dans la liste',
+  'Nobody in your organization has this name.': 'Personne ne porte ce nom dans votre organisation.',
+  'Nobody in your organization has the Staff role yet.': 'Personne n’a encore le rôle Personnel dans votre organisation.',
+  'Not linked to a Zebron account: this person cannot see their appointments and gets no reminder. Choose them in the Name list, or enter their sign-in email.':
+    'Pas liée à un compte Zebron : cette personne ne voit pas ses rendez-vous et ne reçoit pas de rappel. Choisissez-la dans la liste Nom, ou entrez son courriel de connexion.',
   'Their Zebron sign-in email (optional)': 'Son courriel de connexion Zebron (facultatif)',
   'Lets staff members see their own bookings. Never shown to customers.': 'Permet aux membres de l’équipe de voir leurs propres réservations. Jamais montré aux clients.',
   'Sign in to see appointments.': 'Connectez-vous pour voir les rendez-vous.',
