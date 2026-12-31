@@ -60,7 +60,7 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
         </div>
       </section>
     } @else if (widget().type === 'numbers') {
-      <section class="grid h-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" [attr.aria-label]="title() || (info().label | t)" data-testid="block-numbers">
+      <section class="grid h-full grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-3" [attr.aria-label]="title() || (info().label | t)" data-testid="block-numbers">
         @for (item of numbers(); track item.label) {
           <a class="card flex items-center gap-3 p-3 hover:border-brand" [routerLink]="item.link">
             <mat-icon class="!h-8 !w-8 shrink-0 !text-[32px]" [style.color]="item.color" aria-hidden="true">{{ item.icon }}</mat-icon>
