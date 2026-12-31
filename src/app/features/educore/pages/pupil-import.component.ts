@@ -19,7 +19,7 @@ interface ServerProblem { line: number; id: string; template: string; params: Re
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, MatIconModule, RouterLink, TranslatePipe],
   template: `
-    <a [routerLink]="educore.base()" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><mat-icon class="!h-4 !w-4 !text-[16px]">arrow_back</mat-icon>{{ 'Pupils' | t }}</a>
+    <a [routerLink]="[educore.base(), 'pupils']" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><mat-icon class="!h-4 !w-4 !text-[16px]">arrow_back</mat-icon>{{ 'Pupils' | t }}</a>
     @if (!educore.may('pupils')) {
       <p class="card m-0 mt-3 p-5 text-sm">{{ 'Your role in this school does not allow this.' | t }} <span translate="no">(ZEDU-ACC-002)</span></p>
     } @else {
@@ -77,7 +77,7 @@ interface ServerProblem { line: number; id: string; template: string; params: Re
             @if (refused().length) {
               <ul class="m-0 list-none p-0 text-red-700">@for (problem of refused(); track $index) { <li>{{ 'Line {line}:' | t: { line: problem.line } }} {{ educore.message(problem.id, problem.template, problem.params) }}</li> }</ul>
             }
-            <a class="btn justify-self-start" [routerLink]="educore.base()">{{ 'Open the list' | t }}</a>
+            <a class="btn justify-self-start" [routerLink]="[educore.base(), 'pupils']">{{ 'Open the list' | t }}</a>
           </div>
         }
       </section>
