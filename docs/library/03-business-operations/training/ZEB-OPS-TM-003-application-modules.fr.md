@@ -1193,6 +1193,8 @@ et les anciens quiz sont en staging seulement.
 
 Le quiz est terminé quand sa page indique **Finished**.
 
+![Un quiz programmé auquel personne n’a joué : le bouton Edit questions](/images/guide/quiz/admin-edit.en.png)
+
 **Exercice (staging)**
 
 1. Préparez un quiz de quatre questions : utilisez une fois **Add a choice** et une

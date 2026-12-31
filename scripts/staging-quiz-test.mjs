@@ -263,13 +263,16 @@ async function setAdmin(on) {
   console.log(`${ADMIN} is ${on ? 'now' : 'no longer'} a platform administrator of ${PROJECT_ID}`);
 }
 
+/** Marie, who prepares quizzes by hand on the page; she must be a platform administrator. */
+const PREPARED_BY = 'owner@douala-supermarket.test';
+
 /** Removes a test quiz that has not opened: back to draft, then deleted. */
 async function remove() {
   const weekId = process.argv[3];
   const week = await read(`pickWeekly/${weekId}`);
   if (week?.checkedBy !== TEST_CHECKER) throw new Error('This is not a test quiz. Nothing was changed.');
-  if (week.status === 'scheduled') await manage('backToDraft', { weekId });
-  await manage('deleteDraft', { weekId });
+  if (week.status === 'scheduled') await callAs(PREPARED_BY, 'weeklyQuizAdminAction', 'backToDraft', { weekId });
+  await callAs(PREPARED_BY, 'weeklyQuizAdminAction', 'deleteDraft', { weekId });
   console.log(`Quiz ${weekId} removed`);
 }
 
