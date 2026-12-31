@@ -949,11 +949,11 @@ number of sales, exact message, and "nothing was cleared".
 | 1.30 | 2026-12-31 | Zebron platform team (written with Claude) | Questions about staff appointments and the reminder (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.31 | 2026-12-31 | Zebron platform team (written with Claude) | §6 and practice 1: people use **Forgot your password?** first. Owner approval needed |
 | 1.32 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: two questions about the home of the school (not on staging yet). Owner approval needed |
-| 1.33 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of sellers and services: the message about writing first. Owner approval needed |
+| 1.33 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of sellers and services: the message about writing first. Approved by the Zebron owner on 31 December 2026 |
 | 1.34 | 2026-12-31 | Zebron platform team (written with Claude) | Tickets sent from a till (staging only). Approved by the Zebron owner on 31 December 2026 |
-| 1.35 | 2026-12-31 | Zebron platform team (written with Claude) | Weekly quiz: ZPLT-QUZ-053 and the badge (staging). Owner approval needed |
+| 1.35 | 2026-12-31 | Zebron platform team (written with Claude) | Weekly quiz: ZPLT-QUZ-053 and the badge (staging). Approved by the Zebron owner on 31 December 2026 |
 | 1.36 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school is on staging. Owner approval needed |
-| 1.37 | 2026-12-31 | Zebron platform team (written with Claude) | Staff without appointments: choose them in the Name list (staging only). Owner approval needed |
+| 1.37 | 2026-12-31 | Zebron platform team (written with Claude) | Staff without appointments: choose them in the Name list (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.38 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: blocks that say Coming soon. Owner approval needed |
 | 1.39 | 2026-12-31 | Zebron platform team (written with Claude) | **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
-| 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Owner approval needed |
+| 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Approved by the Zebron owner on 31 December 2026 |
