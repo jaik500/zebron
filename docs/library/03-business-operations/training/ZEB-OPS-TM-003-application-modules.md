@@ -7,7 +7,7 @@ version: 1.60
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-26
+approved_on: 2026-12-31
 created: 2026-12-23
 last_reviewed: 2026-12-31
 next_review: 2027-06-23
@@ -854,8 +854,11 @@ products", "Training: give your products pictures and two names".
 **Demonstrate**
 
 1. **Ask for help**: a question, its sources, **Open a support ticket**. Open a
-   source and press a link in it (staging only): a Zebron page opens in place, another
+   source and press a link in it: a Zebron page opens in place, another
    website (small arrow) in a new tab.
+
+   ![An answer in Ask for help: another website has a small arrow, Zebron pages open in place](/images/guide/assistant/links.en.png)
+
 2. /support: category, urgency, **Who should help?**
 3. As an organization manager: **Requests from members**, internal note, **Send
    to Zebron Support**.
@@ -1701,4 +1704,6 @@ switch to the class lists (whole process)".
 | 1.56 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: adjusting photos in Market is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |
 | 1.57 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.58 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: pictures of My work and My team |
+| 1.58 | 2026-12-31 | Zebron owner | Approved 1.29 to 1.58 ("approve the updated manual and staff training") |
+| 1.59 | 2026-12-31 | Zebron platform team (written with Claude) | Module 14: links in the help assistant are on zebron.org, with a picture. Owner approval needed |
 | 1.60 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: My work is released. Owner approval needed |

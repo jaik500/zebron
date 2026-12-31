@@ -7,7 +7,7 @@ version: 1.42
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-26
+approved_on: 2026-12-31
 created: 2026-12-23
 last_reviewed: 2026-12-31
 next_review: 2027-06-23
@@ -214,4 +214,5 @@ For organizations:
 | 1.39 | 2026-12-28 | Zebron platform team (written with Claude) | My work and My team, on staging only. Owner approval needed |
 | 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | Adjust photo in Market is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |
 | 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
+| 1.41 | 2026-12-31 | Zebron owner | Approved 1.22 to 1.41 ("approve the updated manual and staff training") |
 | 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | My work and My team: released. Owner approval needed |

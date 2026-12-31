@@ -7,7 +7,7 @@ version: 1.104
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-27
+approved_on: 2026-12-31
 created: 2026-12-05
 last_reviewed: 2026-12-28
 next_review: 2027-06-06
@@ -763,6 +763,9 @@ their service.
   organization's, matched to your role, and lists its **sources**. Press a source to read it, with its links. Links in answers and sources open: Zebron pages
   in place, other websites (marked with a small arrow) in a new tab. Only addresses found in the sources are
   links; do not trust an address shown as ordinary text without checking it. AI answers can be wrong: check the sources.
+
+  ![An answer in Ask for help: another website has a small arrow, Zebron pages open in place](/images/guide/assistant/links.en.png)
+
   To hide the button, press the **×** on its corner; bring it back with **More →
   Show Ask for help** (phones) or **Show Ask for help** in the footer (computers).
 - **Support tickets**: **Help & Support** (dashboard or account menu), **Support
@@ -923,4 +926,6 @@ ticket at `/support`.
 | 1.100 | 2026-12-28 | Zebron platform team (written with Claude) | §6: My work: the list of the day, tasks, my job (staging only). Owner approval needed |
 | 1.101 | 2026-12-31 | Zebron platform team (written with Claude) | §7: adjusting Market photos is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |
 | 1.102 | 2026-12-31 | Zebron platform team (written with Claude) | §6: pictures of My work |
+| 1.102 | 2026-12-31 | Zebron owner | Approved 1.89 to 1.102 ("approve the updated manual and staff training") |
+| 1.103 | 2026-12-31 | Zebron platform team (written with Claude) | §13: links of the sources in the help assistant are on zebron.org (ZEB-PLT-RN-155), with a picture. Owner approval needed |
 | 1.104 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |

@@ -7,7 +7,7 @@ version: 1.104
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-27
+approved_on: 2026-12-31
 created: 2026-12-05
 last_reviewed: 2026-12-28
 next_review: 2027-06-06
@@ -854,6 +854,9 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
   dans les sources sont des liens ; vérifiez une adresse affichée comme du texte ordinaire avant de vous y fier. Pour masquer le bouton,
   touchez le **×** dans son coin ; pour le retrouver : **Plus → Afficher Demander de
   l’aide** (téléphone) ou **Afficher Demander de l’aide** dans le pied de page (ordinateur). Les réponses de l’IA peuvent être fausses : vérifiez les sources.
+
+  ![Une réponse dans Demander de l’aide : un autre site porte une petite flèche, les pages de Zebron s’ouvrent sur place](/images/guide/assistant/links.fr.png)
+
 - **Demandes d’assistance** : **Aide et assistance** (tableau de bord ou menu
   du compte), **Demandes d’assistance** sur votre profil, ou `/support` (aussi
   pour les visiteurs). Choisissez une catégorie et une urgence, et décrivez le
@@ -1011,4 +1014,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.100 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Mon travail : la liste du jour, les tâches, mon poste (staging seulement). Approbation du propriétaire nécessaire |
 | 1.101 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : l’ajustement des photos du Marché est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |
 | 1.102 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : images de Mon travail |
+| 1.102 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.89 à 1.102 (« approve the updated manual and staff training ») |
+| 1.103 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : les liens des sources dans l’assistant d’aide sont sur zebron.org (ZEB-PLT-RN-155), avec une image. Approbation du propriétaire nécessaire |
 | 1.104 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |

@@ -7,7 +7,7 @@ version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-23
+approved_on: 2026-12-31
 created: 2026-12-23
 last_reviewed: 2026-12-23
 next_review: 2027-06-23
@@ -156,3 +156,4 @@ les prix.
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approuvé par le propriétaire de Zebron |
 | 1.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les deux guides de configuration, TM-006 et ZEB-PLT-TM-001. Approbation du propriétaire nécessaire |
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | §5 : le cours Building Zebron, pour la direction et les administrateurs de la plateforme. Approbation du propriétaire nécessaire |
+| 1.2 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.1 à 1.2 (« approve the updated manual and staff training ») |

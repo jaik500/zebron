@@ -7,7 +7,7 @@ version: 1.40
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-26
+approved_on: 2026-12-31
 created: 2026-12-05
 last_reviewed: 2026-12-31
 next_review: 2027-06-06
@@ -783,4 +783,5 @@ reason on that page; contact Zebron.
 | 1.37 | 2026-12-28 | Zebron platform team (written with Claude) | §5: My work and My team: tasks, teams (staging only). Owner approval needed |
 | 1.38 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.39 | 2026-12-31 | Zebron platform team (written with Claude) | §5: pictures of My team and Give a task |
+| 1.39 | 2026-12-31 | Zebron owner | Approved 1.33 to 1.39 ("approve the updated manual and staff training") |
 | 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |
