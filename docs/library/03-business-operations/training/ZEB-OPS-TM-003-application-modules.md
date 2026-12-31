@@ -1856,11 +1856,11 @@ switch to the class lists (whole process)".
 | 1.65 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: reviews of sellers and services, on staging only. Owner approval needed |
 | 1.66 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Owner approval needed |
 | 1.67 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
-| 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Owner approval needed |
+| 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.69 | 2026-12-31 | Zebron platform team (written with Claude) | Module 15: the weekly quiz with any number of questions, corrections and past quizzes (staging). Owner approval needed |
 | 1.70 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: Zebron's bar on the booking page, **Go to Zebron**. Owner approval needed |
 | 1.71 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school is on staging, with a picture. Owner approval needed |
 | 1.72 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: the Name list of the Staff tab (staging only). Owner approval needed |
 | 1.74 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: snapshots, image of the school, Coming soon (this version not on staging yet). Owner approval needed |
 | 1.75 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: where **Assign** is, picture of the ticked steps. Owner approval needed |
-| 1.76 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: **Report a problem** from the till is released (ZEB-PLT-RN-161). Owner approval needed |
+| 1.76 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |

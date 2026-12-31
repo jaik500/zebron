@@ -226,7 +226,7 @@ les organisations :
 | 1.45 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école (pas encore en staging). Approbation du propriétaire nécessaire |
 | 1.46 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Avis sur les vendeurs du Marché et les services, sur staging seulement. Approbation du propriétaire nécessaire |
 | 1.47 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mes rendez-vous et le rappel sont sur zebron.org. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.48 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Signaler un problème depuis la caisse, en staging seulement. Approbation du propriétaire nécessaire |
+| 1.48 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Signaler un problème depuis la caisse, en staging seulement. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.49 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible, en staging seulement. Approbation du propriétaire nécessaire |
 | 1.50 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école est en staging. Approbation du propriétaire nécessaire |
-| 1.51 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approbation du propriétaire nécessaire |
+| 1.51 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |

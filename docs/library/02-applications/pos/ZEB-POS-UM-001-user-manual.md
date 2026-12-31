@@ -660,5 +660,5 @@ click **Send now**.
 | 1.16 | 2026-12-28 | Zebron platform team (written with Claude) | §9: waiting sales are tried again by themselves; §10: pictures of moving a till, a replaced till and late sales (being tested). Owner approval needed |
 | 1.17 | 2026-12-28 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.17 | 2026-12-31 | Zebron owner | Approved 1.15 to 1.17 ("approve the updated manual and staff training") |
-| 1.18 | 2026-12-31 | Zebron platform team (written with Claude) | §5 and §17: **Report a problem** from the till (being tested). Owner approval needed |
-| 1.19 | 2026-12-31 | Zebron platform team (written with Claude) | §17: **Report a problem** from the till is released (ZEB-PLT-RN-161). Owner approval needed |
+| 1.18 | 2026-12-31 | Zebron platform team (written with Claude) | §5 and §17: **Report a problem** from the till (being tested). Approved by the Zebron owner on 31 December 2026 |
+| 1.19 | 2026-12-31 | Zebron platform team (written with Claude) | §17: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |

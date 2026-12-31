@@ -712,5 +712,5 @@ collègue peut cliquer sur **Envoyer maintenant**.
 | 1.16 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : les ventes en attente sont renvoyées automatiquement ; §10 : images du déplacement d’une caisse, d’une caisse remplacée et des ventes tardives (en test). Approbation du propriétaire nécessaire |
 | 1.17 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.17 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.15 à 1.17 (« approve the updated manual and staff training ») |
-| 1.18 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 et §17 : **Signaler un problème** depuis la caisse (en test). Approbation du propriétaire nécessaire |
-| 1.19 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §17 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approbation du propriétaire nécessaire |
+| 1.18 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 et §17 : **Signaler un problème** depuis la caisse (en test). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
+| 1.19 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §17 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |

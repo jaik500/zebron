@@ -223,7 +223,7 @@ For organizations:
 | 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school (not on staging yet). Owner approval needed |
 | 1.46 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of Market sellers and services, on staging only. Owner approval needed |
 | 1.47 | 2026-12-31 | Zebron platform team (written with Claude) | My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
-| 1.48 | 2026-12-31 | Zebron platform team (written with Claude) | Report a problem from the till, on staging only. Owner approval needed |
+| 1.48 | 2026-12-31 | Zebron platform team (written with Claude) | Report a problem from the till, on staging only. Approved by the Zebron owner on 31 December 2026 |
 | 1.49 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz, on staging only. Owner approval needed |
 | 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school is on staging. Owner approval needed |
-| 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | **Report a problem** from the till is released (ZEB-PLT-RN-161). Owner approval needed |
+| 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
