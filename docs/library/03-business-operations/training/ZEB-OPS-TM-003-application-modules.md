@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.63
+version: 1.64
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -66,7 +66,8 @@ notifications and the installed app.
 **Exercise (staging)**
 
 1. Create an account with an invented name (**Register** on the home page): you are signed
-   in at once, without a confirmation email. Sign out (☰ menu) and sign in again.
+   in at once, without a confirmation email. Sign out (☰ menu), find **Forgot your
+   password?** on the sign-in page, and sign in again.
 
    ![The Create your account form on a phone](/images/guide/account/create.en.png)
 
@@ -1752,4 +1753,5 @@ switch to the class lists (whole process)".
 | 1.60 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: My work is released. Owner approval needed |
 | 1.61 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: creating an account and signing in, with a picture and the new article. Owner approval needed |
 | 1.62 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: a staff member's own appointments and the reminder (staging only). Owner approval needed |
-| 1.63 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school in EduCore (not on staging yet). Owner approval needed |
+| 1.63 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: **Forgot your password?** on the sign-in page. Owner approval needed |
+| 1.64 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school in EduCore (not on staging yet). Owner approval needed |

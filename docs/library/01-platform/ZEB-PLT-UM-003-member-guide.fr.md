@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.106
+version: 1.107
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -59,9 +59,15 @@ guide est `ZEB-PLT-UM-003-member-guide.md`.
 - **Se connecter** en haut de chaque page (`/login`), avec votre adresse e-mail et
   votre mot de passe. Il n’y a pas de connexion avec Google ni avec un numéro de
   téléphone.
-- **Mot de passe oublié ?** Ouvrez une demande sur `/support` avec l’adresse e-mail de
-  votre compte ; l’assistance envoie un lien à cette adresse. Encore connecté sur un
-  appareil : profil → **Paramètres → Changer le mot de passe**.
+- **Mot de passe oublié ?** Sur la page de connexion, saisissez votre adresse e-mail et
+  touchez **Mot de passe oublié ?** Zebron vous envoie un lien pour en choisir un nouveau
+  (regardez aussi dans les indésirables). La page répond la même chose pour une adresse
+  sans compte. Pas d’e-mail après quelques minutes : vérifiez l’adresse, puis ouvrez une
+  demande sur `/support`. Connecté, vous pouvez aussi passer par profil → **Paramètres →
+  Changer le mot de passe**.
+
+  ![La page de connexion après Mot de passe oublié ? : le message dit qu’un lien a été envoyé](/images/guide/account/sign-in.fr.png)
+
 - **Pays et langue.** Zebron couvre les États-Unis et le Cameroun. Cliquez sur
   le bouton du pays et de la langue en haut de la page (par exemple **US · EN**
   ou **CM · FR**). Le menu a une ligne **Pays** et une ligne **Langue** qui
@@ -1056,3 +1062,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.104 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.105 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : créer un compte, se connecter et le mot de passe oublié, avec une image ; corrigé : il n’y a pas de connexion avec Google. Approbation du propriétaire nécessaire |
 | 1.106 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Vos rendez-vous et le petit rappel ; §12 (staging seulement). Approbation du propriétaire nécessaire |
+| 1.107 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : **Mot de passe oublié ?** sur la page de connexion, avec une image. Approbation du propriétaire nécessaire |

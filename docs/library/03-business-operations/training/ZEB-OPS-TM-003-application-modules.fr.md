@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.63
+version: 1.64
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -71,8 +71,8 @@ langue, le profil, les notifications et l’application installée.
 **Exercice (staging)**
 
 1. Créez un compte avec un nom inventé (**S’inscrire** sur la page d’accueil) : vous êtes
-   connecté tout de suite, sans e-mail de confirmation. Déconnectez-vous (menu ☰), puis
-   reconnectez-vous.
+   connecté tout de suite, sans e-mail de confirmation. Déconnectez-vous (menu ☰),
+   trouvez **Mot de passe oublié ?** sur la page de connexion, puis reconnectez-vous.
 
    ![Le formulaire Créez votre compte sur un téléphone](/images/guide/account/create.fr.png)
 
@@ -1862,4 +1862,5 @@ school, from the switch to the class lists (whole process) ».
 | 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : Mon travail est publié. Approbation du propriétaire nécessaire |
 | 1.61 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : créer un compte et se connecter, avec une image et le nouvel article. Approbation du propriétaire nécessaire |
 | 1.62 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : les rendez-vous de chacun et le rappel (staging seulement). Approbation du propriétaire nécessaire |
-| 1.63 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école dans EduCore (pas encore en staging). Approbation du propriétaire nécessaire |
+| 1.63 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : **Mot de passe oublié ?** sur la page de connexion. Approbation du propriétaire nécessaire |
+| 1.64 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école dans EduCore (pas encore en staging). Approbation du propriétaire nécessaire |

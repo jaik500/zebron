@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.106
+version: 1.107
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -52,9 +52,14 @@ administrator manual). The French version of this guide is
 
 - **Sign in** at the top of any page (`/login`) with your email address and password.
   There is no sign-in with Google or a phone number.
-- **Forgot your password?** Open a ticket at `/support` with the email address of your
-  account; support sends a link to that address. Still signed in somewhere: profile →
-  **Settings → Change password**.
+- **Forgot your password?** On the sign-in page, type your email address and press
+  **Forgot your password?** Zebron emails you a link to choose a new one (look in your
+  spam folder too). The page gives the same answer for an address without an account. No
+  email after a few minutes: check the address, then open a ticket at `/support`. Signed
+  in, you can also use profile → **Settings → Change password**.
+
+  ![The sign-in page after Forgot your password?: the message says a link was sent](/images/guide/account/sign-in.en.png)
+
 - **Country and language.** Zebron serves the United States and Cameroon. Click
   the button with the country and language at the top of the page (for example
   **US · EN** or **CM · FR**). The menu has a **Country** row and a
@@ -966,3 +971,4 @@ ticket at `/support`.
 | 1.104 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |
 | 1.105 | 2026-12-31 | Zebron platform team (written with Claude) | §3: creating an account, signing in and a forgotten password, with a picture; corrected: there is no sign-in with Google. Owner approval needed |
 | 1.106 | 2026-12-31 | Zebron platform team (written with Claude) | §6: Your appointments and the small reminder; §12 (staging only). Owner approval needed |
+| 1.107 | 2026-12-31 | Zebron platform team (written with Claude) | §3: **Forgot your password?** on the sign-in page, with a picture. Owner approval needed |
