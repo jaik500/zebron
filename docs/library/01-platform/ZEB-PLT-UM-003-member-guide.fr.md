@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.103
+version: 1.104
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1011,4 +1011,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.100 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Mon travail : la liste du jour, les tâches, mon poste (staging seulement). Approbation du propriétaire nécessaire |
 | 1.101 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : l’ajustement des photos du Marché est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |
 | 1.102 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : images de Mon travail |
-| 1.103 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.104 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |
