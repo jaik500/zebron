@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.110
+version: 1.111
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -245,6 +245,9 @@ have open. Rules show the date since when they are in force.
   best estimate, and why, then **Send for approval**. A notification tells you the
   decision.
 - **Save** a job (signed in); saved jobs are on **My jobs** (`/jobs/my`).
+  On a job page, the **My jobs** button at the left of the green bar opens it, on
+  phones and computers. Not signed in? My jobs shows **Sign in** and brings you
+  back after.
 - **Job alerts**: on My jobs, **New alert** → keywords, state, arrangement, type
   → **Create alert**. Up to 5 alerts, emailed once a day.
 - **Prepare for this job** suggests free Zebron courses for the job's skills.
@@ -1001,3 +1004,4 @@ ticket at `/support`.
 | 1.108 | 2026-12-31 | Zebron platform team (written with Claude) | §7: reviews of Market sellers and services, Who bought it? On staging. Approved by the Zebron owner on 31 December 2026 |
 | 1.109 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron also ticks onboarding steps (staging only until released). Owner approval needed |
 | 1.110 | 2026-12-31 | Zebron platform team (written with Claude) | §9: the Quiz of the Week has 3 to 20 questions, says how many right answers earn the badge, and can be corrected before anybody has played (staging). Approved by the Zebron owner on 31 December 2026 |
+| 1.111 | 2026-12-31 | Zebron platform team (written with Claude) | §7: the **My jobs** button on a job page. Owner approval needed |
