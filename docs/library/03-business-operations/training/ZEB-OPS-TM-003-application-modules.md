@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.72
+version: 1.73
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -732,7 +732,12 @@ account.
 **Demonstrate**
 
 1. **Online booking** settings: **Booking page**, **Hours**, **Staff**,
-   **Services**.
+   **Services**. In **Staff**, click **Name** and choose a person: the sign-in
+   email is filled in. Then type a name that is not in the list and show the
+   yellow note (staging only).
+
+![The Name list in the tab Staff: choose a person of your organization](/images/guide/appointments/staff-list.en.png)
+
 2. The public page /book/{address}: service, person, time, details. Signed in,
    Zebron's bar is at the top; a customer sees **Go to Zebron** at the bottom.
    **Visit our website** shows only when the organization has a website.
@@ -770,7 +775,8 @@ account.
 1. The person's hours, the opening hours and closed dates, the minimum notice,
    how far ahead booking is allowed, and that someone offers the service.
 2. The business: it can cancel the booking. The customer contacts it directly.
-3. Their **Zebron sign-in email** is missing in Settings → Staff.
+3. They are not linked in Settings → Staff: choose them in the **Name** list, which
+   fills in their sign-in email.
 4. Phone notifications are not turned on on that phone, or **Bookings** is off in
    the notification settings. The bell and the small reminder still work.
 
@@ -1853,4 +1859,5 @@ switch to the class lists (whole process)".
 | 1.69 | 2026-12-31 | Zebron platform team (written with Claude) | Module 15: the weekly quiz with any number of questions, corrections and past quizzes (staging). Owner approval needed |
 | 1.70 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: Zebron's bar on the booking page, **Go to Zebron**. Owner approval needed |
 | 1.71 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school is on staging, with a picture. Owner approval needed |
-| 1.72 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: the ⋮ menu of the booking page on phones. Owner approval needed |
+| 1.72 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: the Name list of the Staff tab (staging only). Owner approval needed |
+| 1.73 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: the ⋮ menu of the booking page on phones. Owner approval needed |

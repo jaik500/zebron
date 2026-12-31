@@ -27,7 +27,7 @@ import {
   slugFrom,
 } from './appointment-setup.service';
 import { StaffNameFieldComponent } from './staff-name-field.component';
-import { type StaffPerson } from './staff-people';
+import { type StaffPerson, stillNamed } from './staff-people';
 import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
 
 /**
@@ -274,7 +274,7 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                     @if (open() === member.id) {
                       <div class="grid grid-cols-2 gap-x-2 gap-y-4 border-t border-gray-100 p-3 sm:gap-x-4 sm:gap-y-5">
                         <zb-staff-name-field class="col-span-2 sm:col-span-1" [name]="member.name" [people]="people()" [state]="peopleState()" [otherEmails]="otherEmails(member)"
-                          (nameChange)="member.name = $event" (chosen)="choosePerson(member, $event)" (needed)="loadPeople()" />
+                          (nameChange)="typeName(member, $event)" (chosen)="choosePerson(member, $event)" (needed)="loadPeople()" />
                         <mat-form-field appearance="outline" class="col-span-2 sm:col-span-1">
                           <mat-label>{{ 'Title (optional)' | t }}</mat-label>
                           <input matInput maxlength="80" [(ngModel)]="member.title" [placeholder]="'Senior stylist' | t" />
@@ -447,6 +447,7 @@ export class AppointmentsSetupComponent {
   protected readonly copied = signal(false);
   /** The organization's staff, for the Name list: read once, when it is first opened. */
   protected readonly people = signal<readonly StaffPerson[]>([]);
+  private readonly chosenPeople = new WeakMap<AppointmentStaff, StaffPerson>();
   protected readonly peopleState = signal<'idle' | 'loading' | 'ready' | 'error'>('idle');
   /** The booking address follows the business name until it's edited by hand. */
   private slugTouched = false;
@@ -581,7 +582,15 @@ export class AppointmentsSetupComponent {
     }
   }
 
+  /** Another name typed over somebody chosen: the line must not stay linked to that person's account. */
+  protected typeName(member: AppointmentStaff, name: string): void {
+    member.name = name;
+    const person = this.chosenPeople.get(member);
+    if (person && member.email === person.email && !stillNamed(person, name)) member.email = '';
+  }
+
   protected choosePerson(member: AppointmentStaff, person: StaffPerson): void {
+    this.chosenPeople.set(member, person);
     member.name = person.name;
     member.email = person.email;
     this.touch();

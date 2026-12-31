@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { alreadyListed, matching } from '../../src/app/features/appointments/setup/staff-people';
+import { alreadyListed, matching, stillNamed } from '../../src/app/features/appointments/setup/staff-people';
 
 const people = [
   { name: 'Aïcha Bello', email: 'aicha@example.com' },
@@ -20,6 +20,12 @@ describe('the Name list of the Staff tab', () => {
     expect(names('ngo PAUL')).toEqual(['Paul Ngo']);
     expect(names('p.ngo@')).toEqual(['Paul Ngo']);
     expect(names('john')).toEqual([]);
+  });
+
+  it('a shorter name is still the person chosen; another or no name is not', () => {
+    expect(stillNamed(people[2], 'Paul')).toBe(true);
+    expect(stillNamed(people[2], 'Marie')).toBe(false);
+    expect(stillNamed(people[2], ' ')).toBe(false);
   });
 
   it('knows who is already on another line', () => {

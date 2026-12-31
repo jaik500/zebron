@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.47
+version: 1.48
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -214,12 +214,16 @@ Avec l’application **Rendez-vous**, les clients réservent en ligne. Les
 gestionnaires et au-dessus voient toutes les réservations ; le personnel ne voit
 que les siennes.
 
-1. Ouvrez l’engrenage de la carte **Rendez-vous** → **Personnel** et saisissez pour
-   chacun **Son courriel de connexion Zebron**. Sans lui, la personne ne voit aucune
-   réservation et ne reçoit aucun rappel.
+1. Ouvrez l’engrenage de la carte **Rendez-vous** → **Personnel**. Cliquez dans le
+   champ **Nom** et choisissez la personne : la liste montre tous ceux qui ont le
+   rôle Personnel ou plus dans votre organisation. Son courriel de connexion est
+   rempli. Puis **Enregistrer**. Pour quelqu’un sans compte Zebron, écrivez le nom :
+   une note jaune rappelle qu’il ne voit aucune réservation et ne reçoit aucun rappel.
 2. Sur la page **Rendez-vous**, choisissez une personne dans la liste **Tout le
    monde** pour voir ses réservations. Si vous recevez aussi des clients, choisissez
    **Mes rendez-vous**.
+
+![La liste Nom dans l’onglet Personnel : choisissez une personne de votre organisation](/images/guide/appointments/staff-list.fr.png)
 
 ![La page Rendez-vous d’un membre du personnel : aujourd’hui, puis la suite](/images/guide/appointments/my-appointments.fr.png)
 
@@ -936,4 +940,5 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.44 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : signalements d’un problème depuis une caisse (en test) ; un gestionnaire peut transmettre sa propre demande. Approbation du propriétaire nécessaire |
 | 1.45 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : la page de réservation montre la barre de Zebron aux personnes connectées, **Aller sur Zebron** aux clients, et **Visiter notre site**. Approbation du propriétaire nécessaire |
 | 1.46 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Assigner une formation ? indique à une organisation sans les cours comment les demander (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
-| 1.47 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le menu ⋮ de la page de réservation sur téléphone. Approbation du propriétaire nécessaire |
+| 1.47 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : choisir le personnel des rendez-vous dans la liste Nom (staging seulement). Approbation du propriétaire nécessaire |
+| 1.48 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le menu ⋮ de la page de réservation sur téléphone. Approbation du propriétaire nécessaire |
