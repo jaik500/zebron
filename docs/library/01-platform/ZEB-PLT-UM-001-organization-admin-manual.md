@@ -209,7 +209,8 @@ customer who telephones yet.
 
 Customers see only your business on that page, with **Go to Zebron** at the bottom.
 When you open it signed in, Zebron's usual bar is at the top, so you can go back
-to **Workspace** or any other page.
+to **Workspace** or any other page. **Visit our website** opens your own website
+when your organization's details have one; ask Zebron support to add it.
 
 ![A booking page seen by somebody signed in: Zebron's bar, then the business](/images/guide/appointments/booking-signed-in.en.png)
 
@@ -840,4 +841,4 @@ reason on that page; contact Zebron.
 | 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | §12: reviews of the organization's shop on Market. On staging. Owner approval needed |
 | 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron ticks the account and training steps itself; Assign training? on the record (staging only until released). Owner approval needed |
 | 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §8: reports of a problem from a till (being tested); a manager can pass on their own request. Owner approval needed |
-| 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the booking page shows Zebron's bar to people signed in, and **Go to Zebron** to customers. Owner approval needed |
+| 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the booking page shows Zebron's bar to people signed in, **Go to Zebron** to customers, and **Visit our website**. Owner approval needed |

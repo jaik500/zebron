@@ -783,7 +783,7 @@ compte.
    **Personnel**, **Services**.
 2. La page publique /book/{adresse} : service, personne, heure, coordonnées.
    Connecté, la barre de Zebron est en haut ; un client voit **Aller sur Zebron**
-   en bas.
+   en bas. **Visiter notre site** apparaît seulement si l'organisation a un site.
 3. La liste des réservations : **Confirmer**, **Refuser**, **Arrivé**, **Absent**.
 4. Le lien privé du client : **Annuler ou modifier**.
 5. Confirmations WhatsApp : Zebron écrit le message, le personnel appuie sur Envoyer.

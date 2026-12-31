@@ -735,6 +735,7 @@ account.
    **Services**.
 2. The public page /book/{address}: service, person, time, details. Signed in,
    Zebron's bar is at the top; a customer sees **Go to Zebron** at the bottom.
+   **Visit our website** shows only when the organization has a website.
 3. The bookings list: **Confirm**, **Decline**, **Arrived**, **No-show**.
 4. The customer's private **Cancel or change** link.
 5. WhatsApp confirmations: Zebron writes the message, staff press Send.

@@ -12,7 +12,7 @@ import { I18nService } from '../../../core/i18n/i18n.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { BookingFooterComponent } from './booking-footer.component';
-import { BookingLanguageComponent } from './booking-language.component';
+import { BookingHeaderComponent } from './booking-header.component';
 import { BookingPage, BookingResult, BookingService, BookingStaff, GuestDetails, ServiceLocation, bookingErrorMessage } from './booking.service';
 import { calendarFile, differentTimeZone, downloadCalendarFile, durationOf, priceOf, whenOf } from './booking-time';
 import { SlotPickerComponent } from './slot-picker.component';
@@ -38,7 +38,7 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
     RouterLink,
     TranslatePipe,
     BookingFooterComponent,
-    BookingLanguageComponent,
+    BookingHeaderComponent,
     SlotPickerComponent,
   ],
   template: `
@@ -52,25 +52,7 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
         </div>
       } @else if (page(); as page) {
         <!-- Business header -->
-        <header class="bg-teal-800 text-white">
-          <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 py-4">
-            @if (page.business.logoUrl) {
-              <img loading="lazy" decoding="async" [src]="page.business.logoUrl" alt="" class="h-11 w-11 shrink-0 rounded-lg bg-white object-contain p-1" />
-            }
-            <div class="min-w-0 flex-1">
-              <h1 class="truncate text-lg font-semibold sm:text-xl">{{ page.business.name }}</h1>
-              @if (page.business.address) {
-                <p class="truncate text-xs text-teal-100 sm:text-sm">{{ page.business.address }}</p>
-              }
-            </div>
-            @if (page.business.phone) {
-              <a mat-icon-button [href]="'tel:' + page.business.phone" class="!text-white" [attr.aria-label]="'Call' | t">
-                <mat-icon>call</mat-icon>
-              </a>
-            }
-            <zb-booking-language />
-          </div>
-        </header>
+        <zb-booking-header [business]="page.business" [subtitle]="page.business.address" [wide]="true" />
 
         <div class="mx-auto grid max-w-5xl gap-4 px-3 py-4 sm:px-4 lg:grid-cols-[1fr_300px] lg:py-6">
           <main class="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
