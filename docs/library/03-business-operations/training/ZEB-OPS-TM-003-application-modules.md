@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.76
+version: 1.77
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -565,7 +565,7 @@ calls in Messages", "RondConnect groups: create, join and invite".
 **Read more:** UM-003 §7; UM-002 §11. Articles: "Market: buy and sell items near
 you", "Services: find a freelancer or offer your services".
 
-### Reviews of sellers and services (staging only)
+### Reviews of sellers and services (exercise on staging)
 
 **For:** support, trainers and platform administrators. **Goal:** explain who can
 review a seller or a service, and decide on a text that waits.
@@ -1119,7 +1119,7 @@ invented questions, one of them true or false.
 
 **Afterwards you can:** prepare a quiz of any length, correct a mistake, use past
 questions, announce the quiz, follow it, handle a report and say who acts at each
-step. The number of questions, corrections and past quizzes are on staging only.
+step.
 
 | Step | Who | Page | What the others then see |
 | --- | --- | --- | --- |
@@ -1864,3 +1864,4 @@ switch to the class lists (whole process)".
 | 1.74 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: snapshots, image of the school, Coming soon (this version not on staging yet). Owner approval needed |
 | 1.75 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: where **Assign** is, picture of the ticked steps. Owner approval needed |
 | 1.76 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
+| 1.77 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Owner approval needed |

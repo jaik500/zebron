@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.39
+version: 1.40
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -147,7 +147,7 @@ Knowledge Center. That is how the next request becomes easy.
 | "Only you can see this review for now" | Zebron reads it first. A platform administrator decides at Admin → Reviews → Courses |
 | "Remove this bad review" | Never for the stars. The team can reply; insults or private details: **Report** |
 | ZPLT-REV-001 to 004 | Reload and try again. If it repeats, escalate with the code |
-| "You can review this seller once you have written to them…" (staging) | They wrote by WhatsApp or phone, removed the item from the message, or have no answer yet. Ask them to write from the item's page and wait for the answer. For a service: **Contact** on its page |
+| "You can review this seller once you have written to them…" | They wrote by WhatsApp or phone, removed the item from the message, or have no answer yet. Ask them to write from the item's page and wait for the answer. For a service: **Contact** on its page |
 
 **Jobs and hiring**
 
@@ -421,7 +421,7 @@ contact to the Zebron owner.
 | I made a mistake, let me answer again (ZPLT-QUZ-005) | One try for everyone. Support cannot reopen it |
 | I sent my answers and see no score | Nobody sees a score before closing. It appears about 10 minutes after |
 | A question is wrong | **Report this question**, under it, once the quiz has closed. Tell a platform administrator the same day |
-| "This quiz was corrected a moment ago" (ZPLT-QUZ-053), staging only | Nothing was sent. The page now shows the corrected questions: read them again and answer |
+| "This quiz was corrected a moment ago" (ZPLT-QUZ-053) | Nothing was sent. The page now shows the corrected questions: read them again and answer |
 | How many right answers earn the badge? | The page of the quiz says it, before the questions. It can differ from quiz to quiz |
 | Where is my prize? | Prizes are not switched on. Say so, and promise no date |
 | Why can I not pick a number (ZPLT-QUZ-017)? | It takes every answer right, 15 years or older, living in Cameroon, and not being Zebron staff. The badge stays |
@@ -956,3 +956,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.37 | 2026-12-31 | Zebron platform team (written with Claude) | Staff without appointments: choose them in the Name list (staging only). Owner approval needed |
 | 1.38 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: blocks that say Coming soon. Owner approval needed |
 | 1.39 | 2026-12-31 | Zebron platform team (written with Claude) | **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
+| 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Owner approval needed |

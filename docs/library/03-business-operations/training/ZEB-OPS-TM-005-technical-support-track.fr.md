@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.39
+version: 1.40
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -154,7 +154,7 @@ qui tient le Centre de connaissances. La prochaine demande sera plus facile.
 | « Vous seul voyez cet avis pour l’instant » | Zebron le lit d’abord. Un administrateur de la plateforme décide dans Admin → Reviews → Cours |
 | « Retirez ce mauvais avis » | Jamais à cause des étoiles. L’équipe peut répondre ; insultes ou informations privées : **Signaler** |
 | ZPLT-REV-001 à 004 | Recharger et réessayer. Si cela se répète, transmettre avec le code |
-| « Vous pourrez donner votre avis sur ce vendeur après lui avoir écrit… » (staging) | La personne a écrit par WhatsApp ou téléphoné, a retiré l’article du message, ou n’a pas encore de réponse. Elle doit écrire depuis la page de l’article et attendre la réponse. Pour un service : **Contacter** sur sa page |
+| « Vous pourrez donner votre avis sur ce vendeur après lui avoir écrit… » | La personne a écrit par WhatsApp ou téléphoné, a retiré l’article du message, ou n’a pas encore de réponse. Elle doit écrire depuis la page de l’article et attendre la réponse. Pour un service : **Contacter** sur sa page |
 
 **Emplois et recrutement**
 
@@ -432,7 +432,7 @@ transmettez le contact au propriétaire de Zebron.
 | Je me suis trompé, je veux répondre encore (ZPLT-QUZ-005) | Un seul essai pour tout le monde. L’assistance ne peut pas le rouvrir |
 | J’ai envoyé mes réponses et je ne vois pas de score | Personne ne voit de score avant la fermeture. Il apparaît environ 10 minutes après |
 | Une question est fausse | **Signaler cette question**, sous la question, après la fermeture du quiz. Prévenez un administrateur de la plateforme le jour même |
-| « Ce quiz vient d’être corrigé » (ZPLT-QUZ-053), staging seulement | Rien n’a été envoyé. La page montre maintenant les questions corrigées : il faut les relire et répondre |
+| « Ce quiz vient d’être corrigé » (ZPLT-QUZ-053) | Rien n’a été envoyé. La page montre maintenant les questions corrigées : il faut les relire et répondre |
 | Combien de bonnes réponses donnent le badge ? | La page du quiz le dit, avant les questions. Cela peut changer d’un quiz à l’autre |
 | Où est mon prix ? | Les prix ne sont pas activés. Dites-le, sans promettre de date |
 | Pourquoi ne puis-je pas choisir un numéro (ZPLT-QUZ-017) ? | Il faut avoir tout juste, 15 ans ou plus, vivre au Cameroun et ne pas faire partie de l’équipe Zebron. Le badge reste |
@@ -988,3 +988,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.37 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Personnel sans rendez-vous : le choisir dans la liste Nom (staging seulement). Approbation du propriétaire nécessaire |
 | 1.38 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : blocs qui disent Bientôt. Approbation du propriétaire nécessaire |
 | 1.39 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
+| 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approbation du propriétaire nécessaire |

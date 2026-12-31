@@ -499,7 +499,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   `functions/src/reviews.ts` and `reviews-policy.ts`; data `reviews`,
   `reviewStats`, `reviewPrivate`, `reviewReports`, and `rating` on the course
   (scripts that replace a course must keep it).
-- **Reviews of Market sellers and services** (phase 2, staging since 31 December
+- **Reviews of Market sellers and services** (phase 2, live since 31 December
   2026): same functions and component (`app-reviews`); who may review and the
   proof (a buyer named by the seller, or a message about the item or service
   that got an answer) in `functions/src/review-items.ts`. Data: private

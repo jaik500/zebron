@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.76
+version: 1.77
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -599,7 +599,7 @@ groups: create, join and invite ».
 **En savoir plus :** UM-003 §7 ; UM-002 §11. Articles : « Market: buy and sell items
 near you », « Services: find a freelancer or offer your services ».
 
-### Avis sur les vendeurs et les services (staging seulement)
+### Avis sur les vendeurs et les services (exercice en staging)
 
 **Pour :** l’assistance, les formateurs et les administrateurs de la plateforme.
 **Objectif :** expliquer qui peut donner un avis sur un vendeur ou un service, et
@@ -1188,8 +1188,7 @@ quatre questions inventées, dont une vrai ou faux. Les pages Admin sont en angl
 
 **Ensuite, vous savez :** préparer un quiz de la longueur voulue, corriger une
 erreur, reprendre d’anciennes questions, annoncer le quiz, le suivre, traiter un
-signalement et dire qui fait chaque étape. Le nombre de questions, les corrections
-et les anciens quiz sont en staging seulement.
+signalement et dire qui fait chaque étape.
 
 | Étape | Qui | Page | Ce que les autres voient ensuite |
 | --- | --- | --- | --- |
@@ -1982,3 +1981,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.74 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : aperçus, image de l’école, Bientôt (cette version pas encore en staging). Approbation du propriétaire nécessaire |
 | 1.75 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : où se trouve **Assigner**, image des étapes cochées. Approbation du propriétaire nécessaire |
 | 1.76 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
+| 1.77 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approbation du propriétaire nécessaire |
