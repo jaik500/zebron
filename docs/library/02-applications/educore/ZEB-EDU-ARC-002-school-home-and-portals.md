@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-002
 title: "Zebron EduCore: school home, parent portal and student portal (plan)"
 application: Zebron EduCore
 type: Architecture
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -132,6 +132,8 @@ The owner and the head press **Arrange this page**.
 4. **Who sees it:** all roles that may, or only some of them.
 5. **See as:** head, bursar, registrar or teacher, before saving.
 6. **Save**, or **Back to the starting layout**.
+
+**Changed by the owner on 31 December 2026:** no shortcuts; every block is a snapshot with a link, the first page follows the pictures, what is not built is shown as a marked example, and each school uploads its image (ZEB-EDU-ARC-001, 14.5).
 
 **The school's own widgets:** a **note** (for example "Our steps at the end of a term") and **shortcuts** to the pages this school uses most. So a school whose day begins with fees puts money first; a school that only makes report cards never sees a franc.
 
@@ -470,3 +472,4 @@ Notifications on the telephone are free. No SMS and no automatic WhatsApp. Email
 | 0.1 | 2026-12-31 | Zebron platform team (written with Claude) | First draft, from the owner's three pictures and the wish for a home each school arranges itself |
 | 1.0 | 2026-12-31 | Zebron platform team (written with Claude) | The owner accepted all ten decisions ("yes to all"). Phase A built in the code. Section 7 corrected: Zebron has no sign-in with Google yet |
 | 1.1 | 2026-12-31 | Zebron platform team (written with Claude) | Phase A is on staging, on the owner's word ("Yes, staging"). No decision changed |
+| 1.2 | 2026-12-31 | Zebron platform team (written with Claude) | Owner's change: snapshots with a link instead of shortcuts, image of the school, examples for what is not built |

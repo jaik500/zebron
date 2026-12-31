@@ -12,7 +12,7 @@
  *   saveMarks (with the remarks)                               owner, head, and teachers in their subjects (educore-marks.ts)
  *   saveParts, closeTerm, reopenTerm                           owner, head      (educore-marks.ts)
  *   saveComments, publishCards                                 owner, head      (educore-cards.ts)
- *   saveHome, sumResults                                       owner, head      (educore-home.ts)
+ *   saveHome, saveImage, sumResults                            owner, head      (educore-home.ts)
  *   sumFees                                                    owner, head, bursar (educore-home.ts)
  *
  * No email or SMS is ever sent.

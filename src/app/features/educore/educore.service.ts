@@ -3,9 +3,10 @@ import {
   DocumentData, Firestore, QueryDocumentSnapshot, collection, doc, getDoc, getDocs, getFirestore, limit, orderBy, query, startAfter, where,
 } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
+import { getBlob, ref } from 'firebase/storage';
 
 import { I18nService } from '../../core/i18n/i18n.service';
-import { firebaseApp, firebaseAuth, firebaseFunctions } from '../../core/services/firebase-config';
+import { firebaseApp, firebaseAuth, firebaseFunctions, firebaseStorage } from '../../core/services/firebase-config';
 import { CardState, ClosedResults, FeeLine, MAY, OFFICE, Payment, Pupil, PupilAccount, PupilDetails, ROLES, ReportCard, Right, Role, STARTING_PARTS, School, SchoolClass, StaffPerson, Subject, Teaching, TwoNames, Year, byName, inSchoolOrder, matches, searchTerm, startingYear } from './educore-model';
 import { PupilMarks } from './educore-results';
 import type { ClassSummary, FeesSummary, HomeLayout } from './home/home-model';
@@ -37,6 +38,7 @@ const toSchool = (id: string, data: DocumentData): School => ({
   markParts: list(data['markParts']).length ? list(data['markParts']) : [...STARTING_PARTS],
   teacherCount: typeof data['teacherCount'] === 'number' ? data['teacherCount'] : null,
   home: list((data['home'] as Data | undefined)?.['widgets']).length ? (data['home'] as HomeLayout) : null,
+  image: text(data['image']),
   about: { motto: { en: text(data['about']?.motto?.en), fr: text(data['about']?.motto?.fr) }, photo: text(data['about']?.photo) },
 });
 const toClass = (id: string, data: DocumentData): SchoolClass => ({
@@ -361,6 +363,19 @@ export class EducoreService {
     const found = await getDoc(this.document('summaries', `fees_${this.year()?.id ?? ''}`));
     return found.exists() ? ({ ...found.data(), at: found.get('at').toDate() } as FeesSummary) : null;
   }
+
+  /** The image the school uploaded, as an address for the page; '' without one. The browser keeps the file: its name never changes. */
+  async schoolImage(): Promise<string> {
+    const file = this.school()?.image;
+    if (!file) return '';
+    let url = this.images.get(file);
+    if (!url) {
+      url = URL.createObjectURL(await getBlob(ref(firebaseStorage, `organizations/${this.organizationId()}/schools/${file}`)));
+      this.images.set(file, url);
+    }
+    return url;
+  }
+  private readonly images = new Map<string, string>();
 
   /** 12.5 as the person writes it; an average always with two decimals. */
   mark(value: number, language?: string): string {

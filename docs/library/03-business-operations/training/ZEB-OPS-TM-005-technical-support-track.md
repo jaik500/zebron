@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.36
+version: 1.39
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -323,8 +323,8 @@ with Zebron POS alone):
 | This device is not a till yet (ZPOS-DEV-002) | A manager signs in on that device and approves it. No manager can come: an administrator or owner uses **⋮ → Tills → Switch the check off**. **Never tell them to clear the browser**: unsent sales would be lost |
 | This till is on another device now, or this device is blocked (ZPOS-DEV-003, 004) | **⋮ → Tills** says who did it and when. Leave the old device online until its sales are sent. Other numbers: ZEB-POS-ERR-001 |
 | Receipts suddenly start at C1B-000001 | Intended: the till moved to another device |
-| A ticket **Till C1, …: printer** (staging only) | Sent from the till. Read **Can you still sell?**, then refused sales and the last error (ZEB-POS-ERR-001). Refused above 0: section 8, and **nobody clears the browser**. The shop's printer or internet is for its manager |
-| "My report never arrived" (staging only) | **Unsent sales → Reports not sent** on that till: it waits for the internet or for its author, or the shop reached 10 an hour. **Send now** |
+| A ticket **Till C1, …: printer** | Sent from the till. Read **Can you still sell?**, then refused sales and the last error (ZEB-POS-ERR-001). Refused above 0: section 8, and **nobody clears the browser**. The shop's printer or internet is for its manager |
+| "My report never arrived" | **Unsent sales → Reports not sent** on that till: it waits for the internet or for its author, or the shop reached 10 an hour. **Send now** |
 | **Performance** differs from the Z report | Choose the same day and the same till. Sales that arrived after the close are the difference: the list says so. Anything else: escalate with the store, the day and both totals |
 | **Performance** shows "no comparison" | Intended: no figures for all of those dates |
 | **Performance** lacks the last sales | It stops at the last full hour. Later sales: the **Journal**. Is a till offline? Bring it online |
@@ -400,6 +400,7 @@ contact to the Zebron owner.
 | I cannot change a mark (ZEDU-MRK-002) | The term is closed. The head opens it again, with a reason. Support never changes a mark |
 | A mark on a printed report card is wrong | The head opens the term again with a reason, the mark is corrected, the term closed, and the class published again: version 2. Support never changes a card |
 | There is no button **Publish** | The term is open, or nothing changed since the last version |
+| A block on Home says **Coming soon** (staging only) | That part is not built yet; what it shows are examples. Do not promise a date. The owner or head can take it off under **Arrange this page** |
 | A block is missing on Home (staging only) | The school arranged its page: the owner or head opens **Arrange this page** and looks at **Who sees it**. A block without anything to show is hidden from staff |
 | Fees of the school year is not up to date | It is worked out once an hour at most; the time is under the numbers. **Who owes** is always up to date |
 | Where does the school write its mission and vision? | **About our school**, on the dashboard and in EduCore's tabs. Owner, administrators and the editors they name write it |
@@ -408,7 +409,7 @@ contact to the Zebron owner.
 | I do not see the card **My work** | It needs the Staff role or higher in that organization |
 | A colleague is not in the list when I give a task | The person is a member, not staff. A manager gives them the Staff role, if they work there |
 | My work says "Could not be read just now" | One application did not answer; the rest is complete. If it stays, escalate with the name in the message |
-| Staff: I see no appointments ("Your sign-in email isn't on any staff entry") | A manager adds the email they sign in with: gear on **Appointments** → **Staff** |
+| Staff: I see no appointments ("Your sign-in email isn't on any staff entry") | A manager opens the gear on **Appointments** → **Staff**, clicks **Name** and chooses the person: the sign-in email is filled in. Then **Save**. Not in the list? They need the Staff role in the organization |
 | Staff: no reminder before my appointment | It comes 15 to 20 minutes before, only for **confirmed** appointments, to the person booked, and not once **Arrived** is pressed. Check the sign-in email under **Staff** and that the person still has the Staff role. On the phone: phone notifications on, **Bookings** on |
 | Delete a pupil | Not possible from the screen. **Mark as left**, reason **Added by mistake** |
 | A teacher sees another class | Escalate as urgent (security), with the school and the class, without names of pupils |
@@ -949,6 +950,9 @@ number of sales, exact message, and "nothing was cleared".
 | 1.31 | 2026-12-31 | Zebron platform team (written with Claude) | §6 and practice 1: people use **Forgot your password?** first. Owner approval needed |
 | 1.32 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: two questions about the home of the school (not on staging yet). Owner approval needed |
 | 1.33 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of sellers and services: the message about writing first. Owner approval needed |
-| 1.34 | 2026-12-31 | Zebron platform team (written with Claude) | Tickets sent from a till (staging only). Owner approval needed |
+| 1.34 | 2026-12-31 | Zebron platform team (written with Claude) | Tickets sent from a till (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.35 | 2026-12-31 | Zebron platform team (written with Claude) | Weekly quiz: ZPLT-QUZ-053 and the badge (staging). Owner approval needed |
 | 1.36 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school is on staging. Owner approval needed |
+| 1.37 | 2026-12-31 | Zebron platform team (written with Claude) | Staff without appointments: choose them in the Name list (staging only). Owner approval needed |
+| 1.38 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: blocks that say Coming soon. Owner approval needed |
+| 1.39 | 2026-12-31 | Zebron platform team (written with Claude) | **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |

@@ -19,7 +19,7 @@ const refusal = (value: unknown): string => {
 describe('EduCore home: the web copy matches the server', () => {
   it('has the same blocks, roles, sizes and limits', () => {
     expect(web.WIDGET_ROLES).toEqual(server.WIDGET_ROLES);
-    for (const key of ['OWN_WIDGETS', 'WIDGET_SIZES', 'WIDGET_LINES', 'LINK_PAGES', 'HOME_LIMITS'] as const) expect(web[key], key).toEqual(server[key]);
+    for (const key of ['OWN_WIDGETS', 'WIDGET_SIZES', 'WIDGET_LINES', 'TEXT_LIMITS', 'HOME_LIMITS'] as const) expect(web[key], key).toEqual(server[key]);
   });
 
   it('never offers a block to a role that may not read what it shows', () => {
@@ -36,7 +36,7 @@ describe('EduCore home: the web copy matches the server', () => {
       ...[...source.matchAll(/\b(?:text|label)(?: =|:) ([^\n]*)/g)].flatMap((match) => [...match[1].matchAll(/'([A-Z{][^']*)'/g)].map((item) => item[1])),
       ...Object.values(web.SIZE_LABELS),
     ];
-    expect(texts.length).toBeGreaterThan(80);
+    expect(texts.length).toBeGreaterThan(110);
     expect([...new Set(texts)].filter((text) => !french[text])).toEqual([]);
   });
 });
@@ -51,8 +51,8 @@ describe('EduCore home: what a school may save', () => {
   });
 
   it('never saves more roles than a block allows, nor anything it does not know', () => {
-    const [saved] = server.checkHome({ widgets: [{ id: 'x', type: 'feesYear', roles: ['teacher', 'bursar', 'king'], size: 'huge', lines: 7, title: { en: ' Money ', fr: 3 }, text: { en: 'no' }, pages: ['fees'], extra: 1 }] }).widgets;
-    expect(saved).toEqual({ id: 'x', type: 'feesYear', roles: ['bursar'], size: 'm', lines: 5, title: { en: 'Money', fr: '' }, text: { en: '', fr: '' }, pages: [] });
+    const [saved] = server.checkHome({ widgets: [{ id: 'x', type: 'feesYear', roles: ['teacher', 'bursar', 'king'], size: 'huge', lines: 7, title: { en: ' Money ', fr: 3 }, text: { en: 'no' }, extra: 1 }] }).widgets;
+    expect(saved).toEqual({ id: 'x', type: 'feesYear', roles: ['bursar'], size: 'm', lines: 5, title: { en: 'Money', fr: '' }, text: { en: '', fr: '' } });
   });
 
   it('says what is wrong', () => {
@@ -60,12 +60,39 @@ describe('EduCore home: what a school may save', () => {
     expect(refusal({ widgets: [note(), note({ id: 'n2' })] })).toBe('');
     expect(refusal(null)).toBe('Choose at least one block.');
     expect(refusal({ widgets: [] })).toBe('Choose at least one block.');
-    expect(refusal({ widgets: Array.from({ length: 13 }, (_, index) => note({ id: `n${index}` })) })).toBe('The limit is {max}.');
+    expect(refusal({ widgets: Array.from({ length: 21 }, (_, index) => note({ id: `n${index}` })) })).toBe('The limit is {max}.');
     const twice = 'A block is not known or is there twice. Reload the page.';
     for (const widgets of [[note(), note()], [web.newWidget('numbers', 'a'), web.newWidget('numbers', 'b')], [note({ type: 'constructor' })], [note({ id: '../x' })], [null]]) expect(refusal({ widgets })).toBe(twice);
     expect(refusal({ widgets: [{ ...web.newWidget('results'), roles: ['teacher'] }] })).toBe('Choose who sees each block.');
     expect(refusal({ widgets: [note({ text: { en: ' ', fr: '' } })] })).toBe('Write the text of the note.');
-    expect(refusal({ widgets: [{ ...web.newWidget('links', 'l'), pages: ['admin'] }] })).toBe('Choose at least one shortcut.');
+    // The shortcuts of December 2026 are gone.
+    expect(refusal({ widgets: [{ ...web.newWidget('note', 'l'), type: 'links' }] })).toBe(twice);
+  });
+
+  it('keeps the words of the school only where a block has them, and not longer than allowed', () => {
+    const words = { en: 'x'.repeat(700), fr: ' 7 h 30 ' };
+    for (const type of web.WIDGET_TYPES) {
+      const [saved] = server.checkHome({ widgets: [{ ...web.newWidget(type), text: words }] }).widgets;
+      const longest = web.TEXT_LIMITS[type];
+      expect([saved.text.en.length, saved.text.fr], type).toEqual(longest ? [longest, '7 h 30'] : [0, '']);
+    }
+  });
+
+  it('opens a page saved with a block that Zebron no longer has', () => {
+    const old = { ...web.newWidget('note', 'l'), type: 'links' as web.WidgetType };
+    expect(web.savedWidgets({ widgets: [web.newWidget('numbers'), old], known: [] }).map((widget) => widget.type)).toEqual(['numbers']);
+    expect(web.savedWidgets(null)).toEqual(web.startingWidgets());
+  });
+
+  it('fills whole rows of the first page for the owner', () => {
+    const columns = { s: 4, m: 6, l: 8, f: 12 };
+    let at = 0;
+    for (const widget of web.visibleWidgets(web.startingWidgets(), ['owner'])) {
+      at += columns[widget.size];
+      expect(at, widget.type).toBeLessThanOrEqual(12);
+      at %= 12;
+    }
+    expect(at).toBe(0);
   });
 
   it('shows a role only its own blocks, whatever was saved', () => {
@@ -86,6 +113,15 @@ describe('EduCore home: the numbers', () => {
     const at = (day: string) => { const place = web.placeInYear(year, day); return place && ('term' in place ? `${place.state} ${place.term.en}` : place.state); };
     expect(['2026-09-01', '2026-09-07', '2026-12-18', '2026-12-19', '2027-01-04', '2027-03-27'].map(at)).toEqual(['break t1', 'term t1', 'term t1', 'break t2', 'term t2', 'over']);
     expect(web.placeInYear(null, '2026-12-31')).toBeNull();
+  });
+
+  it('knows the school days and the next dates', () => {
+    const year = { terms: [['t1', '2026-09-07', '2026-12-18'], ['t2', '2027-01-04', '2027-03-26']].map(([id, startsOn, endsOn]) => ({ id, en: id, fr: id, startsOn, endsOn })) };
+    // Friday in the term, Saturday, Sunday, a Thursday of the holidays.
+    expect(['2026-12-11', '2026-12-12', '2026-12-13', '2026-12-31'].map((day) => web.isSchoolDay(year, day))).toEqual([true, false, false, false]);
+    expect(['2026-12-10', '2026-12-11', '2026-12-18', '2027-03-26'].map((day) => web.nextSchoolDay(year, day))).toEqual(['2026-12-11', '2026-12-14', '2027-01-04', '']);
+    expect(web.nextDates(year, '2026-12-18').map((item) => `${item.day} ${item.begins}`)).toEqual(['2026-12-18 false', '2027-01-04 true', '2027-03-26 false']);
+    expect([web.isSchoolDay(null, '2026-12-11'), web.nextSchoolDay(null, '2026-12-11'), web.nextDates(null, '2026-12-11')]).toEqual([false, '', []]);
   });
 
   it('counts each pupil once in the average of the school', () => {

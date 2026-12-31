@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.71
+version: 1.76
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -273,6 +273,11 @@ un employé ne voit rien.
    **Assigner une formation ? → Oui → Choisir les cours**, puis comment
    **Formation attribuée** se coche toute seule (staging seulement jusqu’à la mise
    en ligne).
+   **Assigner** se trouve dans le menu à trois points d’un cours publié ; un
+   brouillon ne l’a pas.
+
+   ![Les étapes d’intégration : compte connecté et formation attribuée sont cochées](/images/guide/employees/steps-ticked.fr.png)
+
 3. **Documents** : un contrat, puis un document de paie. Comparer la vue du
    propriétaire et celle du gestionnaire.
 4. **Mon emploi**, côté employé.
@@ -780,7 +785,12 @@ compte.
 **Démonstration**
 
 1. Les réglages de **Réservation en ligne** : **Page de réservation**, **Heures**,
-   **Personnel**, **Services**.
+   **Personnel**, **Services**. Dans **Personnel**, cliquez sur **Nom** et choisissez
+   une personne : son courriel de connexion est rempli. Écrivez ensuite un nom absent
+   de la liste et montrez la note jaune (staging seulement).
+
+![La liste Nom dans l’onglet Personnel : choisissez une personne de votre organisation](/images/guide/appointments/staff-list.fr.png)
+
 2. La page publique /book/{adresse} : service, personne, heure, coordonnées.
    Connecté, la barre de Zebron est en haut ; un client voit **Aller sur Zebron**
    en bas. **Visiter notre site** apparaît seulement si l'organisation a un site.
@@ -820,7 +830,8 @@ compte.
    minimum, jusqu’à quand on peut réserver, et que quelqu’un propose le service.
 2. L’entreprise : elle peut annuler la réservation. Le client la contacte
    directement.
-3. L’e-mail de sa connexion Zebron manque dans les réglages → Personnel.
+3. Il n’est pas lié dans les réglages → Personnel : choisissez-le dans la liste **Nom**, qui
+   remplit son courriel de connexion.
 4. Les notifications ne sont pas activées sur ce téléphone, ou **Réservations** est
    désactivé dans les réglages des notifications. La cloche et le petit rappel
    fonctionnent quand même.
@@ -974,7 +985,7 @@ administrateur l’active. 5. Aucun gérant ne peut venir et la caisse n’est p
 Un administrateur ou le propriétaire désactive le contrôle depuis n’importe quel
 appareil.
 
-**Signaler un problème depuis la caisse** (staging seulement)
+**Signaler un problème depuis la caisse**
 
 *Démonstration :* mettez trois produits dans une vente. **⋮ → Signaler un problème**,
 **Imprimante**, **Oui** ; lisez **Ce qui sera envoyé** à voix haute, puis **Envoyer**.
@@ -1192,8 +1203,6 @@ et les anciens quiz sont en staging seulement.
 | 7. Le résultat | Automatique, en 10 minutes | /community/quiz | Score, réponses, badge |
 
 Le quiz est terminé quand sa page indique **Finished**.
-
-![Un quiz programmé auquel personne n’a joué : le bouton Edit questions](/images/guide/quiz/admin-edit.en.png)
 
 **Exercice (staging)**
 
@@ -1850,8 +1859,6 @@ d’établissement. (c) Non, l’école remet le papier.
 
 **Cinquième partie : l’accueil de l’école** (20 minutes)
 
-![Organiser cette page : trois pages toutes prêtes, puis les blocs avec des flèches pour l’ordre et une croix pour en retirer un](/images/guide/educore/home-arrange.fr.png)
-
 **Démonstration**
 
 1. En chef d’établissement : **Accueil**. Nommez chaque bloc et dites d’où viennent ses chiffres.
@@ -1863,7 +1870,7 @@ d’établissement. (c) Non, l’école remet le papier.
 **Exercice (staging)**
 
 1. Ajoutez une **Note de l’école** avec trois étapes de fin de trimestre. Montrez-la aux enseignants seulement.
-2. Ajoutez des **Raccourcis** avec **Qui doit**. Regardez en enseignant : le bouton est-il là ?
+2. Sous **Image de l’école**, choisissez une photo d’un bâtiment (jamais avec des élèves), regardez **Accueil**, puis **Retirer**. Quels blocs disent **Bientôt disponible** ?
 3. Comparez **Frais de l’année scolaire** avec les classes dans **Qui doit**.
 4. Choisissez **Équilibrée** et enregistrez, pour que le groupe suivant parte de la même page.
 
@@ -1872,7 +1879,7 @@ de la page n’est pas celle que le chef d’établissement attendait. Que regar
 (c) L’intendant a pris un paiement il y a une minute et **Frais de l’année scolaire** n’a pas
 changé. Une erreur ?
 
-**Réponses :** exercice 2 : non, chacun ne voit que les raccourcis qu’il peut ouvrir. (a) Non. Une
+**Réponses :** exercice 2 : l’école dessinée revient ; Parents et élèves, Annonces, Clubs et activités, Bibliothèque de l’école, le calendrier et le nombre de clubs ne sont pas encore construits et montrent des exemples. (a) Non. Une
 école peut montrer un bloc à moins de rôles, jamais à plus. (b) Combien de classes ont clôturé le
 trimestre : elles seules comptent, et chaque élève compte une fois. (c) Non. Le calcul se fait au
 plus une fois par heure ; l’heure est sous les chiffres. **Argent du jour** contient le paiement
@@ -1967,7 +1974,11 @@ school, from the switch to the class lists (whole process) ».
 | 1.65 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : avis sur les vendeurs et les services, sur staging seulement. Approbation du propriétaire nécessaire |
 | 1.66 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes que Zebron coche, Assigner une formation ? (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.67 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : Mes rendez-vous et le rappel sont sur zebron.org. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.68 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : signaler un problème depuis la caisse (staging seulement). Approbation du propriétaire nécessaire |
+| 1.68 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : signaler un problème depuis la caisse (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.69 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : le quiz de la semaine avec le nombre de questions voulu, les corrections et les anciens quiz (staging). Approbation du propriétaire nécessaire |
 | 1.70 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : la barre de Zebron sur la page de réservation, **Aller sur Zebron**. Approbation du propriétaire nécessaire |
 | 1.71 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école est en staging, avec une image. Approbation du propriétaire nécessaire |
+| 1.72 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : la liste Nom de l’onglet Personnel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.74 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : aperçus, image de l’école, Bientôt (cette version pas encore en staging). Approbation du propriétaire nécessaire |
+| 1.75 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : où se trouve **Assigner**, image des étapes cochées. Approbation du propriétaire nécessaire |
+| 1.76 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |

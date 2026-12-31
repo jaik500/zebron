@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.71
+version: 1.76
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -255,7 +255,11 @@ sees nothing.
 1. **Create employee** on a Hired application; **Add employee** by hand.
 2. **Onboarding**: ticking a step; the template under **Onboarding checklist**;
    **Assign training? → Yes → Choose the courses**, then how **Training assigned**
-   ticks itself (staging only until released).
+   ticks itself (staging only until released). **Assign** is in the three-dot
+   menu of a published course; a draft does not have it.
+
+   ![The onboarding steps: account connected and training assigned are ticked](/images/guide/employees/steps-ticked.en.png)
+
 3. **Documents**: a contract, then a pay document. Compare the owner's and the
    manager's view.
 4. **My employment** as the employee.
@@ -732,7 +736,12 @@ account.
 **Demonstrate**
 
 1. **Online booking** settings: **Booking page**, **Hours**, **Staff**,
-   **Services**.
+   **Services**. In **Staff**, click **Name** and choose a person: the sign-in
+   email is filled in. Then type a name that is not in the list and show the
+   yellow note (staging only).
+
+![The Name list in the tab Staff: choose a person of your organization](/images/guide/appointments/staff-list.en.png)
+
 2. The public page /book/{address}: service, person, time, details. Signed in,
    Zebron's bar is at the top; a customer sees **Go to Zebron** at the bottom.
    **Visit our website** shows only when the organization has a website.
@@ -769,7 +778,8 @@ account.
 1. The person's hours, the opening hours and closed dates, the minimum notice,
    how far ahead booking is allowed, and that someone offers the service.
 2. The business: it can cancel the booking. The customer contacts it directly.
-3. Their **Zebron sign-in email** is missing in Settings → Staff.
+3. They are not linked in Settings → Staff: choose them in the **Name** list, which
+   fills in their sign-in email.
 4. Phone notifications are not turned on on that phone, or **Bookings** is off in
    the notification settings. The bell and the small reminder still work.
 
@@ -911,7 +921,7 @@ were not sent. Are they lost? No: when it is online they arrive once, marked for
 administrator switches it on. 5. No manager can come and the till is not approved? An
 administrator or owner switches the check off from any device.
 
-**Report a problem from the till** (staging only)
+**Report a problem from the till**
 
 *Demonstrate:* put three products in a sale. **⋮ → Report a problem**, **Printer**,
 **Yes**; read **What will be sent** aloud, then **Send**. The sale is still there:
@@ -1733,8 +1743,6 @@ of the card; the newest counts. (b) The owner and the head. (c) No, the school h
 
 **Fifth part: the home of the school** (20 minutes)
 
-![Arrange this page: three ready-made pages, then the blocks with arrows for the order and a cross to take one off](/images/guide/educore/home-arrange.en.png)
-
 **Demonstrate**
 
 1. As head: **Home**. Name each block and where its numbers come from.
@@ -1746,7 +1754,7 @@ of the card; the newest counts. (b) The owner and the head. (c) No, the school h
 **Exercise (staging)**
 
 1. Add a **Note of the school** with three steps for the end of a term. Show it to teachers only.
-2. Add **Shortcuts** with **Who owes**. Look as teacher: is the button there?
+2. Under **Image of the school**, choose a photo of a building (never one with pupils), look at **Home**, then **Remove** it. Which blocks say **Coming soon**?
 3. Compare **Fees of the school year** with the classes under **Who owes**.
 4. Choose **Balanced** and save, so that the next group starts from the same page.
 
@@ -1754,7 +1762,7 @@ of the card; the newest counts. (b) The owner and the head. (c) No, the school h
 is not the one the head expected. What do you look at first? (c) The bursar took a payment a
 minute ago and **Fees of the school year** did not change. An error?
 
-**Answers:** exercise 2: no, a person sees only the shortcuts they may open. (a) No. A school can
+**Answers:** exercise 2: the drawn school comes back; Parents and pupils, Announcements, Clubs and activities, School library, the calendar and the number of clubs are not built yet and show examples. (a) No. A school can
 show a block to fewer roles, never to more. (b) How many classes have closed the term: only those
 count, and each pupil counts once. (c) No. It is worked out once an hour at most; the time is
 under the numbers. **Money of today** has the payment when the page is opened again.
@@ -1848,7 +1856,11 @@ switch to the class lists (whole process)".
 | 1.65 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: reviews of sellers and services, on staging only. Owner approval needed |
 | 1.66 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Owner approval needed |
 | 1.67 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
-| 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Owner approval needed |
+| 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.69 | 2026-12-31 | Zebron platform team (written with Claude) | Module 15: the weekly quiz with any number of questions, corrections and past quizzes (staging). Owner approval needed |
 | 1.70 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: Zebron's bar on the booking page, **Go to Zebron**. Owner approval needed |
 | 1.71 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school is on staging, with a picture. Owner approval needed |
+| 1.72 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: the Name list of the Staff tab (staging only). Owner approval needed |
+| 1.74 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: snapshots, image of the school, Coming soon (this version not on staging yet). Owner approval needed |
+| 1.75 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: where **Assign** is, picture of the ticked steps. Owner approval needed |
+| 1.76 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
