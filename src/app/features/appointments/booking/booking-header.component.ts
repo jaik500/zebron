@@ -57,8 +57,9 @@ import { BookingBusiness } from './booking.service';
               <span class="flex-1">{{ 'Language' | t }}</span>
               <select class="h-10 rounded-md border border-slate-300 bg-white px-2 text-base text-slate-900" data-testid="booking-language-list"
                 [value]="i18n.language() === 'fr' ? 'fr' : 'en-US'" (change)="setLanguage($any($event.target).value); trigger.closeMenu()">
-                <option value="en-US" lang="en" [selected]="i18n.language() !== 'fr'">English</option>
-                <option value="fr" lang="fr" [selected]="i18n.language() === 'fr'">Français</option>
+                @for (language of languages; track language.code) {
+                  <option [value]="language.code" [attr.lang]="language.code" [selected]="(i18n.language() === 'fr') === (language.code === 'fr')">{{ language.name }}</option>
+                }
               </select>
             </label>
           </mat-menu>
@@ -72,6 +73,8 @@ export class BookingHeaderComponent {
   readonly subtitle = input('');
   readonly wide = input(false);
   protected readonly i18n = inject(I18nService);
+  /** Each language in its own words, so not translated. */
+  protected readonly languages = [{ code: 'en-US', name: 'English' }, { code: 'fr', name: 'Français' }];
   private readonly localization = inject(LocalizationService);
 
   protected setLanguage(code: string): void {
