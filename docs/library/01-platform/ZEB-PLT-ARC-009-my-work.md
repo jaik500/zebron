@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-009
 title: "My work: tasks, customer service, objectives and performance (plan)"
 application: Platform
 type: Architecture
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -252,9 +252,12 @@ The owner chose the order. For the other decisions phase 1 needs (2, 3, 4 and 7)
 
 **Tests:** `tests/unit/work-core.test.ts`, `tests/unit/work-model.test.ts`, `tests/integration/work.test.ts`.
 
+**Checked on staging, 31 December 2026** (Douala Supermarket, phone size, English and French): owner (tasks, a team, My profile), manager (Today, blocked, comment, doing, done, the next day of a daily task, notifications, the reminder of late tasks) and ordinary staff (only their own tasks; My team is refused with ZPLT-WRK-001). A team lead who is not a manager is covered by the server tests only.
+
 ## Revision history
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-27 | Zebron platform team (written with Claude) | First version, for the owner's decision |
 | 0.2 | 2026-12-27 | Zebron platform team (written with Claude) | The owner chose phase 1 first; section 13: phase 1 as built (staging only) |
+| 0.3 | 2026-12-31 | Zebron platform team (written with Claude) | Section 13: checks on staging |
