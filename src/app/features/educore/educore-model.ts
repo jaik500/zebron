@@ -47,6 +47,8 @@ export interface School { id: string; name: string; town: string; language: stri
   teacherCount: number | null;
   /** Null: the school never arranged its home. */
   home: HomeLayout | null;
+  /** The file of the image the school uploaded, or ''. */
+  image: string;
   /** Copied from the page About our school. */
   about: { motto: TwoNames; photo: string };
 }

@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-006
 title: "Platform: Shared reviews and feedback (design)"
 application: Platform
 type: Architecture
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -19,8 +19,8 @@ language: en
 
 **The owner accepted the seven recommendations of section 14 on 23 December
 2026 ("yes build reviews"). Phase 1 (courses) is built, and
-phase 2 (Market sellers and services) on staging ("Yes, build it", 31 December
-2026); sections 17 and 18 say what differs from this design. The later phases wait for the owner.** The owner
+phase 2 (Market sellers and services) is released ("Yes, build it" and "Release
+both", 31 December 2026, ZEB-PLT-RN-162); sections 17 and 18 say what differs from this design. The later phases wait for the owner.** The owner
 asked on 23 December 2026 that reviews be "expanded and used to review
 products or sellers in market and services and elsewhere where we need to
 track feedback from customers like rondconnect applications or courses/
@@ -386,3 +386,4 @@ status and date; by owner and date; by status and date.
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft, for the owner's decisions |
 | 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Decisions accepted by the owner; rules size measured; §17 phase 1 as built |
 | 0.3 | 2026-12-31 | Zebron platform team (written with Claude) | Phase 2 (Market sellers and services) built, on staging; §18 |
+| 0.4 | 2026-12-31 | Zebron platform team (written with Claude) | Phase 2 released (ZEB-PLT-RN-162) |

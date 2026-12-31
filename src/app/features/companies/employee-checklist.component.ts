@@ -40,7 +40,7 @@ import { ChecklistItem } from './employees.service';
                 <div class="mt-1 rounded-lg bg-slate-50 p-2 dark:bg-slate-800" data-testid="assign-training-link">
                   @if (hasCourses()) {
                   <a [routerLink]="link" class="inline-flex min-h-9 items-center gap-1 font-semibold text-brand hover:underline"><mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">school</mat-icon>{{ 'Choose the courses' | t }}</a>
-                  <p class="m-0 text-xs text-slate-600 dark:text-slate-300">{{ 'Press Assign next to a course and tick {name}. This step then ticks itself.' | t: { name: employeeName() } }}</p>
+                  <p class="m-0 text-xs text-slate-600 dark:text-slate-300">{{ 'Press the three dots beside a published course, then Assign, and tick {name}. This step then ticks itself.' | t: { name: employeeName() } }}</p>
                   <p class="m-0 mt-1 text-xs text-slate-600 dark:text-slate-300">{{ '{name} is not in the list? Invite them first: Administration, then Invite member.' | t: { name: employeeName() } }}</p>
                   } @else {
                     <p class="m-0 text-xs text-slate-600 dark:text-slate-300">{{ 'Your organization does not use Zebron courses yet. An owner or administrator can request them: Contract & Billing, then Applications.' | t }}</p>
