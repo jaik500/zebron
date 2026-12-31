@@ -6,6 +6,8 @@ import { Location } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../../../../core/services/auth.service';
+import { RESET_SENT, requestPasswordReset } from '../../../../core/services/password-reset';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
@@ -166,6 +168,24 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
                 </button>
               </mat-form-field>
 
+              <!-- Forgotten password: sends the link to the address typed above. -->
+              <div class="!mt-0 text-right">
+                <button
+                  type="button"
+                  [disabled]="resetting() || loading()"
+                  (click)="forgotPassword()"
+                  class="min-h-10 rounded-md px-1 text-sm font-semibold text-brand hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 disabled:opacity-60"
+                >
+                  {{ (resetting() ? 'Sending...' : 'Forgot your password?') | t }}
+                </button>
+              </div>
+
+              @if (resetSentTo(); as address) {
+                <p role="status" class="break-words rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm leading-5 text-emerald-800">
+                  {{ resetSent | t: [address] }}
+                </p>
+              }
+
               <!-- Error -->
               @if (error()) {
                 <div
@@ -192,7 +212,7 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
                       />
                     </svg>
 
-                    <p>{{ error() }}</p>
+                    <p>{{ error()! | t }}</p>
                   </div>
                 </div>
               }
@@ -342,6 +362,7 @@ export class LoginComponent implements OnDestroy {
     }
   }
   private readonly toast = inject(HotToastService);
+  private readonly i18n = inject(I18nService);
 
   protected email = '';
   protected password = '';
@@ -349,6 +370,11 @@ export class LoginComponent implements OnDestroy {
   protected readonly loading = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly showPassword = signal(false);
+
+  protected readonly resetting = signal(false);
+  /** The address the link was asked for, shown in the confirmation. */
+  protected readonly resetSentTo = signal<string | null>(null);
+  protected readonly resetSent = RESET_SENT;
 
   private readonly adminPrompt = viewChild.required<TemplateRef<unknown>>('adminPrompt');
 
@@ -372,6 +398,7 @@ export class LoginComponent implements OnDestroy {
 
     this.loading.set(true);
     this.error.set(null);
+    this.resetSentTo.set(null);
 
     try {
       // Authenticate with Firebase and load the Firestore user profile.
@@ -406,6 +433,20 @@ export class LoginComponent implements OnDestroy {
     } finally {
       this.loading.set(false);
     }
+  }
+
+  /** Emails a link to choose a new password to the address typed in the form. */
+  protected async forgotPassword(): Promise<void> {
+    if (this.resetting()) return;
+    this.resetting.set(true);
+    this.error.set(null);
+    this.resetSentTo.set(null);
+
+    const address = this.email.trim();
+    const answer = await requestPasswordReset(address, this.i18n.language());
+    if (answer.sent) this.resetSentTo.set(address);
+    else this.error.set(answer.message);
+    this.resetting.set(false);
   }
 
   /** Route the administrator to the public resource directory. */
