@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-003
 title: "Zebron Games: question bank, riddles, Risk It or Keep It, and live games (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -25,10 +25,11 @@ language: en
 
 **Why.** People get a reason to come back, and Zebron becomes useful in the same room: a class, an office, a birthday.
 
-**Five steps, each released before the next begins.**
+**A first improvement, then five steps, each released before the next begins.**
 
 | Step | What people get | Prizes |
 | --- | --- | --- |
+| First: a more flexible quiz | The administrator chooses the number of questions and answers, so true or false works. Then several quizzes, some with a sponsor | As today: off |
 | 1. Question bank and riddles | Riddles in Zebron Kids; the Quiz of the Week is prepared from the bank, with riddles | None |
 | 2. Risk It or Keep It | A game to play alone: keep your points or risk them all | None |
 | 3. Live games for organizations and schools | A host, a big screen, answers on phones, a ranking | The organizer's own, handed over by them |
@@ -52,7 +53,7 @@ language: en
 
 | Zebron today | Used for |
 | --- | --- |
-| Quiz of the Week: five questions typed for each quiz, badges, prizes off | Step 1: choose from the bank instead of typing |
+| Quiz of the Week: always five questions with four answers, typed for each quiz, one quiz at a time; badges; prizes off | Step 1: choose from the bank instead of typing |
 | Zebron Kids: five games, with no account and no contact with the server while playing | Step 1: a sixth game, Riddles |
 | Test Center: question banks for exams | Stays separate: exam questions must not appear in games |
 | Rewards and prize points | Not used before step 5 |
@@ -114,6 +115,81 @@ A riddle built on a play on words often cannot be translated. The bank therefore
 **How it keeps the promise to parents.** The riddles are published as a file that is part of the site, not read from a database. Zebron still learns nothing about the child, and the game works offline. A new batch of riddles goes out with a release.
 
 **In the Quiz of the Week:** the administrator chooses five questions from the bank, by subject and difficulty, or types them as today. At least one can be a riddle. A separate Riddle of the Week is not needed: it would divide the same small audience.
+
+### 4.1 A more flexible quiz (before step 1)
+
+Today the numbers 5 and 4 are fixed in the program, and nobody can change them. The owner asked on 31 December 2026 that the administrator decides.
+
+| Setting of each quiz | Choice | Starts at |
+| --- | --- | --- |
+| Number of questions | 3 to 20 | 5 |
+| Answers for each question | 2 to 6, different for each question if wanted. **True or false** fills in both answers in the two languages | 4 |
+| Right answers needed for the badge | From half to all | All |
+
+- The numbers are fixed once the quiz is scheduled, so that everyone plays the same quiz.
+- Every text that says "five" today shows the real number: the quiz page, the announcement, the results, Admin and the articles.
+- Finished quizzes keep their five questions and their results.
+- True and false always appear in that order. Other answers stay shuffled.
+
+**One safeguard when prizes are on.** True or false is easy to guess. The chance that someone who guesses everything has all the answers right:
+
+| Quiz | Chance by guessing |
+| --- | --- |
+| 5 questions with 4 answers | 1 in 1,024 |
+| 5 true or false | 1 in 32 |
+| 10 true or false | 1 in 1,024 |
+
+With prizes on, Admin therefore refuses a quiz that is easier to guess than 1 in 1,000, says why, and asks for more questions or more answers. Prizes also always need all the answers right. Without prizes there is no such limit.
+
+### 4.2 Several quizzes, and quizzes with a sponsor
+
+Today only one quiz can run at a time, and the **Quiz** button in RondConnect opens it directly.
+
+**For members,** the button opens a **Quizzes** page:
+
+~~~text
++--------------------------------+
+|  Quizzes                       |
+|                                |
+|  OPEN NOW                      |
+|  Quiz of the Week              |
+|  5 questions, closes in 6 h    |
+|  [ Play ]                      |
+|                                |
+|  Healthy teeth                 |
+|  Sponsored by (name)           |
+|  8 questions, closes Friday    |
+|  [ Play ]                      |
+|                                |
+|  COMING SOON                   |
+|  FINISHED: my results          |
++--------------------------------+
+~~~
+
+- Quiz of the Week is always first. A quiz already played says **Done**.
+- Each quiz has its own address, so that an announcement or a sponsor's poster opens the right one.
+- The streak counts the Quiz of the Week only. The other quizzes give their own badge.
+
+**For administrators,** Admin → Quizzes is one list with filters (draft, planned, open, finished; with or without a sponsor). Each quiz has its own title, dates, questions, number of answers, prizes and page of results. **Copy** starts a new quiz with the settings of an old one, without its questions.
+
+| Rule | Why |
+| --- | --- |
+| Two Quizzes of the Week never overlap; other quizzes may | The streak stays clear |
+| At most three quizzes open at once, a setting | A long list is not read, and each quiz gets fewer players |
+| One announcement for each quiz, no reminders | People switch off notifications when there are too many |
+| Prizes are a switch and a fixed budget **for each quiz**, and off at the start | A sponsor's money pays for that sponsor's quiz only |
+
+**A quiz with a sponsor**
+
+1. The sponsor signs the agreement and pays, or hands over the prizes, **before** the quiz is planned. Admin asks for the reference of the agreement and refuses to plan without it.
+2. **"Sponsored by …"** with the logo shows in the list, on the quiz and on the results. A link to the sponsor's site is marked as such.
+3. The sponsor may propose a **subject**. Zebron writes and checks the questions. No question advertises a product.
+4. The sponsor receives **totals only**: how many opened, played and finished, and how many had all the answers right. Never names, numbers or a list of players.
+5. The kinds of sponsor refused are those of ZEB-PLT-STR-002, section 10: alcohol, tobacco, betting, loans, political parties and others.
+
+A sponsor cannot create a quiz alone. An organization that wants its own quiz for its members will use the live games of step 3.
+
+**When:** 4.1 is useful at once. We build 4.2 when a second quiz or a first sponsor is certain; until then the page would show a list of one.
 
 ## 5. Step 2: Risk It or Keep It
 
@@ -210,6 +286,7 @@ In step 2 we also look at how often people keep and how often they risk, for eac
 
 | Collection | Holds | Browser access |
 | --- | --- | --- |
+| Quiz documents (existing) | Gain the number of questions and answers, a kind (weekly or other), a title and a sponsor. Their identifier stops being the week, because two quizzes can fall in one week | As today |
 | `gameQuestions/{id}` | The bank | Platform administrators read; written by a function |
 | `gameCollections/{id}` | A ready set, or an organization's own | The organizer reads their own, with answers |
 | `ladderGames/{id}` | One Risk It game: round, points, question shown, time | None: the function returns what the player may see |
@@ -246,6 +323,8 @@ Each phase is tested on staging in English and French on a phone, documented wit
 | Phase | What is done | Finished when |
 | --- | --- | --- |
 | **0. Prepare** | Decisions 1 to 6; a teacher's price for each checked question; 10 riddles tried with a few children | You have the price and have seen the riddles |
+| **A flexible quiz** | Section 4.1: number of questions and answers, true or false, badge, the safeguard, every text that says "five" | A quiz of 8 questions, some of them true or false, was played to the end on staging, and an old quiz still shows its results |
+| **Several quizzes** (when needed) | Section 4.2: the Quizzes page, Admin → Quizzes, sponsors | Two quizzes, one of them with an invented sponsor, ran at the same time on staging without mixing answers, badges or prizes |
 | **1. Bank and riddles** | Admin → Question bank (write, check, withdraw, import from a spreadsheet); Riddles in Zebron Kids; choosing from the bank in the Quiz of the Week | 60 riddles are live and one quiz was prepared from the bank |
 | **2. Risk It or Keep It** | The game, the weekly ranking, reports, the numbers of section 8 | Four weeks played and a report written |
 | **3. Live games, organizations** | The trial with phones without an account; create, host, play, results; six collections | A real class or office played on staging, then on zebron.org |
@@ -268,6 +347,9 @@ Each phase is tested on staging in English and French on a phone, documented wit
 | 8 | The name: Risk It or Keep It; in French "Tu gardes ou tu risques ?" | Yes. Check first that nobody uses it for a game |
 | 9 | May people play a live game without an account? | Yes, with a nickname only. Otherwise birthdays and classes will not work |
 | 10 | Is it free for organizations? | Yes, until at least five use it regularly. Then decide the package |
+| 11 | The flexible quiz (section 4.1) now, before the rest? | Yes. It is small, and no quiz is planned yet, so nothing is disturbed |
+| 12 | When do we build several quizzes and sponsors (section 4.2)? | When a second quiz or a first sponsor is certain |
+| 13 | Do we agree on the sponsor rules: paid before, questions by Zebron, totals only, always marked? | Yes |
 
 ## 13. Related documents
 
@@ -281,3 +363,4 @@ Each phase is tested on staging in English and French on a phone, documented wit
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-31 | Zebron platform team (written with Claude) | First draft, from the owner's ideas of 31 December 2026 |
+| 0.2 | 2026-12-31 | Zebron platform team (written with Claude) | The owner's remarks: the number of questions and answers is a setting (section 4.1); several quizzes and sponsors (section 4.2). Decisions 11 to 13 added |
