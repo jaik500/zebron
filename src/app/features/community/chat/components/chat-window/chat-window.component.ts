@@ -240,6 +240,8 @@ import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
                 <span class="block truncate text-sm font-semibold text-slate-900">{{ item.title }}</span>
                 @if (itemPrice(item); as price) {
                   <span class="block text-xs text-brand">{{ price }}@if (item.kind === 'market' && itemState() === 'sold') { · <span class="font-semibold text-emerald-800">{{ 'Sold' | t }}</span> }</span>
+                } @else if (item.kind === 'market' && itemState() === 'sold') {
+                  <span class="block text-xs font-semibold text-emerald-800">{{ 'Sold' | t }}</span>
                 }
               </span>
             </a>
