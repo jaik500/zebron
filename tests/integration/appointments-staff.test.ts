@@ -8,7 +8,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { Timestamp, getFirestore } from '../../functions/node_modules/firebase-admin/lib/firestore';
-import { listAppointments, updateAppointmentStatus } from '../../functions/src/appointments/appointments';
+import { getAppointmentSetup, listAppointments, updateAppointmentStatus } from '../../functions/src/appointments/appointments';
+import { staffPeople } from '../../functions/src/appointments/staff-people';
 import { remindStaff } from '../../functions/src/appointments/staff-reminders';
 import { workAction } from '../../functions/src/work';
 
@@ -95,6 +96,26 @@ describe('who sees which appointment', () => {
     expect((await lines('nolink')).lines).toEqual([]);
     await org().collection('applications').doc('appointments').set({ status: 'suspended' });
     expect((await lines('awa')).lines).toEqual([]);
+  });
+});
+
+describe('the people to choose from in the Staff tab', () => {
+  const emails = async (uids: string[]) => new Map(uids.filter((uid) => uid !== 'nolink').map((uid) => [uid, emailOf(uid)]));
+
+  it('the active staff of this organization, with the email they sign in with', async () => {
+    await db().doc('users/awa').set({ displayName: 'Awa Ngo', email: 'old@example.com' });
+    await db().doc('users/ben').set({ firstName: 'Ben', lastName: 'Etoa' });
+    await db().doc('users/mgr').set({ displayName: 'Marie' });
+    expect(await staffPeople(ORG, emails)).toEqual([
+      { name: 'Awa Ngo', email: emailOf('awa') }, { name: 'Ben Etoa', email: emailOf('ben') }, { name: 'Marie', email: emailOf('mgr') },
+    ]);
+    await setRole('ben', 'org_staff', ORG, false);
+    expect((await staffPeople(ORG, emails)).map((person) => person.name)).toEqual(['Awa Ngo', 'Marie']);
+  });
+
+  it('staff, members and other organizations are refused', async () => {
+    for (const uid of ['awa', 'member', 'boss']) expect(await codeOf(run(getAppointmentSetup, uid, { organizationId: ORG, people: true }))).toBe('permission-denied');
+    expect(await codeOf(run(getAppointmentSetup, null, { organizationId: ORG, people: true }))).toBe('unauthenticated');
   });
 });
 
