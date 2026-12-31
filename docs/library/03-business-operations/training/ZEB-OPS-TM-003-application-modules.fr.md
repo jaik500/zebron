@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.77
+version: 1.78
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -271,8 +271,7 @@ un employé ne voit rien.
    main.
 2. **Intégration** : cocher une étape ; le modèle sous **Liste d’intégration** ;
    **Assigner une formation ? → Oui → Choisir les cours**, puis comment
-   **Formation attribuée** se coche toute seule (staging seulement jusqu’à la mise
-   en ligne).
+   **Formation attribuée** se coche toute seule.
    **Assigner** se trouve dans le menu à trois points d’un cours publié ; un
    brouillon ne l’a pas.
 
@@ -1982,3 +1981,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.75 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : où se trouve **Assigner**, image des étapes cochées. Approbation du propriétaire nécessaire |
 | 1.76 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.77 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approbation du propriétaire nécessaire |
+| 1.78 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes d’intégration sont en ligne (ZEB-PLT-RN-163). Approbation du propriétaire nécessaire |

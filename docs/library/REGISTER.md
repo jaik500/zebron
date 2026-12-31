@@ -214,6 +214,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-159 | 2026-12-31: Forgot your password? on the sign-in page | `f505c344` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-159-2026-12-31.md` |
 | ZEB-PLT-RN-161 | 2026-12-31: report a problem from the till | `cf80f72b` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-161-2026-12-31.md` |
 | ZEB-PLT-RN-162 | 2026-12-31: reviews of sellers and services; a flexible Quiz of the Week | `00e83e28` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-162-2026-12-31.md` |
+| ZEB-PLT-RN-163 | 2026-12-31: onboarding steps tick themselves, Assign training? | `7f4fa29f` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-163-2026-12-31.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
@@ -280,7 +281,7 @@ For Zebron employees. Start with the training plan (TM-002).
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-OPS-TM-001 | Zebron staff training: Feature map | 1.52 | Approved (1.49 to 1.52 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-001-feature-map.md`, `.fr.md` |
 | ZEB-OPS-TM-002 | Zebron staff training: Training plan by role | 1.2 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-002-training-plan.md`, `.fr.md` |
-| ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.77 | Approved (1.69 to 1.77 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
+| ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.78 | Approved (1.69 to 1.78 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
 | ZEB-OPS-TM-004 | Zebron staff training: Trainer guide and sign-off checklist | 1.0 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-004-trainer-guide.md`, `.fr.md` |
 | ZEB-OPS-TM-005 | Zebron staff training: Technical support track | 1.40 | Approved (1.35 to 1.40 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-005-technical-support-track.md`, `.fr.md` |
 | ZEB-OPS-TM-006 | Zebron staff training: Configure the platform from start to finish | 0.5 | Draft (awaiting owner approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-006-configure-the-platform.md`, `.fr.md` |
