@@ -1124,6 +1124,8 @@ step. The number of questions, corrections and past quizzes are on staging only.
 
 The quiz is complete when its page says **Finished**.
 
+![A scheduled quiz nobody has played: the Edit questions button](/images/guide/quiz/admin-edit.en.png)
+
 **Exercise (staging)**
 
 1. Prepare a quiz of four questions: use **Add a choice** once and **True or false**

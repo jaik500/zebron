@@ -540,6 +540,12 @@ closes, marks and finishes each quiz by itself, within about 10 minutes.
 6. **Use again**, on a finished or cancelled quiz, makes a new draft with the
    same questions. The old quiz, its results and its badges do not change.
 
+![A true or false question in a draft, with the mark of a question used before](/images/guide/quiz/admin-question.en.png)
+
+![Take from past quizzes: the date, how many had it right, and the Take button](/images/guide/quiz/admin-past-questions.en.png)
+
+![A scheduled quiz nobody has played: the Edit questions button](/images/guide/quiz/admin-edit.en.png)
+
 ![The page of one quiz: how many took part, the tabs and the winners](/images/guide/quiz/admin-quiz.en.png)
 
 - Until the quiz closes, only the people who prepare it (two at most) see the

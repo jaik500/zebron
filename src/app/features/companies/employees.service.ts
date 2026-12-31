@@ -139,7 +139,7 @@ export class EmployeesService {
     return httpsCallable<Record<string, unknown>, T>(firebaseFunctions, 'employeeAction')(data).then((result) => result.data);
   }
 
-  list(organizationId: string): Promise<{ employees: Employee[]; canSeePay: boolean; canEnd: boolean }> {
+  list(organizationId: string): Promise<{ employees: Employee[]; canSeePay: boolean; canEnd: boolean; hasCourses?: boolean }> {
     return this.call({ action: 'list', organizationId });
   }
 
