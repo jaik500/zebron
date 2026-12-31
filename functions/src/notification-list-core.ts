@@ -13,6 +13,9 @@ export interface ListedMessage {
   tag?: string;
   listAs?: ListedKind;
   listId?: string;
+  /** An appointment near: its start (milliseconds) and time zone, for the small notice on the screen. */
+  startsAt?: number;
+  timeZone?: string;
 }
 
 const short = (value: unknown, max: number): string => (typeof value === "string" ? value.trim().slice(0, max) : "");
@@ -21,7 +24,7 @@ const short = (value: unknown, max: number): string => (typeof value === "string
  * The line to keep, or null when this category has its own list (learning, community,
  * chat). The same id again (a new reply on a ticket) replaces the line and makes it new.
  */
-export function listedUpdate(message: ListedMessage): { id: string; fields: { kind: ListedKind; title: string; body: string; link: string } } | null {
+export function listedUpdate(message: ListedMessage): { id: string; fields: { kind: ListedKind; title: string; body: string; link: string; startsAt?: number; timeZone?: string } } | null {
   const kind = message.listAs ?? (LISTED.includes(message.category) ? (message.category as ListedKind) : null);
   const key = message.listId ?? message.tag;
   if (!kind || !key) return null;
@@ -32,6 +35,7 @@ export function listedUpdate(message: ListedMessage): { id: string; fields: { ki
       title: short(message.title, 200) || "Zebron",
       body: short(message.body, 300),
       link: /^\/(?![/\\])/.test(message.url) ? short(message.url, 300) : "/notifications",
+      ...(message.startsAt ? { startsAt: message.startsAt, timeZone: short(message.timeZone, 60) } : {}),
     },
   };
 }

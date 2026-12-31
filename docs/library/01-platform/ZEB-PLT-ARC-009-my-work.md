@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-009
 title: "My work: tasks, customer service, objectives and performance (plan)"
 application: Platform
 type: Architecture
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -245,6 +245,7 @@ The owner chose the order. For the other decisions phase 1 needs (2, 3, 4 and 7)
 | Who says how far a task is | Only the person who has it. Others can change, move or cancel it |
 | Files on a task | **Not built.** Later, if people ask |
 | Support requests | Requests assigned to a person show in Today. Answering them as staff comes with phase 2 |
+| Appointments | The person's own confirmed appointments that have not ended, today and the next 7 days (staging since 31 December 2026) |
 | Training group assignments | Not in Today yet: only courses and lessons |
 | Late tasks | One notification at 7:00, only on the first morning after the day has passed |
 | Audit log | Tasks given to others, moved and cancelled, and every change of a team. Not: progress and comments |
@@ -262,3 +263,4 @@ The owner chose the order. For the other decisions phase 1 needs (2, 3, 4 and 7)
 | 0.2 | 2026-12-27 | Zebron platform team (written with Claude) | The owner chose phase 1 first; section 13: phase 1 as built (staging only) |
 | 0.3 | 2026-12-31 | Zebron platform team (written with Claude) | Section 13: checks on staging |
 | 0.4 | 2026-12-31 | Zebron platform team (written with Claude) | Phase 1 released on zebron.org (ZEB-PLT-RN-156) |
+| 0.5 | 2026-12-31 | Zebron platform team (written with Claude) | Section 13: appointments are a source of Today (staging only) |

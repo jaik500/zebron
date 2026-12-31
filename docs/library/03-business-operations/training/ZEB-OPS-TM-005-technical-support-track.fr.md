@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.29
+version: 1.30
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -413,6 +413,8 @@ transmettez le contact au propriétaire de Zebron.
 | Je ne vois pas la carte **Mon travail** | Il faut le rôle Personnel ou un rôle supérieur dans cette organisation |
 | Un collègue n’est pas dans la liste quand je donne une tâche | La personne est membre, pas personnel. Un gestionnaire lui donne le rôle Personnel, si elle y travaille |
 | Mon travail affiche « Lecture impossible pour le moment » | Une application n’a pas répondu ; le reste est complet. Si cela dure, transmettez avec le nom affiché |
+| Personnel : je ne vois aucun rendez-vous (« Votre courriel de connexion n’est associé à aucune personne de l’équipe ») | Un gestionnaire ajoute le courriel avec lequel la personne se connecte : engrenage de **Rendez-vous** → **Personnel** |
+| Personnel : pas de rappel avant mon rendez-vous | Il vient 15 à 20 minutes avant, seulement pour un rendez-vous **confirmé**, à la personne réservée, et plus après **Arrivé**. Vérifiez le courriel dans **Personnel** et que la personne a toujours le rôle Personnel. Sur le téléphone : notifications activées, **Réservations** activé |
 | Il n’y a pas de bouton **Publier** | Le trimestre est ouvert, ou rien n’a changé depuis la dernière version |
 | Supprimer un élève | Impossible à l’écran. **Marquer comme parti**, raison **Ajouté par erreur** |
 | Un enseignant voit une autre classe | Transmettez en urgence (sécurité), avec l’école et la classe, sans noms d’élèves |
@@ -965,3 +967,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.27 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.19 à 1.27 (« approve the updated manual and staff training ») |
 | 1.28 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié. Approbation du propriétaire nécessaire |
 | 1.29 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : corrigé, il n’y a pas de connexion avec Google ; le nouvel article sur les comptes. Approbation du propriétaire nécessaire |
+| 1.30 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les rendez-vous du personnel et le rappel (staging seulement). Approbation du propriétaire nécessaire |

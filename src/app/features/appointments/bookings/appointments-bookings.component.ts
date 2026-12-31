@@ -3,13 +3,20 @@ import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { skip } from 'rxjs';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { bookingErrorMessage } from '../booking/booking.service';
 import { dateInZone, longDate, timeOf } from '../booking/booking-time';
 import { AppointmentSetupService, BookingAction, BookingsList, StaffBooking, WhatsAppKind } from '../setup/appointment-setup.service';
+
+/** The staff filter's value for the signed-in person's own appointments. */
+const MINE = 'mine';
+/** Under Today: this many of the coming ones. */
+const NEXT_SHOWN = 5;
 
 type View = 'requests' | 'today' | 'upcoming' | 'past' | 'cancelled';
 
@@ -92,6 +99,7 @@ type View = 'requests' | 'today' | 'upcoming' | 'past' | 'cancelled';
             @if (list.staff.length > 1) {
               <select class="max-w-[10rem] rounded-lg border border-slate-300 bg-white px-1.5 py-1 text-xs sm:text-sm" [ngModel]="staffFilter()" (ngModelChange)="staffFilter.set($event)" [attr.aria-label]="'Staff' | t">
                 <option value="">{{ 'Everyone' | t }}</option>
+                @if (list.myStaffIds.length) { <option value="mine">{{ 'My appointments' | t }}</option> }
                 @for (member of list.staff; track member.id) {
                   <option [value]="member.id">{{ member.name }}</option>
                 }
@@ -111,8 +119,18 @@ type View = 'requests' | 'today' | 'upcoming' | 'past' | 'cancelled';
             <p class="mb-3 rounded-lg p-3 text-sm" [class]="messageIsError() ? 'bg-red-50 text-red-800' : 'bg-teal-50 text-teal-900'" role="status">{{ message() }}</p>
           }
 
-          <!-- Bookings by day -->
+          @if (view() === 'today' && days().length && days()[0].next) {
+            <p class="m-0 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-4 text-center text-sm text-slate-500">{{ 'No bookings today.' | t }}</p>
+          }
+
+          <!-- Bookings by day; under Today, the next ones -->
           @for (day of days(); track day.date) {
+            @if (day.next) {
+              <div class="mb-1 mt-6 flex items-center justify-between gap-2">
+                <p class="m-0 text-sm font-bold text-navy">{{ 'Coming next' | t }}</p>
+                <button type="button" class="min-h-9 text-sm font-semibold text-teal-700 hover:underline" (click)="view.set('upcoming')">{{ 'All upcoming' | t }}</button>
+              </div>
+            }
             <h2 class="mb-1 mt-4 text-xs font-semibold uppercase tracking-wide text-slate-500 first:mt-0">{{ day.label | t }}</h2>
             <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
               @for (item of day.items; track item.appointmentId) {
@@ -122,8 +140,7 @@ type View = 'requests' | 'today' | 'upcoming' | 'past' | 'cancelled';
                     <span class="min-w-0 flex-1">
                       <span class="block truncate text-sm font-medium text-slate-900">{{ item.customer.name }}</span>
                       <span class="block truncate text-xs text-slate-500">
-                        {{ item.serviceName }}@if (item.staffName) { · {{ item.staffName }} }
-                        @if (item.location !== 'in_person') { · {{ (item.location === 'video' ? 'Online' : 'By phone') | t }} }
+                        {{ item.serviceName }}@if (item.staffName && list.canManageAll) { · {{ item.staffName }} } · {{ placeLabel[item.location] | t }}
                       </span>
                     </span>
                     @if (item.arrivedAt && item.status === 'confirmed') {
@@ -137,6 +154,7 @@ type View = 'requests' | 'today' | 'upcoming' | 'past' | 'cancelled';
                     <div class="border-t border-slate-100 bg-slate-50/60 px-3 py-3 text-sm">
                       <dl class="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
                         <div><dt class="text-xs text-slate-500">{{ 'When' | t }}</dt><dd>{{ dayLabel(item.start) }} · {{ time(item.start) }}–{{ time(item.end) }}</dd></div>
+                        <div><dt class="text-xs text-slate-500">{{ 'Where' | t }}</dt><dd>{{ placeLabel[item.location] | t }}@if (item.location === 'in_person' && list.address) { · <span translate="no">{{ list.address }}</span> }</dd></div>
                         @if (item.customer.email) {
                           <div><dt class="text-xs text-slate-500">{{ 'Email' | t }}</dt><dd><a class="break-all text-teal-700 hover:underline" [href]="'mailto:' + item.customer.email">{{ item.customer.email }}</a></dd></div>
                         }
@@ -221,7 +239,9 @@ type View = 'requests' | 'today' | 'upcoming' | 'past' | 'cancelled';
 export class AppointmentsBookingsComponent {
   private readonly setup = inject(AppointmentSetupService);
   private readonly i18n = inject(I18nService);
-  protected readonly organizationId = inject(ActivatedRoute).snapshot.paramMap.get('organizationId') ?? '';
+  private readonly route = inject(ActivatedRoute);
+  protected readonly organizationId = this.route.snapshot.paramMap.get('organizationId') ?? '';
+  protected readonly placeLabel: Record<StaffBooking['location'], string> = { in_person: 'At the business', phone: 'By phone', video: 'Online' };
 
   protected readonly data = signal<BookingsList | null>(null);
   protected readonly loading = signal(true);
@@ -245,7 +265,7 @@ export class AppointmentsBookingsComponent {
     const staffId = this.staffFilter();
     const serviceId = this.serviceFilter();
     return (this.data()?.appointments ?? []).filter((item) => {
-      if (staffId && item.staffId !== staffId) return false;
+      if (staffId && (staffId === MINE ? !this.data()?.myStaffIds.includes(item.staffId) : item.staffId !== staffId)) return false;
       if (serviceId && item.serviceId !== serviceId) return false;
       if (query && ![item.customer.name, item.customer.email, item.customer.phone].some((text) => text.toLowerCase().includes(query))) return false;
       return true;
@@ -280,15 +300,15 @@ export class AppointmentsBookingsComponent {
   protected readonly days = computed(() => {
     const view = this.view();
     const language = this.i18n.language();
-    const items = this.filtered().filter((item) => this.inView(item, view));
-    const newestFirst = view === 'past' || view === 'cancelled';
-    items.sort((a, b) => (newestFirst ? b.start - a.start : a.start - b.start));
-    const groups: { date: string; label: string; items: StaffBooking[] }[] = [];
-    for (const item of items) {
+    const inOrder = (wanted: View, direction = 1) => this.filtered().filter((item) => this.inView(item, wanted)).sort((a, b) => direction * (a.start - b.start));
+    const items = inOrder(view, view === 'past' || view === 'cancelled' ? -1 : 1);
+    const next = view === 'today' ? inOrder('upcoming').slice(0, NEXT_SHOWN) : [];
+    const groups: { date: string; label: string; items: StaffBooking[]; next: boolean }[] = [];
+    for (const item of [...items, ...next]) {
       const date = dateInZone(item.start, this.zone());
       let group = groups[groups.length - 1];
       if (!group || group.date !== date) {
-        group = { date, label: date === this.today() ? `${this.i18n.t('Today')} · ${longDate(date, language)}` : longDate(date, language), items: [] };
+        group = { date, label: date === this.today() ? `${this.i18n.t('Today')} · ${longDate(date, language)}` : longDate(date, language), items: [], next: item === next[0] };
         groups.push(group);
       }
       group.items.push(item);
@@ -308,6 +328,21 @@ export class AppointmentsBookingsComponent {
 
   constructor() {
     void this.load(true);
+    // From the bell or the small notice: ?open=<booking>, also while this page is open.
+    this.route.queryParamMap.pipe(skip(1), takeUntilDestroyed()).subscribe(() => void this.load().then(() => this.openAsked()));
+  }
+
+  /** Shows the booking the address asks for, in its view. */
+  private openAsked(): boolean {
+    const id = this.route.snapshot.queryParamMap.get('open');
+    const item = id ? this.data()?.appointments.find((entry) => entry.appointmentId === id) : undefined;
+    if (!item) return false;
+    this.staffFilter.set('');
+    this.serviceFilter.set('');
+    this.search.set('');
+    this.view.set((['requests', 'today', 'upcoming', 'past', 'cancelled'] as const).find((view) => this.inView(item, view)) ?? 'today');
+    this.open.set(item.appointmentId);
+    return true;
   }
 
   protected async load(first = false): Promise<void> {
@@ -318,7 +353,7 @@ export class AppointmentsBookingsComponent {
       const list = await this.setup.bookings(this.organizationId, now - 31 * 86400000, now + 366 * 86400000);
       this.data.set(list);
       // Requests waiting come first when there are any.
-      if (first && list.appointments.some((item) => item.status === 'pending')) this.view.set('requests');
+      if (first && !this.openAsked() && list.appointments.some((item) => item.status === 'pending')) this.view.set('requests');
     } catch (error) {
       this.error.set(bookingErrorMessage(error));
     } finally {

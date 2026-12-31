@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.61
+version: 1.62
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -728,6 +728,12 @@ compte.
 4. Le lien privé du client : **Annuler ou modifier**.
 5. Confirmations WhatsApp : Zebron écrit le message, le personnel appuie sur Envoyer.
 6. Admin → Online booking.
+7. **Staging seulement :** comme personnel, la page **Rendez-vous** : **Aujourd’hui**,
+   **Ensuite**, le lieu ; et le petit rappel 15 à 20 minutes avant.
+
+![La page Rendez-vous d’un membre du personnel : aujourd’hui, puis la suite](/images/guide/appointments/my-appointments.fr.png)
+
+![Le petit rappel en bas à gauche de l’écran](/images/guide/appointments/reminder.fr.png)
 
 **Exercice (staging)**
 
@@ -735,12 +741,18 @@ compte.
    personne.
 2. Réservez-le comme client. Confirmez-le comme personnel.
 3. Fermez le salon un jour et vérifiez qu’aucune heure n’est proposée.
+4. Dans les réglages, mettez **Préavis minimum** à 0 et réservez une heure dans environ
+   30 minutes avec la personne dont le courriel de connexion est dans la liste du
+   personnel. Restez connecté avec ce compte : le rappel vient 15 à 20 minutes avant.
+   Fermez-le avec **×** et retrouvez-le sous la cloche. Remettez ensuite l’ancien
+   préavis.
 
 **Contrôle**
 
 1. « Aucune heure n’est proposée. » Que vérifiez-vous ?
 2. Un client a perdu le lien d’annulation. Qui l’aide ?
 3. Un membre du personnel ne voit aucune réservation. Pourquoi ?
+4. Il voit ses réservations mais ne reçoit rien sur son téléphone. Pourquoi ?
 
 **Réponses**
 
@@ -749,6 +761,9 @@ compte.
 2. L’entreprise : elle peut annuler la réservation. Le client la contacte
    directement.
 3. L’e-mail de sa connexion Zebron manque dans les réglages → Personnel.
+4. Les notifications ne sont pas activées sur ce téléphone, ou **Réservations** est
+   désactivé dans les réglages des notifications. La cloche et le petit rappel
+   fonctionnent quand même.
 
 **En savoir plus :** article « Appointments: online booking for small businesses ».
 
@@ -1818,3 +1833,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.59 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 14 : les liens dans l’assistant d’aide sont sur zebron.org, avec une image. Approbation du propriétaire nécessaire |
 | 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : Mon travail est publié. Approbation du propriétaire nécessaire |
 | 1.61 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : créer un compte et se connecter, avec une image et le nouvel article. Approbation du propriétaire nécessaire |
+| 1.62 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : les rendez-vous de chacun et le rappel (staging seulement). Approbation du propriétaire nécessaire |

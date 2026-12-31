@@ -23,6 +23,7 @@ export const FR_WORK: Readonly<Record<string, string>> = {
   'Waits for your approval': 'Attend votre approbation',
   'Service to provide': 'Service à rendre',
   'Support request': 'Demande d’assistance',
+  'Appointment': 'Rendez-vous',
 
   // A task
   'What has to be done?': 'Que faut-il faire ?',
