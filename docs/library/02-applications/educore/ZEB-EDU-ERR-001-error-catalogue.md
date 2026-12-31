@@ -3,7 +3,7 @@ id: ZEB-EDU-ERR-001
 title: "Zebron EduCore: Error catalogue"
 application: Zebron EduCore
 type: Error catalogue
-version: 0.6
+version: 0.7
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -42,6 +42,7 @@ number.
 | ZEDU-SET-006 | A removed term has marks | Low |
 | ZEDU-SET-007 | The highest mark cannot change now | Low |
 | ZEDU-HOM-001 | Something is wrong on the page Arrange this page | Low |
+| ZEDU-HOM-002 | The image of the school could not be saved | Low |
 | ZEDU-PUP-001 | Something is wrong in the pupil form | Low |
 | ZEDU-PUP-002 | The number is used | Low |
 | ZEDU-PUP-003 | Already left | Low |
@@ -620,10 +621,10 @@ number.
 | Field | Value |
 | --- | --- |
 | Severity | Low |
-| Message shown | "Choose at least one block.", "Choose who sees each block.", "Write the text of the note.", "Choose at least one shortcut." or "A block is not known or is there twice. Reload the page." |
+| Message shown | "Choose at least one block.", "Choose who sees each block.", "Write the text of the note." or "A block is not known or is there twice. Reload the page." |
 | Where | Home → Arrange this page, **Save** |
 
-**Possible causes:** the page is empty; no role is ticked for a block; a note without text; shortcuts without a button; or the page stayed open while Zebron was updated.
+**Possible causes:** the page is empty; no role is ticked for a block; a note without text; or the page stayed open while Zebron was updated.
 
 **What the person can do:** Open the block named in the message, complete it, or take it off the page. For the last message, reload the page.
 
@@ -632,6 +633,22 @@ number.
 **Resolution:** None needed.
 
 **Must never happen:** A block shown to a role that may not see its content.
+
+## ZEDU-HOM-002: The image of the school could not be saved
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "The picture could not be saved. Use a JPEG, PNG or WebP picture of at most 1 MB." |
+| Where | Home → Arrange this page, **Image of the school** |
+
+**Possible causes:** the file is not a picture, or is of another kind. Zebron makes photos smaller before sending them, so the size is rarely the cause.
+
+**What the person can do:** Choose another picture. On an iPhone, take a new photo or save the picture as JPEG.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** None needed. The image before stays.
 
 ## Revision history
 
@@ -643,3 +660,4 @@ number.
 | 0.4 | 2026-12-27 | Zebron platform team (written with Claude) | ZEDU-ACC-005 (preview on zebron.org) |
 | 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | ZEDU-CRD-001 and 002 (report cards) |
 | 0.6 | 2026-12-31 | Zebron platform team (written with Claude) | ZEDU-HOM-001 (school home) |
+| 0.7 | 2026-12-31 | Zebron platform team (written with Claude) | ZEDU-HOM-002 (image of the school); ZEDU-HOM-001 without the shortcuts |

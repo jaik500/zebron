@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.46
+version: 1.47
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -193,10 +193,15 @@ Tasks people write down for themselves are private: you do not see them.
 With the application **Appointments**, customers book online. Managers and above
 see every booking; staff see only their own.
 
-1. Open the gear on the **Appointments** card → **Staff** and enter each person's
-   **Zebron sign-in email**. Without it they see no booking and get no reminder.
+1. Open the gear on the **Appointments** card → **Staff**. Click the field
+   **Name** and choose the person: the list shows everybody in your organization
+   with the Staff role or higher. Their sign-in email is filled in. Then **Save**.
+   For somebody without a Zebron account, type the name: a yellow note says that
+   they see no booking and get no reminder.
 2. On the **Appointments** page, choose a person in the list **Everyone** to see
    their bookings. If you take bookings yourself, choose **My appointments**.
+
+![The Name list in the tab Staff: choose a person of your organization](/images/guide/appointments/staff-list.en.png)
 
 ![The page Appointments of a staff member: today, then the coming ones](/images/guide/appointments/my-appointments.en.png)
 
@@ -849,3 +854,4 @@ reason on that page; contact Zebron.
 | 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §8: reports of a problem from a till (being tested); a manager can pass on their own request. Owner approval needed |
 | 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the booking page shows Zebron's bar to people signed in, **Go to Zebron** to customers, and **Visit our website**. Owner approval needed |
 | 1.46 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Assign training? tells an organization without Courses how to request it (staging only until released). Owner approval needed |
+| 1.47 | 2026-12-31 | Zebron platform team (written with Claude) | §5: choose staff for online booking in the Name list (staging only). Owner approval needed |

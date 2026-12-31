@@ -6,7 +6,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { EDUCORE_STYLES } from '../educore-ui';
 import { EducoreService } from '../educore.service';
 import { HomeGridComponent } from './home-grid.component';
-import { newTypes, startingWidgets, visibleWidgets } from './home-model';
+import { newTypes, savedWidgets, visibleWidgets } from './home-model';
 
 /** The first page of a school, arranged by the school itself (ZEB-EDU-ARC-002 section 5). */
 @Component({
@@ -31,7 +31,7 @@ import { newTypes, startingWidgets, visibleWidgets } from './home-model';
 })
 export class EducoreHomeComponent {
   protected readonly educore = inject(EducoreService);
-  protected readonly widgets = computed(() => this.educore.school()?.home?.widgets ?? startingWidgets());
+  protected readonly widgets = computed(() => savedWidgets(this.educore.school()?.home ?? null));
   protected readonly any = computed(() => visibleWidgets(this.widgets(), this.educore.roles()).length > 0);
   protected readonly fresh = computed(() => newTypes(this.educore.school()?.home ?? null).length);
 }

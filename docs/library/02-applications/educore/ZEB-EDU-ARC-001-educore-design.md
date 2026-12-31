@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-001
 title: "Zebron EduCore (design)"
 application: Zebron EduCore
 type: Architecture
-version: 0.12
+version: 0.13
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -456,14 +456,15 @@ Found and corrected: on a phone the paper made the whole page slide sideways; no
 
 ## 14. School home (ZEB-EDU-ARC-002, phase A)
 
-On staging since 31 December 2026, **not released to zebron.org**. The first page of a school, made of blocks
+On staging since 31 December 2026, **not released to zebron.org**. The second version of the page (snapshots, image, examples; 14.5) is in the code and **not on staging yet**. The first page of a school, made of blocks
 that the owner and the head choose, put in order, size, name and give to roles.
 
 ### 14.1 Data
 
 | Document | Content |
 | --- | --- |
-| the school: `home` | `widgets` (at most 12: `id`, `type`, `size`, `roles`, `lines`, `title`, and `text` of a note or `pages` of shortcuts) and `known`: the kinds of blocks that existed at that moment. Missing: the starting page Balanced |
+| the school: `home` | `widgets` (at most 20: `id`, `type`, `size`, `roles`, `lines`, `title`, and `text` for the blocks in `TEXT_LIMITS`) and `known`: the kinds of blocks that existed at that moment. Missing: the starting page Balanced |
+| the school: `image` | File name of the image the school uploaded, in Storage under `organizations/{org}/schools/`; empty: the drawing. Written by `saveImage` |
 | the school: `teacherCount`, `about` | Teachers, kept by `saveStaff` and `removeStaff`; motto and first photo of About our school, copied by `aboutPageAction` when that page changes. `saveHome` brings both up to date |
 | `…/summaries/results_{year}_{term}` | For each closed class: average, highest, lowest, ranked, passed, and the sum of the averages in hundredths |
 | `…/summaries/fees_{year}` | To receive, received, left, late, pupils, who still owe, pupils without a fee list, and when it was worked out |
@@ -479,7 +480,8 @@ that the owner and the head choose, put in order, size, name and give to roles.
 | Fees summary | Worked out when somebody looks, at most once an hour, from `pupils`, `classFees` and `pupilAccounts`. Same sums as **Who owes** (a test compares) | One read per pupil and account: 1,000 pupils are about 2,000 reads |
 | New blocks by Zebron | Never appear by themselves; the owner and head see **New blocks** | The page is the school's |
 | A block without data | The owner and head see what to do first; for the others it is not shown | No empty frames |
-| The photo | From 768 px wide only, one at most | Data on phones |
+| The image | The school's own (about 200 KB, made smaller on the device, kept by the browser because each file has a new name); else, from 768 px wide only, the first photo of About our school; else a drawing in the code, without any download | Data on phones |
+| Who opens the image | Every member of the organization (`storage.rules`); written only by the function | Teachers may be plain members |
 
 Each block reads only when it comes into view, and fails alone, with **Try again**.
 
@@ -505,7 +507,15 @@ The page opened in about 3.5 seconds in a visible browser. In a hidden browser p
 
 ### 14.4 Release order
 
-The rules of `summaries` (zebron-pos) and the functions go before the web app; otherwise the blocks Results and Fees show an error.
+`storage.rules`, the rules of `summaries` (zebron-pos) and the functions go before the web app; otherwise the blocks Results and Fees show an error.
+
+### 14.5 Second version: snapshots, after the owner's pictures
+
+- Each block is a snapshot with **View …** to the page behind it. The block Shortcuts is gone: `savedWidgets` drops it from pages saved before.
+- New: Today at school (`isSchoolDay`, `nextSchoolDay`: Monday to Friday inside a term, no public holidays), Next dates (`nextDates`: terms only), Parents and pupils, Announcements, Clubs and activities, School library.
+- What Zebron has not built has `soon` in `WIDGET_INFO`: the mark **Coming soon** and labelled examples. An example never looks like a fact: no date, no number, no name of a person.
+- **In the owner's pictures and not on the page:** attendance and programmes (Zebron holds neither; the page shows levels), and the menu entries Clubs, Discipline, Communication and Reports (nothing behind them yet).
+- Size `l` is 8 of 12 columns. The first page fills whole rows for the owner and the head (a test checks it).
 
 ## Revision history
 
@@ -523,3 +533,4 @@ The rules of `summaries` (zebron-pos) and the functions go before the web app; o
 | 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | Section 13: remarks, comments, publishing and printing report cards (step 4); checked on staging |
 | 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14: the school home, arranged by each school; pupils move to the address `pupils` (in the code, not on staging) |
 | 0.12 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14: the school home is on staging; what was checked as owner, head, bursar and teacher |
+| 0.13 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14.5: the page as snapshots, image of the school, labelled examples for what is not built (in the code, not on staging yet) |

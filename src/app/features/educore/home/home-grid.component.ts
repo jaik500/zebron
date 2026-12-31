@@ -5,7 +5,7 @@ import { HomeBlockComponent } from './home-block.component';
 import { HomeWidget, WidgetSize, visibleWidgets } from './home-model';
 
 /** On phones every block has the full width. */
-const SPAN: Record<WidgetSize, string> = { s: 'md:col-span-3 lg:col-span-4', m: 'md:col-span-6 lg:col-span-6', f: 'md:col-span-6 lg:col-span-12' };
+const SPAN: Record<WidgetSize, string> = { s: 'md:col-span-3 lg:col-span-4', m: 'md:col-span-6 lg:col-span-6', l: 'md:col-span-6 lg:col-span-8', f: 'md:col-span-6 lg:col-span-12' };
 
 /** The blocks of the school home for some roles, each read only when it comes into view. */
 @Component({

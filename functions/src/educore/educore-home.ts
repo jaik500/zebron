@@ -6,12 +6,17 @@
  * summaries/fees_{year} is worked out when somebody looks, once an hour at most.
  */
 import {DocumentReference, DocumentSnapshot, FieldValue, Timestamp, Transaction, getFirestore} from "firebase-admin/firestore";
-import {Data, FeeLine} from "./educore-core";
+import {getStorage} from "firebase-admin/storage";
+import {readPhoto} from "../inventory/inventory-core";
+import {Data, EducoreError, FeeLine} from "./educore-core";
 import {ClassSummary, aboutCopy, checkHome, classSummary, feesSummary} from "./educore-home-core";
 import {TermResults} from "./educore-results";
-import {Context, Home, audit, educoreHome, id, need, rolesOf, today} from "./educore-store";
+import {Context, Home, audit, educoreHome, id, need, newId, rolesOf, today} from "./educore-store";
 
 const HOUR = 3_600_000;
+const IMAGE_MAX_BYTES = 1024 * 1024;
+/** storage.rules: everyone in the organization opens it, nobody writes it. */
+const imagePath = (organizationId: string, file: string) => `organizations/${organizationId}/schools/${file}`;
 const now = () => FieldValue.serverTimestamp();
 const summaryRef = (school: DocumentReference, name: string) => school.collection("summaries").doc(name);
 
@@ -45,6 +50,26 @@ async function saveHome(context: Context, data: Data): Promise<Data> {
   await context.school.update({home, teacherCount: countTeachers(staff.docs), about: aboutCopy(about.data()), updatedAt: now()});
   await audit(context.home, context.caller, "updated", "home", context.school.id, String(context.schoolData.name), `School home arranged: ${home.widgets.length} blocks`);
   return {ok: true};
+}
+
+/** The image on the school's home. An empty `photo` takes it away. Each one has a new name, so browsers may keep it. */
+async function saveImage(context: Context, data: Data): Promise<Data> {
+  need(context, "settings");
+  const {organizationId} = context.home;
+  const picture = data.photo ? readPhoto(data.photo, IMAGE_MAX_BYTES) : null;
+  if (data.photo && !picture) throw new EducoreError("ZEDU-HOM-002", "The picture could not be saved. Use a JPEG, PNG or WebP picture of at most 1 MB.");
+  const bucket = getStorage().bucket();
+  const image = picture ? `${context.school.id}__${newId()}.${picture.contentType.split("/")[1]}` : "";
+  if (picture) {
+    await bucket.file(imagePath(organizationId, image)).save(picture.bytes, {
+      contentType: picture.contentType, resumable: false, metadata: {cacheControl: "private, max-age=31536000, immutable"},
+    });
+  }
+  const before = String(context.schoolData.image ?? "");
+  await context.school.update({image, updatedAt: now()});
+  if (before) await bucket.file(imagePath(organizationId, before)).delete({ignoreNotFound: true}).catch(() => undefined);
+  await audit(context.home, context.caller, "updated", "home", context.school.id, String(context.schoolData.name), image ? "Image of the school changed" : "Image of the school removed");
+  return {image};
 }
 
 async function closedClasses(school: DocumentReference, termId: string, transaction: Transaction): Promise<Record<string, ClassSummary>> {
@@ -101,4 +126,4 @@ async function sumFees(context: Context): Promise<Data> {
   return {ok: true};
 }
 
-export const HOME_ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> = {saveHome, sumResults, sumFees};
+export const HOME_ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> = {saveHome, saveImage, sumResults, sumFees};
