@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.46
+version: 1.47
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -108,7 +108,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Knowledge Center | Help articles of Zebron and the organization | Members read; staff write | Dashboard card | ✔ | 11 | UM-001 §12 |
 | Business Operations | Transactions, compliance, documents | Managers and above | Dashboard card | ✔ | 11 | Article "Business Operations" |
 | Appointments | Online booking for small businesses | Customers without an account; staff | /book/{address} | ✔ | 12 | Article "Appointments" |
-| My appointments and the reminder | A staff member's own appointments, today first; a small notice on the screen, the bell and the phone 15 to 20 minutes before; also in My work | Staff and above with their sign-in email on the staff list | Dashboard card Appointments | **S** | 12 | UM-003 §6, UM-001 §5 |
+| My appointments and the reminder | A staff member's own appointments, today first; a small notice on the screen, the bell and the phone 15 to 20 minutes before; also in My work | Staff and above with their sign-in email on the staff list | Dashboard card Appointments | ✔ | 12 | UM-003 §6, UM-001 §5 |
 | Zebron POS | Till for shops, sells offline | Staff and above | Its own website | ✔ see note | 13 | POS manual |
 | Zebron Assets & Inventory | Equipment, licences and services: who has what, QR tags, scanning, returns | Members see their equipment; staff and above the register | Dashboard card, once Zebron switches it on | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) |
 | Stock, transfers, counts by phone | One stock for shops and warehouses; a sale lowers it; count while selling | Staff see and count; managers change | **Assets and inventory → Stock**, **Counts** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §8 to §10 |
@@ -221,3 +221,4 @@ For organizations:
 | 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | **Forgot your password?** is on the sign-in page: no longer in the list of what is not available. Owner approval needed |
 | 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school (not on staging yet). Owner approval needed |
 | 1.46 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of Market sellers and services, on staging only. Owner approval needed |
+| 1.47 | 2026-12-31 | Zebron platform team (written with Claude) | My appointments and the reminder are on zebron.org. Owner approval needed |

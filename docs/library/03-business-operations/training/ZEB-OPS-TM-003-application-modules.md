@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.66
+version: 1.67
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -738,7 +738,7 @@ account.
 4. The customer's private **Cancel or change** link.
 5. WhatsApp confirmations: Zebron writes the message, staff press Send.
 6. Admin → Online booking.
-7. **Staging only:** as staff, the **Appointments** page: **Today**, **Coming
+7. As staff, the **Appointments** page: **Today**, **Coming
    next**, the place; and the small reminder 15 to 20 minutes before.
 
 ![The page Appointments of a staff member: today, then the coming ones](/images/guide/appointments/my-appointments.en.png)
@@ -1808,3 +1808,4 @@ switch to the class lists (whole process)".
 | 1.64 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school in EduCore (not on staging yet). Owner approval needed |
 | 1.65 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: reviews of sellers and services, on staging only. Owner approval needed |
 | 1.66 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Owner approval needed |
+| 1.67 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: My appointments and the reminder are on zebron.org. Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.66
+version: 1.67
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -786,7 +786,7 @@ compte.
 4. Le lien privé du client : **Annuler ou modifier**.
 5. Confirmations WhatsApp : Zebron écrit le message, le personnel appuie sur Envoyer.
 6. Admin → Online booking.
-7. **Staging seulement :** comme personnel, la page **Rendez-vous** : **Aujourd’hui**,
+7. Comme personnel, la page **Rendez-vous** : **Aujourd’hui**,
    **Ensuite**, le lieu ; et le petit rappel 15 à 20 minutes avant.
 
 ![La page Rendez-vous d’un membre du personnel : aujourd’hui, puis la suite](/images/guide/appointments/my-appointments.fr.png)
@@ -1924,3 +1924,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.64 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école dans EduCore (pas encore en staging). Approbation du propriétaire nécessaire |
 | 1.65 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : avis sur les vendeurs et les services, sur staging seulement. Approbation du propriétaire nécessaire |
 | 1.66 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes que Zebron coche, Assigner une formation ? (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.67 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : Mes rendez-vous et le rappel sont sur zebron.org. Approbation du propriétaire nécessaire |
