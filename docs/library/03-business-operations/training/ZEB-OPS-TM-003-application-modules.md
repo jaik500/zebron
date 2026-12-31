@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.77
+version: 1.80
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1747,6 +1747,8 @@ of the card; the newest counts. (b) The owner and the head. (c) No, the school h
 
 1. As head: **Home**. Name each block and where its numbers come from.
 2. **Arrange this page**: choose **Fees first**, look, then **Balanced** again.
+
+![Arrange this page: Image of the school with Choose a picture, three ready-made pages, then the blocks with arrows for the order and a cross to take one off](/images/guide/educore/home-arrange.en.png)
 3. Open **Pupils by level**: change the title and untick **Registrar**.
 4. **See the page as** → **Teacher**, then **Bursar**: other blocks. **Save**.
 5. As teacher: **Home** shows **My classes**, with **Enter marks**. No money, no averages.
@@ -1865,3 +1867,4 @@ switch to the class lists (whole process)".
 | 1.75 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: where **Assign** is, picture of the ticked steps. Owner approval needed |
 | 1.76 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.77 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Owner approval needed |
+| 1.80 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the new home of the school is on staging, with its picture. Owner approval needed |
