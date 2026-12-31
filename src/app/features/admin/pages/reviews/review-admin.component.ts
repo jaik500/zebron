@@ -32,7 +32,7 @@ type Filter = ReviewStatus | 'all';
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 min-h-8 py-1">
           <div>
             <h1 class="sr-only">Reviews</h1>
-            <p class="truncate text-[13px] font-medium text-white">Course reviews held or reported, private feedback, and reviews of Zebron for the home page.</p>
+            <p class="truncate text-[13px] font-medium text-white">Reviews of courses, sellers and services held or reported, private feedback, and reviews of Zebron for the home page.</p>
           </div>
           <div class="flex gap-2">
             <a mat-stroked-button class="!border-white/40 !text-white" routerLink="/" fragment="home-reviews-title">
@@ -178,7 +178,7 @@ export class ReviewAdminComponent {
   protected readonly noteLimit = REVIEW_LIMITS.note;
 
   protected readonly areas = [
-    { key: 'courses' as const, label: 'Courses' },
+    { key: 'courses' as const, label: 'Courses, sellers and services' },
     { key: 'home' as const, label: 'Home page' },
   ];
   protected readonly area = signal<'courses' | 'home'>('courses');

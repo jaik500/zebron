@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.59
+version: 1.60
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -352,8 +352,8 @@ test@example.com". See that only you see it. As administrator, press **Publish
 without contact details**, then reply. Check the course page and the
 notification, and delete the review.
 
-**Common mistakes:** hiding a review for its stars; promising reviews of Market
-sellers, services or applications (not built); replying for an organization.
+**Common mistakes:** hiding a review for its stars; promising reviews of
+applications or organizations (not built); replying for an organization.
 
 **Check**
 
@@ -550,6 +550,52 @@ calls in Messages", "RondConnect groups: create, join and invite".
 
 **Read more:** UM-003 §7; UM-002 §11. Articles: "Market: buy and sell items near
 you", "Services: find a freelancer or offer your services".
+
+### Reviews of sellers and services (staging only)
+
+**For:** support, trainers and platform administrators. **Goal:** explain who can
+review a seller or a service, and decide on a text that waits.
+
+**You need:** two staging accounts with different people's names, one with an item
+for sale; for step 5, a platform administrator account on staging.
+
+**Demonstrate**
+
+1. Market: the stars or **New seller** on an item, then the shop with **Reviews of
+   this seller**.
+2. As the buyer: **Is this still available?** Before the seller answers, **Write a
+   review** says why it is too early. After the answer it opens.
+3. As the seller: **Mark as sold**, then **Who bought it?** Show that only people
+   who wrote about the item are listed.
+4. As the buyer: **Review the seller** in the chat. The review says **Confirmed
+   purchase**. As the seller: **Reply** on the shop.
+5. **Admin → Reviews → Courses, sellers and services**: a held review, and a text
+   about a seller under 18 (**Publish the text**).
+
+**The whole process:** the buyer writes → the seller answers → the item is sold →
+the seller names the buyer → the buyer reviews → automatic checks → the seller is
+notified and replies. It is complete when the review shows on the shop.
+
+**Exercise (staging):** do the whole process once with an invented item, then
+delete the review, and the item under **My items**.
+
+**Common mistakes:** calling a review "verified" (Zebron does not see the payment);
+hiding a review for its stars; promising that a seller can remove one.
+
+**Check**
+
+1. "I bought from this seller by WhatsApp and I can't review them."
+2. "The seller chose the wrong person as the buyer."
+3. "My 2-star review disappeared."
+
+**Answers**
+
+1. Zebron only knows what goes through Messages. They can write about an item of
+   this seller from its page; after the answer they can review.
+2. It can be chosen once. If the item is put up for sale again and then marked as
+   sold, the question comes back.
+3. Look at Admin → Reviews: the reason is on the card, and the author sees it on the
+   shop. A low rating alone is never the reason.
 
 ---
 
@@ -1706,3 +1752,4 @@ switch to the class lists (whole process)".
 | 1.58 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: pictures of My work and My team |
 | 1.58 | 2026-12-31 | Zebron owner | Approved 1.29 to 1.58 ("approve the updated manual and staff training") |
 | 1.59 | 2026-12-31 | Zebron platform team (written with Claude) | Module 14: links in the help assistant are on zebron.org, with a picture. Owner approval needed |
+| 1.60 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: reviews of sellers and services, on staging only. Owner approval needed |

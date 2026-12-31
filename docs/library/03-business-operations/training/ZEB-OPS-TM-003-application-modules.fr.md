@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.59
+version: 1.60
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -376,7 +376,7 @@ sur **Publier sans les coordonnées**, puis répondez. Vérifiez la page du cour
 notification, et supprimez l’avis.
 
 **Erreurs fréquentes :** masquer un avis à cause de ses étoiles ; promettre des avis
-sur les vendeurs du Market, les services ou les applications (pas encore construits) ;
+sur les applications ou les organisations (pas encore construits) ;
 répondre à la place d’une organisation.
 
 **Contrôle**
@@ -582,6 +582,58 @@ groups: create, join and invite ».
 
 **En savoir plus :** UM-003 §7 ; UM-002 §11. Articles : « Market: buy and sell items
 near you », « Services: find a freelancer or offer your services ».
+
+### Avis sur les vendeurs et les services (staging seulement)
+
+**Pour :** l’assistance, les formateurs et les administrateurs de la plateforme.
+**Objectif :** expliquer qui peut donner un avis sur un vendeur ou un service, et
+décider d’un texte qui attend.
+
+**Il vous faut :** deux comptes staging au nom de personnes différentes, dont un avec
+un article en vente ; pour l’étape 5, un compte administrateur de la plateforme sur
+staging.
+
+**Démonstration**
+
+1. Marché : les étoiles ou **Nouveau vendeur** sur un article, puis la boutique avec
+   **Avis sur ce vendeur**.
+2. Comme acheteur : **Est-ce toujours disponible ?** Avant la réponse du vendeur,
+   **Donner votre avis** explique pourquoi c’est trop tôt. Après la réponse, le
+   formulaire s’ouvre.
+3. Comme vendeur : marquez l’article comme vendu, puis **Qui l’a acheté ?** Montrez
+   que seules les personnes qui ont écrit au sujet de l’article sont listées.
+4. Comme acheteur : **Donner un avis** dans la discussion. L’avis porte la mention
+   **Achat confirmé**. Comme vendeur : **Répondre** sur la boutique.
+5. **Admin → Reviews → Cours, vendeurs et services** : un avis retenu, et un texte
+   sur un vendeur de moins de 18 ans (**Publier le texte**).
+
+**Le processus complet :** l’acheteur écrit → le vendeur répond → l’article est vendu
+→ le vendeur indique l’acheteur → l’acheteur donne son avis → contrôles automatiques →
+le vendeur est prévenu et répond. Il est terminé quand l’avis s’affiche sur la
+boutique.
+
+**Exercice (staging) :** faites une fois tout le processus avec un article inventé,
+puis supprimez l’avis, et l’article sous **Mes articles**.
+
+**Erreurs fréquentes :** dire qu’un avis est « vérifié » (Zebron ne voit pas le
+paiement) ; masquer un avis à cause de ses étoiles ; promettre qu’un vendeur peut en
+retirer un.
+
+**Contrôle**
+
+1. « J’ai acheté à ce vendeur par WhatsApp et je ne peux pas donner mon avis. »
+2. « Le vendeur a choisi la mauvaise personne comme acheteur. »
+3. « Mon avis à 2 étoiles a disparu. »
+
+**Réponses**
+
+1. Zebron ne connaît que ce qui passe par Messages. La personne peut écrire au sujet
+   d’un article de ce vendeur depuis sa page ; après la réponse, elle peut donner son
+   avis.
+2. Le choix se fait une seule fois. Si l’article est remis en vente puis marqué comme
+   vendu, la question revient.
+3. Regardez Admin → Reviews : le motif est sur la fiche, et l’auteur le voit sur la
+   boutique. Une mauvaise note seule n’est jamais le motif.
 
 ---
 
@@ -1811,3 +1863,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.58 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : images de Mon travail et Mon équipe |
 | 1.58 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.29 à 1.58 (« approve the updated manual and staff training ») |
 | 1.59 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 14 : les liens dans l’assistant d’aide sont sur zebron.org, avec une image. Approbation du propriétaire nécessaire |
+| 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : avis sur les vendeurs et les services, sur staging seulement. Approbation du propriétaire nécessaire |

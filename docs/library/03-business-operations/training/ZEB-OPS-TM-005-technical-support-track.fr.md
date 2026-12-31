@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.27
+version: 1.28
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -154,6 +154,7 @@ qui tient le Centre de connaissances. La prochaine demande sera plus facile.
 | « Vous seul voyez cet avis pour l’instant » | Zebron le lit d’abord. Un administrateur de la plateforme décide dans Admin → Reviews → Cours |
 | « Retirez ce mauvais avis » | Jamais à cause des étoiles. L’équipe peut répondre ; insultes ou informations privées : **Signaler** |
 | ZPLT-REV-001 à 004 | Recharger et réessayer. Si cela se répète, transmettre avec le code |
+| « Vous pourrez donner votre avis sur ce vendeur après lui avoir écrit… » (staging) | La personne a écrit par WhatsApp ou téléphoné, a retiré l’article du message, ou n’a pas encore de réponse. Elle doit écrire depuis la page de l’article et attendre la réponse. Pour un service : **Contacter** sur sa page |
 
 **Emplois et recrutement**
 
@@ -963,3 +964,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.26 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur Mon travail (staging seulement). Approbation du propriétaire nécessaire |
 | 1.27 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.27 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.19 à 1.27 (« approve the updated manual and staff training ») |
+| 1.28 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Avis sur les vendeurs et les services : le message qui demande d’écrire d’abord. Approbation du propriétaire nécessaire |

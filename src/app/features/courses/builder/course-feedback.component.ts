@@ -39,7 +39,7 @@ type Tab = 'reviews' | 'low' | 'unanswered' | 'private';
       <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <h1 class="text-lg font-semibold text-slate-900">{{ 'Reviews and feedback' | t }}</h1>
         <p class="text-sm text-slate-500">
-          {{ 'What learners say about your own courses. Only your members see these reviews; private feedback is only on this page and carries no name.' | t }}
+          {{ 'What learners say about your own courses (only your members see it), and what buyers say about your shop on Market (public). Private feedback is only on this page and carries no name.' | t }}
         </p>
 
         <div class="mt-4 flex flex-wrap gap-2" role="group" [attr.aria-label]="'Show' | t">

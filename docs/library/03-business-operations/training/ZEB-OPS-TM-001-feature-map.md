@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.41
+version: 1.42
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -92,6 +92,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Market | Members sell goods; no payment on Zebron | Sellers 18+ | /market | ✔ | 10 | UM-003 §7 |
 | Adjust photo (Market) | Crop, zoom, turn or show the whole photo of an item, before or after publishing | Sellers 18+ | /market/sell, My items → Edit | ✔ | 10 | UM-003 §7 |
 | Services | Members offer services; no payment on Zebron | Sellers 15+ in Cameroon, 18+ elsewhere | /services | ✔ | 10 | UM-003 §7 |
+| Reviews of Market sellers and services | Stars and texts from buyers and clients; the seller says who bought an item; replies, reports | People who bought, or wrote and got an answer; sellers reply; Zebron moderates | Seller's shop, service page, Messages; /admin/reviews | **S** | 10 | UM-003 §7, UM-001 §12, UM-002 §10 |
 
 ## For organizations
 
@@ -215,3 +216,4 @@ For organizations:
 | 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | Adjust photo in Market is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |
 | 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.41 | 2026-12-31 | Zebron owner | Approved 1.22 to 1.41 ("approve the updated manual and staff training") |
+| 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of Market sellers and services, on staging only. Owner approval needed |

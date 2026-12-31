@@ -227,23 +227,28 @@ import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
         <!-- About this item: the Market item of the latest message sent from an item. -->
         @if (store.activeConversation()?.item; as item) {
           <div class="flex shrink-0 items-center gap-3 border-b border-brand/15 bg-white px-3 py-2 sm:px-4">
-            <a [routerLink]="['/market', item.id]" class="flex min-w-0 flex-1 items-center gap-3 no-underline">
+            <a [routerLink]="[itemPath(item), item.id]" class="flex min-w-0 flex-1 items-center gap-3 no-underline">
               @if (item.photoUrl) {
                 <img [src]="item.photoUrl" alt="" class="h-10 w-10 shrink-0 rounded-md object-cover" />
               } @else {
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-500">
-                  <mat-icon aria-hidden="true">storefront</mat-icon>
+                  <mat-icon aria-hidden="true">{{ item.kind === 'service' ? 'handyman' : 'storefront' }}</mat-icon>
                 </span>
               }
               <span class="min-w-0">
-                <span class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500">{{ 'About this item' | t }}</span>
+                <span class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500">{{ (item.kind === 'service' ? 'About this service' : 'About this item') | t }}</span>
                 <span class="block truncate text-sm font-semibold text-slate-900">{{ item.title }}</span>
                 @if (itemPrice(item); as price) {
-                  <span class="block text-xs text-brand">{{ price }}</span>
+                  <span class="block text-xs text-brand">{{ price }}@if (item.kind === 'market' && itemState() === 'sold') { · <span class="font-semibold text-emerald-800">{{ 'Sold' | t }}</span> }</span>
                 }
               </span>
             </a>
-            @if (itemState() === 'sold') {
+            @if (item.kind === 'service') {
+              <a mat-stroked-button [routerLink]="['/services', item.id]" class="!shrink-0 !rounded-full !text-xs">{{ 'View service' | t }}</a>
+            } @else if (itemState() === 'sold' && !isCurrentUser(item.sellerId)) {
+              <!-- The buyer's turn: the server checks that they dealt with the seller. -->
+              <a mat-stroked-button [routerLink]="sellerShop()" fragment="reviews-place" class="!shrink-0 !rounded-full !text-xs" data-testid="chat-review-seller">{{ 'Review the seller' | t }}</a>
+            } @else if (itemState() === 'sold') {
               <span class="flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800" data-testid="chat-item-sold">
                 <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">check_circle</mat-icon>
                 {{ 'Sold' | t }}
@@ -758,9 +763,9 @@ import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
                     <!-- The Market item the message is about. -->
                     @if (message.item && message.status !== 'deleted') {
                       <a
-                        [routerLink]="['/market', message.item.id]"
+                        [routerLink]="[itemPath(message.item), message.item.id]"
                         class="mb-1.5 flex max-w-[260px] items-center gap-2 rounded-lg bg-white/90 p-1.5 text-slate-900 no-underline ring-1 ring-black/10 hover:bg-white"
-                        [attr.aria-label]="'Market item: {0}' | t: [message.item.title]"
+                        [attr.aria-label]="(message.item.kind === 'service' ? 'Service: {0}' : 'Market item: {0}') | t: [message.item.title]"
                       >
                         @if (message.item.photoUrl) {
                           <img [src]="message.item.photoUrl" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-md object-cover" />
@@ -774,7 +779,7 @@ import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
                           @if (itemPrice(message.item); as price) {
                             <span class="block text-xs text-brand">{{ price }}</span>
                           }
-                          <span class="block text-[11px] text-slate-500">{{ 'Market · View item' | t }}</span>
+                          <span class="block text-[11px] text-slate-500">{{ (message.item.kind === 'service' ? 'Services · View service' : 'Market · View item') | t }}</span>
                         </span>
                       </a>
                     }
@@ -1849,7 +1854,17 @@ export class ChatWindowComponent
   /** The seller pressed Mark as sold in the "About this item" bar. */
   readonly markingSold = signal(false);
 
-  private readonly barItemId = computed(() => this.store.activeConversation()?.item?.id ?? '');
+  protected itemPath(item: ChatItemRef): string {
+    return item.kind === 'service' ? '/services' : '/market';
+  }
+
+  /** Where the seller of the sold item is reviewed. */
+  protected readonly sellerShop = signal<string[]>(['/market']);
+
+  private readonly barItemId = computed(() => {
+    const item = this.store.activeConversation()?.item;
+    return item?.kind === 'market' ? item.id : '';
+  });
   private readonly itemStates = signal<Partial<Record<string, 'open' | 'sold' | 'gone'>>>({});
 
   /**
@@ -1867,10 +1882,13 @@ export class ChatWindowComponent
   private async loadItemState(id: string): Promise<void> {
     let state: 'open' | 'sold' | 'gone' = 'open';
     try {
-      const { MarketService } = await import('../../../../market/market.service');
+      const [{ MarketService }, { shopRoute }] = await Promise.all([import('../../../../market/market.service'), import('../../../../market/market.model')]);
       const item = await this.injector.get(MarketService).get(id);
       if (item === null) state = 'gone';
-      else if (item?.status === 'sold') state = 'sold';
+      else if (item?.status === 'sold') {
+        state = 'sold';
+        this.sellerShop.set(shopRoute(item));
+      }
     } catch {
       // Offline: the bar works as before; the server still checks.
     }
@@ -1891,6 +1909,8 @@ export class ChatWindowComponent
       await this.injector.get(MarketService).setStatus(item.id, 'sold');
       this.itemStates.update((states) => ({ ...states, [item.id]: 'sold' }));
       this.toaster.success('Marked as sold.');
+      const { MarketBuyerService } = await import('../../../../market/market-buyer.service');
+      void this.injector.get(MarketBuyerService).ask(item.id, item.title);
     } catch {
       this.toaster.error('The item could not be marked as sold. Open it and try again.');
     } finally {

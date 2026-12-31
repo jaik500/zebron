@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.27
+version: 1.28
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -147,6 +147,7 @@ Knowledge Center. That is how the next request becomes easy.
 | "Only you can see this review for now" | Zebron reads it first. A platform administrator decides at Admin → Reviews → Courses |
 | "Remove this bad review" | Never for the stars. The team can reply; insults or private details: **Report** |
 | ZPLT-REV-001 to 004 | Reload and try again. If it repeats, escalate with the code |
+| "You can review this seller once you have written to them…" (staging) | They wrote by WhatsApp or phone, removed the item from the message, or have no answer yet. Ask them to write from the item's page and wait for the answer. For a service: **Contact** on its page |
 
 **Jobs and hiring**
 
@@ -931,3 +932,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.26 | 2026-12-28 | Zebron platform team (written with Claude) | Questions about My work (staging only). Owner approval needed |
 | 1.27 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.27 | 2026-12-31 | Zebron owner | Approved 1.19 to 1.27 ("approve the updated manual and staff training") |
+| 1.28 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of sellers and services: the message about writing first. Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.39
+version: 1.40
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -638,6 +638,14 @@ Les apprenants le voient dans **Assigné à vous**. Suivez la progression dans
 - **Masquer** demande un motif, que l’auteur voit. Une mauvaise note n’est pas un
   motif : répondez plutôt. Vous ne pouvez changer ni les mots ni les étoiles, et
   seul Zebron publie un avis qu’il retient ou qu’il a masqué.
+- **Votre boutique sur le Marché :** ce que les acheteurs disent de votre
+  entreprise se trouve sur la même page et sur votre boutique, et c’est
+  **public**. **Répondez** comme ci-dessus. Vous ne pouvez pas masquer ces avis :
+  touchez **Signaler** sous l’avis, sur votre boutique. Aucune personne qui
+  travaille dans votre organisation ne peut donner un avis sur elle.
+- Quand un article est marqué comme vendu, **Qui l’a acheté ?** permet à la
+  personne qui l’a publié de choisir l’acheteur ; son avis porte alors la mention
+  **Achat confirmé**.
 
 **Proposer les cours et certifications Zebron** (administrateurs et
 propriétaires)
@@ -866,3 +874,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.38 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.39 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : images de Mon équipe et de Donner une tâche |
 | 1.39 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.33 à 1.39 (« approve the updated manual and staff training ») |
+| 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis sur la boutique de l’organisation sur le Marché. Sur staging. Approbation du propriétaire nécessaire |

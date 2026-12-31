@@ -7,11 +7,13 @@
  * limits: src/app/shared/reviews/review.model.ts.
  */
 
-export const REVIEW_TYPES = ["course"] as const;
+export const REVIEW_TYPES = ["course", "market-seller", "service"] as const;
 export type ReviewType = typeof REVIEW_TYPES[number];
 
 export const REVIEW_TAGS: Record<ReviewType, readonly string[]> = {
-  course: ["clear", "exercises", "pace", "too-fast", "too-hard", "too-easy"],
+  "course": ["clear", "exercises", "pace", "too-fast", "too-hard", "too-easy"],
+  "market-seller": ["as-described", "quick-replies", "fair-price", "friendly", "slow-replies", "not-as-described"],
+  "service": ["good-work", "on-time", "quick-replies", "fair-price", "late", "not-as-agreed"],
 };
 export const MAX_TAGS = 3;
 export const TEXT_MIN = 20;
@@ -29,7 +31,7 @@ export const NEW_ACCOUNT_DAYS = 7;
 
 /** published: everyone who may see the item; held: waits for a person; hidden and rejected: only the author and Zebron. */
 export type ReviewStatus = "published" | "held" | "hidden" | "rejected";
-export type HeldReason = "contact" | "language" | "many" | "burst" | "new-account" | "hidden-before" | "reported";
+export type HeldReason = "contact" | "language" | "many" | "burst" | "new-account" | "hidden-before" | "reported" | "young-seller";
 
 export const REPORT_REASONS = ["insult", "private", "young-person", "not-customer", "spam", "other"] as const;
 /** Why a review is reported, hidden or rejected. A low rating is not one of them, on purpose. */
@@ -134,7 +136,19 @@ export function bestProgress(records: readonly (Record<string, unknown> | undefi
   return best;
 }
 
-export type Evidence = "finished" | "halfway";
+/** How the author knows the item. purchase: the seller named them as the buyer; contacted: they wrote and got an answer. */
+export type Evidence = "finished" | "halfway" | "purchase" | "contacted";
+
+/** Who sells a Market item: the company page it is listed under (c-), or the member (m-). */
+export function sellerKeyOf(item: Record<string, unknown>): string {
+  const company = item.company as {id?: unknown} | null | undefined;
+  return typeof company?.id === "string" && company.id ? `c-${company.id}` : `m-${String(item.sellerId ?? "")}`;
+}
+
+/** Whether the seller wrote anything after the buyer's first message about the item. */
+export function answeredAfter(laterSenders: readonly string[], sellerId: string): boolean {
+  return !!sellerId && laterSenders.includes(sellerId);
+}
 
 /** What the label on the review says, or null when only private feedback is open. */
 export function courseEvidence(progress: CourseEvidence | null): Evidence | null {

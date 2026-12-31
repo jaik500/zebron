@@ -1,4 +1,6 @@
 import { formatMoney } from '../../core/country/money';
+import type { Rating } from '../../shared/reviews/review.model';
+import type { ChatItemRef } from '../community/chat/models/chat-message.model';
 
 /**
  * Services marketplace (network plan 3a). A listing is written only by the
@@ -31,6 +33,8 @@ export interface ServiceListing {
   status: ServiceStatus;
   /** Open reports (reportServiceListing). */
   reportCount: number;
+  /** Stars from reviews (functions/src/reviews.ts). */
+  rating?: Rating;
   createdAt: Date | null;
   updatedAt: Date | null;
 }
@@ -70,6 +74,11 @@ export function listingPrice(listing: Pick<ServiceListing, 'price' | 'currency'>
 /** The message a buyer's Contact button puts in the box (they can change it before sending). */
 export function contactMessage(listing: Pick<ServiceListing, 'id' | 'title'>, origin: string): string {
   return `Hello, I'm interested in your service "${listing.title}": ${origin}/services/${listing.id}`;
+}
+
+/** What Messages shows about the service the client wrote from; it also lets them review it once answered. */
+export function chatServiceFrom(listing: Pick<ServiceListing, 'id' | 'title' | 'price' | 'currency' | 'sellerId'>): ChatItemRef {
+  return { kind: 'service', id: listing.id, title: listing.title.slice(0, 200), price: listing.price > 0 ? listing.price : 0, currency: listing.currency, photoUrl: '', sellerId: listing.sellerId };
 }
 
 /**

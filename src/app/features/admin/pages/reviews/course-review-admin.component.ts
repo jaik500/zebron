@@ -9,8 +9,8 @@ import { SharedReviewsService, reviewErrorMessage } from '../../../../shared/rev
 type Tab = 'queue' | 'recent' | 'private';
 
 /**
- * Admin → Reviews, Courses tab: reviews held or reported (to decide), the
- * latest 100, and private feedback on Zebron's own courses.
+ * Admin → Reviews, first tab: reviews of courses, Market sellers and
+ * services held or reported (to decide), the latest 100, and private feedback on Zebron's own courses.
  */
 @Component({
   selector: 'app-course-review-admin',
@@ -80,7 +80,7 @@ export class CourseReviewAdminComponent {
       this.recent.set(recent);
       this.notes.set(notes);
     } catch (error) {
-      this.logger.error('CourseReviewAdmin', 'Could not load course reviews.', error);
+      this.logger.error('CourseReviewAdmin', 'Could not load the reviews.', error);
       this.error.set(reviewErrorMessage(error, 'The reviews could not be loaded (ZPLT-REV-001).'));
     } finally {
       this.loading.set(false);

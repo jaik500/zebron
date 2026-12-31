@@ -17,17 +17,35 @@ import { httpsCallable } from 'firebase/functions';
 
 import { firebaseFunctions, firestore } from '../../core/services/firebase-config';
 
-import { ListedNote, ListedReview, Review, ReviewDecision, ReviewReason, ReviewReply, ReviewStatus, ReviewTotals } from './review.model';
+import {
+  ListedNote,
+  ListedReview,
+  Review,
+  ReviewDecision,
+  ReviewEvidence,
+  ReviewReason,
+  ReviewReply,
+  ReviewStatus,
+  ReviewSubject,
+  ReviewTotals,
+} from './review.model';
 
-export interface CourseReviewInput {
-  courseId: string;
-  organizationId: string | null;
+export interface ReviewInput {
   /** 0: private feedback only. */
   rating: number;
   tags: string[];
   text: string;
   note: string;
   language: string;
+}
+
+type ItemRef = Pick<ReviewSubject, 'type' | 'key'>;
+
+/** What only the author sees: their private note, a text Zebron has still to read, the last decision. */
+export interface OwnPrivate {
+  note: string;
+  text?: string;
+  decision: ReviewDecision | null;
 }
 
 export interface ReviewPage {
@@ -58,8 +76,8 @@ export class SharedReviewsService {
   private readonly moderation = httpsCallable<Record<string, unknown>, unknown>(firebaseFunctions, 'moderateReview');
 
   /** One read. */
-  async totals(itemKey: string): Promise<ReviewTotals | null> {
-    const snapshot = await getDoc(doc(firestore, 'reviewStats', `course_${itemKey}`));
+  async totals({ type, key }: ItemRef): Promise<ReviewTotals | null> {
+    const snapshot = await getDoc(doc(firestore, 'reviewStats', `${type}_${key}`));
     const data = snapshot.data();
     const count = Number(data?.['count']) || 0;
     if (!count) return null;
@@ -72,13 +90,13 @@ export class SharedReviewsService {
   }
 
   /** Published reviews, latest first. */
-  async list(itemKey: string, organizationId: string | null, size: number, after: QueryDocumentSnapshot | null = null): Promise<ReviewPage> {
+  async list({ key, visibleTo }: ReviewSubject, size: number, after: QueryDocumentSnapshot | null = null): Promise<ReviewPage> {
     const snapshot = await getDocs(
       query(
         collection(firestore, 'reviews'),
-        where('itemKey', '==', itemKey),
+        where('itemKey', '==', key),
         // The rules need it: null for public courses, or the organization whose members see it.
-        where('visibleTo', '==', organizationId),
+        where('visibleTo', '==', visibleTo),
         where('status', '==', 'published'),
         orderBy('updatedAt', 'desc'),
         ...(after ? [startAfter(after)] : []),
@@ -93,22 +111,32 @@ export class SharedReviewsService {
   }
 
   /** The person's own review, whatever its status. */
-  async own(itemKey: string, uid: string): Promise<Review | null> {
-    const snapshot = await getDoc(doc(firestore, 'reviews', ownReviewId(itemKey, uid)));
+  async own(item: ItemRef, uid: string): Promise<Review | null> {
+    const snapshot = await getDoc(doc(firestore, 'reviews', ownReviewId(item, uid)));
     return snapshot.exists() ? toReview(snapshot.id, snapshot.data()) : null;
   }
 
   /** The person's private note, and the last decision about their review. */
-  async mine(itemKey: string, uid: string): Promise<{ note: string; decision: ReviewDecision | null }> {
-    return (await this.action({ action: 'mine', id: ownReviewId(itemKey, uid) })).data as { note: string; decision: ReviewDecision | null };
+  async mine(item: ItemRef, uid: string): Promise<OwnPrivate> {
+    return (await this.action({ action: 'mine', id: ownReviewId(item, uid) })).data as OwnPrivate;
   }
 
-  async save(input: CourseReviewInput): Promise<{ status: ReviewStatus | null; held: string | null }> {
-    return (await this.action({ action: 'save', ...input })).data as { status: ReviewStatus | null; held: string | null };
+  async save(item: ReviewSubject, input: ReviewInput): Promise<{ status: ReviewStatus | null; held: string | null }> {
+    return (await this.action({
+        action: 'save',
+        type: item.type,
+        ...(item.course ? { courseId: item.course.id, organizationId: item.course.organizationId } : { itemKey: item.key }),
+        ...input,
+      })).data as { status: ReviewStatus | null; held: string | null };
   }
 
-  async deleteOwn(itemKey: string, uid: string): Promise<void> {
-    await this.action({ action: 'delete', id: ownReviewId(itemKey, uid) });
+  /** Whether the person may review a seller or service (refused with the reason). */
+  async may({ type, key }: ItemRef): Promise<ReviewEvidence> {
+    return ((await this.action({ action: 'may', type, itemKey: key })).data as { evidence: ReviewEvidence }).evidence;
+  }
+
+  async deleteOwn(item: ItemRef, uid: string): Promise<void> {
+    await this.action({ action: 'delete', id: ownReviewId(item, uid) });
   }
 
   async report(id: string, reason: ReviewReason, details: string): Promise<{ hidden: boolean }> {
@@ -142,8 +170,8 @@ export class SharedReviewsService {
   }
 }
 
-export function ownReviewId(itemKey: string, uid: string): string {
-  return `course_${itemKey}_${uid}`;
+export function ownReviewId({ type, key }: ItemRef, uid: string): string {
+  return `${type}_${key}_${uid}`;
 }
 
 /** What to tell the person: the server's own words when it explained, or the fallback (a translation key). */
@@ -163,7 +191,9 @@ function toReview(id: string, data: Record<string, unknown>): Review {
     tags: Array.isArray(data['tags']) ? (data['tags'] as string[]) : [],
     text: text(data['text']),
     language: data['language'] === 'fr' ? 'fr' : 'en',
-    evidence: data['evidence'] === 'finished' ? 'finished' : 'halfway',
+    evidence: (text(data['evidence']) as ReviewEvidence) || 'halfway',
+    about: text(data['about']),
+    textPending: data['textPending'] === true,
     status: (text(data['status']) as ReviewStatus) || 'held',
     edited: data['edited'] === true,
     reply: reply?.text ? { text: reply.text, name: text(reply.name), beforeEdit: reply.beforeEdit === true } : null,

@@ -587,7 +587,9 @@ app.get('/api/directory', async (req, res) => {
  * items once per 5 minutes per server instance (stale-while-revalidate, as
  * /api/jobs/open) and sends only what the photo grid needs: the first
  * photo, no description, dates in ms. Items past their expiry are left out
- * (expireMarketItems marks them the next night). The item page reads the
+ * (expireMarketItems marks them the next night). Each item carries its
+ * seller's stars, from one more read (reviewSummaries/marketSellers,
+ * functions/src/reviews.ts). The item page reads the
  * full document. Client: features/market/market.service.ts.
  * Past MARKET_ITEMS_MAX items this needs a query per country or city.
  */
@@ -598,12 +600,11 @@ let marketCache: OpenJobsPayload | null = null;
 let marketLoading: Promise<OpenJobsPayload> | null = null;
 
 async function buildMarket(): Promise<OpenJobsPayload> {
-  const snapshot = await adminFirestore
-    .collection('marketItems')
-    .where('status', '==', 'active')
-    .orderBy('listedAt', 'desc')
-    .limit(MARKET_ITEMS_MAX)
-    .get();
+  const [snapshot, stars] = await Promise.all([
+    adminFirestore.collection('marketItems').where('status', '==', 'active').orderBy('listedAt', 'desc').limit(MARKET_ITEMS_MAX).get(),
+    adminFirestore.doc('reviewSummaries/marketSellers').get(),
+  ]);
+  const ratings = (stars.data()?.['sellers'] ?? {}) as Record<string, unknown>;
   const now = Date.now();
   const items = [];
   for (const document of snapshot.docs) {
@@ -630,6 +631,8 @@ async function buildMarket(): Promise<OpenJobsPayload> {
       sellerId: data['sellerId'] ?? '',
       sellerName: data['sellerName'] ?? '',
       company: company ? { id: company['id'], name: company['name'], slug: company['slug'], logoUrl: '', verified: company['verified'] === true } : null,
+      // The same key as sellerKeyOf (shared/reviews/review.model.ts).
+      sellerRating: ratings[company?.['id'] ? `c-${company['id']}` : `m-${data['sellerId']}`] ?? null,
       status: 'active',
       words: Array.isArray(data['words']) ? data['words'] : [],
       listedAt: millis(data['listedAt']),
