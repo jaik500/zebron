@@ -7,17 +7,19 @@ import { Router, RouterLink } from '@angular/router';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ROLES, ROLE_LABELS, Role } from '../educore-model';
+import { shrinkPhoto } from '../../inventory/photo';
 import { EDUCORE_STYLES } from '../educore-ui';
 import { EducoreService, requestId } from '../educore.service';
 import { HomeGridComponent } from './home-grid.component';
-import { HOME_LIMITS, HomeWidget, LINK_INFO, LINK_PAGES, LinkPage, OWN_WIDGETS, SIZE_LABELS, STARTING_LAYOUTS, WIDGET_INFO, WIDGET_LINES, WIDGET_ROLES, WIDGET_SIZES, WIDGET_TYPES, WidgetType, newTypes, newWidget, startingWidgets } from './home-model';
+import { HOME_LIMITS, HomeWidget, OWN_WIDGETS, SIZE_LABELS, STARTING_LAYOUTS, TEXT_LIMITS, WIDGET_INFO, WIDGET_LINES, WIDGET_ROLES, WIDGET_SIZES, WIDGET_TYPES, WidgetType, newTypes, newWidget, savedWidgets, startingWidgets } from './home-model';
+import { SchoolDrawingComponent } from './school-drawing.component';
 
 /** The owner and the head choose the blocks of the school home, their order, size and who sees them. */
 @Component({
   selector: 'app-arrange-home',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CdkDrag, CdkDragHandle, CdkDropList, FormsModule, MatIconModule, RouterLink, TranslatePipe, HomeGridComponent],
+  imports: [CdkDrag, CdkDragHandle, CdkDropList, FormsModule, MatIconModule, RouterLink, TranslatePipe, HomeGridComponent, SchoolDrawingComponent],
   template: `
     @if (!educore.may('settings')) {
       <p class="card m-0 p-5 text-sm">{{ 'Your role in this school does not allow this.' | t }} <span translate="no">(ZEDU-ACC-002)</span></p>
@@ -25,6 +27,21 @@ import { HOME_LIMITS, HomeWidget, LINK_INFO, LINK_PAGES, LinkPage, OWN_WIDGETS, 
       <a [routerLink]="educore.base()" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">arrow_back</mat-icon>{{ 'Home of the school' | t }}</a>
       <h2 class="mt-2 !text-lg text-navy">{{ 'Arrange this page' | t }}</h2>
       <p class="m-0 mt-1 max-w-2xl text-sm text-slate-600">{{ 'Choose what your school sees first. A block never shows anybody more than their role allows.' | t }}</p>
+
+      <section class="card mt-4 flex flex-col gap-3 p-3 sm:flex-row sm:items-center" data-testid="arrange-image">
+        <div class="h-28 w-full shrink-0 overflow-hidden rounded-xl sm:w-56">
+          @if (picture()) { <img class="h-full w-full object-cover" [src]="picture()" [alt]="'Photo of the school' | t" /> } @else { <app-school-drawing class="h-full" [name]="educore.school()?.name ?? ''" /> }
+        </div>
+        <div class="min-w-0">
+          <h2 class="text-navy">{{ 'Image of the school' | t }}</h2>
+          <p class="hint m-0 mt-1">{{ 'A wide photo of the building or the gate is best. Do not use a photo that shows pupils. It is saved at once, for everyone.' | t }}</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <label class="btn btn-small cursor-pointer" [class.opacity-60]="sending()"><mat-icon aria-hidden="true">image</mat-icon>{{ (sending() ? 'Sending…' : 'Choose a picture') | t }}<input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" (change)="choose($event)" [disabled]="sending()" data-testid="image-choose" /></label>
+            @if (educore.school()?.image) { <button type="button" class="btn btn-small btn-risk" (click)="sendImage('')" [disabled]="sending()" data-testid="image-remove">{{ 'Remove' | t }}</button> }
+          </div>
+          @if (imageError()) { <p class="error mt-2" role="alert">{{ imageError() }}</p> }
+        </div>
+      </section>
 
       <fieldset class="m-0 mt-4 border-0 p-0">
         <legend class="mb-2 text-sm font-semibold">{{ 'Start again from a ready-made page' | t }}</legend>
@@ -57,17 +74,10 @@ import { HOME_LIMITS, HomeWidget, LINK_INFO, LINK_PAGES, LinkPage, OWN_WIDGETS, 
                     @if (info[widget.type].lines) {
                       <label class="field">{{ 'Lines to show' | t }}<select [ngModel]="widget.lines" (ngModelChange)="change(widget.id, { lines: +$event })">@for (count of lines; track count) { <option [value]="count">{{ count || ('All of them' | t) }}</option> }</select></label>
                     }
-                    @if (widget.type === 'note') {
-                      <label class="field sm:col-span-2">{{ 'Text in English' | t }}<textarea rows="3" [ngModel]="widget.text.en" (ngModelChange)="change(widget.id, { text: { en: $event, fr: widget.text.fr } })" [maxlength]="limits.note" data-testid="note-en"></textarea></label>
-                      <label class="field sm:col-span-2">{{ 'Text in French' | t }}<textarea rows="3" [ngModel]="widget.text.fr" (ngModelChange)="change(widget.id, { text: { en: widget.text.en, fr: $event } })" [maxlength]="limits.note" data-testid="note-fr"></textarea></label>
+                    @if (textLimits[widget.type]; as longest) {
+                      <label class="field sm:col-span-2">{{ words(widget.type).en | t }}<textarea [rows]="longest > 100 ? 3 : 1" [ngModel]="widget.text.en" (ngModelChange)="change(widget.id, { text: { en: $event, fr: widget.text.fr } })" [maxlength]="longest" [attr.data-testid]="widget.type + '-en'"></textarea></label>
+                      <label class="field sm:col-span-2">{{ words(widget.type).fr | t }}<textarea [rows]="longest > 100 ? 3 : 1" [ngModel]="widget.text.fr" (ngModelChange)="change(widget.id, { text: { en: widget.text.en, fr: $event } })" [maxlength]="longest" [attr.data-testid]="widget.type + '-fr'"></textarea></label>
                       <p class="hint m-0 sm:col-span-2">{{ 'One language is enough. Never write about a pupil here: everyone with a role in the school could read it.' | t }}</p>
-                    }
-                    @if (widget.type === 'links') {
-                      <fieldset class="m-0 border-0 p-0 sm:col-span-2"><legend class="mb-1 text-[13px] font-semibold">{{ 'Buttons' | t }}</legend>
-                        <div class="flex flex-wrap gap-x-4">
-                          @for (page of pages; track page) { <label class="inline-flex min-h-9 items-center gap-2 text-sm"><input type="checkbox" [checked]="widget.pages.includes(page)" (change)="togglePage(widget, page)" />{{ linkInfo[page].label | t }}</label> }
-                        </div>
-                      </fieldset>
                     }
                     <fieldset class="m-0 border-0 p-0 sm:col-span-2"><legend class="mb-1 text-[13px] font-semibold">{{ 'Who sees it' | t }}</legend>
                       <div class="flex flex-wrap gap-x-4">
@@ -87,7 +97,7 @@ import { HOME_LIMITS, HomeWidget, LINK_INFO, LINK_PAGES, LinkPage, OWN_WIDGETS, 
             @for (type of addable(); track type) {
               <li class="flex items-center gap-3 px-3 py-2">
                 <mat-icon class="shrink-0 text-brand" aria-hidden="true">{{ info[type].icon }}</mat-icon>
-                <span class="min-w-0 flex-1 text-sm"><strong class="block">{{ info[type].label | t }} @if (fresh.includes(type)) { <span class="pill bg-brand-soft text-brand">{{ 'New' | t }}</span> }</strong><span class="text-xs text-slate-600">{{ info[type].text | t }}</span></span>
+                <span class="min-w-0 flex-1 text-sm"><strong class="block">{{ info[type].label | t }} @if (info[type].soon) { <span class="pill shrink-0 bg-amber-100 text-amber-900">{{ 'Coming soon' | t }}</span> } @if (fresh.includes(type)) { <span class="pill bg-brand-soft text-brand">{{ 'New' | t }}</span> }</strong><span class="text-xs text-slate-600">{{ info[type].text | t }}</span></span>
                 <button type="button" class="btn btn-small shrink-0" (click)="add(type)" [disabled]="draft().length >= limits.widgets" [attr.data-testid]="'add-' + type">{{ 'Add' | t }}</button>
               </li>
             }
@@ -117,31 +127,79 @@ export class ArrangeHomeComponent {
   private readonly router = inject(Router);
 
   protected readonly info = WIDGET_INFO;
-  protected readonly linkInfo = LINK_INFO;
   protected readonly layouts = STARTING_LAYOUTS;
   protected readonly sizes = WIDGET_SIZES;
   protected readonly sizeLabels = SIZE_LABELS;
   protected readonly lines = WIDGET_LINES;
-  protected readonly pages = LINK_PAGES;
+  protected readonly textLimits = TEXT_LIMITS;
   protected readonly limits = HOME_LIMITS;
   protected readonly roles = ROLES;
   protected readonly roleLabels = ROLE_LABELS;
   protected readonly allowed: Record<WidgetType, readonly Role[]> = WIDGET_ROLES;
   protected readonly fresh = newTypes(this.educore.school()?.home ?? null);
 
-  private readonly before = structuredClone(this.educore.school()?.home?.widgets ?? startingWidgets());
+  private readonly before = structuredClone(savedWidgets(this.educore.school()?.home ?? null));
   protected readonly draft = signal<HomeWidget[]>(structuredClone(this.before));
   protected readonly openId = signal('');
   protected readonly shownAs = signal<Role | ''>('');
+  protected readonly picture = signal('');
+  protected readonly sending = signal(false);
+  protected readonly imageError = signal('');
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   private readonly saved = signal(false);
   protected readonly dirty = computed(() => !this.saved() && JSON.stringify(this.draft()) !== JSON.stringify(this.before));
   protected readonly addable = computed(() => WIDGET_TYPES.filter((type) => OWN_WIDGETS.includes(type) || !this.draft().some((widget) => widget.type === type)));
 
+  constructor() {
+    void this.showImage();
+  }
+
+  /** What the words of a block are for. */
+  protected words(type: WidgetType): { en: string; fr: string } {
+    if (type === 'today') return { en: 'Hours of the school, in English', fr: 'Hours of the school, in French' };
+    if (type === 'rules') return { en: 'One rule on each line, in English', fr: 'One rule on each line, in French' };
+    return { en: 'Text in English', fr: 'Text in French' };
+  }
+
+  private async showImage(): Promise<void> {
+    this.picture.set(await this.educore.schoolImage().catch(() => ''));
+  }
+  protected async choose(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    let photo: string;
+    this.sending.set(true);
+    try {
+      photo = await shrinkPhoto(file);
+    } catch {
+      this.sending.set(false);
+      this.imageError.set(this.i18n.t('This picture cannot be read. Choose another one.'));
+      return;
+    }
+    await this.sendImage(photo);
+  }
+  /** Not part of the draft: an image is saved when it is chosen. */
+  protected async sendImage(photo: string): Promise<void> {
+    if (!photo && !confirm(this.i18n.t('Remove the image of the school? The drawing takes its place.'))) return;
+    this.sending.set(true);
+    this.imageError.set('');
+    try {
+      await this.educore.call('saveImage', { photo });
+      await this.educore.refresh();
+      await this.showImage();
+    } catch (error) {
+      this.imageError.set(this.educore.explain(error));
+    } finally {
+      this.sending.set(false);
+    }
+  }
+
   protected start(id: string): void {
-    // The school's own notes would be lost.
-    if (this.draft().some((widget) => widget.type === 'note') && !confirm(this.i18n.t('The notes of your school go from the page. Continue?'))) return;
+    // The school's own words would be lost.
+    if (this.draft().some((widget) => widget.text.en || widget.text.fr) && !confirm(this.i18n.t('The texts your school wrote go from the page. Continue?'))) return;
     this.draft.set(startingWidgets(id));
     this.openId.set('');
   }
@@ -174,10 +232,6 @@ export class ArrangeHomeComponent {
   protected toggleRole(widget: HomeWidget, role: Role): void {
     this.change(widget.id, { roles: this.allowed[widget.type].filter((item) => (item === role ? !widget.roles.includes(role) : widget.roles.includes(item))) });
   }
-  protected togglePage(widget: HomeWidget, page: LinkPage): void {
-    this.change(widget.id, { pages: LINK_PAGES.filter((item) => (item === page ? !widget.pages.includes(page) : widget.pages.includes(item))) });
-  }
-
   protected async save(): Promise<void> {
     this.busy.set(true);
     this.error.set('');

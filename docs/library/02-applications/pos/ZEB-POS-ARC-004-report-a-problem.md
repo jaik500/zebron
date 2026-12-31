@@ -3,7 +3,7 @@ id: ZEB-POS-ARC-004
 title: "Report a problem from the till (plan)"
 application: Zebron POS
 type: Architecture
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Report a problem from the till (plan)
 
-**Status:** the owner accepted the eight decisions in §8 on 26 December 2026. Phase 1 is built and on staging since 31 December 2026; it is not on zebron.org. §2 describes the situation before it. Phase 2 is not built.
+**Status:** the owner accepted the eight decisions in §8 on 26 December 2026. Phase 1 is built and live since 31 December 2026 (ZEB-PLT-RN-161). §2 describes the situation before it. Phase 2 is not built.
 
 ## 1. The goal
 
@@ -139,3 +139,4 @@ The till builds the subject and the text, so both always meet the rules above. N
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First draft for the owner's decision |
 | 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | The owner accepted the eight decisions in §8 |
 | 0.3 | 2026-12-31 | Zebron platform team (written with Claude) | Phase 1 built, on staging. The version sent is the name of the till's build; an error older than 24 hours is not sent; "Something else" is never treated as already reported |
+| 0.4 | 2026-12-31 | Zebron platform team (written with Claude) | Phase 1 released (ZEB-PLT-RN-161) |

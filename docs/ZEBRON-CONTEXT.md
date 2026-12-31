@@ -354,7 +354,7 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   `tenants/{orgId}` of the `zebron-pos` database. The POS app itself is the
   separate private repository https://github.com/jaik500/zebron-pos (folder
   `zebron-pos` next to this one) (see the `dev-zebron-pos` article).
-  **Report a problem** (ZEB-POS-ARC-004, phase 1, on staging since 31 December 2026): **⋮ → Report
+  **Report a problem** (ZEB-POS-ARC-004, phase 1, live since 31 December 2026): **⋮ → Report
   a problem** on the till makes a ticket for the shop's managers or Zebron Support; kept in the till's own
   IndexedDB `zebron-pos-reports` without internet; one report is always one ticket.
   **Approved tills** (live since 28 December 2026, on zebron.org since 31 December, ZEB-POS-ARC-001): a till sells
@@ -499,7 +499,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   `functions/src/reviews.ts` and `reviews-policy.ts`; data `reviews`,
   `reviewStats`, `reviewPrivate`, `reviewReports`, and `rating` on the course
   (scripts that replace a course must keep it).
-- **Reviews of Market sellers and services** (phase 2, staging since 31 December
+- **Reviews of Market sellers and services** (phase 2, live since 31 December
   2026): same functions and component (`app-reviews`); who may review and the
   proof (a buyer named by the seller, or a message about the item or service
   that got an answer) in `functions/src/review-items.ts`. Data: private
