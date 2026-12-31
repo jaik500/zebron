@@ -10,17 +10,19 @@ export const FR_QUIZ: Readonly<Record<string, string>> = {
   'Received. Thank you!': 'Bien reçu. Merci !',
   'The answers come out on {date}. Nobody sees a score or a total before then.':
     'Les réponses sortent le {date}. Personne ne voit de score ni de total avant.',
-  '5 questions, one try': '5 questions, un seul essai',
+  '{n} questions, one try': '{n} questions, un seul essai',
   '{d} d {h} h left': 'Il reste {d} j {h} h',
   '{h} h {m} min left': 'Il reste {h} h {m} min',
   '{m} min left': 'Il reste {m} min',
   'Less than a minute left': 'Il reste moins d’une minute',
   'Your answers are sent only when you press Send my answers. After that they cannot be changed.':
     'Vos réponses ne partent que lorsque vous appuyez sur Envoyer mes réponses. Ensuite, elles ne peuvent plus être modifiées.',
-  'Five right answers earn a badge. Weeks in a row make a streak.':
-    'Cinq bonnes réponses donnent un badge. Des semaines à la suite forment une série.',
-  'With five right answers you may also pick a hidden number: {n} numbers win {points} points each (1 point = 1 FCFA).':
-    'Avec cinq bonnes réponses, vous pouvez aussi choisir un numéro caché : {n} numéros gagnent {points} points chacun (1 point = 1 FCFA).',
+  'All {n} answers right earn a badge. Weeks in a row make a streak.':
+    'Les {n} bonnes réponses donnent un badge. Des semaines à la suite forment une série.',
+  '{pass} right answers out of {n} earn a badge. Weeks in a row make a streak.':
+    '{pass} bonnes réponses sur {n} donnent un badge. Des semaines à la suite forment une série.',
+  'With every answer right you may also pick a hidden number: {n} numbers win {points} points each (1 point = 1 FCFA).':
+    'Si tout est juste, vous pouvez aussi choisir un numéro caché : {n} numéros gagnent {points} points chacun (1 point = 1 FCFA).',
   'To win a prize you must be 15 or older, live in Cameroon and have your own MTN or Orange number. Everyone can play and earn badges. Zebron staff cannot win.':
     'Pour gagner un prix, il faut avoir 15 ans ou plus, vivre au Cameroun et avoir son propre numéro MTN ou Orange. Tout le monde peut jouer et gagner des badges. Le personnel de Zebron ne peut pas gagner.',
   'Your age': 'Votre âge',
@@ -36,9 +38,9 @@ export const FR_QUIZ: Readonly<Record<string, string>> = {
   'The winners are shown here in about 10 minutes.': 'Les gagnants s’affichent ici dans environ 10 minutes.',
   'The answers': 'Les réponses',
   'You did not take part in this quiz.': 'Vous n’avez pas participé à ce quiz.',
-  '5 out of 5! You earned your badge.': '5 sur 5 ! Vous avez gagné votre badge.',
-  'You had {n} out of 5': 'Vous avez eu {n} sur 5',
-  '{took} people took part, {perfect} had five right answers.': 'Participants : {took}. Avec cinq bonnes réponses : {perfect}.',
+  '{n} out of {total}! You earned your badge.': '{n} sur {total} ! Vous avez gagné votre badge.',
+  'You had {n} out of {total}': 'Vous avez eu {n} sur {total}',
+  '{took} people took part, {perfect} earned the badge.': 'Participants : {took}. Badges gagnés : {perfect}.',
 
   'You may pick a number': 'Vous pourrez choisir un numéro',
   'The hidden numbers are ready on {date}. First we check the questions people reported.':
@@ -100,11 +102,11 @@ export const FR_QUIZ: Readonly<Record<string, string>> = {
   'What is wrong with this nickname?': 'Qu’est-ce qui ne va pas avec ce pseudo ?',
   'Thank you. Zebron will look at it.': 'Merci. Zebron va regarder.',
   'No quiz at the moment': 'Pas de quiz pour le moment',
-  'A new quiz is announced in RondConnect: five questions, one try, and a badge for five right answers.':
-    'Un nouveau quiz est annoncé dans RondConnect : cinq questions, un seul essai et un badge pour cinq bonnes réponses.',
+  'A new quiz is announced in RondConnect: a few questions, one try, and a badge.':
+    'Un nouveau quiz est annoncé dans RondConnect : quelques questions, un seul essai et un badge.',
   'Back to the quiz of this week': 'Retour au quiz de la semaine',
   'Earlier weeks': 'Semaines précédentes',
-  '{n} with five right answers': '{n} avec cinq bonnes réponses',
+  '{n} earned the badge': 'Badges gagnés : {n}',
   'There are no earlier quizzes yet.': 'Il n’y a pas encore de quiz précédent.',
 
   'Your details for the prize': 'Vos informations pour le prix',
@@ -155,7 +157,9 @@ export const FR_QUIZ: Readonly<Record<string, string>> = {
   'This quiz was not found.': 'Ce quiz est introuvable.',
   'Sign in to take part in the quiz.': 'Connectez-vous pour participer au quiz.',
   'Unknown quiz action.': 'Action inconnue.',
-  'Answer the five questions first.': 'Répondez d’abord aux cinq questions.',
+  'Answer all the questions first.': 'Répondez d’abord à toutes les questions.',
+  'This quiz was corrected a moment ago. Read the questions again, then send your answers.':
+    'Ce quiz vient d’être corrigé. Relisez les questions, puis envoyez vos réponses.',
   'Your answers are already in. Each person answers once.': 'Vos réponses sont déjà enregistrées. Chaque personne répond une seule fois.',
   'This quiz is closed. Answers are no longer accepted.': 'Ce quiz est fermé. Les réponses ne sont plus acceptées.',
   'You have seen the answers of this quiz, so you cannot take part in it.': 'Vous avez vu les réponses de ce quiz : vous ne pouvez pas y participer.',
@@ -168,7 +172,7 @@ export const FR_QUIZ: Readonly<Record<string, string>> = {
   'You can change your nickname once in 30 days.': 'Vous pouvez changer votre pseudo une fois tous les 30 jours.',
   'This nickname is already taken.': 'Ce pseudo est déjà pris.',
   'Numbers cannot be picked now.': 'Il n’est pas possible de choisir un numéro maintenant.',
-  'Only people with five right answers who can win a prize pick a number.': 'Seules les personnes qui ont cinq bonnes réponses et peuvent gagner un prix choisissent un numéro.',
+  'Only people with every answer right who can win a prize pick a number.': 'Seules les personnes qui ont tout juste et peuvent gagner un prix choisissent un numéro.',
   'Your account is being checked. Write to Zebron support.': 'Votre compte est en cours de vérification. Écrivez au support Zebron.',
   'Give your details for the prize first.': 'Donnez d’abord vos informations pour le prix.',
   'Pick one of the numbers shown.': 'Choisissez un des numéros affichés.',

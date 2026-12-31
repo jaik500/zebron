@@ -24,6 +24,11 @@ export interface QuizView {
   endsAt: number;
   prizes: { numbers: number; points: number; unpicked: 'draw' | 'next' | 'none' } | null;
   fingerprint: string;
+  /** Questions, and right answers needed for the badge. */
+  total: number;
+  pass: number;
+  /** Goes up when the questions are corrected; sent back with the answers. */
+  version: number;
   answered: boolean;
   answeredAt: number;
   questions?: { position: number; text: Text2; choices: Text2[] }[];

@@ -53,8 +53,8 @@ const questions = RIGHT.map((answer, i) => ({
 }));
 
 /** What a person sends for these stored answers. */
-const screen = (weekId: string, uid: string, answers: number[]) => {
-  const order = orderFor(weekId, uid);
+const screen = (weekId: string, uid: string, answers: number[], sizes = [4, 4, 4, 4, 4]) => {
+  const order = orderFor(weekId, uid, sizes);
   return order.questions.map((question) => order.choices[question].indexOf(answers[question]));
 };
 const answer = (weekId: string, uid: string, answers = RIGHT, more: Result = {}) =>
@@ -292,6 +292,101 @@ describe('the weekly quiz', () => {
     const [asked] = (await admin('requests')).asked;
     expect(asked.minor).toBe(true);
     expect(await refusal(admin('answerRequest', { id: asked.id, paid: true, method: 'MTN Mobile Money', reference: 'R1' }))).toBe('049');
+  });
+
+  /** Three questions: true or false, six choices, three choices. */
+  const mixed = [2, 6, 3].map((size, i) => ({
+    text: { en: `Mixed ${i}`, fr: `Mélange ${i}` }, choices: Array.from({ length: size }, (_, c) => ({ en: `M${i} ${c}`, fr: `M${i} ${c} fr` })),
+    answer: size - 1, explanation: { en: SECRET, fr: SECRET },
+  }));
+  const settings = { openHours: 24, checkHours: 24, pickDays: 3, winners: 5, prizePoints: 500, minRedeem: 500, unpicked: 'draw' };
+
+  it('plays a quiz with other numbers of questions and choices, and a badge for two of three', async () => {
+    await admin('saveSettings', { settings: { ...settings, prizesOn: false } });
+    const { weekId } = await admin('createQuiz');
+    expect(await admin('saveDraft', { weekId, questions: mixed, checkedBy: 'A teacher', pass: 2 })).toMatchObject({ problems: [], usedAt: [0, 0, 0] });
+    await admin('schedule', { weekId, opensAt: realNow() });
+    const seen = (await member('ada', 'state')).quiz;
+    expect(seen).toMatchObject({ total: 3, pass: 2, version: 0 });
+    expect(seen.questions.map((question: Result) => question.choices.length).sort()).toEqual([2, 3, 6]);
+    const send = (uid: string, answers: number[]) => member(uid, 'submit', { weekId, version: 0, answers: screen(weekId, uid, answers, [2, 6, 3]), ageOk: true, inCameroon: true });
+    await send('ada', [1, 5, 0]);
+    await send('bob', [1, 0, 0]);
+    expect(await refusal(member('cam', 'submit', { weekId, answers: [0, 0, 0, 0, 0], ageOk: true, inCameroon: true }))).toBe('004');
+    shift = day(1, 1);
+    await runDue();
+    expect((await member('ada', 'state')).quiz).toMatchObject({ score: 2, perfect: 1, took: 2 });
+    expect((await member('ada', 'state')).me.badges).toBe(1);
+    expect((await member('bob', 'state')).me.badges).toBe(0);
+    expect((await admin('quiz', { weekId })).questions[1].counts).toEqual([1, 0, 0, 0, 0, 1]);
+  });
+
+  it('can be corrected until somebody has played, and keeps its times', async () => {
+    const weekId = await newQuiz({ prizesOn: false });
+    const before = await admin('quiz', { weekId });
+    expect(before).toMatchObject({ phase: 'open', editable: true });
+    const edited = questions.map((question, i) => (i ? question : { ...question, text: { en: 'Corrected', fr: 'Corrigé' }, answer: 1 }));
+    const edit = (data: Result = {}, uid = 'boss') => admin('editQuiz', { weekId, questions: edited, checkedBy: 'A teacher', ...data }, uid);
+    expect(await refusal(edit({}, 'second'))).toBe('035');
+    expect(await refusal(edit({ checkedBy: '' }))).toBe('037');
+    expect(await refusal(edit({ questions: [] }))).toBe('037');
+    // ada has the page open with the first questions.
+    const old = (await member('ada', 'state')).quiz;
+    await admin('withdraw', { weekId, question: 0, reason: REASON });
+    await edit();
+    const after = await admin('quiz', { weekId });
+    expect(after).toMatchObject({ opensAt: before.opensAt, closesAt: before.closesAt, fingerprint: before.fingerprint, withdrawn: [], editable: true });
+    expect(await refusal(answer(weekId, 'ada', RIGHT, { version: old.version }))).toBe('053');
+    const fresh = (await member('ada', 'state', { fresh: true })).quiz;
+    expect(fresh.version).toBe(1);
+    expect(JSON.stringify(fresh)).toContain('Corrected');
+    expect(JSON.stringify(fresh)).not.toContain(SECRET);
+    await answer(weekId, 'ada', [1, 0, 3, 1, 2], { version: 1 });
+    expect(await refusal(edit())).toBe('056');
+    expect((await admin('quiz', { weekId })).editable).toBe(false);
+    // Whoever opened the answers with a reason could have corrected it too.
+    await admin('reveal', { weekId, reason: REASON }, 'second');
+    expect(await refusal(edit({}, 'second'))).toBe('056');
+    shift = day(1, 1);
+    await runDue();
+    expect((await member('ada', 'state')).quiz.score).toBe(5);
+    expect(await refusal(edit())).toBe('055');
+    const audit = (await db().collection('pickAudit').where('action', '==', 'editQuiz').get()).docs.map((doc) => doc.data());
+    expect(audit).toMatchObject([{ changed: [1], by: 'boss' }]);
+  });
+
+  it('never compares answers with questions the person did not see, when both arrive together', async () => {
+    const weekId = await newQuiz({ prizesOn: false });
+    const edited = questions.map((question) => ({ ...question, answer: 0 }));
+    const [sent, changed] = await Promise.allSettled([answer(weekId, 'ada', RIGHT, { version: 0 }), admin('editQuiz', { weekId, questions: edited, checkedBy: 'A teacher' })]);
+    // One of the two wins, never both.
+    expect([sent.status, changed.status].sort()).toEqual(['fulfilled', 'rejected']);
+  });
+
+  it('uses past quizzes again, but not their questions when there are prizes', async () => {
+    const first = await newQuiz({ prizesOn: false });
+    expect(await refusal(admin('createQuiz', { from: first }))).toBe('054');
+    expect((await admin('pastQuestions')).questions).toEqual([]);
+    await answer(first, 'ada');
+    shift = day(2, 1);
+    await runDue();
+    const past = (await admin('pastQuestions')).questions as Result[];
+    expect(past).toHaveLength(5);
+    expect(past[0]).toMatchObject({ text: questions[0].text, answer: 2, took: 1, right: 1, withdrawn: false });
+
+    const { weekId } = await admin('createQuiz', { from: first });
+    const draft = await admin('quiz', { weekId });
+    expect(draft).toMatchObject({ phase: 'draft', checkedBy: '', pass: 5 });
+    expect(draft.questions[0]).toMatchObject({ text: questions[0].text, answer: 2 });
+    expect(draft.usedAt.every((at: number) => at > 0)).toBe(true);
+    await admin('saveDraft', { weekId, questions, checkedBy: 'A teacher' });
+    await admin('saveSettings', { settings: { ...settings, prizesOn: true }, rulesChecked: true });
+    expect(await refusal(admin('schedule', { weekId, opensAt: realNow() + shift }))).toBe('037');
+    await admin('saveSettings', { settings: { ...settings, prizesOn: false } });
+    await admin('schedule', { weekId, opensAt: realNow() + shift });
+    // The old quiz and its badge stay as they were.
+    expect((await member('ada', 'past', { weekId: first })).quiz.score).toBe(5);
+    expect((await member('ada', 'state')).me.badges).toBe(1);
   });
 
   it('protects the settings, the drafts and the calendar', async () => {
