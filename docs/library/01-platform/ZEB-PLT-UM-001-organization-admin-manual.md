@@ -470,7 +470,8 @@ somebody assigns the person a course of your organization. Until then the step
 asks **Assign training?**: press **Yes**, then **Choose the courses**, press
 **Assign** next to a course and tick the person. Only members of your
 organization are in that list, so invite the person first (**Administration →
-Invite member**). You can also tick the training step by hand. A step whose
+Invite member**). An organization without Courses is told so there, and how to
+request it. You can also tick the training step by hand. A step whose
 wording you change is no longer ticked by Zebron.
 
 **Documents** on a record: owners and administrators **Add document** (kind:

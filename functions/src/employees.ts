@@ -192,10 +192,13 @@ export const employeeAction = onCall({ region: REGION }, async (request) => {
   const withPay = canSeePay(who);
 
   if (action === "list") {
-    const snapshot = await employees.limit(MAX_LISTED).get();
+    const [snapshot, courses] = await Promise.all([
+      employees.limit(MAX_LISTED).get(),
+      db.collection("organizations").doc(organizationId).collection("applications").doc("courses").get(),
+    ]);
     const list = snapshot.docs.map((doc) => toEmployee(doc.id, doc.data(), withPay))
       .sort((a, b) => String(a.name).localeCompare(String(b.name)));
-    return { employees: list, canSeePay: withPay, canEnd: withPay };
+    return { employees: list, canSeePay: withPay, canEnd: withPay, hasCourses: courses.get("status") === "active" };
   }
 
   if (action === "template") return loadTemplate(organizationId);

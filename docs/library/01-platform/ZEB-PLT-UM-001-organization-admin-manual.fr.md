@@ -523,7 +523,9 @@ organisation. D’ici là, l’étape demande **Assigner une formation ?** : app
 sur **Oui**, puis sur **Choisir les cours**, appuyez sur **Assigner** à côté
 d’un cours et cochez la personne. Cette liste ne contient que les membres de
 votre organisation : invitez donc d’abord la personne (**Administration →
-Inviter un membre**). Vous pouvez aussi cocher l’étape de formation à la main.
+Inviter un membre**). Une organisation sans les cours en est informée à cet
+endroit, avec la façon de les demander. Vous pouvez aussi cocher l’étape de
+formation à la main.
 Une étape dont vous changez le texte n’est plus cochée par Zebron.
 
 **Documents** sur une fiche : les propriétaires et administrateurs utilisent
