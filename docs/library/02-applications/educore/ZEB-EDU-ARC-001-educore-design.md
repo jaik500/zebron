@@ -456,7 +456,7 @@ Found and corrected: on a phone the paper made the whole page slide sideways; no
 
 ## 14. School home (ZEB-EDU-ARC-002, phase A)
 
-On staging since 31 December 2026, **not released to zebron.org**. The second version of the page (snapshots, image, examples; 14.5) is on staging since the same day. The first page of a school, made of blocks
+On staging since 31 December 2026, and on zebron.org since the same day, for platform administrators only (ZEB-PLT-RN-165). The second version of the page (snapshots, image, examples; 14.5) is on staging since the same day. The first page of a school, made of blocks
 that the owner and the head choose, put in order, size, name and give to roles.
 
 ### 14.1 Data
