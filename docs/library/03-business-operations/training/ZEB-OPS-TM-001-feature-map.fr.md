@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.43
+version: 1.44
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -165,7 +165,6 @@ les organisations :
 | Montrer les délais de réponse aux personnes qui demandent, jours fériés dans les heures d’ouverture, réponse ou fermeture automatique des demandes | Pas construit. Les délais de réponse sont pour les gestionnaires. |
 | Abonnements ou paiement en ligne pour les organisations | Pas construit. Ne donnez qu’un prix affiché sur /pricing. Si la page dit « Les tarifs sont en préparation », transmettez la question au propriétaire de Zebron. |
 | Paiement, livraison ou protection de l’acheteur au Marché et dans Services | Les personnes se paient en dehors de Zebron. |
-| « Mot de passe oublié » sur la page de connexion | L’assistance envoie un e-mail de réinitialisation ([TM-005](ZEB-OPS-TM-005-technical-support-track.fr.md) §6). |
 | Retirer une fonctionnalité aux seuls gestionnaires | C’est le rôle qui décide de ce qu’une personne peut faire. |
 | Paie, signature électronique, appels de groupe | Non disponible. |
 
@@ -221,3 +220,4 @@ les organisations :
 | 1.41 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.22 à 1.41 (« approve the updated manual and staff training ») |
 | 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail et Mon équipe : publiés. Approbation du propriétaire nécessaire |
 | 1.43 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mes rendez-vous et le rappel, en staging seulement. Approbation du propriétaire nécessaire |
+| 1.44 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Mot de passe oublié ?** est sur la page de connexion : retiré de la liste de ce qui n’existe pas. Approbation du propriétaire nécessaire |

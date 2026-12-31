@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.30
+version: 1.31
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -118,7 +118,7 @@ Knowledge Center. That is how the next request becomes easy.
 | What they say | Fix |
 | --- | --- |
 | "Unable to sign in. Please check your email and password." | This message appears for every sign-in failure. Check in order: spelling of the email, capital letters in the password, their connection. There is only email and password, no sign-in with Google. Then send a reset |
-| Forgot password | There is no link on the sign-in page. Admin → Users → the account → **Reset Password**: an email "Reset your Zebron password" goes to the account's address. Check spam. Article: "Creating a Zebron account and signing in" |
+| Forgot password | First the person: sign-in page, type the email address, **Forgot your password?** The page says a link was sent even when the address has no account. No email: Admin → Users → the account → **Reset Password**: an email "Reset your Zebron password" goes to the account's address. Check spam. Article: "Creating a Zebron account and signing in" |
 | The reset email never arrives | Is it the right account? Is the daily email limit reached (Admin → Usage and costs)? Then escalate |
 | "An account with this email address already exists" | They have an account: sign in, or reset |
 | Changed email address | Section 9 first (check identity), then a platform administrator changes it in Admin → Users. It changes the sign-in |
@@ -432,6 +432,9 @@ compare. All names are invented.
 password."
 
 **Triage:** Zebron, Account & sign-in, normal.
+
+**First:** did they try **Forgot your password?** on the sign-in page? If not, tell them
+how. If no email came, do it for them:
 
 **Model answer:** "Hello Awa, I have sent an email named *Reset your Zebron
 password* to the address of your account. Open it and choose a new password. If you
@@ -936,3 +939,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.28 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released. Owner approval needed |
 | 1.29 | 2026-12-31 | Zebron platform team (written with Claude) | §6: corrected, there is no sign-in with Google; the new article on accounts. Owner approval needed |
 | 1.30 | 2026-12-31 | Zebron platform team (written with Claude) | Questions about staff appointments and the reminder (staging only). Owner approval needed |
+| 1.31 | 2026-12-31 | Zebron platform team (written with Claude) | §6 and practice 1: people use **Forgot your password?** first. Owner approval needed |

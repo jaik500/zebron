@@ -53,7 +53,7 @@ organizations, with one role in each.
 | Backend | **Cloud Functions v2**, Node 24, firebase-admin 14, firebase-functions 7, region us-central1, TypeScript in `functions/src`, compiled to `functions/lib` |
 | Database | Cloud Firestore (default database, nam5) with `firestore.rules` and `firestore.indexes.json` |
 | Files | Cloud Storage with `storage.rules` |
-| Auth | Firebase Auth: email/password and Google sign-in |
+| Auth | Firebase Auth: email/password (no Google button on the site); **Forgot your password?** on `/login` (`core/services/password-reset.ts`) gives the same answer with or without an account |
 | Email | Resend: outbound mail and an inbound webhook (`receiveInboundEmail`) |
 | AI | Google Gemini (`GEMINI_API_KEY`): help assistant and admin AI tools |
 | Translation | Google Cloud Translation (API enabled per project, no key): chat messages on request, `translateChatMessage`; stops below the free 500,000 characters a month |

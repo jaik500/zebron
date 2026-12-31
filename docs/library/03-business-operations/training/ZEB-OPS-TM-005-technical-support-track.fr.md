@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.30
+version: 1.31
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -124,8 +124,8 @@ qui tient le Centre de connaissances. La prochaine demande sera plus facile.
 
 | Ce que dit la personne | Solution |
 | --- | --- |
-| « Unable to sign in. Please check your email and password. » (message en anglais) | Il s’affiche pour tout échec de connexion. Vérifiez dans l’ordre : l’orthographe de l’e-mail, les majuscules du mot de passe, la connexion internet. Il n’y a que l’e-mail et le mot de passe, pas de connexion avec Google. Puis envoyez une réinitialisation |
-| Mot de passe oublié | Il n’y a pas de lien sur la page de connexion. Admin → Users → le compte → **Reset Password** : un e-mail « Reset your Zebron password » part à l’adresse du compte. Regarder les indésirables. Article : « Creating a Zebron account and signing in » |
+| « Connexion impossible. Vérifiez votre adresse e-mail et votre mot de passe. » | Il s’affiche pour tout échec de connexion. Vérifiez dans l’ordre : l’orthographe de l’e-mail, les majuscules du mot de passe, la connexion internet. Il n’y a que l’e-mail et le mot de passe, pas de connexion avec Google. Puis envoyez une réinitialisation |
+| Mot de passe oublié | D’abord la personne : page de connexion, saisir l’adresse e-mail, **Mot de passe oublié ?** La page dit qu’un lien a été envoyé même si l’adresse n’a pas de compte. Pas d’e-mail : Admin → Users → le compte → **Reset Password** : un e-mail « Reset your Zebron password » part à l’adresse du compte. Regarder les indésirables. Article : « Creating a Zebron account and signing in » |
 | L’e-mail de réinitialisation n’arrive pas | Est-ce le bon compte ? La limite d’e-mails du jour est-elle atteinte (Admin → Usage and costs) ? Ensuite, transmettez |
 | « An account with this email address already exists » | La personne a déjà un compte : se connecter, ou réinitialiser |
 | Changement d’adresse e-mail | D’abord la section 9 (vérifier l’identité), puis un administrateur de la plateforme la change dans Admin → Users. Cela change la connexion |
@@ -443,6 +443,9 @@ Cachez la réponse, décidez à voix haute (sécurité, qui répond, priorité, 
 de passe. »
 
 **Tri :** Zebron, Compte et connexion, normale.
+
+**D’abord :** la personne a-t-elle essayé **Mot de passe oublié ?** sur la page de
+connexion ? Sinon, expliquez-lui. Si aucun e-mail n’est arrivé, faites-le pour elle :
 
 **Réponse modèle :** « Bonjour Awa, je viens d’envoyer un e-mail intitulé *Reset your
 Zebron password* à l’adresse de votre compte. Ouvrez-le et choisissez un nouveau mot de
@@ -968,3 +971,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.28 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié. Approbation du propriétaire nécessaire |
 | 1.29 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : corrigé, il n’y a pas de connexion avec Google ; le nouvel article sur les comptes. Approbation du propriétaire nécessaire |
 | 1.30 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les rendez-vous du personnel et le rappel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.31 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 et exercice 1 : la personne utilise d’abord **Mot de passe oublié ?** ; les messages de connexion sont en français. Approbation du propriétaire nécessaire |

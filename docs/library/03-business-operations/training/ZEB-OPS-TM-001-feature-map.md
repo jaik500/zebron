@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.43
+version: 1.44
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -162,7 +162,6 @@ For organizations:
 | Showing response times to the people who ask, public holidays in the opening hours, tickets answered or closed automatically | Not built. Response times are for the managers. |
 | Subscriptions or online payment for organizations | Not built. Quote only a price shown on /pricing. If it says "Prices are being prepared", pass the question to the Zebron owner. |
 | Payment, delivery or buyer protection in Market and Services | People pay each other outside Zebron. |
-| Forgot password on the sign-in page | Support sends a reset email ([TM-005](ZEB-OPS-TM-005-technical-support-track.md) §6). |
 | Turning a feature off for managers only | The role decides what a person can do. |
 | Payroll, electronic signatures, group calls | Not available. |
 
@@ -218,3 +217,4 @@ For organizations:
 | 1.41 | 2026-12-31 | Zebron owner | Approved 1.22 to 1.41 ("approve the updated manual and staff training") |
 | 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | My work and My team: released. Owner approval needed |
 | 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | My appointments and the reminder, on staging only. Owner approval needed |
+| 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | **Forgot your password?** is on the sign-in page: no longer in the list of what is not available. Owner approval needed |
