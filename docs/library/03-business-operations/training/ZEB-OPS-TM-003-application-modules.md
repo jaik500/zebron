@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.74
+version: 1.75
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1862,3 +1862,4 @@ switch to the class lists (whole process)".
 | 1.71 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school is on staging, with a picture. Owner approval needed |
 | 1.72 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: the Name list of the Staff tab (staging only). Owner approval needed |
 | 1.74 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: snapshots, image of the school, Coming soon (this version not on staging yet). Owner approval needed |
+| 1.75 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: where **Assign** is, picture of the ticked steps. Owner approval needed |
