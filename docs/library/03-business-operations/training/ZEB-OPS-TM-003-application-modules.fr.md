@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.75
+version: 1.76
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -985,7 +985,7 @@ administrateur l’active. 5. Aucun gérant ne peut venir et la caisse n’est p
 Un administrateur ou le propriétaire désactive le contrôle depuis n’importe quel
 appareil.
 
-**Signaler un problème depuis la caisse** (staging seulement)
+**Signaler un problème depuis la caisse**
 
 *Démonstration :* mettez trois produits dans une vente. **⋮ → Signaler un problème**,
 **Imprimante**, **Oui** ; lisez **Ce qui sera envoyé** à voix haute, puis **Envoyer**.
@@ -1981,3 +1981,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.72 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : la liste Nom de l’onglet Personnel (staging seulement). Approbation du propriétaire nécessaire |
 | 1.74 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : aperçus, image de l’école, Bientôt (cette version pas encore en staging). Approbation du propriétaire nécessaire |
 | 1.75 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : où se trouve **Assigner**, image des étapes cochées. Approbation du propriétaire nécessaire |
+| 1.76 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approbation du propriétaire nécessaire |

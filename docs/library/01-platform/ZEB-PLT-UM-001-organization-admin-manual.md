@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.48
+version: 1.49
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -549,8 +549,7 @@ Owner requests go straight to Zebron. The requester or the owner can
 4. When it ends, the organization is suspended, everyone is emailed, and data
    is kept for 90 days for export.
 
-**Reports from a till** (organizations with Zebron POS; *being tested, not on
-zebron.org yet*)
+**Reports from a till** (organizations with Zebron POS)
 
 A cashier who presses **⋮ → Report a problem** at the till sends a ticket to
 your managers: **Administration → Support Tickets → Requests from members**. The
@@ -856,3 +855,4 @@ reason on that page; contact Zebron.
 | 1.46 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Assign training? tells an organization without Courses how to request it (staging only until released). Owner approval needed |
 | 1.47 | 2026-12-31 | Zebron platform team (written with Claude) | §5: choose staff for online booking in the Name list (staging only). Owner approval needed |
 | 1.48 | 2026-12-31 | Zebron platform team (written with Claude) | §7: where **Assign** is (three dots of a published course); two pictures. Owner approval needed |
+| 1.49 | 2026-12-31 | Zebron platform team (written with Claude) | §8: **Report a problem** from the till is released (ZEB-PLT-RN-161). Owner approval needed |

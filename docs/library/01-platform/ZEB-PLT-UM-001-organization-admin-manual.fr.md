@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.48
+version: 1.49
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -608,8 +608,7 @@ propriétaire peut **Retirer la demande** tant qu’elle est ouverte.
 4. À la fin, l’organisation est suspendue, tout le monde reçoit un e-mail et
    les données sont gardées 90 jours pour export.
 
-**Signalements depuis une caisse** (organisations avec Zebron POS ; *en test, pas
-encore sur zebron.org*)
+**Signalements depuis une caisse** (organisations avec Zebron POS)
 
 Un caissier qui clique sur **⋮ → Signaler un problème** à la caisse envoie un
 ticket à vos gestionnaires : **Administration → Demandes d’assistance → Demandes
@@ -946,3 +945,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.46 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Assigner une formation ? indique à une organisation sans les cours comment les demander (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.47 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : choisir le personnel des rendez-vous dans la liste Nom (staging seulement). Approbation du propriétaire nécessaire |
 | 1.48 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : où se trouve **Assigner** (trois points d’un cours publié) ; deux images. Approbation du propriétaire nécessaire |
+| 1.49 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approbation du propriétaire nécessaire |

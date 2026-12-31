@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.18
+version: 1.19
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -595,8 +595,6 @@ The product has no English name yet. A manager adds it on the product.
 
 ### Report a problem from the till
 
-*Being tested; not on zebron.org yet.*
-
 The sale you are making stays as it is.
 
 1. Click **⋮ → Report a problem** (also on the **Unsent sales** page).
@@ -663,3 +661,4 @@ click **Send now**.
 | 1.17 | 2026-12-28 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.17 | 2026-12-31 | Zebron owner | Approved 1.15 to 1.17 ("approve the updated manual and staff training") |
 | 1.18 | 2026-12-31 | Zebron platform team (written with Claude) | §5 and §17: **Report a problem** from the till (being tested). Owner approval needed |
+| 1.19 | 2026-12-31 | Zebron platform team (written with Claude) | §17: **Report a problem** from the till is released (ZEB-PLT-RN-161). Owner approval needed |

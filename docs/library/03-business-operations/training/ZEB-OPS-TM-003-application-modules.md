@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.75
+version: 1.76
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -921,7 +921,7 @@ were not sent. Are they lost? No: when it is online they arrive once, marked for
 administrator switches it on. 5. No manager can come and the till is not approved? An
 administrator or owner switches the check off from any device.
 
-**Report a problem from the till** (staging only)
+**Report a problem from the till**
 
 *Demonstrate:* put three products in a sale. **⋮ → Report a problem**, **Printer**,
 **Yes**; read **What will be sent** aloud, then **Send**. The sale is still there:
@@ -1863,3 +1863,4 @@ switch to the class lists (whole process)".
 | 1.72 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: the Name list of the Staff tab (staging only). Owner approval needed |
 | 1.74 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: snapshots, image of the school, Coming soon (this version not on staging yet). Owner approval needed |
 | 1.75 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: where **Assign** is, picture of the ticked steps. Owner approval needed |
+| 1.76 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: **Report a problem** from the till is released (ZEB-PLT-RN-161). Owner approval needed |

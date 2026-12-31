@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.18
+version: 1.19
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -644,8 +644,6 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 
 ### Signaler un problème depuis la caisse
 
-*En test ; pas encore sur zebron.org.*
-
 La vente en cours reste telle quelle.
 
 1. Cliquez sur **⋮ → Signaler un problème** (aussi sur la page **Ventes non
@@ -715,3 +713,4 @@ collègue peut cliquer sur **Envoyer maintenant**.
 | 1.17 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.17 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.15 à 1.17 (« approve the updated manual and staff training ») |
 | 1.18 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 et §17 : **Signaler un problème** depuis la caisse (en test). Approbation du propriétaire nécessaire |
+| 1.19 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §17 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.38
+version: 1.39
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -334,8 +334,8 @@ inventaire (les remboursements aussi avec Zebron POS seul) :
 | Cet appareil n’est pas encore une caisse (ZPOS-DEV-002) | Un gérant se connecte sur cet appareil et l’approuve. Aucun gérant ne peut venir : un administrateur ou le propriétaire utilise **⋮ → Caisses → Désactiver le contrôle**. **Ne faites jamais effacer le navigateur** : les ventes non envoyées seraient perdues |
 | Cette caisse est maintenant sur un autre appareil, ou cet appareil est bloqué (ZPOS-DEV-003, 004) | **⋮ → Caisses** dit qui l’a fait et quand. Laissez l’ancien appareil en ligne jusqu’à l’envoi de ses ventes. Autres numéros : ZEB-POS-ERR-001 |
 | Les reçus commencent soudain par C1B-000001 | C’est voulu : la caisse a changé d’appareil |
-| Un ticket **Caisse C1, … : imprimante** (staging seulement) | Envoyé depuis la caisse. Lisez **Pouvez-vous encore vendre ?**, puis les ventes refusées et la dernière erreur (ZEB-POS-ERR-001). Refusées au-dessus de 0 : section 8, et **personne ne vide le navigateur**. L’imprimante ou l’internet du magasin concerne son gestionnaire |
-| « Mon signalement n’est jamais arrivé » (staging seulement) | **Ventes non envoyées → Signalements non envoyés** sur cette caisse : il attend internet ou son auteur, ou le magasin a atteint 10 par heure. **Envoyer maintenant** |
+| Un ticket **Caisse C1, … : imprimante** | Envoyé depuis la caisse. Lisez **Pouvez-vous encore vendre ?**, puis les ventes refusées et la dernière erreur (ZEB-POS-ERR-001). Refusées au-dessus de 0 : section 8, et **personne ne vide le navigateur**. L’imprimante ou l’internet du magasin concerne son gestionnaire |
+| « Mon signalement n’est jamais arrivé » | **Ventes non envoyées → Signalements non envoyés** sur cette caisse : il attend internet ou son auteur, ou le magasin a atteint 10 par heure. **Envoyer maintenant** |
 | **Performance** diffère du rapport Z | Choisissez le même jour et la même caisse. Les ventes arrivées après la clôture font la différence : la liste le dit. Sinon, transmettez avec le magasin, le jour et les deux totaux |
 | **Performance** affiche « pas de comparaison » | C’est voulu : pas de chiffres à toutes ces dates |
 | Les dernières ventes manquent dans **Performance** | Elle s’arrête à la dernière heure pleine. Pour les suivantes : le **Journal**. Une caisse est-elle hors ligne ? Remettez-la en ligne |
@@ -987,3 +987,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.36 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école est en staging. Approbation du propriétaire nécessaire |
 | 1.37 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Personnel sans rendez-vous : le choisir dans la liste Nom (staging seulement). Approbation du propriétaire nécessaire |
 | 1.38 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : blocs qui disent Bientôt. Approbation du propriétaire nécessaire |
+| 1.39 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approbation du propriétaire nécessaire |
