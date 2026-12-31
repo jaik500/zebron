@@ -24,6 +24,7 @@ import {
   AUDIENCES, AboutError, Audience, Data, KINDS, Kind, LIMITS, PHOTO_MAX_BYTES, RESTORE_DAYS, Section, Setup, checkLimits, checkSize, filesOf, hasContent, inOrder,
   moved, newSection, photoFile, readContent, readTitle, same, staffView, startPage,
 } from "./about-page-core";
+import {aboutChanged} from "./educore/educore-home";
 import {educoreHome, rolesOf} from "./educore/educore-store";
 import {readPhoto} from "./inventory/inventory-core";
 import {ORGANIZATION_ROLE_RANK, OrganizationCaller, loadOrganizationCaller, recordOrganizationEvent} from "./organization-caller";
@@ -102,8 +103,10 @@ async function change(context: Context, edit: (page: Page, transaction: Transact
       checkSize(view);
       transaction.set(staffRef(organization), {...view, updatedAt: Date.now()});
     }
-    return {page, dropped, event};
+    return {page, dropped, event, view: same(staffView(before.setup, before.sections), view) ? null : view};
   });
+  // The school home shows the motto and a photo.
+  if (result.view) await aboutChanged(organizationId, result.view as unknown as Data);
   if (result.event) {
     const {event} = result;
     await recordOrganizationEvent(organizationId, caller, {

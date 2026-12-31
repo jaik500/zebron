@@ -3,13 +3,13 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.17
+version: 1.18
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-31
 created: 2026-12-05
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-31
 next_review: 2027-06-05
 classification: Public
 language: en
@@ -156,7 +156,7 @@ Sales you already made are still sent.
 
 Click **⋮** at the far right of the top bar. Cashiers see **Till**,
 **Find an item** and **Settings**. Managers also see **Products**, **Journal**, **Performance**, **Mobile money**,
-**Close the day** and **Tills**.
+**Close the day** and **Tills**. Everyone sees **Report a problem** (§17).
 
 ![The top bar and the menu of a manager](/images/guide/pos/menu.en.png)
 
@@ -593,6 +593,35 @@ The product has no English name yet. A manager adds it on the product.
 
 ## 17. Getting help
 
+### Report a problem from the till
+
+*Being tested; not on zebron.org yet.*
+
+The sale you are making stays as it is.
+
+1. Click **⋮ → Report a problem** (also on the **Unsent sales** page).
+2. Choose what is wrong: **Printer**, **Scanner**, **Payment**, **Product or
+   price**, **The till** or **Something else**.
+3. **Can you still sell?** Choose **Yes** or **No**.
+4. Add a sentence if it helps. Never a customer's name, number or payment
+   details.
+5. Read **What will be sent** and click **Send**. The till shows the ticket
+   number.
+
+![The form: two choices, and everything that will be sent](/images/guide/pos/report-form.en.png)
+
+Your organization's managers get it by email and in **Administration → Support
+Tickets**. If you cannot sell, **call your manager as well**. A manager can also
+send it to **Zebron Support**.
+
+Without internet the report waits on the till and is sent by itself, after the
+sales. **Unsent sales** lists it under **Reports not sent**; a colleague can
+click **Send now**.
+
+![A report waiting on the till](/images/guide/pos/report-waiting.en.png)
+
+### Other ways
+
 1. Ask your manager.
 2. Read the help articles in Zebron (**Knowledge Center**: "Zebron POS",
    "Zebron POS: closing the day").
@@ -633,3 +662,4 @@ The product has no English name yet. A manager adds it on the product.
 | 1.16 | 2026-12-28 | Zebron platform team (written with Claude) | §9: waiting sales are tried again by themselves; §10: pictures of moving a till, a replaced till and late sales (being tested). Owner approval needed |
 | 1.17 | 2026-12-28 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.17 | 2026-12-31 | Zebron owner | Approved 1.15 to 1.17 ("approve the updated manual and staff training") |
+| 1.18 | 2026-12-31 | Zebron platform team (written with Claude) | §5 and §17: **Report a problem** from the till (being tested). Owner approval needed |

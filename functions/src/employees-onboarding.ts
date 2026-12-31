@@ -21,8 +21,10 @@
  *               with the caller's verified email and no account yet (those
  *               are linked to the caller).
  */
-import { DocumentData, DocumentReference, FieldValue, Timestamp, getFirestore } from "firebase-admin/firestore";
+import { DocumentData, DocumentReference, DocumentSnapshot, FieldValue, Timestamp, getFirestore } from "firebase-admin/firestore";
+import { getAuth } from "firebase-admin/auth";
 import { getStorage } from "firebase-admin/storage";
+import { logger } from "firebase-functions";
 import { CallableRequest, HttpsError } from "firebase-functions/v2/https";
 import { ORGANIZATION_ROLE_RANK, OrganizationCaller, recordOrganizationEvent } from "./organization-caller";
 import { linkEquipmentAccount } from "./inventory/inventory-employees";
@@ -40,7 +42,9 @@ import {
   employeeDocumentFolder,
   employeeStatus,
   readChecklist,
+  shownChecklist,
   tickChecklist,
+  tickTraining,
 } from "./employees-core";
 
 type Data = Record<string, unknown>;
@@ -119,7 +123,9 @@ export async function applyTemplate(organizationId: string, caller: Organization
   const checklist = checklistFromTemplate(steps);
   await ref.update({ checklist, updatedAt: FieldValue.serverTimestamp() });
   await audit(organizationId, caller, ref.id, String(existing.name ?? ""), "checklist_added", `Onboarding checklist added: ${existing.name ?? ""}`);
-  return { checklist };
+  await tickAssignedTraining(organizationId, ref, existing.userId);
+  const saved = readChecklist((await ref.get()).get("checklist"));
+  return { checklist: shownChecklist(saved, Boolean(existing.userId)) };
 }
 
 /** Ticks one step, in a transaction so two people ticking at once both count. */
@@ -137,8 +143,64 @@ export async function tickStep(
     const result = tickChecklist(readChecklist(data.checklist), stepId, done, actor);
     if (!result.ok) throw new HttpsError("failed-precondition", result.error);
     transaction.update(ref, { checklist: result.value, updatedAt: FieldValue.serverTimestamp() });
-    return { checklist: result.value, label: String(data.name ?? ""), stepText: result.value.find((item) => item.id === stepId)?.text ?? "" };
+    return { checklist: shownChecklist(result.value, Boolean(data.userId)), label: String(data.name ?? ""), stepText: result.value.find((item) => item.id === stepId)?.text ?? "" };
   });
+}
+
+// ---------------------------------------------------------------- steps Zebron ticks
+
+async function tickTrainingStep(ref: DocumentReference, by: { uid: string; name: string }): Promise<void> {
+  await getFirestore().runTransaction(async (transaction) => {
+    const checklist = tickTraining(readChecklist((await transaction.get(ref)).get("checklist")), by);
+    if (checklist) transaction.update(ref, { checklist, updatedAt: FieldValue.serverTimestamp() });
+  });
+}
+
+/** Ticks the training step when this person already has a course from the organization. Never throws. */
+export async function tickAssignedTraining(organizationId: string, ref: DocumentReference, userId: unknown): Promise<void> {
+  if (typeof userId !== "string" || !userId || !organizationId) return;
+  try {
+    const found = await getFirestore().collection("organizations").doc(organizationId).collection("courseAssignments").where("userId", "==", userId).limit(1).get();
+    if (!found.empty) await tickTrainingStep(ref, { uid: String(found.docs[0].get("assignedBy") ?? ""), name: String(found.docs[0].get("assignedByName") ?? "") });
+  } catch (error) {
+    logger.warn("The training step was not ticked.", { organizationId, employeeId: ref.id, error });
+  }
+}
+
+/** Links a record made by hand to the account that signs in with its (verified) email. */
+async function linkRecord(ref: DocumentReference, uid: string): Promise<void> {
+  const organizationId = ref.parent.parent?.id ?? "";
+  await ref.update({ userId: uid }).catch(() => undefined);
+  await linkEquipmentAccount(organizationId, ref.id, uid);
+  await tickAssignedTraining(organizationId, ref, uid);
+}
+
+async function verifiedEmail(uid: string): Promise<string> {
+  const user = await getAuth().getUser(uid);
+  return user.emailVerified && user.email ? user.email.toLowerCase() : "";
+}
+
+/**
+ * A course was assigned: ticks "Training assigned" on the person's record,
+ * linking the record first when only its email matches. Never throws.
+ */
+export async function trainingWasAssigned(organizationId: string, userId: string, by: { uid: string; name: string }, emailOf = verifiedEmail): Promise<void> {
+  if (!organizationId || !userId) return;
+  try {
+    const employees = getFirestore().collection("organizations").doc(organizationId).collection("employees");
+    const current = (doc: DocumentSnapshot) => employeeStatus(millis(doc.get("startDate")) ?? 0, millis(doc.get("endDate"))) !== "ended";
+    const linked = await employees.where("userId", "==", userId).limit(20).get();
+    if (!linked.empty) {
+      await Promise.all(linked.docs.filter(current).map((doc) => tickTrainingStep(doc.ref, by)));
+      return;
+    }
+    const email = await emailOf(userId);
+    if (!email) return;
+    const byEmail = await employees.where("email", "==", email).limit(20).get();
+    await Promise.all(byEmail.docs.filter((doc) => !doc.get("userId") && current(doc)).map((doc) => linkRecord(doc.ref, userId)));
+  } catch (error) {
+    logger.warn("The training step was not ticked.", { organizationId, error });
+  }
 }
 
 // ---------------------------------------------------------------- documents
@@ -232,18 +294,17 @@ export async function myEmployment(request: CallableRequest<unknown>): Promise<D
     employees.where("userId", "==", uid).limit(20).get(),
     email ? employees.where("email", "==", email).limit(20).get() : Promise.resolve(null),
   ]);
-  const records = new Map<string, FirebaseFirestore.QueryDocumentSnapshot>();
+  const records = new Map<string, DocumentSnapshot>();
   for (const doc of linked.docs) records.set(doc.ref.path, doc);
   for (const doc of byEmail?.docs ?? []) {
     if (records.has(doc.ref.path) || doc.get("userId")) continue;
     // A record made by hand with this person's verified email: link it to their account.
-    await doc.ref.update({ userId: uid }).catch(() => undefined);
-    await linkEquipmentAccount(doc.ref.parent.parent?.id ?? "", doc.id, uid);
-    records.set(doc.ref.path, doc);
+    await linkRecord(doc.ref, uid);
+    records.set(doc.ref.path, await doc.ref.get());
   }
   const result: Data[] = [];
   for (const doc of records.values()) {
-    const data = doc.data();
+    const data = doc.data() ?? {};
     const organizationId = doc.ref.parent.parent?.id ?? "";
     if (!organizationId) continue;
     const [organization, contracts] = await Promise.all([
@@ -262,7 +323,7 @@ export async function myEmployment(request: CallableRequest<unknown>): Promise<D
       endDate,
       status: employeeStatus(startDate, endDate),
       manager: data.manager ?? "",
-      checklist: readChecklist(data.checklist),
+      checklist: shownChecklist(readChecklist(data.checklist), true),
       documents: contracts.docs.map((contract) => toDocument(contract.id, contract.data())),
     });
   }

@@ -8,6 +8,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { AuthService } from '../../core/services/auth.service';
 import { ConfirmationService } from '../../core/services/confirmation.service';
+import { MarketBuyerService } from './market-buyer.service';
 import { MarketItem, MarketStatus, canRenew, daysLeft, priceText } from './market.model';
 import { MarketService } from './market.service';
 
@@ -81,6 +82,7 @@ const STATUS_LABEL: Record<MarketStatus, string> = {
                 }
                 @if (it.status === 'sold') {
                   <button mat-menu-item type="button" (click)="setStatus(it, 'active')"><mat-icon aria-hidden="true">undo</mat-icon><span>{{ 'Mark as available' | t }}</span></button>
+                  <button mat-menu-item type="button" (click)="buyers.ask(it.id, it.title, false)"><mat-icon aria-hidden="true">how_to_reg</mat-icon><span>{{ 'Who bought it?' | t }}</span></button>
                 }
                 @if (renewable(it)) {
                   <button mat-menu-item type="button" (click)="renew(it)"><mat-icon aria-hidden="true">autorenew</mat-icon><span>{{ 'Renew' | t }}</span></button>
@@ -106,6 +108,7 @@ export class MarketMineComponent {
   private readonly toast = inject(HotToastService);
   private readonly confirmation = inject(ConfirmationService);
 
+  protected readonly buyers = inject(MarketBuyerService);
   protected readonly limitText = '{listed} of 30 items listed. Each listing lasts 30 days.';
   protected readonly loading = signal(true);
   protected readonly busy = signal(false);
@@ -166,6 +169,7 @@ export class MarketMineComponent {
       this.replace({ ...item, status });
       this.toast.success(this.i18n.t(status === 'sold' ? 'Marked as sold.' : status === 'paused' ? 'Item paused.' : 'Item listed again.'));
     });
+    if (status === 'sold' && this.items().find((other) => other.id === item.id)?.status === 'sold') await this.buyers.ask(item.id, item.title);
   }
 
   protected async renew(item: MarketItem): Promise<void> {

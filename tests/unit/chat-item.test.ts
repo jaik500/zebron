@@ -16,6 +16,7 @@ describe('chat item card', () => {
   it('reads stored items and drops malformed ones', () => {
     const stored = chatItemFrom({ id: 'i1', title: 'Sofa', price: 20000, currency: 'XAF', photos: [photo], sellerId: 's1' });
     expect(normalizeChatItem(stored)).toEqual(stored);
+    expect(normalizeChatItem({ ...stored, kind: 'service' })?.kind).toBe('service');
     expect(normalizeChatItem(undefined)).toBeNull();
     expect(normalizeChatItem('x')).toBeNull();
     expect(normalizeChatItem({ ...stored, kind: 'job' })).toBeNull();
