@@ -990,7 +990,7 @@ ticket at `/support`.
 | 1.103 | 2026-12-31 | Zebron platform team (written with Claude) | §13: links of the sources in the help assistant are on zebron.org (ZEB-PLT-RN-155), with a picture. Owner approval needed |
 | 1.104 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |
 | 1.105 | 2026-12-31 | Zebron platform team (written with Claude) | §3: creating an account, signing in and a forgotten password, with a picture; corrected: there is no sign-in with Google. Owner approval needed |
-| 1.106 | 2026-12-31 | Zebron platform team (written with Claude) | §6: Your appointments and the small reminder; §12 (staging only). Owner approval needed |
+| 1.106 | 2026-12-31 | Zebron platform team (written with Claude) | §6: Your appointments and the small reminder; §12 (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.107 | 2026-12-31 | Zebron platform team (written with Claude) | §3: **Forgot your password?** on the sign-in page, with a picture. Owner approval needed |
 | 1.108 | 2026-12-31 | Zebron platform team (written with Claude) | §7: reviews of Market sellers and services, Who bought it? On staging. Owner approval needed |
 | 1.109 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron also ticks onboarding steps (staging only until released). Owner approval needed |

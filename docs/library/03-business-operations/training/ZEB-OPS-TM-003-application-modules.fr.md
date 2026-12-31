@@ -1919,9 +1919,9 @@ school, from the switch to the class lists (whole process) ».
 | 1.59 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 14 : les liens dans l’assistant d’aide sont sur zebron.org, avec une image. Approbation du propriétaire nécessaire |
 | 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : Mon travail est publié. Approbation du propriétaire nécessaire |
 | 1.61 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : créer un compte et se connecter, avec une image et le nouvel article. Approbation du propriétaire nécessaire |
-| 1.62 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : les rendez-vous de chacun et le rappel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.62 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : les rendez-vous de chacun et le rappel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.63 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : **Mot de passe oublié ?** sur la page de connexion. Approbation du propriétaire nécessaire |
 | 1.64 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école dans EduCore (pas encore en staging). Approbation du propriétaire nécessaire |
 | 1.65 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : avis sur les vendeurs et les services, sur staging seulement. Approbation du propriétaire nécessaire |
 | 1.66 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes que Zebron coche, Assigner une formation ? (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
-| 1.67 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : Mes rendez-vous et le rappel sont sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.67 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : Mes rendez-vous et le rappel sont sur zebron.org. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |

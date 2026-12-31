@@ -908,6 +908,6 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.39 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : images de Mon équipe et de Donner une tâche |
 | 1.39 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.33 à 1.39 (« approve the updated manual and staff training ») |
 | 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |
-| 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : Les rendez-vous de votre personnel, Mes rendez-vous et le rappel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : Les rendez-vous de votre personnel, Mes rendez-vous et le rappel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis sur la boutique de l’organisation sur le Marché. Sur staging. Approbation du propriétaire nécessaire |
 | 1.43 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche lui-même les étapes du compte et de la formation ; Assigner une formation ? sur la fiche (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |

@@ -220,8 +220,8 @@ les organisations :
 | 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.22 à 1.41 (« approve the updated manual and staff training ») |
 | 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail et Mon équipe : publiés. Approbation du propriétaire nécessaire |
-| 1.43 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mes rendez-vous et le rappel, en staging seulement. Approbation du propriétaire nécessaire |
+| 1.43 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mes rendez-vous et le rappel, en staging seulement. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.44 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Mot de passe oublié ?** est sur la page de connexion : retiré de la liste de ce qui n’existe pas. Approbation du propriétaire nécessaire |
 | 1.45 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école (pas encore en staging). Approbation du propriétaire nécessaire |
 | 1.46 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Avis sur les vendeurs du Marché et les services, sur staging seulement. Approbation du propriétaire nécessaire |
-| 1.47 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mes rendez-vous et le rappel sont sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.47 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mes rendez-vous et le rappel sont sur zebron.org. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |

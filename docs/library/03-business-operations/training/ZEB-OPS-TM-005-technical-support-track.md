@@ -941,7 +941,7 @@ number of sales, exact message, and "nothing was cleared".
 | 1.27 | 2026-12-31 | Zebron owner | Approved 1.19 to 1.27 ("approve the updated manual and staff training") |
 | 1.28 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released. Owner approval needed |
 | 1.29 | 2026-12-31 | Zebron platform team (written with Claude) | §6: corrected, there is no sign-in with Google; the new article on accounts. Owner approval needed |
-| 1.30 | 2026-12-31 | Zebron platform team (written with Claude) | Questions about staff appointments and the reminder (staging only). Owner approval needed |
+| 1.30 | 2026-12-31 | Zebron platform team (written with Claude) | Questions about staff appointments and the reminder (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.31 | 2026-12-31 | Zebron platform team (written with Claude) | §6 and practice 1: people use **Forgot your password?** first. Owner approval needed |
 | 1.32 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: two questions about the home of the school (not on staging yet). Owner approval needed |
 | 1.33 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of sellers and services: the message about writing first. Owner approval needed |
