@@ -37,7 +37,7 @@ The owner's full idea has 16 modules. The first version has three. This order is
 | --- | --- | --- |
 | **Preview** | A page to click through, with an invented school | Ready |
 | **1. Core** | Pupils, classes and school years; fees, instalments, payments and receipts; marks, averages, ranks and report cards | Now, on staging (section 7) |
-| **After version 1: school home** | A first page that each school arranges itself (ZEB-EDU-ARC-002, phase A) | Accepted 31 December 2026; on staging, not on zebron.org |
+| **After version 1: school home** | A first page that each school arranges itself (ZEB-EDU-ARC-002, phase A) | Accepted 31 December 2026; on staging and, for platform administrators only, on zebron.org |
 | **Then: achievements and activities** | Awards, scholarships, clubs, responsibilities, competitions (section 10) | Report cards and phase 1 of the About page (ZEB-PLT-ARC-008) are finished |
 | **2. School life** | Attendance, timetables, admissions, promotion to the next class | Pilot schools have finished one full term with version 1 |
 | **3. Parents** | Access to report cards, balances and announcements (ZEB-EDU-ARC-002) | The lawyer has answered, and a pilot school works with EduCore. Sign-in with Google or email first |
