@@ -3,21 +3,21 @@ id: ZEB-EDU-ARC-002
 title: "Zebron EduCore: school home, parent portal and student portal (plan)"
 application: Zebron EduCore
 type: Architecture
-version: 0.1
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-31
 created: 2026-12-31
-last_reviewed:
-next_review:
+last_reviewed: 2026-12-31
+next_review: 2027-12-31
 classification: Internal
 language: en
 ---
 
 # Zebron EduCore: school home, parent portal and student portal (plan)
 
-**Status:** a plan for the owner's decision. Nothing in it is built. The decisions are in section 14.
+**Status:** accepted by the owner on 31 December 2026, all ten decisions of section 14. Phase A (school home) is built in the code and not on staging yet: ZEB-EDU-ARC-001, section 14. The other phases are not built.
 
 ## 1. Purpose
 
@@ -435,9 +435,11 @@ Notifications on the telephone are free. No SMS and no automatic WhatsApp. Email
 
 **Documentation:** no knowledge article, manual or training guide changes with this plan, because nothing changes for users. Each phase brings its own. When the owner accepts the order, ZEB-EDU-STR-001 (sections 2 and 7) is updated.
 
-## 14. Decisions for the owner
+## 14. Decisions of the owner
 
-| # | Question | Recommendation |
+**Accepted on 31 December 2026, all ten as recommended ("yes to all").** The questions of decision 4 are ready to send in ZEB-EDU-COM-001. Putting a phase on staging and on zebron.org is asked each time.
+
+| # | Question | Accepted |
 | --- | --- | --- |
 | 1 | Build phase A (school home) first, in place of the "head's overview"? | **Yes.** It uses data that exists and concerns no parent or pupil account |
 | 2 | Who arranges the home? | **The owner and the head**, one layout for each school, with a choice of roles for each widget. A role never sees more than today |
@@ -455,6 +457,7 @@ Notifications on the telephone are free. No SMS and no automatic WhatsApp. Email
 - ZEB-EDU-STR-001: plan of EduCore (order of versions, awards and clubs)
 - ZEB-EDU-ARC-001: design of what is built
 - ZEB-EDU-UM-001: user manual
+- ZEB-EDU-COM-001: questions for the lawyer, French and English
 - ZEB-PLT-ARC-008: About our school
 - ZEB-PLT-ARC-007: library
 - ZEB-PLT-SEC-002, ZEB-PLT-SEC-004: record of processing, privacy policy (drafts)
@@ -465,3 +468,4 @@ Notifications on the telephone are free. No SMS and no automatic WhatsApp. Email
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-31 | Zebron platform team (written with Claude) | First draft, from the owner's three pictures and the wish for a home each school arranges itself |
+| 1.0 | 2026-12-31 | Zebron platform team (written with Claude) | The owner accepted all ten decisions ("yes to all"). Phase A built in the code |

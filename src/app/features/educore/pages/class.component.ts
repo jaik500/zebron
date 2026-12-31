@@ -24,7 +24,7 @@ import { EducoreService } from '../educore.service';
       <section class="card mt-3 grid gap-4 p-4 sm:p-5">
         <div class="flex flex-wrap items-center gap-3">
           <div class="min-w-0 flex-1"><h2 class="text-navy" translate="no" data-testid="class-title">{{ group.name }}</h2><p class="m-0 text-sm text-slate-600">{{ yearName() }} · {{ 'Pupils: {count}' | t: { count: group.pupilCount } }}</p></div>
-          @if (current()) { <a class="btn" [routerLink]="educore.base()" [queryParams]="{ class: group.id }" data-testid="class-pupils"><mat-icon>groups</mat-icon>{{ 'See the pupils' | t }}</a> }
+          @if (current()) { <a class="btn" [routerLink]="[educore.base(), 'pupils']" [queryParams]="{ class: group.id }" data-testid="class-pupils"><mat-icon>groups</mat-icon>{{ 'See the pupils' | t }}</a> }
         </div>
         @if (may) { <label class="field max-w-xs">{{ 'Name of the class' | t }}<input [(ngModel)]="name" maxlength="60" /></label> }
         <div>

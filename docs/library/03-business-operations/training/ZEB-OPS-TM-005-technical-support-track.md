@@ -3,8 +3,8 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.27
-status: Approved
+version: 1.28
+status: Draft
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-31
@@ -397,6 +397,8 @@ contact to the Zebron owner.
 | I cannot change a mark (ZEDU-MRK-002) | The term is closed. The head opens it again, with a reason. Support never changes a mark |
 | A mark on a printed report card is wrong | The head opens the term again with a reason, the mark is corrected, the term closed, and the class published again: version 2. Support never changes a card |
 | There is no button **Publish** | The term is open, or nothing changed since the last version |
+| A block is missing on Home (not on staging yet) | The school arranged its page: the owner or head opens **Arrange this page** and looks at **Who sees it**. A block without anything to show is hidden from staff |
+| Fees of the school year is not up to date | It is worked out once an hour at most; the time is under the numbers. **Who owes** is always up to date |
 | Where does the school write its mission and vision? | **About our school**, on the dashboard and in EduCore's tabs. Owner, administrators and the editors they name write it |
 | Staff do not see what was written on About our school | It is a draft: the editor presses **Publish**. Or the section is hidden or for the editors only, or the whole page is switched off (**Show this page to staff**) |
 | I cannot change About our school (ZPLT-ABT-001) | The owner or an administrator names the person under **Who may edit this page** |
@@ -931,3 +933,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.26 | 2026-12-28 | Zebron platform team (written with Claude) | Questions about My work (staging only). Owner approval needed |
 | 1.27 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.27 | 2026-12-31 | Zebron owner | Approved 1.19 to 1.27 ("approve the updated manual and staff training") |
+| 1.28 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: two questions about the home of the school (not on staging yet). Owner approval needed |

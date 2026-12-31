@@ -15,6 +15,7 @@ vi.mock("../../functions/node_modules/firebase-admin/lib/esm/storage/index.js", 
 import { deleteApp, getApps } from "../../functions/node_modules/firebase-admin/lib/app";
 import { getFirestore } from "../../functions/node_modules/firebase-admin/lib/firestore";
 import { educoreAction } from "../../functions/src/educore/educore-action";
+import { aboutChanged } from "../../functions/src/educore/educore-home";
 import { deleteInventory, readInventory } from "../../functions/src/organization-data-inventory";
 import { runDueDataDeletions } from "../../functions/src/organization-data-deletion";
 import { Timestamp } from "../../functions/node_modules/firebase-admin/lib/firestore";
@@ -330,6 +331,70 @@ describe("educoreAction", () => {
     });
   });
 
+  describe("the school home", () => {
+    const widget = (type: string, extra: Record<string, unknown> = {}) => ({ id: type, type, size: "m", roles: ["owner", "head", "bursar", "registrar", "teacher"], lines: 5, title: { en: "", fr: "" }, ...extra });
+    const field = async (name: string) => (await school().get()).get(name);
+
+    it("is arranged by the owner and the head, and never gives more than a block allows", async () => {
+      const save = (uid: string, widgets: unknown) => call(uid, "saveHome", { home: { widgets } });
+      for (const uid of ["bursar", "registrar", "teacher", "admin", "zadmin"]) expect(await refusal(save(uid, [widget("numbers")])), uid).toBe("ZEDU-ACC-002");
+      for (const uid of ["stranger", "gone"]) expect(await refusal(save(uid, [widget("numbers")])), uid).toBe("permission-denied");
+      expect(await refusal(save("head", []))).toBe("ZEDU-HOM-001");
+      expect(await refusal(save("head", Array.from({ length: 13 }, (_, index) => widget("note", { id: `n${index}`, text: { en: "x" } }))))).toBe("ZEDU-SET-003");
+      expect(await field("home")).toBeUndefined();
+      await save("head", [widget("results"), widget("note", { text: { fr: "Bonjour" } })]);
+      await save("owner", [widget("results")]);
+      expect((await field("home")).widgets).toMatchObject([{ type: "results", roles: ["owner", "head"] }]);
+      expect(await field("memberUids")).toHaveLength(4);
+    });
+
+    it("counts the teachers, also for a school opened before", async () => {
+      expect(await field("teacherCount")).toBe(1);
+      await call("owner", "saveStaff", { uid: "head", roles: ["head", "teacher"] });
+      await call("owner", "saveStaff", { uid: "head", roles: ["head", "teacher"] });
+      expect(await field("teacherCount")).toBe(2);
+      await call("owner", "removeStaff", { uid: "teacher" });
+      await call("owner", "saveStaff", { uid: "head", roles: ["head"] });
+      expect(await field("teacherCount")).toBe(0);
+      await school().update({ teacherCount: 9 });
+      await call("head", "saveHome", { home: { widgets: [widget("numbers")] } });
+      expect(await field("teacherCount")).toBe(0);
+    });
+
+    it("shows the motto and photo of the page About our school", async () => {
+      const view = (motto: string) => ({ tabs: [{ sections: [{ id: "motto", content: { text: { en: motto, fr: "" } } }, { id: "photos", content: { photos: [{ file: "photos__1.jpeg" }] } }] }] });
+      await getFirestore().doc(`organizations/${ORG}/aboutViews/staff`).set(view("Work"));
+      await call("head", "saveHome", { home: { widgets: [widget("welcome")] } });
+      expect(await field("about")).toEqual({ motto: { en: "Work", fr: "" }, photo: "photos__1.jpeg" });
+      await aboutChanged(ORG, view("Effort"));
+      expect((await field("about")).motto.en).toBe("Effort");
+      await aboutChanged(ORG, { tabs: [] });
+      expect(await field("about")).toEqual({ motto: { en: "", fr: "" }, photo: "" });
+      // An organization without a school, or that does not exist, is no error.
+      await aboutChanged(OTHER, view("x"));
+      await aboutChanged("nobody", view("x"));
+    });
+
+    it("adds up the fees for those who see them, once an hour at most", async () => {
+      const yearId = await field("currentYearId");
+      const sum = () => read(`summaries/fees_${yearId}`);
+      for (const uid of ["registrar", "teacher", "admin"]) expect(await refusal(call(uid, "sumFees")), uid).toBe("ZEDU-ACC-002");
+      await call("bursar", "saveFees", { classIds: [a], lines: [{ en: "All", fr: "", amount: 50000, dueOn: "2026-09-10" }] });
+      for (const [id, classId] of [["p1", a], ["p2", a], ["p3", b], ["p4", a]]) await call("registrar", "savePupil", { requestId: id, classId, pupil: pupil(id) });
+      await call("registrar", "leavePupil", { pupilId: "p4", leftOn: "2026-12-01", reason: "other" });
+      await call("bursar", "recordPayment", { requestId: "r1", pupilId: "p1", yearId, payment: { amount: 20000, method: "cash", reference: "" } });
+      await call("bursar", "sumFees");
+      const first = await sum();
+      expect(first).toMatchObject({ due: 100000, paid: 20000, left: 80000, late: 80000, pupils: 2, owing: 2, withoutList: 1 });
+      await call("bursar", "recordPayment", { requestId: "r2", pupilId: "p2", yearId, payment: { amount: 50000, method: "cash", reference: "" } });
+      await call("head", "sumFees");
+      expect(await sum()).toEqual(first);
+      await school().collection("summaries").doc(`fees_${yearId}`).update({ at: Timestamp.fromMillis(Date.now() - 3_700_000) });
+      await call("owner", "sumFees");
+      expect(await sum()).toMatchObject({ paid: 70000, left: 30000, owing: 1 });
+    });
+  });
+
   describe("marks", () => {
     let term = "";
     let yearId = "";
@@ -394,6 +459,26 @@ describe("educoreAction", () => {
       expect(await refusal(again("Twice"))).toBe("ZEDU-MRK-006");
       expect(await read(`classResults/${a}_${term}`)).toBeUndefined();
       await save("teacher", "start-1", { p1: { tests: 11 } });
+    });
+
+    it("are summed up for the school home with every closing and opening", async () => {
+      const sums = () => read(`summaries/results_${yearId}_${term}`);
+      await call("registrar", "savePupil", { requestId: "q1", classId: b, pupil: pupil("Other") });
+      await save("head", "start-1", { p1: { tests: 10, exam: 10 }, p2: { tests: 8, exam: 8 } });
+      await save("head", "start-1", { q1: { tests: 20, exam: 20 } }, b);
+      await close("head", { anyway: true });
+      expect((await sums()).classes).toEqual({ [a]: { average: 9, highest: 10, lowest: 8, ranked: 2, passed: 1, points: 1800 } });
+      // A term closed before there were sums: the next closing takes both classes.
+      await school().collection("summaries").doc(`results_${yearId}_${term}`).delete();
+      await call("head", "closeTerm", { classId: b, termId: term });
+      expect(Object.keys((await sums()).classes).sort()).toEqual([a, b].sort());
+      const both = await sums();
+      await school().collection("summaries").doc(`results_${yearId}_${term}`).delete();
+      for (const uid of ["bursar", "registrar", "teacher"]) expect(await refusal(call(uid, "sumResults", { yearId, termId: term })), uid).toBe("ZEDU-ACC-002");
+      await call("owner", "sumResults", { yearId, termId: term });
+      expect((await sums()).classes).toEqual(both.classes);
+      await call("head", "reopenTerm", { classId: a, termId: term, reason: "A mark was wrong" });
+      expect(Object.keys((await sums()).classes)).toEqual([b]);
     });
 
     it("never slip in while the term is being closed", async () => {

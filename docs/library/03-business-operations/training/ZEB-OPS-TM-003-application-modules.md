@@ -3,8 +3,8 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.58
-status: Approved
+version: 1.59
+status: Draft
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-31
@@ -1622,9 +1622,35 @@ closed, the head opens it again first.
 class gets version 2, because ranks and the class average can change. (a) The version at the foot
 of the card; the newest counts. (b) The owner and the head. (c) No, the school hands out the paper.
 
+**Fifth part: the home of the school** (20 minutes; only once it is on staging)
+
+**Demonstrate**
+
+1. As head: **Home**. Name each block and where its numbers come from.
+2. **Arrange this page**: choose **Fees first**, look, then **Balanced** again.
+3. Open **Pupils by level**: change the title and untick **Registrar**.
+4. **See the page as** → **Teacher**, then **Bursar**: other blocks. **Save**.
+5. As teacher: **Home** shows **My classes**, with **Enter marks**. No money, no averages.
+
+**Exercise (staging)**
+
+1. Add a **Note of the school** with three steps for the end of a term. Show it to teachers only.
+2. Add **Shortcuts** with **Who owes**. Look as teacher: is the button there?
+3. Compare **Fees of the school year** with the classes under **Who owes**.
+4. Choose **Balanced** and save, so that the next group starts from the same page.
+
+**Check:** (a) A school wants teachers to see the money. Possible? (b) The average on the page
+is not the one the head expected. What do you look at first? (c) The bursar took a payment a
+minute ago and **Fees of the school year** did not change. An error?
+
+**Answers:** exercise 2: no, a person sees only the shortcuts they may open. (a) No. A school can
+show a block to fewer roles, never to more. (b) How many classes have closed the term: only those
+count, and each pupil counts once. (c) No. It is worked out once an hour at most; the time is
+under the numbers. **Money of today** has the payment when the page is opened again.
+
 **Read more:** [the manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md),
 [error catalogue](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
-Articles (staging): "EduCore: report cards, comments, publishing and printing", "Training: report cards in EduCore,
+Articles (staging): "EduCore: the home of your school, and how to arrange it", "Training: arrange the home of your school in EduCore (owner, head)", "EduCore: report cards, comments, publishing and printing", "Training: report cards in EduCore,
 from the closed term to the paper (owner, head)", "EduCore: marks, averages, ranks and closing a term", "Training: a term of marks, from
 the settings to the printed report cards (whole process)", "EduCore: fees, payments and receipts", "Training: fees from the fee list to the
 cash box (whole process)", "EduCore: open a school and set it up", "EduCore: roles, and who sees
@@ -1702,3 +1728,4 @@ switch to the class lists (whole process)".
 | 1.57 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.58 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: pictures of My work and My team |
 | 1.58 | 2026-12-31 | Zebron owner | Approved 1.29 to 1.58 ("approve the updated manual and staff training") |
+| 1.59 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school in EduCore (not on staging yet). Owner approval needed |

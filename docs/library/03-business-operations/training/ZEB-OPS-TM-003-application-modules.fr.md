@@ -3,8 +3,8 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.58
-status: Approved
+version: 1.59
+status: Draft
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-31
@@ -1727,9 +1727,37 @@ classe reçoit la version 2, car les rangs et la moyenne de la classe peuvent ch
 version en bas du bulletin ; la plus récente compte. (b) Le propriétaire et le chef
 d’établissement. (c) Non, l’école remet le papier.
 
+**Cinquième partie : l’accueil de l’école** (20 minutes ; seulement quand il est en staging)
+
+**Démonstration**
+
+1. En chef d’établissement : **Accueil**. Nommez chaque bloc et dites d’où viennent ses chiffres.
+2. **Organiser cette page** : choisissez **Les frais d’abord**, regardez, puis de nouveau **Équilibrée**.
+3. Ouvrez **Élèves par niveau** : changez le titre et décochez **Secrétaire**.
+4. **Voir la page comme** → **Enseignant**, puis **Intendant** : d’autres blocs. **Enregistrer**.
+5. En enseignant : **Accueil** montre **Mes classes**, avec **Saisir les notes**. Ni argent, ni moyennes.
+
+**Exercice (staging)**
+
+1. Ajoutez une **Note de l’école** avec trois étapes de fin de trimestre. Montrez-la aux enseignants seulement.
+2. Ajoutez des **Raccourcis** avec **Qui doit**. Regardez en enseignant : le bouton est-il là ?
+3. Comparez **Frais de l’année scolaire** avec les classes dans **Qui doit**.
+4. Choisissez **Équilibrée** et enregistrez, pour que le groupe suivant parte de la même page.
+
+**Contrôle :** (a) Une école veut que les enseignants voient l’argent. Possible ? (b) La moyenne
+de la page n’est pas celle que le chef d’établissement attendait. Que regardez-vous d’abord ?
+(c) L’intendant a pris un paiement il y a une minute et **Frais de l’année scolaire** n’a pas
+changé. Une erreur ?
+
+**Réponses :** exercice 2 : non, chacun ne voit que les raccourcis qu’il peut ouvrir. (a) Non. Une
+école peut montrer un bloc à moins de rôles, jamais à plus. (b) Combien de classes ont clôturé le
+trimestre : elles seules comptent, et chaque élève compte une fois. (c) Non. Le calcul se fait au
+plus une fois par heure ; l’heure est sous les chiffres. **Argent du jour** contient le paiement
+quand on rouvre la page.
+
 **En savoir plus :** [le manuel](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.fr.md),
 [catalogue des erreurs](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
-Articles (staging, en anglais) : « EduCore: report cards, comments, publishing and printing », « Training: report
+Articles (staging, en anglais) : « EduCore: the home of your school, and how to arrange it », « Training: arrange the home of your school in EduCore (owner, head) », « EduCore: report cards, comments, publishing and printing », « Training: report
 cards in EduCore, from the closed term to the paper (owner, head) », « EduCore: marks, averages, ranks and closing a term »,
 « Training: a term of marks, from the settings to the printed report cards (whole process) », « EduCore: fees, payments and receipts », « Training: fees from
 the fee list to the cash box (whole process) », « EduCore: open a school and set it up », « EduCore: roles,
@@ -1807,3 +1835,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.57 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.58 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : images de Mon travail et Mon équipe |
 | 1.58 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.29 à 1.58 (« approve the updated manual and staff training ») |
+| 1.59 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école dans EduCore (pas encore en staging). Approbation du propriétaire nécessaire |
