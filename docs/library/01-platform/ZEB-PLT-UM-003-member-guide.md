@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.108
+version: 1.109
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -233,7 +233,7 @@ have open. Rules show the date since when they are in force.
   employer on Zebron records you as an employee (hired through Zebron, or with
   the email you sign in with), you see your job, dates, manager, your
   **contract** (**View**, **Download**) and your **onboarding checklist**. Tick
-  the steps marked **You do this**; your employer ticks the others. Read-only
+  the steps marked **You do this**; your employer or Zebron ticks the others. Read-only
   otherwise; no pay, no other documents, no emails.
 - **My equipment** (when your organization uses Zebron Assets & Inventory):
   open **Assets and inventory** in the organization to see what you were given.
@@ -990,6 +990,7 @@ ticket at `/support`.
 | 1.103 | 2026-12-31 | Zebron platform team (written with Claude) | §13: links of the sources in the help assistant are on zebron.org (ZEB-PLT-RN-155), with a picture. Owner approval needed |
 | 1.104 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |
 | 1.105 | 2026-12-31 | Zebron platform team (written with Claude) | §3: creating an account, signing in and a forgotten password, with a picture; corrected: there is no sign-in with Google. Owner approval needed |
-| 1.106 | 2026-12-31 | Zebron platform team (written with Claude) | §6: Your appointments and the small reminder; §12 (staging only). Owner approval needed |
+| 1.106 | 2026-12-31 | Zebron platform team (written with Claude) | §6: Your appointments and the small reminder; §12 (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.107 | 2026-12-31 | Zebron platform team (written with Claude) | §3: **Forgot your password?** on the sign-in page, with a picture. Owner approval needed |
 | 1.108 | 2026-12-31 | Zebron platform team (written with Claude) | §7: reviews of Market sellers and services, Who bought it? On staging. Owner approval needed |
+| 1.109 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron also ticks onboarding steps (staging only until released). Owner approval needed |

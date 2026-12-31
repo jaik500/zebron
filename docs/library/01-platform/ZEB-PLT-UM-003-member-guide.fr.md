@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.108
+version: 1.109
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -253,7 +253,7 @@ ouvert. Les règles indiquent depuis quand elles sont en vigueur.
   avec l’e-mail de votre connexion), vous voyez votre poste, vos dates, votre
   responsable, votre **contrat** (**Voir**, **Télécharger**) et votre **liste
   d’intégration**. Cochez les étapes marquées **À faire par vous** ; votre
-  employeur coche les autres. Le reste est en lecture seule ; ni rémunération,
+  employeur ou Zebron coche les autres. Le reste est en lecture seule ; ni rémunération,
   ni autres documents, ni e-mails.
 - **Mes équipements** (quand votre organisation utilise Zebron Équipements et
   inventaire) : ouvrez **Équipements et inventaire** dans l’organisation pour
@@ -1083,6 +1083,7 @@ sinon ouvrez une demande sur `/support`.
 | 1.103 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : les liens des sources dans l’assistant d’aide sont sur zebron.org (ZEB-PLT-RN-155), avec une image. Approbation du propriétaire nécessaire |
 | 1.104 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.105 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : créer un compte, se connecter et le mot de passe oublié, avec une image ; corrigé : il n’y a pas de connexion avec Google. Approbation du propriétaire nécessaire |
-| 1.106 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Vos rendez-vous et le petit rappel ; §12 (staging seulement). Approbation du propriétaire nécessaire |
+| 1.106 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Vos rendez-vous et le petit rappel ; §12 (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.107 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : **Mot de passe oublié ?** sur la page de connexion, avec une image. Approbation du propriétaire nécessaire |
 | 1.108 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : avis sur les vendeurs du Marché et sur les services, Qui l’a acheté ? Sur staging. Approbation du propriétaire nécessaire |
+| 1.109 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche aussi des étapes d’intégration (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |

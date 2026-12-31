@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.65
+version: 1.68
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -269,7 +269,10 @@ un employé ne voit rien.
 
 1. **Créer l’employé** sur une candidature Embauché ; **Ajouter un employé** à la
    main.
-2. **Intégration** : cocher une étape ; le modèle sous **Liste d’intégration**.
+2. **Intégration** : cocher une étape ; le modèle sous **Liste d’intégration** ;
+   **Assigner une formation ? → Oui → Choisir les cours**, puis comment
+   **Formation attribuée** se coche toute seule (staging seulement jusqu’à la mise
+   en ligne).
 3. **Documents** : un contrat, puis un document de paie. Comparer la vue du
    propriétaire et celle du gestionnaire.
 4. **Mon emploi**, côté employé.
@@ -290,6 +293,7 @@ un employé ne voit rien.
 2. Un employé voit **Aucun emploi enregistré pour vous pour l’instant**. Donnez deux
    causes.
 3. Combien de temps une fiche est-elle conservée ?
+4. **Compte Zebron connecté** reste vide. Que vérifie le gestionnaire ?
 
 **Réponses**
 
@@ -298,6 +302,8 @@ un employé ne voit rien.
 2. L’e-mail de la fiche n’est pas celui de sa connexion, ou cet e-mail n’est pas
    vérifié. L’employeur vérifie la fiche. (Ou l’employeur n’a pas créé de fiche.)
 3. 5 ans après le dernier jour ; ensuite Zebron la supprime avec ses documents.
+4. Que l’e-mail de la fiche est celui de la connexion, qu’il est confirmé, et que
+   la personne a ouvert une fois **Mon emploi** ou **Mon travail**.
 
 **En savoir plus :** UM-001 §7 ; UM-003 §7 ;
 [catalogue des erreurs](../../01-platform/ZEB-PLT-ERR-001-platform-error-catalogue.md)
@@ -780,7 +786,7 @@ compte.
 4. Le lien privé du client : **Annuler ou modifier**.
 5. Confirmations WhatsApp : Zebron écrit le message, le personnel appuie sur Envoyer.
 6. Admin → Online booking.
-7. **Staging seulement :** comme personnel, la page **Rendez-vous** : **Aujourd’hui**,
+7. Comme personnel, la page **Rendez-vous** : **Aujourd’hui**,
    **Ensuite**, le lieu ; et le petit rappel 15 à 20 minutes avant.
 
 ![La page Rendez-vous d’un membre du personnel : aujourd’hui, puis la suite](/images/guide/appointments/my-appointments.fr.png)
@@ -965,6 +971,25 @@ caisses. S’arrêtent-elles ? Non. Le contrôle reste désactivé jusqu’à ce
 administrateur l’active. 5. Aucun gérant ne peut venir et la caisse n’est pas approuvée ?
 Un administrateur ou le propriétaire désactive le contrôle depuis n’importe quel
 appareil.
+
+**Signaler un problème depuis la caisse** (staging seulement)
+
+*Démonstration :* mettez trois produits dans une vente. **⋮ → Signaler un problème**,
+**Imprimante**, **Oui** ; lisez **Ce qui sera envoyé** à voix haute, puis **Envoyer**.
+La vente est toujours là : terminez-la. Comme propriétaire, ouvrez **Administration →
+Demandes d’assistance → Demandes des membres**, répondez au ticket et mettez **Résolue**.
+
+![Le formulaire à la caisse](/images/guide/pos/report-form.fr.png)
+
+*Exercice :* coupez la connexion, signalez **Lecteur**, trouvez le signalement dans
+**Ventes non envoyées**, remettez la connexion et attendez le numéro du ticket. Puis
+signalez la même chose : que dit la caisse ?
+
+*Contrôle :* 1. La caisse ne peut plus vendre. Un signalement suffit-il ? Non, le
+caissier appelle aussi. 2. Un caissier peut-il écrire à Zebron Support depuis la
+caisse ? Non, seulement un gestionnaire. 3. Le signalement montre-t-il ce que le client
+a acheté ? Non, jamais. 4. Pourquoi un ticket nomme-t-il deux personnes ? Un collègue a
+envoyé un signalement qui attendait.
 
 **En savoir plus :** manuel POS §4 à §14. Articles : « Zebron POS: the till for your
 shop », « Zebron POS: closing the day (cash count and Z report) », « Zebron POS:
@@ -1913,7 +1938,10 @@ school, from the switch to the class lists (whole process) ».
 | 1.59 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 14 : les liens dans l’assistant d’aide sont sur zebron.org, avec une image. Approbation du propriétaire nécessaire |
 | 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : Mon travail est publié. Approbation du propriétaire nécessaire |
 | 1.61 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : créer un compte et se connecter, avec une image et le nouvel article. Approbation du propriétaire nécessaire |
-| 1.62 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : les rendez-vous de chacun et le rappel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.62 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : les rendez-vous de chacun et le rappel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.63 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : **Mot de passe oublié ?** sur la page de connexion. Approbation du propriétaire nécessaire |
 | 1.64 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école dans EduCore (pas encore en staging). Approbation du propriétaire nécessaire |
 | 1.65 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : avis sur les vendeurs et les services, sur staging seulement. Approbation du propriétaire nécessaire |
+| 1.66 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes que Zebron coche, Assigner une formation ? (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.67 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : Mes rendez-vous et le rappel sont sur zebron.org. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
+| 1.68 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : signaler un problème depuis la caisse (staging seulement). Approbation du propriétaire nécessaire |

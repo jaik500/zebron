@@ -221,11 +221,45 @@ export const MAX_ONBOARDING_STEPS = 30;
 export const DEFAULT_ONBOARDING_STEPS: readonly OnboardingStep[] = [
   { id: "contract", text: "Contract signed", byEmployee: false },
   { id: "id", text: "ID document received", byEmployee: false },
-  { id: "account", text: "Zebron account created and linked", byEmployee: false },
+  { id: "account", text: "Zebron account connected", byEmployee: false },
   { id: "policies", text: "Workplace rules read", byEmployee: true },
   { id: "training", text: "Training assigned", byEmployee: false },
   { id: "checkin", text: "First-week check-in", byEmployee: false },
 ];
+
+/**
+ * Steps Zebron ticks itself, known by their wording (English or French): a
+ * step an organization rewrites is its own again, and people tick it.
+ */
+export type AutoStep = "account" | "training";
+const AUTO_STEPS: Record<string, AutoStep> = {
+  "Zebron account connected": "account",
+  "Compte Zebron connecté": "account",
+  "Training assigned": "training",
+  "Formation attribuée": "training",
+};
+
+/** Earlier wordings, still on records and templates saved before 2027. */
+const REWORDED: Record<string, string> = {
+  "Zebron account created and linked": "Zebron account connected",
+  "Compte Zebron créé et lié": "Compte Zebron connecté",
+};
+const presentText = (stepText: string): string => REWORDED[stepText] ?? stepText;
+
+/** A checklist as pages get it: the account step follows the record's link to an account, so it is never stored. */
+export function shownChecklist(checklist: readonly ChecklistItem[], hasAccount: boolean): (ChecklistItem & { auto: AutoStep | null })[] {
+  return checklist.map((item) => {
+    const auto = AUTO_STEPS[item.text] ?? null;
+    return { ...item, auto, done: item.done || (auto === "account" && hasAccount) };
+  });
+}
+
+/** The checklist with its training step ticked, or null when there is nothing to tick. */
+export function tickTraining(checklist: readonly ChecklistItem[], by: { uid: string; name: string }, now = Date.now()): ChecklistItem[] | null {
+  const open = (item: ChecklistItem): boolean => !item.done && AUTO_STEPS[item.text] === "training";
+  if (!checklist.some(open)) return null;
+  return checklist.map((item) => (open(item) ? { ...item, done: true, doneBy: by.uid || null, doneByName: by.name, doneAt: now } : item));
+}
 
 /** Checks a template the organization saves: 1 to 30 steps, each 2 to 120 characters. */
 export function checkOnboardingTemplate(data: unknown): { ok: true; value: OnboardingStep[] } | { ok: false; error: string } {
@@ -244,7 +278,7 @@ export function checkOnboardingTemplate(data: unknown): { ok: true; value: Onboa
       id = `s${n}`;
     }
     seen.add(id);
-    steps.push({ id, text: stepText, byEmployee: step["byEmployee"] === true });
+    steps.push({ id, text: presentText(stepText), byEmployee: step["byEmployee"] === true });
   }
   return { ok: true, value: steps };
 }
@@ -261,7 +295,7 @@ export function readChecklist(value: unknown): ChecklistItem[] {
     .filter((item) => item && typeof item === "object" && typeof item.id === "string" && typeof item.text === "string")
     .map((item) => ({
       id: item.id,
-      text: item.text,
+      text: presentText(item.text),
       byEmployee: item.byEmployee === true,
       done: item.done === true,
       doneBy: typeof item.doneBy === "string" ? item.doneBy : null,

@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-004
 title: "Platform: Employee management after hiring (design)"
 application: Platform
 type: Architecture
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -161,7 +161,11 @@ hire. One scheduled job: the retention clean-up, daily, one query on `deleteAfte
 - **Onboarding:** template in `organizations/{orgId}/settings/onboarding` (up to
   30 steps, each may be marked "employee does this"; a default until the
   organization saves its own), copied onto each new record; ticks record who
-  and when; progress shows on the Employees list.
+  and when; progress shows on the Employees list. Zebron ticks two steps,
+  known by their wording: "Zebron account connected" follows the link between
+  record and account (worked out when read, not stored), and "Training
+  assigned" is stored when a course is assigned to the person, or when a
+  record is made or linked for somebody who already has one.
 - **Employee's own view:** **My employment** (`/jobs/employment`) for the person
   whose account is on the record (`userId`, from the application, or linked
   when the record's email is the person's verified sign-in email). Job,
@@ -219,3 +223,4 @@ hire. One scheduled job: the retention clean-up, daily, one query on `deleteAfte
 | 1.0 | 2026-12-22 | Zebron platform team (written with Claude) | Approved by the owner; decisions recorded in section 9 |
 | 1.1 | 2026-12-22 | Zebron platform team (written with Claude) | Phase 2 built (section 10): documents, onboarding checklists, My employment, daily retention clean-up; checklist kept on the record. Owner approval needed |
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Decision 4 recorded (letter generated, sent manually, no email); phase 3 built (section 11): offer letters. Owner approval needed |
+| 1.3 | 2026-12-31 | Zebron platform team (written with Claude) | Onboarding: the account and training steps tick themselves; Assign training? (asked by the owner on 31 December 2026). Owner approval needed |

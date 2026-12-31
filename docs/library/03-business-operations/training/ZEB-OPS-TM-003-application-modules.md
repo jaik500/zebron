@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.65
+version: 1.68
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -253,7 +253,9 @@ sees nothing.
 **Demonstrate**
 
 1. **Create employee** on a Hired application; **Add employee** by hand.
-2. **Onboarding**: ticking a step; the template under **Onboarding checklist**.
+2. **Onboarding**: ticking a step; the template under **Onboarding checklist**;
+   **Assign training? → Yes → Choose the courses**, then how **Training assigned**
+   ticks itself (staging only until released).
 3. **Documents**: a contract, then a pay document. Compare the owner's and the
    manager's view.
 4. **My employment** as the employee.
@@ -272,6 +274,7 @@ sees nothing.
 1. A manager cannot find an employee's ID card. Is it a fault?
 2. An employee sees **No employment recorded for you yet**. Give two causes.
 3. How long is a record kept?
+4. **Zebron account connected** stays empty. What does the manager check?
 
 **Answers**
 
@@ -279,6 +282,8 @@ sees nothing.
 2. The record's email is not the one they sign in with, or that email is not
    verified. Their employer checks the record. (Or the employer made no record.)
 3. 5 years after the last day; then Zebron deletes it with its documents.
+4. That the email on the record is the one the person signs in with, that it is
+   confirmed, and that the person has opened **My employment** or **My work** once.
 
 **Read more:** UM-001 §7; UM-003 §7;
 [error catalogue](../../01-platform/ZEB-PLT-ERR-001-platform-error-catalogue.md)
@@ -733,7 +738,7 @@ account.
 4. The customer's private **Cancel or change** link.
 5. WhatsApp confirmations: Zebron writes the message, staff press Send.
 6. Admin → Online booking.
-7. **Staging only:** as staff, the **Appointments** page: **Today**, **Coming
+7. As staff, the **Appointments** page: **Today**, **Coming
    next**, the place; and the small reminder 15 to 20 minutes before.
 
 ![The page Appointments of a staff member: today, then the coming ones](/images/guide/appointments/my-appointments.en.png)
@@ -903,6 +908,24 @@ were not sent. Are they lost? No: when it is online they arrive once, marked for
 4. A shop had tills before this change. Do they stop? No. The check is off until an
 administrator switches it on. 5. No manager can come and the till is not approved? An
 administrator or owner switches the check off from any device.
+
+**Report a problem from the till** (staging only)
+
+*Demonstrate:* put three products in a sale. **⋮ → Report a problem**, **Printer**,
+**Yes**; read **What will be sent** aloud, then **Send**. The sale is still there:
+finish it. As the owner, open **Administration → Support Tickets → Requests from
+members**, answer the ticket and set **Resolved**.
+
+![The form at the till](/images/guide/pos/report-form.en.png)
+
+*Exercise:* switch the connection off, report **Scanner**, find the report on **Unsent
+sales**, switch the connection on and wait for the ticket number. Then report the same
+again: what does the till say?
+
+*Check:* 1. The till cannot sell. Is a report enough? No, the cashier also calls. 2.
+Can a cashier write to Zebron Support from the till? No, only a manager. 3. Does the
+report show what the customer bought? No, never. 4. Why does a ticket name two people?
+A colleague sent a report that was waiting.
 
 **Read more:** POS manual §4 to §14. Articles: "Zebron POS: the till for your
 shop", "Zebron POS: closing the day (cash count and Z report)", "Zebron POS:
@@ -1798,7 +1821,10 @@ switch to the class lists (whole process)".
 | 1.59 | 2026-12-31 | Zebron platform team (written with Claude) | Module 14: links in the help assistant are on zebron.org, with a picture. Owner approval needed |
 | 1.60 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: My work is released. Owner approval needed |
 | 1.61 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: creating an account and signing in, with a picture and the new article. Owner approval needed |
-| 1.62 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: a staff member's own appointments and the reminder (staging only). Owner approval needed |
+| 1.62 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: a staff member's own appointments and the reminder (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.63 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: **Forgot your password?** on the sign-in page. Owner approval needed |
 | 1.64 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school in EduCore (not on staging yet). Owner approval needed |
 | 1.65 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: reviews of sellers and services, on staging only. Owner approval needed |
+| 1.66 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Owner approval needed |
+| 1.67 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
+| 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Owner approval needed |
