@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.55
+version: 1.56
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -510,7 +510,7 @@ calls in Messages", "RondConnect groups: create, join and invite".
 1. Market: city, search, filters, **Is this still available?**, **Make an
    offer**, **Report this item**.
 2. **Sell**: age, prohibited items, photos, **Publish**, **Renew**.
-   Photos (staging only): **Adjust photo** opens for a photo that is not
+   Photos: **Adjust photo** opens for a photo that is not
    square. Show **Fill the square** with **Zoom**, **Show the whole photo**,
    **Rotate** and **Skip**; then **Adjust**, **‹ ›** and the star in the form.
 3. Services: **Offer a service**, **Pause**, **Report this service**.
@@ -1694,3 +1694,4 @@ switch to the class lists (whole process)".
 | 1.53 | 2026-12-28 | Zebron platform team (written with Claude) | Market module: pictures of adjusting photos. Owner approval needed |
 | 1.54 | 2026-12-27 | Zebron platform team (written with Claude) | Module 14: links in the help assistant (staging only). Owner approval needed |
 | 1.55 | 2026-12-28 | Zebron platform team (written with Claude) | Module 11, My work and My team (staging only). Owner approval needed |
+| 1.56 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: adjusting photos in Market is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |

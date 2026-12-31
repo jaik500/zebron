@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.55
+version: 1.56
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -541,7 +541,7 @@ groups: create, join and invite ».
 1. Marché : ville, recherche, filtres, **Est-ce toujours disponible ?**, **Faire une
    offre**, **Signaler cet article**.
 2. **Vendre** : âge, articles interdits, photos, **Publier**, **Renouveler**.
-   Photos (staging seulement) : **Ajuster la photo** s’ouvre pour une photo qui
+   Photos : **Ajuster la photo** s’ouvre pour une photo qui
    n’est pas carrée. Montrez **Remplir le carré** avec **Zoom**, **Voir la photo
    entière**, **Pivoter** et **Passer** ; puis **Ajuster**, **‹ ›** et l’étoile dans le
    formulaire.
@@ -1799,3 +1799,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.53 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Module Marché : images de l’ajustement des photos. Approbation du propriétaire nécessaire |
 | 1.54 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 14 : les liens dans l’assistant d’aide (staging seulement). Approbation du propriétaire nécessaire |
 | 1.55 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11, Mon travail et Mon équipe (staging seulement). Approbation du propriétaire nécessaire |
+| 1.56 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : l’ajustement des photos du Marché est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |

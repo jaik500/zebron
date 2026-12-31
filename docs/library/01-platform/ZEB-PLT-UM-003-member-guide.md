@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.100
+version: 1.101
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -324,8 +324,7 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
   or **Negotiable**, condition, city and neighbourhood, and delivery or
   pickup, then **Publish**. Company owners and administrators can **Sell
   as** their company.
-- **Adjust your photos** (staging only for now): the list shows photos as
-  squares. A photo that is
+- **Adjust your photos:** the list shows photos as squares. A photo that is
   not square opens in **Adjust photo** when you pick it. **Fill the square**
   keeps the part inside the frame: drag the frame, drag a corner or use
   **Zoom**. **Show the whole photo** cuts nothing and puts the photo on a
@@ -918,3 +917,4 @@ ticket at `/support`.
 | 1.98 | 2026-12-28 | Zebron platform team (written with Claude) | §12: a zoomed-in page goes back to the size of the screen after 10 seconds (repaired), when it waits, and Keep my zoom. Owner approval needed |
 | 1.99 | 2026-12-27 | Zebron platform team (written with Claude) | §13: links of the sources in the help assistant (staging only). Owner approval needed |
 | 1.100 | 2026-12-28 | Zebron platform team (written with Claude) | §6: My work: the list of the day, tasks, my job (staging only). Owner approval needed |
+| 1.101 | 2026-12-31 | Zebron platform team (written with Claude) | §7: adjusting Market photos is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.39
+version: 1.40
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -90,7 +90,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Rewards | Points campaign for Cameroon, only while one is open | Members in Cameroon | /rewards | ✔ | 9 | UM-003 §9 |
 | Quiz of the Week | Five questions, one try, badges; prizes are not switched on | Signed-in people | /community/quiz | ✔ | 9 | UM-003 §9 |
 | Market | Members sell goods; no payment on Zebron | Sellers 18+ | /market | ✔ | 10 | UM-003 §7 |
-| Adjust photo (Market) | Crop, zoom, turn or show the whole photo of an item, before or after publishing | Sellers 18+ | /market/sell, My items → Edit | **S** | 10 | UM-003 §7 |
+| Adjust photo (Market) | Crop, zoom, turn or show the whole photo of an item, before or after publishing | Sellers 18+ | /market/sell, My items → Edit | ✔ | 10 | UM-003 §7 |
 | Services | Members offer services; no payment on Zebron | Sellers 15+ in Cameroon, 18+ elsewhere | /services | ✔ | 10 | UM-003 §7 |
 
 ## For organizations
@@ -212,3 +212,4 @@ For organizations:
 | 1.37 | 2026-12-27 | Zebron platform team (written with Claude) | Adjust photo in Market, on staging only. Owner approval needed |
 | 1.38 | 2026-12-27 | Zebron platform team (written with Claude) | Approved tills and **Can use the till**, on staging only. Owner approval needed |
 | 1.39 | 2026-12-28 | Zebron platform team (written with Claude) | My work and My team, on staging only. Owner approval needed |
+| 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | Adjust photo in Market is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |
