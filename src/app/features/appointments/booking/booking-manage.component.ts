@@ -6,6 +6,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { BookingFooterComponent } from './booking-footer.component';
 import { BookingLanguageComponent } from './booking-language.component';
 import { BookingPage, BookingService, ManageKey, ManagedAppointment, bookingErrorMessage } from './booking.service';
 import { calendarFile, dateInZone, differentTimeZone, downloadCalendarFile, whenOf } from './booking-time';
@@ -20,7 +21,7 @@ import { SlotPickerComponent } from './slot-picker.component';
   selector: 'zb-booking-manage',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink, TranslatePipe, BookingLanguageComponent, SlotPickerComponent],
+  imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink, TranslatePipe, BookingFooterComponent, BookingLanguageComponent, SlotPickerComponent],
   template: `
     <div class="min-h-screen bg-slate-50">
       @if (loading()) {
@@ -137,10 +138,9 @@ import { SlotPickerComponent } from './slot-picker.component';
             </p>
           </main>
         }
-
-        <footer class="py-6 text-center text-xs text-slate-400">
-          {{ 'Online booking by' | t }} <a routerLink="/" class="font-medium text-slate-500 hover:underline">Zebron</a>
-        </footer>
+      }
+      @if (!loading()) {
+        <zb-booking-footer />
       }
     </div>
   `,

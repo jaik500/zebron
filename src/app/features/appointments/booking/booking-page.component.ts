@@ -11,6 +11,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { BookingFooterComponent } from './booking-footer.component';
 import { BookingLanguageComponent } from './booking-language.component';
 import { BookingPage, BookingResult, BookingService, BookingStaff, GuestDetails, ServiceLocation, bookingErrorMessage } from './booking.service';
 import { calendarFile, differentTimeZone, downloadCalendarFile, durationOf, priceOf, whenOf } from './booking-time';
@@ -36,6 +37,7 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
     MatProgressSpinnerModule,
     RouterLink,
     TranslatePipe,
+    BookingFooterComponent,
     BookingLanguageComponent,
     SlotPickerComponent,
   ],
@@ -275,7 +277,7 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
 
           <!-- Summary -->
           @if (step() !== 'done' && selectedService(); as service) {
-            <aside class="h-fit rounded-xl border border-slate-200 bg-white p-4 text-sm lg:sticky lg:top-4">
+            <aside class="h-fit rounded-xl border border-slate-200 bg-white p-4 text-sm lg:sticky lg:top-20">
               <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{{ 'Your appointment' | t }}</p>
               <p class="font-medium text-slate-900">{{ service.name }}</p>
               <p class="text-slate-600">{{ duration(service.durationMinutes) }}@if (price(service.priceCents, service.currency); as amount) { · {{ amount }} }</p>
@@ -291,10 +293,9 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
             </aside>
           }
         </div>
-
-        <footer class="py-6 text-center text-xs text-slate-400">
-          {{ 'Online booking by' | t }} <a routerLink="/" class="font-medium text-slate-500 hover:underline">Zebron</a>
-        </footer>
+      }
+      @if (!loading()) {
+        <zb-booking-footer />
       }
     </div>
   `,

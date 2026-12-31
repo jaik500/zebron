@@ -28,6 +28,7 @@ export const FR_APPOINTMENTS: Readonly<Record<string, string>> = {
   'Book another appointment': 'Prendre un autre rendez-vous',
   'Your appointment': 'Votre rendez-vous',
   'Online booking by': 'Réservation en ligne par',
+  'Go to Zebron': 'Aller sur Zebron',
   // Day and time picker
   'Earlier days': 'Jours précédents',
   'Later days': 'Jours suivants',
