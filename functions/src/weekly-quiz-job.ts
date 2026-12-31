@@ -12,7 +12,7 @@ import {onSchedule} from "firebase-functions/v2/scheduler";
 
 import {sendPush} from "./push-notifications";
 import {
-  CHOICES, DAY_MS, GRACE_MS, KEEP_ENTRIES_MS, KEEP_NAMES_MS, QUESTIONS,
+  DAY_MS, GRACE_MS, KEEP_ENTRIES_MS, KEEP_NAMES_MS,
   addBadge, closePicks, listFingerprint, scoreOf, winningNumbers,
 } from "./weekly-quiz-core";
 import {
@@ -126,9 +126,9 @@ export async function mark(weekId: string): Promise<void> {
   const [weekSnap, contentSnap] = await Promise.all([weekRef(weekId).get(), contentRef(weekId).get()]);
   const week = weekFrom(weekId, weekSnap.data());
   const {questions} = contentFrom(contentSnap.data());
-  if (week.status !== "marking" || questions.length !== QUESTIONS) return;
+  if (week.status !== "marking" || !questions.length) return;
   const right = questions.map((question) => question.answer);
-  const counts = right.map(() => new Array<number>(CHOICES).fill(0));
+  const counts = questions.map((question) => new Array<number>(question.choices.length).fill(0));
   let took = 0; let perfect = 0; let mayPick = 0; let last = "";
 
   for (;;) {
@@ -143,7 +143,7 @@ export async function mark(weekId: string): Promise<void> {
       entry.answers.forEach((choice, index) => {
         if (counts[index]?.[choice] !== undefined) counts[index][choice]++;
       });
-      if (scoreOf(entry.answers, right, week.withdrawn) < QUESTIONS) continue;
+      if (scoreOf(entry.answers, right, week.withdrawn) < week.pass) continue;
       perfect++;
       if (!entry.noPick) mayPick++;
       if (!entry.perfect) newlyPerfect.push(doc.id);
@@ -208,8 +208,8 @@ async function openPicks(weekId: string): Promise<string> {
   });
   if (!result) return "";
   await tell(result.people, weekId, "open", (language) => language === "fr" ?
-    {title: "5 sur 5 ! Choisissez votre numéro", body: "Vous pouvez choisir un numéro au Quiz de la semaine et peut-être gagner des points."} :
-    {title: "5 out of 5! Pick your number", body: "You can pick a number in the Quiz of the Week, and you may win points."});
+    {title: "Tout est juste ! Choisissez votre numéro", body: "Vous pouvez choisir un numéro au Quiz de la semaine et peut-être gagner des points."} :
+    {title: "All right! Pick your number", body: "You can pick a number in the Quiz of the Week, and you may win points."});
   return result.step;
 }
 

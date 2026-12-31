@@ -3,7 +3,7 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.11
+version: 0.12
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -717,7 +717,7 @@ ZEB-PLT-UM-002 §15.
 | ZPLT-QUZ-001 | "This quiz was not found." | Reload; open the quiz from /community/quiz |
 | ZPLT-QUZ-002 | "Sign in to take part in the quiz." | Sign in |
 | ZPLT-QUZ-003 | "Unknown quiz action." | Reload: an old page is open |
-| ZPLT-QUZ-004 | "Answer the five questions first." | Answer all five, then send |
+| ZPLT-QUZ-004 | "Answer all the questions first." | Answer every question, then send |
 | ZPLT-QUZ-005 | "Your answers are already in. Each person answers once." | Nothing: the answers are received |
 | ZPLT-QUZ-006 | "This quiz is closed. Answers are no longer accepted." | Wait for the next quiz |
 | ZPLT-QUZ-007 | "You have seen the answers of this quiz, so you cannot take part in it." | Nothing: whoever has seen the answers does not play |
@@ -730,7 +730,7 @@ ZEB-PLT-UM-002 §15.
 | ZPLT-QUZ-014 | "You can change your nickname once in 30 days." | Wait 30 days after the last change |
 | ZPLT-QUZ-015 | "This nickname is already taken." | Choose another nickname |
 | ZPLT-QUZ-016 | "Numbers cannot be picked now." | Look at the dates on the quiz page |
-| ZPLT-QUZ-017 | "Only people with five right answers who can win a prize pick a number." | Nothing: the badge stays |
+| ZPLT-QUZ-017 | "Only people with every answer right who can win a prize pick a number." | Nothing: the badge stays |
 | ZPLT-QUZ-018 | "Your account is being checked. Write to Zebron support." | Write to support; an administrator looks under Prizes → One member |
 | ZPLT-QUZ-019 | "Give your details for the prize first." | Fill in Your details for the prize |
 | ZPLT-QUZ-020 | "Pick one of the numbers shown." | Choose a number on the page |
@@ -762,6 +762,10 @@ ZEB-PLT-UM-002 §15.
 | ZPLT-QUZ-050 | "No player has this nickname or account." | Check the nickname, or use the account ID |
 | ZPLT-QUZ-051 | "This member has no prize points to settle." | Nothing to settle |
 | ZPLT-QUZ-052 | "This report was not found." | Reload |
+| ZPLT-QUZ-053 | "This quiz was corrected a moment ago. Read the questions again, then send your answers." | The page shows the corrected questions. Answer them and send; nothing was sent before |
+| ZPLT-QUZ-054 | "Only a finished or cancelled quiz can be used again." | Wait until the quiz has finished |
+| ZPLT-QUZ-055 | "Only a quiz that is scheduled or open can be corrected." | A draft is changed directly; a closed quiz cannot be changed |
+| ZPLT-QUZ-056 | "Someone has already sent answers, so the questions can no longer be changed. You can withdraw a wrong question." | **Withdraw this question**, or cancel the quiz |
 
 **Diagnostic steps (support):** Cloud Logging for `weeklyQuizAction`, `weeklyQuizAdminAction` and `weeklyQuizTick`. A quiz that stays on **Being counted** for more than 20 minutes: press **Do what is due now** in Admin → Pick a Number, then read the log of `weeklyQuizTick`.
 
@@ -786,3 +790,4 @@ ZEB-PLT-UM-002 §15.
 | 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school is on zebron.org (ZEB-PLT-RN-149) |
 | 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | ZPLT-WRK-001 to 022: My work (staging only) |
 | 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | ZPLT-WRK-001 to 022: My work is released on zebron.org |
+| 0.12 | 2026-12-31 | Zebron platform team (written with Claude) | ZPLT-QUZ-053 to 056, and the words of 004 and 017: quizzes with other numbers of questions, corrections, past quizzes |

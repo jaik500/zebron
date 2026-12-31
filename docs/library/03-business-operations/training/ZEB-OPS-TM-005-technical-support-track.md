@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.35
+version: 1.36
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -420,8 +420,10 @@ contact to the Zebron owner.
 | I made a mistake, let me answer again (ZPLT-QUZ-005) | One try for everyone. Support cannot reopen it |
 | I sent my answers and see no score | Nobody sees a score before closing. It appears about 10 minutes after |
 | A question is wrong | **Report this question**, under it, once the quiz has closed. Tell a platform administrator the same day |
+| "This quiz was corrected a moment ago" (ZPLT-QUZ-053), staging only | Nothing was sent. The page now shows the corrected questions: read them again and answer |
+| How many right answers earn the badge? | The page of the quiz says it, before the questions. It can differ from quiz to quiz |
 | Where is my prize? | Prizes are not switched on. Say so, and promise no date |
-| Why can I not pick a number (ZPLT-QUZ-017)? | It takes five right answers, 15 years or older, living in Cameroon, and not being Zebron staff. The badge stays |
+| Why can I not pick a number (ZPLT-QUZ-017)? | It takes every answer right, 15 years or older, living in Cameroon, and not being Zebron staff. The badge stays |
 | My number is used by another account (ZPLT-QUZ-011) | One account per number. Escalate; never say whose account it is |
 | Who is behind this nickname? | Never say. A nickname can be reported with the flag beside it |
 | My account is being checked (ZPLT-QUZ-018) | Escalate to a platform administrator, without guessing the reason |
@@ -948,4 +950,5 @@ number of sales, exact message, and "nothing was cleared".
 | 1.32 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: two questions about the home of the school (not on staging yet). Owner approval needed |
 | 1.33 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of sellers and services: the message about writing first. Owner approval needed |
 | 1.34 | 2026-12-31 | Zebron platform team (written with Claude) | Tickets sent from a till (staging only). Owner approval needed |
-| 1.35 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school is on staging. Owner approval needed |
+| 1.35 | 2026-12-31 | Zebron platform team (written with Claude) | Weekly quiz: ZPLT-QUZ-053 and the badge (staging). Owner approval needed |
+| 1.36 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school is on staging. Owner approval needed |

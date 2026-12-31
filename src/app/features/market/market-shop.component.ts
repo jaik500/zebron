@@ -79,7 +79,14 @@ interface ShopOwner {
           }
         </header>
       } @else if (!loading()) {
-        <p class="mt-6 rounded-2xl border border-dashed border-brand-line bg-white p-6 text-center text-sm text-slate-600">{{ 'This seller could not be found.' | t }}</p>
+        <p class="mt-6 rounded-2xl border border-dashed border-brand-line bg-white p-6 text-center text-sm text-slate-600">
+          @if (signedIn()) {
+            {{ 'This seller could not be found.' | t }}
+          } @else {
+            {{ 'This seller has nothing for sale right now. Members can open the page.' | t }}
+            <a routerLink="/login" class="font-semibold text-brand underline">{{ 'Sign in' | t }}</a>
+          }
+        </p>
       }
 
       @if (loading()) {

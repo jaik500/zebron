@@ -2,11 +2,18 @@ import { describe, expect, it } from 'vitest';
 
 import {
   CHOICES, DAY_MS, DEFAULT_SETTINGS, HOUR_MS, QUESTIONS, addBadge, answersFromScreen, checkNickname, checkRedeem, checkSettings, closePicks,
-  extraWinners, listFingerprint, noPickReason, orderFor, overlaps, phaseOf, questionProblems, questionsFrom, scoreOf, seedFingerprint, settingsFrom,
+  extraWinners, listFingerprint, noPickReason, orderFor, overlaps, passFrom, phaseOf, prizeProblems, questionKey, questionProblems, questionsFrom, scoreOf, seedFingerprint, settingsFrom,
   streakNow, timesFor, winningNumbers,
 } from '../../functions/src/weekly-quiz-core';
+import { matchesSearch, passAfter, passChoices, postText } from '../../src/app/features/admin/pages/quiz/quiz-admin.model';
 
 const SEED = 'a'.repeat(64);
+/** Five questions with four choices, and one with three questions of 2, 6 and 3 choices. */
+const FIVE = [4, 4, 4, 4, 4];
+const MIXED = [2, 6, 3];
+const written = (sizes: number[]) => sizes.map((size, i) => ({
+  text: { en: `Q${i}`, fr: `Q${i}` }, choices: Array.from({ length: size }, (_, c) => ({ en: `c${c}`, fr: `c${c}` })), answer: 1, explanation: { en: 'e', fr: 'e' },
+}));
 
 describe('settings of the weekly quiz', () => {
   it('starts with prizes off and the values of the plan', () => {
@@ -53,22 +60,43 @@ describe('times', () => {
 
 describe('answers', () => {
   it('gives each person their own order, always the same one', () => {
-    expect(orderFor('w1', 'ada')).toEqual(orderFor('w1', 'ada'));
-    const orders = new Set(Array.from({ length: 30 }, (_, i) => JSON.stringify(orderFor('w1', `person${i}`))));
+    expect(orderFor('w1', 'ada', FIVE)).toEqual(orderFor('w1', 'ada', FIVE));
+    const orders = new Set(Array.from({ length: 30 }, (_, i) => JSON.stringify(orderFor('w1', `person${i}`, FIVE))));
     expect(orders.size).toBe(30);
   });
 
   it('turns positions on the screen back into the stored answers', () => {
-    const order = orderFor('w1', 'ada');
+    const order = orderFor('w1', 'ada', FIVE);
     const right = [0, 1, 2, 3, 0];
     const sent = order.questions.map((question) => order.choices[question].indexOf(right[question]));
     expect(answersFromScreen(sent, order)).toEqual(right);
-    expect(scoreOf(right, right, [])).toBe(QUESTIONS);
+    expect(scoreOf(right, right, [])).toBe(5);
+  });
+
+  it('works with any number of questions and choices, and keeps True before False', () => {
+    for (const uid of ['ada', 'bob', 'cam', 'dan']) {
+      const order = orderFor('w1', uid, MIXED);
+      expect(order.choices[0]).toEqual([0, 1]);
+      expect(order.choices.map((list) => [...list].sort())).toEqual([[0, 1], [0, 1, 2, 3, 4, 5], [0, 1, 2]]);
+      const right = [1, 5, 2];
+      const sent = order.questions.map((question) => order.choices[question].indexOf(right[question]));
+      expect(answersFromScreen(sent, order)).toEqual(right);
+      // A third choice does not exist in a True or false question.
+      const wrong = [...sent];
+      wrong[order.questions.indexOf(0)] = 2;
+      expect(answersFromScreen(wrong, order)).toBeNull();
+      expect(answersFromScreen([...sent, 0], order)).toBeNull();
+    }
+  });
+
+  it('did not change the order of quizzes with five questions and four choices', () => {
+    // Fixed values: a quiz that is open during an update keeps its order.
+    expect(orderFor('w1', 'ada', FIVE)).toEqual({ questions: [0, 3, 2, 4, 1], choices: [[1, 2, 3, 0], [1, 0, 2, 3], [3, 2, 1, 0], [0, 1, 3, 2], [2, 1, 3, 0]] });
   });
 
   it('refuses incomplete or invented answers', () => {
-    const order = orderFor('w1', 'ada');
-    for (const sent of [null, [0, 1, 2, 3], [0, 1, 2, 3, CHOICES], [0, 1, 2, 3, -1], [0, 1, 2, 3, '1']]) expect(answersFromScreen(sent, order)).toBeNull();
+    const order = orderFor('w1', 'ada', FIVE);
+    for (const sent of [null, [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3, -1], [0, 1, 2, 3, '1']]) expect(answersFromScreen(sent, order)).toBeNull();
   });
 
   it('counts a withdrawn question as right for everyone', () => {
@@ -78,12 +106,76 @@ describe('answers', () => {
 
   it('names what is missing in a draft', () => {
     expect(questionProblems(questionsFrom([])).length).toBeGreaterThan(5);
-    const full = Array.from({ length: QUESTIONS }, (_, i) => ({
-      text: { en: `Q${i}`, fr: `Q${i}` }, choices: ['a', 'b', 'c', 'd'].map((x) => ({ en: x, fr: x })), answer: 1, explanation: { en: 'e', fr: 'e' },
-    }));
+    const full = written(FIVE);
     expect(questionProblems(questionsFrom(full))).toEqual([]);
-    full[2].choices[3] = { en: 'A', fr: 'z' };
+    full[2].choices[3] = { en: 'C0', fr: 'z' };
     expect(questionProblems(questionsFrom(full))).toEqual(['Question 3: two choices are the same (English).']);
+  });
+});
+
+describe('number of questions and choices', () => {
+  it('starts with five questions of four choices', () => {
+    const fresh = questionsFrom([]);
+    expect(fresh).toHaveLength(QUESTIONS.start);
+    expect(fresh.every((question) => question.choices.length === CHOICES.start)).toBe(true);
+  });
+
+  it('keeps 3 to 20 questions and 2 to 6 choices', () => {
+    expect(questionsFrom(written(MIXED)).map((question) => question.choices.length)).toEqual(MIXED);
+    expect(questionProblems(questionsFrom(written(MIXED)))).toEqual([]);
+    expect(questionsFrom(written([4]))).toHaveLength(3);
+    expect(questionsFrom(written(new Array(25).fill(4)))).toHaveLength(20);
+    expect(questionsFrom(written([1, 9, 4])).map((question) => question.choices.length)).toEqual([2, 6, 4]);
+    // The right answer must be one of the choices.
+    expect(questionsFrom([{ ...written([2])[0], answer: 2 }])[0].answer).toBe(-1);
+  });
+
+  it('gives the badge for all answers right unless another number is chosen, never under half', () => {
+    expect(passFrom(undefined, 5)).toBe(5);
+    expect(passFrom(3, 5)).toBe(3);
+    expect(passFrom(2, 5)).toBe(5);
+    expect(passFrom(6, 5)).toBe(5);
+    expect(passFrom(5, 10)).toBe(5);
+  });
+
+  it('with prizes refuses a quiz that is easy to guess, a lower badge and used questions', () => {
+    const none = [0, 0, 0, 0, 0];
+    expect(prizeProblems(written(FIVE), 5, none)).toEqual([]);
+    expect(prizeProblems(written([2, 2, 2, 2, 2]), 5, none)).toEqual(['With prizes on, this quiz is too easy to guess. Add questions or choices.']);
+    expect(prizeProblems(written(new Array(10).fill(2)), 10, [])).toEqual([]);
+    expect(prizeProblems(written(new Array(9).fill(2)), 9, [])).toHaveLength(1);
+    expect(prizeProblems(written(FIVE), 4, none)).toEqual(['With prizes on, the badge needs every answer right.']);
+    expect(prizeProblems(written(FIVE), 5, [0, 1700000000000, 0, 0, 0])[0]).toMatch(/^Question 2: it was used in an earlier quiz/);
+  });
+
+  it('recognizes a question whatever its capitals, accents and signs', () => {
+    expect(questionKey('  Où est  l’Éléphant ? ')).toBe(questionKey('ou est l elephant'));
+    expect(questionKey('What is 5 + 3?')).not.toBe(questionKey('What is 5 + 4?'));
+  });
+});
+
+describe('the form of a quiz', () => {
+  it('keeps "all" when questions are added or removed', () => {
+    expect(passChoices(5)).toEqual([3, 4, 5]);
+    expect(passAfter(5, 5, 6)).toBe(6);
+    expect(passAfter(3, 5, 6)).toBe(3);
+    expect(passAfter(3, 5, 8)).toBe(4);
+    expect(passAfter(4, 5, 3)).toBe(3);
+  });
+
+  it('finds past questions in both languages', () => {
+    const item = { ...written([2])[0], text: { en: 'Which is the longest river?', fr: 'Quel est le plus long fleuve ?' }, usedAt: 1, took: 2, right: 1, withdrawn: false };
+    expect(matchesSearch(item, '')).toBe(true);
+    expect(matchesSearch(item, 'river LONGEST')).toBe(true);
+    expect(matchesSearch(item, 'fléuve')).toBe(true);
+    expect(matchesSearch(item, 'river lake')).toBe(false);
+  });
+
+  it('writes the numbers of the quiz in the post', () => {
+    const text = postText({ opensAt: 0, closesAt: 0, prizes: false, winners: 5, points: 500, total: 8, pass: 6 }, 'https://example.test/community/quiz');
+    expect(text).toContain('8 questions, one try');
+    expect(text).toContain('6 right answers out of 8 earn a badge.');
+    expect(text).toContain('6 bonnes réponses sur 8 donnent un badge.');
   });
 });
 

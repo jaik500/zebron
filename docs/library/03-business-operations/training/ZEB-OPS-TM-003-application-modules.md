@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.69
+version: 1.71
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -733,7 +733,9 @@ account.
 
 1. **Online booking** settings: **Booking page**, **Hours**, **Staff**,
    **Services**.
-2. The public page /book/{address}: service, person, time, details.
+2. The public page /book/{address}: service, person, time, details. Signed in,
+   Zebron's bar is at the top; a customer sees **Go to Zebron** at the bottom.
+   **Visit our website** shows only when the organization has a website.
 3. The bookings list: **Confirm**, **Decline**, **Arrived**, **No-show**.
 4. The customer's private **Cancel or change** link.
 5. WhatsApp confirmations: Zebron writes the message, staff press Send.
@@ -1099,21 +1101,23 @@ start".
 
 ---
 
-### The weekly quiz, from the questions to the result (20 minutes, exercise on staging)
+### The weekly quiz, from the questions to the result (25 minutes, exercise on staging)
 
 **Who it is for:** platform administrators. **You need:** the role **Platform
-Administrator** on staging, a second person with a member account, and five
-invented questions.
+Administrator** on staging, a second person with a member account, and four
+invented questions, one of them true or false.
 
-**Afterwards you can:** prepare a quiz, announce it, follow it, handle a report
-and say who acts at each step.
+**Afterwards you can:** prepare a quiz of any length, correct a mistake, use past
+questions, announce the quiz, follow it, handle a report and say who acts at each
+step. The number of questions, corrections and past quizzes are on staging only.
 
 | Step | Who | Page | What the others then see |
 | --- | --- | --- | --- |
-| 1. Write five questions, English and French | Zebron | Admin → Pick a Number → **New quiz** | Nothing |
+| 1. Write 3 to 20 questions, English and French, or take some from past quizzes; choose how many right answers earn the badge | Zebron | Admin → Pick a Number → **New quiz** | Nothing |
 | 2. Check them | A teacher; their name goes under **Checked by** | Outside Zebron | Nothing |
 | 3. **Save and schedule** | The person who prepares it | The page of the quiz | /community/quiz says when it opens |
 | 4. **Copy the RondConnect post**, publish it | Platform administrator | RondConnect | The post with the link |
+| A mistake is found and nobody has played: **Edit questions**, **Save the corrected quiz** | Someone who prepares it | The page of the quiz | The corrected questions; the times stay |
 | 5. Answer, **Send my answers** | Members | /community/quiz | Nothing before closing |
 | 6. Read the reports the same day | Platform administrator | **Reports**, then the quiz | A withdrawn question counts as right for everyone |
 | 7. The result | Automatic, within 10 minutes | /community/quiz | Score, answers, badge |
@@ -1122,13 +1126,19 @@ The quiz is complete when its page says **Finished**.
 
 **Exercise (staging)**
 
-1. Prepare a quiz named by its opening date, with one mistake in question 5, and
-   schedule it a few minutes from now.
-2. Your partner opens it, sends the answers, and tries to send again.
+1. Prepare a quiz of four questions: use **Add a choice** once and **True or false**
+   once, and let 3 of 4 right answers earn the badge. Write a mistake in question 1
+   and another in question 4. Schedule it for now.
+2. Your partner opens it without sending. Correct question 1 with **Edit
+   questions**. Your partner now presses **Send my answers**: what do they see? They
+   answer again and send, then try to send once more. Look at the page of the quiz:
+   **Edit questions** is gone.
 3. As another administrator, open the quiz: what do you see under **Questions
    and answers**?
-4. After closing, your partner reports question 5. Withdraw it and close the
+4. After closing, your partner reports question 4. Withdraw it and close the
    report. Look at your partner's score again.
+5. When the quiz has finished, press **Use again**. Look at the marks on the
+   questions, then **Delete draft**.
 
 **Common mistakes**
 
@@ -1137,6 +1147,9 @@ The quiz is complete when its page says **Finished**.
   and you cannot take part.
 - Reading the reports after the check is over: a question can no longer be
   withdrawn.
+- Correcting a quiz without asking the teacher again.
+- Taking a quiz **Back to draft** to correct one word: the opening time is lost.
+  Use **Edit questions**.
 - Promising prizes. They are off until the owner turns them on.
 
 **Check**
@@ -1145,6 +1158,8 @@ The quiz is complete when its page says **Finished**.
 2. Can a member send the answers again because of a mistake?
 3. Who decides that prizes begin?
 4. A member with prize points wants their account deleted. What comes first?
+5. The quiz is open, 12 people have answered, and question 2 is wrong. What can you
+   do?
 
 **Answers**
 
@@ -1153,6 +1168,8 @@ The quiz is complete when its page says **Finished**.
 3. The Zebron owner, after the rules on prizes by chance were checked.
 4. **Prizes** → **One member** → **Pay everything**, or **Points given up** if the
    member confirms it.
+5. **Withdraw this question**: it counts as right for everyone. The question can no
+   longer be corrected.
 
 **Read more:** UM-002 §11, UM-003 §9. Articles: "Admin → Pick a Number: running
 the weekly quiz", "The Quiz of the Week in RondConnect".
@@ -1830,4 +1847,6 @@ switch to the class lists (whole process)".
 | 1.66 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Owner approval needed |
 | 1.67 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
 | 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Owner approval needed |
-| 1.69 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school is on staging, with a picture. Owner approval needed |
+| 1.69 | 2026-12-31 | Zebron platform team (written with Claude) | Module 15: the weekly quiz with any number of questions, corrections and past quizzes (staging). Owner approval needed |
+| 1.70 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: Zebron's bar on the booking page, **Go to Zebron**. Owner approval needed |
+| 1.71 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school is on staging, with a picture. Owner approval needed |

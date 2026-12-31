@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.43
+version: 1.44
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -514,23 +514,41 @@ when someone's safety is at risk.
 RondConnect (members: ZEB-PLT-UM-003 §9; plan: ZEB-PLT-STR-002). Zebron
 closes, marks and finishes each quiz by itself, within about 10 minutes.
 
-1. **New quiz**: five questions in English and French, four choices each, an
-   explanation, and the name of the teacher under **Checked by**. A quiz that
-   no teacher checked is not scheduled.
+1. **New quiz**: the questions in English and French, with an explanation, and
+   the name of the teacher under **Checked by**. A quiz that no teacher checked
+   is not scheduled. A new quiz starts with five questions of four choices:
+   - **Add a question** and **Remove question**: 3 to 20 questions.
+   - **Add a choice** and the cross beside a choice: 2 to 6 choices.
+     **True or false** writes the two choices in both languages.
+   - **Right answers needed for the badge**: from half of the questions to all.
+   - **Take from past quizzes**: search the questions of finished quizzes and
+     press **Take**. A question used before is marked with its date.
 2. Choose when it **Opens**, then **Save and schedule**.
 3. **Copy the RondConnect post** and publish it as a post.
-4. While it is open: **Keep open longer** or **Cancel this quiz**, with a
-   reason.
+4. A mistake? **Edit questions** works before it opens, and also while it is
+   open until somebody has sent answers. The opening and closing times stay.
+   Write again who checked the questions, then **Save the corrected quiz**. The
+   people who prepare it can do this, and whoever opened the answers with a
+   reason. Once somebody has answered, a wrong question can only be withdrawn.
+   To change the opening time, take it **Back to draft** before it opens.
+   While it is open there are also **Keep open longer** and **Cancel this
+   quiz**, with a reason.
 5. After closing, open the quiz: **Questions and answers** (with how many
    chose each), **Qualified**, **Picked**, **Winners**, **Export CSV**. Read
    the **Reports** tab the same day: a wrong question can be **withdrawn**
    only until the check is over.
+6. **Use again**, on a finished or cancelled quiz, makes a new draft with the
+   same questions. The old quiz, its results and its badges do not change.
 
 ![The page of one quiz: how many took part, the tabs and the winners](/images/guide/quiz/admin-quiz.en.png)
 
 - Until the quiz closes, only the people who prepare it (two at most) see the
   answers. **Show answers now** needs a reason, which is kept. Whoever has
   seen the answers cannot take part.
+- With prizes on, a quiz is scheduled only when the badge needs every answer
+  right, someone who guesses has at most one chance in 1,000 (five questions of
+  four choices, or ten True or false questions), and no question was used
+  before.
 - **Prizes are off.** Only the owner has them turned on, after the rules on
   prizes by chance were checked (**Settings** → **Prizes on**). Then, under
   **Prizes** → **To pay**: pay by hand, press **Paid** and give the
@@ -840,3 +858,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.42 | 2026-12-27 | Zebron platform team (written with Claude) | §11: the weekly quiz, Admin → Pick a Number. Owner approval needed |
 | 1.42 | 2026-12-31 | Zebron owner | Approved 1.41 to 1.42 ("approve the updated manual and staff training") |
 | 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §10: reviews of Market sellers and services, texts about sellers under 18. On staging. Owner approval needed |
+| 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §11: the weekly quiz has 3 to 20 questions of 2 to 6 choices, True or false, a chosen badge, **Edit questions** until somebody has played, **Take from past quizzes** and **Use again** (staging). Owner approval needed |
