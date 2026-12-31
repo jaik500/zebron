@@ -7,7 +7,7 @@ version: 1.42
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-26
+approved_on: 2026-12-31
 created: 2026-12-05
 last_reviewed: 2026-12-27
 next_review: 2027-06-06
@@ -830,3 +830,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.40 | 2026-12-26 | Zebron owner | Approved 1.16 to 1.39 ("Approve them all") |
 | 1.41 | 2026-12-27 | Zebron platform team (written with Claude) | §6: the EduCore preview for platform administrators. Owner approval needed |
 | 1.42 | 2026-12-27 | Zebron platform team (written with Claude) | §11: the weekly quiz, Admin → Pick a Number. Owner approval needed |
+| 1.42 | 2026-12-31 | Zebron owner | Approved 1.41 to 1.42 ("approve the updated manual and staff training") |

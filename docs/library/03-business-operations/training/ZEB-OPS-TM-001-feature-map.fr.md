@@ -7,7 +7,7 @@ version: 1.41
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-26
+approved_on: 2026-12-31
 created: 2026-12-23
 last_reviewed: 2026-12-31
 next_review: 2027-06-23
@@ -217,3 +217,4 @@ les organisations :
 | 1.39 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail et Mon équipe, en staging seulement. Approbation du propriétaire nécessaire |
 | 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Ajuster la photo (Marché) est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.41 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.22 à 1.41 (« approve the updated manual and staff training ») |

@@ -7,7 +7,7 @@ version: 1.17
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-26
+approved_on: 2026-12-31
 created: 2026-12-05
 last_reviewed: 2026-12-28
 next_review: 2027-06-05
@@ -681,3 +681,4 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 | 1.15 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §1, §3 à §5, §8 à §10, §13, §16 : appareils approuvés, **Peut utiliser la caisse**, remplacer une caisse, ventes tardives, rappel après 3 jours (en test). Approbation du propriétaire nécessaire |
 | 1.16 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : les ventes en attente sont renvoyées automatiquement ; §10 : images du déplacement d’une caisse, d’une caisse remplacée et des ventes tardives (en test). Approbation du propriétaire nécessaire |
 | 1.17 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.17 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.15 à 1.17 (« approve the updated manual and staff training ») |

@@ -7,7 +7,7 @@ version: 1.102
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-27
+approved_on: 2026-12-31
 created: 2026-12-05
 last_reviewed: 2026-12-28
 next_review: 2027-06-06
@@ -923,3 +923,4 @@ ticket at `/support`.
 | 1.100 | 2026-12-28 | Zebron platform team (written with Claude) | §6: My work: the list of the day, tasks, my job (staging only). Owner approval needed |
 | 1.101 | 2026-12-31 | Zebron platform team (written with Claude) | §7: adjusting Market photos is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |
 | 1.102 | 2026-12-31 | Zebron platform team (written with Claude) | §6: pictures of My work |
+| 1.102 | 2026-12-31 | Zebron owner | Approved 1.89 to 1.102 ("approve the updated manual and staff training") |

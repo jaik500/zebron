@@ -7,7 +7,7 @@ version: 1.58
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-26
+approved_on: 2026-12-31
 created: 2026-12-23
 last_reviewed: 2026-12-31
 next_review: 2027-06-23
@@ -1806,3 +1806,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.56 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : l’ajustement des photos du Marché est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |
 | 1.57 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.58 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : images de Mon travail et Mon équipe |
+| 1.58 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.29 à 1.58 (« approve the updated manual and staff training ») |
