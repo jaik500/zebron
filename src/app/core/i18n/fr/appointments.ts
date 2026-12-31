@@ -30,6 +30,9 @@ export const FR_APPOINTMENTS: Readonly<Record<string, string>> = {
   'Online booking by': 'Réservation en ligne par',
   'Go to Zebron': 'Aller sur Zebron',
   'Visit our website': 'Visiter notre site',
+  'Website (optional)': 'Site web (facultatif)',
+  'Customers see Visit our website on the booking page. Leave it empty for no link.': 'Les clients voient Visiter notre site sur la page de réservation. Laissez vide pour ne pas afficher de lien.',
+  'Enter a full website address, such as www.example.com.': 'Saisissez une adresse de site complète, par exemple www.example.com.',
   // Day and time picker
   'Earlier days': 'Jours précédents',
   'Later days': 'Jours suivants',

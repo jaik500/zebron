@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.50
+version: 1.51
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -216,7 +216,8 @@ Customers see only your business on that page, with **Go to Zebron** at the bott
 When you open it signed in, Zebron's usual bar is at the top, so you can go back
 to **Workspace** or any other page. On phones, **⋮** beside your name opens **Call**
 and **Language**. **Visit our website** opens your own website
-when your organization's details have one; ask Zebron support to add it.
+when you entered one: the gear on the **Appointments** card → **Booking page** →
+**Website (optional)** → **Save**. Leave it empty for no link.
 
 ![A booking page seen by somebody signed in: Zebron's bar, then the business](/images/guide/appointments/booking-signed-in.en.png)
 
@@ -858,3 +859,4 @@ reason on that page; contact Zebron.
 | 1.48 | 2026-12-31 | Zebron platform team (written with Claude) | §7: where **Assign** is (three dots of a published course); two pictures. Owner approval needed |
 | 1.49 | 2026-12-31 | Zebron platform team (written with Claude) | §8: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the ⋮ menu of the booking page on phones. Owner approval needed |
+| 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the website link of the booking page comes from the booking settings (staging only until released). Owner approval needed |

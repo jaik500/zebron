@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.81
+version: 1.82
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -744,7 +744,8 @@ account.
 
 2. The public page /book/{address}: service, person, time, details. Signed in,
    Zebron's bar is at the top; a customer sees **Go to Zebron** at the bottom.
-   **Visit our website** shows only when the organization has a website.
+   **Visit our website** shows only when **Website (optional)** is filled in the
+   booking settings, tab **Booking page**.
    On a phone, **⋮** opens **Call** and **Language**.
 3. The bookings list: **Confirm**, **Decline**, **Arrived**, **No-show**.
 4. The customer's private **Cancel or change** link.
@@ -1871,3 +1872,4 @@ switch to the class lists (whole process)".
 | 1.78 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the onboarding steps are released (ZEB-PLT-RN-163). Owner approval needed |
 | 1.80 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the new home of the school is on staging, with its picture. Owner approval needed |
 | 1.81 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: the ⋮ menu of the booking page on phones. Owner approval needed |
+| 1.82 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Owner approval needed |
