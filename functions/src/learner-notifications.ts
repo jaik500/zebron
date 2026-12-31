@@ -7,6 +7,7 @@ import { onDocumentCreated, onDocumentUpdated } from "firebase-functions/v2/fire
 import { onSchedule } from "firebase-functions/v2/scheduler";
 
 import { EMAIL_FREE_DAILY_LIMIT } from "./email-usage";
+import { trainingWasAssigned } from "./employees-onboarding";
 import { sendPush } from "./push-notifications";
 
 /**
@@ -152,6 +153,8 @@ export const notifyOnCourseAssignment = onDocumentCreated(
       ].filter(Boolean).join(" "),
       link: courseId ? `/partner/org/${organizationId}/courses/${courseId}` : `/partner/org/${organizationId}/courses`,
     });
+    // A new employee's onboarding: "Training assigned" ticks itself.
+    await trainingWasAssigned(organizationId, userId, { uid: clean(data.assignedBy, 128), name: by });
   },
 );
 

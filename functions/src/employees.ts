@@ -29,9 +29,9 @@ import { DocumentData, FieldValue, Timestamp, getFirestore } from "firebase-admi
 import { CallableRequest, HttpsError, onCall } from "firebase-functions/v2/https";
 import { ORGANIZATION_ROLE_RANK, OrganizationCaller, loadOrganizationCaller, recordOrganizationEvent } from "./organization-caller";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
-import { MANAGE_RANK, PAY_RANK, checkEmployeeInput, checklistFromTemplate, checklistProgress, deleteAfter, employeeStatus, readChecklist } from "./employees-core";
+import { MANAGE_RANK, PAY_RANK, checkEmployeeInput, checklistFromTemplate, checklistProgress, deleteAfter, employeeStatus, readChecklist, shownChecklist } from "./employees-core";
 import { cancelReturns, listAssetsToReturn } from "./inventory/inventory-employees";
-import { addDocument, applyTemplate, callerRank, listDocuments, loadTemplate, myEmployment, ownRecordRef, removeDocument, saveTemplate, tickStep } from "./employees-onboarding";
+import { addDocument, applyTemplate, callerRank, listDocuments, loadTemplate, myEmployment, ownRecordRef, removeDocument, saveTemplate, tickAssignedTraining, tickStep } from "./employees-onboarding";
 
 const REGION = "us-central1";
 const ID = /^[A-Za-z0-9_-]{1,200}$/;
@@ -49,6 +49,7 @@ function canSeePay(caller: OrganizationCaller): boolean {
 function toEmployee(id: string, data: DocumentData, withPay: boolean): Data {
   const startDate = millis(data.startDate) ?? 0;
   const endDate = millis(data.endDate);
+  const checklist = shownChecklist(readChecklist(data.checklist), Boolean(data.userId));
   return {
     id,
     name: data.name ?? "",
@@ -66,8 +67,8 @@ function toEmployee(id: string, data: DocumentData, withPay: boolean): Data {
     applicationId: data.applicationId ?? null,
     jobTitleApplied: data.jobTitleApplied ?? "",
     userId: data.userId ?? null,
-    checklist: readChecklist(data.checklist),
-    progress: checklistProgress(readChecklist(data.checklist)),
+    checklist,
+    progress: checklistProgress(checklist),
     createdAt: millis(data.createdAt),
     updatedAt: millis(data.updatedAt),
   };
@@ -170,6 +171,7 @@ export const employeeAction = onCall({ region: REGION }, async (request) => {
     } else {
       await ref.set(record);
     }
+    await tickAssignedTraining(organizationId, ref, record.userId);
     await audit(organizationId, who, ref.id, employee.name, "created", `Employee record created: ${employee.name} (${employee.jobTitle})`);
     return { employeeId: ref.id, organizationId };
   }
@@ -190,10 +192,13 @@ export const employeeAction = onCall({ region: REGION }, async (request) => {
   const withPay = canSeePay(who);
 
   if (action === "list") {
-    const snapshot = await employees.limit(MAX_LISTED).get();
+    const [snapshot, courses] = await Promise.all([
+      employees.limit(MAX_LISTED).get(),
+      db.collection("organizations").doc(organizationId).collection("applications").doc("courses").get(),
+    ]);
     const list = snapshot.docs.map((doc) => toEmployee(doc.id, doc.data(), withPay))
       .sort((a, b) => String(a.name).localeCompare(String(b.name)));
-    return { employees: list, canSeePay: withPay, canEnd: withPay };
+    return { employees: list, canSeePay: withPay, canEnd: withPay, hasCourses: courses.get("status") === "active" };
   }
 
   if (action === "template") return loadTemplate(organizationId);

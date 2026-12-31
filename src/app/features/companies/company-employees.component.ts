@@ -180,7 +180,7 @@ type Filter = EmployeeStatus | 'all';
                   <h3 class="m-0 flex-1 text-sm font-semibold text-navy dark:text-slate-100">{{ 'Onboarding' | t }}</h3>
                 </div>
                 @if (employee.checklist.length) {
-                  <div class="mt-2"><app-employee-checklist [items]="employee.checklist" [busy]="busy()" (toggle)="tick(employee, $event)" /></div>
+                  <div class="mt-2"><app-employee-checklist [items]="employee.checklist" [busy]="busy()" [trainingLink]="employee.status === 'ended' ? null : ['/partner/org', organizationId()!, 'courses', 'manage']" [hasCourses]="hasCourses()" [employeeName]="employee.name" (toggle)="tick(employee, $event)" /></div>
                 } @else {
                   <p class="mt-2 text-sm text-slate-500">{{ 'No checklist on this record yet.' | t }}</p>
                   <button type="button" (click)="applyTemplate(employee)" [disabled]="busy()" class="mt-2 h-9 rounded-full border border-brand px-3 text-sm font-semibold text-brand" data-testid="employee-checklist-apply">{{ 'Add the onboarding checklist' | t }}</button>
@@ -254,6 +254,8 @@ export class CompanyEmployeesComponent {
   protected readonly employees = signal<Employee[]>([]);
   protected readonly canSeePay = signal(false);
   protected readonly canEnd = signal(false);
+  /** The organization uses Courses, so training can be assigned. */
+  protected readonly hasCourses = signal(true);
   protected readonly filter = signal<Filter>('active');
   protected readonly selected = signal<Employee | null>(null);
   protected readonly ending = signal(false);
@@ -331,6 +333,7 @@ export class CompanyEmployeesComponent {
     this.employees.set(result.employees);
     this.canSeePay.set(result.canSeePay);
     this.canEnd.set(result.canEnd);
+    this.hasCourses.set(result.hasCourses !== false);
     const current = this.selected();
     this.selected.set(current ? (result.employees.find((e) => e.id === current.id) ?? null) : null);
   }
