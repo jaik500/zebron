@@ -3,11 +3,11 @@ import { ShareMenuComponent } from '../../../../shared/components/share-menu/sha
 
 import { Meta, Title } from '@angular/platform-browser';
 
-import { CommonModule, DOCUMENT, Location, isPlatformBrowser } from '@angular/common';
+import { CommonModule, DOCUMENT, isPlatformBrowser } from '@angular/common';
 
 import { MatIconModule } from '@angular/material/icon';
 
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 import { Job, EmploymentType, WorkArrangement, jobExpiresAtMillis } from '../../../../core/models/job.model';
@@ -39,14 +39,16 @@ import { CourseService } from '../../../courses/course.service';
       <!-- top-14 on large screens: the global header is 56px there, so the bar touches it. -->
       <div class="sticky top-14 z-40 bg-gradient-to-r from-brand via-brand-via to-brand-end text-white shadow-sm">
         <div class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2 sm:px-6 lg:px-8">
-          <button
-            type="button"
-            (click)="back()"
-            class="zb-back-nav inline-flex h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-sm font-medium text-white/90 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
+          <!-- A link to a page, not a back arrow (those are retired: styles.scss, zb-back-nav). -->
+          <!-- The ::before makes the tap area 44px high without a taller bar. -->
+          <a
+            routerLink="/jobs/my"
+            data-testid="job-my-jobs"
+            class="relative inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/40 bg-always-white/10 px-3 text-sm font-semibold text-white transition before:absolute before:inset-x-0 before:-inset-y-1 before:content-[''] hover:bg-always-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">arrow_back</mat-icon>
-            {{ 'Job board' | t }}
-          </button>
+            <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">work_outline</mat-icon>
+            {{ 'My jobs' | t }}
+          </a>
 
           @if (job(); as barJob) {
             <span class="hidden min-w-0 flex-1 truncate border-l border-white/25 pl-3 text-sm font-semibold text-white md:block">
@@ -799,10 +801,6 @@ export class JobDetailComponent implements OnInit {
 
   private readonly route = inject(ActivatedRoute);
 
-  private readonly router = inject(Router);
-
-  private readonly location = inject(Location);
-
   private readonly document = inject(DOCUMENT);
 
   private readonly destroyRef = inject(DestroyRef);
@@ -829,22 +827,6 @@ export class JobDetailComponent implements OnInit {
   ngOnInit(): void {
     this.destroyRef.onDestroy(() => this.removeStructuredData());
     void this.loadJob();
-  }
-
-  /**
-   * Back to the job board. When the visitor came from the board, go back in
-   * history so their search and scroll position are kept; otherwise (a link
-   * from an email or another site) open the board.
-   */
-  protected back(): void {
-    // Angular numbers its navigations in the history state: above 1 means
-    // this page was opened from another page of the app.
-    const state = this.location.getState() as { navigationId?: number } | null;
-    if ((state?.navigationId ?? 1) > 1) {
-      this.location.back();
-      return;
-    }
-    void this.router.navigate(['/jobs']);
   }
 
   // =========================================================
