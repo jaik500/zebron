@@ -787,7 +787,7 @@ compte.
 1. Les réglages de **Réservation en ligne** : **Page de réservation**, **Heures**,
    **Personnel**, **Services**. Dans **Personnel**, cliquez sur **Nom** et choisissez
    une personne : son courriel de connexion est rempli. Écrivez ensuite un nom absent
-   de la liste et montrez la note jaune (staging seulement).
+   de la liste et montrez la note jaune.
 
 ![La liste Nom dans l’onglet Personnel : choisissez une personne de votre organisation](/images/guide/appointments/staff-list.fr.png)
 
