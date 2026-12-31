@@ -1,6 +1,6 @@
 # Building Zebron, episode 1: three mistakes we made (public script)
 
-**Draft for the owner's approval.** Nothing is recorded or published.
+**Draft.** On 31 December 2026 the owner agreed to tell these mistakes publicly, including that part of the job board was broken for about a month. Still open: the owner's own words for scene 2, and a French speaker reading the French aloud. Nothing is recorded or published.
 
 | | |
 | --- | --- |
