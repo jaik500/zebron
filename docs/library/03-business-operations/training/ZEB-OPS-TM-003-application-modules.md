@@ -255,7 +255,7 @@ sees nothing.
 1. **Create employee** on a Hired application; **Add employee** by hand.
 2. **Onboarding**: ticking a step; the template under **Onboarding checklist**;
    **Assign training? → Yes → Choose the courses**, then how **Training assigned**
-   ticks itself (staging only until released). **Assign** is in the three-dot
+   ticks itself. **Assign** is in the three-dot
    menu of a published course; a draft does not have it.
 
    ![The onboarding steps: account connected and training assigned are ticked](/images/guide/employees/steps-ticked.en.png)
@@ -738,7 +738,7 @@ account.
 1. **Online booking** settings: **Booking page**, **Hours**, **Staff**,
    **Services**. In **Staff**, click **Name** and choose a person: the sign-in
    email is filled in. Then type a name that is not in the list and show the
-   yellow note (staging only).
+   yellow note.
 
 ![The Name list in the tab Staff: choose a person of your organization](/images/guide/appointments/staff-list.en.png)
 
@@ -1867,4 +1867,5 @@ switch to the class lists (whole process)".
 | 1.75 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: where **Assign** is, picture of the ticked steps. Owner approval needed |
 | 1.76 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.77 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Owner approval needed |
+| 1.78 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the onboarding steps are released (ZEB-PLT-RN-163). Owner approval needed |
 | 1.80 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the new home of the school is on staging, with its picture. Owner approval needed |
