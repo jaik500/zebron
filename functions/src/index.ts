@@ -2884,6 +2884,7 @@ export {
   saveAppointmentSetup,
   sendAppointmentReminders,
 } from "./appointments/appointments";
+export { remindStaffOfAppointments } from "./appointments/staff-reminders";
 export {
   getOrganizationMemberDirectory,
   getOrganizationMemberProfile,

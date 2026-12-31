@@ -347,7 +347,7 @@ export const FR_COMMON: Readonly<Record<string, string>> = {
   'Support requests': 'Demandes d’assistance',
   'Replies and status changes on your requests.': 'Réponses et changements de statut de vos demandes.',
   'Bookings': 'Réservations',
-  'New, cancelled or moved appointments (staff).': 'Rendez-vous nouveaux, annulés ou déplacés (personnel).',
+  'New, cancelled or moved appointments, and a reminder before yours (staff).': 'Rendez-vous nouveaux, annulés ou déplacés, et un rappel avant les vôtres (personnel).',
   'WhatsApp number (optional)': 'Numéro WhatsApp (facultatif)',
   'Lets Zebron Support and your organizations’ support teams reply to your requests on WhatsApp. Only they see it.': 'Permet à l’assistance Zebron et aux équipes d’assistance de vos organisations de répondre à vos demandes sur WhatsApp. Eux seuls le voient.',
   'Phone notifications are on for this device.': 'Les notifications sont activées sur cet appareil.',

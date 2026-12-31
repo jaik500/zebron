@@ -204,7 +204,17 @@ export const FR_APPOINTMENTS: Readonly<Record<string, string>> = {
   'Ends before it starts': 'Se termine avant de commencer',
   'Add a break': 'Ajouter une pause',
   'Closed this day': 'Fermé ce jour-là',
+  // The small notice before an appointment (features/appointments/reminder)
+  'Appointment reminder': 'Rappel de rendez-vous',
+  'Appointment at {time}: {who}': 'Rendez-vous à {time} : {who}',
+  'In {n} min': 'Dans {n} min',
+  'Now': 'Maintenant',
+  'Close the reminder': 'Fermer le rappel',
   // Bookings list (features/appointments/bookings)
+  'My appointments': 'Mes rendez-vous',
+  'Coming next': 'Ensuite',
+  'All upcoming': 'Tout ce qui est à venir',
+  'At the business': 'Sur place',
   'Appointments': 'Rendez-vous',
   'Settings': 'Paramètres',
   'Refresh': 'Actualiser',

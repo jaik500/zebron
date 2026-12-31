@@ -44,6 +44,7 @@ import { AppearanceService } from './core/appearance/appearance.service';
 import { resetZoomWhenIdle } from './core/services/idle-zoom-reset';
 import { ChatCallPanelComponent } from './features/community/chat/components/chat-call-panel/chat-call-panel.component';
 
+import { AppointmentReminderComponent } from './features/appointments/reminder/appointment-reminder.component';
 import { ClosedPageComponent } from './core/site-status/closed-page.component';
 import { blockedPage } from './core/site-status/site-status';
 import { SiteStatusService } from './core/site-status/site-status.service';
@@ -65,6 +66,7 @@ import { TranslatePipe } from './core/i18n/translate.pipe';
     PullToRefreshComponent,
     ChatCallPanelComponent, TranslatePipe,
     ClosedPageComponent,
+    AppointmentReminderComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -142,6 +144,8 @@ import { TranslatePipe } from './core/i18n/translate.pipe';
       @if (signedIn()) {
         @defer (on idle) {
           <app-chat-call-panel />
+          <!-- Staff: a small notice shortly before their appointment. -->
+          <app-appointment-reminder [url]="page().url" />
         }
       }
 
@@ -217,7 +221,7 @@ export class App {
   private readonly auth = inject(AuthService);
   /** Maintenance mode and the application switches (Admin → Control Center). */
   protected readonly siteStatus = inject(SiteStatusService);
-  private readonly page = signal<{ url: string; featureKey: string | null }>({ url: this.startUrl, featureKey: null });
+  protected readonly page = signal<{ url: string; featureKey: string | null }>({ url: this.startUrl, featureKey: null });
   /** Why the current page is closed to this person; waits until it is known who they are. */
   protected readonly closed = computed(
     () =>
