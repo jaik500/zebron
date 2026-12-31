@@ -7,6 +7,7 @@
  */
 import {DocumentReference, DocumentSnapshot, FieldValue, Transaction} from "firebase-admin/firestore";
 import {ClassSubject, Data, EducoreError, LIMITS, STARTING_PARTS, Scale, Teaching, Term, checkMarks, checkParts, checkReason, checkTexts, refuseRole} from "./educore-core";
+import {summarize} from "./educore-home";
 import {MarkPart, PupilMarks, termResults} from "./educore-results";
 import {Context, audit, gone, id, need, newId, today} from "./educore-store";
 
@@ -109,9 +110,11 @@ async function closeTerm(context: Context, data: Data): Promise<Data> {
     });
     if (!results.ranked) throw new EducoreError("ZEDU-MRK-004", "No mark was entered for this class in this term.", "failed-precondition");
     if (results.missing && data.anyway !== true) throw new EducoreError("ZEDU-MRK-003", "Marks still missing: {count}. Enter them, or say that they do not count.", "failed-precondition", {count: results.missing});
+    const saveSummary = await summarize(context.school, transaction, place.yearId, place.term.id, place.classId, results);
     const by = {closedOn: today(), closedBy: context.caller.uid, closedByName: context.caller.name};
     transaction.set(place.results, {...results, yearId: place.yearId, classId: place.classId, className: place.className, termId: place.term.id, term: place.term, scale, parts, ...by, at: now()});
     transaction.set(place.state, {yearId: place.yearId, classId: place.classId, termId: place.term.id, closed: true, reopenReason: "", ...by, cardsPending: true, updatedAt: now()}, {merge: true});
+    saveSummary();
     return {id: place.state.id, className: place.className, term: place.term.en, missing: results.missing};
   });
   await audit(context.home, context.caller, "updated", "term", done.id, done.className, `Term closed: ${done.className}, ${done.term}${done.missing ? `, ${done.missing} missing marks not counted` : ""}`, true);
@@ -125,8 +128,10 @@ async function reopenTerm(context: Context, data: Data): Promise<Data> {
   const done = await context.home.db.runTransaction(async (transaction) => {
     const place = await readPlace(context, transaction, data);
     if (!place.closed) throw notClosed();
+    const saveSummary = await summarize(context.school, transaction, place.yearId, place.term.id, place.classId, null);
     transaction.update(place.state, {closed: false, reopenReason: reason, reopenedOn: today(), reopenedBy: context.caller.uid, reopenedByName: context.caller.name, updatedAt: now()});
     transaction.delete(place.results);
+    saveSummary();
     return {id: place.state.id, className: place.className, term: place.term.en};
   });
   await audit(context.home, context.caller, "updated", "term", done.id, done.className, `Term opened again: ${done.className}, ${done.term}`, true);

@@ -53,7 +53,7 @@ organizations, with one role in each.
 | Backend | **Cloud Functions v2**, Node 24, firebase-admin 14, firebase-functions 7, region us-central1, TypeScript in `functions/src`, compiled to `functions/lib` |
 | Database | Cloud Firestore (default database, nam5) with `firestore.rules` and `firestore.indexes.json` |
 | Files | Cloud Storage with `storage.rules` |
-| Auth | Firebase Auth: email/password and Google sign-in |
+| Auth | Firebase Auth: email/password (no Google button on the site); **Forgot your password?** on `/login` (`core/services/password-reset.ts`) gives the same answer with or without an account |
 | Email | Resend: outbound mail and an inbound webhook (`receiveInboundEmail`) |
 | AI | Google Gemini (`GEMINI_API_KEY`): help assistant and admin AI tools |
 | Translation | Google Cloud Translation (API enabled per project, no key): chat messages on request, `translateChatMessage`; stops below the free 500,000 characters a month |
@@ -770,7 +770,7 @@ products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
 **Zebron EduCore** (school management; steps 1 to 4, with fees, marks and report cards, in the code since 27 December 2026, **offered on
 staging only, invented pupils only**; on zebron.org since 27 December 2026 a preview that only platform administrators see and use):
 schools, years and terms, subjects with coefficients, classes, marking scale, five roles per
-school, pupils one by one or from CSV, fees and receipts, marks with averages, ranks and closing a term, report cards published in fixed versions and printed by class. Pages `src/app/features/educore/`
+school, pupils one by one or from CSV, fees and receipts, marks with averages, ranks and closing a term, report cards published in fixed versions and printed by class. The first page is a home that each school arranges from blocks (`home/`, field `home` of the school, sums in `summaries`; in the code since 31 December 2026, not on staging yet). Pages `src/app/features/educore/`
 (`/partner/org/{org}/educore`); one callable `educoreAction` (`functions/src/educore/`)
 makes every write. Data in `tenants/{orgId}/schools/{school}` of the business data home,
 rules and indexes in the **zebron-pos repository**. Roles are in `staff/{uid}` of the school;
@@ -779,7 +779,7 @@ the organization role gives nothing, except to the owner. The displayed name is 
 production the web registry and the provisioning policy keep it switched off, `adminPreview` opens it
 to platform administrators, `educoreAction` refuses everyone else, and `stagingOnly` keeps its help
 articles out. Before the first real pupil: the lawyer's opinion on Law No. 2024/017, and export and
-deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001.
+deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001, school home and portals ZEB-EDU-ARC-002 (accepted; portals not built).
 **My work** (phase 1, live since 31 December 2026): staff and above see what they have to do at `/partner/org/{org}/work`; managers and
 team leads give tasks at `/work/team`; `/work/me` is the person's job. Pages `src/app/features/work/`; one callable
 `workAction` reads and writes `organizations/{org}/workTasks` and `workTeams` (no access rule) and gathers courses,

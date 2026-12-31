@@ -54,7 +54,7 @@ import { SchoolFormComponent } from './settings/school-form.component';
         <nav class="border-b border-slate-200 bg-white" [attr.aria-label]="'School' | t">
           <div class="mx-auto flex max-w-7xl overflow-x-auto px-2 sm:gap-1 sm:px-6 lg:px-8">
             @for (tab of tabs(); track tab.path) {
-              <a [routerLink]="tab.path ? [educore.base(), tab.path] : [educore.base()]" [attr.aria-current]="open() === tab.path ? 'page' : null" [attr.data-testid]="'tab-' + (tab.path || 'pupils')"
+              <a [routerLink]="tab.path ? [educore.base(), tab.path] : [educore.base()]" [attr.aria-current]="open() === tab.path ? 'page' : null" [attr.data-testid]="'tab-' + (tab.path || 'home')"
                 class="inline-flex items-center gap-1.5 shrink-0 border-b-2 px-2 py-2.5 sm:px-3 text-sm font-semibold hover:text-brand"
                 [class]="open() === tab.path ? 'border-[#c2211b] text-navy' : 'border-transparent text-slate-600'">
                 <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]" [class]="tabs().length > 4 ? 'max-sm:!hidden' : ''">{{ tab.icon }}</mat-icon>{{ tab.label | t }}
@@ -118,7 +118,8 @@ export class EducoreShellComponent {
   private readonly organizationId = computed(() => this.params()?.get('organizationId') ?? '');
 
   protected readonly tabs = computed(() => [
-    { path: '', label: 'Pupils', icon: 'groups' },
+    { path: '', label: 'Home', icon: 'home' },
+    { path: 'pupils', label: 'Pupils', icon: 'groups' },
     { path: 'classes', label: 'Classes', icon: 'meeting_room' },
     ...(this.educore.may('marks') ? [{ path: 'marks', label: 'Marks', icon: 'grading' }] : []),
     ...(this.educore.may('seeFees') ? [{ path: 'fees', label: 'Fees', icon: 'payments' }] : []),
@@ -126,7 +127,8 @@ export class EducoreShellComponent {
   ]);
   protected readonly open = computed(() => {
     const page = this.url().split('?')[0].split('/educore/')[1]?.split('/')[0] ?? '';
-    return ['classes', 'marks', 'fees', 'settings'].includes(page) ? page : '';
+    if (page === 'pupil' || page === 'import') return 'pupils';
+    return ['pupils', 'classes', 'marks', 'fees', 'settings'].includes(page) ? page : '';
   });
 
   constructor() {
@@ -141,11 +143,11 @@ export class EducoreShellComponent {
     void this.educore.open(this.organizationId(), true);
   }
 
-  /** The page open belongs to the other school: start at its pupils. */
+  /** The page open belongs to the other school: start at its home. */
   protected async choose(schoolId: string, picker: HTMLSelectElement): Promise<void> {
     await this.router.navigate([this.educore.base()]);
-    // Marks not saved: the person chose to stay.
-    if (this.open()) {
+    // Marks, comments or the home not saved: the person chose to stay.
+    if (this.url().split('?')[0] !== this.educore.base()) {
       picker.value = this.educore.schoolId();
       return;
     }

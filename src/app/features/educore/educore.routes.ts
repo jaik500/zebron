@@ -12,7 +12,9 @@ export const EDUCORE_ROUTES: Routes = [
     data,
     loadComponent: () => import('./educore-shell.component').then((m) => m.EducoreShellComponent),
     children: [
-      { path: '', pathMatch: 'full', data, loadComponent: () => import('./pages/pupils.component').then((m) => m.PupilsComponent) },
+      { path: '', pathMatch: 'full', data, loadComponent: () => import('./home/home.component').then((m) => m.EducoreHomeComponent) },
+      { path: 'arrange', data, canDeactivate, loadComponent: () => import('./home/arrange-home.component').then((m) => m.ArrangeHomeComponent) },
+      { path: 'pupils', data, loadComponent: () => import('./pages/pupils.component').then((m) => m.PupilsComponent) },
       { path: 'pupil/:pupilId', data, loadComponent: () => import('./pages/pupil.component').then((m) => m.PupilComponent) },
       { path: 'import', data, loadComponent: () => import('./pages/pupil-import.component').then((m) => m.PupilImportComponent) },
       { path: 'classes', data, loadComponent: () => import('./pages/classes.component').then((m) => m.ClassesComponent) },
