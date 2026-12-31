@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.45
+version: 1.46
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -94,6 +94,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Marché | Des membres vendent des biens ; aucun paiement sur Zebron | Vendeurs de 18 ans et plus | /market | ✔ | 10 | UM-003 §7 |
 | Ajuster la photo (Marché) | Recadrer, zoomer, tourner ou montrer toute la photo d’un article, avant ou après la publication | Vendeurs de 18 ans et plus | /market/sell, Mes articles → Modifier | ✔ | 10 | UM-003 §7 |
 | Services | Des membres proposent des services ; aucun paiement sur Zebron | Vendeurs de 15 ans et plus au Cameroun, 18 ailleurs | /services | ✔ | 10 | UM-003 §7 |
+| Avis sur les vendeurs du Marché et les services | Étoiles et textes des acheteurs et des clients ; le vendeur indique qui a acheté ; réponses, signalements | Personnes qui ont acheté, ou écrit et reçu une réponse ; les vendeurs répondent ; Zebron modère | Boutique du vendeur, page du service, Messages ; /admin/reviews | **S** | 10 | UM-003 §7, UM-001 §12, UM-002 §10 |
 
 ## Pour les organisations
 
@@ -222,3 +223,4 @@ les organisations :
 | 1.43 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mes rendez-vous et le rappel, en staging seulement. Approbation du propriétaire nécessaire |
 | 1.44 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Mot de passe oublié ?** est sur la page de connexion : retiré de la liste de ce qui n’existe pas. Approbation du propriétaire nécessaire |
 | 1.45 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école (pas encore en staging). Approbation du propriétaire nécessaire |
+| 1.46 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Avis sur les vendeurs du Marché et les services, sur staging seulement. Approbation du propriétaire nécessaire |

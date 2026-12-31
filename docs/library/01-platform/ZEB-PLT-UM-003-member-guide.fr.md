@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.108
+version: 1.109
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-31
 created: 2026-12-05
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-31
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -335,7 +335,11 @@ Messages avec le vendeur et un premier message sur le service prêt à envoyer.
   distance, ne sont contactés que via Messages de Zebron, et leur service
   indique que le vendeur a moins de 18 ans (pas son âge). Ne partagez jamais
   votre numéro de téléphone ni votre adresse.
-- Pas encore : recherche et filtres, demandes de service, forfaits, avis et
+- **Avis :** un service affiche ses étoiles, à partir de 3 avis, et **Avis sur
+  ce service** en bas de sa page. Après avoir écrit avec **Contacter** et reçu
+  une réponse du prestataire, choisissez **Donner votre avis**. Plus de détails
+  sous **Avis sur les vendeurs**, dans Marché, ci-dessous.
+- Pas encore : recherche et filtres, demandes de service, forfaits et
   paiement via Zebron.
 
 ### Marché
@@ -391,6 +395,24 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
   demande jamais de paiement. **Signaler cet article** demande quel est le
   problème ; un article est masqué après 3 signalements, ou aussitôt quand
   la sécurité d’un jeune est en jeu.
+- **Avis sur les vendeurs :** les articles et les boutiques affichent les
+  étoiles du vendeur (**Nouveau vendeur** en dessous de 3 avis) ; touchez-les
+  pour lire **Avis sur ce vendeur**. Vous pouvez **Donner votre avis** quand le
+  vendeur vous a indiqué comme acheteur (**Achat confirmé**) ou vous a répondu
+  au sujet d’un article (**A contacté le vendeur**) : 1 à 5 étoiles, jusqu’à
+  trois mots et, si vous voulez, un texte de 20 à 800 caractères avec votre
+  prénom et la première lettre de votre nom. Vous pouvez ensuite modifier ou
+  supprimer votre avis. Zebron ne prend pas le paiement : un avis ne prouve
+  donc jamais qu’une vente a eu lieu.
+- **Si l’on donne un avis sur vous :** vous recevez une notification ; ouvrez
+  votre propre boutique ou service et touchez **Répondre** (public, 500
+  caractères au maximum). Vous ne pouvez pas retirer un avis : **signalez**
+  celui qui insulte, montre des détails privés ou vient d’une personne qui n’a
+  pas eu affaire à vous. Une mauvaise note n’est pas un motif.
+- **Qui l’a acheté ?** s’ouvre quand vous marquez l’article comme vendu et
+  liste les personnes qui vous ont écrit à son sujet. Choisissez l’acheteur et
+  enregistrez, ou **Quelqu’un d’autre**. C’est possible une seule fois, aussi
+  plus tard depuis **Mes articles**. Seul l’acheteur est prévenu.
 - **Boutons en haut :** **Enregistré**, **Mes articles** et **Vendre** sont
   sur la barre verte en haut du Marché. Sur téléphone, la barre affiche le
   cœur (**Enregistré**), **Vendre** et un menu **⋮** avec **Mes articles**.
@@ -1063,4 +1085,5 @@ sinon ouvrez une demande sur `/support`.
 | 1.105 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : créer un compte, se connecter et le mot de passe oublié, avec une image ; corrigé : il n’y a pas de connexion avec Google. Approbation du propriétaire nécessaire |
 | 1.106 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Vos rendez-vous et le petit rappel ; §12 (staging seulement). Approbation du propriétaire nécessaire |
 | 1.107 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : **Mot de passe oublié ?** sur la page de connexion, avec une image. Approbation du propriétaire nécessaire |
-| 1.108 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche aussi des étapes d’intégration (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.108 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : avis sur les vendeurs du Marché et sur les services, Qui l’a acheté ? Sur staging. Approbation du propriétaire nécessaire |
+| 1.109 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche aussi des étapes d’intégration (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |

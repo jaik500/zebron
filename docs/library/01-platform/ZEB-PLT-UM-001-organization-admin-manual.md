@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.42
+version: 1.43
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -605,6 +605,12 @@ Learners see it under **Assigned to you** on My learning. Follow progress in
 - **Hide** needs a reason, which the author sees. A low rating is not a reason:
   reply instead. You can't change a review's words or stars, and only Zebron
   publishes a review it holds or hid.
+- **Your shop on Market:** what buyers say about your company is on the same
+  page and on your shop, and it is **public**. **Reply** as above. You can't
+  hide these reviews: press **Report** under the review on your shop. Nobody
+  who works in your organization can review it.
+- After an item is marked as sold, **Who bought it?** lets the person who
+  listed it choose the buyer, whose review then says **Confirmed purchase**.
 
 **Offer Zebron courses and certifications** (administrators and owners)
 
@@ -815,4 +821,5 @@ reason on that page; contact Zebron.
 | 1.39 | 2026-12-31 | Zebron owner | Approved 1.33 to 1.39 ("approve the updated manual and staff training") |
 | 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |
 | 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | §5: Appointments of your staff, My appointments and the reminder (staging only). Owner approval needed |
-| 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron ticks the account and training steps itself; Assign training? on the record (staging only until released). Owner approval needed |
+| 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | §12: reviews of the organization's shop on Market. On staging. Owner approval needed |
+| 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron ticks the account and training steps itself; Assign training? on the record (staging only until released). Owner approval needed |
