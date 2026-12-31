@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.101
+version: 1.102
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -160,6 +160,10 @@ la **flèche** d’une carte pour l’ouvrir.
 **Mon travail** : si vous faites partie du personnel, la première carte montre tout
 ce que vous avez à faire : tâches de votre responsable, cours, étapes
 d’intégration, approbations et demandes, avec les retards en haut.
+
+![Mon travail, onglet Aujourd’hui : tâches en retard, tâches du jour et une approbation](/images/guide/work/today.fr.png)
+
+![Une tâche bloquée avec sa raison et un commentaire](/images/guide/work/blocked.fr.png)
 
 1. Appuyez sur une tâche pour la lire, et sur **Je m’en occupe** quand vous commencez.
 2. Appuyez sur **Terminé** quand elle est finie.
@@ -1006,3 +1010,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.99 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : les liens des sources dans l’assistant d’aide (staging seulement). Approbation du propriétaire nécessaire |
 | 1.100 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Mon travail : la liste du jour, les tâches, mon poste (staging seulement). Approbation du propriétaire nécessaire |
 | 1.101 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : l’ajustement des photos du Marché est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |
+| 1.102 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : images de Mon travail |

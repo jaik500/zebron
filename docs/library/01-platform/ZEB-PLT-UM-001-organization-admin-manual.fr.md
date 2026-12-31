@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.38
+version: 1.39
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -188,6 +188,10 @@ cours, étapes d’intégration, approbations, services et demandes d’assistan
 Elle est réservée au rôle Personnel et au-dessus.
 
 Les gestionnaires et au-dessus ont aussi l’onglet **Mon équipe** :
+
+![Mon équipe : les personnes avec leurs tâches ouvertes, puis toutes les tâches](/images/guide/work/team.fr.png)
+
+![Le formulaire Donner une tâche](/images/guide/work/give-task.fr.png)
 
 1. **Donner une tâche** : ce qu’il faut faire, qui s’en charge et, si vous le
    voulez, un jour, **Répéter**, des détails et **Important**. La personne reçoit
@@ -860,3 +864,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.36 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : ce qui décide du nom À propos de nous ou À propos de notre école. Approbation du propriétaire nécessaire |
 | 1.37 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : Mon travail et Mon équipe : tâches, équipes (staging seulement). Approbation du propriétaire nécessaire |
 | 1.38 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.39 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : images de Mon équipe et de Donner une tâche |

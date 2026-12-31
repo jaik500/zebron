@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.38
+version: 1.39
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -170,6 +170,10 @@ courses, onboarding steps, approvals, services and support requests. It is for
 the Staff role and above.
 
 Managers and above also have the tab **My team**:
+
+![My team: the people with their open tasks, then all tasks](/images/guide/work/team.en.png)
+
+![The form Give a task](/images/guide/work/give-task.en.png)
 
 1. **Give a task**: what has to be done, who does it, and if you like a day,
    **Repeat**, details and **Important**. The person gets a notification.
@@ -778,3 +782,4 @@ reason on that page; contact Zebron.
 | 1.36 | 2026-12-27 | Zebron platform team (written with Claude) | §5: what decides the name About us or About our school. Owner approval needed |
 | 1.37 | 2026-12-28 | Zebron platform team (written with Claude) | §5: My work and My team: tasks, teams (staging only). Owner approval needed |
 | 1.38 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
+| 1.39 | 2026-12-31 | Zebron platform team (written with Claude) | §5: pictures of My team and Give a task |

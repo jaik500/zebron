@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.101
+version: 1.102
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -148,6 +148,10 @@ card to open it.
 **My work**: if you are staff, the first card shows everything you have to do:
 tasks from your manager, courses, onboarding steps, approvals and requests, with
 what is late at the top.
+
+![My work, tab Today: late tasks, tasks of today and an approval](/images/guide/work/today.en.png)
+
+![A blocked task with its reason and a comment](/images/guide/work/blocked.en.png)
 
 1. Press a task to read it, and **I am doing it** when you start.
 2. Press **Done** when it is finished.
@@ -918,3 +922,4 @@ ticket at `/support`.
 | 1.99 | 2026-12-27 | Zebron platform team (written with Claude) | §13: links of the sources in the help assistant (staging only). Owner approval needed |
 | 1.100 | 2026-12-28 | Zebron platform team (written with Claude) | §6: My work: the list of the day, tasks, my job (staging only). Owner approval needed |
 | 1.101 | 2026-12-31 | Zebron platform team (written with Claude) | §7: adjusting Market photos is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |
+| 1.102 | 2026-12-31 | Zebron platform team (written with Claude) | §6: pictures of My work |
