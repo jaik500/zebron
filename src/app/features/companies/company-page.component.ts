@@ -9,6 +9,8 @@ import { Job } from '../../core/models/job.model';
 import { countryName } from '../../core/country/world';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { RatingComponent } from '../../shared/reviews/rating.component';
+import { Rating } from '../../shared/reviews/review.model';
 import { MarketForSaleComponent } from '../market/market-for-sale.component';
 import { PageTitleService } from '../../core/services/page-title.service';
 import { AuthService } from '../../core/services/auth.service';
@@ -25,7 +27,7 @@ import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials 
 @Component({
   selector: 'app-company-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DatePipe, MatIconModule, MatMenuModule, TranslatePipe, MarketForSaleComponent],
+  imports: [RouterLink, DatePipe, MatIconModule, MatMenuModule, TranslatePipe, MarketForSaleComponent, RatingComponent],
   template: `
     <div class="mx-auto mt-16 w-full max-w-4xl px-3 py-4 sm:px-6 sm:py-6">
       <a routerLink="/companies" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
@@ -61,6 +63,10 @@ import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials 
               <span>{{ (jobs().length === 1 ? '{n} open job' : '{n} open jobs') | t: { n: jobs().length } }}</span>
               <span aria-hidden="true">·</span>
               <span data-testid="company-followers">{{ (followers() === 1 ? '{n} follower' : '{n} followers') | t: { n: followers() } }}</span>
+              @if (rating(); as stars) {
+                <span aria-hidden="true">·</span>
+                <a [routerLink]="['/market/company', current.slug]" fragment="reviews-place" class="hover:underline" data-testid="company-rating"><app-rating [rating]="stars" /></a>
+              }
             </p>
             <div class="mt-3 flex flex-wrap gap-2">
               <button type="button" (click)="toggleFollow(current)" [disabled]="following() === null || saving()" data-testid="company-follow"
@@ -179,6 +185,8 @@ export class CompanyPageComponent {
   protected readonly jobs = signal<Job[]>([]);
   protected readonly initials = companyInitials;
   protected readonly followers = signal(0);
+  /** From buyers on Market. */
+  protected readonly rating = signal<Rating | undefined>(undefined);
   /** null while unknown. */
   protected readonly following = signal<boolean | null>(null);
   protected readonly saving = signal(false);
@@ -245,14 +253,15 @@ export class CompanyPageComponent {
     try {
       const company = await this.service.find(key);
       this.company.set(company);
-      const [jobs, followers] = company
+      const [jobs, stats] = company
         ? await Promise.all([
             this.service.openJobs(company.organizationIds),
-            this.follows.followers(company.slug).catch(() => 0),
+            this.follows.stats(company.slug).catch(() => ({ followers: 0, rating: undefined })),
           ])
-        : [[] as Job[], 0];
+        : [[] as Job[], { followers: 0, rating: undefined }];
       this.jobs.set(jobs);
-      this.followers.set(followers);
+      this.followers.set(stats.followers);
+      this.rating.set(stats.rating);
       if (company) this.pageTitle.setDocumentTitle(company.name);
     } catch (error) {
       console.error('[Company page] Load failed:', error);

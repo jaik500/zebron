@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
+import { REVIEW_KINDS, sellerKeyOf as clientSellerKeyOf } from '../../src/app/shared/reviews/review.model';
 import {
+  REVIEW_TAGS,
+  REVIEW_TYPES,
   Totals,
+  answeredAfter,
   bestProgress,
   changeTotals,
   checkReply,
@@ -15,6 +19,7 @@ import {
   publicName,
   readTotals,
   reportHides,
+  sellerKeyOf,
   withoutContact,
 } from '../../functions/src/reviews-policy';
 
@@ -123,6 +128,19 @@ describe('reviews policy', () => {
     // A repeated removal never goes below zero.
     expect(changeTotals(removed, { rating: 5, tags: [] }, null).count).toBe(0);
     expect(empty).toEqual({ count: 0, sum: 0, stars: {}, tags: {} });
+  });
+
+  it('knows who sells an item, and an answer only from the seller', () => {
+    expect(sellerKeyOf({ sellerId: 'sam' })).toBe('m-sam');
+    expect(sellerKeyOf({ sellerId: 'sam', company: { id: 'shop' } })).toBe('c-shop');
+    expect(clientSellerKeyOf({ sellerId: 'sam', company: { id: 'shop' } })).toBe('c-shop');
+    expect(answeredAfter(['bea', 'sam'], 'sam')).toBe(true);
+    expect(answeredAfter(['bea'], 'sam')).toBe(false);
+    expect(answeredAfter([''], '')).toBe(false);
+  });
+
+  it('has the same tags on the server and in the browser', () => {
+    for (const type of REVIEW_TYPES) expect(Object.keys(REVIEW_KINDS[type].tags)).toEqual([...REVIEW_TAGS[type]]);
   });
 
   it('checks a home page review', () => {

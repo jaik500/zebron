@@ -23,7 +23,7 @@ import "./firebase-admin";
 import {DocumentReference, FieldValue, Transaction, getFirestore} from "firebase-admin/firestore";
 import {FunctionsErrorCode, HttpsError} from "firebase-functions/v2/https";
 
-import {BadgeState, Question, QuizSettings, QuizTimes, StoredStatus, Text2, settingsFrom} from "./weekly-quiz-core";
+import {BadgeState, Question, QuizSettings, QuizTimes, StoredStatus, Text2, passFrom, settingsFrom} from "./weekly-quiz-core";
 
 export type Data = Record<string, unknown>;
 export const db = () => getFirestore();
@@ -97,6 +97,10 @@ export interface Week extends QuizTimes {
   seq: number;
   /** Without answers. */
   questions: {text: Text2; choices: Text2[]}[];
+  /** Right answers needed for the badge. */
+  pass: number;
+  /** How often the questions were corrected since the quiz was scheduled. */
+  version: number;
   withdrawn: number[];
   /** Only after closing. */
   results: {answer: number; explanation: Text2; counts: number[]}[];
@@ -130,6 +134,7 @@ export function weekFrom(weekId: string, data: Data | undefined): Week {
     seq: num(data.seq),
     opensAt: num(data.opensAt), closesAt: num(data.closesAt), picksOpenAt: num(data.picksOpenAt), endsAt: num(data.endsAt),
     questions: list(data.questions),
+    pass: passFrom(data.pass, list(data.questions).length), version: num(data.version),
     withdrawn: list(data.withdrawn),
     results: list(data.results),
     took: num(data.took), perfect: num(data.perfect), mayPick: num(data.mayPick),
@@ -141,6 +146,9 @@ export function weekFrom(weekId: string, data: Data | undefined): Week {
     checkedBy: str(data.checkedBy), cancelReason: str(data.cancelReason),
   };
 }
+
+/** How many choices each question has. */
+export const sizesOf = (week: Week): number[] => week.questions.map((question) => question.choices.length);
 
 export const timesOf = (week: Week): QuizTimes => ({opensAt: week.opensAt, closesAt: week.closesAt, picksOpenAt: week.picksOpenAt, endsAt: week.endsAt});
 

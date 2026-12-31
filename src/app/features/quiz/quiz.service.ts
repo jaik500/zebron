@@ -13,8 +13,9 @@ import { PastQuiz, QuizPoints, QuizState, QuizView, withoutStatus } from './quiz
 export class QuizService {
   private readonly i18n = inject(I18nService);
 
-  state(): Promise<QuizState> {
-    return this.member('state');
+  /** fresh: the quiz was corrected a moment ago, so the server reads it again. */
+  state(fresh = false): Promise<QuizState> {
+    return this.member('state', { fresh });
   }
   async past(weekId: string): Promise<QuizView> {
     return (await this.member<{ quiz: QuizView }>('past', { weekId })).quiz;
@@ -40,6 +41,11 @@ export class QuizService {
     if (!id) return this.i18n.t('Could not reach Zebron. Check your connection and try again.');
     const problems = failure?.details?.problems ?? [];
     return [`${this.i18n.t(withoutStatus(failure?.message ?? ''))} (${id})`, ...problems].join('\n');
+  }
+
+  /** What is still missing in a quiz, when the server says so. */
+  problems(error: unknown): string[] {
+    return (error as { details?: { problems?: string[] } } | null)?.details?.problems ?? [];
   }
 
   /** The number of a known refusal ("021"), or "". */

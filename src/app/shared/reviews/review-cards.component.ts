@@ -7,7 +7,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { LoggerService } from '../../core/services/logger.service';
 
-import { COURSE_TAGS, ListedNote, ListedReview, REVIEW_LIMITS, REVIEW_REASONS, REVIEW_REASON_KEYS, ReviewReason, ReviewStatus } from './review.model';
+import { ListedNote, ListedReview, REVIEW_LIMITS, REVIEW_REASON_KEYS, ReviewReason, ReviewStatus, evidenceLabel, kindOf, reasonText } from './review.model';
 import { ReviewStarsComponent } from './rating.component';
 import { SharedReviewsService, reviewErrorMessage } from './shared-reviews.service';
 
@@ -15,10 +15,11 @@ const HELD: Readonly<Record<string, string>> = {
   contact: 'Phone number, email address or link in the text',
   language: 'Possible insult or threat',
   many: 'This person wrote many reviews today',
-  burst: 'Many reviews on this course within an hour',
+  burst: 'Many reviews on this item within an hour',
   'new-account': 'The account is less than a week old',
   'hidden-before': 'Changed after it was held or hidden',
   reported: 'Hidden by a report until someone reads it',
+  'young-seller': 'About a seller under 18: the stars show, the text waits',
 };
 
 const STATUS: Readonly<Record<ReviewStatus, { label: string; classes: string }>> = {
@@ -27,6 +28,8 @@ const STATUS: Readonly<Record<ReviewStatus, { label: string; classes: string }>>
   hidden: { label: 'Hidden', classes: 'bg-slate-100 text-slate-700' },
   rejected: { label: 'Not published', classes: 'bg-rose-50 text-rose-800' },
 };
+
+const isCourse = (review: ListedReview) => (review.type ?? 'course') === 'course';
 
 /**
  * Reviews with what the course's team may do: answer, and hide for a reason.
@@ -52,7 +55,7 @@ const STATUS: Readonly<Record<ReviewStatus, { label: string; classes: string }>>
             }
             <span class="ml-auto text-xs text-slate-500">{{ dateOf(review.updatedAt) }}</span>
           </div>
-          <a [routerLink]="courseLink(review)" fragment="reviews-place" class="mt-2 break-words text-sm font-semibold text-brand hover:underline">{{ review.itemTitle }}</a>
+          <a [routerLink]="itemLink(review)" fragment="reviews-place" class="mt-2 break-words text-sm font-semibold text-brand hover:underline">{{ review.itemTitle }}</a>
           @if (review.tags.length) {
             <p class="mt-1 text-xs text-slate-500">{{ tagsText(review) }}</p>
           }
@@ -61,7 +64,7 @@ const STATUS: Readonly<Record<ReviewStatus, { label: string; classes: string }>>
           }
           <p class="mt-2 text-xs text-slate-600">
             <span class="font-semibold">{{ review.authorName }}</span> ·
-            {{ (review.evidence === 'finished' ? 'Finished the course' : 'Did half of the course or more') | t }}
+            {{ evidence(review.type, review.evidence) | t }}@if (review.about) {<span>{{ ': {about}' | t: { about: review.about } }}</span>}
             @if (review.edited) { · {{ 'edited' | t }} }
           </p>
 
@@ -70,12 +73,12 @@ const STATUS: Readonly<Record<ReviewStatus, { label: string; classes: string }>>
               <p class="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">{{ 'Held: {0}' | t: [heldText(review.held)] }}</p>
             }
             @if (review.reportReasons?.length) {
-              <p class="mt-2 rounded-lg bg-rose-50 px-3 py-2 text-xs text-rose-900">{{ 'Reported: {0}' | t: [reasonsText(review.reportReasons!)] }}</p>
+              <p class="mt-2 rounded-lg bg-rose-50 px-3 py-2 text-xs text-rose-900">{{ 'Reported: {0}' | t: [reasonsText(review, review.reportReasons!)] }}</p>
             }
           }
           @if (review.decision; as decision) {
             @if (decision.reason && review.status !== 'published') {
-              <p class="mt-2 rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-700">{{ 'Reason: {0}' | t: [reasonsText([decision.reason])] }} {{ decision.note }}</p>
+              <p class="mt-2 rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-700">{{ 'Reason: {0}' | t: [reasonsText(review, [decision.reason])] }} {{ decision.note }}</p>
             }
           }
           @if (review.reply; as reply) {
@@ -109,7 +112,7 @@ const STATUS: Readonly<Record<ReviewStatus, { label: string; classes: string }>>
               @for (item of reasons; track item) {
                 <label class="flex min-h-9 items-center gap-2 text-sm text-slate-700">
                   <input type="radio" class="h-4 w-4 accent-brand" [name]="'reason-' + review.id" [checked]="reason() === item" (change)="reason.set(item)" />
-                  {{ reasonKey(item) | t }}
+                  {{ reasonText(review.type, item) | t }}
                 </label>
               }
             </fieldset>
@@ -134,9 +137,9 @@ const STATUS: Readonly<Record<ReviewStatus, { label: string; classes: string }>>
                   <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">reply</mat-icon>{{ (review.reply ? 'Edit reply' : 'Reply') | t }}
                 </button>
               }
-              @if (admin() ? review.status !== 'published' || !!review.reports : review.status === 'hidden') {
+              @if (admin() ? review.status !== 'published' || !!review.reports || !!review.held : canHide(review) && review.status === 'hidden') {
                 <button type="button" [class]="button" [disabled]="busy()" (click)="decide(review, 'publish', '')">
-                  <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">check</mat-icon>{{ (review.status === 'published' ? 'Keep published' : 'Publish') | t }}
+                  <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">check</mat-icon>{{ (review.held === 'young-seller' ? 'Publish the text' : review.status === 'published' ? 'Keep published' : 'Publish') | t }}
                 </button>
               }
               @if (admin() && review.held === 'contact') {
@@ -145,13 +148,13 @@ const STATUS: Readonly<Record<ReviewStatus, { label: string; classes: string }>>
               @if (admin() && review.status === 'held') {
                 <button type="button" [class]="button" (click)="startDecision(review, 'reject')">{{ 'Do not publish' | t }}</button>
               }
-              @if (review.status === 'published') {
+              @if (review.status === 'published' && canHide(review)) {
                 <button type="button" [class]="button" (click)="startDecision(review, 'hide')">
                   <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">visibility_off</mat-icon>{{ 'Hide' | t }}
                 </button>
               }
               @if (admin()) {
-                <button type="button" [class]="button" [disabled]="busy()" (click)="recount(review)" [title]="'Counts this course’s published reviews again, if its stars look wrong' | t">{{ 'Count again' | t }}</button>
+                <button type="button" [class]="button" [disabled]="busy()" (click)="recount(review)" [title]="'Counts the published reviews again, if the stars look wrong' | t">{{ 'Count again' | t }}</button>
               }
             </div>
           }
@@ -188,9 +191,14 @@ export class ReviewCardsComponent {
   protected readonly done = signal<string | null>(null);
   protected readonly doneFor = signal<string | null>(null);
 
-  /** Zebron answers for its own courses; an organization's managers for theirs. */
+  /** Zebron answers for its own courses; an organization's managers for theirs. Members answer on their own page. */
   protected canReply(review: ListedReview): boolean {
-    return this.admin() ? !review.organizationId : true;
+    return this.admin() ? isCourse(review) && !review.organizationId : true;
+  }
+
+  /** An organization may hide reviews among its members, never what buyers say in public. */
+  protected canHide(review: ListedReview): boolean {
+    return this.admin() || isCourse(review);
   }
 
   protected startDecision(review: ListedReview, kind: 'hide' | 'reject'): void {
@@ -225,7 +233,7 @@ export class ReviewCardsComponent {
   protected recount(review: ListedReview): Promise<void> {
     return this.run(review, async () => {
       await this.service.recount(review.id);
-      return 'The course’s reviews were counted again.';
+      return 'The reviews were counted again.';
     });
   }
 
@@ -247,7 +255,9 @@ export class ReviewCardsComponent {
     }
   }
 
-  protected courseLink(review: ListedReview): string {
+  protected itemLink(review: ListedReview): string {
+    if (review.type === 'service') return `/services/${review.itemId}`;
+    if (review.type === 'market-seller') return review.slug ? `/market/company/${review.slug}` : `/market/seller/${review.itemId}`;
     return review.organizationId ? `/partner/org/${review.organizationId}/courses/${review.itemId}` : `/courses/${review.itemId}`;
   }
 
@@ -255,16 +265,15 @@ export class ReviewCardsComponent {
     return this.i18n.t(HELD[held] ?? held);
   }
 
-  protected reasonKey(reason: ReviewReason): string {
-    return REVIEW_REASONS[reason];
-  }
+  protected readonly reasonText = reasonText;
+  protected readonly evidence = evidenceLabel;
 
-  protected reasonsText(reasons: ReviewReason[]): string {
-    return reasons.map((reason) => this.i18n.t(REVIEW_REASONS[reason] ?? reason)).join('; ');
+  protected reasonsText(review: ListedReview, reasons: ReviewReason[]): string {
+    return reasons.map((reason) => this.i18n.t(reasonText(review.type, reason))).join('; ');
   }
 
   protected tagsText(review: ListedReview): string {
-    return review.tags.map((tag) => this.i18n.t(COURSE_TAGS[tag] ?? tag)).join(' · ');
+    return review.tags.map((tag) => this.i18n.t(kindOf(review.type).tags[tag] ?? tag)).join(' · ');
   }
 
   protected dateOf(at: number | null): string {

@@ -18,6 +18,7 @@ import { firebaseAuth, firestore } from '../../core/services/firebase-config';
 import { Job, isJobOpen } from '../../core/models/job.model';
 import { CommunityPost, PostCompany } from '../community/models/community-post.model';
 import { CommunityPostService } from '../community/services/community-post.service';
+import { Rating, toRating } from '../../shared/reviews/review.model';
 import { administeredOrganizations } from './company-posters';
 
 /**
@@ -173,10 +174,11 @@ export class CompanyFollowService {
   private readonly postService = inject(CommunityPostService);
   private readonly posters = new Map<string, Promise<PostCompany[]>>();
 
-  async followers(slug: string): Promise<number> {
+  /** Followers, and the stars buyers gave the company on Market: one document. */
+  async stats(slug: string): Promise<{ followers: number; rating?: Rating }> {
     const stats = await getDoc(doc(firestore, 'companyStats', slug));
     const count = stats.data()?.['followers'];
-    return typeof count === 'number' ? count : 0;
+    return { followers: typeof count === 'number' ? count : 0, rating: toRating(stats.data()?.['rating']) };
   }
 
   async isFollowing(userId: string, slug: string): Promise<boolean> {
