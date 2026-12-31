@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-001
 title: "Zebron EduCore (design)"
 application: Zebron EduCore
 type: Architecture
-version: 0.13
+version: 0.14
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -456,7 +456,7 @@ Found and corrected: on a phone the paper made the whole page slide sideways; no
 
 ## 14. School home (ZEB-EDU-ARC-002, phase A)
 
-On staging since 31 December 2026, **not released to zebron.org**. The second version of the page (snapshots, image, examples; 14.5) is in the code and **not on staging yet**. The first page of a school, made of blocks
+On staging since 31 December 2026, **not released to zebron.org**. The second version of the page (snapshots, image, examples; 14.5) is on staging since the same day. The first page of a school, made of blocks
 that the owner and the head choose, put in order, size, name and give to roles.
 
 ### 14.1 Data
@@ -491,6 +491,7 @@ Each block reads only when it comes into view, and fails alone, with **Try again
 - Notes are on the school's document: anyone with a role in the school could read them, also when the block is not shown to them. The page says so.
 - The fees can be one hour old; the page shows the time.
 - Classes are counted for the office only: a teacher's list holds their own.
+- A school without its own image shows the first photo of About our school on a wide screen and the drawn school on a phone.
 - A school opened before the home existed shows its number of teachers and its motto only after the first **Save** of the page.
 - Not tried on staging: the registrar's sign-in, a payment made on the same day, and closing a term with the home open.
 
@@ -517,6 +518,18 @@ The page opened in about 3.5 seconds in a visible browser. In a hidden browser p
 - **In the owner's pictures and not on the page:** attendance and programmes (Zebron holds neither; the page shows levels), and the menu entries Clubs, Discipline, Communication and Reports (nothing behind them yet).
 - Size `l` is 8 of 12 columns. The first page fills whole rows for the owner and the head (a test checks it).
 
+**Second version on staging, 31 December 2026** (Collège Démo Kolaba, invented pupils):
+
+| Who | What was checked |
+| --- | --- |
+| Owner | 375 px in English and French, 1,440 px in English, no sideways scroll. **Balanced** chosen and saved over a page of the first version. Image: a file that is not a picture refused, a picture saved and still there after a reload, then removed |
+| Teacher | Own class with **Enter marks**; no money, no results, no button to arrange; 375 px in both languages, 1,440 px in English |
+| Bursar | Fees and money of today; no results, no progress of the term; the address `arrange` answers ZEDU-ACC-002 |
+
+Not tried with this version: the head and the registrar (the same role table as before, covered by the server tests).
+
+Found and corrected in the code, not on staging yet: words broke in a narrow block **The school in numbers**, and a teacher saw a gap beside it on a wide screen. The tiles now fill the width and keep at least 8.5 rem each.
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -534,3 +547,4 @@ The page opened in about 3.5 seconds in a visible browser. In a hidden browser p
 | 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14: the school home, arranged by each school; pupils move to the address `pupils` (in the code, not on staging) |
 | 0.12 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14: the school home is on staging; what was checked as owner, head, bursar and teacher |
 | 0.13 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14.5: the page as snapshots, image of the school, labelled examples for what is not built (in the code, not on staging yet) |
+| 0.14 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14.5: the second version is on staging; what was checked as owner, teacher and bursar |
