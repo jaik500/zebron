@@ -687,7 +687,8 @@ export const routes: Routes = [
     // -----------------------------------------------------
     // APPOINTMENTS: a business's public booking page and the
     // guest's own booking (private link from their email).
-    // Shown without Zebron's header, footer and assistant (app.ts).
+    // Shown without Zebron's footer and assistant; Zebron's header
+    // only for people signed in (app.ts).
     // -----------------------------------------------------
     {
         path: 'book/:slug',

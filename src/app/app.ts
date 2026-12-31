@@ -89,7 +89,7 @@ import { TranslatePipe } from './core/i18n/translate.pipe';
            global application header.
            ======================================================== -->
 
-      @if (showHeader() && !bookingPage()) {
+      @if (showHeader() && (!bookingPage() || signedIn())) {
         <app-zebron-header />
       }
 
@@ -100,7 +100,7 @@ import { TranslatePipe } from './core/i18n/translate.pipe';
       <!-- The header is 56px (h-14); pages still leave 64px (mt-16 / pt-16),
            so pull them up by the 8px difference. -->
       <!-- min-h-dvh: the footer starts below the first screen, so it does not jump down while a page loads (layout shift). -->
-      <main class="min-h-dvh flex-1" [class.-mt-2]="showHeader() && !bookingPage()">
+      <main class="min-h-dvh flex-1" [class.-mt-2]="showHeader() && !bookingPage()" [class.pt-14]="showHeader() && bookingPage() && signedIn()">
         @if (siteStatus.status().maintenance && !closed()) {
           <!-- Platform administrators (and the pages that stay open) in maintenance mode. -->
           <p class="fixed inset-x-0 bottom-0 z-[900] bg-red-700 px-3 py-1.5 text-center text-xs font-semibold text-white" role="status">{{ 'Maintenance mode is on: only platform administrators can use Zebron.' | t }}</p>
@@ -244,7 +244,7 @@ export class App {
   /** The help assistant's button: everywhere except Messages (/community/chat, an organization's …/community/chat). */
   protected readonly showAssistant = signal(!this.isChatRoute(this.startUrl));
 
-  /** A business's booking pages (/book/…): their own look, without Zebron's header, footer or assistant. */
+  /** A business's booking pages (/book/…): their own look, without Zebron's footer or assistant. Zebron's header only for people signed in: customers see the business alone. */
   protected readonly bookingPage = signal(this.isBookingRoute(this.startUrl));
 
   /** First name for the assistant's greeting. */

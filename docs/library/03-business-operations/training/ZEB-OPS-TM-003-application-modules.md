@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.69
+version: 1.70
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -733,7 +733,9 @@ account.
 
 1. **Online booking** settings: **Booking page**, **Hours**, **Staff**,
    **Services**.
-2. The public page /book/{address}: service, person, time, details.
+2. The public page /book/{address}: service, person, time, details. Signed in,
+   Zebron's bar is at the top; a customer sees **Go to Zebron** at the bottom.
+   **Visit our website** shows only when the organization has a website.
 3. The bookings list: **Confirm**, **Decline**, **Arrived**, **No-show**.
 4. The customer's private **Cancel or change** link.
 5. WhatsApp confirmations: Zebron writes the message, staff press Send.
@@ -1844,3 +1846,4 @@ switch to the class lists (whole process)".
 | 1.67 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
 | 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Owner approval needed |
 | 1.69 | 2026-12-31 | Zebron platform team (written with Claude) | Module 15: the weekly quiz with any number of questions, corrections and past quizzes (staging). Owner approval needed |
+| 1.70 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: Zebron's bar on the booking page, **Go to Zebron**. Owner approval needed |

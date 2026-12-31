@@ -6,7 +6,8 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { BookingLanguageComponent } from './booking-language.component';
+import { BookingFooterComponent } from './booking-footer.component';
+import { BookingHeaderComponent } from './booking-header.component';
 import { BookingPage, BookingService, ManageKey, ManagedAppointment, bookingErrorMessage } from './booking.service';
 import { calendarFile, dateInZone, differentTimeZone, downloadCalendarFile, whenOf } from './booking-time';
 import { SlotPickerComponent } from './slot-picker.component';
@@ -20,7 +21,7 @@ import { SlotPickerComponent } from './slot-picker.component';
   selector: 'zb-booking-manage',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink, TranslatePipe, BookingLanguageComponent, SlotPickerComponent],
+  imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink, TranslatePipe, BookingFooterComponent, BookingHeaderComponent, SlotPickerComponent],
   template: `
     <div class="min-h-screen bg-slate-50">
       @if (loading()) {
@@ -31,23 +32,7 @@ import { SlotPickerComponent } from './slot-picker.component';
           <p class="mt-4 text-lg text-slate-700">{{ pageError() | t }}</p>
         </div>
       } @else if (page(); as page) {
-        <header class="bg-teal-800 text-white">
-          <div class="mx-auto flex max-w-3xl items-center gap-3 px-4 py-4">
-            @if (page.business.logoUrl) {
-              <img [src]="page.business.logoUrl" alt="" class="h-11 w-11 shrink-0 rounded-lg bg-white object-contain p-1" />
-            }
-            <div class="min-w-0 flex-1">
-              <h1 class="truncate text-lg font-semibold sm:text-xl">{{ page.business.name }}</h1>
-              <p class="text-xs text-teal-100 sm:text-sm">{{ 'Your appointment' | t }}</p>
-            </div>
-            @if (page.business.phone) {
-              <a mat-icon-button [href]="'tel:' + page.business.phone" class="!text-white" [attr.aria-label]="'Call' | t">
-                <mat-icon>call</mat-icon>
-              </a>
-            }
-            <zb-booking-language />
-          </div>
-        </header>
+        <zb-booking-header [business]="page.business" [subtitle]="'Your appointment' | t" />
 
         @if (appointment(); as item) {
           <main class="mx-auto max-w-3xl px-3 py-4 sm:px-4 lg:py-6">
@@ -137,10 +122,9 @@ import { SlotPickerComponent } from './slot-picker.component';
             </p>
           </main>
         }
-
-        <footer class="py-6 text-center text-xs text-slate-400">
-          {{ 'Online booking by' | t }} <a routerLink="/" class="font-medium text-slate-500 hover:underline">Zebron</a>
-        </footer>
+      }
+      @if (!loading()) {
+        <zb-booking-footer />
       }
     </div>
   `,

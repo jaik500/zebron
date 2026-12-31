@@ -20,6 +20,8 @@ export interface BookingBusiness {
   maxAdvanceDays: number;
   cancellationCutoffHours: number;
   logoUrl: string | null;
+  /** The business's own website (full http or https address), if it gave one. */
+  website?: string | null;
   accent: string | null;
   /** How the business confirms: email, whatsapp (staff send it; phone required, email optional) or both. */
   confirmationChannel: 'email' | 'whatsapp' | 'both';

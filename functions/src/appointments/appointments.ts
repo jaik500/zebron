@@ -35,6 +35,7 @@ import {
   weekdayOf,
   zonedMoment,
 } from "./slots";
+import { publicWebsite } from "./business-website";
 import { bookingTag, bookingsPage, endStaffReminder, staffAccount, staffIdsOf } from "./staff-reminders";
 
 /**
@@ -397,7 +398,8 @@ async function publicBusiness(db: Firestore, slugValue: unknown): Promise<Public
 export const getBookingPage = onCall({ region: REGION }, async (request) => {
   const business = await publicBusiness(getFirestore(), (request.data as Record<string, unknown> | undefined)?.slug);
   const { settings } = business;
-  const brand = await getFirestore().doc(`organizations/${business.organizationId}/settings/branding`).get();
+  const organization = getFirestore().doc(`organizations/${business.organizationId}`);
+  const [brand, profile] = await Promise.all([organization.collection("settings").doc("branding").get(), organization.get()]);
   return {
     business: {
       name: settings.businessName,
@@ -412,6 +414,7 @@ export const getBookingPage = onCall({ region: REGION }, async (request) => {
       confirmationChannel: settings.confirmationChannel,
       whatsappNumber: settings.whatsappNumber || null,
       logoUrl: clean(brand.get("logoUrl"), 2048) || null,
+      website: publicWebsite(profile.get("website")),
       accent: clean(brand.get("accent"), 40) || null,
     },
     services: business.services.map((service) => ({
