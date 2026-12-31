@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-002
 title: "Zebron EduCore: school home, parent portal and student portal (plan)"
 application: Zebron EduCore
 type: Architecture
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -17,7 +17,7 @@ language: en
 
 # Zebron EduCore: school home, parent portal and student portal (plan)
 
-**Status:** accepted by the owner on 31 December 2026, all ten decisions of section 14. Phase A (school home) is built in the code and not on staging yet: ZEB-EDU-ARC-001, section 14. The other phases are not built.
+**Status:** accepted by the owner on 31 December 2026, all ten decisions of section 14. Phase A (school home) is on staging and checked there, not on zebron.org: ZEB-EDU-ARC-001, section 14. The other phases are not built.
 
 ## 1. Purpose
 
@@ -469,3 +469,4 @@ Notifications on the telephone are free. No SMS and no automatic WhatsApp. Email
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-31 | Zebron platform team (written with Claude) | First draft, from the owner's three pictures and the wish for a home each school arranges itself |
 | 1.0 | 2026-12-31 | Zebron platform team (written with Claude) | The owner accepted all ten decisions ("yes to all"). Phase A built in the code. Section 7 corrected: Zebron has no sign-in with Google yet |
+| 1.1 | 2026-12-31 | Zebron platform team (written with Claude) | Phase A is on staging, on the owner's word ("Yes, staging"). No decision changed |

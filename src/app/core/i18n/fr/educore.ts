@@ -392,7 +392,7 @@ export const FR_EDUCORE: Readonly<Record<string, string>> = {
   'No school term now. {term} begins on {day}.': 'Pas de trimestre en cours. {term}\u00a0: début le {day}.',
   'The last term of this school year is over.': 'Le dernier trimestre de cette année scolaire est terminé.',
   'Photo of the school': 'Photo de l’école',
-  '{term}: {closed} of {count} classes closed': '{term}\u00a0: {closed} classes clôturées sur {count}',
+  '{term}: {closed} of {count} classes closed': '{term}\u00a0: classes clôturées, {closed} sur {count}',
   'Term still open': 'Trimestre encore ouvert',
   'Closed, no report cards yet': 'Clôturé, pas encore de bulletins',
   'Report cards to publish again': 'Bulletins à publier de nouveau',
