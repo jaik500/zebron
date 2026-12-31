@@ -97,11 +97,11 @@ function normalize(value: string): string {
         </div>
 
         @if (context.organizationId) {
-          <section class="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4" aria-labelledby="zebron-courses-title">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-brand" aria-hidden="true">
+          <section class="mb-4 flex flex-wrap items-start gap-2.5 rounded-2xl border border-slate-200 bg-white p-3 sm:items-center sm:gap-3 sm:p-4" aria-labelledby="zebron-courses-title">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-brand sm:h-10 sm:w-10 sm:rounded-xl" aria-hidden="true">
               <mat-icon>library_add_check</mat-icon>
             </span>
-            <div class="min-w-40 flex-1">
+            <div class="min-w-0 flex-1">
               <h2 id="zebron-courses-title" class="text-sm font-semibold text-slate-900">{{ 'Zebron courses for your members' | t }}</h2>
               <p class="text-xs text-slate-500">
                 @if (enabledLoading()) {
@@ -111,19 +111,30 @@ function normalize(value: string): string {
                 } @else {
                   {{ 'Your members see only your own courses. Choose Zebron courses to offer them as well.' | t }}
                 }
+                <!-- Phones: the button follows the text; from sm up it stands at the right -->
+                @if (canChooseZebronCourses()) {
+                  <button
+                    type="button"
+                    (click)="openZebronCourses()"
+                    class="mt-1 inline-flex h-7 items-center gap-1 whitespace-nowrap rounded-md border border-brand px-2 align-middle text-xs font-semibold text-brand hover:bg-teal-50 sm:hidden"
+                  >
+                    <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">checklist</mat-icon>
+                    {{ 'Choose Zebron courses' | t }}
+                  </button>
+                }
               </p>
             </div>
             @if (canChooseZebronCourses()) {
               <button
                 type="button"
                 (click)="openZebronCourses()"
-                class="inline-flex h-10 items-center gap-1.5 rounded-lg border border-brand px-4 text-sm font-semibold text-brand hover:bg-teal-50"
+                class="hidden h-10 items-center gap-1.5 rounded-lg border border-brand px-4 text-sm font-semibold text-brand hover:bg-teal-50 sm:inline-flex"
               >
                 <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">checklist</mat-icon>
                 {{ 'Choose Zebron courses' | t }}
               </button>
             } @else {
-              <p class="text-xs text-slate-500">{{ 'Only organization admins and owners can change this.' | t }}</p>
+              <p class="w-full text-xs text-slate-500 sm:w-auto">{{ 'Only organization admins and owners can change this.' | t }}</p>
             }
           </section>
         }
