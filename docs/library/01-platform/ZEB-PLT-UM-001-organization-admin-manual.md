@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.39
+version: 1.41
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -187,6 +187,25 @@ Managers and above also have the tab **My team**:
    people who left**: give them to somebody else.
 
 Tasks people write down for themselves are private: you do not see them.
+
+### Appointments of your staff
+
+With the application **Appointments**, customers book online. Managers and above
+see every booking; staff see only their own.
+
+1. Open the gear on the **Appointments** card → **Staff** and enter each person's
+   **Zebron sign-in email**. Without it they see no booking and get no reminder.
+2. On the **Appointments** page, choose a person in the list **Everyone** to see
+   their bookings. If you take bookings yourself, choose **My appointments**.
+
+![The page Appointments of a staff member: today, then the coming ones](/images/guide/appointments/my-appointments.en.png)
+
+The person booked gets a small reminder on the screen 15 to 20 minutes before,
+under the bell and, if they turned it on, on their phone. Somebody who left the
+organization gets nothing more.
+
+Bookings come from your public booking page. Staff cannot type in a booking for a
+customer who telephones yet.
 
 ### The page About us (About our school)
 
@@ -784,3 +803,5 @@ reason on that page; contact Zebron.
 | 1.38 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.39 | 2026-12-31 | Zebron platform team (written with Claude) | §5: pictures of My team and Give a task |
 | 1.39 | 2026-12-31 | Zebron owner | Approved 1.33 to 1.39 ("approve the updated manual and staff training") |
+| 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |
+| 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | §5: Appointments of your staff, My appointments and the reminder (staging only). Owner approval needed |

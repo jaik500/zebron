@@ -3,8 +3,8 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.28
-status: Draft
+version: 1.31
+status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-31
@@ -124,8 +124,8 @@ qui tient le Centre de connaissances. La prochaine demande sera plus facile.
 
 | Ce que dit la personne | Solution |
 | --- | --- |
-| « Unable to sign in. Please check your email and password. » (message en anglais) | Il s’affiche pour tout échec de connexion. Vérifiez dans l’ordre : l’orthographe de l’e-mail, comment le compte a été créé (Google ou mot de passe), la connexion internet. Puis envoyez une réinitialisation |
-| Mot de passe oublié | Il n’y a pas de lien sur la page de connexion. Admin → Users → le compte → **Reset Password** : un e-mail « Reset your Zebron password » part à l’adresse du compte. Regarder les indésirables |
+| « Unable to sign in. Please check your email and password. » (message en anglais) | Il s’affiche pour tout échec de connexion. Vérifiez dans l’ordre : l’orthographe de l’e-mail, les majuscules du mot de passe, la connexion internet. Il n’y a que l’e-mail et le mot de passe, pas de connexion avec Google. Puis envoyez une réinitialisation |
+| Mot de passe oublié | Il n’y a pas de lien sur la page de connexion. Admin → Users → le compte → **Reset Password** : un e-mail « Reset your Zebron password » part à l’adresse du compte. Regarder les indésirables. Article : « Creating a Zebron account and signing in » |
 | L’e-mail de réinitialisation n’arrive pas | Est-ce le bon compte ? La limite d’e-mails du jour est-elle atteinte (Admin → Usage and costs) ? Ensuite, transmettez |
 | « An account with this email address already exists » | La personne a déjà un compte : se connecter, ou réinitialiser |
 | Changement d’adresse e-mail | D’abord la section 9 (vérifier l’identité), puis un administrateur de la plateforme la change dans Admin → Users. Cela change la connexion |
@@ -412,9 +412,11 @@ transmettez le contact au propriétaire de Zebron.
 | Où l’école écrit-elle sa mission et sa vision ? | **À propos de notre école**, sur le tableau de bord et dans les onglets d’EduCore. Le propriétaire, les administrateurs et les rédacteurs désignés l’écrivent |
 | Le personnel ne voit pas ce qui est écrit dans À propos de notre école | C’est un brouillon : le rédacteur appuie sur **Publier**. Ou la section est masquée ou réservée aux rédacteurs, ou toute la page est désactivée (**Montrer cette page au personnel**) |
 | Je ne peux pas modifier À propos de notre école (ZPLT-ABT-001) | Le propriétaire ou un administrateur désigne la personne dans **Qui peut modifier cette page** |
-| Je ne vois pas la carte **Mon travail** (staging seulement) | Il faut le rôle Personnel ou un rôle supérieur dans cette organisation |
+| Je ne vois pas la carte **Mon travail** | Il faut le rôle Personnel ou un rôle supérieur dans cette organisation |
 | Un collègue n’est pas dans la liste quand je donne une tâche | La personne est membre, pas personnel. Un gestionnaire lui donne le rôle Personnel, si elle y travaille |
 | Mon travail affiche « Lecture impossible pour le moment » | Une application n’a pas répondu ; le reste est complet. Si cela dure, transmettez avec le nom affiché |
+| Personnel : je ne vois aucun rendez-vous (« Votre courriel de connexion n’est associé à aucune personne de l’équipe ») | Un gestionnaire ajoute le courriel avec lequel la personne se connecte : engrenage de **Rendez-vous** → **Personnel** |
+| Personnel : pas de rappel avant mon rendez-vous | Il vient 15 à 20 minutes avant, seulement pour un rendez-vous **confirmé**, à la personne réservée, et plus après **Arrivé**. Vérifiez le courriel dans **Personnel** et que la personne a toujours le rôle Personnel. Sur le téléphone : notifications activées, **Réservations** activé |
 | Il n’y a pas de bouton **Publier** | Le trimestre est ouvert, ou rien n’a changé depuis la dernière version |
 | Supprimer un élève | Impossible à l’écran. **Marquer comme parti**, raison **Ajouté par erreur** |
 | Un enseignant voit une autre classe | Transmettez en urgence (sécurité), avec l’école et la classe, sans noms d’élèves |
@@ -965,4 +967,7 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.26 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur Mon travail (staging seulement). Approbation du propriétaire nécessaire |
 | 1.27 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.27 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.19 à 1.27 (« approve the updated manual and staff training ») |
-| 1.28 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : deux questions sur l’accueil de l’école (pas encore en staging). Approbation du propriétaire nécessaire |
+| 1.28 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié. Approbation du propriétaire nécessaire |
+| 1.29 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : corrigé, il n’y a pas de connexion avec Google ; le nouvel article sur les comptes. Approbation du propriétaire nécessaire |
+| 1.30 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les rendez-vous du personnel et le rappel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.31 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : deux questions sur l’accueil de l’école (pas encore en staging). Approbation du propriétaire nécessaire |

@@ -3,8 +3,8 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.59
-status: Draft
+version: 1.63
+status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-31
@@ -65,7 +65,11 @@ notifications and the installed app.
 
 **Exercise (staging)**
 
-1. Create an account with an invented name.
+1. Create an account with an invented name (**Register** on the home page): you are signed
+   in at once, without a confirmation email. Sign out (☰ menu) and sign in again.
+
+   ![The Create your account form on a phone](/images/guide/account/create.en.png)
+
 2. Add a photo, your city and a dark color mode.
 3. Switch to Cameroon and French, find the blog, then switch back.
 4. Install the app on your phone. Turn on airplane mode and note what still
@@ -83,8 +87,8 @@ notifications and the installed app.
 2. Only in the installed app (Safari → Share → Add to Home Screen).
 3. No. The home page, Admin, booking and organization pages are always light.
 
-**Read more:** UM-003 §3, §4, §5, §12. Articles: "Choosing your country on
-Zebron", "Installing the Zebron app (and using it offline)", "Phone
+**Read more:** UM-003 §3, §4, §5, §12. Articles: "Creating a Zebron account and
+signing in", "Choosing your country on Zebron", "Installing the Zebron app (and using it offline)", "Phone
 notifications and your WhatsApp number".
 
 ---
@@ -597,7 +601,7 @@ does what.
 4. Its page was made from a job. The portal lists only organizations that
    applied and were approved.
 
-**My work and My team (15 minutes, staging only)**
+**My work and My team (15 minutes)**
 
 **Goal:** show an organization how a manager gives work and how staff finish it.
 
@@ -682,18 +686,29 @@ account.
 4. The customer's private **Cancel or change** link.
 5. WhatsApp confirmations: Zebron writes the message, staff press Send.
 6. Admin → Online booking.
+7. **Staging only:** as staff, the **Appointments** page: **Today**, **Coming
+   next**, the place; and the small reminder 15 to 20 minutes before.
+
+![The page Appointments of a staff member: today, then the coming ones](/images/guide/appointments/my-appointments.en.png)
+
+![The small reminder at the bottom left of the screen](/images/guide/appointments/reminder.en.png)
 
 **Exercise (staging)**
 
 1. In Douala Beauty Salon, add a 45-minute service offered by one person.
 2. Book it as a customer. Confirm it as staff.
 3. Close the salon on one date and check that no time is offered.
+4. In the settings, set **Minimum notice** to 0 and book a time about 30 minutes
+   from now with the person whose sign-in email is on the staff list. Stay signed in
+   as that person: the reminder comes 15 to 20 minutes before. Close it with **×**
+   and find it again under the bell. Then put the minimum notice back.
 
 **Check**
 
 1. "No time is offered." What do you check?
 2. A customer lost the cancel link. Who helps?
 3. A staff member sees no booking. Why?
+4. A staff member sees the bookings but gets nothing on the phone. Why?
 
 **Answers**
 
@@ -701,6 +716,8 @@ account.
    how far ahead booking is allowed, and that someone offers the service.
 2. The business: it can cancel the booking. The customer contacts it directly.
 3. Their **Zebron sign-in email** is missing in Settings → Staff.
+4. Phone notifications are not turned on on that phone, or **Bookings** is off in
+   the notification settings. The bell and the small reminder still work.
 
 **Read more:** article "Appointments: online booking for small businesses".
 
@@ -854,8 +871,11 @@ products", "Training: give your products pictures and two names".
 **Demonstrate**
 
 1. **Ask for help**: a question, its sources, **Open a support ticket**. Open a
-   source and press a link in it (staging only): a Zebron page opens in place, another
+   source and press a link in it: a Zebron page opens in place, another
    website (small arrow) in a new tab.
+
+   ![An answer in Ask for help: another website has a small arrow, Zebron pages open in place](/images/guide/assistant/links.en.png)
+
 2. /support: category, urgency, **Who should help?**
 3. As an organization manager: **Requests from members**, internal note, **Send
    to Zebron Support**.
@@ -1728,4 +1748,8 @@ switch to the class lists (whole process)".
 | 1.57 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.58 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: pictures of My work and My team |
 | 1.58 | 2026-12-31 | Zebron owner | Approved 1.29 to 1.58 ("approve the updated manual and staff training") |
-| 1.59 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school in EduCore (not on staging yet). Owner approval needed |
+| 1.59 | 2026-12-31 | Zebron platform team (written with Claude) | Module 14: links in the help assistant are on zebron.org, with a picture. Owner approval needed |
+| 1.60 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: My work is released. Owner approval needed |
+| 1.61 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: creating an account and signing in, with a picture and the new article. Owner approval needed |
+| 1.62 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: a staff member's own appointments and the reminder (staging only). Owner approval needed |
+| 1.63 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school in EduCore (not on staging yet). Owner approval needed |

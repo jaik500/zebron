@@ -8,7 +8,7 @@
  *
  * Staff and above. The list "Today" is put together when it is opened, from
  * the tasks and from the applications that keep the work themselves:
- * courses, onboarding steps, support requests, Assets & Inventory. Nothing
+ * courses, onboarding steps, support requests, appointments, Assets & Inventory. Nothing
  * is copied, so nothing can be out of date.
  */
 import "./firebase-admin";
@@ -18,6 +18,7 @@ import {logger} from "firebase-functions";
 import {CallableRequest, HttpsError, onCall} from "firebase-functions/v2/https";
 import {onSchedule} from "firebase-functions/v2/scheduler";
 
+import {staffIdsOf} from "./appointments/staff-reminders";
 import type {ChecklistItem} from "./employees-core";
 import {myEmployment} from "./employees-onboarding";
 import {inventoryHome} from "./inventory/inventory-store";
@@ -50,7 +51,7 @@ interface Context {
 type SavedTask = Task & {id: string};
 /** One line of Today that another application keeps. */
 interface Line {
-  kind: "course" | "step" | "approval" | "service" | "support";
+  kind: "course" | "step" | "approval" | "service" | "support" | "appointment";
   id: string;
   title: string;
   detail: string;
@@ -155,6 +156,26 @@ async function supportLines({organizationId, me}: Context): Promise<Line[]> {
   return found.docs.map((doc) => ({kind: "support", id: doc.id, title: String(doc.get("subject") ?? ""), detail: String(doc.get("number") ?? ""), due: "", link: `/support/tickets/${doc.id}`}));
 }
 
+/** The person's own confirmed appointments that have not ended, today and the next 7 days, at the time of the booking page. */
+async function appointmentLines({organizationId, organization, today}: Context, email: unknown): Promise<Line[]> {
+  const application = await organization.collection("applications").doc("appointments").get();
+  const own = application.get("status") === "active" ? await staffIdsOf(organizationId, email) : [];
+  if (!own.length) return [];
+  const now = Date.now();
+  // A service lasts 8 hours at most.
+  const found = await organization.collection("appointments").where("staffId", "in", own).where("startAt", ">=", Timestamp.fromMillis(now - DAY_MS / 3))
+    .where("startAt", "<", Timestamp.fromMillis(now + 8 * DAY_MS)).orderBy("startAt").limit(100).get();
+  return found.docs.filter((doc) => doc.get("status") === "confirmed" && (doc.get("endAt") as Timestamp).toMillis() > now).map((doc): Line => {
+    const start = (doc.get("startAt") as Timestamp).toMillis();
+    const timeZone = String(doc.get("timeZone") || HOME_TIME_ZONE);
+    const time = new Intl.DateTimeFormat("en-GB", {timeZone, hour: "2-digit", minute: "2-digit"}).format(start);
+    return {
+      kind: "appointment", id: doc.id, title: `${time} ${String((doc.get("customer") as Data | undefined)?.name ?? "")}`.trim(), detail: String(doc.get("serviceName") ?? ""),
+      due: dayIn(timeZone, start), link: `/partner/org/${organizationId}/appointments`,
+    };
+  }).filter((line) => line.due <= addDays(today, 7));
+}
+
 /** A source that fails leaves its lines out and is named; the rest of the page opens. */
 async function gather<T>(name: string, missing: string[], read: Promise<T[]>): Promise<T[]> {
   try {
@@ -179,6 +200,7 @@ async function load(context: Context, request: CallableRequest<unknown>): Promis
     gather("courses", missing, courseLines(context)),
     gather("inventory", missing, inventoryLines(context)),
     gather("support", missing, supportLines(context)),
+    gather("appointments", missing, appointmentLines(context, request.auth?.token.email)),
   ]);
   const jobs = records.filter((job) => job.organizationId === organizationId && job.status !== "ended");
   const steps = jobs.flatMap((job) => (job.checklist as ChecklistItem[]).filter((step) => step.byEmployee && !step.done))

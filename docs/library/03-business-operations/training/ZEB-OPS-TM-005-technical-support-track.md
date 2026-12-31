@@ -3,8 +3,8 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.28
-status: Draft
+version: 1.31
+status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-31
@@ -117,8 +117,8 @@ Knowledge Center. That is how the next request becomes easy.
 
 | What they say | Fix |
 | --- | --- |
-| "Unable to sign in. Please check your email and password." | This message appears for every sign-in failure. Check in order: spelling of the email, how they created the account (Google or password), their connection. Then send a reset |
-| Forgot password | There is no link on the sign-in page. Admin → Users → the account → **Reset Password**: an email "Reset your Zebron password" goes to the account's address. Check spam |
+| "Unable to sign in. Please check your email and password." | This message appears for every sign-in failure. Check in order: spelling of the email, capital letters in the password, their connection. There is only email and password, no sign-in with Google. Then send a reset |
+| Forgot password | There is no link on the sign-in page. Admin → Users → the account → **Reset Password**: an email "Reset your Zebron password" goes to the account's address. Check spam. Article: "Creating a Zebron account and signing in" |
 | The reset email never arrives | Is it the right account? Is the daily email limit reached (Admin → Usage and costs)? Then escalate |
 | "An account with this email address already exists" | They have an account: sign in, or reset |
 | Changed email address | Section 9 first (check identity), then a platform administrator changes it in Admin → Users. It changes the sign-in |
@@ -402,9 +402,11 @@ contact to the Zebron owner.
 | Where does the school write its mission and vision? | **About our school**, on the dashboard and in EduCore's tabs. Owner, administrators and the editors they name write it |
 | Staff do not see what was written on About our school | It is a draft: the editor presses **Publish**. Or the section is hidden or for the editors only, or the whole page is switched off (**Show this page to staff**) |
 | I cannot change About our school (ZPLT-ABT-001) | The owner or an administrator names the person under **Who may edit this page** |
-| I do not see the card **My work** (staging only) | It needs the Staff role or higher in that organization |
+| I do not see the card **My work** | It needs the Staff role or higher in that organization |
 | A colleague is not in the list when I give a task | The person is a member, not staff. A manager gives them the Staff role, if they work there |
 | My work says "Could not be read just now" | One application did not answer; the rest is complete. If it stays, escalate with the name in the message |
+| Staff: I see no appointments ("Your sign-in email isn't on any staff entry") | A manager adds the email they sign in with: gear on **Appointments** → **Staff** |
+| Staff: no reminder before my appointment | It comes 15 to 20 minutes before, only for **confirmed** appointments, to the person booked, and not once **Arrived** is pressed. Check the sign-in email under **Staff** and that the person still has the Staff role. On the phone: phone notifications on, **Bookings** on |
 | Delete a pupil | Not possible from the screen. **Mark as left**, reason **Added by mistake** |
 | A teacher sees another class | Escalate as urgent (security), with the school and the class, without names of pupils |
 
@@ -933,4 +935,7 @@ number of sales, exact message, and "nothing was cleared".
 | 1.26 | 2026-12-28 | Zebron platform team (written with Claude) | Questions about My work (staging only). Owner approval needed |
 | 1.27 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.27 | 2026-12-31 | Zebron owner | Approved 1.19 to 1.27 ("approve the updated manual and staff training") |
-| 1.28 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: two questions about the home of the school (not on staging yet). Owner approval needed |
+| 1.28 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released. Owner approval needed |
+| 1.29 | 2026-12-31 | Zebron platform team (written with Claude) | §6: corrected, there is no sign-in with Google; the new article on accounts. Owner approval needed |
+| 1.30 | 2026-12-31 | Zebron platform team (written with Claude) | Questions about staff appointments and the reminder (staging only). Owner approval needed |
+| 1.31 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: two questions about the home of the school (not on staging yet). Owner approval needed |

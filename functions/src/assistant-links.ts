@@ -31,6 +31,28 @@ const KEEP = new RegExp(
 
 const YOUTUBE = /^https:\/\/(?:(?:www\.|m\.)?youtube\.com|youtu\.be)\//i;
 
+/**
+ * The address of a button (Website, Apply) as the chat can open it: a web
+ * address, or an email address or phone number for jobs that take
+ * applications that way. Any other kind of address is left out.
+ */
+export function buttonAddress(value: string): string | null {
+  const url = value.trim().replace(/^https?:\/\/(?=(?:mailto|tel):)/i, "");
+  if (!url) return null;
+  if (/^(?:https?:\/\/|mailto:|tel:)/i.test(url)) return url;
+  if (/^[\w.%+-]{1,64}@[\w-]+(?:\.[\w-]+)+$/.test(url)) return `mailto:${url}`;
+  // "example.org:8080" has a port; "javascript:" and the like are not web addresses.
+  return /^[a-z][a-z\d+.-]*:(?!\d)/i.test(url) ? null : `https://${url}`;
+}
+
+/** "Apply: address", or "Apply by email: name@example.org" without the prepared subject. */
+export function applyLine(address: string | null): string {
+  if (!address) return "";
+  const contact = /^(mailto|tel):([^?]*)/i.exec(address);
+  if (!contact) return `Apply: ${address}.`;
+  return `Apply by ${contact[1].toLowerCase() === "tel" ? "phone" : "email"}: ${contact[2]}.`;
+}
+
 /** [name](address), or only the name when the address is not one the chat may open. */
 export function namedLink(label: string, address: string): string {
   const name = label.replace(/<[^<>]*>/g, " ").replace(/[[\]*`]/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.102
+version: 1.106
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -47,8 +47,21 @@ guide est `ZEB-PLT-UM-003-member-guide.md`.
 
 - Beaucoup de pages sont ouvertes sans compte : l’accueil, les ressources, les
   offres d’emploi, le blog et le catalogue de cours.
-- Pour enregistrer votre progression, publier ou rejoindre une organisation,
-  **Créer un compte** sur zebron.org (e-mail et mot de passe, ou Google).
+- Pour enregistrer votre progression, publier ou rejoindre une organisation, créez un
+  compte : **S’inscrire** sur la page d’accueil, ou `/register`. Indiquez votre nom,
+  votre adresse e-mail et un mot de passe (au moins 6 caractères), cochez la case pour
+  les conditions et votre âge (13 ans ou plus), puis touchez **Créer le compte**. Vous
+  êtes connecté tout de suite ; aucun e-mail de confirmation n’est envoyé, vérifiez
+  donc bien votre adresse e-mail.
+
+  ![Le formulaire Créez votre compte sur un téléphone](/images/guide/account/create.fr.png)
+
+- **Se connecter** en haut de chaque page (`/login`), avec votre adresse e-mail et
+  votre mot de passe. Il n’y a pas de connexion avec Google ni avec un numéro de
+  téléphone.
+- **Mot de passe oublié ?** Ouvrez une demande sur `/support` avec l’adresse e-mail de
+  votre compte ; l’assistance envoie un lien à cette adresse. Encore connecté sur un
+  appareil : profil → **Paramètres → Changer le mot de passe**.
 - **Pays et langue.** Zebron couvre les États-Unis et le Cameroun. Cliquez sur
   le bouton du pays et de la langue en haut de la page (par exemple **US · EN**
   ou **CM · FR**). Le menu a une ligne **Pays** et une ligne **Langue** qui
@@ -173,6 +186,29 @@ d’intégration, approbations et demandes, avec les retards en haut.
 
 L’onglet **Mon profil** montre votre poste, votre responsable et votre équipe, et
 ouvre votre contrat et votre intégration.
+
+**Vos rendez-vous** : si des clients réservent avec vous, appuyez sur la carte
+**Rendez-vous** du tableau de bord de votre organisation.
+
+![La page Rendez-vous d’un membre du personnel : aujourd’hui, puis la suite](/images/guide/appointments/my-appointments.fr.png)
+
+1. **Aujourd’hui** montre vos rendez-vous du jour, puis **Ensuite**. Chaque ligne
+   indique l’heure, le client, le service, le lieu et l’état.
+2. Appuyez sur une ligne pour le numéro de téléphone, les notes et l’adresse.
+3. Appuyez sur **Arrivé** quand le client est là, puis sur **Terminé** ou **Absent**.
+
+Les heures sont celles de l’entreprise. Vous ne voyez que vos propres rendez-vous.
+
+15 à 20 minutes avant, un **petit rappel** apparaît en bas à gauche de l’écran si
+Zebron est ouvert. Appuyez dessus pour ouvrir le rendez-vous, ou sur **×** pour le
+fermer. Il est aussi sous la cloche, et sur votre téléphone si vous avez activé les
+notifications.
+
+![Le petit rappel en bas à gauche de l’écran](/images/guide/appointments/reminder.fr.png)
+
+> **En cas de problème :** votre courriel de connexion n’est associé à aucune
+> personne de l’équipe : demandez à un gestionnaire de l’ajouter dans les
+> paramètres de réservation en ligne, sous **Personnel**.
 
 **À propos de votre organisation** : si
 vous faites partie du personnel, la carte **À propos de nous**, ou **À propos de
@@ -813,7 +849,8 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
   **⋮ → Réglages des notifications**) : activez les notifications
   sur chaque appareil (**Turn on**), envoyez un test (**Send a test**), et
   choisissez ce que vous recevez (messages, demandes d’assistance,
-  réservations, apprentissage, communauté, alertes emploi). Sur iPhone et
+  réservations et rappel avant votre rendez-vous, apprentissage, communauté,
+  alertes emploi). Sur iPhone et
   iPad, elles ne fonctionnent que dans l’application installée.
 - **Installer Zebron** : Android et ordinateurs : **Install the Zebron app**
   dans le menu Zebron. iPhone/iPad : Safari → **Partager → Sur l’écran
@@ -854,6 +891,9 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
   dans les sources sont des liens ; vérifiez une adresse affichée comme du texte ordinaire avant de vous y fier. Pour masquer le bouton,
   touchez le **×** dans son coin ; pour le retrouver : **Plus → Afficher Demander de
   l’aide** (téléphone) ou **Afficher Demander de l’aide** dans le pied de page (ordinateur). Les réponses de l’IA peuvent être fausses : vérifiez les sources.
+
+  ![Une réponse dans Demander de l’aide : un autre site porte une petite flèche, les pages de Zebron s’ouvrent sur place](/images/guide/assistant/links.fr.png)
+
 - **Demandes d’assistance** : **Aide et assistance** (tableau de bord ou menu
   du compte), **Demandes d’assistance** sur votre profil, ou `/support` (aussi
   pour les visiteurs). Choisissez une catégorie et une urgence, et décrivez le
@@ -1012,3 +1052,7 @@ sinon ouvrez une demande sur `/support`.
 | 1.101 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : l’ajustement des photos du Marché est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |
 | 1.102 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : images de Mon travail |
 | 1.102 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.89 à 1.102 (« approve the updated manual and staff training ») |
+| 1.103 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : les liens des sources dans l’assistant d’aide sont sur zebron.org (ZEB-PLT-RN-155), avec une image. Approbation du propriétaire nécessaire |
+| 1.104 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.105 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : créer un compte, se connecter et le mot de passe oublié, avec une image ; corrigé : il n’y a pas de connexion avec Google. Approbation du propriétaire nécessaire |
+| 1.106 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Vos rendez-vous et le petit rappel ; §12 (staging seulement). Approbation du propriétaire nécessaire |

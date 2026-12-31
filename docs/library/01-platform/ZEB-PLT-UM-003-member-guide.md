@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.102
+version: 1.106
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -42,8 +42,19 @@ administrator manual). The French version of this guide is
 
 - Many pages are open without an account: the home page, resources, the job
   board, the blog and the course catalog.
-- To save progress, post, or join an organization, **Create an account** at
-  zebron.org (email and password, or Google).
+- To save progress, post, or join an organization, create an account: **Register** on
+  the home page, or `/register`. Fill in your name, email address and password (at
+  least 6 characters), tick the box for the terms and your age (13 or older), and press
+  **Create account**. You are signed in at once; no confirmation email is sent, so
+  check the spelling of your email address.
+
+  ![The Create your account form on a phone](/images/guide/account/create.en.png)
+
+- **Sign in** at the top of any page (`/login`) with your email address and password.
+  There is no sign-in with Google or a phone number.
+- **Forgot your password?** Open a ticket at `/support` with the email address of your
+  account; support sends a link to that address. Still signed in somewhere: profile →
+  **Settings → Change password**.
 - **Country and language.** Zebron serves the United States and Cameroon. Click
   the button with the country and language at the top of the page (for example
   **US · EN** or **CM · FR**). The menu has a **Country** row and a
@@ -161,6 +172,29 @@ what is late at the top.
 
 The tab **My profile** shows your job title, manager and team, and opens your
 contract and onboarding.
+
+**Your appointments**: if customers book with you, press the card
+**Appointments** on your organization's dashboard.
+
+![The page Appointments of a staff member: today, then the coming ones](/images/guide/appointments/my-appointments.en.png)
+
+1. **Today** shows your appointments of the day, then **Coming next**. Each line
+   has the time, the customer, the service, the place and the status.
+2. Press a line for the telephone number, the notes and the address.
+3. Press **Arrived** when the customer is there, and **Completed** or **No-show**
+   afterwards.
+
+Times are those of the business. You see only your own appointments.
+
+15 to 20 minutes before, a **small reminder** appears at the bottom left of the
+screen while Zebron is open. Press it to open the appointment, or **×** to close
+it. It is also under the bell, and on your phone if you turned on phone
+notifications.
+
+![The small reminder at the bottom left of the screen](/images/guide/appointments/reminder.en.png)
+
+> **If it doesn't work:** "Your sign-in email isn't on any staff entry": ask a
+> manager to add it in the online booking settings, under **Staff**.
 
 **About your organization**: if you are staff, the card
 **About us**, or **About our school**, opens your organization's mission,
@@ -723,7 +757,8 @@ their service.
 - **Notification settings** (the gear on that page; on phones **⋮ →
   Notification settings**): **Turn on** phone
   notifications on each device, **Send a test**, and choose what you get
-  (messages, support requests, bookings, learning, community, job alerts).
+  (messages, support requests, bookings and the reminder before your
+  appointment, learning, community, job alerts).
   On iPhone and iPad they work only in the installed app.
 - **Install Zebron**: Android and computers: **Install the Zebron app** in the
   Zebron menu. iPhone/iPad: Safari → **Share → Add to Home Screen**.
@@ -763,6 +798,9 @@ their service.
   organization's, matched to your role, and lists its **sources**. Press a source to read it, with its links. Links in answers and sources open: Zebron pages
   in place, other websites (marked with a small arrow) in a new tab. Only addresses found in the sources are
   links; do not trust an address shown as ordinary text without checking it. AI answers can be wrong: check the sources.
+
+  ![An answer in Ask for help: another website has a small arrow, Zebron pages open in place](/images/guide/assistant/links.en.png)
+
   To hide the button, press the **×** on its corner; bring it back with **More →
   Show Ask for help** (phones) or **Show Ask for help** in the footer (computers).
 - **Support tickets**: **Help & Support** (dashboard or account menu), **Support
@@ -924,3 +962,7 @@ ticket at `/support`.
 | 1.101 | 2026-12-31 | Zebron platform team (written with Claude) | §7: adjusting Market photos is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |
 | 1.102 | 2026-12-31 | Zebron platform team (written with Claude) | §6: pictures of My work |
 | 1.102 | 2026-12-31 | Zebron owner | Approved 1.89 to 1.102 ("approve the updated manual and staff training") |
+| 1.103 | 2026-12-31 | Zebron platform team (written with Claude) | §13: links of the sources in the help assistant are on zebron.org (ZEB-PLT-RN-155), with a picture. Owner approval needed |
+| 1.104 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |
+| 1.105 | 2026-12-31 | Zebron platform team (written with Claude) | §3: creating an account, signing in and a forgotten password, with a picture; corrected: there is no sign-in with Google. Owner approval needed |
+| 1.106 | 2026-12-31 | Zebron platform team (written with Claude) | §6: Your appointments and the small reminder; §12 (staging only). Owner approval needed |

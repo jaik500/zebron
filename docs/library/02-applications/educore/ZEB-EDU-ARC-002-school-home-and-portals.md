@@ -221,7 +221,7 @@ They open a separate page (proposed address `/my-school`). One new Cloud Functio
 
 A code found in a school bag is therefore not enough. Wrong codes are limited to 5 an hour. Codes are stored scrambled, so nobody can read them afterwards.
 
-**Sign-in:** today Zebron has email with password, and Google. Many parents have neither in use. **Recommended:** begin with Google and email, and count how many parents in the pilot cannot use them. A code by SMS costs money for each message and is lost when a telephone number changes hands. The paper report card stays for everybody.
+**Sign-in:** today Zebron has email with password only. **Sign-in with Google does not exist yet** (version 0.1 of this plan said that it did): it must be built and set up before phase C. Many parents use neither. **Accepted:** begin with Google and email, and count how many parents in the pilot cannot use them. A code by SMS costs money for each message and is lost when a telephone number changes hands. The paper report card stays for everybody.
 
 ### 7.3 Families
 
@@ -445,7 +445,7 @@ Notifications on the telephone are free. No SMS and no automatic WhatsApp. Email
 | 2 | Who arranges the home? | **The owner and the head**, one layout for each school, with a choice of roles for each widget. A role never sees more than today |
 | 3 | What comes after A? | **Awards and scholarships** (already accepted), **then B**. After that, a pilot school before the large phases |
 | 4 | Put the questions of section 8 to the lawyer now? | **Yes.** The waiting time is outside our hands, and the law's period to comply has reportedly ended |
-| 5 | How do parents sign in? | **Google and email first.** Count in the pilot who cannot, then decide on SMS |
+| 5 | How do parents sign in? | **Google and email first.** Google still has to be built (section 7). Count in the pilot who cannot, then decide on SMS |
 | 6 | Who links a parent to a child? | **The registrar**, with a paper code given in person **and** a confirmation. Only the owner or head limits a parent |
 | 7 | Pupils' accounts? | **Not now.** Later from 16 years, with the agreement of the school and a guardian |
 | 8 | Photos of pupils, rank, lowest average? | **No photos. Rank: the school decides, off at first. Lowest and highest: owner and head only** |
@@ -468,4 +468,4 @@ Notifications on the telephone are free. No SMS and no automatic WhatsApp. Email
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-31 | Zebron platform team (written with Claude) | First draft, from the owner's three pictures and the wish for a home each school arranges itself |
-| 1.0 | 2026-12-31 | Zebron platform team (written with Claude) | The owner accepted all ten decisions ("yes to all"). Phase A built in the code |
+| 1.0 | 2026-12-31 | Zebron platform team (written with Claude) | The owner accepted all ten decisions ("yes to all"). Phase A built in the code. Section 7 corrected: Zebron has no sign-in with Google yet |

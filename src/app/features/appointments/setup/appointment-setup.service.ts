@@ -166,6 +166,10 @@ export interface BookingsList {
   canManageAll: boolean;
   /** Staff whose sign-in email isn't on any staff entry see nothing. */
   linkedToStaff: boolean;
+  /** The signed-in person's own staff entries. */
+  myStaffIds: string[];
+  /** The business's address: where in-person appointments happen. */
+  address: string;
   timeZone: string;
   confirmationChannel: ConfirmationChannel;
   businessName: string;
