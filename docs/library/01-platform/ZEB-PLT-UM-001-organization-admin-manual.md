@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.44
+version: 1.45
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -206,6 +206,12 @@ organization gets nothing more.
 
 Bookings come from your public booking page. Staff cannot type in a booking for a
 customer who telephones yet.
+
+Customers see only your business on that page, with **Go to Zebron** at the bottom.
+When you open it signed in, Zebron's usual bar is at the top, so you can go back
+to **Workspace** or any other page.
+
+![A booking page seen by somebody signed in: Zebron's bar, then the business](/images/guide/appointments/booking-signed-in.en.png)
 
 ### The page About us (About our school)
 
@@ -834,3 +840,4 @@ reason on that page; contact Zebron.
 | 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | §12: reviews of the organization's shop on Market. On staging. Owner approval needed |
 | 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron ticks the account and training steps itself; Assign training? on the record (staging only until released). Owner approval needed |
 | 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §8: reports of a problem from a till (being tested); a manager can pass on their own request. Owner approval needed |
+| 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the booking page shows Zebron's bar to people signed in, and **Go to Zebron** to customers. Owner approval needed |

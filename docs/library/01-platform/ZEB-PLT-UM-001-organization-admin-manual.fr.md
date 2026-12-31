@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.44
+version: 1.45
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -229,6 +229,12 @@ l’organisation ne reçoit plus rien.
 
 Les réservations viennent de votre page publique. Le personnel ne peut pas encore
 saisir la réservation d’un client qui téléphone.
+
+Sur cette page, les clients ne voient que votre entreprise, avec **Aller sur Zebron**
+en bas. Quand vous l'ouvrez en étant connecté, la barre habituelle de Zebron est en
+haut : vous pouvez revenir à votre espace de travail ou aller sur toute autre page.
+
+![Une page de réservation vue par une personne connectée : la barre de Zebron, puis l'entreprise](/images/guide/appointments/booking-signed-in.fr.png)
 
 ### La page À propos de nous (À propos de notre école)
 
@@ -923,3 +929,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis sur la boutique de l’organisation sur le Marché. Sur staging. Approbation du propriétaire nécessaire |
 | 1.43 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche lui-même les étapes du compte et de la formation ; Assigner une formation ? sur la fiche (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.44 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : signalements d’un problème depuis une caisse (en test) ; un gestionnaire peut transmettre sa propre demande. Approbation du propriétaire nécessaire |
+| 1.45 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : la page de réservation montre la barre de Zebron aux personnes connectées, et **Aller sur Zebron** aux clients. Approbation du propriétaire nécessaire |
