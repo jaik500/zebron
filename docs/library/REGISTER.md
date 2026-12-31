@@ -211,6 +211,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-157 | 2026-12-31: article on creating an account and signing in | `94bbdd10` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-157-2026-12-31.md` |
 | ZEB-PLT-RN-160 | 2026-12-31: booking pages, a way back to Zebron | (see the note) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-160-2026-12-31.md` |
 | ZEB-PLT-RN-162 | 2026-12-31: reviews of sellers and services; a flexible Quiz of the Week | (see the note) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-162-2026-12-31.md` |
+| ZEB-PLT-RN-164 | 2026-12-31: Appointments, staff chosen from a list | (see the note) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-164-2026-12-31.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
