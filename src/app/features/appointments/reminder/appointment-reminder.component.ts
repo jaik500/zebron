@@ -121,9 +121,13 @@ export class AppointmentReminderComponent {
     const tops: number[] = [];
     for (const x of [24, Math.min(200, window.innerWidth / 2)]) {
       for (const found of document.elementsFromPoint(x, bottom - 6)) {
-        if (own.contains(found) || nav?.contains(found)) continue;
+        // Menus and dialogs over the page are not a bar: they close again, and are above the notice.
+        if (own.contains(found) || nav?.contains(found) || found.closest('.cdk-overlay-container')) continue;
         for (let element: Element | null = found; element && element !== document.body; element = element.parentElement) {
-          if (['fixed', 'sticky'].includes(getComputedStyle(element).position)) tops.push(element.getBoundingClientRect().top);
+          if (!['fixed', 'sticky'].includes(getComputedStyle(element).position)) continue;
+          const { top } = element.getBoundingClientRect();
+          // From the very top: the dark background of a window, not a bar.
+          if (top > 0) tops.push(top);
         }
       }
     }
