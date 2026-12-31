@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.100
+version: 1.101
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -361,8 +361,7 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
   débattre**, l’état, la ville et le quartier, livraison ou retrait, puis
   **Publier**. Les propriétaires et administrateurs d’une entreprise peuvent
   **Vendre en tant que** leur entreprise.
-- **Ajuster vos photos** (staging seulement pour l’instant) : la liste
-  montre les photos en carré. Une photo qui
+- **Ajuster vos photos :** la liste montre les photos en carré. Une photo qui
   n’est pas carrée s’ouvre dans **Ajuster la photo** quand vous la
   choisissez. **Remplir le carré** garde la partie dans le cadre : faites
   glisser le cadre ou un coin, ou utilisez **Zoom**. **Voir la photo
@@ -1006,3 +1005,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.98 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : une page agrandie reprend la taille de l’écran après 10 secondes (réparé), quand elle attend, et Garder mon zoom. Approbation du propriétaire nécessaire |
 | 1.99 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : les liens des sources dans l’assistant d’aide (staging seulement). Approbation du propriétaire nécessaire |
 | 1.100 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Mon travail : la liste du jour, les tâches, mon poste (staging seulement). Approbation du propriétaire nécessaire |
+| 1.101 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : l’ajustement des photos du Marché est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |
