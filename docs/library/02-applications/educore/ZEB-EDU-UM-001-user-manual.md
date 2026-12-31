@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.9
+version: 0.10
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -28,9 +28,9 @@ People who run a school in Zebron EduCore. French: `ZEB-EDU-UM-001-user-manual.f
 | --- | --- | --- |
 | **School owner** | Everything, and give every role | All |
 | **Head** | Settings, classes, pupils; give the roles registrar and teacher; marks, averages, closing a term and report cards; see the fees | All |
-| **Registrar** | Add, import, move and change pupils | Chapters 5 and 6 |
-| **Bursar** | Set the fees, record payments, give receipts; see the pupils and their parents' contacts | Chapters 5 and 8 |
-| **Teacher** | See the pupils of your own classes; enter the marks of your subjects | Chapters 5 and 9 |
+| **Registrar** | Add, import, move and change pupils | Chapters 5, 6 and 11 |
+| **Bursar** | Set the fees, record payments, give receipts; see the pupils and their parents' contacts | Chapters 5, 8 and 11 |
+| **Teacher** | See the pupils of your own classes; enter the marks of your subjects | Chapters 5, 9 and 11 |
 
 A role in EduCore is separate from the role in the organization. An
 administrator of the organization without a role in the school sees no pupil.
@@ -259,15 +259,52 @@ says which version it replaces. Print it and hand it out again. The comments are
 **One pupil:** the pupil's page lists every report card, also earlier versions, under
 **Report cards**. Press one to print it alone.
 
-## 11. When something goes wrong
+## 11. Home of the school
+
+> In the code, not on staging yet.
+
+**Home** is the first page. Each school decides what is on it, so two schools can have different pages, and each role sees its own blocks.
+
+| Block | Who can see it at most |
+| --- | --- |
+| Welcome to the school (name, motto, photo, where the year stands), The school in numbers, Our rules, Note of the school, Shortcuts | Everyone with a role |
+| My classes | Teachers |
+| Progress of the term, Results of the term | Owner, head |
+| Money of today, Fees of the school year | Owner, head, bursar |
+| Pupils by level | Owner, head, bursar, registrar |
+
+**Arrange the page** (owner, head)
+
+1. Press **Arrange this page**.
+2. To begin again, choose **Balanced**, **Fees first** or **Results first**.
+3. Under **Blocks you can add**, press **Add**. Take one away with the cross. The page holds 12 blocks at most.
+4. Change the order with the arrows, or drag on a computer.
+5. Press the name of a block to change its title, its size, its number of lines and **Who sees it**.
+6. Under **See the page as**, choose a role and look. The numbers are those you see yourself.
+7. Press **Save**. Everyone has the new page the next time they open EduCore.
+
+A block never shows anybody more than their role allows. You can show it to fewer roles, not to more.
+
+**Note of the school** is your own text, for example "Before closing the term: 1. all marks, 2. remarks, 3. tell the head". **Never write about a pupil in it.** **Shortcuts** are buttons to the pages you use most; each person sees only those they may open.
+
+**What the numbers mean**
+
+- **Results of the term** counts only classes that have closed the term, and says how many. Each pupil counts once in the average of the school.
+- **Fees of the school year** gives the same sums as **Who owes**, for all classes. It is worked out at most once an hour and shows the time.
+- **Progress of the term** says for each class: term still open, closed, or report cards published. Press a class to open it.
+- The motto and the photo come from **About our school**. The photo is shown on a computer, not on a phone.
+
+When Zebron makes a new block, the owner and the head see **New blocks** beside the button. It is not on your page until you add it.
+
+## 12. When something goes wrong
 
 Every message ends with an error ID, for example (ZEDU-PUP-002). Do what the
 message says. If it does not help, write to support with the ID, the page and
 the time. Do not send names or pictures of pupils.
 
-## 12. Not there yet
+## 13. Not there yet
 
-The money of the whole school on one page, reminders to parents, absences and conduct on report cards, the average of the year, attendance, a page for parents, moving a whole class,
+Reminders to parents, absences and conduct on report cards, the average of the year, attendance, a page for parents, moving a whole class,
 working without a connection, and exporting or deleting the school's data
 yourself.
 
@@ -284,3 +321,4 @@ yourself.
 | 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 10: report cards; the school's name stays at the top; pictures from staging |
 | 0.8 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 3: the page About our school, with mission, vision, team and rules (staging only) |
 | 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 3: the page About our school is on zebron.org for every organization (ZEB-PLT-RN-149) |
+| 0.10 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: the home of the school and how to arrange it (not on staging yet; no pictures yet) |

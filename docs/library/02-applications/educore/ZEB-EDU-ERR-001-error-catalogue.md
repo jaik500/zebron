@@ -3,7 +3,7 @@ id: ZEB-EDU-ERR-001
 title: "Zebron EduCore: Error catalogue"
 application: Zebron EduCore
 type: Error catalogue
-version: 0.5
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -41,6 +41,7 @@ number.
 | ZEDU-SET-005 | The class was used | Low |
 | ZEDU-SET-006 | A removed term has marks | Low |
 | ZEDU-SET-007 | The highest mark cannot change now | Low |
+| ZEDU-HOM-001 | Something is wrong on the page Arrange this page | Low |
 | ZEDU-PUP-001 | Something is wrong in the pupil form | Low |
 | ZEDU-PUP-002 | The number is used | Low |
 | ZEDU-PUP-003 | Already left | Low |
@@ -614,6 +615,24 @@ number.
 
 **Resolution:** None needed.
 
+## ZEDU-HOM-001: Something is wrong on the page Arrange this page
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "Choose at least one block.", "Choose who sees each block.", "Write the text of the note.", "Choose at least one shortcut." or "A block is not known or is there twice. Reload the page." |
+| Where | Home → Arrange this page, **Save** |
+
+**Possible causes:** the page is empty; no role is ticked for a block; a note without text; shortcuts without a button; or the page stayed open while Zebron was updated.
+
+**What the person can do:** Open the block named in the message, complete it, or take it off the page. For the last message, reload the page.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** None needed.
+
+**Must never happen:** A block shown to a role that may not see its content.
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -623,3 +642,4 @@ number.
 | 0.3 | 2026-12-26 | Zebron platform team (written with Claude) | ZEDU-SET-006, 007 and ZEDU-MRK-001 to 007 (marks) |
 | 0.4 | 2026-12-27 | Zebron platform team (written with Claude) | ZEDU-ACC-005 (preview on zebron.org) |
 | 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | ZEDU-CRD-001 and 002 (report cards) |
+| 0.6 | 2026-12-31 | Zebron platform team (written with Claude) | ZEDU-HOM-001 (school home) |

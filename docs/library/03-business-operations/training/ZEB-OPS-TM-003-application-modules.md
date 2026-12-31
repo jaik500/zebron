@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.63
+version: 1.67
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -66,7 +66,8 @@ notifications and the installed app.
 **Exercise (staging)**
 
 1. Create an account with an invented name (**Register** on the home page): you are signed
-   in at once, without a confirmation email. Sign out (☰ menu) and sign in again.
+   in at once, without a confirmation email. Sign out (☰ menu), find **Forgot your
+   password?** on the sign-in page, and sign in again.
 
    ![The Create your account form on a phone](/images/guide/account/create.en.png)
 
@@ -252,7 +253,9 @@ sees nothing.
 **Demonstrate**
 
 1. **Create employee** on a Hired application; **Add employee** by hand.
-2. **Onboarding**: ticking a step; the template under **Onboarding checklist**.
+2. **Onboarding**: ticking a step; the template under **Onboarding checklist**;
+   **Assign training? → Yes → Choose the courses**, then how **Training assigned**
+   ticks itself (staging only until released).
 3. **Documents**: a contract, then a pay document. Compare the owner's and the
    manager's view.
 4. **My employment** as the employee.
@@ -271,6 +274,7 @@ sees nothing.
 1. A manager cannot find an employee's ID card. Is it a fault?
 2. An employee sees **No employment recorded for you yet**. Give two causes.
 3. How long is a record kept?
+4. **Zebron account connected** stays empty. What does the manager check?
 
 **Answers**
 
@@ -278,6 +282,8 @@ sees nothing.
 2. The record's email is not the one they sign in with, or that email is not
    verified. Their employer checks the record. (Or the employer made no record.)
 3. 5 years after the last day; then Zebron deletes it with its documents.
+4. That the email on the record is the one the person signs in with, that it is
+   confirmed, and that the person has opened **My employment** or **My work** once.
 
 **Read more:** UM-001 §7; UM-003 §7;
 [error catalogue](../../01-platform/ZEB-PLT-ERR-001-platform-error-catalogue.md)
@@ -356,8 +362,8 @@ test@example.com". See that only you see it. As administrator, press **Publish
 without contact details**, then reply. Check the course page and the
 notification, and delete the review.
 
-**Common mistakes:** hiding a review for its stars; promising reviews of Market
-sellers, services or applications (not built); replying for an organization.
+**Common mistakes:** hiding a review for its stars; promising reviews of
+applications or organizations (not built); replying for an organization.
 
 **Check**
 
@@ -554,6 +560,52 @@ calls in Messages", "RondConnect groups: create, join and invite".
 
 **Read more:** UM-003 §7; UM-002 §11. Articles: "Market: buy and sell items near
 you", "Services: find a freelancer or offer your services".
+
+### Reviews of sellers and services (staging only)
+
+**For:** support, trainers and platform administrators. **Goal:** explain who can
+review a seller or a service, and decide on a text that waits.
+
+**You need:** two staging accounts with different people's names, one with an item
+for sale; for step 5, a platform administrator account on staging.
+
+**Demonstrate**
+
+1. Market: the stars or **New seller** on an item, then the shop with **Reviews of
+   this seller**.
+2. As the buyer: **Is this still available?** Before the seller answers, **Write a
+   review** says why it is too early. After the answer it opens.
+3. As the seller: **Mark as sold**, then **Who bought it?** Show that only people
+   who wrote about the item are listed.
+4. As the buyer: **Review the seller** in the chat. The review says **Confirmed
+   purchase**. As the seller: **Reply** on the shop.
+5. **Admin → Reviews → Courses, sellers and services**: a held review, and a text
+   about a seller under 18 (**Publish the text**).
+
+**The whole process:** the buyer writes → the seller answers → the item is sold →
+the seller names the buyer → the buyer reviews → automatic checks → the seller is
+notified and replies. It is complete when the review shows on the shop.
+
+**Exercise (staging):** do the whole process once with an invented item, then
+delete the review, and the item under **My items**.
+
+**Common mistakes:** calling a review "verified" (Zebron does not see the payment);
+hiding a review for its stars; promising that a seller can remove one.
+
+**Check**
+
+1. "I bought from this seller by WhatsApp and I can't review them."
+2. "The seller chose the wrong person as the buyer."
+3. "My 2-star review disappeared."
+
+**Answers**
+
+1. Zebron only knows what goes through Messages. They can write about an item of
+   this seller from its page; after the answer they can review.
+2. It can be chosen once. If the item is put up for sale again and then marked as
+   sold, the question comes back.
+3. Look at Admin → Reviews: the reason is on the card, and the author sees it on the
+   shop. A low rating alone is never the reason.
 
 ---
 
@@ -1660,9 +1712,35 @@ closed, the head opens it again first.
 class gets version 2, because ranks and the class average can change. (a) The version at the foot
 of the card; the newest counts. (b) The owner and the head. (c) No, the school hands out the paper.
 
+**Fifth part: the home of the school** (20 minutes; only once it is on staging)
+
+**Demonstrate**
+
+1. As head: **Home**. Name each block and where its numbers come from.
+2. **Arrange this page**: choose **Fees first**, look, then **Balanced** again.
+3. Open **Pupils by level**: change the title and untick **Registrar**.
+4. **See the page as** → **Teacher**, then **Bursar**: other blocks. **Save**.
+5. As teacher: **Home** shows **My classes**, with **Enter marks**. No money, no averages.
+
+**Exercise (staging)**
+
+1. Add a **Note of the school** with three steps for the end of a term. Show it to teachers only.
+2. Add **Shortcuts** with **Who owes**. Look as teacher: is the button there?
+3. Compare **Fees of the school year** with the classes under **Who owes**.
+4. Choose **Balanced** and save, so that the next group starts from the same page.
+
+**Check:** (a) A school wants teachers to see the money. Possible? (b) The average on the page
+is not the one the head expected. What do you look at first? (c) The bursar took a payment a
+minute ago and **Fees of the school year** did not change. An error?
+
+**Answers:** exercise 2: no, a person sees only the shortcuts they may open. (a) No. A school can
+show a block to fewer roles, never to more. (b) How many classes have closed the term: only those
+count, and each pupil counts once. (c) No. It is worked out once an hour at most; the time is
+under the numbers. **Money of today** has the payment when the page is opened again.
+
 **Read more:** [the manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md),
 [error catalogue](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
-Articles (staging): "EduCore: report cards, comments, publishing and printing", "Training: report cards in EduCore,
+Articles (staging): "EduCore: the home of your school, and how to arrange it", "Training: arrange the home of your school in EduCore (owner, head)", "EduCore: report cards, comments, publishing and printing", "Training: report cards in EduCore,
 from the closed term to the paper (owner, head)", "EduCore: marks, averages, ranks and closing a term", "Training: a term of marks, from
 the settings to the printed report cards (whole process)", "EduCore: fees, payments and receipts", "Training: fees from the fee list to the
 cash box (whole process)", "EduCore: open a school and set it up", "EduCore: roles, and who sees
@@ -1744,4 +1822,8 @@ switch to the class lists (whole process)".
 | 1.60 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: My work is released. Owner approval needed |
 | 1.61 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: creating an account and signing in, with a picture and the new article. Owner approval needed |
 | 1.62 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: a staff member's own appointments and the reminder (staging only). Owner approval needed |
-| 1.63 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Owner approval needed |
+| 1.63 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: **Forgot your password?** on the sign-in page. Owner approval needed |
+| 1.64 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school in EduCore (not on staging yet). Owner approval needed |
+| 1.65 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: reviews of sellers and services, on staging only. Owner approval needed |
+| 1.66 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Owner approval needed |
+| 1.67 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Owner approval needed |

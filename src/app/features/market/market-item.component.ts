@@ -13,6 +13,9 @@ import { MarketFollowService } from './market-follow.service';
 import { AuthService } from '../../core/services/auth.service';
 import { ConfirmationService } from '../../core/services/confirmation.service';
 import { PageTitleService } from '../../core/services/page-title.service';
+import { RatingComponent } from '../../shared/reviews/rating.component';
+import { sellerKeyOf } from '../../shared/reviews/review.model';
+import { MarketBuyerService } from './market-buyer.service';
 import { MarketCardComponent } from './market-card.component';
 import {
   MARKET_REPORT_REASONS,
@@ -53,7 +56,7 @@ import { MarketService } from './market.service';
 @Component({
   selector: 'app-market-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RouterLink, MatIconModule, TranslatePipe, MarketCardComponent],
+  imports: [FormsModule, RouterLink, MatIconModule, TranslatePipe, MarketCardComponent, RatingComponent],
   template: `
     <div class="mx-auto mt-16 w-full max-w-5xl px-2 py-3 sm:px-6 sm:py-6">
       <a routerLink="/market" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
@@ -139,6 +142,7 @@ import { MarketService } from './market.service';
                   }
                   @if (it.status === 'sold') {
                     <button type="button" [disabled]="busy()" (click)="setStatus(it, 'active')" class="h-10 rounded-full border border-brand-line px-4 text-sm font-semibold text-brand hover:bg-brand-soft disabled:opacity-60">{{ 'Mark as available' | t }}</button>
+                    <button type="button" [disabled]="busy()" (click)="buyers.ask(it.id, it.title, false)" data-testid="market-who-bought" class="h-10 rounded-full border border-brand-line px-4 text-sm font-semibold text-brand hover:bg-brand-soft disabled:opacity-60">{{ 'Who bought it?' | t }}</button>
                   }
                   @if (renewable()) {
                     <button type="button" [disabled]="busy()" (click)="renew(it)" class="h-10 rounded-full border border-brand-line px-4 text-sm font-semibold text-brand hover:bg-brand-soft disabled:opacity-60">{{ 'Renew' | t }}</button>
@@ -207,6 +211,10 @@ import { MarketService } from './market.service';
                   @if (it.company) { <span class="block truncate text-xs text-slate-600">{{ 'Listed by {name}' | t: { name: it.sellerName } }}</span> }
                   @if (since()) { <span class="block text-xs text-slate-600">{{ 'On Zebron since {date}' | t: { date: since() } }}</span> }
                 </span>
+              </a>
+              <a [routerLink]="shop()" fragment="reviews-place" class="mt-2 inline-flex min-h-8 items-center gap-1 text-sm text-slate-600 hover:underline" data-testid="market-seller-reviews">
+                @if (sellerRating(); as rating) { <app-rating [rating]="rating" /> } @else { <span>{{ 'New seller' | t }}</span> }
+                <span class="font-semibold text-brand">· {{ 'Reviews' | t }}</span>
               </a>
               <div class="mt-2 flex flex-wrap gap-1.5 text-xs">
                 @if (it.company?.verified) {
@@ -322,6 +330,7 @@ export class MarketItemComponent {
   private readonly strip = viewChild<ElementRef<HTMLElement>>('strip');
   private readonly offerInput = viewChild<ElementRef<HTMLInputElement>>('offerInput');
 
+  protected readonly buyers = inject(MarketBuyerService);
   protected readonly tips = SAFETY_TIPS;
   protected readonly vehicleTips = VEHICLE_SAFETY_TIPS;
 
@@ -416,6 +425,14 @@ export class MarketItemComponent {
       this.followBusy.set(false);
     }
   }
+
+  /** The seller's stars, from the list already downloaded (an item page opened alone has them too, once the list is in). */
+  protected readonly sellerRating = computed(() => {
+    const it = this.item();
+    if (!it) return undefined;
+    const key = sellerKeyOf(it);
+    return it.sellerRating ?? this.list().find((other) => sellerKeyOf(other) === key)?.sellerRating;
+  });
 
   protected readonly others = computed(() => {
     const it = this.item();
@@ -556,6 +573,7 @@ export class MarketItemComponent {
       this.item.set({ ...it, status });
       this.toast.success(this.i18n.t(status === 'sold' ? 'Marked as sold.' : status === 'paused' ? 'Item paused.' : 'Item listed again.'));
     });
+    if (status === 'sold' && this.item()?.status === 'sold') await this.buyers.ask(it.id, it.title);
   }
 
   protected async renew(it: MarketItem): Promise<void> {

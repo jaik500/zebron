@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.31
+version: 1.34
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -118,7 +118,7 @@ Knowledge Center. That is how the next request becomes easy.
 | What they say | Fix |
 | --- | --- |
 | "Unable to sign in. Please check your email and password." | This message appears for every sign-in failure. Check in order: spelling of the email, capital letters in the password, their connection. There is only email and password, no sign-in with Google. Then send a reset |
-| Forgot password | There is no link on the sign-in page. Admin → Users → the account → **Reset Password**: an email "Reset your Zebron password" goes to the account's address. Check spam. Article: "Creating a Zebron account and signing in" |
+| Forgot password | First the person: sign-in page, type the email address, **Forgot your password?** The page says a link was sent even when the address has no account. No email: Admin → Users → the account → **Reset Password**: an email "Reset your Zebron password" goes to the account's address. Check spam. Article: "Creating a Zebron account and signing in" |
 | The reset email never arrives | Is it the right account? Is the daily email limit reached (Admin → Usage and costs)? Then escalate |
 | "An account with this email address already exists" | They have an account: sign in, or reset |
 | Changed email address | Section 9 first (check identity), then a platform administrator changes it in Admin → Users. It changes the sign-in |
@@ -147,6 +147,7 @@ Knowledge Center. That is how the next request becomes easy.
 | "Only you can see this review for now" | Zebron reads it first. A platform administrator decides at Admin → Reviews → Courses |
 | "Remove this bad review" | Never for the stars. The team can reply; insults or private details: **Report** |
 | ZPLT-REV-001 to 004 | Reload and try again. If it repeats, escalate with the code |
+| "You can review this seller once you have written to them…" (staging) | They wrote by WhatsApp or phone, removed the item from the message, or have no answer yet. Ask them to write from the item's page and wait for the answer. For a service: **Contact** on its page |
 
 **Jobs and hiring**
 
@@ -399,6 +400,8 @@ contact to the Zebron owner.
 | I cannot change a mark (ZEDU-MRK-002) | The term is closed. The head opens it again, with a reason. Support never changes a mark |
 | A mark on a printed report card is wrong | The head opens the term again with a reason, the mark is corrected, the term closed, and the class published again: version 2. Support never changes a card |
 | There is no button **Publish** | The term is open, or nothing changed since the last version |
+| A block is missing on Home (not on staging yet) | The school arranged its page: the owner or head opens **Arrange this page** and looks at **Who sees it**. A block without anything to show is hidden from staff |
+| Fees of the school year is not up to date | It is worked out once an hour at most; the time is under the numbers. **Who owes** is always up to date |
 | Where does the school write its mission and vision? | **About our school**, on the dashboard and in EduCore's tabs. Owner, administrators and the editors they name write it |
 | Staff do not see what was written on About our school | It is a draft: the editor presses **Publish**. Or the section is hidden or for the editors only, or the whole page is switched off (**Show this page to staff**) |
 | I cannot change About our school (ZPLT-ABT-001) | The owner or an administrator names the person under **Who may edit this page** |
@@ -434,6 +437,9 @@ compare. All names are invented.
 password."
 
 **Triage:** Zebron, Account & sign-in, normal.
+
+**First:** did they try **Forgot your password?** on the sign-in page? If not, tell them
+how. If no email came, do it for them:
 
 **Model answer:** "Hello Awa, I have sent an email named *Reset your Zebron
 password* to the address of your account. Open it and choose a new password. If you
@@ -938,4 +944,7 @@ number of sales, exact message, and "nothing was cleared".
 | 1.28 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released. Owner approval needed |
 | 1.29 | 2026-12-31 | Zebron platform team (written with Claude) | §6: corrected, there is no sign-in with Google; the new article on accounts. Owner approval needed |
 | 1.30 | 2026-12-31 | Zebron platform team (written with Claude) | Questions about staff appointments and the reminder (staging only). Owner approval needed |
-| 1.31 | 2026-12-31 | Zebron platform team (written with Claude) | Tickets sent from a till (staging only). Owner approval needed |
+| 1.31 | 2026-12-31 | Zebron platform team (written with Claude) | §6 and practice 1: people use **Forgot your password?** first. Owner approval needed |
+| 1.32 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: two questions about the home of the school (not on staging yet). Owner approval needed |
+| 1.33 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of sellers and services: the message about writing first. Owner approval needed |
+| 1.34 | 2026-12-31 | Zebron platform team (written with Claude) | Tickets sent from a till (staging only). Owner approval needed |

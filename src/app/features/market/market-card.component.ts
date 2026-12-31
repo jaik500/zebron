@@ -4,6 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { RatingComponent } from '../../shared/reviews/rating.component';
 import { MarketItem, priceText, vehicleSummary } from './market.model';
 
 /**
@@ -14,7 +15,7 @@ import { MarketItem, priceText, vehicleSummary } from './market.model';
 @Component({
   selector: 'app-market-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, MatIconModule, TranslatePipe],
+  imports: [RouterLink, MatIconModule, TranslatePipe, RatingComponent],
   template: `
     @let it = item();
     <article class="group relative flex min-w-0 flex-col">
@@ -38,6 +39,9 @@ import { MarketItem, priceText, vehicleSummary } from './market.model';
         <span class="block truncate text-xs font-medium text-brand-dark">{{ vehicleLine() }}</span>
       }
       <span class="block truncate text-xs text-slate-500">{{ place() }}</span>
+      @if (it.sellerRating) {
+        <span class="mt-0.5 block text-xs text-slate-500"><span class="sr-only">{{ 'Seller' | t }}: </span><app-rating [rating]="it.sellerRating" /></span>
+      }
       @if (saved() !== null) {
         <button
           type="button"

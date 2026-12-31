@@ -1,7 +1,7 @@
 /* eslint-disable max-len */
 import "./firebase-admin";
 
-import {FieldValue, Timestamp, getFirestore} from "firebase-admin/firestore";
+import {DocumentSnapshot, FieldValue, Timestamp, getFirestore} from "firebase-admin/firestore";
 import {getStorage} from "firebase-admin/storage";
 import {logger} from "firebase-functions/v2";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
@@ -9,7 +9,11 @@ import {onSchedule} from "firebase-functions/v2/scheduler";
 
 import {personCard} from "./connections-policy";
 import {requirePlatformAdministrator} from "./platform-admin-authorization";
+import {possibleBuyers} from "./review-items";
+import {sellerKeyOf} from "./reviews-policy";
 import {
+  DAY_MS,
+  DELETE_AFTER_DAYS,
   EXPIRED_STATUS,
   HIDDEN_STATUS,
   MARKET_REPORT_REASONS,
@@ -52,6 +56,10 @@ import {checkSeller} from "./service-listings-policy";
  *   company page) or updates the caller's item. Photos removed in an edit
  *   are deleted from Storage.
  * - status {id, status: active | paused | sold}.
+ * - buyers {id}: who wrote to the seller about the item, to choose from.
+ * - buyer {id, buyerId}: who bought a sold item, once. Kept in
+ *   marketSales/{itemId} (private: sold items are public) and lets the buyer
+ *   review the seller with "Confirmed purchase" (reviews.ts).
  * - renew {id}: 30 more days, from 7 days before the end or once expired.
  * - delete {id}: the item and its photos.
  *
@@ -60,7 +68,7 @@ import {checkSeller} from "./service-listings-policy";
  */
 
 const REGION = "us-central1";
-const ACTIONS = ["seller", "save", "status", "renew", "delete"] as const;
+const ACTIONS = ["seller", "save", "status", "buyers", "buyer", "renew", "delete"] as const;
 type Action = typeof ACTIONS[number];
 const ITEMS = "marketItems";
 const safeId = (value: unknown): value is string =>
@@ -77,6 +85,33 @@ async function listedCount(field: "sellerId" | "company.id", value: string): Pro
   const snapshot = await getFirestore().collection(ITEMS)
     .where(field, "==", value).where("status", "in", ["active", "paused"]).count().get();
   return snapshot.data().count;
+}
+
+/** Records who bought an item, tells them, and lifts the label of a review they had already written. */
+async function nameBuyer(item: DocumentSnapshot, buyerId: string): Promise<void> {
+  const db = getFirestore();
+  const itemTitle = String(item.get("title") ?? "").slice(0, 120);
+  const sellerId = String(item.get("sellerId"));
+  const company = item.get("company") as {name?: string; slug?: string} | undefined;
+  const sellerKey = sellerKeyOf(item.data() ?? {});
+  try {
+    await db.doc(`marketSales/${item.id}`).create({itemId: item.id, itemTitle, sellerId, sellerKey, buyerId, at: Timestamp.now()});
+  } catch (error) {
+    if ((error as {code?: number}).code === 6) throw new HttpsError("already-exists", "You have already said who bought this item.");
+    throw error;
+  }
+  const review = db.doc(`reviews/market-seller_${sellerKey}_${buyerId}`);
+  const [written, buyer] = await db.getAll(review, db.doc(`users/${buyerId}`));
+  if (written.exists) await review.update({evidence: "purchase", about: itemTitle});
+  const seller = String(company?.name || item.get("sellerName") || "").slice(0, 80);
+  await db.collection("communityNotifications").add({
+    recipientId: buyerId, actorId: null, actorDisplayName: "Zebron", actorPhotoUrl: "", type: "moderation",
+    message: buyer.get("preferredLanguage") === "fr" ?
+      `${seller} indique que vous avez acheté « ${itemTitle} ». Donnez votre avis sur le vendeur.` :
+      `${seller} says you bought "${itemTitle}". Review the seller.`,
+    route: company?.slug ? `/market/company/${company.slug}` : `/market/seller/${sellerId}`,
+    read: false, createdAt: FieldValue.serverTimestamp(),
+  }).catch((error: unknown) => logger.warn("Buyer not told", {error: String(error)}));
 }
 
 export const marketItemAction = onCall({region: REGION}, async (request) => {
@@ -147,6 +182,18 @@ export const marketItemAction = onCall({region: REGION}, async (request) => {
       updatedAt: FieldValue.serverTimestamp(),
       endedAt: next === "sold" ? FieldValue.serverTimestamp() : FieldValue.delete(),
     });
+    // For sale again: nobody bought it.
+    if (status === "sold" && next !== "sold") await db.doc(`marketSales/${id}`).delete();
+    return {id};
+  }
+
+  if (action === "buyers" || action === "buyer") {
+    if (status !== "sold") throw new HttpsError("failed-precondition", "Mark the item as sold first.");
+    const people = await possibleBuyers(db, uid, id);
+    if (action === "buyers") return {buyers: (await db.doc(`marketSales/${id}`).get()).exists ? [] : people};
+    const buyer = people.find((person) => person.id === data.buyerId);
+    if (!buyer) throw new HttpsError("failed-precondition", "Choose someone who wrote to you about this item.");
+    await nameBuyer(current, buyer.id);
     return {id};
   }
 
@@ -367,6 +414,13 @@ export const expireMarketItems = onSchedule(
     }
     if (pending) await batch.commit();
     for (const item of removed) await deletePhotos(item.sellerId, item.id);
-    logger.info("Market items swept", {expired, deleted: removed.length});
+    // Who bought what is kept no longer than the sold item itself.
+    const sales = await db.collection("marketSales").where("at", "<=", Timestamp.fromMillis(now - DELETE_AFTER_DAYS * DAY_MS)).limit(400).get();
+    if (!sales.empty) {
+      const old = db.batch();
+      sales.docs.forEach((sale) => old.delete(sale.ref));
+      await old.commit();
+    }
+    logger.info("Market items swept", {expired, deleted: removed.length, sales: sales.size});
   },
 );

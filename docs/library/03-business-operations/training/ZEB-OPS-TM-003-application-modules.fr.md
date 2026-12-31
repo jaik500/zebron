@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.63
+version: 1.67
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -71,8 +71,8 @@ langue, le profil, les notifications et l’application installée.
 **Exercice (staging)**
 
 1. Créez un compte avec un nom inventé (**S’inscrire** sur la page d’accueil) : vous êtes
-   connecté tout de suite, sans e-mail de confirmation. Déconnectez-vous (menu ☰), puis
-   reconnectez-vous.
+   connecté tout de suite, sans e-mail de confirmation. Déconnectez-vous (menu ☰),
+   trouvez **Mot de passe oublié ?** sur la page de connexion, puis reconnectez-vous.
 
    ![Le formulaire Créez votre compte sur un téléphone](/images/guide/account/create.fr.png)
 
@@ -269,7 +269,10 @@ un employé ne voit rien.
 
 1. **Créer l’employé** sur une candidature Embauché ; **Ajouter un employé** à la
    main.
-2. **Intégration** : cocher une étape ; le modèle sous **Liste d’intégration**.
+2. **Intégration** : cocher une étape ; le modèle sous **Liste d’intégration** ;
+   **Assigner une formation ? → Oui → Choisir les cours**, puis comment
+   **Formation attribuée** se coche toute seule (staging seulement jusqu’à la mise
+   en ligne).
 3. **Documents** : un contrat, puis un document de paie. Comparer la vue du
    propriétaire et celle du gestionnaire.
 4. **Mon emploi**, côté employé.
@@ -290,6 +293,7 @@ un employé ne voit rien.
 2. Un employé voit **Aucun emploi enregistré pour vous pour l’instant**. Donnez deux
    causes.
 3. Combien de temps une fiche est-elle conservée ?
+4. **Compte Zebron connecté** reste vide. Que vérifie le gestionnaire ?
 
 **Réponses**
 
@@ -298,6 +302,8 @@ un employé ne voit rien.
 2. L’e-mail de la fiche n’est pas celui de sa connexion, ou cet e-mail n’est pas
    vérifié. L’employeur vérifie la fiche. (Ou l’employeur n’a pas créé de fiche.)
 3. 5 ans après le dernier jour ; ensuite Zebron la supprime avec ses documents.
+4. Que l’e-mail de la fiche est celui de la connexion, qu’il est confirmé, et que
+   la personne a ouvert une fois **Mon emploi** ou **Mon travail**.
 
 **En savoir plus :** UM-001 §7 ; UM-003 §7 ;
 [catalogue des erreurs](../../01-platform/ZEB-PLT-ERR-001-platform-error-catalogue.md)
@@ -381,7 +387,7 @@ sur **Publier sans les coordonnées**, puis répondez. Vérifiez la page du cour
 notification, et supprimez l’avis.
 
 **Erreurs fréquentes :** masquer un avis à cause de ses étoiles ; promettre des avis
-sur les vendeurs du Market, les services ou les applications (pas encore construits) ;
+sur les applications ou les organisations (pas encore construits) ;
 répondre à la place d’une organisation.
 
 **Contrôle**
@@ -587,6 +593,58 @@ groups: create, join and invite ».
 
 **En savoir plus :** UM-003 §7 ; UM-002 §11. Articles : « Market: buy and sell items
 near you », « Services: find a freelancer or offer your services ».
+
+### Avis sur les vendeurs et les services (staging seulement)
+
+**Pour :** l’assistance, les formateurs et les administrateurs de la plateforme.
+**Objectif :** expliquer qui peut donner un avis sur un vendeur ou un service, et
+décider d’un texte qui attend.
+
+**Il vous faut :** deux comptes staging au nom de personnes différentes, dont un avec
+un article en vente ; pour l’étape 5, un compte administrateur de la plateforme sur
+staging.
+
+**Démonstration**
+
+1. Marché : les étoiles ou **Nouveau vendeur** sur un article, puis la boutique avec
+   **Avis sur ce vendeur**.
+2. Comme acheteur : **Est-ce toujours disponible ?** Avant la réponse du vendeur,
+   **Donner votre avis** explique pourquoi c’est trop tôt. Après la réponse, le
+   formulaire s’ouvre.
+3. Comme vendeur : marquez l’article comme vendu, puis **Qui l’a acheté ?** Montrez
+   que seules les personnes qui ont écrit au sujet de l’article sont listées.
+4. Comme acheteur : **Donner un avis** dans la discussion. L’avis porte la mention
+   **Achat confirmé**. Comme vendeur : **Répondre** sur la boutique.
+5. **Admin → Reviews → Cours, vendeurs et services** : un avis retenu, et un texte
+   sur un vendeur de moins de 18 ans (**Publier le texte**).
+
+**Le processus complet :** l’acheteur écrit → le vendeur répond → l’article est vendu
+→ le vendeur indique l’acheteur → l’acheteur donne son avis → contrôles automatiques →
+le vendeur est prévenu et répond. Il est terminé quand l’avis s’affiche sur la
+boutique.
+
+**Exercice (staging) :** faites une fois tout le processus avec un article inventé,
+puis supprimez l’avis, et l’article sous **Mes articles**.
+
+**Erreurs fréquentes :** dire qu’un avis est « vérifié » (Zebron ne voit pas le
+paiement) ; masquer un avis à cause de ses étoiles ; promettre qu’un vendeur peut en
+retirer un.
+
+**Contrôle**
+
+1. « J’ai acheté à ce vendeur par WhatsApp et je ne peux pas donner mon avis. »
+2. « Le vendeur a choisi la mauvaise personne comme acheteur. »
+3. « Mon avis à 2 étoiles a disparu. »
+
+**Réponses**
+
+1. Zebron ne connaît que ce qui passe par Messages. La personne peut écrire au sujet
+   d’un article de ce vendeur depuis sa page ; après la réponse, elle peut donner son
+   avis.
+2. Le choix se fait une seule fois. Si l’article est remis en vente puis marqué comme
+   vendu, la question revient.
+3. Regardez Admin → Reviews : le motif est sur la fiche, et l’auteur le voit sur la
+   boutique. Une mauvaise note seule n’est jamais le motif.
 
 ---
 
@@ -1769,9 +1827,37 @@ classe reçoit la version 2, car les rangs et la moyenne de la classe peuvent ch
 version en bas du bulletin ; la plus récente compte. (b) Le propriétaire et le chef
 d’établissement. (c) Non, l’école remet le papier.
 
+**Cinquième partie : l’accueil de l’école** (20 minutes ; seulement quand il est en staging)
+
+**Démonstration**
+
+1. En chef d’établissement : **Accueil**. Nommez chaque bloc et dites d’où viennent ses chiffres.
+2. **Organiser cette page** : choisissez **Les frais d’abord**, regardez, puis de nouveau **Équilibrée**.
+3. Ouvrez **Élèves par niveau** : changez le titre et décochez **Secrétaire**.
+4. **Voir la page comme** → **Enseignant**, puis **Intendant** : d’autres blocs. **Enregistrer**.
+5. En enseignant : **Accueil** montre **Mes classes**, avec **Saisir les notes**. Ni argent, ni moyennes.
+
+**Exercice (staging)**
+
+1. Ajoutez une **Note de l’école** avec trois étapes de fin de trimestre. Montrez-la aux enseignants seulement.
+2. Ajoutez des **Raccourcis** avec **Qui doit**. Regardez en enseignant : le bouton est-il là ?
+3. Comparez **Frais de l’année scolaire** avec les classes dans **Qui doit**.
+4. Choisissez **Équilibrée** et enregistrez, pour que le groupe suivant parte de la même page.
+
+**Contrôle :** (a) Une école veut que les enseignants voient l’argent. Possible ? (b) La moyenne
+de la page n’est pas celle que le chef d’établissement attendait. Que regardez-vous d’abord ?
+(c) L’intendant a pris un paiement il y a une minute et **Frais de l’année scolaire** n’a pas
+changé. Une erreur ?
+
+**Réponses :** exercice 2 : non, chacun ne voit que les raccourcis qu’il peut ouvrir. (a) Non. Une
+école peut montrer un bloc à moins de rôles, jamais à plus. (b) Combien de classes ont clôturé le
+trimestre : elles seules comptent, et chaque élève compte une fois. (c) Non. Le calcul se fait au
+plus une fois par heure ; l’heure est sous les chiffres. **Argent du jour** contient le paiement
+quand on rouvre la page.
+
 **En savoir plus :** [le manuel](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.fr.md),
 [catalogue des erreurs](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
-Articles (staging, en anglais) : « EduCore: report cards, comments, publishing and printing », « Training: report
+Articles (staging, en anglais) : « EduCore: the home of your school, and how to arrange it », « Training: arrange the home of your school in EduCore (owner, head) », « EduCore: report cards, comments, publishing and printing », « Training: report
 cards in EduCore, from the closed term to the paper (owner, head) », « EduCore: marks, averages, ranks and closing a term »,
 « Training: a term of marks, from the settings to the printed report cards (whole process) », « EduCore: fees, payments and receipts », « Training: fees from
 the fee list to the cash box (whole process) », « EduCore: open a school and set it up », « EduCore: roles,
@@ -1853,4 +1939,8 @@ school, from the switch to the class lists (whole process) ».
 | 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : Mon travail est publié. Approbation du propriétaire nécessaire |
 | 1.61 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : créer un compte et se connecter, avec une image et le nouvel article. Approbation du propriétaire nécessaire |
 | 1.62 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : les rendez-vous de chacun et le rappel (staging seulement). Approbation du propriétaire nécessaire |
-| 1.63 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : signaler un problème depuis la caisse (staging seulement). Approbation du propriétaire nécessaire |
+| 1.63 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : **Mot de passe oublié ?** sur la page de connexion. Approbation du propriétaire nécessaire |
+| 1.64 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école dans EduCore (pas encore en staging). Approbation du propriétaire nécessaire |
+| 1.65 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : avis sur les vendeurs et les services, sur staging seulement. Approbation du propriétaire nécessaire |
+| 1.66 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes que Zebron coche, Assigner une formation ? (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.67 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : signaler un problème depuis la caisse (staging seulement). Approbation du propriétaire nécessaire |

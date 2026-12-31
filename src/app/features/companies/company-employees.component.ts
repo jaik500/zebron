@@ -180,7 +180,7 @@ type Filter = EmployeeStatus | 'all';
                   <h3 class="m-0 flex-1 text-sm font-semibold text-navy dark:text-slate-100">{{ 'Onboarding' | t }}</h3>
                 </div>
                 @if (employee.checklist.length) {
-                  <div class="mt-2"><app-employee-checklist [items]="employee.checklist" [busy]="busy()" (toggle)="tick(employee, $event)" /></div>
+                  <div class="mt-2"><app-employee-checklist [items]="employee.checklist" [busy]="busy()" [trainingLink]="employee.status === 'ended' ? null : ['/partner/org', organizationId()!, 'courses', 'manage']" [employeeName]="employee.name" (toggle)="tick(employee, $event)" /></div>
                 } @else {
                   <p class="mt-2 text-sm text-slate-500">{{ 'No checklist on this record yet.' | t }}</p>
                   <button type="button" (click)="applyTemplate(employee)" [disabled]="busy()" class="mt-2 h-9 rounded-full border border-brand px-3 text-sm font-semibold text-brand" data-testid="employee-checklist-apply">{{ 'Add the onboarding checklist' | t }}</button>

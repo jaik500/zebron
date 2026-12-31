@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.42
+version: 1.44
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -507,6 +507,17 @@ nouvel employé : ajouter, renommer, réordonner (flèches) et supprimer des
 proposées par Zebron s’appliquent. Les fiches plus anciennes ont **Ajouter la
 liste d’intégration**.
 
+Zebron coche lui-même deux étapes. **Compte Zebron connecté** est cochée quand
+la fiche appartient à un compte Zebron : la personne a postulé sur Zebron, ou
+elle se connecte avec l’e-mail (confirmé) de la fiche. **Formation attribuée**
+est cochée quand quelqu’un assigne à la personne un cours de votre
+organisation. D’ici là, l’étape demande **Assigner une formation ?** : appuyez
+sur **Oui**, puis sur **Choisir les cours**, appuyez sur **Assigner** à côté
+d’un cours et cochez la personne. Cette liste ne contient que les membres de
+votre organisation : invitez donc d’abord la personne (**Administration →
+Inviter un membre**). Vous pouvez aussi cocher l’étape de formation à la main.
+Une étape dont vous changez le texte n’est plus cochée par Zebron.
+
 **Documents** sur une fiche : les propriétaires et administrateurs utilisent
 **Ajouter un document** (type : Contrat, Pièce d’identité, Document de paie,
 Certificat ou diplôme, Autre ; nom, date, expiration facultative ; un PDF ou
@@ -671,6 +682,14 @@ Les apprenants le voient dans **Assigné à vous**. Suivez la progression dans
 - **Masquer** demande un motif, que l’auteur voit. Une mauvaise note n’est pas un
   motif : répondez plutôt. Vous ne pouvez changer ni les mots ni les étoiles, et
   seul Zebron publie un avis qu’il retient ou qu’il a masqué.
+- **Votre boutique sur le Marché :** ce que les acheteurs disent de votre
+  entreprise se trouve sur la même page et sur votre boutique, et c’est
+  **public**. **Répondez** comme ci-dessus. Vous ne pouvez pas masquer ces avis :
+  touchez **Signaler** sous l’avis, sur votre boutique. Aucune personne qui
+  travaille dans votre organisation ne peut donner un avis sur elle.
+- Quand un article est marqué comme vendu, **Qui l’a acheté ?** permet à la
+  personne qui l’a publié de choisir l’acheteur ; son avis porte alors la mention
+  **Achat confirmé**.
 
 **Proposer les cours et certifications Zebron** (administrateurs et
 propriétaires)
@@ -901,4 +920,6 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.39 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.33 à 1.39 (« approve the updated manual and staff training ») |
 | 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : Les rendez-vous de votre personnel, Mes rendez-vous et le rappel (staging seulement). Approbation du propriétaire nécessaire |
-| 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : signalements d’un problème depuis une caisse (en test) ; un gestionnaire peut transmettre sa propre demande. Approbation du propriétaire nécessaire |
+| 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis sur la boutique de l’organisation sur le Marché. Sur staging. Approbation du propriétaire nécessaire |
+| 1.43 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche lui-même les étapes du compte et de la formation ; Assigner une formation ? sur la fiche (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.44 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : signalements d’un problème depuis une caisse (en test) ; un gestionnaire peut transmettre sa propre demande. Approbation du propriétaire nécessaire |
