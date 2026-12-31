@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.41
+version: 1.42
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -507,6 +507,17 @@ nouvel employé : ajouter, renommer, réordonner (flèches) et supprimer des
 proposées par Zebron s’appliquent. Les fiches plus anciennes ont **Ajouter la
 liste d’intégration**.
 
+Zebron coche lui-même deux étapes. **Compte Zebron connecté** est cochée quand
+la fiche appartient à un compte Zebron : la personne a postulé sur Zebron, ou
+elle se connecte avec l’e-mail (confirmé) de la fiche. **Formation attribuée**
+est cochée quand quelqu’un assigne à la personne un cours de votre
+organisation. D’ici là, l’étape demande **Assigner une formation ?** : appuyez
+sur **Oui**, puis sur **Choisir les cours**, appuyez sur **Assigner** à côté
+d’un cours et cochez la personne. Cette liste ne contient que les membres de
+votre organisation : invitez donc d’abord la personne (**Administration →
+Inviter un membre**). Vous pouvez aussi cocher l’étape de formation à la main.
+Une étape dont vous changez le texte n’est plus cochée par Zebron.
+
 **Documents** sur une fiche : les propriétaires et administrateurs utilisent
 **Ajouter un document** (type : Contrat, Pièce d’identité, Document de paie,
 Certificat ou diplôme, Autre ; nom, date, expiration facultative ; un PDF ou
@@ -890,3 +901,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.39 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.33 à 1.39 (« approve the updated manual and staff training ») |
 | 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : Les rendez-vous de votre personnel, Mes rendez-vous et le rappel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche lui-même les étapes du compte et de la formation ; Assigner une formation ? sur la fiche (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |

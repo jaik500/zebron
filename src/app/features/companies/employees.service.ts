@@ -102,6 +102,8 @@ export interface ChecklistItem extends OnboardingStep {
   doneBy: string | null;
   doneByName: string;
   doneAt: number | null;
+  /** A step Zebron ticks itself. */
+  auto?: 'account' | 'training' | null;
 }
 
 /** One record as the employee sees it (My employment): no pay. */

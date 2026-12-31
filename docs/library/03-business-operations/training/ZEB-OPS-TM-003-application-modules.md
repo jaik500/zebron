@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.62
+version: 1.63
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -252,7 +252,9 @@ sees nothing.
 **Demonstrate**
 
 1. **Create employee** on a Hired application; **Add employee** by hand.
-2. **Onboarding**: ticking a step; the template under **Onboarding checklist**.
+2. **Onboarding**: ticking a step; the template under **Onboarding checklist**;
+   **Assign training? → Yes → Choose the courses**, then how **Training assigned**
+   ticks itself (staging only until released).
 3. **Documents**: a contract, then a pay document. Compare the owner's and the
    manager's view.
 4. **My employment** as the employee.
@@ -271,6 +273,7 @@ sees nothing.
 1. A manager cannot find an employee's ID card. Is it a fault?
 2. An employee sees **No employment recorded for you yet**. Give two causes.
 3. How long is a record kept?
+4. **Zebron account connected** stays empty. What does the manager check?
 
 **Answers**
 
@@ -278,6 +281,8 @@ sees nothing.
 2. The record's email is not the one they sign in with, or that email is not
    verified. Their employer checks the record. (Or the employer made no record.)
 3. 5 years after the last day; then Zebron deletes it with its documents.
+4. That the email on the record is the one the person signs in with, that it is
+   confirmed, and that the person has opened **My employment** or **My work** once.
 
 **Read more:** UM-001 §7; UM-003 §7;
 [error catalogue](../../01-platform/ZEB-PLT-ERR-001-platform-error-catalogue.md)
@@ -1726,3 +1731,4 @@ switch to the class lists (whole process)".
 | 1.60 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: My work is released. Owner approval needed |
 | 1.61 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: creating an account and signing in, with a picture and the new article. Owner approval needed |
 | 1.62 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: a staff member's own appointments and the reminder (staging only). Owner approval needed |
+| 1.63 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Owner approval needed |

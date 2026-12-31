@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.41
+version: 1.42
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -456,6 +456,16 @@ employee gets: add, rename, reorder (arrows) and remove steps, up to 30, then
 **Save checklist**; until then Zebron's suggested steps are used. Older records
 have **Add the onboarding checklist**.
 
+Zebron ticks two steps itself. **Zebron account connected** is ticked when the
+record belongs to a Zebron account: the person applied on Zebron, or signs in
+with the (confirmed) email on the record. **Training assigned** is ticked when
+somebody assigns the person a course of your organization. Until then the step
+asks **Assign training?**: press **Yes**, then **Choose the courses**, press
+**Assign** next to a course and tick the person. Only members of your
+organization are in that list, so invite the person first (**Administration →
+Invite member**). You can also tick the training step by hand. A step whose
+wording you change is no longer ticked by Zebron.
+
 **Documents** on a record: owners and administrators **Add document** (kind:
 Contract, ID document, Pay document, Certificate or diploma, Other; name, date,
 optional expiry; a PDF or picture up to 10 MB), and **View**, **Download**,
@@ -805,3 +815,4 @@ reason on that page; contact Zebron.
 | 1.39 | 2026-12-31 | Zebron owner | Approved 1.33 to 1.39 ("approve the updated manual and staff training") |
 | 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |
 | 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | §5: Appointments of your staff, My appointments and the reminder (staging only). Owner approval needed |
+| 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron ticks the account and training steps itself; Assign training? on the record (staging only until released). Owner approval needed |

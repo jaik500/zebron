@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.62
+version: 1.63
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -269,7 +269,10 @@ un employé ne voit rien.
 
 1. **Créer l’employé** sur une candidature Embauché ; **Ajouter un employé** à la
    main.
-2. **Intégration** : cocher une étape ; le modèle sous **Liste d’intégration**.
+2. **Intégration** : cocher une étape ; le modèle sous **Liste d’intégration** ;
+   **Assigner une formation ? → Oui → Choisir les cours**, puis comment
+   **Formation attribuée** se coche toute seule (staging seulement jusqu’à la mise
+   en ligne).
 3. **Documents** : un contrat, puis un document de paie. Comparer la vue du
    propriétaire et celle du gestionnaire.
 4. **Mon emploi**, côté employé.
@@ -290,6 +293,7 @@ un employé ne voit rien.
 2. Un employé voit **Aucun emploi enregistré pour vous pour l’instant**. Donnez deux
    causes.
 3. Combien de temps une fiche est-elle conservée ?
+4. **Compte Zebron connecté** reste vide. Que vérifie le gestionnaire ?
 
 **Réponses**
 
@@ -298,6 +302,8 @@ un employé ne voit rien.
 2. L’e-mail de la fiche n’est pas celui de sa connexion, ou cet e-mail n’est pas
    vérifié. L’employeur vérifie la fiche. (Ou l’employeur n’a pas créé de fiche.)
 3. 5 ans après le dernier jour ; ensuite Zebron la supprime avec ses documents.
+4. Que l’e-mail de la fiche est celui de la connexion, qu’il est confirmé, et que
+   la personne a ouvert une fois **Mon emploi** ou **Mon travail**.
 
 **En savoir plus :** UM-001 §7 ; UM-003 §7 ;
 [catalogue des erreurs](../../01-platform/ZEB-PLT-ERR-001-platform-error-catalogue.md)
@@ -1834,3 +1840,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : Mon travail est publié. Approbation du propriétaire nécessaire |
 | 1.61 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : créer un compte et se connecter, avec une image et le nouvel article. Approbation du propriétaire nécessaire |
 | 1.62 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : les rendez-vous de chacun et le rappel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.63 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes que Zebron coche, Assigner une formation ? (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
