@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.63
+version: 1.72
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -269,7 +269,10 @@ un employé ne voit rien.
 
 1. **Créer l’employé** sur une candidature Embauché ; **Ajouter un employé** à la
    main.
-2. **Intégration** : cocher une étape ; le modèle sous **Liste d’intégration**.
+2. **Intégration** : cocher une étape ; le modèle sous **Liste d’intégration** ;
+   **Assigner une formation ? → Oui → Choisir les cours**, puis comment
+   **Formation attribuée** se coche toute seule (staging seulement jusqu’à la mise
+   en ligne).
 3. **Documents** : un contrat, puis un document de paie. Comparer la vue du
    propriétaire et celle du gestionnaire.
 4. **Mon emploi**, côté employé.
@@ -290,6 +293,7 @@ un employé ne voit rien.
 2. Un employé voit **Aucun emploi enregistré pour vous pour l’instant**. Donnez deux
    causes.
 3. Combien de temps une fiche est-elle conservée ?
+4. **Compte Zebron connecté** reste vide. Que vérifie le gestionnaire ?
 
 **Réponses**
 
@@ -298,6 +302,8 @@ un employé ne voit rien.
 2. L’e-mail de la fiche n’est pas celui de sa connexion, ou cet e-mail n’est pas
    vérifié. L’employeur vérifie la fiche. (Ou l’employeur n’a pas créé de fiche.)
 3. 5 ans après le dernier jour ; ensuite Zebron la supprime avec ses documents.
+4. Que l’e-mail de la fiche est celui de la connexion, qu’il est confirmé, et que
+   la personne a ouvert une fois **Mon emploi** ou **Mon travail**.
 
 **En savoir plus :** UM-001 §7 ; UM-003 §7 ;
 [catalogue des erreurs](../../01-platform/ZEB-PLT-ERR-001-platform-error-catalogue.md)
@@ -381,7 +387,7 @@ sur **Publier sans les coordonnées**, puis répondez. Vérifiez la page du cour
 notification, et supprimez l’avis.
 
 **Erreurs fréquentes :** masquer un avis à cause de ses étoiles ; promettre des avis
-sur les vendeurs du Market, les services ou les applications (pas encore construits) ;
+sur les applications ou les organisations (pas encore construits) ;
 répondre à la place d’une organisation.
 
 **Contrôle**
@@ -588,6 +594,58 @@ groups: create, join and invite ».
 **En savoir plus :** UM-003 §7 ; UM-002 §11. Articles : « Market: buy and sell items
 near you », « Services: find a freelancer or offer your services ».
 
+### Avis sur les vendeurs et les services (staging seulement)
+
+**Pour :** l’assistance, les formateurs et les administrateurs de la plateforme.
+**Objectif :** expliquer qui peut donner un avis sur un vendeur ou un service, et
+décider d’un texte qui attend.
+
+**Il vous faut :** deux comptes staging au nom de personnes différentes, dont un avec
+un article en vente ; pour l’étape 5, un compte administrateur de la plateforme sur
+staging.
+
+**Démonstration**
+
+1. Marché : les étoiles ou **Nouveau vendeur** sur un article, puis la boutique avec
+   **Avis sur ce vendeur**.
+2. Comme acheteur : **Est-ce toujours disponible ?** Avant la réponse du vendeur,
+   **Donner votre avis** explique pourquoi c’est trop tôt. Après la réponse, le
+   formulaire s’ouvre.
+3. Comme vendeur : marquez l’article comme vendu, puis **Qui l’a acheté ?** Montrez
+   que seules les personnes qui ont écrit au sujet de l’article sont listées.
+4. Comme acheteur : **Donner un avis** dans la discussion. L’avis porte la mention
+   **Achat confirmé**. Comme vendeur : **Répondre** sur la boutique.
+5. **Admin → Reviews → Cours, vendeurs et services** : un avis retenu, et un texte
+   sur un vendeur de moins de 18 ans (**Publier le texte**).
+
+**Le processus complet :** l’acheteur écrit → le vendeur répond → l’article est vendu
+→ le vendeur indique l’acheteur → l’acheteur donne son avis → contrôles automatiques →
+le vendeur est prévenu et répond. Il est terminé quand l’avis s’affiche sur la
+boutique.
+
+**Exercice (staging) :** faites une fois tout le processus avec un article inventé,
+puis supprimez l’avis, et l’article sous **Mes articles**.
+
+**Erreurs fréquentes :** dire qu’un avis est « vérifié » (Zebron ne voit pas le
+paiement) ; masquer un avis à cause de ses étoiles ; promettre qu’un vendeur peut en
+retirer un.
+
+**Contrôle**
+
+1. « J’ai acheté à ce vendeur par WhatsApp et je ne peux pas donner mon avis. »
+2. « Le vendeur a choisi la mauvaise personne comme acheteur. »
+3. « Mon avis à 2 étoiles a disparu. »
+
+**Réponses**
+
+1. Zebron ne connaît que ce qui passe par Messages. La personne peut écrire au sujet
+   d’un article de ce vendeur depuis sa page ; après la réponse, elle peut donner son
+   avis.
+2. Le choix se fait une seule fois. Si l’article est remis en vente puis marqué comme
+   vendu, la question revient.
+3. Regardez Admin → Reviews : le motif est sur la fiche, et l’auteur le voit sur la
+   boutique. Une mauvaise note seule n’est jamais le motif.
+
 ---
 
 ## Module 11. Gérer une organisation
@@ -724,11 +782,14 @@ compte.
 1. Les réglages de **Réservation en ligne** : **Page de réservation**, **Heures**,
    **Personnel**, **Services**.
 2. La page publique /book/{adresse} : service, personne, heure, coordonnées.
+   Connecté, la barre de Zebron est en haut ; un client voit **Aller sur Zebron**
+   en bas. **Visiter notre site** apparaît seulement si l'organisation a un site.
+   Sur téléphone, **⋮** ouvre **Appeler** et **Langue**.
 3. La liste des réservations : **Confirmer**, **Refuser**, **Arrivé**, **Absent**.
 4. Le lien privé du client : **Annuler ou modifier**.
 5. Confirmations WhatsApp : Zebron écrit le message, le personnel appuie sur Envoyer.
 6. Admin → Online booking.
-7. **Staging seulement :** comme personnel, la page **Rendez-vous** : **Aujourd’hui**,
+7. Comme personnel, la page **Rendez-vous** : **Aujourd’hui**,
    **Ensuite**, le lieu ; et le petit rappel 15 à 20 minutes avant.
 
 ![La page Rendez-vous d’un membre du personnel : aujourd’hui, puis la suite](/images/guide/appointments/my-appointments.fr.png)
@@ -914,6 +975,25 @@ administrateur l’active. 5. Aucun gérant ne peut venir et la caisse n’est p
 Un administrateur ou le propriétaire désactive le contrôle depuis n’importe quel
 appareil.
 
+**Signaler un problème depuis la caisse** (staging seulement)
+
+*Démonstration :* mettez trois produits dans une vente. **⋮ → Signaler un problème**,
+**Imprimante**, **Oui** ; lisez **Ce qui sera envoyé** à voix haute, puis **Envoyer**.
+La vente est toujours là : terminez-la. Comme propriétaire, ouvrez **Administration →
+Demandes d’assistance → Demandes des membres**, répondez au ticket et mettez **Résolue**.
+
+![Le formulaire à la caisse](/images/guide/pos/report-form.fr.png)
+
+*Exercice :* coupez la connexion, signalez **Lecteur**, trouvez le signalement dans
+**Ventes non envoyées**, remettez la connexion et attendez le numéro du ticket. Puis
+signalez la même chose : que dit la caisse ?
+
+*Contrôle :* 1. La caisse ne peut plus vendre. Un signalement suffit-il ? Non, le
+caissier appelle aussi. 2. Un caissier peut-il écrire à Zebron Support depuis la
+caisse ? Non, seulement un gestionnaire. 3. Le signalement montre-t-il ce que le client
+a acheté ? Non, jamais. 4. Pourquoi un ticket nomme-t-il deux personnes ? Un collègue a
+envoyé un signalement qui attendait.
+
 **En savoir plus :** manuel POS §4 à §14. Articles : « Zebron POS: the till for your
 shop », « Zebron POS: closing the day (cash count and Z report) », « Zebron POS:
 refunds, and correcting stock at the till », « Zebron POS: pictures and names of your
@@ -1090,21 +1170,24 @@ and how to start ».
 
 ---
 
-### Le quiz de la semaine, des questions au résultat (20 minutes, exercice en staging)
+### Le quiz de la semaine, des questions au résultat (25 minutes, exercice en staging)
 
 **Pour qui :** les administrateurs de la plateforme. **Il vous faut :** le rôle
 **Platform Administrator** en staging, une deuxième personne avec un compte membre, et
-cinq questions inventées. Les pages Admin sont en anglais.
+quatre questions inventées, dont une vrai ou faux. Les pages Admin sont en anglais.
 
-**Ensuite, vous savez :** préparer un quiz, l’annoncer, le suivre, traiter un
-signalement et dire qui fait chaque étape.
+**Ensuite, vous savez :** préparer un quiz de la longueur voulue, corriger une
+erreur, reprendre d’anciennes questions, annoncer le quiz, le suivre, traiter un
+signalement et dire qui fait chaque étape. Le nombre de questions, les corrections
+et les anciens quiz sont en staging seulement.
 
 | Étape | Qui | Page | Ce que les autres voient ensuite |
 | --- | --- | --- | --- |
-| 1. Écrire cinq questions, en anglais et en français | Zebron | Admin → Pick a Number → **New quiz** | Rien |
+| 1. Écrire 3 à 20 questions, en anglais et en français, ou en reprendre d’anciens quiz ; choisir combien de bonnes réponses donnent le badge | Zebron | Admin → Pick a Number → **New quiz** | Rien |
 | 2. Les vérifier | Un enseignant ; son nom va sous **Checked by** | Hors de Zebron | Rien |
 | 3. **Save and schedule** | La personne qui le prépare | La page du quiz | /community/quiz dit quand il ouvre |
 | 4. **Copy the RondConnect post**, puis publier | Administrateur de la plateforme | RondConnect | La publication avec le lien |
+| Une erreur est trouvée et personne n’a joué : **Edit questions**, **Save the corrected quiz** | Une personne qui le prépare | La page du quiz | Les questions corrigées ; les heures restent |
 | 5. Répondre, **Envoyer mes réponses** | Les membres | /community/quiz | Rien avant la fermeture |
 | 6. Lire les signalements le jour même | Administrateur de la plateforme | **Reports**, puis le quiz | Une question retirée compte comme juste pour tous |
 | 7. Le résultat | Automatique, en 10 minutes | /community/quiz | Score, réponses, badge |
@@ -1113,13 +1196,20 @@ Le quiz est terminé quand sa page indique **Finished**.
 
 **Exercice (staging)**
 
-1. Préparez un quiz avec une erreur dans la question 5 et programmez-le dans quelques
-   minutes.
-2. Votre binôme l’ouvre, envoie ses réponses, puis essaie de les envoyer encore.
+1. Préparez un quiz de quatre questions : utilisez une fois **Add a choice** et une
+   fois **True or false**, et donnez le badge à partir de 3 bonnes réponses sur 4.
+   Mettez une erreur dans la question 1 et une autre dans la question 4.
+   Programmez-le pour maintenant.
+2. Votre binôme l’ouvre sans envoyer. Corrigez la question 1 avec **Edit
+   questions**. Votre binôme appuie sur **Envoyer mes réponses** : que voit-il ? Il
+   répond de nouveau, envoie, puis essaie encore une fois. Regardez la page du quiz :
+   **Edit questions** a disparu.
 3. Avec un autre compte administrateur, ouvrez le quiz : que voyez-vous sous
    **Questions and answers** ?
-4. Après la fermeture, votre binôme signale la question 5. Retirez-la et fermez le
+4. Après la fermeture, votre binôme signale la question 4. Retirez-la et fermez le
    signalement. Regardez de nouveau le score de votre binôme.
+5. Quand le quiz est terminé, appuyez sur **Use again**. Regardez les marques sur les
+   questions, puis **Delete draft**.
 
 **Erreurs fréquentes**
 
@@ -1128,6 +1218,9 @@ Le quiz est terminé quand sa page indique **Finished**.
   vous ne pouvez plus participer.
 - Lire les signalements après la fin de la vérification : une question ne peut plus être
   retirée.
+- Corriger un quiz sans redemander à l’enseignant.
+- Remettre un quiz en brouillon (**Back to draft**) pour corriger un mot : l’heure
+  d’ouverture est perdue. Utilisez **Edit questions**.
 - Promettre des prix. Ils sont désactivés tant que le propriétaire ne les active pas.
 
 **Contrôle**
@@ -1136,6 +1229,8 @@ Le quiz est terminé quand sa page indique **Finished**.
 2. Un membre peut-il renvoyer ses réponses parce qu’il s’est trompé ?
 3. Qui décide que les prix commencent ?
 4. Un membre qui a des points gagnés veut supprimer son compte. Que fait-on d’abord ?
+5. Le quiz est ouvert, 12 personnes ont répondu et la question 2 est fausse. Que
+   pouvez-vous faire ?
 
 **Réponses**
 
@@ -1145,6 +1240,8 @@ Le quiz est terminé quand sa page indique **Finished**.
    hasard.
 4. **Prizes** → **One member** → **Pay everything**, ou **Points given up** si le membre
    le confirme.
+5. **Withdraw this question** : elle compte comme juste pour tout le monde. Elle ne
+   peut plus être corrigée.
 
 **En savoir plus :** UM-002 §11, UM-003 §9. Articles : « Admin → Pick a Number: running
 the weekly quiz », « The Quiz of the Week in RondConnect ».
@@ -1750,9 +1847,39 @@ classe reçoit la version 2, car les rangs et la moyenne de la classe peuvent ch
 version en bas du bulletin ; la plus récente compte. (b) Le propriétaire et le chef
 d’établissement. (c) Non, l’école remet le papier.
 
+**Cinquième partie : l’accueil de l’école** (20 minutes)
+
+![Organiser cette page : trois pages toutes prêtes, puis les blocs avec des flèches pour l’ordre et une croix pour en retirer un](/images/guide/educore/home-arrange.fr.png)
+
+**Démonstration**
+
+1. En chef d’établissement : **Accueil**. Nommez chaque bloc et dites d’où viennent ses chiffres.
+2. **Organiser cette page** : choisissez **Les frais d’abord**, regardez, puis de nouveau **Équilibrée**.
+3. Ouvrez **Élèves par niveau** : changez le titre et décochez **Secrétaire**.
+4. **Voir la page comme** → **Enseignant**, puis **Intendant** : d’autres blocs. **Enregistrer**.
+5. En enseignant : **Accueil** montre **Mes classes**, avec **Saisir les notes**. Ni argent, ni moyennes.
+
+**Exercice (staging)**
+
+1. Ajoutez une **Note de l’école** avec trois étapes de fin de trimestre. Montrez-la aux enseignants seulement.
+2. Ajoutez des **Raccourcis** avec **Qui doit**. Regardez en enseignant : le bouton est-il là ?
+3. Comparez **Frais de l’année scolaire** avec les classes dans **Qui doit**.
+4. Choisissez **Équilibrée** et enregistrez, pour que le groupe suivant parte de la même page.
+
+**Contrôle :** (a) Une école veut que les enseignants voient l’argent. Possible ? (b) La moyenne
+de la page n’est pas celle que le chef d’établissement attendait. Que regardez-vous d’abord ?
+(c) L’intendant a pris un paiement il y a une minute et **Frais de l’année scolaire** n’a pas
+changé. Une erreur ?
+
+**Réponses :** exercice 2 : non, chacun ne voit que les raccourcis qu’il peut ouvrir. (a) Non. Une
+école peut montrer un bloc à moins de rôles, jamais à plus. (b) Combien de classes ont clôturé le
+trimestre : elles seules comptent, et chaque élève compte une fois. (c) Non. Le calcul se fait au
+plus une fois par heure ; l’heure est sous les chiffres. **Argent du jour** contient le paiement
+quand on rouvre la page.
+
 **En savoir plus :** [le manuel](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.fr.md),
 [catalogue des erreurs](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
-Articles (staging, en anglais) : « EduCore: report cards, comments, publishing and printing », « Training: report
+Articles (staging, en anglais) : « EduCore: the home of your school, and how to arrange it », « Training: arrange the home of your school in EduCore (owner, head) », « EduCore: report cards, comments, publishing and printing », « Training: report
 cards in EduCore, from the closed term to the paper (owner, head) », « EduCore: marks, averages, ranks and closing a term »,
 « Training: a term of marks, from the settings to the printed report cards (whole process) », « EduCore: fees, payments and receipts », « Training: fees from
 the fee list to the cash box (whole process) », « EduCore: open a school and set it up », « EduCore: roles,
@@ -1833,5 +1960,14 @@ school, from the switch to the class lists (whole process) ».
 | 1.59 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 14 : les liens dans l’assistant d’aide sont sur zebron.org, avec une image. Approbation du propriétaire nécessaire |
 | 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : Mon travail est publié. Approbation du propriétaire nécessaire |
 | 1.61 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : créer un compte et se connecter, avec une image et le nouvel article. Approbation du propriétaire nécessaire |
-| 1.62 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : les rendez-vous de chacun et le rappel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.62 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : les rendez-vous de chacun et le rappel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.63 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : **Mot de passe oublié ?** sur la page de connexion. Approbation du propriétaire nécessaire |
+| 1.64 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école dans EduCore (pas encore en staging). Approbation du propriétaire nécessaire |
+| 1.65 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : avis sur les vendeurs et les services, sur staging seulement. Approbation du propriétaire nécessaire |
+| 1.66 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes que Zebron coche, Assigner une formation ? (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.67 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : Mes rendez-vous et le rappel sont sur zebron.org. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
+| 1.68 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : signaler un problème depuis la caisse (staging seulement). Approbation du propriétaire nécessaire |
+| 1.69 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : le quiz de la semaine avec le nombre de questions voulu, les corrections et les anciens quiz (staging). Approbation du propriétaire nécessaire |
+| 1.70 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : la barre de Zebron sur la page de réservation, **Aller sur Zebron**. Approbation du propriétaire nécessaire |
+| 1.71 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école est en staging, avec une image. Approbation du propriétaire nécessaire |
+| 1.72 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : le menu ⋮ de la page de réservation sur téléphone. Approbation du propriétaire nécessaire |

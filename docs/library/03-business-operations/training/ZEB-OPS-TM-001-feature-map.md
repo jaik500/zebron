@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.44
+version: 1.50
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -88,10 +88,11 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | People and connections | Professional profiles, network, recommendations | Signed-in people | /community/people, /community/network | ✔ | 9 | UM-003 §9 |
 | Communities and groups | Official hubs, and circles made by members | Signed-in people | /community/groups | ✔ | 9 | UM-003 §9 |
 | Rewards | Points campaign for Cameroon, only while one is open | Members in Cameroon | /rewards | ✔ | 9 | UM-003 §9 |
-| Quiz of the Week | Five questions, one try, badges; prizes are not switched on | Signed-in people | /community/quiz | ✔ | 9 | UM-003 §9 |
+| Quiz of the Week | A few questions, one try, badges; prizes are not switched on. **S**: 3 to 20 questions, True or false | Signed-in people | /community/quiz | ✔ | 9 | UM-003 §9 |
 | Market | Members sell goods; no payment on Zebron | Sellers 18+ | /market | ✔ | 10 | UM-003 §7 |
 | Adjust photo (Market) | Crop, zoom, turn or show the whole photo of an item, before or after publishing | Sellers 18+ | /market/sell, My items → Edit | ✔ | 10 | UM-003 §7 |
 | Services | Members offer services; no payment on Zebron | Sellers 15+ in Cameroon, 18+ elsewhere | /services | ✔ | 10 | UM-003 §7 |
+| Reviews of Market sellers and services | Stars and texts from buyers and clients; the seller says who bought an item; replies, reports | People who bought, or wrote and got an answer; sellers reply; Zebron moderates | Seller's shop, service page, Messages; /admin/reviews | **S** | 10 | UM-003 §7, UM-001 §12, UM-002 §10 |
 
 ## For organizations
 
@@ -107,7 +108,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Knowledge Center | Help articles of Zebron and the organization | Members read; staff write | Dashboard card | ✔ | 11 | UM-001 §12 |
 | Business Operations | Transactions, compliance, documents | Managers and above | Dashboard card | ✔ | 11 | Article "Business Operations" |
 | Appointments | Online booking for small businesses | Customers without an account; staff | /book/{address} | ✔ | 12 | Article "Appointments" |
-| My appointments and the reminder | A staff member's own appointments, today first; a small notice on the screen, the bell and the phone 15 to 20 minutes before; also in My work | Staff and above with their sign-in email on the staff list | Dashboard card Appointments | **S** | 12 | UM-003 §6, UM-001 §5 |
+| My appointments and the reminder | A staff member's own appointments, today first; a small notice on the screen, the bell and the phone 15 to 20 minutes before; also in My work | Staff and above with their sign-in email on the staff list | Dashboard card Appointments | ✔ | 12 | UM-003 §6, UM-001 §5 |
 | Zebron POS | Till for shops, sells offline | Staff and above | Its own website | ✔ see note | 13 | POS manual |
 | Zebron Assets & Inventory | Equipment, licences and services: who has what, QR tags, scanning, returns | Members see their equipment; staff and above the register | Dashboard card, once Zebron switches it on | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) |
 | Stock, transfers, counts by phone | One stock for shops and warehouses; a sale lowers it; count while selling | Staff see and count; managers change | **Assets and inventory → Stock**, **Counts** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §8 to §10 |
@@ -119,10 +120,11 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Your data: export and delete the inventory (POS had it already) | A zip of everything with the photos; deletion after 30 days, cancelled at any time before | Owner and administrators export; only an owner deletes | **Administration → Your data** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §14 |
 | Application access | Choose the lowest role that may see, open, change and delete in Zebron POS and Assets & Inventory; stricter than the role rules, never wider | Owner, administrators | **Administration → Application access** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Approved tills and **Can use the till** | One approved device per till; a tick for each Staff person who sells; late sales are marked for review | Managers approve; owner and administrators switch the check on | Till: **Tills**; **Administration → Staff & Access Management** | ✔ | 13 | POS manual §10 |
+| Report a problem from the till | Printer, scanner, payment, price: a ticket to the shop's managers without losing the sale; waits on the till without internet | Everyone at the till; managers answer, or choose Zebron Support | Till: **⋮ → Report a problem**; **Administration → Support Tickets** | **S** | 13 | POS manual §17 |
 | Refunds and Adjust stock at the till | Refund goods of a receipt; correct stock with a reason | Managers | Till: **Journal**, **Products** | ✔ | 13 | POS manual §11, §13 |
 | Sales performance: sales over time, compared with before and last year | By store, till and cashier, with a file for Excel. No profit and no best products yet | Managers | Till: **Performance** | ✔ | 13 | POS manual §13.1 |
 | Product pictures, **Find an item**, names in French and English | Pictures at the till for cashiers who do not know the goods; each till shows the name in its language | Staff see; managers add | Till: **Find an item**, **Products**; **Assets and inventory → Stock** | ✔ | 13, 17 | POS manual §6, §11 |
-| Zebron EduCore: schools, classes, roles and pupils | A school with its years, subjects and coefficients; pupils one by one or from a spreadsheet; a teacher sees only their classes. Fees by class, payments with a printed receipt, who owes, the money of a day. Marks, averages, ranks, closing a term. Report cards by class, with fixed versions, in French or English | School owner, head, registrar, bursar, teacher (roles given in the school) | Dashboard card on staging; on zebron.org a preview that only Zebron's platform administrators see | **S** | 18 | [Manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md) |
+| Zebron EduCore: schools, classes, roles and pupils | A school with its years, subjects and coefficients; pupils one by one or from a spreadsheet; a teacher sees only their classes. Fees by class, payments with a printed receipt, who owes, the money of a day. Marks, averages, ranks, closing a term. Report cards by class, with fixed versions, in French or English. A home page each school arranges itself | School owner, head, registrar, bursar, teacher (roles given in the school) | Dashboard card on staging; on zebron.org a preview that only Zebron's platform administrators see | **S** | 18 | [Manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md) |
 
 > **Zebron POS:** its live website opened on 5 December 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)); no
@@ -146,7 +148,7 @@ For organizations:
 | Users, organizations, requests | Accounts, approvals, suspensions | Platform administrators | /admin/users, /admin/organizations | ✔ | 15 | UM-002 §6 |
 | Moderation | Reports on posts, groups, services, items | Platform administrators | RondConnect, Groups, Services, Market cards | ✔ | 15 | UM-002 §11 |
 | Control Center, country profiles | Status, switches, security, emergency numbers | Platform administrators | /admin/configuration | ✔ | 15 | UM-002 §4, §5 |
-| Pick a Number (weekly quiz) | Prepare quizzes, see who qualified, answer reports | Platform administrators | /admin/quiz | ✔ | 15 | UM-002 §11 |
+| Pick a Number (weekly quiz) | Prepare quizzes, see who qualified, answer reports. **S**: number of questions and choices, corrections, past quizzes | Platform administrators | /admin/quiz | ✔ | 15 | UM-002 §11 |
 | Prices | Packages and prices on the public page /pricing: draft, preview, publish | Platform administrators; the Zebron owner decides the prices | /admin/pricing | ✔ | 15 | UM-002 §4 |
 | Resources, jobs, content | Listings, jobs, blog, articles, home page look | Platform administrators | Admin dashboard | ✔ | 15 | UM-002 §8, §9, §12 |
 | Partnerships | Agreement templates and records | Platform administrators | /admin/business | ✔ | 15 | UM-002 §18 |
@@ -216,5 +218,11 @@ For organizations:
 | 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.41 | 2026-12-31 | Zebron owner | Approved 1.22 to 1.41 ("approve the updated manual and staff training") |
 | 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | My work and My team: released. Owner approval needed |
-| 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | My appointments and the reminder, on staging only. Owner approval needed |
+| 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | My appointments and the reminder, on staging only. Approved by the Zebron owner on 31 December 2026 |
 | 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | **Forgot your password?** is on the sign-in page: no longer in the list of what is not available. Owner approval needed |
+| 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school (not on staging yet). Owner approval needed |
+| 1.46 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of Market sellers and services, on staging only. Owner approval needed |
+| 1.47 | 2026-12-31 | Zebron platform team (written with Claude) | My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
+| 1.48 | 2026-12-31 | Zebron platform team (written with Claude) | Report a problem from the till, on staging only. Owner approval needed |
+| 1.49 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz, on staging only. Owner approval needed |
+| 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school is on staging. Owner approval needed |

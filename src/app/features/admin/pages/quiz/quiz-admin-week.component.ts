@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -6,12 +6,12 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { HotToastService } from '@ngxpert/hot-toast';
 
-import { QuizPhase, QuizWinner, Text2 } from '../../../quiz/quiz.model';
+import { QuizPhase, QuizWinner } from '../../../quiz/quiz.model';
 import { QuizService } from '../../../quiz/quiz.service';
 import { csvCell } from '../../../rewards/rewards.model';
-import { PERSON_STATE, PHASE_LABEL, postText } from './quiz-admin.model';
+import { EditedQuestion, PERSON_STATE, PHASE_LABEL, QuizLimits, postText } from './quiz-admin.model';
+import { QuizFormStart, QuizQuestionsFormComponent } from './quiz-questions-form.component';
 
-interface EditedQuestion { text: Text2; choices: Text2[]; answer: number; explanation: Text2; counts?: number[] | null }
 interface Page {
   weekId: string;
   phase: QuizPhase;
@@ -22,6 +22,12 @@ interface Page {
   settings: { prizesOn: boolean; winners: number; prizePoints: number };
   checkedBy: string;
   preparer: boolean;
+  /** Scheduled or open, nobody has sent answers, and this person knows the answers. */
+  editable: boolean;
+  pass: number;
+  total: number;
+  limits: QuizLimits;
+  usedAt: number[];
   preparers: { uid: string; name: string }[];
   revealed: { uid: string; name: string; at: number; reason: string }[];
   fingerprint: string;
@@ -39,7 +45,7 @@ type View = 'questions' | 'qualified' | 'picked' | 'winners';
 @Component({
   selector: 'app-quiz-admin-week',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, DecimalPipe, FormsModule, RouterLink, MatButtonModule, MatIconModule],
+  imports: [DatePipe, DecimalPipe, FormsModule, RouterLink, MatButtonModule, MatIconModule, QuizQuestionsFormComponent],
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
       <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
@@ -76,6 +82,12 @@ type View = 'questions' | 'qualified' | 'picked' | 'winners';
               @if (p.phase === 'soon' || p.phase === 'open') {
                 <button mat-flat-button type="button" (click)="copyPost()"><mat-icon>content_copy</mat-icon>Copy the RondConnect post</button>
               }
+              @if (p.editable && !editing()) {
+                <button mat-stroked-button type="button" (click)="edit()" [disabled]="busy()"><mat-icon>edit</mat-icon>Edit questions</button>
+              }
+              @if (p.phase === 'done' || p.phase === 'cancelled') {
+                <button mat-stroked-button type="button" (click)="useAgain()" [disabled]="busy()"><mat-icon>replay</mat-icon>Use again</button>
+              }
               @if (p.phase === 'soon' && p.preparer) {
                 <button mat-stroked-button type="button" (click)="act('backToDraft', {}, 'Back to a draft.')" [disabled]="busy()">Back to draft</button>
               }
@@ -86,6 +98,11 @@ type View = 'questions' | 'qualified' | 'picked' | 'winners';
                 <button mat-stroked-button type="button" (click)="cancel()" [disabled]="busy()">Cancel this quiz</button>
               }
             </div>
+            @if (p.editable) {
+              <p class="mt-3 rounded-lg bg-brand-soft p-3 text-sm text-brand-dark" data-testid="quiz-editable">Nobody has played yet: you can still change the questions. The opening and closing times stay.</p>
+            } @else if (p.phase === 'open' && p.steps.took && p.questions) {
+              <p class="mt-3 text-sm text-gray-600">{{ p.steps.took === 1 ? 'One person has' : (p.steps.took | number) + ' people have' }} sent answers, so the questions can no longer be changed. A wrong question can be withdrawn.</p>
+            }
             <p class="mt-3 text-xs text-gray-500">Prepared by {{ names(p.preparers) }}{{ p.checkedBy ? '. Questions checked by ' + p.checkedBy : '' }}.</p>
             @for (person of p.revealed; track person.uid) {
               <p class="text-xs text-amber-800">{{ person.name }} opened the answers early on {{ person.at | date: 'd MMM, HH:mm' }}: {{ person.reason }}</p>
@@ -113,53 +130,37 @@ type View = 'questions' | 'qualified' | 'picked' | 'winners';
                     <button mat-stroked-button type="button" (click)="reveal()" [disabled]="busy()">Show answers now</button>
                   </div>
                   <p class="mt-2 text-xs text-gray-500">Whoever has seen the answers cannot take part in this quiz.</p>
-                } @else if (p.phase === 'draft' && p.preparer) {
-                  <h2 class="text-lg font-semibold text-[#032D42]">Five questions, in English and in French</h2>
-                  <form (ngSubmit)="saveDraft()" class="mt-3 space-y-6">
-                    @for (question of form; track $index; let q = $index) {
-                      <fieldset class="min-w-0 space-y-2 rounded-lg border border-gray-200 p-3">
-                        <legend class="px-1 font-semibold text-[#032D42]">Question {{ q + 1 }}</legend>
-                        <div class="grid gap-2 sm:grid-cols-2">
-                          <textarea rows="2" [name]="'q' + q + 'en'" [(ngModel)]="question.text.en" maxlength="400" placeholder="Question in English" [attr.aria-label]="'Question ' + (q + 1) + ' in English'" class="w-full rounded-lg border border-gray-300 p-2 text-sm"></textarea>
-                          <textarea rows="2" [name]="'q' + q + 'fr'" [(ngModel)]="question.text.fr" maxlength="400" placeholder="Question in French" [attr.aria-label]="'Question ' + (q + 1) + ' in French'" class="w-full rounded-lg border border-gray-300 p-2 text-sm"></textarea>
+                } @else if (p.phase === 'draft' && p.preparer || editing()) {
+                  <h2 class="text-lg font-semibold text-[#032D42]">{{ editing() ? 'Correct the questions' : 'Questions, in English and in French' }}</h2>
+                  @if (start(); as from) {
+                    <app-quiz-questions-form [start]="from">
+                      @if (editing()) {
+                        <p class="text-sm text-gray-600">Write again who checked the questions. If someone sends answers before you save, the change is refused.</p>
+                        <div class="flex flex-wrap gap-2">
+                          <button mat-flat-button type="button" (click)="saveEdit()" [disabled]="busy()">Save the corrected quiz</button>
+                          <button mat-stroked-button type="button" (click)="editing.set(false)" [disabled]="busy()">Leave without saving</button>
                         </div>
-                        @for (choice of question.choices; track $index; let c = $index) {
-                          <div class="flex items-center gap-2">
-                            <input type="radio" [name]="'q' + q + 'answer'" [value]="c" [(ngModel)]="question.answer" [attr.aria-label]="'Choice ' + (c + 1) + ' is the right answer'" class="h-5 w-5 shrink-0" />
-                            <div class="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
-                              <input [name]="'q' + q + 'c' + c + 'en'" [(ngModel)]="choice.en" maxlength="160" [placeholder]="'Choice ' + (c + 1) + ' in English'" [attr.aria-label]="'Question ' + (q + 1) + ', choice ' + (c + 1) + ' in English'" class="h-10 w-full min-w-0 rounded-lg border border-gray-300 px-2 text-sm" />
-                              <input [name]="'q' + q + 'c' + c + 'fr'" [(ngModel)]="choice.fr" maxlength="160" [placeholder]="'Choice ' + (c + 1) + ' in French'" [attr.aria-label]="'Question ' + (q + 1) + ', choice ' + (c + 1) + ' in French'" class="h-10 w-full min-w-0 rounded-lg border border-gray-300 px-2 text-sm" />
-                            </div>
-                          </div>
-                        }
-                        <div class="grid gap-2 sm:grid-cols-2">
-                          <textarea rows="2" [name]="'q' + q + 'xen'" [(ngModel)]="question.explanation.en" maxlength="600" placeholder="Explanation in English" [attr.aria-label]="'Explanation ' + (q + 1) + ' in English'" class="w-full rounded-lg border border-gray-300 p-2 text-sm"></textarea>
-                          <textarea rows="2" [name]="'q' + q + 'xfr'" [(ngModel)]="question.explanation.fr" maxlength="600" placeholder="Explanation in French" [attr.aria-label]="'Explanation ' + (q + 1) + ' in French'" class="w-full rounded-lg border border-gray-300 p-2 text-sm"></textarea>
+                      } @else {
+                        <div class="flex flex-wrap gap-2">
+                          <button mat-stroked-button type="button" (click)="saveDraft()" [disabled]="busy()">Save draft</button>
+                          <button mat-stroked-button type="button" (click)="deleteDraft()" [disabled]="busy()">Delete draft</button>
                         </div>
-                      </fieldset>
-                    }
-                    <p class="text-sm text-gray-600">Mark the right answer with the round button. Each player sees the questions and choices in a different order.</p>
-                    <label class="block text-sm font-semibold text-[#032D42]">Checked by (the teacher who checked the questions)
-                      <input name="checkedBy" [(ngModel)]="checkedBy" maxlength="120" class="mt-1 h-10 w-full max-w-md rounded-lg border border-gray-300 px-3 font-normal" />
-                    </label>
-                    <div class="flex flex-wrap gap-2">
-                      <button mat-stroked-button type="submit" [disabled]="busy()">Save draft</button>
-                      <button mat-stroked-button type="button" (click)="deleteDraft()" [disabled]="busy()">Delete draft</button>
-                    </div>
-                    <div class="border-t border-gray-200 pt-4">
-                      <label class="block text-sm font-semibold text-[#032D42]">Opens (your computer’s time)
-                        <input type="datetime-local" name="opensAt" [(ngModel)]="opensAt" class="mt-1 block h-10 rounded-lg border border-gray-300 px-3 font-normal" />
-                      </label>
-                      <button mat-flat-button type="button" class="!mt-3" (click)="schedule()" [disabled]="busy()">Save and schedule</button>
-                    </div>
-                    @if (problems().length) {
-                      <ul class="list-disc rounded-lg bg-amber-50 py-3 pl-8 pr-3 text-sm text-amber-950" data-testid="quiz-problems">
-                        @for (problem of problems(); track problem) {
-                          <li>{{ problem }}</li>
-                        }
-                      </ul>
-                    }
-                  </form>
+                        <div class="border-t border-gray-200 pt-4">
+                          <label class="block text-sm font-semibold text-[#032D42]">Opens (your computer’s time)
+                            <input type="datetime-local" name="opensAt" [(ngModel)]="opensAt" class="mt-1 block h-10 rounded-lg border border-gray-300 px-3 font-normal" />
+                          </label>
+                          <button mat-flat-button type="button" class="!mt-3" (click)="schedule()" [disabled]="busy()">Save and schedule</button>
+                        </div>
+                      }
+                      @if (problems().length) {
+                        <ul class="list-disc rounded-lg bg-amber-50 py-3 pl-8 pr-3 text-sm text-amber-950" data-testid="quiz-problems">
+                          @for (problem of problems(); track problem) {
+                            <li>{{ problem }}</li>
+                          }
+                        </ul>
+                      }
+                    </app-quiz-questions-form>
+                  }
                 } @else {
                   <h2 class="text-lg font-semibold text-[#032D42]">Questions and answers</h2>
                   <ol class="mt-3 space-y-5 text-sm">
@@ -221,7 +222,7 @@ type View = 'questions' | 'qualified' | 'picked' | 'winners';
             @default {
               <section class="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h2 class="text-lg font-semibold text-[#032D42]">{{ view() === 'picked' ? 'Picked a number' : 'Five right answers' }}</h2>
+                  <h2 class="text-lg font-semibold text-[#032D42]">{{ view() === 'picked' ? 'Picked a number' : 'Earned the badge' }}</h2>
                   <button mat-stroked-button type="button" (click)="exportCsv()" [disabled]="busy() || !people().length"><mat-icon>download</mat-icon>Export CSV</button>
                 </div>
                 <ul class="mt-3 divide-y divide-gray-100 text-sm" data-testid="quiz-people">
@@ -262,19 +263,30 @@ export class QuizAdminWeekComponent {
   protected readonly people = signal<Person[]>([]);
   protected readonly nextPage = signal('');
   protected readonly problems = signal<string[]>([]);
-  protected form: EditedQuestion[] = [];
-  protected checkedBy = '';
+  /** What the question form starts with, and whether a scheduled or open quiz is being corrected. */
+  protected readonly start = signal<QuizFormStart | null>(null);
+  protected readonly editing = signal(false);
+  private readonly questionsForm = viewChild(QuizQuestionsFormComponent);
   protected opensAt = '';
 
   constructor() {
-    queueMicrotask(() => void this.load());
+    // "Use again" opens another quiz on this same page.
+    effect(() => {
+      this.weekId();
+      untracked(() => {
+        this.page.set(null);
+        this.view.set('questions');
+        this.problems.set([]);
+        void this.load();
+      });
+    });
   }
 
   private async load(): Promise<void> {
     try {
       const page = await this.quiz.admin<Page>('quiz', { weekId: this.weekId() });
-      this.form = structuredClone(page.questions ?? []);
-      this.checkedBy = page.checkedBy;
+      this.editing.set(false);
+      this.start.set(this.startOf(page, page.checkedBy));
       this.page.set(page);
     } catch (error) {
       this.failure.set(this.quiz.message(error));
@@ -282,7 +294,7 @@ export class QuizAdminWeekComponent {
   }
 
   protected steps(page: Page): { label: string; value: number | null }[] {
-    const all = [{ label: 'Took part', value: page.steps.took as number | null }, { label: 'Five right', value: page.steps.perfect }];
+    const all = [{ label: 'Took part', value: page.steps.took as number | null }, { label: 'Earned the badge', value: page.steps.perfect }];
     return page.settings.prizesOn ? [...all, { label: 'May pick', value: page.steps.mayPick }, { label: 'Picked', value: page.steps.picked }, { label: 'Won', value: page.steps.won }] : all;
   }
 
@@ -315,15 +327,54 @@ export class QuizAdminWeekComponent {
     });
   }
 
-  private draft(): Record<string, unknown> {
-    return { questions: this.form.map(({ text, choices, answer, explanation }) => ({ text, choices, answer, explanation })), checkedBy: this.checkedBy };
+  private startOf(page: Page, checkedBy: string): QuizFormStart {
+    return { questions: page.questions ?? [], pass: page.pass, checkedBy, usedAt: page.usedAt, limits: page.limits };
+  }
+
+  /** Sends the draft as it is typed now. */
+  private async sendDraft(): Promise<string[]> {
+    const result = await this.quiz.admin<{ problems: string[]; usedAt: number[] }>('saveDraft', { weekId: this.weekId(), ...this.questionsForm()?.value() });
+    this.questionsForm()?.markUsed(result.usedAt);
+    this.problems.set(result.problems);
+    return result.problems;
   }
 
   protected async saveDraft(): Promise<void> {
     await this.work(async () => {
-      const result = await this.quiz.admin<{ problems: string[] }>('saveDraft', { weekId: this.weekId(), ...this.draft() });
-      this.problems.set(result.problems);
-      this.toast.success(result.problems.length ? 'Draft saved. Some parts are still missing.' : 'Draft saved. It is complete.');
+      const problems = await this.sendDraft();
+      this.toast.success(problems.length ? 'Draft saved. Some parts are still missing.' : 'Draft saved. It is complete.');
+    });
+  }
+
+  /** The teacher's name is asked again: the questions are no longer the ones they checked. */
+  protected edit(): void {
+    const page = this.page();
+    if (!page) return;
+    this.problems.set([]);
+    this.start.set(this.startOf(page, ''));
+    this.view.set('questions');
+    this.editing.set(true);
+  }
+
+  protected async saveEdit(): Promise<void> {
+    await this.work(async () => {
+      try {
+        await this.quiz.admin('editQuiz', { weekId: this.weekId(), ...this.questionsForm()?.value() });
+      } catch (error) {
+        this.problems.set(this.quiz.problems(error));
+        throw error;
+      }
+      this.problems.set([]);
+      this.toast.success('The quiz is corrected.');
+      await this.load();
+    });
+  }
+
+  protected async useAgain(): Promise<void> {
+    await this.work(async () => {
+      const { weekId } = await this.quiz.admin<{ weekId: string }>('createQuiz', { from: this.weekId() });
+      await this.router.navigate(['/admin/quiz', weekId]);
+      this.toast.success('A new draft with the same questions.');
     });
   }
 
@@ -331,8 +382,14 @@ export class QuizAdminWeekComponent {
     const opensAt = Date.parse(this.opensAt);
     if (!Number.isFinite(opensAt)) return void this.toast.error('Choose when the quiz opens.');
     await this.work(async () => {
-      this.problems.set((await this.quiz.admin<{ problems: string[] }>('saveDraft', { weekId: this.weekId(), ...this.draft() })).problems);
-      await this.quiz.admin('schedule', { weekId: this.weekId(), opensAt });
+      await this.sendDraft();
+      try {
+        await this.quiz.admin('schedule', { weekId: this.weekId(), opensAt });
+      } catch (error) {
+        const problems = this.quiz.problems(error);
+        if (problems.length) this.problems.set(problems);
+        throw error;
+      }
       this.problems.set([]);
       this.toast.success('The quiz is scheduled.');
       await this.load();
@@ -385,7 +442,7 @@ export class QuizAdminWeekComponent {
   protected async copyPost(): Promise<void> {
     const page = this.page();
     if (!page) return;
-    const text = postText({ opensAt: page.opensAt, closesAt: page.closesAt, prizes: page.settings.prizesOn, winners: page.settings.winners, points: page.settings.prizePoints }, `${location.origin}/community/quiz`);
+    const text = postText({ opensAt: page.opensAt, closesAt: page.closesAt, prizes: page.settings.prizesOn, winners: page.settings.winners, points: page.settings.prizePoints, total: page.total, pass: page.pass }, `${location.origin}/community/quiz`);
     try {
       await navigator.clipboard.writeText(text);
       this.toast.success('Copied. Paste it as a post in RondConnect.');

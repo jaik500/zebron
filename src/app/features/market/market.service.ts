@@ -79,6 +79,12 @@ function ageInYears(birth: Date, now: Date): number {
   return age;
 }
 
+/** Someone who wrote to the seller about an item. */
+export interface MarketBuyer {
+  id: string;
+  name: string;
+}
+
 /**
  * Market data (network plan 6a). The list comes from the server copy
  * /api/market (one download, filtered in the browser); an item page reads
@@ -200,6 +206,15 @@ export class MarketService {
   async setStatus(id: string, status: 'active' | 'paused' | 'sold'): Promise<void> {
     await this.call({ action: 'status', id, status });
     this.refresh();
+  }
+
+  /** Who wrote to the seller about a sold item; empty once the buyer is named. */
+  async buyers(id: string): Promise<MarketBuyer[]> {
+    return (await this.call<{ buyers: MarketBuyer[] }>({ action: 'buyers', id })).data.buyers;
+  }
+
+  async nameBuyer(id: string, buyerId: string): Promise<void> {
+    await this.call({ action: 'buyer', id, buyerId });
   }
 
   async renew(id: string): Promise<number> {

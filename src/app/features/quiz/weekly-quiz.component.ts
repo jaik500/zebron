@@ -17,7 +17,7 @@ import { QuizService } from './quiz.service';
 import { QuizWinnersComponent } from './quiz-winners.component';
 
 /**
- * /community/quiz: the Quiz of the Week. Five questions sent once; after
+ * /community/quiz: the Quiz of the Week. Questions answered once; after
  * closing the right answers; when there are prizes, picking a hidden number
  * and the winners by nickname. ?quiz=<id> shows an earlier one.
  */
@@ -58,13 +58,13 @@ import { QuizWinnersComponent } from './quiz-winners.component';
                     <h2 class="mt-1 text-xl font-bold text-navy" data-testid="quiz-received">{{ 'Received. Thank you!' | t }}</h2>
                     <p class="mt-2 text-sm text-slate-600">{{ 'The answers come out on {date}. Nobody sees a score or a total before then.' | t: { date: (q.closesAt | date: 'EEEE d MMMM, HH:mm') } }}</p>
                   } @else {
-                    <h2 class="mt-1 text-xl font-bold text-navy">{{ '5 questions, one try' | t }}</h2>
+                    <h2 class="mt-1 text-xl font-bold text-navy">{{ '{n} questions, one try' | t: { n: q.total } }}</h2>
                     <p class="mt-1 text-sm font-semibold text-brand" role="timer">{{ left().text | t: left().params }}</p>
                     <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-600">
                       <li>{{ 'Your answers are sent only when you press Send my answers. After that they cannot be changed.' | t }}</li>
-                      <li>{{ 'Five right answers earn a badge. Weeks in a row make a streak.' | t }}</li>
+                      <li>{{ (q.pass === q.total ? 'All {n} answers right earn a badge. Weeks in a row make a streak.' : '{pass} right answers out of {n} earn a badge. Weeks in a row make a streak.') | t: { pass: q.pass, n: q.total } }}</li>
                       @if (q.prizes; as p) {
-                        <li>{{ 'With five right answers you may also pick a hidden number: {n} numbers win {points} points each (1 point = 1 FCFA).' | t: { n: p.numbers, points: (p.points | number) } }}</li>
+                        <li>{{ 'With every answer right you may also pick a hidden number: {n} numbers win {points} points each (1 point = 1 FCFA).' | t: { n: p.numbers, points: (p.points | number) } }}</li>
                         <li>{{ 'To win a prize you must be 15 or older, live in Cameroon and have your own MTN or Orange number. Everyone can play and earn badges. Zebron staff cannot win.' | t }}</li>
                       }
                     </ul>
@@ -121,16 +121,16 @@ import { QuizWinnersComponent } from './quiz-winners.component';
                       <h2 class="mt-1 text-xl font-bold text-navy">{{ 'The answers' | t }}</h2>
                       <p class="mt-1 text-sm text-slate-600">{{ 'You did not take part in this quiz.' | t }}</p>
                     } @else {
-                      <h2 class="mt-1 text-2xl font-bold text-navy" data-testid="quiz-score">{{ (q.score === 5 ? '5 out of 5! You earned your badge.' : 'You had {n} out of 5') | t: { n: q.score } }}</h2>
+                      <h2 class="mt-1 text-2xl font-bold text-navy" data-testid="quiz-score">{{ (q.score >= q.pass ? '{n} out of {total}! You earned your badge.' : 'You had {n} out of {total}') | t: { n: q.score, total: q.total } }}</h2>
                     }
-                    <p class="mt-1 text-sm text-slate-600">{{ '{took} people took part, {perfect} had five right answers.' | t: { took: (q.took | number), perfect: (q.perfect | number) } }}</p>
+                    <p class="mt-1 text-sm text-slate-600">{{ '{took} people took part, {perfect} earned the badge.' | t: { took: (q.took | number), perfect: (q.perfect | number) } }}</p>
                   }
                 }
               }
             </section>
 
             <!-- The pick -->
-            @if (q.prizes && q.review && q.score === 5 && (q.phase === 'checking' || q.phase === 'picking')) {
+            @if (q.prizes && q.review && (q.score ?? 0) >= q.pass && (q.phase === 'checking' || q.phase === 'picking')) {
               <section class="min-w-0 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6" data-testid="quiz-pick">
                 @if (q.noPick) {
                   <p class="text-sm text-slate-700">{{ noPickText[q.noPick] | t }}</p>
@@ -237,7 +237,7 @@ import { QuizWinnersComponent } from './quiz-winners.component';
             <section class="min-w-0 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6 text-center" data-testid="quiz-none">
               <mat-icon aria-hidden="true" class="!h-10 !w-10 !text-[40px] text-brand">quiz</mat-icon>
               <h2 class="mt-2 text-lg font-semibold text-navy">{{ 'No quiz at the moment' | t }}</h2>
-              <p class="mt-1 text-sm text-slate-600">{{ 'A new quiz is announced in RondConnect: five questions, one try, and a badge for five right answers.' | t }}</p>
+              <p class="mt-1 text-sm text-slate-600">{{ 'A new quiz is announced in RondConnect: a few questions, one try, and a badge.' | t }}</p>
             </section>
           }
 
@@ -250,7 +250,7 @@ import { QuizWinnersComponent } from './quiz-winners.component';
                 <h2 class="text-lg font-semibold text-navy">{{ 'Earlier weeks' | t }}</h2>
                 @for (week of weeks; track week.weekId) {
                   <details class="border-t border-brand-line-soft py-2 first-of-type:mt-2">
-                    <summary class="cursor-pointer text-sm font-semibold text-navy">{{ week.closesAt | date: 'd MMMM y' }} · {{ '{n} with five right answers' | t: { n: (week.perfect | number) } }}</summary>
+                    <summary class="cursor-pointer text-sm font-semibold text-navy">{{ week.closesAt | date: 'd MMMM y' }} · {{ '{n} earned the badge' | t: { n: (week.perfect | number) } }}</summary>
                     @if (week.winningNumbers.length) {
                       <div class="mt-2"><app-quiz-winners [winners]="week.winners" [winningNumbers]="week.winningNumbers" [points]="week.points" (report)="reportName(week.weekId, $event)" /></div>
                     }
@@ -291,7 +291,7 @@ export class WeeklyQuizComponent {
   protected readonly next = signal<QuizState['next']>(null);
   protected readonly me = signal<QuizMe | null>(null);
   protected readonly history = signal<PastQuiz[] | null>(null);
-  protected readonly answers = signal<number[]>([-1, -1, -1, -1, -1]);
+  protected readonly answers = signal<number[]>([]);
   protected readonly chosen = signal(0);
   protected ageOk: boolean | null = null;
   protected inCameroon: boolean | null = null;
@@ -333,7 +333,7 @@ export class WeeklyQuizComponent {
     this.loading.set(false);
   }
 
-  private async refresh(): Promise<void> {
+  private async refresh(fresh = false): Promise<void> {
     try {
       const past = this.pastId();
       if (past) {
@@ -341,7 +341,11 @@ export class WeeklyQuizComponent {
         this.next.set(null);
         return;
       }
-      const state = await this.service.state();
+      const state = await this.service.state(fresh);
+      const shown = this.quiz();
+      if (state.quiz?.questions && (shown?.weekId !== state.quiz.weekId || shown.version !== state.quiz.version || !this.answers().length)) {
+        this.answers.set(state.quiz.questions.map(() => -1));
+      }
       this.clockDifference.set(state.now - Date.now());
       this.tick.set(Date.now());
       this.quiz.set(state.quiz);
@@ -355,12 +359,18 @@ export class WeeklyQuizComponent {
   protected async send(): Promise<void> {
     const quiz = this.quiz();
     if (!quiz || this.busy()) return;
-    if (this.answers().includes(-1)) return this.error.set(this.i18n.t('Answer the five questions first.'));
+    if (this.answers().includes(-1)) return this.error.set(this.i18n.t('Answer all the questions first.'));
     if ((quiz.ask?.age && this.ageOk === null) || (quiz.ask?.country && this.inCameroon === null)) {
       return this.error.set(this.i18n.t('Say whether you are 15 or older, and whether you live in Cameroon.'));
     }
     await this.act(async () => {
-      await this.service.member('submit', { weekId: quiz.weekId, answers: this.answers(), ageOk: this.ageOk ?? undefined, inCameroon: this.inCameroon ?? undefined, language: this.i18n.language() });
+      try {
+        await this.service.member('submit', { weekId: quiz.weekId, version: quiz.version, answers: this.answers(), ageOk: this.ageOk ?? undefined, inCameroon: this.inCameroon ?? undefined, language: this.i18n.language() });
+      } catch (error) {
+        // Corrected by Zebron a moment ago: show the new questions.
+        if (this.service.code(error) === '053') await this.refresh(true);
+        throw error;
+      }
       await this.refresh();
       // The page is much shorter now: show "Received" and not its end.
       window.scrollTo({ top: 0 });

@@ -16,6 +16,7 @@ import {
 import { httpsCallable } from 'firebase/functions';
 
 import { firebaseFunctions, firestore } from '../../core/services/firebase-config';
+import { toRating } from '../../shared/reviews/review.model';
 import { ServiceListing, ServiceStatus } from './service-listing.model';
 
 /** How many listings /services loads (3b adds search and paging). */
@@ -70,6 +71,7 @@ function fromSnapshot(snapshot: DocumentSnapshot<DocumentData> | QueryDocumentSn
     portfolio: list(data['portfolio']),
     status: (data['status'] ?? 'paused') as ServiceStatus,
     reportCount: Number(data['reportCount'] ?? 0),
+    rating: toRating(data['rating']),
     createdAt: toDate(data['createdAt']),
     updatedAt: toDate(data['updatedAt']),
   };

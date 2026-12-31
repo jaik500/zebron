@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.107
+version: 1.110
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-31
 created: 2026-12-05
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-31
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -253,7 +253,7 @@ ouvert. Les règles indiquent depuis quand elles sont en vigueur.
   avec l’e-mail de votre connexion), vous voyez votre poste, vos dates, votre
   responsable, votre **contrat** (**Voir**, **Télécharger**) et votre **liste
   d’intégration**. Cochez les étapes marquées **À faire par vous** ; votre
-  employeur coche les autres. Le reste est en lecture seule ; ni rémunération,
+  employeur ou Zebron coche les autres. Le reste est en lecture seule ; ni rémunération,
   ni autres documents, ni e-mails.
 - **Mes équipements** (quand votre organisation utilise Zebron Équipements et
   inventaire) : ouvrez **Équipements et inventaire** dans l’organisation pour
@@ -335,7 +335,11 @@ Messages avec le vendeur et un premier message sur le service prêt à envoyer.
   distance, ne sont contactés que via Messages de Zebron, et leur service
   indique que le vendeur a moins de 18 ans (pas son âge). Ne partagez jamais
   votre numéro de téléphone ni votre adresse.
-- Pas encore : recherche et filtres, demandes de service, forfaits, avis et
+- **Avis :** un service affiche ses étoiles, à partir de 3 avis, et **Avis sur
+  ce service** en bas de sa page. Après avoir écrit avec **Contacter** et reçu
+  une réponse du prestataire, choisissez **Donner votre avis**. Plus de détails
+  sous **Avis sur les vendeurs**, dans Marché, ci-dessous.
+- Pas encore : recherche et filtres, demandes de service, forfaits et
   paiement via Zebron.
 
 ### Marché
@@ -391,6 +395,27 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
   demande jamais de paiement. **Signaler cet article** demande quel est le
   problème ; un article est masqué après 3 signalements, ou aussitôt quand
   la sécurité d’un jeune est en jeu.
+- **Avis sur les vendeurs :** les articles et les boutiques affichent les
+  étoiles du vendeur (**Nouveau vendeur** en dessous de 3 avis) ; touchez-les
+  pour lire **Avis sur ce vendeur**. Vous pouvez **Donner votre avis** quand le
+  vendeur vous a indiqué comme acheteur (**Achat confirmé**) ou vous a répondu
+  au sujet d’un article (**A contacté le vendeur**) : 1 à 5 étoiles, jusqu’à
+  trois mots et, si vous voulez, un texte de 20 à 800 caractères avec votre
+  prénom et la première lettre de votre nom. Vous pouvez ensuite modifier ou
+  supprimer votre avis. Zebron ne prend pas le paiement : un avis ne prouve
+  donc jamais qu’une vente a eu lieu.
+
+![Les avis sur un vendeur : étoiles, Achat confirmé avec l’article, et la réponse du vendeur](/images/guide/reviews/seller-reviews.fr.png)
+
+- **Si l’on donne un avis sur vous :** vous recevez une notification ; ouvrez
+  votre propre boutique ou service et touchez **Répondre** (public, 500
+  caractères au maximum). Vous ne pouvez pas retirer un avis : **signalez**
+  celui qui insulte, montre des détails privés ou vient d’une personne qui n’a
+  pas eu affaire à vous. Une mauvaise note n’est pas un motif.
+- **Qui l’a acheté ?** s’ouvre quand vous marquez l’article comme vendu et
+  liste les personnes qui vous ont écrit à son sujet. Choisissez l’acheteur et
+  enregistrez, ou **Quelqu’un d’autre**. C’est possible une seule fois, aussi
+  plus tard depuis **Mes articles**. Seul l’acheteur est prévenu.
 - **Boutons en haut :** **Enregistré**, **Mes articles** et **Vendre** sont
   sur la barre verte en haut du Marché. Sur téléphone, la barre affiche le
   cœur (**Enregistré**), **Vendre** et un menu **⋮** avec **Mes articles**.
@@ -773,7 +798,7 @@ ouvertes pour le moment.**
 
 ### Quiz de la semaine
 
-Un quiz scolaire gratuit dans RondConnect : cinq questions, un seul essai.
+Un quiz scolaire gratuit dans RondConnect : quelques questions, un seul essai.
 Appuyez sur **Quiz** sur l’accueil de RondConnect, dans la carte **Partagez
 quelque chose avec la communauté…**, après **Sondage** ; le bouton est toujours
 là. La publication qui annonce un quiz a aussi un lien, et l’adresse est
@@ -782,21 +807,25 @@ a pas de quiz chaque semaine ; la page indique quand le prochain ouvre.
 
 ![La carte de l’accueil de RondConnect avec Photo, Ressource, Sondage et Quiz](/images/guide/quiz/home-button.fr.png)
 
-- **Jouer** : choisissez une réponse à chaque question, puis appuyez sur
-  **Envoyer mes réponses**. Ensuite, rien ne peut être modifié. La page montre
-  le temps qui reste.
+- **Jouer** : la page indique le nombre de questions (de 3 à 20), le nombre de
+  bonnes réponses qui donnent le badge et le temps qui reste. Choisissez une
+  réponse à chaque question, puis appuyez sur **Envoyer mes réponses**.
+  Ensuite, rien ne peut être modifié.
+- **« Ce quiz vient d’être corrigé »** : Zebron a corrigé une erreur pendant
+  que la page était ouverte. Relisez les questions et répondez ; rien n’a été
+  envoyé.
 
 ![Une question du quiz avec quatre choix ; le choix fait est en vert](/images/guide/quiz/play.fr.png)
 
 - **Résultats** : environ 10 minutes après la fermeture, vous voyez votre
-  score, les bonnes réponses expliquées et le nombre de personnes qui ont eu
-  cinq bonnes réponses. Personne ne voit rien avant.
-- **Badges** : cinq bonnes réponses donnent un badge ; des semaines à la suite
-  forment une série. Les deux sont dans **Mes points** (`/rewards/me`).
+  score, les bonnes réponses expliquées et le nombre de badges gagnés.
+  Personne ne voit rien avant.
+- **Badges** : la page indique combien de bonnes réponses donnent un badge,
+  souvent toutes ; des semaines à la suite forment une série. Les deux sont dans **Mes points** (`/rewards/me`).
 - **Une question fausse** : **Signaler cette question**. Si elle est retirée,
   elle compte comme juste pour tout le monde.
 - **Les prix ne sont pas encore activés.** Quand ils le seront, la page le dira
-  avant que vous répondiez : les personnes qui ont cinq bonnes réponses, 15 ans
+  avant que vous répondiez : les personnes qui ont tout juste, 15 ans
   ou plus et qui vivent au Cameroun choisissent un numéro caché, et certains
   numéros gagnent des points (1 point = 1 FCFA). Vous donnez une seule fois
   votre pseudo, votre date de naissance et votre numéro MTN ou Orange, avant de
@@ -1061,5 +1090,8 @@ sinon ouvrez une demande sur `/support`.
 | 1.103 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : les liens des sources dans l’assistant d’aide sont sur zebron.org (ZEB-PLT-RN-155), avec une image. Approbation du propriétaire nécessaire |
 | 1.104 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.105 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : créer un compte, se connecter et le mot de passe oublié, avec une image ; corrigé : il n’y a pas de connexion avec Google. Approbation du propriétaire nécessaire |
-| 1.106 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Vos rendez-vous et le petit rappel ; §12 (staging seulement). Approbation du propriétaire nécessaire |
+| 1.106 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Vos rendez-vous et le petit rappel ; §12 (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.107 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : **Mot de passe oublié ?** sur la page de connexion, avec une image. Approbation du propriétaire nécessaire |
+| 1.108 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : avis sur les vendeurs du Marché et sur les services, Qui l’a acheté ? Sur staging. Approbation du propriétaire nécessaire |
+| 1.109 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche aussi des étapes d’intégration (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.110 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : le Quiz de la semaine a de 3 à 20 questions, indique combien de bonnes réponses donnent le badge et peut être corrigé avant que quelqu’un ait joué (staging). Approbation du propriétaire nécessaire |

@@ -3,13 +3,13 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.17
+version: 1.18
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-31
 created: 2026-12-05
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-31
 next_review: 2027-06-05
 classification: Public
 language: fr
@@ -166,6 +166,7 @@ Les ventes déjà faites sont quand même envoyées.
 Cliquez sur **⋮** tout à droite de la barre du haut. Les caissiers voient
 **Caisse**, **Trouver un article** et **Paramètres**. Les gérants voient aussi **Produits**,
 **Journal**, **Performance**, **Mobile money**, **Clôturer la journée** et **Caisses**.
+Tout le monde voit **Signaler un problème** (§17).
 
 ![La barre du haut et le menu d’un gérant](/images/guide/pos/menu.fr.png)
 
@@ -641,6 +642,37 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 
 ## 17. Obtenir de l'aide
 
+### Signaler un problème depuis la caisse
+
+*En test ; pas encore sur zebron.org.*
+
+La vente en cours reste telle quelle.
+
+1. Cliquez sur **⋮ → Signaler un problème** (aussi sur la page **Ventes non
+   envoyées**).
+2. Choisissez ce qui ne va pas : **Imprimante**, **Lecteur**, **Paiement**,
+   **Produit ou prix**, **La caisse** ou **Autre chose**.
+3. **Pouvez-vous encore vendre ?** Choisissez **Oui** ou **Non**.
+4. Ajoutez une phrase si c'est utile. Jamais le nom ou le numéro d'un client, ni
+   des détails de paiement.
+5. Lisez **Ce qui sera envoyé** et cliquez sur **Envoyer**. La caisse affiche le
+   numéro du ticket.
+
+![Le formulaire : deux choix, et tout ce qui sera envoyé](/images/guide/pos/report-form.fr.png)
+
+Les gérants de votre organisation le reçoivent par courriel et dans
+**Administration → Demandes d’assistance**. Si vous ne pouvez plus vendre,
+**appelez aussi votre gérant**. Un gérant peut aussi l'envoyer à **Zebron
+Support**.
+
+Sans internet, le signalement attend sur la caisse et part tout seul, après les
+ventes. **Ventes non envoyées** le montre sous **Signalements non envoyés** ; un
+collègue peut cliquer sur **Envoyer maintenant**.
+
+![Un signalement qui attend sur la caisse](/images/guide/pos/report-waiting.fr.png)
+
+### Autres moyens
+
 1. Demandez à votre gérant.
 2. Lisez les articles d'aide dans Zebron (**Centre de connaissances** :
    « Zebron POS », « Zebron POS : clôturer la journée »).
@@ -682,3 +714,4 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 | 1.16 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : les ventes en attente sont renvoyées automatiquement ; §10 : images du déplacement d’une caisse, d’une caisse remplacée et des ventes tardives (en test). Approbation du propriétaire nécessaire |
 | 1.17 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.17 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.15 à 1.17 (« approve the updated manual and staff training ») |
+| 1.18 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 et §17 : **Signaler un problème** depuis la caisse (en test). Approbation du propriétaire nécessaire |

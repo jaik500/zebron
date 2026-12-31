@@ -26,6 +26,8 @@ import {
   newId,
   slugFrom,
 } from './appointment-setup.service';
+import { StaffNameFieldComponent } from './staff-name-field.component';
+import { type StaffPerson } from './staff-people';
 import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
 
 /**
@@ -49,6 +51,7 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
     MatSlideToggleModule,
     MatTabsModule,
     RouterLink,
+    StaffNameFieldComponent,
     TranslatePipe,
     WeeklyHoursEditorComponent,
   ],
@@ -270,11 +273,9 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                     </div>
                     @if (open() === member.id) {
                       <div class="grid grid-cols-2 gap-x-2 gap-y-4 border-t border-gray-100 p-3 sm:gap-x-4 sm:gap-y-5">
-                        <mat-form-field appearance="outline">
-                          <mat-label>{{ 'Name' | t }}</mat-label>
-                          <input matInput required maxlength="80" [(ngModel)]="member.name" />
-                        </mat-form-field>
-                        <mat-form-field appearance="outline">
+                        <zb-staff-name-field class="col-span-2 sm:col-span-1" [name]="member.name" [people]="people()" [state]="peopleState()" [otherEmails]="otherEmails(member)"
+                          (nameChange)="member.name = $event" (chosen)="choosePerson(member, $event)" (needed)="loadPeople()" />
+                        <mat-form-field appearance="outline" class="col-span-2 sm:col-span-1">
                           <mat-label>{{ 'Title (optional)' | t }}</mat-label>
                           <input matInput maxlength="80" [(ngModel)]="member.title" [placeholder]="'Senior stylist' | t" />
                         </mat-form-field>
@@ -287,6 +288,12 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                           <input matInput type="email" maxlength="200" [(ngModel)]="member.email" />
                           <mat-hint>{{ 'Lets staff members see their own bookings. Never shown to customers.' | t }}</mat-hint>
                         </mat-form-field>
+                        @if (!member.email.trim()) {
+                          <p class="col-span-2 flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="staff-not-linked">
+                            <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px]" aria-hidden="true">info</mat-icon>
+                            <span>{{ 'Not linked to a Zebron account: this person cannot see their appointments and gets no reminder. Choose them in the Name list, or enter their sign-in email.' | t }}</span>
+                          </p>
+                        }
                         <mat-slide-toggle class="col-span-2" [(ngModel)]="member.active" (change)="touch()">{{ 'Taking bookings' | t }}</mat-slide-toggle>
                         <div class="col-span-2">
                           <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -438,6 +445,9 @@ export class AppointmentsSetupComponent {
   protected readonly savedMessage = signal('');
   protected readonly open = signal('');
   protected readonly copied = signal(false);
+  /** The organization's staff, for the Name list: read once, when it is first opened. */
+  protected readonly people = signal<readonly StaffPerson[]>([]);
+  protected readonly peopleState = signal<'idle' | 'loading' | 'ready' | 'error'>('idle');
   /** The booking address follows the business name until it's edited by hand. */
   private slugTouched = false;
   protected closureToAdd = '';
@@ -558,6 +568,27 @@ export class AppointmentsSetupComponent {
     // With one service and the first person, they offer it.
     this.open.set(member.id);
     this.touch();
+  }
+
+  protected async loadPeople(): Promise<void> {
+    if (this.peopleState() === 'loading' || this.peopleState() === 'ready') return;
+    this.peopleState.set('loading');
+    try {
+      this.people.set(await this.setup.people(this.organizationId));
+      this.peopleState.set('ready');
+    } catch {
+      this.peopleState.set('error');
+    }
+  }
+
+  protected choosePerson(member: AppointmentStaff, person: StaffPerson): void {
+    member.name = person.name;
+    member.email = person.email;
+    this.touch();
+  }
+
+  protected otherEmails(member: AppointmentStaff): string[] {
+    return this.staff().filter((item) => item !== member && item.email.trim()).map((item) => item.email);
   }
 
   protected removeStaff(member: AppointmentStaff): void {

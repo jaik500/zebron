@@ -234,32 +234,6 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                     }
                   </div>
                 </section>
-
-                @if (canEscalate()) {
-                  <section class="rounded-xl border border-teal-200 bg-white p-4 shadow-sm">
-                    <p class="text-sm font-semibold text-gray-900">{{ 'Need Zebron’s help?' | t }}</p>
-                    <p class="mt-1 text-xs text-gray-600">{{ 'Send this request to Zebron Support if it’s a problem with Zebron itself. They answer it from then on; you keep following it.' | t }}</p>
-                    @if (escalating()) {
-                      <mat-form-field appearance="outline" class="zb-field zb-field--dense mt-3">
-                        <mat-label>{{ 'Note to Zebron (optional)' | t }}</mat-label>
-                        <textarea matInput rows="3" maxlength="10000" [(ngModel)]="escalationNote" name="escalationNote"></textarea>
-                        <mat-hint>{{ 'The requester doesn’t see this note.' | t }}</mat-hint>
-                      </mat-form-field>
-                      <div class="mt-3 flex flex-wrap gap-2">
-                        <button mat-flat-button type="button" class="!bg-brand !text-white" [disabled]="busy()" (click)="escalate()">
-                          <mat-icon>forward_to_inbox</mat-icon>
-                          {{ 'Send to Zebron' | t }}
-                        </button>
-                        <button mat-button type="button" [disabled]="busy()" (click)="escalating.set(false)">{{ 'Cancel' | t }}</button>
-                      </div>
-                    } @else {
-                      <button mat-stroked-button type="button" class="mt-3 w-full" [disabled]="busy()" (click)="escalating.set(true)">
-                        <mat-icon>forward_to_inbox</mat-icon>
-                        {{ 'Send to Zebron Support' | t }}
-                      </button>
-                    }
-                  </section>
-                }
               } @else {
                 <section class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
                   @if (current.status === 'resolved' || current.status === 'closed') {
@@ -271,6 +245,32 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                     <button mat-stroked-button type="button" class="w-full" [disabled]="busy()" (click)="setStatus('closed')">
                       <mat-icon>check_circle</mat-icon>
                       {{ 'My issue is solved, close it' | t }}
+                    </button>
+                  }
+                </section>
+              }
+
+              @if (canEscalate()) {
+                <section class="rounded-xl border border-teal-200 bg-white p-4 shadow-sm">
+                  <p class="text-sm font-semibold text-gray-900">{{ 'Need Zebron’s help?' | t }}</p>
+                  <p class="mt-1 text-xs text-gray-600">{{ 'Send this request to Zebron Support if it’s a problem with Zebron itself. They answer it from then on; you keep following it.' | t }}</p>
+                  @if (escalating()) {
+                    <mat-form-field appearance="outline" class="zb-field zb-field--dense mt-3">
+                      <mat-label>{{ 'Note to Zebron (optional)' | t }}</mat-label>
+                      <textarea matInput rows="3" maxlength="10000" [(ngModel)]="escalationNote" name="escalationNote"></textarea>
+                      <mat-hint>{{ 'The requester doesn’t see this note.' | t }}</mat-hint>
+                    </mat-form-field>
+                    <div class="mt-3 flex flex-wrap gap-2">
+                      <button mat-flat-button type="button" class="!bg-brand !text-white" [disabled]="busy()" (click)="escalate()">
+                        <mat-icon>forward_to_inbox</mat-icon>
+                        {{ 'Send to Zebron' | t }}
+                      </button>
+                      <button mat-button type="button" [disabled]="busy()" (click)="escalating.set(false)">{{ 'Cancel' | t }}</button>
+                    </div>
+                  } @else {
+                    <button mat-stroked-button type="button" class="mt-3 w-full" [disabled]="busy()" (click)="escalating.set(true)">
+                      <mat-icon>forward_to_inbox</mat-icon>
+                      {{ 'Send to Zebron Support' | t }}
                     </button>
                   }
                 </section>

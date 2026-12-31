@@ -5,6 +5,7 @@ import {OrganizationCaller} from "../organization-caller";
 import {
   Data, EducoreError, LIMITS, Role, STARTING_PARTS, STARTING_SCALE, STARTING_SUBJECTS, Scale, Teaching, checkClass, checkRoles, checkScale, checkSchool, checkSubject, checkTeaching, checkYear, markKeys, mayGive,
 } from "./educore-core";
+import {countTeachers} from "./educore-home";
 import {Context, Home, audit, gone, id, need, newId, rolesOf} from "./educore-store";
 
 const now = () => FieldValue.serverTimestamp();
@@ -24,7 +25,7 @@ export async function createSchool(home: Home, caller: OrganizationCaller, data:
     const firstYear = ref.collection("years").doc();
     transaction.set(firstYear, {...year, updatedAt: now()});
     transaction.set(ref, {
-      ...school, scale: STARTING_SCALE, markParts: STARTING_PARTS, currentYearId: firstYear.id, nextNumber: 1, pupilCount: 0, memberUids: [],
+      ...school, scale: STARTING_SCALE, markParts: STARTING_PARTS, currentYearId: firstYear.id, nextNumber: 1, pupilCount: 0, teacherCount: 0, memberUids: [],
       createdBy: caller.uid, createdAt: now(), updatedAt: now(),
     });
     STARTING_SUBJECTS.forEach((subject, index) => transaction.set(ref.collection("subjects").doc(`start-${index + 1}`), {...subject, active: true, updatedAt: now()}));
@@ -192,14 +193,14 @@ async function saveStaff(context: Context, data: Data): Promise<Data> {
   const ref = context.school.collection("staff").doc(uid);
   await context.home.db.runTransaction(async (transaction) => {
     const [before, all, classes] = [
-      await transaction.get(ref), await transaction.get(context.school.collection("staff").select()), await transaction.get(context.school.collection("classes").select("subjects")),
+      await transaction.get(ref), await transaction.get(context.school.collection("staff").select("roles")), await transaction.get(context.school.collection("classes").select("subjects")),
     ];
     if (!mayGive(context.roles, rolesOf(before), roles)) throw new EducoreError("ZEDU-ACC-004", "Only an owner gives or takes away the roles owner, head and bursar.", "permission-denied");
     if (!before.exists && all.size >= LIMITS.staff) throw limit(LIMITS.staff);
     const offered = new Map(classes.docs.map((item) => [item.id, ((item.get("subjects") ?? []) as {subjectId: string}[]).map((subject) => subject.subjectId)]));
     const teaching = roles.includes("teacher") ? checkTeaching(data.teaching, offered) : [];
     transaction.set(ref, {name, roles, teaching, classIds: teaching.map((item) => item.classId), markKeys: markKeys(teaching, offered), updatedBy: context.caller.uid, updatedAt: now()});
-    transaction.update(context.school, {memberUids: FieldValue.arrayUnion(uid)});
+    transaction.update(context.school, {memberUids: FieldValue.arrayUnion(uid), teacherCount: countTeachers(all.docs.filter((item) => item.id !== uid)) + (roles.includes("teacher") ? 1 : 0)});
   });
   await audit(context.home, context.caller, "updated", "staff", uid, name, `Roles in ${context.schoolData.name}: ${roles.join(", ")}`, true);
   return {ok: true};
@@ -209,12 +210,12 @@ async function removeStaff(context: Context, data: Data): Promise<Data> {
   need(context, "people");
   const ref = context.school.collection("staff").doc(id(data.uid));
   const name = await context.home.db.runTransaction(async (transaction) => {
-    const before = await transaction.get(ref);
+    const [before, all] = [await transaction.get(ref), await transaction.get(context.school.collection("staff").select("roles"))];
     if (!before.exists) throw gone();
     const none: Role[] = [];
     if (!mayGive(context.roles, rolesOf(before), none)) throw new EducoreError("ZEDU-ACC-004", "Only an owner gives or takes away the roles owner, head and bursar.", "permission-denied");
     transaction.delete(ref);
-    transaction.update(context.school, {memberUids: FieldValue.arrayRemove(ref.id)});
+    transaction.update(context.school, {memberUids: FieldValue.arrayRemove(ref.id), teacherCount: countTeachers(all.docs.filter((item) => item.id !== ref.id))});
     return String(before.get("name") ?? "");
   });
   await audit(context.home, context.caller, "deleted", "staff", ref.id, name, `Has no role in ${context.schoolData.name} any more`, true);

@@ -22,7 +22,7 @@ const localDay = (): string => {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, MatIconModule, RouterLink, TranslatePipe],
   template: `
-    <a [routerLink]="educore.base()" [queryParams]="backQuery()" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><mat-icon class="!h-4 !w-4 !text-[16px]">arrow_back</mat-icon>{{ 'Pupils' | t }}</a>
+    <a [routerLink]="[educore.base(), 'pupils']" [queryParams]="backQuery()" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><mat-icon class="!h-4 !w-4 !text-[16px]">arrow_back</mat-icon>{{ 'Pupils' | t }}</a>
     @if (error()) { <p class="error mt-3" role="alert">{{ error() }}</p> }
     @if (done()) { <p class="m-0 mt-3 text-sm font-semibold text-emerald-700" role="status" data-testid="pupil-done">{{ done() }}</p> }
     @if (loading()) {

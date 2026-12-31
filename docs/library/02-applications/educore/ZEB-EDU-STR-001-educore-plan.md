@@ -3,7 +3,7 @@ id: ZEB-EDU-STR-001
 title: "Zebron EduCore: school management application (plan)"
 application: Zebron EduCore
 type: Strategy or roadmap
-version: 0.6
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -37,9 +37,10 @@ The owner's full idea has 16 modules. The first version has three. This order is
 | --- | --- | --- |
 | **Preview** | A page to click through, with an invented school | Ready |
 | **1. Core** | Pupils, classes and school years; fees, instalments, payments and receipts; marks, averages, ranks and report cards | Now, on staging (section 7) |
-| **After version 1: achievements and activities** | Awards, scholarships, clubs, responsibilities, competitions (section 10) | Report cards and phase 1 of the About page (ZEB-PLT-ARC-008) are finished |
+| **After version 1: school home** | A first page that each school arranges itself (ZEB-EDU-ARC-002, phase A) | Accepted 31 December 2026; on staging, not on zebron.org |
+| **Then: achievements and activities** | Awards, scholarships, clubs, responsibilities, competitions (section 10) | Report cards and phase 1 of the About page (ZEB-PLT-ARC-008) are finished |
 | **2. School life** | Attendance, timetables, admissions, promotion to the next class | Pilot schools have finished one full term with version 1 |
-| **3. Parents** | Access to marks, balances and announcements | A sign-in that works without an email address is chosen |
+| **3. Parents** | Access to report cards, balances and announcements (ZEB-EDU-ARC-002) | The lawyer has answered, and a pilot school works with EduCore. Sign-in with Google or email first |
 | **4. More** | Discipline and welfare, library, transport, boarding, online payment, group overview | Schools ask and pay for it |
 
 **Left out of version 1 on purpose:** health and discipline records, payroll, online payment, automatic SMS and WhatsApp messages, and the parent portal.
@@ -116,7 +117,7 @@ Each step is built, tested by the automatic tests, checked on staging in French 
 | **2. Fees** | Fee lists by class, instalments, discounts; payments, receipts to print, cancelling with a reason; who still owes | The day's payments equal the day's receipts. Two people paying at the same moment never get the same receipt number |
 | **3. Marks** | Tests and exams by subject, weights, averages, ranks with ties, missing marks; closing a term | The results equal a calculation made by hand, for a Francophone and an Anglophone example |
 | **4. Report cards** | Comments, publishing, printing a class at once, French and English | A published report card does not change when a mark is changed later |
-| **5. Head's overview and guides** | The overview of the preview; manual, help articles, training guides with pictures; export and deletion | A person who does not know EduCore follows the training guide from a new school to printed report cards |
+| **5. School home and guides** | The school home in place of the head's overview (ZEB-EDU-ARC-002); manual, help articles, training guides with pictures; export and deletion | A person who does not know EduCore follows the training guide from a new school to printed report cards |
 
 **On zebron.org:** EduCore is not listed, offered or switched on for anyone until the owner says so. This is an exception to the standing approval to release what passed staging.
 
@@ -191,3 +192,5 @@ A scholarship says something about a family's situation, so it follows the right
 | 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | Step 3 (marks) built, on the owner's word ("Yes, start marks"): ZEB-EDU-ARC-001 section 12 |
 | 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | Step 4 (report cards) built, on the owner's word ("Yes, start"): ZEB-EDU-ARC-001 section 13 |
 | 0.6 | 2026-12-27 | Zebron platform team (written with Claude) | Section 10: awards, scholarships, clubs and other achievements of a pupil, accepted by the owner |
+| 0.7 | 2026-12-31 | Zebron platform team (written with Claude) | Order accepted by the owner: school home, awards and scholarships, calendar and announcements, a pilot school, then parents (ZEB-EDU-ARC-002) |
+| 0.8 | 2026-12-31 | Zebron platform team (written with Claude) | The school home is on staging |

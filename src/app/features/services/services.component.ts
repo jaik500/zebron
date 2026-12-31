@@ -7,6 +7,7 @@ import { countryName } from '../../core/country/world';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { AuthService } from '../../core/services/auth.service';
+import { RatingComponent } from '../../shared/reviews/rating.component';
 import { SERVICE_CATEGORIES, ServiceListing, categoryOf, countryFirst, listingPrice, modeLabel } from './service-listing.model';
 import { ServiceListingService } from './service-listing.service';
 
@@ -18,7 +19,7 @@ import { ServiceListingService } from './service-listing.service';
 @Component({
   selector: 'app-services',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, MatIconModule, TranslatePipe],
+  imports: [RouterLink, MatIconModule, TranslatePipe, RatingComponent],
   template: `
     <div class="mx-auto mt-16 w-full max-w-5xl px-3 py-4 sm:px-6 sm:py-6">
       <div class="flex flex-wrap items-end justify-between gap-3">
@@ -58,6 +59,7 @@ import { ServiceListingService } from './service-listing.service';
               </span>
               <a [routerLink]="['/services', listing.id]" class="mt-1 line-clamp-2 font-semibold text-navy after:absolute after:inset-0">{{ listing.title }}</a>
               <span class="mt-1 truncate text-sm text-slate-500">{{ listing.sellerName }}</span>
+              @if (listing.rating) { <app-rating class="mt-1 block text-xs text-slate-500" [rating]="listing.rating" /> }
               <span class="mt-auto pt-3 flex items-center justify-between gap-2 text-sm">
                 <span class="truncate text-slate-500">{{ place(listing) }}</span>
                 <span class="shrink-0 font-semibold text-navy">{{ 'From {price}' | t: { price: price(listing) } }}</span>
