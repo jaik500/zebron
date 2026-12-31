@@ -21,7 +21,7 @@ import { alreadyListed, matching, type StaffPerson } from './staff-people';
       <mat-label>{{ 'Name' | t }}</mat-label>
       <input #field matInput required maxlength="80" autocomplete="off" data-testid="staff-name" [value]="name()" [matAutocomplete]="list"
         (focus)="open()" (click)="open()" (input)="type(field.value)" />
-      <mat-icon matSuffix class="pointer-events-none" aria-hidden="true">arrow_drop_down</mat-icon>
+      <mat-icon matSuffix class="pointer-events-none" aria-hidden="true">expand_more</mat-icon>
       <mat-autocomplete #list="matAutocomplete" (optionSelected)="choose($event)">
         @if (state() === 'error') {
           <mat-option disabled>{{ 'The list could not be loaded. You can type the name.' | t }}</mat-option>

@@ -419,7 +419,7 @@ transmettez le contact au propriétaire de Zebron.
 | Je ne vois pas la carte **Mon travail** | Il faut le rôle Personnel ou un rôle supérieur dans cette organisation |
 | Un collègue n’est pas dans la liste quand je donne une tâche | La personne est membre, pas personnel. Un gestionnaire lui donne le rôle Personnel, si elle y travaille |
 | Mon travail affiche « Lecture impossible pour le moment » | Une application n’a pas répondu ; le reste est complet. Si cela dure, transmettez avec le nom affiché |
-| Personnel : je ne vois aucun rendez-vous (« Votre courriel de connexion n’est associé à aucune personne de l’équipe ») | Un gestionnaire ajoute le courriel avec lequel la personne se connecte : engrenage de **Rendez-vous** → **Personnel** |
+| Personnel : je ne vois aucun rendez-vous (« Votre courriel de connexion n’est associé à aucune personne de l’équipe ») | Un gestionnaire ouvre l’engrenage de **Rendez-vous** → **Personnel**, clique sur **Nom** et choisit la personne : son courriel de connexion est rempli. Puis **Enregistrer**. Absente de la liste ? Il lui faut le rôle Personnel dans l’organisation |
 | Personnel : pas de rappel avant mon rendez-vous | Il vient 15 à 20 minutes avant, seulement pour un rendez-vous **confirmé**, à la personne réservée, et plus après **Arrivé**. Vérifiez le courriel dans **Personnel** et que la personne a toujours le rôle Personnel. Sur le téléphone : notifications activées, **Réservations** activé |
 | Il n’y a pas de bouton **Publier** | Le trimestre est ouvert, ou rien n’a changé depuis la dernière version |
 | Supprimer un élève | Impossible à l’écran. **Marquer comme parti**, raison **Ajouté par erreur** |
@@ -985,4 +985,5 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.34 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Tickets envoyés depuis une caisse (staging seulement). Approbation du propriétaire nécessaire |
 | 1.35 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Quiz de la semaine : ZPLT-QUZ-053 et le badge (staging). Approbation du propriétaire nécessaire |
 | 1.36 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école est en staging. Approbation du propriétaire nécessaire |
+| 1.37 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Personnel sans rendez-vous : le choisir dans la liste Nom (staging seulement). Approbation du propriétaire nécessaire |
 | 1.38 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : blocs qui disent Bientôt. Approbation du propriétaire nécessaire |
