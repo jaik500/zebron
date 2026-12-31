@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.60
+version: 1.61
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -70,7 +70,12 @@ langue, le profil, les notifications et l’application installée.
 
 **Exercice (staging)**
 
-1. Créez un compte avec un nom inventé.
+1. Créez un compte avec un nom inventé (**S’inscrire** sur la page d’accueil) : vous êtes
+   connecté tout de suite, sans e-mail de confirmation. Déconnectez-vous (menu ☰), puis
+   reconnectez-vous.
+
+   ![Le formulaire Créez votre compte sur un téléphone](/images/guide/account/create.fr.png)
+
 2. Ajoutez une photo, votre ville et le mode sombre.
 3. Passez en Cameroun et en français, trouvez le blog, puis revenez.
 4. Installez l’application sur votre téléphone. Activez le mode avion et notez ce qui
@@ -90,8 +95,8 @@ langue, le profil, les notifications et l’application installée.
 3. Non. La page d’accueil, l’administration, les pages de réservation et
    d’organisation sont toujours claires.
 
-**En savoir plus :** UM-003 §3, §4, §5, §12. Articles : « Choosing your country on
-Zebron », « Installing the Zebron app (and using it offline) », « Phone notifications
+**En savoir plus :** UM-003 §3, §4, §5, §12. Articles : « Creating a Zebron
+account and signing in », « Choosing your country on Zebron », « Installing the Zebron app (and using it offline) », « Phone notifications
 and your WhatsApp number ».
 
 ---
@@ -1812,3 +1817,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.58 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.29 à 1.58 (« approve the updated manual and staff training ») |
 | 1.59 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 14 : les liens dans l’assistant d’aide sont sur zebron.org, avec une image. Approbation du propriétaire nécessaire |
 | 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : Mon travail est publié. Approbation du propriétaire nécessaire |
+| 1.61 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : créer un compte et se connecter, avec une image et le nouvel article. Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.104
+version: 1.105
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -47,8 +47,21 @@ guide est `ZEB-PLT-UM-003-member-guide.md`.
 
 - Beaucoup de pages sont ouvertes sans compte : l’accueil, les ressources, les
   offres d’emploi, le blog et le catalogue de cours.
-- Pour enregistrer votre progression, publier ou rejoindre une organisation,
-  **Créer un compte** sur zebron.org (e-mail et mot de passe, ou Google).
+- Pour enregistrer votre progression, publier ou rejoindre une organisation, créez un
+  compte : **S’inscrire** sur la page d’accueil, ou `/register`. Indiquez votre nom,
+  votre adresse e-mail et un mot de passe (au moins 6 caractères), cochez la case pour
+  les conditions et votre âge (13 ans ou plus), puis touchez **Créer le compte**. Vous
+  êtes connecté tout de suite ; aucun e-mail de confirmation n’est envoyé, vérifiez
+  donc bien votre adresse e-mail.
+
+  ![Le formulaire Créez votre compte sur un téléphone](/images/guide/account/create.fr.png)
+
+- **Se connecter** en haut de chaque page (`/login`), avec votre adresse e-mail et
+  votre mot de passe. Il n’y a pas de connexion avec Google ni avec un numéro de
+  téléphone.
+- **Mot de passe oublié ?** Ouvrez une demande sur `/support` avec l’adresse e-mail de
+  votre compte ; l’assistance envoie un lien à cette adresse. Encore connecté sur un
+  appareil : profil → **Paramètres → Changer le mot de passe**.
 - **Pays et langue.** Zebron couvre les États-Unis et le Cameroun. Cliquez sur
   le bouton du pays et de la langue en haut de la page (par exemple **US · EN**
   ou **CM · FR**). Le menu a une ligne **Pays** et une ligne **Langue** qui
@@ -1017,3 +1030,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.102 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.89 à 1.102 (« approve the updated manual and staff training ») |
 | 1.103 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : les liens des sources dans l’assistant d’aide sont sur zebron.org (ZEB-PLT-RN-155), avec une image. Approbation du propriétaire nécessaire |
 | 1.104 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.105 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : créer un compte, se connecter et le mot de passe oublié, avec une image ; corrigé : il n’y a pas de connexion avec Google. Approbation du propriétaire nécessaire |

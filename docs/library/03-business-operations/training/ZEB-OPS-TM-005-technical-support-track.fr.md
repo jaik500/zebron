@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.28
+version: 1.29
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -124,8 +124,8 @@ qui tient le Centre de connaissances. La prochaine demande sera plus facile.
 
 | Ce que dit la personne | Solution |
 | --- | --- |
-| « Unable to sign in. Please check your email and password. » (message en anglais) | Il s’affiche pour tout échec de connexion. Vérifiez dans l’ordre : l’orthographe de l’e-mail, comment le compte a été créé (Google ou mot de passe), la connexion internet. Puis envoyez une réinitialisation |
-| Mot de passe oublié | Il n’y a pas de lien sur la page de connexion. Admin → Users → le compte → **Reset Password** : un e-mail « Reset your Zebron password » part à l’adresse du compte. Regarder les indésirables |
+| « Unable to sign in. Please check your email and password. » (message en anglais) | Il s’affiche pour tout échec de connexion. Vérifiez dans l’ordre : l’orthographe de l’e-mail, les majuscules du mot de passe, la connexion internet. Il n’y a que l’e-mail et le mot de passe, pas de connexion avec Google. Puis envoyez une réinitialisation |
+| Mot de passe oublié | Il n’y a pas de lien sur la page de connexion. Admin → Users → le compte → **Reset Password** : un e-mail « Reset your Zebron password » part à l’adresse du compte. Regarder les indésirables. Article : « Creating a Zebron account and signing in » |
 | L’e-mail de réinitialisation n’arrive pas | Est-ce le bon compte ? La limite d’e-mails du jour est-elle atteinte (Admin → Usage and costs) ? Ensuite, transmettez |
 | « An account with this email address already exists » | La personne a déjà un compte : se connecter, ou réinitialiser |
 | Changement d’adresse e-mail | D’abord la section 9 (vérifier l’identité), puis un administrateur de la plateforme la change dans Admin → Users. Cela change la connexion |
@@ -964,3 +964,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.27 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.27 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.19 à 1.27 (« approve the updated manual and staff training ») |
 | 1.28 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié. Approbation du propriétaire nécessaire |
+| 1.29 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : corrigé, il n’y a pas de connexion avec Google ; le nouvel article sur les comptes. Approbation du propriétaire nécessaire |

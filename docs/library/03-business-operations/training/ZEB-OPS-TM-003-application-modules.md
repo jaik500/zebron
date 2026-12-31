@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.60
+version: 1.61
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -65,7 +65,11 @@ notifications and the installed app.
 
 **Exercise (staging)**
 
-1. Create an account with an invented name.
+1. Create an account with an invented name (**Register** on the home page): you are signed
+   in at once, without a confirmation email. Sign out (☰ menu) and sign in again.
+
+   ![The Create your account form on a phone](/images/guide/account/create.en.png)
+
 2. Add a photo, your city and a dark color mode.
 3. Switch to Cameroon and French, find the blog, then switch back.
 4. Install the app on your phone. Turn on airplane mode and note what still
@@ -83,8 +87,8 @@ notifications and the installed app.
 2. Only in the installed app (Safari → Share → Add to Home Screen).
 3. No. The home page, Admin, booking and organization pages are always light.
 
-**Read more:** UM-003 §3, §4, §5, §12. Articles: "Choosing your country on
-Zebron", "Installing the Zebron app (and using it offline)", "Phone
+**Read more:** UM-003 §3, §4, §5, §12. Articles: "Creating a Zebron account and
+signing in", "Choosing your country on Zebron", "Installing the Zebron app (and using it offline)", "Phone
 notifications and your WhatsApp number".
 
 ---
@@ -1707,3 +1711,4 @@ switch to the class lists (whole process)".
 | 1.58 | 2026-12-31 | Zebron owner | Approved 1.29 to 1.58 ("approve the updated manual and staff training") |
 | 1.59 | 2026-12-31 | Zebron platform team (written with Claude) | Module 14: links in the help assistant are on zebron.org, with a picture. Owner approval needed |
 | 1.60 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: My work is released. Owner approval needed |
+| 1.61 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: creating an account and signing in, with a picture and the new article. Owner approval needed |
