@@ -44,6 +44,7 @@ export const FR_WORK: Readonly<Record<string, string>> = {
   'Needs another person': 'À confier à quelqu’un d’autre',
   'Doing it': 'En cours',
   'Is blocked': 'Bloquée',
+  'Is blocked:': 'Bloquée :',
   'What stops you?': 'Qu’est-ce qui vous bloque ?',
   'I am doing it': 'Je m’en occupe',
   'I am blocked': 'Je suis bloqué(e)',

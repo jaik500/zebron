@@ -49,7 +49,7 @@ import { WorkStore } from './work.store';
           @if (editing()) {
             <app-task-form [today]="today()" [task]="task()" [people]="people()" (closed)="editing.set(false)" />
           } @else {
-            @if (task().state === 'blocked') { <p class="m-0 mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-800"><strong>{{ 'Is blocked' | t }}:</strong>&ngsp;<span translate="no">{{ task().reason }}</span></p> }
+            @if (task().state === 'blocked') { <p class="m-0 mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-800"><strong>{{ 'Is blocked:' | t }}</strong>&ngsp;<span translate="no">{{ task().reason }}</span></p> }
             @if (task().note) { <p class="m-0 mb-3 whitespace-pre-line break-words text-sm" translate="no">{{ task().note }}</p> }
             @if (!task().own) { <p class="m-0 mb-3 text-xs text-slate-600">{{ 'Given by {name}' | t: { name: task().byName } }}</p> }
 
