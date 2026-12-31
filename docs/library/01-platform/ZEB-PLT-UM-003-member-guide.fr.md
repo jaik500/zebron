@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.110
+version: 1.111
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -266,8 +266,10 @@ ouvert. Les règles indiquent depuis quand elles sont en vigueur.
   demande** demande un achat à votre organisation. Écrivez quoi, combien, le prix ou
   votre meilleure estimation, et pourquoi, puis **Envoyer pour validation**. Une
   notification vous donne la décision.
-- **Save** enregistre une offre (connecté) ; vos offres sont dans **My jobs**
-  (`/jobs/my`).
+- **Save** enregistre une offre (connecté) ; vos offres sont dans **Mes emplois**
+  (`/jobs/my`). Sur la page d’une offre, le bouton **Mes emplois**, à gauche de la
+  barre verte, l’ouvre, sur téléphone et sur ordinateur. Pas connecté ? Mes emplois
+  affiche **Se connecter**, puis vous y ramène.
 - **Alertes** : dans My jobs, **New alert** → mots-clés, région, mode, type →
   **Create alert**. Jusqu’à 5 alertes, envoyées une fois par jour.
 - **Prepare for this job** propose des cours Zebron gratuits pour les
@@ -1095,3 +1097,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.108 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : avis sur les vendeurs du Marché et sur les services, Qui l’a acheté ? Sur staging. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.109 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche aussi des étapes d’intégration (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.110 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : le Quiz de la semaine a de 3 à 20 questions, indique combien de bonnes réponses donnent le badge et peut être corrigé avant que quelqu’un ait joué (staging). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
+| 1.111 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : le bouton **Mes emplois** sur la page d’une offre. Approbation du propriétaire nécessaire |
