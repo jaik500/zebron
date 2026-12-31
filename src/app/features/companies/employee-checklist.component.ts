@@ -38,9 +38,14 @@ import { ChecklistItem } from './employees.service';
             @if (item.auto === 'training' && !item.done && trainingLink(); as link) {
               @if (assigning()) {
                 <div class="mt-1 rounded-lg bg-slate-50 p-2 dark:bg-slate-800" data-testid="assign-training-link">
+                  @if (hasCourses()) {
                   <a [routerLink]="link" class="inline-flex min-h-9 items-center gap-1 font-semibold text-brand hover:underline"><mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">school</mat-icon>{{ 'Choose the courses' | t }}</a>
                   <p class="m-0 text-xs text-slate-600 dark:text-slate-300">{{ 'Press Assign next to a course and tick {name}. This step then ticks itself.' | t: { name: employeeName() } }}</p>
                   <p class="m-0 mt-1 text-xs text-slate-600 dark:text-slate-300">{{ '{name} is not in the list? Invite them first: Administration, then Invite member.' | t: { name: employeeName() } }}</p>
+                  } @else {
+                    <p class="m-0 text-xs text-slate-600 dark:text-slate-300">{{ 'Your organization does not use Zebron courses yet. An owner or administrator can request them: Contract & Billing, then Applications.' | t }}</p>
+                    <p class="m-0 mt-1 text-xs text-slate-600 dark:text-slate-300">{{ 'Training given another way? Tick this step yourself.' | t }}</p>
+                  }
                 </div>
               } @else {
                 <div class="mt-1 flex flex-wrap items-center gap-2" data-testid="assign-training">
@@ -52,7 +57,7 @@ import { ChecklistItem } from './employees.service';
             @if (item.done && item.doneAt) {
               <p class="m-0 text-xs text-slate-500">{{ 'Done by {name} on {date}' | t: { name: item.doneByName || '—', date: (item.doneAt | date: 'medium') ?? '' } }}</p>
             } @else if (item.auto === 'account') {
-              <p class="m-0 text-xs text-slate-500">{{ (item.done ? 'Ticked by Zebron.' : 'Zebron ticks this when the person signs in with the email on this record.') | t }}</p>
+              <p class="m-0 text-xs text-slate-500">{{ (item.done ? 'Ticked by Zebron.' : 'Zebron ticks this when the person signs in with the email on this record and opens My employment.') | t }}</p>
             }
           </div>
         </li>
@@ -66,6 +71,7 @@ export class EmployeeChecklistComponent {
   readonly busy = input(false);
   /** Where courses are assigned; null hides "Assign training?". */
   readonly trainingLink = input<string[] | null>(null);
+  readonly hasCourses = input(true);
   readonly employeeName = input('');
   readonly toggle = output<{ item: ChecklistItem; done: boolean }>();
 

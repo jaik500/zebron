@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.45
+version: 1.46
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -470,7 +470,8 @@ somebody assigns the person a course of your organization. Until then the step
 asks **Assign training?**: press **Yes**, then **Choose the courses**, press
 **Assign** next to a course and tick the person. Only members of your
 organization are in that list, so invite the person first (**Administration →
-Invite member**). You can also tick the training step by hand. A step whose
+Invite member**). An organization without Courses is told so there, and how to
+request it. You can also tick the training step by hand. A step whose
 wording you change is no longer ticked by Zebron.
 
 **Documents** on a record: owners and administrators **Add document** (kind:
@@ -842,3 +843,4 @@ reason on that page; contact Zebron.
 | 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron ticks the account and training steps itself; Assign training? on the record (staging only until released). Owner approval needed |
 | 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §8: reports of a problem from a till (being tested); a manager can pass on their own request. Owner approval needed |
 | 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the booking page shows Zebron's bar to people signed in, **Go to Zebron** to customers, and **Visit our website**. Owner approval needed |
+| 1.46 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Assign training? tells an organization without Courses how to request it (staging only until released). Owner approval needed |

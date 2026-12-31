@@ -43,6 +43,12 @@ describe('onboarding steps Zebron ticks', () => {
     expect((await listed('alone')).progress).toEqual({ done: 0, total: 6 });
   });
 
+  it('says whether the organization can assign courses', async () => {
+    expect((await call('marie', 'list')).hasCourses).toBe(false);
+    await db().doc(`organizations/${ORG}/applications/courses`).set({ status: 'active' });
+    expect((await call('marie', 'list')).hasCourses).toBe(true);
+  });
+
   it('ticks the training step of the person who gets a course, and nobody else', async () => {
     await record('aline', { userId: 'aline' });
     await record('didier', { userId: 'didier' });
