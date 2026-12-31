@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.47
+version: 1.48
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -110,7 +110,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Centre de connaissances | Articles d’aide de Zebron et de l’organisation | Les membres lisent ; le personnel écrit | Carte du tableau de bord | ✔ | 11 | UM-001 §12 |
 | Opérations commerciales | Transactions, conformité, documents | Gestionnaires et au-dessus | Carte du tableau de bord | ✔ | 11 | Article « Business Operations » |
 | Rendez-vous | Réservation en ligne pour petites entreprises | Clients sans compte ; personnel | /book/{adresse} | ✔ | 12 | Article « Appointments » |
-| Mes rendez-vous et le rappel | Les rendez-vous de chacun, aujourd’hui d’abord ; un petit rappel à l’écran, sous la cloche et sur le téléphone 15 à 20 minutes avant ; aussi dans Mon travail | Personnel et au-dessus dont le courriel de connexion est dans la liste du personnel | Carte Rendez-vous du tableau de bord | **S** | 12 | UM-003 §6, UM-001 §5 |
+| Mes rendez-vous et le rappel | Les rendez-vous de chacun, aujourd’hui d’abord ; un petit rappel à l’écran, sous la cloche et sur le téléphone 15 à 20 minutes avant ; aussi dans Mon travail | Personnel et au-dessus dont le courriel de connexion est dans la liste du personnel | Carte Rendez-vous du tableau de bord | ✔ | 12 | UM-003 §6, UM-001 §5 |
 | Zebron POS | Caisse pour magasins, vend hors ligne | Personnel et au-dessus | Son propre site | ✔ voir note | 13 | Manuel POS |
 | Zebron Équipements et inventaire (Assets & Inventory) | Équipements, licences et services : qui a quoi, étiquettes QR, scan, retours | Les membres voient leurs équipements ; personnel et au-dessus, le registre | Carte du tableau de bord, une fois activé par Zebron | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) |
 | Stock, transferts, comptages au téléphone | Un seul stock pour magasins et entrepôts ; une vente le baisse ; on compte pendant les ventes | Le personnel voit et compte ; les gestionnaires modifient | **Équipements et inventaire → Stock**, **Comptages** | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §8 à §10 |
@@ -225,4 +225,5 @@ les organisations :
 | 1.44 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Mot de passe oublié ?** est sur la page de connexion : retiré de la liste de ce qui n’existe pas. Approbation du propriétaire nécessaire |
 | 1.45 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école (pas encore en staging). Approbation du propriétaire nécessaire |
 | 1.46 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Avis sur les vendeurs du Marché et les services, sur staging seulement. Approbation du propriétaire nécessaire |
-| 1.47 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Signaler un problème depuis la caisse, en staging seulement. Approbation du propriétaire nécessaire |
+| 1.47 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mes rendez-vous et le rappel sont sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.48 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Signaler un problème depuis la caisse, en staging seulement. Approbation du propriétaire nécessaire |
