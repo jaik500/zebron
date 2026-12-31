@@ -2,6 +2,7 @@
 //
 //   node scripts/staging-reviews-test.mjs setup    Paul sells a stool and offers a service
 //   node scripts/staging-reviews-test.mjs check    refusals, reviews, "Who bought it?", a reply and the stars
+//   node scripts/staging-reviews-test.mjs french   the same reviews in French, for French pictures
 //   node scripts/staging-reviews-test.mjs clean    remove everything the two steps made
 //
 // Needs the demo people of scripts/seed-staging-demo.mjs and
@@ -193,6 +194,20 @@ async function check() {
   console.log(`Look at /market/seller/${notes.sellerId} and /services/${notes.serviceId}`);
 }
 
+/** The same reviews in French, for the French pictures. */
+async function french() {
+  const notes = await read(NOTES);
+  if (!notes) throw new Error('Run setup and check first.');
+  const shop = { type: 'market-seller', itemKey: `m-${notes.sellerId}`, language: 'fr' };
+  const service = { type: 'service', itemKey: notes.serviceId, language: 'fr' };
+  await review(BUYERS.nadia, { ...shop, rating: 4, tags: ['quick-replies'], text: 'Il a répondu en quelques minutes et il était poli.' });
+  await review(BUYERS.joy, { ...shop, rating: 5, tags: ['as-described', 'friendly'], text: 'Le tabouret était exactement comme sur la photo. Rendez-vous dans un lieu fréquenté.' });
+  const { uid } = await signIn(BUYERS.joy);
+  await callAs(SELLER, 'reviewAction', 'reply', { id: `${shop.type}_${shop.itemKey}_${uid}`, text: 'Merci. Profitez bien du tabouret !' });
+  await review(BUYERS.nadia, { ...service, rating: 5, tags: ['good-work', 'on-time'], text: 'Les étagères ont été rangées à temps et la boutique est belle.' });
+  console.log('The reviews are in French.');
+}
+
 async function clean() {
   const notes = await read(NOTES);
   if (!notes) throw new Error('Nothing to remove.');
@@ -213,6 +228,6 @@ async function clean() {
   console.log('Removed.');
 }
 
-const step = { setup, check, clean }[process.argv[2]];
-if (!step) throw new Error('Use setup, check or clean.');
+const step = { setup, check, french, clean }[process.argv[2]];
+if (!step) throw new Error('Use setup, check, french or clean.');
 await step();
