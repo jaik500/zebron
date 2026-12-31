@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.49
+version: 1.50
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -237,10 +237,13 @@ saisir la réservation d’un client qui téléphone.
 Sur cette page, les clients ne voient que votre entreprise, avec **Aller sur Zebron**
 en bas. Quand vous l'ouvrez en étant connecté, la barre habituelle de Zebron est en
 haut : vous pouvez revenir à votre espace de travail ou aller sur toute autre page.
+Sur téléphone, **⋮** à côté du nom ouvre **Appeler** et **Langue**.
 **Visiter notre site** ouvre votre propre site quand il figure dans les informations
 de votre organisation ; demandez au support Zebron de l'ajouter.
 
 ![Une page de réservation vue par une personne connectée : la barre de Zebron, puis l'entreprise](/images/guide/appointments/booking-signed-in.fr.png)
+
+![La page de réservation sur téléphone : le menu ⋮ avec Appeler et la liste Langue](/images/guide/appointments/booking-phone-menu.fr.png)
 
 ### La page À propos de nous (À propos de notre école)
 
@@ -946,3 +949,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.47 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : choisir le personnel des rendez-vous dans la liste Nom (staging seulement). Approbation du propriétaire nécessaire |
 | 1.48 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : où se trouve **Assigner** (trois points d’un cours publié) ; deux images. Approbation du propriétaire nécessaire |
 | 1.49 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
+| 1.50 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le menu ⋮ de la page de réservation sur téléphone. Approbation du propriétaire nécessaire |

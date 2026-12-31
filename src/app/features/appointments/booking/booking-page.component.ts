@@ -55,7 +55,7 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
         <zb-booking-header [business]="page.business" [subtitle]="page.business.address" [wide]="true" />
 
         <div class="mx-auto grid max-w-5xl gap-4 px-3 py-4 sm:px-4 lg:grid-cols-[1fr_300px] lg:py-6">
-          <main class="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+          <main class="h-fit min-w-0 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
             @if (step() !== 'service' && step() !== 'done') {
               <button mat-button type="button" class="!-ml-2 !mb-1" (click)="back()">
                 <mat-icon>arrow_back</mat-icon>{{ 'Back' | t }}
@@ -64,36 +64,36 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
 
             @switch (step()) {
               @case ('service') {
-                <h2 class="mb-3 text-lg font-semibold text-slate-900">{{ 'Choose a service' | t }}</h2>
+                <h2 class="mb-2 text-base font-semibold text-slate-900">{{ 'Choose a service' | t }}</h2>
                 @if (page.business.about) {
-                  <p class="mb-4 whitespace-pre-line text-sm text-slate-600">{{ page.business.about }}</p>
+                  <p class="mb-3 whitespace-pre-line text-sm text-slate-600">{{ page.business.about }}</p>
                 }
                 @if (!page.services.length) {
                   <p class="rounded-lg bg-slate-50 p-4 text-sm text-slate-600">{{ 'No services can be booked online right now.' | t }}</p>
                 }
                 @for (group of serviceGroups(); track group.category) {
                   @if (group.category) {
-                    <p class="mb-1.5 mt-4 text-xs font-semibold uppercase tracking-wide text-slate-500">{{ group.category }}</p>
+                    <p class="mb-1 mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">{{ group.category }}</p>
                   }
                   <div class="divide-y divide-slate-100 rounded-lg border border-slate-200">
                     @for (service of group.services; track service.id) {
-                      <button type="button" (click)="chooseService(service.id)" class="flex w-full items-start gap-3 p-3 text-left transition hover:bg-teal-50">
+                      <button type="button" (click)="chooseService(service.id)" class="flex min-h-11 w-full items-center gap-2 py-1.5 pl-3 pr-1.5 text-left transition hover:bg-teal-50">
                         <div class="min-w-0 flex-1">
-                          <p class="font-medium text-slate-900">{{ service.name }}</p>
+                          <p class="text-sm font-medium leading-5 text-slate-900">{{ service.name }}</p>
                           @if (service.description) {
-                            <p class="mt-0.5 line-clamp-2 text-sm text-slate-600">{{ service.description }}</p>
+                            <p class="line-clamp-1 text-xs leading-4 text-slate-600">{{ service.description }}</p>
                           }
-                          <p class="mt-1 flex items-center gap-1 text-xs text-slate-500">
-                            {{ duration(service.durationMinutes) }}
-                            @if (service.location !== 'in_person') {
-                              · <mat-icon class="!h-3.5 !w-3.5 text-[14px]" aria-hidden="true">{{ locationIcon(service.location) }}</mat-icon>{{ locationLabel(service.location) | t }}
-                            }
-                          </p>
+                          @if (service.location !== 'in_person') {
+                            <p class="flex items-center gap-1 text-xs leading-4 text-slate-500"><mat-icon class="!h-3.5 !w-3.5 text-[14px]" aria-hidden="true">{{ locationIcon(service.location) }}</mat-icon>{{ locationLabel(service.location) | t }}</p>
+                          }
                         </div>
-                        @if (price(service.priceCents, service.currency); as amount) {
-                          <span class="shrink-0 text-sm font-semibold text-slate-800">{{ amount }}</span>
-                        }
-                        <mat-icon class="shrink-0 text-slate-400">chevron_right</mat-icon>
+                        <span class="shrink-0 text-right text-xs leading-4 text-slate-500">
+                          @if (price(service.priceCents, service.currency); as amount) {
+                            <span class="block text-sm font-semibold leading-5 text-slate-800">{{ amount }}</span>
+                          }
+                          {{ duration(service.durationMinutes) }}
+                        </span>
+                        <mat-icon class="shrink-0 text-slate-400" aria-hidden="true">chevron_right</mat-icon>
                       </button>
                     }
                   </div>

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.80
+version: 1.81
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -793,6 +793,7 @@ compte.
 2. La page publique /book/{adresse} : service, personne, heure, coordonnées.
    Connecté, la barre de Zebron est en haut ; un client voit **Aller sur Zebron**
    en bas. **Visiter notre site** apparaît seulement si l'organisation a un site.
+   Sur téléphone, **⋮** ouvre **Appeler** et **Langue**.
 3. La liste des réservations : **Confirmer**, **Refuser**, **Arrivé**, **Absent**.
 4. Le lien privé du client : **Annuler ou modifier**.
 5. Confirmations WhatsApp : Zebron écrit le message, le personnel appuie sur Envoyer.
@@ -1985,3 +1986,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.77 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approbation du propriétaire nécessaire |
 | 1.78 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes d’intégration sont en ligne (ZEB-PLT-RN-163). Approbation du propriétaire nécessaire |
 | 1.80 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : le nouvel accueil de l’école est en staging, avec son image. Approbation du propriétaire nécessaire |
+| 1.81 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : le menu ⋮ de la page de réservation sur téléphone. Approbation du propriétaire nécessaire |
