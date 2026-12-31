@@ -2,6 +2,7 @@
 import { DocumentData, QuerySnapshot, getFirestore } from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
 
+import { cutText, namedLink, plainTextWithLinks } from "./assistant-links";
 import { countryCodeFromText } from "./organization-country";
 
 /**
@@ -58,7 +59,7 @@ const MAX_POSTS = 60;
 let cache: { at: number; sources: DirectorySource[]; locations: Map<string, string> } | null = null;
 
 const text = (value: unknown, max = 4000): string =>
-  typeof value === "string" ? value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, max) : "";
+  typeof value === "string" ? cutText(value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(), max) : "";
 
 const FIELD_LABELS: Record<string, string> = {
   "software": "Software development",
@@ -197,6 +198,7 @@ export async function loadDirectory(): Promise<{ sources: DirectorySource[]; loc
         hours && `Hours: ${hours}.`,
         text(data.eventStart) && `Event date: ${shortDate(text(data.eventStart))}.`,
         text(data.phone, 40) && `Phone: ${text(data.phone, 40)}.`,
+        website(data.website) && `Website: ${website(data.website)}.`,
         data.verified ? "Details checked by the Zebron team." : "",
         text(data.description, 900),
       ].filter(Boolean).join(" "),
@@ -257,6 +259,7 @@ export async function loadDirectory(): Promise<{ sources: DirectorySource[]; loc
           program.requiresDegree === false ? "No college degree needed." : "",
           text(program.prerequisites, 300) && `Prerequisites: ${text(program.prerequisites, 300)}.`,
           typeof program.placementRate === "number" ? `Graduates hired within 6 months: ${program.placementRate}%.` : "",
+          website(program.applyUrl) && `Apply: ${website(program.applyUrl)}.`,
           text(program.summary, 600),
         ].filter(Boolean).join(" "),
         tags: ["bootcamp", "training", "course", field, ...(Array.isArray(program.skills) ? program.skills : [])].filter(Boolean),
@@ -302,6 +305,7 @@ export async function loadDirectory(): Promise<{ sources: DirectorySource[]; loc
         text(data.employmentType) && `Type: ${text(data.employmentType)}.`,
         pay,
         Array.isArray(data.skills) && data.skills.length ? `Skills: ${data.skills.slice(0, 12).join(", ")}.` : "",
+        website(data.applicationUrl) && `Apply: ${website(data.applicationUrl)}.`,
         text(data.description, 800),
       ].filter(Boolean).join(" "),
       tags: ["job", "jobs", "work", "employment", "hiring", text(data.categoryName, 80), ...(Array.isArray(data.skills) ? data.skills.slice(0, 12) : [])].filter(Boolean),
@@ -326,7 +330,7 @@ export async function loadDirectory(): Promise<{ sources: DirectorySource[]; loc
     if (data.active === false) continue;
     const title = text(data.title, 120);
     const tips = Array.isArray(data.tips) ? data.tips.map((tip: unknown) => text(tip, 300)).filter(Boolean) : [];
-    const links = Array.isArray(data.links) ? data.links.map((link: DocumentData) => [text(link?.label, 120), text(link?.url, 300)].filter(Boolean).join(": ")).filter(Boolean) : [];
+    const links = Array.isArray(data.links) ? data.links.map((link: DocumentData) => namedLink(text(link?.label, 120), text(link?.url, 300))).filter(Boolean) : [];
     if (!title || (!text(data.intro) && !tips.length && !links.length)) continue;
 
     sources.push({
@@ -346,7 +350,7 @@ export async function loadDirectory(): Promise<{ sources: DirectorySource[]; loc
     const data = item.data();
     const title = text(data.title, 200);
     if (!title) continue;
-    const body = text(String(data.content ?? "").replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/[#*`>|]/g, " "), 2500);
+    const body = cutText(plainTextWithLinks(String(data.content ?? "")), 2500);
 
     sources.push({
       country: Array.isArray(item.data().countries) && item.data().countries.length === 1 ? text(item.data().countries[0], 5) : null,

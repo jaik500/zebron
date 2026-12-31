@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.98
+version: 1.103
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -833,10 +833,14 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
 
 - **Articles d’aide** (Centre de connaissances) : les adresses de pages dans un article sont des liens. Elles s’ouvrent dans un nouvel onglet, et l’article reste ouvert.
 - **Demander de l’aide** (le robot, en bas à droite) répond à partir des articles d’aide
-  de Zebron et de votre organisation, selon votre rôle, et cite ses sources. Les liens des réponses et des sources s’ouvrent : les pages
-  de Zebron sur place, les autres sites dans un nouvel onglet. Pour masquer le bouton,
+  de Zebron et de votre organisation, selon votre rôle, et cite ses sources. Touchez une source pour la lire, avec ses liens. Les liens des réponses et des sources s’ouvrent : les pages
+  de Zebron sur place, les autres sites (marqués d’une petite flèche) dans un nouvel onglet. Seules les adresses trouvées
+  dans les sources sont des liens ; vérifiez une adresse affichée comme du texte ordinaire avant de vous y fier. Pour masquer le bouton,
   touchez le **×** dans son coin ; pour le retrouver : **Plus → Afficher Demander de
   l’aide** (téléphone) ou **Afficher Demander de l’aide** dans le pied de page (ordinateur). Les réponses de l’IA peuvent être fausses : vérifiez les sources.
+
+  ![Une réponse dans Demander de l’aide : un autre site porte une petite flèche, les pages de Zebron s’ouvrent sur place](/images/guide/assistant/links.fr.png)
+
 - **Demandes d’assistance** : **Aide et assistance** (tableau de bord ou menu
   du compte), **Demandes d’assistance** sur votre profil, ou `/support` (aussi
   pour les visiteurs). Choisissez une catégorie et une urgence, et décrivez le
@@ -990,3 +994,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.96 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : ajuster les photos d’un article du Marché. Approbation du propriétaire nécessaire |
 | 1.97 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : images de l’ajustement des photos du Marché. Approbation du propriétaire nécessaire |
 | 1.98 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : une page agrandie reprend la taille de l’écran après 10 secondes (réparé), quand elle attend, et Garder mon zoom. Approbation du propriétaire nécessaire |
+| 1.103 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : les liens des sources dans l’assistant d’aide sont sur zebron.org (ZEB-PLT-RN-155), avec une image. Approbation du propriétaire nécessaire |
