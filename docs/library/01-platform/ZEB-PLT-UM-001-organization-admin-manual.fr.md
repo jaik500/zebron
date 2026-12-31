@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.40
+version: 1.42
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -207,6 +207,28 @@ Les gestionnaires et au-dessus ont aussi l’onglet **Mon équipe** :
    de personnes parties** : confiez-les à quelqu’un d’autre.
 
 Les tâches que chacun note pour soi sont privées : vous ne les voyez pas.
+
+### Les rendez-vous de votre personnel
+
+Avec l’application **Rendez-vous**, les clients réservent en ligne. Les
+gestionnaires et au-dessus voient toutes les réservations ; le personnel ne voit
+que les siennes.
+
+1. Ouvrez l’engrenage de la carte **Rendez-vous** → **Personnel** et saisissez pour
+   chacun **Son courriel de connexion Zebron**. Sans lui, la personne ne voit aucune
+   réservation et ne reçoit aucun rappel.
+2. Sur la page **Rendez-vous**, choisissez une personne dans la liste **Tout le
+   monde** pour voir ses réservations. Si vous recevez aussi des clients, choisissez
+   **Mes rendez-vous**.
+
+![La page Rendez-vous d’un membre du personnel : aujourd’hui, puis la suite](/images/guide/appointments/my-appointments.fr.png)
+
+La personne réservée reçoit un petit rappel à l’écran 15 à 20 minutes avant, sous
+la cloche et, si elle l’a activé, sur son téléphone. Une personne qui a quitté
+l’organisation ne reçoit plus rien.
+
+Les réservations viennent de votre page publique. Le personnel ne peut pas encore
+saisir la réservation d’un client qui téléphone.
 
 ### La page À propos de nous (À propos de notre école)
 
@@ -874,4 +896,6 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.38 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.39 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : images de Mon équipe et de Donner une tâche |
 | 1.39 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.33 à 1.39 (« approve the updated manual and staff training ») |
-| 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis sur la boutique de l’organisation sur le Marché. Sur staging. Approbation du propriétaire nécessaire |
+| 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : Les rendez-vous de votre personnel, Mes rendez-vous et le rappel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis sur la boutique de l’organisation sur le Marché. Sur staging. Approbation du propriétaire nécessaire |

@@ -54,6 +54,9 @@ export interface LearnerNotification {
   link: string;
   read: boolean;
   createdAt: Date | null;
+  /** An appointment near: its start (milliseconds) and time zone, for the small notice (features/appointments/reminder). */
+  startsAt?: number;
+  timeZone?: string;
 }
 
 export const NOTIFICATION_KINDS: Record<LearnerNotificationKind, { icon: string; classes: string }> = {
@@ -89,6 +92,7 @@ function toNotification(id: string, data: Record<string, unknown>): LearnerNotif
     link: link.startsWith('/') && !link.startsWith('//') ? link : '/notifications',
     read: data['read'] === true,
     createdAt: data['createdAt'] instanceof Timestamp ? data['createdAt'].toDate() : null,
+    ...(typeof data['startsAt'] === 'number' ? { startsAt: data['startsAt'], timeZone: typeof data['timeZone'] === 'string' ? data['timeZone'] : '' } : {}),
   };
 }
 

@@ -27,7 +27,7 @@ export interface Task {
 }
 
 /** What waits in another application, and is finished there. */
-export interface Line { kind: 'course' | 'step' | 'approval' | 'service' | 'support'; id: string; title: string; detail: string; due: string; link: string }
+export interface Line { kind: 'course' | 'step' | 'approval' | 'service' | 'support' | 'appointment'; id: string; title: string; detail: string; due: string; link: string }
 
 export interface Team { id: string; name: string; leadUid: string; leadName: string; members: Person[] }
 
@@ -54,9 +54,10 @@ export const LINE_KINDS: Record<Line['kind'], { label: string; icon: string }> =
   approval: { label: 'Waits for your approval', icon: 'approval' },
   service: { label: 'Service to provide', icon: 'handyman' },
   support: { label: 'Support request', icon: 'confirmation_number' },
+  appointment: { label: 'Appointment', icon: 'event' },
 };
 export const REPEATS: Record<Repeat, string> = { none: 'Does not repeat', day: 'Every day', week: 'Every week', month: 'Every month' };
-export const MISSING: Record<string, string> = { employment: 'My employment', courses: 'Courses', inventory: 'Assets and inventory', support: 'Support requests' };
+export const MISSING: Record<string, string> = { employment: 'My employment', courses: 'Courses', inventory: 'Assets and inventory', support: 'Support requests', appointments: 'Appointments' };
 
 export type Entry = { key: string; due: string; task: Task; line?: undefined } | { key: string; due: string; line: Line; task?: undefined };
 export interface Group { id: 'late' | 'today' | 'waiting' | 'soon' | 'later' | 'someday' | 'closed'; label: string; entries: Entry[] }

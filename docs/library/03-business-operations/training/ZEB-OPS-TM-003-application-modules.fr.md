@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.60
+version: 1.63
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -70,7 +70,12 @@ langue, le profil, les notifications et l’application installée.
 
 **Exercice (staging)**
 
-1. Créez un compte avec un nom inventé.
+1. Créez un compte avec un nom inventé (**S’inscrire** sur la page d’accueil) : vous êtes
+   connecté tout de suite, sans e-mail de confirmation. Déconnectez-vous (menu ☰), puis
+   reconnectez-vous.
+
+   ![Le formulaire Créez votre compte sur un téléphone](/images/guide/account/create.fr.png)
+
 2. Ajoutez une photo, votre ville et le mode sombre.
 3. Passez en Cameroun et en français, trouvez le blog, puis revenez.
 4. Installez l’application sur votre téléphone. Activez le mode avion et notez ce qui
@@ -90,8 +95,8 @@ langue, le profil, les notifications et l’application installée.
 3. Non. La page d’accueil, l’administration, les pages de réservation et
    d’organisation sont toujours claires.
 
-**En savoir plus :** UM-003 §3, §4, §5, §12. Articles : « Choosing your country on
-Zebron », « Installing the Zebron app (and using it offline) », « Phone notifications
+**En savoir plus :** UM-003 §3, §4, §5, §12. Articles : « Creating a Zebron
+account and signing in », « Choosing your country on Zebron », « Installing the Zebron app (and using it offline) », « Phone notifications
 and your WhatsApp number ».
 
 ---
@@ -685,7 +690,7 @@ savoir quel rôle fait quoi.
 4. Sa page vient d’une offre d’emploi. Le portail ne montre que les organisations qui
    ont fait une demande et ont été approuvées.
 
-**Mon travail et Mon équipe (15 minutes, staging seulement)**
+**Mon travail et Mon équipe (15 minutes)**
 
 **Objectif :** montrer à une organisation comment un gestionnaire donne du travail
 et comment le personnel le termine.
@@ -775,6 +780,12 @@ compte.
 4. Le lien privé du client : **Annuler ou modifier**.
 5. Confirmations WhatsApp : Zebron écrit le message, le personnel appuie sur Envoyer.
 6. Admin → Online booking.
+7. **Staging seulement :** comme personnel, la page **Rendez-vous** : **Aujourd’hui**,
+   **Ensuite**, le lieu ; et le petit rappel 15 à 20 minutes avant.
+
+![La page Rendez-vous d’un membre du personnel : aujourd’hui, puis la suite](/images/guide/appointments/my-appointments.fr.png)
+
+![Le petit rappel en bas à gauche de l’écran](/images/guide/appointments/reminder.fr.png)
 
 **Exercice (staging)**
 
@@ -782,12 +793,18 @@ compte.
    personne.
 2. Réservez-le comme client. Confirmez-le comme personnel.
 3. Fermez le salon un jour et vérifiez qu’aucune heure n’est proposée.
+4. Dans les réglages, mettez **Préavis minimum** à 0 et réservez une heure dans environ
+   30 minutes avec la personne dont le courriel de connexion est dans la liste du
+   personnel. Restez connecté avec ce compte : le rappel vient 15 à 20 minutes avant.
+   Fermez-le avec **×** et retrouvez-le sous la cloche. Remettez ensuite l’ancien
+   préavis.
 
 **Contrôle**
 
 1. « Aucune heure n’est proposée. » Que vérifiez-vous ?
 2. Un client a perdu le lien d’annulation. Qui l’aide ?
 3. Un membre du personnel ne voit aucune réservation. Pourquoi ?
+4. Il voit ses réservations mais ne reçoit rien sur son téléphone. Pourquoi ?
 
 **Réponses**
 
@@ -796,6 +813,9 @@ compte.
 2. L’entreprise : elle peut annuler la réservation. Le client la contacte
    directement.
 3. L’e-mail de sa connexion Zebron manque dans les réglages → Personnel.
+4. Les notifications ne sont pas activées sur ce téléphone, ou **Réservations** est
+   désactivé dans les réglages des notifications. La cloche et le petit rappel
+   fonctionnent quand même.
 
 **En savoir plus :** article « Appointments: online booking for small businesses ».
 
@@ -1863,4 +1883,7 @@ school, from the switch to the class lists (whole process) ».
 | 1.58 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : images de Mon travail et Mon équipe |
 | 1.58 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.29 à 1.58 (« approve the updated manual and staff training ») |
 | 1.59 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 14 : les liens dans l’assistant d’aide sont sur zebron.org, avec une image. Approbation du propriétaire nécessaire |
-| 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : avis sur les vendeurs et les services, sur staging seulement. Approbation du propriétaire nécessaire |
+| 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : Mon travail est publié. Approbation du propriétaire nécessaire |
+| 1.61 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : créer un compte et se connecter, avec une image et le nouvel article. Approbation du propriétaire nécessaire |
+| 1.62 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : les rendez-vous de chacun et le rappel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.63 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : avis sur les vendeurs et les services, sur staging seulement. Approbation du propriétaire nécessaire |

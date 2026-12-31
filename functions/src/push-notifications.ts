@@ -30,7 +30,7 @@ import { ListedKind, listedUpdate } from "./notification-list-core";
  * Categories (each person turns them on or off on /notifications):
  *   messages   a new chat message
  *   support    replies and status changes on support tickets
- *   bookings   new, cancelled or moved appointments (staff)
+ *   bookings   new, cancelled, moved or near appointments (staff)
  *   learning   courses assigned, assignments, reviews, due dates, group invitations
  *   community  comments, replies and mentions in Community
  *   jobs       the daily job alert
@@ -68,6 +68,9 @@ export interface PushMessage {
   listAs?: ListedKind;
   /** Its own line in that list; without it, one line per tag, the newest. */
   listId?: string;
+  /** An appointment near (appointments/staff-reminders.ts): a small notice on the screen until it starts. */
+  startsAt?: number;
+  timeZone?: string;
 }
 
 const clean = (value: unknown, max = 200): string => (typeof value === "string" ? value.trim().slice(0, max) : "");

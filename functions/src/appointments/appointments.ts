@@ -1,6 +1,6 @@
 /* eslint-disable max-len */
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
-import { DocumentReference, DocumentSnapshot, FieldValue, Firestore, Timestamp, Transaction, getFirestore } from "firebase-admin/firestore";
+import { DocumentReference, DocumentSnapshot, FieldValue, Firestore, Query, Timestamp, Transaction, getFirestore } from "firebase-admin/firestore";
 import { logger } from "firebase-functions";
 import { CallableRequest, HttpsError, onCall } from "firebase-functions/v2/https";
 import { onSchedule } from "firebase-functions/v2/scheduler";
@@ -8,7 +8,7 @@ import { onSchedule } from "firebase-functions/v2/scheduler";
 import { EMAIL_FREE_DAILY_LIMIT } from "../email-usage";
 import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "../form-guard";
 import { isPlatformAdministrator } from "../platform-admin-authorization";
-import { organizationManagerUids, sendPush, uidsForEmails } from "../push-notifications";
+import { organizationManagerUids, sendPush } from "../push-notifications";
 import {
   AppointmentEmailInput,
   AppointmentEmailKind,
@@ -35,6 +35,7 @@ import {
   weekdayOf,
   zonedMoment,
 } from "./slots";
+import { bookingTag, bookingsPage, endStaffReminder, staffAccount, staffIdsOf } from "./staff-reminders";
 
 /**
  * Appointments: online booking for small businesses (salons, barbers,
@@ -577,16 +578,16 @@ function emailFor(kind: AppointmentEmailKind, business: PublicBusiness, item: Re
 async function pushToTeam(business: PublicBusiness, item: Record<string, unknown>, appointmentId: string, title: string): Promise<void> {
   try {
     const staffEmail = business.staff.find((member) => member.id === item.staffId)?.email ?? "";
-    const [managers, staff] = await Promise.all([organizationManagerUids(business.organizationId), uidsForEmails(staffEmail ? [staffEmail] : [])]);
+    const [managers, staff] = await Promise.all([organizationManagerUids(business.organizationId), staffAccount(business.organizationId, staffEmail)]);
     const customer = String(((item.customer ?? {}) as Record<string, unknown>).name ?? "");
     const start = item.startAt instanceof Timestamp ? item.startAt.toMillis() : 0;
     const when = start ? formatWhen(start, business.settings.timeZone, business.settings.language === "fr" ? "fr" : "en") : "";
-    await sendPush([...managers, ...staff], {
+    await sendPush([...managers, staff], {
       category: "bookings",
       title,
       body: [customer, String(item.serviceName ?? ""), when].filter(Boolean).join(" · "),
-      url: `/partner/org/${business.organizationId}/appointments`,
-      tag: `booking-${appointmentId}`,
+      url: `${bookingsPage(business.organizationId)}?open=${appointmentId}`,
+      tag: bookingTag(appointmentId),
     });
   } catch (error) {
     logger.warn("Booking notification failed.", { error });
@@ -805,8 +806,10 @@ export const cancelManagedAppointment = onCall({ region: REGION }, async (reques
     });
     queueAppointmentEmail(db, transaction, emailFor("cancelled", business, item, snapshot.id), business.organizationId, snapshot.id);
   });
+  const cancelled = await snapshot.ref.get();
+  await endStaffReminder(cancelled.data() ?? {}, snapshot.id);
   await pushToTeam(business, snapshot.data() ?? {}, snapshot.id, "Booking cancelled by the customer");
-  return managedView(business, await snapshot.ref.get());
+  return managedView(business, cancelled);
 });
 
 export const rescheduleManagedAppointment = onCall({ region: REGION }, async (request) => {
@@ -861,6 +864,7 @@ export const rescheduleManagedAppointment = onCall({ region: REGION }, async (re
     queueAppointmentEmail(db, transaction, emailFor("rescheduled", business, { ...item, ...changes }, snapshot.id, token), business.organizationId, snapshot.id);
   });
   const moved = await snapshot.ref.get();
+  await endStaffReminder(moved.data() ?? {}, snapshot.id);
   await pushToTeam(business, moved.data() ?? {}, snapshot.id, "Booking moved by the customer");
   return managedView(business, moved);
 });
@@ -997,7 +1001,7 @@ interface StaffAccess {
   uid: string;
   /** Managers and above (and platform administrators) see and act on every booking. */
   isManager: boolean;
-  /** For staff: the staff entries linked to their sign-in email. */
+  /** The staff entries linked to their sign-in email (managers can take bookings too). */
   ownStaffIds: Set<string>;
 }
 
@@ -1019,14 +1023,7 @@ async function requireStaff(request: CallableRequest<unknown>): Promise<StaffAcc
   }
   if (!entitled) throw new HttpsError("failed-precondition", "This organization doesn't have Appointments.");
   const isManager = isAdmin || rank >= MANAGER_RANK;
-  const ownStaffIds = new Set<string>();
-  if (!isManager) {
-    const email = clean(request.auth?.token?.email, 200).toLowerCase();
-    if (email) {
-      const staff = await db.collection(`organizations/${organizationId}/appointmentStaff`).where("email", "==", email).get();
-      staff.docs.forEach((document) => ownStaffIds.add(document.id));
-    }
-  }
+  const ownStaffIds = new Set(await staffIdsOf(organizationId, request.auth?.token?.email));
   return { db, organizationId, uid, isManager, ownStaffIds };
 }
 
@@ -1080,10 +1077,14 @@ export const listAppointments = onCall({ region: REGION }, async (request) => {
   to = Math.min(to, from + MAX_LIST_DAYS * 86400000);
 
   const base = access.db.collection("organizations").doc(access.organizationId);
+  // Staff: only their own bookings are read (index staffId + startAt); none without a staff entry.
+  const own = [...access.ownStaffIds];
+  const all = base.collection("appointments");
+  const bookings: Query = access.isManager ? all : all.where("staffId", "in", own.length ? own : ["-"]);
   const [inRange, future, settings, staff, services] = await Promise.all([
-    base.collection("appointments").where("startAt", ">=", Timestamp.fromMillis(from)).where("startAt", "<", Timestamp.fromMillis(to)).orderBy("startAt").limit(MAX_LIST_ITEMS).get(),
+    bookings.where("startAt", ">=", Timestamp.fromMillis(from)).where("startAt", "<", Timestamp.fromMillis(to)).orderBy("startAt").limit(MAX_LIST_ITEMS).get(),
     // Requests waiting can be further ahead than the range.
-    base.collection("appointments").where("startAt", ">=", Timestamp.fromMillis(Math.max(now - 86400000, to))).orderBy("startAt").limit(500).get(),
+    bookings.where("startAt", ">=", Timestamp.fromMillis(Math.max(now - 86400000, to))).orderBy("startAt").limit(500).get(),
     base.collection("appointmentSettings").doc("main").get(),
     base.collection("appointmentStaff").get(),
     base.collection("appointmentServices").get(),
@@ -1109,6 +1110,9 @@ export const listAppointments = onCall({ region: REGION }, async (request) => {
     truncated: inRange.size >= MAX_LIST_ITEMS,
     canManageAll: access.isManager,
     linkedToStaff: access.isManager || access.ownStaffIds.size > 0,
+    /** The caller's own staff entries, for "My appointments". */
+    myStaffIds: own,
+    address: clean(settings.get("address"), 300),
     timeZone: clean(settings.get("timeZone")) || "America/New_York",
     confirmationChannel: clean(settings.get("confirmationChannel")) || "email",
     businessName: clean(settings.get("businessName"), 200),
@@ -1228,6 +1232,7 @@ export const updateAppointmentStatus = onCall({ region: REGION }, async (request
 
   logger.info("Appointment updated by staff.", { organizationId, appointmentId, action });
   const fresh = await ref.get();
+  if (action !== "confirm" && action !== "undo") await endStaffReminder(fresh.data() ?? {}, appointmentId);
   return { appointment: staffView(fresh.id, fresh.data() ?? {}), emailed: result.email };
 });
 

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.42
+version: 1.44
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -102,12 +102,13 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Partner Portal, Administration | Dashboard, people, roles, branding | Members; managers and above | /partner | ✔ | 11 | UM-001 §5 to §7 |
 | Contract & Billing | Applications, requests, agreement | Managers and above | Administration | ✔ | 11 | UM-001 §8 |
 | Banners, dashboards, mailbox | Tools to run the organization | Managers and above | Dashboard cards | ✔ | 11 | UM-001 §9 to §11 |
-| My work, My team | What a person has to do from every application in one list; tasks, repeating tasks, comments; teams with a lead | Staff and above; My team: managers and above, and team leads | First dashboard card; Workspace menu | **S** | 11 | UM-001 §5, UM-003 §6 |
+| My work, My team | What a person has to do from every application in one list; tasks, repeating tasks, comments; teams with a lead | Staff and above; My team: managers and above, and team leads | First dashboard card; Workspace menu | ✔ | 11 | UM-001 §5, UM-003 §6 |
 | About us / About our school | Mission, vision, team and rules in tabs, in French and English, with drafts, photos and versions of the rules | Staff and above read; owner, administrators and named editors write | Dashboard card; EduCore tabs | ✔ | 11 | UM-001 §5 |
 | Audit log | Who changed what | Administrators, owners | Administration | ✔ | 11 | UM-001 §14 |
 | Knowledge Center | Help articles of Zebron and the organization | Members read; staff write | Dashboard card | ✔ | 11 | UM-001 §12 |
 | Business Operations | Transactions, compliance, documents | Managers and above | Dashboard card | ✔ | 11 | Article "Business Operations" |
 | Appointments | Online booking for small businesses | Customers without an account; staff | /book/{address} | ✔ | 12 | Article "Appointments" |
+| My appointments and the reminder | A staff member's own appointments, today first; a small notice on the screen, the bell and the phone 15 to 20 minutes before; also in My work | Staff and above with their sign-in email on the staff list | Dashboard card Appointments | **S** | 12 | UM-003 §6, UM-001 §5 |
 | Zebron POS | Till for shops, sells offline | Staff and above | Its own website | ✔ see note | 13 | POS manual |
 | Zebron Assets & Inventory | Equipment, licences and services: who has what, QR tags, scanning, returns | Members see their equipment; staff and above the register | Dashboard card, once Zebron switches it on | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) |
 | Stock, transfers, counts by phone | One stock for shops and warehouses; a sale lowers it; count while selling | Staff see and count; managers change | **Assets and inventory → Stock**, **Counts** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §8 to §10 |
@@ -216,4 +217,6 @@ For organizations:
 | 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | Adjust photo in Market is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |
 | 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.41 | 2026-12-31 | Zebron owner | Approved 1.22 to 1.41 ("approve the updated manual and staff training") |
-| 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of Market sellers and services, on staging only. Owner approval needed |
+| 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | My work and My team: released. Owner approval needed |
+| 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | My appointments and the reminder, on staging only. Owner approval needed |
+| 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of Market sellers and services, on staging only. Owner approval needed |
