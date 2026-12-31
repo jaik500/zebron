@@ -46,7 +46,7 @@ const EXPLAIN: Partial<Record<ItemAction, string>> = {
         <button type="button" (click)="ref.close()" class="rounded-md p-1 text-slate-500 hover:bg-slate-100" [attr.aria-label]="'Close' | t"><mat-icon>close</mat-icon></button>
       </div>
 
-      <div class="grid min-h-0 flex-1 grid-cols-1 content-start gap-4 overflow-y-auto p-5">
+      <div class="grid min-h-0 flex-1 auto-rows-max grid-cols-1 content-start gap-4 overflow-y-auto p-5">
         @if (explanation) {
           <p class="m-0 text-sm text-slate-600">{{ explanation | t }}</p>
         }
