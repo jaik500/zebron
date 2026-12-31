@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-003
 title: "Zebron Games: question bank, riddles, Risk It or Keep It, and live games (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -84,7 +84,7 @@ language: en
 
 1. **The person who checks is not the person who wrote.** Their name is kept.
 2. **A question with a ranking behind it is secret.** One shown in Zebron Kids or in a live game can be seen by anyone, so it is never used in the Quiz of the Week or Risk It.
-3. **No repeats:** a Quiz of the Week question is used once. In Risk It, a player does not meet the same question again within 90 days.
+3. **No repeats:** a Quiz of the Week question is used once when there are prizes (section 4.1). In Risk It, a player does not meet the same question again within 90 days.
 4. **Copyright:** original questions, or facts in our own words. Never copied from a television show, a book or a website. Traditional riddles are allowed, in our own words.
 5. **Wrong questions:** players can report one after answering. It is withdrawn the same day, and the explanation says so.
 6. **Religion:** left out at the start. It needs checkers from each community.
@@ -141,6 +141,31 @@ Today the numbers 5 and 4 are fixed in the program, and nobody can change them. 
 
 With prizes on, Admin therefore refuses a quiz that is easier to guess than 1 in 1,000, says why, and asks for more questions or more answers. Prizes also always need all the answers right. Without prizes there is no such limit.
 
+**Correcting a quiz.** The owner asked on 31 December 2026 that a mistake can be corrected while nobody has played.
+
+| When | Today | Planned |
+| --- | --- | --- |
+| Before the opening time | **Back to draft** allows changes, but the opening time is lost and must be planned again | **Edit** directly. The opening time stays |
+| Open, nobody has sent answers | Impossible: only **Withdraw this question** or **Cancel this quiz** | **Edit** everything except the opening time |
+| Open, someone has sent answers | Withdraw a question (it counts as right for everyone), stay open longer, cancel | The same. Changing a question now would be unfair to those who answered |
+| Closed | Withdraw a question until the check is over | The same |
+
+- The administrator sees "Nobody has played yet: you can still change this quiz", or how many have played and why it is closed to changes.
+- If someone sends answers while the administrator is typing, the change is refused with a clear message and nothing is lost: they can withdraw the question.
+- Someone who opened the page before the change and answers after it is asked to load the corrected quiz first. Their answers are never compared with questions they did not see.
+- After a change, the name of the person who checked must be confirmed again.
+- Every change is recorded: who, when and which questions.
+
+**Using a past quiz again**
+
+- On a finished or cancelled quiz: **Use again** makes a new draft with the same questions, answers and explanations. All of it can be changed.
+- In a draft: **Take from past quizzes** shows earlier questions, with a search, the date they were used and how many people had them right.
+- The draft marks every question that was used before, with the date.
+- **With prizes on,** a question used before is refused: its right answer has been public since that quiz closed. Without prizes there is no such limit, only the mark.
+- The results, badges and streaks of the old quiz do not change.
+
+This replaces rule 3 of section 3 for the Quiz of the Week: a question may be used again when no prize depends on it.
+
 ### 4.2 Several quizzes, and quizzes with a sponsor
 
 Today only one quiz can run at a time, and the **Quiz** button in RondConnect opens it directly.
@@ -170,7 +195,7 @@ Today only one quiz can run at a time, and the **Quiz** button in RondConnect op
 - Each quiz has its own address, so that an announcement or a sponsor's poster opens the right one.
 - The streak counts the Quiz of the Week only. The other quizzes give their own badge.
 
-**For administrators,** Admin → Quizzes is one list with filters (draft, planned, open, finished; with or without a sponsor). Each quiz has its own title, dates, questions, number of answers, prizes and page of results. **Copy** starts a new quiz with the settings of an old one, without its questions.
+**For administrators,** Admin → Quizzes is one list with filters (draft, planned, open, finished; with or without a sponsor). Each quiz has its own title, dates, questions, number of answers, prizes and page of results. **Use again** starts a new quiz from an old one (section 4.1).
 
 | Rule | Why |
 | --- | --- |
@@ -323,7 +348,7 @@ Each phase is tested on staging in English and French on a phone, documented wit
 | Phase | What is done | Finished when |
 | --- | --- | --- |
 | **0. Prepare** | Decisions 1 to 6; a teacher's price for each checked question; 10 riddles tried with a few children | You have the price and have seen the riddles |
-| **A flexible quiz** | Section 4.1: number of questions and answers, true or false, badge, the safeguard, every text that says "five" | A quiz of 8 questions, some of them true or false, was played to the end on staging, and an old quiz still shows its results |
+| **A flexible quiz** | Section 4.1: number of questions and answers, true or false, badge, the safeguard, every text that says "five"; correcting a quiz nobody has played; using past quizzes again | A quiz of 8 questions, some of them true or false, was played to the end on staging; an open quiz was corrected before the first answer and refused after it; a past quiz was used again and still shows its own results |
 | **Several quizzes** (when needed) | Section 4.2: the Quizzes page, Admin → Quizzes, sponsors | Two quizzes, one of them with an invented sponsor, ran at the same time on staging without mixing answers, badges or prizes |
 | **1. Bank and riddles** | Admin → Question bank (write, check, withdraw, import from a spreadsheet); Riddles in Zebron Kids; choosing from the bank in the Quiz of the Week | 60 riddles are live and one quiz was prepared from the bank |
 | **2. Risk It or Keep It** | The game, the weekly ranking, reports, the numbers of section 8 | Four weeks played and a report written |
@@ -347,9 +372,10 @@ Each phase is tested on staging in English and French on a phone, documented wit
 | 8 | The name: Risk It or Keep It; in French "Tu gardes ou tu risques ?" | Yes. Check first that nobody uses it for a game |
 | 9 | May people play a live game without an account? | Yes, with a nickname only. Otherwise birthdays and classes will not work |
 | 10 | Is it free for organizations? | Yes, until at least five use it regularly. Then decide the package |
-| 11 | The flexible quiz (section 4.1) now, before the rest? | Yes. It is small, and no quiz is planned yet, so nothing is disturbed |
+| 11 | The flexible quiz (section 4.1, with corrections and past quizzes) now, before the rest? | Yes. It is small, and no quiz is planned yet, so nothing is disturbed |
 | 12 | When do we build several quizzes and sponsors (section 4.2)? | When a second quiz or a first sponsor is certain |
 | 13 | Do we agree on the sponsor rules: paid before, questions by Zebron, totals only, always marked? | Yes |
+| 14 | May a question from a past quiz be used again when prizes are on? | No: its answer is public. Without prizes, yes |
 
 ## 13. Related documents
 
@@ -364,3 +390,4 @@ Each phase is tested on staging in English and French on a phone, documented wit
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-31 | Zebron platform team (written with Claude) | First draft, from the owner's ideas of 31 December 2026 |
 | 0.2 | 2026-12-31 | Zebron platform team (written with Claude) | The owner's remarks: the number of questions and answers is a setting (section 4.1); several quizzes and sponsors (section 4.2). Decisions 11 to 13 added |
+| 0.3 | 2026-12-31 | Zebron platform team (written with Claude) | The owner's remarks: a quiz nobody has played can be corrected, also when it is open, and past quizzes can be used again (section 4.1). Decision 14 added |
