@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.29
+version: 1.30
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -117,8 +117,8 @@ Knowledge Center. That is how the next request becomes easy.
 
 | What they say | Fix |
 | --- | --- |
-| "Unable to sign in. Please check your email and password." | This message appears for every sign-in failure. Check in order: spelling of the email, how they created the account (Google or password), their connection. Then send a reset |
-| Forgot password | There is no link on the sign-in page. Admin → Users → the account → **Reset Password**: an email "Reset your Zebron password" goes to the account's address. Check spam |
+| "Unable to sign in. Please check your email and password." | This message appears for every sign-in failure. Check in order: spelling of the email, capital letters in the password, their connection. There is only email and password, no sign-in with Google. Then send a reset |
+| Forgot password | There is no link on the sign-in page. Admin → Users → the account → **Reset Password**: an email "Reset your Zebron password" goes to the account's address. Check spam. Article: "Creating a Zebron account and signing in" |
 | The reset email never arrives | Is it the right account? Is the daily email limit reached (Admin → Usage and costs)? Then escalate |
 | "An account with this email address already exists" | They have an account: sign in, or reset |
 | Changed email address | Section 9 first (check identity), then a platform administrator changes it in Admin → Users. It changes the sign-in |
@@ -934,4 +934,5 @@ number of sales, exact message, and "nothing was cleared".
 | 1.27 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.27 | 2026-12-31 | Zebron owner | Approved 1.19 to 1.27 ("approve the updated manual and staff training") |
 | 1.28 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released. Owner approval needed |
-| 1.29 | 2026-12-31 | Zebron platform team (written with Claude) | Questions about staff appointments and the reminder (staging only). Owner approval needed |
+| 1.29 | 2026-12-31 | Zebron platform team (written with Claude) | §6: corrected, there is no sign-in with Google; the new article on accounts. Owner approval needed |
+| 1.30 | 2026-12-31 | Zebron platform team (written with Claude) | Questions about staff appointments and the reminder (staging only). Owner approval needed |
