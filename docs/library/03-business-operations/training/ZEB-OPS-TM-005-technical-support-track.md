@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.36
+version: 1.37
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -408,7 +408,7 @@ contact to the Zebron owner.
 | I do not see the card **My work** | It needs the Staff role or higher in that organization |
 | A colleague is not in the list when I give a task | The person is a member, not staff. A manager gives them the Staff role, if they work there |
 | My work says "Could not be read just now" | One application did not answer; the rest is complete. If it stays, escalate with the name in the message |
-| Staff: I see no appointments ("Your sign-in email isn't on any staff entry") | A manager adds the email they sign in with: gear on **Appointments** → **Staff** |
+| Staff: I see no appointments ("Your sign-in email isn't on any staff entry") | A manager opens the gear on **Appointments** → **Staff**, clicks **Name** and chooses the person: the sign-in email is filled in. Then **Save**. Not in the list? They need the Staff role in the organization |
 | Staff: no reminder before my appointment | It comes 15 to 20 minutes before, only for **confirmed** appointments, to the person booked, and not once **Arrived** is pressed. Check the sign-in email under **Staff** and that the person still has the Staff role. On the phone: phone notifications on, **Bookings** on |
 | Delete a pupil | Not possible from the screen. **Mark as left**, reason **Added by mistake** |
 | A teacher sees another class | Escalate as urgent (security), with the school and the class, without names of pupils |
@@ -952,3 +952,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.34 | 2026-12-31 | Zebron platform team (written with Claude) | Tickets sent from a till (staging only). Owner approval needed |
 | 1.35 | 2026-12-31 | Zebron platform team (written with Claude) | Weekly quiz: ZPLT-QUZ-053 and the badge (staging). Owner approval needed |
 | 1.36 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school is on staging. Owner approval needed |
+| 1.37 | 2026-12-31 | Zebron platform team (written with Claude) | Staff without appointments: choose them in the Name list (staging only). Owner approval needed |

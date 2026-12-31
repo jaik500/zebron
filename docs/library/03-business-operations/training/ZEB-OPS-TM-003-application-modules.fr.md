@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.71
+version: 1.72
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -780,7 +780,12 @@ compte.
 **Démonstration**
 
 1. Les réglages de **Réservation en ligne** : **Page de réservation**, **Heures**,
-   **Personnel**, **Services**.
+   **Personnel**, **Services**. Dans **Personnel**, cliquez sur **Nom** et choisissez
+   une personne : son courriel de connexion est rempli. Écrivez ensuite un nom absent
+   de la liste et montrez la note jaune (staging seulement).
+
+![La liste Nom dans l’onglet Personnel : choisissez une personne de votre organisation](/images/guide/appointments/staff-list.fr.png)
+
 2. La page publique /book/{adresse} : service, personne, heure, coordonnées.
    Connecté, la barre de Zebron est en haut ; un client voit **Aller sur Zebron**
    en bas. **Visiter notre site** apparaît seulement si l'organisation a un site.
@@ -820,7 +825,8 @@ compte.
    minimum, jusqu’à quand on peut réserver, et que quelqu’un propose le service.
 2. L’entreprise : elle peut annuler la réservation. Le client la contacte
    directement.
-3. L’e-mail de sa connexion Zebron manque dans les réglages → Personnel.
+3. Il n’est pas lié dans les réglages → Personnel : choisissez-le dans la liste **Nom**, qui
+   remplit son courriel de connexion.
 4. Les notifications ne sont pas activées sur ce téléphone, ou **Réservations** est
    désactivé dans les réglages des notifications. La cloche et le petit rappel
    fonctionnent quand même.
@@ -1969,3 +1975,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.69 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : le quiz de la semaine avec le nombre de questions voulu, les corrections et les anciens quiz (staging). Approbation du propriétaire nécessaire |
 | 1.70 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : la barre de Zebron sur la page de réservation, **Aller sur Zebron**. Approbation du propriétaire nécessaire |
 | 1.71 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école est en staging, avec une image. Approbation du propriétaire nécessaire |
+| 1.72 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : la liste Nom de l’onglet Personnel (staging seulement). Approbation du propriétaire nécessaire |
