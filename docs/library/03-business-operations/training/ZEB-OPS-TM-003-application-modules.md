@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.82
+version: 1.83
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -164,7 +164,8 @@ its page.
 **Demonstrate**
 
 1. /jobs: search, filters, **Save**, a job page.
-2. My jobs: **New alert** (up to 5, one email a day).
+2. **My jobs**, the button at the left of the green bar on the job page: saved
+   jobs, then **New alert** (up to 5, one email a day).
 3. A job with **Apply** (employer's site) and one with **Apply Now** (on
    Zebron).
 4. /companies: country menu, **Follow**, **Claim its page** on a job.
@@ -1872,4 +1873,5 @@ switch to the class lists (whole process)".
 | 1.78 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the onboarding steps are released (ZEB-PLT-RN-163). Owner approval needed |
 | 1.80 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the new home of the school is on staging, with its picture. Owner approval needed |
 | 1.81 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: the ⋮ menu of the booking page on phones. Owner approval needed |
-| 1.82 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Owner approval needed |
+| 1.82 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: the **My jobs** button on a job page. Owner approval needed |
+| 1.83 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Owner approval needed |

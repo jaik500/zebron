@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.82
+version: 1.83
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -174,7 +174,8 @@ comment une entreprise obtient sa page.
 **Démonstration**
 
 1. /jobs : recherche, filtres, **Enregistrer**, la page d’une offre.
-2. Mes emplois : **Nouvelle alerte** (5 au plus, un e-mail par jour).
+2. **Mes emplois**, le bouton à gauche de la barre verte sur la page d’une offre :
+   les offres enregistrées, puis **Nouvelle alerte** (5 au plus, un e-mail par jour).
 3. Une offre dont le bouton mène au site de l’employeur, et une offre avec
    **Postuler** sur Zebron.
 4. /companies : le menu du pays, **Suivre**, et sur une offre le lien pour
@@ -1988,4 +1989,5 @@ school, from the switch to the class lists (whole process) ».
 | 1.78 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes d’intégration sont en ligne (ZEB-PLT-RN-163). Approbation du propriétaire nécessaire |
 | 1.80 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : le nouvel accueil de l’école est en staging, avec son image. Approbation du propriétaire nécessaire |
 | 1.81 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : le menu ⋮ de la page de réservation sur téléphone. Approbation du propriétaire nécessaire |
-| 1.82 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Rendez-vous : le lien vers le site vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.82 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : le bouton **Mes emplois** sur la page d’une offre. Approbation du propriétaire nécessaire |
+| 1.83 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Rendez-vous : le lien vers le site vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
