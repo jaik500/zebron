@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.58
+version: 1.59
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -597,7 +597,7 @@ does what.
 4. Its page was made from a job. The portal lists only organizations that
    applied and were approved.
 
-**My work and My team (15 minutes, staging only)**
+**My work and My team (15 minutes)**
 
 **Goal:** show an organization how a manager gives work and how staff finish it.
 
@@ -1701,3 +1701,4 @@ switch to the class lists (whole process)".
 | 1.56 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: adjusting photos in Market is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |
 | 1.57 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.58 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: pictures of My work and My team |
+| 1.59 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: My work is released. Owner approval needed |

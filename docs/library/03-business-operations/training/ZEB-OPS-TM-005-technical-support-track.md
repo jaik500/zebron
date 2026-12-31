@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.27
+version: 1.28
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -400,7 +400,7 @@ contact to the Zebron owner.
 | Where does the school write its mission and vision? | **About our school**, on the dashboard and in EduCore's tabs. Owner, administrators and the editors they name write it |
 | Staff do not see what was written on About our school | It is a draft: the editor presses **Publish**. Or the section is hidden or for the editors only, or the whole page is switched off (**Show this page to staff**) |
 | I cannot change About our school (ZPLT-ABT-001) | The owner or an administrator names the person under **Who may edit this page** |
-| I do not see the card **My work** (staging only) | It needs the Staff role or higher in that organization |
+| I do not see the card **My work** | It needs the Staff role or higher in that organization |
 | A colleague is not in the list when I give a task | The person is a member, not staff. A manager gives them the Staff role, if they work there |
 | My work says "Could not be read just now" | One application did not answer; the rest is complete. If it stays, escalate with the name in the message |
 | Delete a pupil | Not possible from the screen. **Mark as left**, reason **Added by mistake** |
@@ -930,3 +930,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.25 | 2026-12-27 | Zebron platform team (written with Claude) | Four questions about approved tills (staging only). Owner approval needed |
 | 1.26 | 2026-12-28 | Zebron platform team (written with Claude) | Questions about My work (staging only). Owner approval needed |
 | 1.27 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
+| 1.28 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released. Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.102
+version: 1.103
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -923,3 +923,4 @@ ticket at `/support`.
 | 1.100 | 2026-12-28 | Zebron platform team (written with Claude) | §6: My work: the list of the day, tasks, my job (staging only). Owner approval needed |
 | 1.101 | 2026-12-31 | Zebron platform team (written with Claude) | §7: adjusting Market photos is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |
 | 1.102 | 2026-12-31 | Zebron platform team (written with Claude) | §6: pictures of My work |
+| 1.103 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.58
+version: 1.59
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -633,7 +633,7 @@ savoir quel rôle fait quoi.
 4. Sa page vient d’une offre d’emploi. Le portail ne montre que les organisations qui
    ont fait une demande et ont été approuvées.
 
-**Mon travail et Mon équipe (15 minutes, staging seulement)**
+**Mon travail et Mon équipe (15 minutes)**
 
 **Objectif :** montrer à une organisation comment un gestionnaire donne du travail
 et comment le personnel le termine.
@@ -1806,3 +1806,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.56 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : l’ajustement des photos du Marché est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |
 | 1.57 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.58 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : images de Mon travail et Mon équipe |
+| 1.59 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : Mon travail est publié. Approbation du propriétaire nécessaire |

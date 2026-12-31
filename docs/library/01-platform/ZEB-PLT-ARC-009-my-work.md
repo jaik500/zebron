@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-009
 title: "My work: tasks, customer service, objectives and performance (plan)"
 application: Platform
 type: Architecture
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # My work: tasks, customer service, objectives and performance (plan)
 
-**Status:** on 27 December 2026 the owner chose **phase 1 first** ("My work and tasks"). It is on staging since 27 December 2026, not on zebron.org; what differs from the plan is in section 13. The other phases are not built. The decisions are in section 11. Drawings of the screens: `preview/my-work-preview.html`.
+**Status:** on 27 December 2026 the owner chose **phase 1 first** ("My work and tasks"). It is on zebron.org since 31 December 2026 (ZEB-PLT-RN-156); what differs from the plan is in section 13. The other phases are not built. The decisions are in section 11. Drawings of the screens: `preview/my-work-preview.html`.
 
 ## 1. The goal
 
@@ -261,3 +261,4 @@ The owner chose the order. For the other decisions phase 1 needs (2, 3, 4 and 7)
 | 0.1 | 2026-12-27 | Zebron platform team (written with Claude) | First version, for the owner's decision |
 | 0.2 | 2026-12-27 | Zebron platform team (written with Claude) | The owner chose phase 1 first; section 13: phase 1 as built (staging only) |
 | 0.3 | 2026-12-31 | Zebron platform team (written with Claude) | Section 13: checks on staging |
+| 0.4 | 2026-12-31 | Zebron platform team (written with Claude) | Phase 1 released on zebron.org (ZEB-PLT-RN-156) |
