@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.11
+version: 0.12
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -263,23 +263,23 @@ says which version it replaces. Print it and hand it out again. The comments are
 
 **Home** is the first page. Each school decides what is on it, so two schools can have different pages, and each role sees its own blocks.
 
-![The home of a demo school: its name and motto, Money of today, and the note End of the term](/images/guide/educore/home-school.en.png)
-
 | Block | Who can see it at most |
 | --- | --- |
-| Welcome to the school (name, motto, photo, where the year stands), The school in numbers, Our rules, Note of the school, Shortcuts | Everyone with a role |
+| Welcome to the school (image, name, motto, your words), Today at school, The school in numbers, Parents and pupils, Announcements, Next dates, Clubs and activities, Discipline and conduct, School library, Note of the school | Everyone with a role |
 | My classes | Teachers |
 | Progress of the term, Results of the term | Owner, head |
 | Money of today, Fees of the school year | Owner, head, bursar |
 | Pupils by level | Owner, head, bursar, registrar |
 
-**Arrange the page** (owner, head)
+**Coming soon.** Parents and pupils, Announcements, Clubs and activities, School library, the calendar and the number of clubs are not built yet. These blocks carry the mark **Coming soon** and show examples, not facts about your school. Take them off if you prefer to wait.
 
-![Arrange this page: three ready-made pages, then the blocks with arrows for the order and a cross to take one off](/images/guide/educore/home-arrange.en.png)
+**The image of the school** (owner, head): on **Arrange this page**, press **Choose a picture** under **Image of the school**. It is made smaller on your device and saved at once, for everyone. A wide photo of the building or the gate is best. **Do not use a photo that shows pupils.** Without an image, Zebron shows a drawn school with the name of yours. **Remove** brings the drawing back.
+
+**Arrange the page** (owner, head)
 
 1. Press **Arrange this page**.
 2. To begin again, choose **Balanced**, **Fees first** or **Results first**.
-3. Under **Blocks you can add**, press **Add**. Take one away with the cross. The page holds 12 blocks at most.
+3. Under **Blocks you can add**, press **Add**. Take one away with the cross. The page holds 20 blocks at most.
 4. Change the order with the arrows, or drag on a computer.
 5. Press the name of a block to change its title, its size, its number of lines and **Who sees it**.
 6. Under **See the page as**, choose a role and look. The numbers are those you see yourself.
@@ -287,16 +287,21 @@ says which version it replaces. Print it and hand it out again. The comments are
 
 A block never shows anybody more than their role allows. You can show it to fewer roles, not to more.
 
-![Home as a teacher sees it: the note, My classes with Enter marks, and Shortcuts, without any money](/images/guide/educore/home-teacher.en.png)
+**Note of the school** is your own text, for example "Before closing the term: 1. all marks, 2. remarks, 3. tell the head". **Never write about a pupil in it.**
 
-**Note of the school** is your own text, for example "Before closing the term: 1. all marks, 2. remarks, 3. tell the head". **Never write about a pupil in it.** **Shortcuts** are buttons to the pages you use most; each person sees only those they may open.
+**Your own words.** Open a block on the page Arrange to write the welcome, the hours of the school (Today at school) and the main rules, one on each line (Discipline and conduct). Until you do, Zebron shows a short welcome and four general rules, and says that the hours are not given yet.
+
+**View …** at the top right of a block opens the page with all the details.
 
 **What the numbers mean**
 
 - **Results of the term** counts only classes that have closed the term, and says how many. Each pupil counts once in the average of the school.
 - **Fees of the school year** gives the same sums as **Who owes**, for all classes. It is worked out at most once an hour and shows the time.
 - **Progress of the term** says for each class: term still open, closed, or report cards published. Press a class to open it.
-- The motto and the photo come from **About our school**. The photo is shown on a computer, not on a phone.
+- **Today at school** counts Monday to Friday inside a term. It does not know public holidays yet.
+- **Next dates** shows when your terms begin and end.
+- **Fees of the school year**: the percentage is what is paid of all that is to be received.
+- The motto comes from **About our school**.
 
 When Zebron makes a new block, the owner and the head see **New blocks** beside the button. It is not on your page until you add it.
 
@@ -327,3 +332,4 @@ yourself.
 | 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 3: the page About our school is on zebron.org for every organization (ZEB-PLT-RN-149) |
 | 0.10 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: the home of the school and how to arrange it (not on staging yet; no pictures yet) |
 | 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: on staging, with pictures; the picture of the pupils' list taken again (the menu starts with Home) |
+| 0.12 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: snapshots with a link instead of shortcuts, image of the school, new blocks, Coming soon. New pictures to be taken on staging |

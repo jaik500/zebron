@@ -16,38 +16,40 @@ const EVERYONE: readonly Role[] = ROLES;
  */
 export const WIDGET_ROLES = {
   welcome: EVERYONE,
+  today: EVERYONE,
   numbers: EVERYONE,
+  portals: EVERYONE,
   myClasses: ["teacher"],
-  progress: ["owner", "head"],
-  results: ["owner", "head"],
-  moneyToday: ["owner", "head", "bursar"],
   feesYear: ["owner", "head", "bursar"],
+  announcements: EVERYONE,
+  results: ["owner", "head"],
+  events: EVERYONE,
+  progress: ["owner", "head"],
+  moneyToday: ["owner", "head", "bursar"],
   levels: ["owner", "head", "bursar", "registrar"],
+  clubs: EVERYONE,
   rules: EVERYONE,
+  library: EVERYONE,
   note: EVERYONE,
-  links: EVERYONE,
 } as const satisfies Record<string, readonly Role[]>;
 export type WidgetType = keyof typeof WIDGET_ROLES;
 /** The school's own widgets: there may be several. */
-export const OWN_WIDGETS: readonly WidgetType[] = ["note", "links"];
+export const OWN_WIDGETS: readonly WidgetType[] = ["note"];
+/** Widgets with words of the school, and how long these may be. */
+export const TEXT_LIMITS: Partial<Record<WidgetType, number>> = {welcome: 300, today: 60, rules: 400, note: 600};
 
-export const WIDGET_SIZES = ["s", "m", "f"] as const;
+export const WIDGET_SIZES = ["s", "m", "l", "f"] as const;
 export type WidgetSize = (typeof WIDGET_SIZES)[number];
 /** How many lines a list shows; 0: all. */
 export const WIDGET_LINES = [5, 10, 20, 0] as const;
-/** The pages a shortcut can open. */
-export const LINK_PAGES = ["pupils", "import", "classes", "marks", "results", "cards", "fees", "day", "lists", "settings"] as const;
-export type LinkPage = (typeof LINK_PAGES)[number];
-export const HOME_LIMITS = {widgets: 12, title: 60, note: 600} as const;
+export const HOME_LIMITS = {widgets: 20, title: 60} as const;
 
 export interface HomeWidget {
   id: string; type: WidgetType; size: WidgetSize; roles: Role[]; lines: number;
   /** Empty: the widget's own name. */
   title: {en: string; fr: string};
-  /** Of a note. */
+  /** The words of the school: TEXT_LIMITS says which widgets have them. */
   text: {en: string; fr: string};
-  /** Of the shortcuts. */
-  pages: LinkPage[];
 }
 /** `known`: the widgets that existed when the page was saved; any other is new to the school. */
 export interface HomeLayout {widgets: HomeWidget[]; known: WidgetType[]}
@@ -73,13 +75,11 @@ export function checkHome(value: unknown): HomeLayout {
     const chosen = Array.isArray(row.roles) ? row.roles : [];
     const roles = (WIDGET_ROLES[type] as readonly Role[]).filter((role) => chosen.includes(role));
     if (!roles.length) throw wrong("Choose who sees each block.");
-    const text = type === "note" ? pair(row.text, (item) => cleanNote(item, HOME_LIMITS.note)) : {en: "", fr: ""};
+    const longest = TEXT_LIMITS[type];
+    const text = pair(row.text, (item) => longest ? cleanNote(item, longest) : "");
     if (type === "note" && !text.en && !text.fr) throw wrong("Write the text of the note.");
-    const wanted = Array.isArray(row.pages) ? row.pages : [];
-    const pages = type === "links" ? LINK_PAGES.filter((page) => wanted.includes(page)) : [];
-    if (type === "links" && !pages.length) throw wrong("Choose at least one shortcut.");
     return {
-      id, type, roles, text, pages,
+      id, type, roles, text,
       size: WIDGET_SIZES.find((size) => size === row.size) ?? "m",
       lines: WIDGET_LINES.find((lines) => lines === row.lines) ?? 5,
       title: pair(row.title, (item) => cleanText(item, HOME_LIMITS.title)),

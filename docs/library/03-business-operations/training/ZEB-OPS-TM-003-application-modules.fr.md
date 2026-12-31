@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.71
+version: 1.72
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1848,8 +1848,6 @@ d’établissement. (c) Non, l’école remet le papier.
 
 **Cinquième partie : l’accueil de l’école** (20 minutes)
 
-![Organiser cette page : trois pages toutes prêtes, puis les blocs avec des flèches pour l’ordre et une croix pour en retirer un](/images/guide/educore/home-arrange.fr.png)
-
 **Démonstration**
 
 1. En chef d’établissement : **Accueil**. Nommez chaque bloc et dites d’où viennent ses chiffres.
@@ -1861,7 +1859,7 @@ d’établissement. (c) Non, l’école remet le papier.
 **Exercice (staging)**
 
 1. Ajoutez une **Note de l’école** avec trois étapes de fin de trimestre. Montrez-la aux enseignants seulement.
-2. Ajoutez des **Raccourcis** avec **Qui doit**. Regardez en enseignant : le bouton est-il là ?
+2. Sous **Image de l’école**, choisissez une photo d’un bâtiment (jamais avec des élèves), regardez **Accueil**, puis **Retirer**. Quels blocs disent **Bientôt disponible** ?
 3. Comparez **Frais de l’année scolaire** avec les classes dans **Qui doit**.
 4. Choisissez **Équilibrée** et enregistrez, pour que le groupe suivant parte de la même page.
 
@@ -1870,7 +1868,7 @@ de la page n’est pas celle que le chef d’établissement attendait. Que regar
 (c) L’intendant a pris un paiement il y a une minute et **Frais de l’année scolaire** n’a pas
 changé. Une erreur ?
 
-**Réponses :** exercice 2 : non, chacun ne voit que les raccourcis qu’il peut ouvrir. (a) Non. Une
+**Réponses :** exercice 2 : l’école dessinée revient ; Parents et élèves, Annonces, Clubs et activités, Bibliothèque de l’école, le calendrier et le nombre de clubs ne sont pas encore construits et montrent des exemples. (a) Non. Une
 école peut montrer un bloc à moins de rôles, jamais à plus. (b) Combien de classes ont clôturé le
 trimestre : elles seules comptent, et chaque élève compte une fois. (c) Non. Le calcul se fait au
 plus une fois par heure ; l’heure est sous les chiffres. **Argent du jour** contient le paiement
@@ -1969,3 +1967,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.69 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : le quiz de la semaine avec le nombre de questions voulu, les corrections et les anciens quiz (staging). Approbation du propriétaire nécessaire |
 | 1.70 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : la barre de Zebron sur la page de réservation, **Aller sur Zebron**. Approbation du propriétaire nécessaire |
 | 1.71 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école est en staging, avec une image. Approbation du propriétaire nécessaire |
+| 1.72 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : aperçus, image de l’école, Bientôt (cette version pas encore en staging). Approbation du propriétaire nécessaire |

@@ -30,6 +30,7 @@ rules_version = '2';
 //                                                       condition photos in Assets & Inventory
 //   organizations/{organizationId}/products/{file}      pictures of products (Zebron POS, Assets & Inventory)
 //   organizations/{organizationId}/about/staff/{file}   photos on the About page, for staff
+//   organizations/{organizationId}/schools/{file}       image on the home of a school (Zebron EduCore)
 service firebase.storage {
   match /b/{bucket}/o {
 
@@ -263,6 +264,15 @@ service firebase.storage {
     // never listed, and never public.
     match /organizations/{organizationId}/about/staff/{fileName} {
       allow get: if signedIn() && (isPlatformAdmin() || organizationRank(organizationId) >= 2);
+    }
+
+    // ------------------------------------------------------------
+    // IMAGE OF A SCHOOL (ZEB-EDU-ARC-001 section 14)
+    // ------------------------------------------------------------
+    // Written only by educoreAction. Teachers may be plain members, so
+    // everyone in the organization opens it; never listed, never public.
+    match /organizations/{organizationId}/schools/{fileName} {
+      allow get: if signedIn() && (isPlatformAdmin() || organizationRank(organizationId) >= 1);
     }
 
     // ------------------------------------------------------------
