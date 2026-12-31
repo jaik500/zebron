@@ -1106,7 +1106,21 @@ protected readonly dashboardCards = computed<DashboardCard[]>(() => {
       return [];
     }
 
-    return [...this.dashboardCards(), ...this.aboutCard()];
+    return [...this.workCard(), ...this.dashboardCards(), ...this.aboutCard()];
+  });
+
+  /** My work: the first card of staff and above, in every organization. */
+  private readonly workCard = computed<DashboardCard[]>(() => {
+    const organizationId = this.organizationStore.selectedOrganizationId();
+    if (!organizationId || !this.access.isStaffOrAbove()) return [];
+    return [{
+      id: 'work',
+      title: 'My work',
+      description: 'Your tasks, courses, approvals and requests in one list, and your job in this organization.',
+      icon: 'task_alt',
+      route: `/partner/org/${organizationId}/work`,
+      enabled: true,
+    }];
   });
 
   /** About our school / About us: not an application, every organization has it and can switch it off. */

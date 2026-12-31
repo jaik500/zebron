@@ -11,6 +11,8 @@
  * No look-behind in the patterns: iPhones before iOS 16.4 cannot read it.
  */
 
+import { LINKED_PAGES } from './zebron-pages';
+
 export interface MessagePart {
   text: string;
   bold?: boolean;
@@ -18,7 +20,7 @@ export interface MessagePart {
   strike?: boolean;
   underline?: boolean;
   code?: boolean;
-  /** https:, http:, mailto: or tel: address, always built here. */
+  /** https:, http:, mailto: or tel: address, or a Zebron path (/resources), always checked here. */
   href?: string;
 }
 
@@ -32,8 +34,16 @@ export interface MessageBlock {
 export interface TextFormatOptions {
   /** Read ++text++ as underlined (posts only). */
   underline?: boolean;
-  /** Read [label](https://…) as a link named label (the help assistant's answers and sources). */
+  /**
+   * Read [label](address) as a link named label, and Zebron's own pages (/resources) as links
+   * (the help assistant's answers and sources).
+   */
   markdownLinks?: boolean;
+  /**
+   * Only these addresses become links (collectLinks()); others stay plain text. The help
+   * assistant gives the addresses in an answer's sources, so an invented one is never a link.
+   */
+  onlyLinks?: ReadonlyMap<string, string> | null;
 }
 
 type Style = Pick<MessagePart, 'bold' | 'italic' | 'strike' | 'underline'>;
@@ -50,8 +60,14 @@ const PHONE = /(?:(?:\+|00)[1-9](?:[ .()-]{0,2}\d){7,14}|6\d{8}|6\d{2}(?:[ .-]\d
 const WORD = /[\p{L}\p{N}]/u;
 const isWord = (char: string | undefined) => !!char && WORD.test(char);
 
-/** [label](https://address), the address allowed one level of brackets (Wikipedia pages). */
-const MARKDOWN_LINK = /\[([^\[\]\n]{1,200})\]\(((?:https?:\/\/)[^\s()<>]+(?:\([^\s()<>]*\)[^\s()<>]*)*)\)/iy;
+/** [label](address), spaces around the address allowed (the model writes them), and one level of brackets in it (Wikipedia pages). */
+const MARKDOWN_LINK = /\[([^\[\]\n]{1,200})\]\( {0,3}((?:https?:\/\/|mailto:|tel:|\/(?!\/))[^\s()<>]+(?:\([^\s()<>]*\)[^\s()<>]*)*) {0,3}\)/iy;
+
+const PATH = /\/[a-z][\w%./?=&#-]*/iy;
+/** One of Zebron's own pages, with nothing unusual in the address. */
+const ZEBRON_PAGE = new RegExp(
+  `^/(?:${LINKED_PAGES.join('|')})` + String.raw`(?:/[\w-]+(?:\.[\w-]+)*)*/?(?:\?[\w%.=&-]*)?(?:#[\w-]*)?$`,
+);
 
 /** The match of a sticky pattern exactly at a place, or ''. */
 function matchAt(pattern: RegExp, text: string, index: number): string {
@@ -83,11 +99,91 @@ function webAddress(typed: string): string | null {
   }
 }
 
-function linkAt(text: string, index: number): MessagePart | null {
+/** "/resources" at a place in the text, or null. "/jobs/:id" and "/admin/..." are examples, not pages. */
+function pageAt(text: string, index: number): MessagePart | null {
+  if (/[.:}>…\\-]/.test(text[index - 1] ?? ' ')) return null;
+  const typed = trimLink(matchAt(PATH, text, index) || ' ');
+  const rest = text.slice(index + typed.length, index + typed.length + 2);
+  if (!ZEBRON_PAGE.test(typed) || /^\/?[<{*…]|^:\S/.test(rest) || (typed.endsWith('/') && rest[0] === '.')) return null;
+  return { text: typed, href: typed };
+}
+
+/** The address of a written link, made safe, or null. */
+function writtenAddress(typed: string): string | null {
+  if (/^https?:/i.test(typed)) return webAddress(typed);
+  if (typed.startsWith('/')) return ZEBRON_PAGE.test(typed) ? typed : null;
+  if (/^mailto:/i.test(typed)) {
+    const email = typed.slice(7);
+    return email && matchAt(EMAIL, email, 0) === email ? `mailto:${email}` : null;
+  }
+  if (!/^tel:/i.test(typed)) return null;
+  const digits = typed.slice(4).replace(/[ .()-]/g, '');
+  return /^\+?\d{3,15}$/.test(digits) ? `tel:${digits}` : null;
+}
+
+/** "https://bank.com" as the name of a link to another site would mislead: the real address is shown. */
+function honestLabel(label: string, href: string): string {
+  const looksLikeAddress = /^(?:https?:\/\/|www\.)/i.test(label) || matchAt(BARE, label, 0) === label;
+  const shown = looksLikeAddress ? webAddress(label) : null;
+  if (!shown) return label;
+  const site = (address: string) => (/^https?:/.test(address) ? new URL(address).hostname.replace(/^www\./, '') : '');
+  return site(shown) === site(href) ? label : href;
+}
+
+/** Two ways to write one address give the same key: www, http or https, capital letters in the site, a last "/". */
+function linkKey(href: string): string {
+  if (href.startsWith('tel:')) return `tel:${href.replace(/\D/g, '').slice(-9)}`;
+  if (href.startsWith('mailto:')) return href.toLowerCase();
+  const tidy = (path: string) => path.replace(/\/(?=$|[?#])/, '');
+  if (href.startsWith('/')) return tidy(href);
+  const url = new URL(href);
+  return `web:${url.host.replace(/^www\./, '')}${tidy(url.pathname + url.search + url.hash)}`;
+}
+
+/** The addresses in some texts, for `onlyLinks`. `more`: addresses known without a text (a card's website). */
+export function collectLinks(
+  texts: readonly string[],
+  more: readonly (string | null | undefined)[] = [],
+): Map<string, string> {
+  const links = new Map<string, string>();
+  const add = (href: string) => {
+    if (!links.has(linkKey(href))) links.set(linkKey(href), href);
+    // zebron.org/pricing in a source, /pricing in the answer: the same page.
+    const path = pathInZebron(href, 'https://zebron.org');
+    if (path && path !== '/' && !links.has(linkKey(path))) links.set(linkKey(path), path);
+  };
+  for (const text of texts) {
+    for (const block of formatMessage(text, { markdownLinks: true })) {
+      for (const part of block.parts) if (part.href) add(part.href);
+    }
+  }
+  for (const address of more) {
+    const href = address ? writtenAddress(address) : null;
+    if (href) add(href);
+  }
+  return links;
+}
+
+/** The address in the sources that a link stands for, if any. */
+function sourceAddress(href: string, sources: ReadonlyMap<string, string>): string | undefined {
+  const found = sources.get(linkKey(href));
+  if (found) return found;
+  // /find/job in a source, https://zebron.org/find/job in the answer: the same page.
+  const path = pathInZebron(href, 'https://zebron.org');
+  return path ? sources.get(linkKey(path)) : undefined;
+}
+
+/** The same addresses without Zebron's administration pages, for everyone but its administrators. */
+export function withoutAdminPages(links: ReadonlyMap<string, string>): Map<string, string> {
+  return new Map([...links].filter(([, href]) => !/^\/admin(?![\w-])/i.test(pathInZebron(href, 'https://zebron.org') ?? href)));
+}
+
+function linkAt(text: string, index: number, options: TextFormatOptions = {}): MessagePart | null {
   const before = text[index - 1];
   if (isWord(before) || before === '@' || before === '/') return null;
 
   const char = text[index];
+  if (char === '/' && options.markdownLinks) return pageAt(text, index);
   if (/[+0-9(]/.test(char) && before !== '.' && before !== '-') {
     const phone = matchAt(PHONE, text, index);
     if (phone) {
@@ -103,6 +199,8 @@ function linkAt(text: string, index: number): MessagePart | null {
 
   const typed = trimLink(matchAt(WEB, text, index) || matchAt(BARE, text, index) || ' ');
   if (typed.length < 4) return null;
+  // https://zebron.org/jobs/{id} is an example, not a page.
+  if (options.markdownLinks && (/[{}…]/.test(typed) || /^[<{…]/.test(text.slice(index + typed.length, index + typed.length + 1)))) return null;
   const href = webAddress(typed);
   return href ? { text: typed, href } : null;
 }
@@ -126,6 +224,17 @@ function inline(text: string, style: Style, options: TextFormatOptions): Message
     plain = '';
   };
 
+  /** Adds a link, or its words alone when the address is not one of `onlyLinks`. */
+  const pushLink = (link: { text: string; href: string }) => {
+    const href = options.onlyLinks ? sourceAddress(link.href, options.onlyLinks) : link.href;
+    if (!href) {
+      plain += link.text;
+      return;
+    }
+    flush();
+    parts.push({ text: link.text, href, ...style });
+  };
+
   let index = 0;
   while (index < text.length) {
     const char = text[index];
@@ -134,6 +243,13 @@ function inline(text: string, style: Style, options: TextFormatOptions): Message
     if (char === '`') {
       const end = text.indexOf('`', index + 1);
       if (end > index + 1) {
+        // `/resources` written as code is still a page to open.
+        const page = options.markdownLinks ? linkAt(text.slice(index + 1, end), 0, options) : null;
+        if (page?.href && page.text.length === end - index - 1) {
+          pushLink({ text: page.text, href: page.href });
+          index = end + 1;
+          continue;
+        }
         flush();
         parts.push({ text: text.slice(index + 1, end), code: true, ...style });
         index = end + 1;
@@ -157,19 +273,17 @@ function inline(text: string, style: Style, options: TextFormatOptions): Message
     if (options.markdownLinks && char === '[') {
       MARKDOWN_LINK.lastIndex = index;
       const found = MARKDOWN_LINK.exec(text);
-      const href = found ? webAddress(found[2]) : null;
+      const href = found ? writtenAddress(found[2]) : null;
       if (found && href) {
-        flush();
-        parts.push({ text: found[1].trim() || found[2], href, ...style });
+        pushLink({ text: honestLabel(found[1].trim() || href, href), href });
         index += found[0].length;
         continue;
       }
     }
 
-    const link = linkAt(text, index);
-    if (link) {
-      flush();
-      parts.push({ ...link, ...style });
+    const link = linkAt(text, index, options);
+    if (link?.href) {
+      pushLink({ text: link.text, href: link.href });
       index += link.text.length;
       continue;
     }

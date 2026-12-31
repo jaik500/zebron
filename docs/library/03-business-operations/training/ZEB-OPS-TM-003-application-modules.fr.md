@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.53
+version: 1.56
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -541,7 +541,7 @@ groups: create, join and invite ».
 1. Marché : ville, recherche, filtres, **Est-ce toujours disponible ?**, **Faire une
    offre**, **Signaler cet article**.
 2. **Vendre** : âge, articles interdits, photos, **Publier**, **Renouveler**.
-   Photos (staging seulement) : **Ajuster la photo** s’ouvre pour une photo qui
+   Photos : **Ajuster la photo** s’ouvre pour une photo qui
    n’est pas carrée. Montrez **Remplir le carré** avec **Zoom**, **Voir la photo
    entière**, **Pivoter** et **Passer** ; puis **Ajuster**, **‹ ›** et l’étoile dans le
    formulaire.
@@ -632,6 +632,31 @@ savoir quel rôle fait quoi.
    urgent, un administrateur de la plateforme désactive le compte.
 4. Sa page vient d’une offre d’emploi. Le portail ne montre que les organisations qui
    ont fait une demande et ont été approuvées.
+
+**Mon travail et Mon équipe (15 minutes, staging seulement)**
+
+**Objectif :** montrer à une organisation comment un gestionnaire donne du travail
+et comment le personnel le termine.
+
+1. Comme gestionnaire : tableau de bord, carte **Mon travail**, onglet **Mon
+   équipe**, **Donner une tâche** à un membre du personnel, pour aujourd’hui.
+2. Avec le compte de cette personne : ouvrez **Mon travail**, appuyez sur la tâche,
+   **Je m’en occupe**, puis **Je suis bloqué(e)** avec une raison.
+3. Comme gestionnaire : la cloche montre la raison. Répondez par un commentaire.
+4. Avec le compte de la personne : **Terminé**. La tâche quitte Mon équipe.
+5. Comme gestionnaire : **Nouvelle équipe** avec un chef qui n’est pas
+   gestionnaire. Le chef a maintenant l’onglet **Mon équipe**, avec ces personnes
+   seulement.
+
+**Exercice (staging) :** donnez une tâche qui se répète chaque jour, terminez-la et
+trouvez la suivante.
+
+**Erreurs fréquentes :** chercher un membre qui n’est pas du personnel (il n’est
+pas dans la liste) ; chercher des objectifs ou des évaluations (pas construits).
+
+**Contrôle :** qui voit une tâche que quelqu’un a notée pour soi ? *Cette personne
+seulement, pas même le propriétaire.* Qui peut dire qu’une tâche est terminée ?
+*Seulement la personne qui l’a.*
 
 **Deuxième partie : la page À propos de nous (15 minutes)**
 
@@ -879,7 +904,8 @@ products », « Training: give your products pictures and two names ».
 **Démonstration**
 
 1. **Demander de l’aide** : une question, ses sources, puis ouvrir une demande
-   d’assistance.
+   d’assistance. Ouvrez une source et touchez un lien (staging seulement) : une page de Zebron
+   s’ouvre sur place, un autre site (petite flèche) dans un nouvel onglet.
 2. /support : catégorie, urgence, **Qui doit vous aider ?**
 3. En tant que gestionnaire d’une organisation : **Demandes des membres**, note
    interne, **Transmettre à l’assistance Zebron**.
@@ -1771,3 +1797,6 @@ school, from the switch to the class lists (whole process) ».
 | 1.51 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : ajuster les photos dans le Marché (staging seulement). Approbation du propriétaire nécessaire |
 | 1.52 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : caisses approuvées et **Peut utiliser la caisse** (staging seulement). Approbation du propriétaire nécessaire |
 | 1.53 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Module Marché : images de l’ajustement des photos. Approbation du propriétaire nécessaire |
+| 1.54 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 14 : les liens dans l’assistant d’aide (staging seulement). Approbation du propriétaire nécessaire |
+| 1.55 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11, Mon travail et Mon équipe (staging seulement). Approbation du propriétaire nécessaire |
+| 1.56 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : l’ajustement des photos du Marché est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |

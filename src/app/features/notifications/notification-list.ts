@@ -9,12 +9,13 @@ import type { LearnerNotification } from './learner-notification.service';
  * (tests/unit/notification-list.test.ts).
  */
 
-export type NotificationSource = 'rondconnect' | 'learning' | 'jobs' | 'inventory' | 'helpdesk' | 'support' | 'appointments' | 'other';
+export type NotificationSource = 'rondconnect' | 'learning' | 'jobs' | 'inventory' | 'helpdesk' | 'support' | 'appointments' | 'work' | 'other';
 export type NotificationTab = 'all' | NotificationSource;
 
 /** The applications, in the order of the filters. */
 export const NOTIFICATION_APPS: readonly { key: NotificationSource; label: string; icon: string }[] = [
   { key: 'rondconnect', label: 'RondConnect', icon: 'forum' },
+  { key: 'work', label: 'My work', icon: 'task_alt' },
   { key: 'learning', label: 'Learning', icon: 'school' },
   { key: 'jobs', label: 'Jobs', icon: 'work' },
   { key: 'inventory', label: 'Assets and inventory', icon: 'inventory_2' },
@@ -31,6 +32,7 @@ export function sourceOf(item: Pick<LearnerNotification, 'id' | 'kind'>): Notifi
       return /^inventory_(change|service)_/.test(item.id) ? 'helpdesk' : 'inventory';
     case 'jobs':
     case 'support':
+    case 'work':
     case 'other':
       return item.kind;
     case 'bookings':

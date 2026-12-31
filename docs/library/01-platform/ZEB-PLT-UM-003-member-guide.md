@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.97
+version: 1.101
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -144,6 +144,19 @@ card to open it.
 > **If it doesn't work:** "The signed-in account does not match…": sign in with
 > the invited address (**Use Another Account**). "No longer available": ask for
 > a new invitation. "Already been accepted": you are already a member.
+
+**My work**: if you are staff, the first card shows everything you have to do:
+tasks from your manager, courses, onboarding steps, approvals and requests, with
+what is late at the top.
+
+1. Press a task to read it, and **I am doing it** when you start.
+2. Press **Done** when it is finished.
+3. Press **I am blocked** when you cannot go on, and say why. The person who gave
+   you the task is told.
+4. **Add a task for myself** is a private note: nobody else sees it.
+
+The tab **My profile** shows your job title, manager and team, and opens your
+contract and onboarding.
 
 **About your organization**: if you are staff, the card
 **About us**, or **About our school**, opens your organization's mission,
@@ -311,8 +324,7 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
   or **Negotiable**, condition, city and neighbourhood, and delivery or
   pickup, then **Publish**. Company owners and administrators can **Sell
   as** their company.
-- **Adjust your photos** (staging only for now): the list shows photos as
-  squares. A photo that is
+- **Adjust your photos:** the list shows photos as squares. A photo that is
   not square opens in **Adjust photo** when you pick it. **Fill the square**
   keeps the part inside the frame: drag the frame, drag a corner or use
   **Zoom**. **Show the whole photo** cuts nothing and puts the photo on a
@@ -728,8 +740,13 @@ their service.
   shows what you saw last. Some things still need a connection (new pages,
   calls, **Ask for help**, payments).
 - **Zooming in**: if you zoom in on a phone (two fingers, or the browser zooming
-  into a form field) and leave the screen still for 10 seconds, the page goes
-  back to its normal size so the form fits the screen. Zoom in again any time.
+  into a form field), for example to read a wide table, and then leave the
+  screen still for 10 seconds, the page goes back to the size of the screen, at
+  the same place. Zoom in again any time. It waits while your finger is on the
+  screen, while you fill in a field you can see, while text is selected, and
+  while a window or a photo is open. To keep pages as big as you make them, tick
+  **Profile → Settings → Appearance → Keep my zoom** (phones and tablets; for
+  that device only).
 - **Updates**: when **A new version of Zebron is ready** appears, press
   **Reload**.
 - **Shared computers**: don't install Zebron or keep documents; sign out before
@@ -739,8 +756,9 @@ their service.
 
 - **Help articles** (Knowledge Center): page addresses in an article are links. They open in a new tab, so the article stays open.
 - **Ask for help** (the robot, bottom right) answers from Zebron's help articles and your
-  organization's, matched to your role, and lists its **sources**. Links in answers and sources open: Zebron pages
-  in place, other websites in a new tab. AI answers can be wrong: check the sources.
+  organization's, matched to your role, and lists its **sources**. Press a source to read it, with its links. Links in answers and sources open: Zebron pages
+  in place, other websites (marked with a small arrow) in a new tab. Only addresses found in the sources are
+  links; do not trust an address shown as ordinary text without checking it. AI answers can be wrong: check the sources.
   To hide the button, press the **×** on its corner; bring it back with **More →
   Show Ask for help** (phones) or **Show Ask for help** in the footer (computers).
 - **Support tickets**: **Help & Support** (dashboard or account menu), **Support
@@ -896,3 +914,7 @@ ticket at `/support`.
 | 1.95 | 2026-12-27 | Zebron platform team (written with Claude) | §6: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |
 | 1.96 | 2026-12-27 | Zebron platform team (written with Claude) | §7: adjusting the photos of a Market item. Owner approval needed |
 | 1.97 | 2026-12-28 | Zebron platform team (written with Claude) | §7: pictures of adjusting Market photos. Owner approval needed |
+| 1.98 | 2026-12-28 | Zebron platform team (written with Claude) | §12: a zoomed-in page goes back to the size of the screen after 10 seconds (repaired), when it waits, and Keep my zoom. Owner approval needed |
+| 1.99 | 2026-12-27 | Zebron platform team (written with Claude) | §13: links of the sources in the help assistant (staging only). Owner approval needed |
+| 1.100 | 2026-12-28 | Zebron platform team (written with Claude) | §6: My work: the list of the day, tasks, my job (staging only). Owner approval needed |
+| 1.101 | 2026-12-31 | Zebron platform team (written with Claude) | §7: adjusting Market photos is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |

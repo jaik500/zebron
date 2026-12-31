@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.97
+version: 1.101
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -156,6 +156,19 @@ la **flèche** d’une carte pour l’ouvrir.
 > **En cas de problème :** le compte connecté ne correspond pas : connectez-vous
 > avec l’adresse invitée (**Utiliser un autre compte**). Invitation plus
 > disponible : demandez-en une nouvelle. Déjà acceptée : vous êtes déjà membre.
+
+**Mon travail** : si vous faites partie du personnel, la première carte montre tout
+ce que vous avez à faire : tâches de votre responsable, cours, étapes
+d’intégration, approbations et demandes, avec les retards en haut.
+
+1. Appuyez sur une tâche pour la lire, et sur **Je m’en occupe** quand vous commencez.
+2. Appuyez sur **Terminé** quand elle est finie.
+3. Appuyez sur **Je suis bloqué(e)** si vous ne pouvez pas continuer, et dites
+   pourquoi. La personne qui vous a donné la tâche est prévenue.
+4. **Ajouter une tâche pour moi** est une note privée : personne d’autre ne la voit.
+
+L’onglet **Mon profil** montre votre poste, votre responsable et votre équipe, et
+ouvre votre contrat et votre intégration.
 
 **À propos de votre organisation** : si
 vous faites partie du personnel, la carte **À propos de nous**, ou **À propos de
@@ -348,8 +361,7 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
   débattre**, l’état, la ville et le quartier, livraison ou retrait, puis
   **Publier**. Les propriétaires et administrateurs d’une entreprise peuvent
   **Vendre en tant que** leur entreprise.
-- **Ajuster vos photos** (staging seulement pour l’instant) : la liste
-  montre les photos en carré. Une photo qui
+- **Ajuster vos photos :** la liste montre les photos en carré. Une photo qui
   n’est pas carrée s’ouvre dans **Ajuster la photo** quand vous la
   choisissez. **Remplir le carré** garde la partie dans le cadre : faites
   glisser le cadre ou un coin, ou utilisez **Zoom**. **Voir la photo
@@ -816,9 +828,14 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
   demandent une connexion (pages jamais ouvertes, appels, **Demander de
   l’aide**, paiements).
 - **Zoom** : si vous agrandissez la page sur un téléphone (deux doigts, ou le
-  navigateur qui zoome sur un champ de formulaire) et que l’écran reste
-  immobile 10 secondes, la page reprend sa taille normale pour que le
-  formulaire tienne à l’écran. Vous pouvez zoomer à nouveau à tout moment.
+  navigateur qui zoome sur un champ de formulaire), par exemple pour lire un
+  grand tableau, et que l’écran reste ensuite immobile 10 secondes, la page
+  reprend la taille de l’écran, au même endroit. Vous pouvez zoomer à nouveau à
+  tout moment. Elle attend tant que votre doigt est sur l’écran, que vous
+  remplissez un champ visible, que du texte est sélectionné, ou qu’une fenêtre
+  ou une photo est ouverte. Pour garder les pages agrandies, cochez **Profil →
+  Paramètres → Apparence → Garder mon zoom** (téléphones et tablettes ; pour cet
+  appareil seulement).
 - **Mises à jour** : quand le message de nouvelle version apparaît, appuyez sur
   recharger.
 - **Ordinateur partagé** : n’installez pas Zebron et ne gardez pas de
@@ -828,8 +845,9 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
 
 - **Articles d’aide** (Centre de connaissances) : les adresses de pages dans un article sont des liens. Elles s’ouvrent dans un nouvel onglet, et l’article reste ouvert.
 - **Demander de l’aide** (le robot, en bas à droite) répond à partir des articles d’aide
-  de Zebron et de votre organisation, selon votre rôle, et cite ses sources. Les liens des réponses et des sources s’ouvrent : les pages
-  de Zebron sur place, les autres sites dans un nouvel onglet. Pour masquer le bouton,
+  de Zebron et de votre organisation, selon votre rôle, et cite ses sources. Touchez une source pour la lire, avec ses liens. Les liens des réponses et des sources s’ouvrent : les pages
+  de Zebron sur place, les autres sites (marqués d’une petite flèche) dans un nouvel onglet. Seules les adresses trouvées
+  dans les sources sont des liens ; vérifiez une adresse affichée comme du texte ordinaire avant de vous y fier. Pour masquer le bouton,
   touchez le **×** dans son coin ; pour le retrouver : **Plus → Afficher Demander de
   l’aide** (téléphone) ou **Afficher Demander de l’aide** dans le pied de page (ordinateur). Les réponses de l’IA peuvent être fausses : vérifiez les sources.
 - **Demandes d’assistance** : **Aide et assistance** (tableau de bord ou menu
@@ -984,3 +1002,7 @@ sinon ouvrez une demande sur `/support`.
 | 1.95 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |
 | 1.96 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : ajuster les photos d’un article du Marché. Approbation du propriétaire nécessaire |
 | 1.97 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : images de l’ajustement des photos du Marché. Approbation du propriétaire nécessaire |
+| 1.98 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : une page agrandie reprend la taille de l’écran après 10 secondes (réparé), quand elle attend, et Garder mon zoom. Approbation du propriétaire nécessaire |
+| 1.99 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : les liens des sources dans l’assistant d’aide (staging seulement). Approbation du propriétaire nécessaire |
+| 1.100 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Mon travail : la liste du jour, les tâches, mon poste (staging seulement). Approbation du propriétaire nécessaire |
+| 1.101 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : l’ajustement des photos du Marché est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |
