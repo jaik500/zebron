@@ -33,7 +33,7 @@ import { QuizService } from '../quiz/quiz.service';
               <div class="rounded-xl bg-canvas p-3"><dd class="text-2xl font-bold text-brand">{{ d.me.bestStreak | number }}</dd><dt class="text-xs text-slate-600">{{ 'Best streak' | t }}</dt></div>
             </dl>
           } @else {
-            <p class="mt-1 text-sm text-slate-600">{{ 'Five right answers earn a badge. Weeks in a row make a streak.' | t }}</p>
+            <p class="mt-1 text-sm text-slate-600">{{ 'The quiz says how many right answers earn a badge. Weeks in a row make a streak.' | t }}</p>
           }
           <a routerLink="/community/quiz" class="mt-3 inline-flex h-10 items-center gap-1 rounded-full border border-brand-line px-4 text-sm font-semibold text-brand hover:bg-brand-soft">
             <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">quiz</mat-icon>{{ 'Go to the quiz' | t }}

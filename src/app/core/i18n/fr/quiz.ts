@@ -19,6 +19,8 @@ export const FR_QUIZ: Readonly<Record<string, string>> = {
     'Vos réponses ne partent que lorsque vous appuyez sur Envoyer mes réponses. Ensuite, elles ne peuvent plus être modifiées.',
   'All {n} answers right earn a badge. Weeks in a row make a streak.':
     'Les {n} bonnes réponses donnent un badge. Des semaines à la suite forment une série.',
+  'The quiz says how many right answers earn a badge. Weeks in a row make a streak.':
+    'Le quiz indique combien de bonnes réponses donnent un badge. Des semaines à la suite forment une série.',
   '{pass} right answers out of {n} earn a badge. Weeks in a row make a streak.':
     '{pass} bonnes réponses sur {n} donnent un badge. Des semaines à la suite forment une série.',
   'With every answer right you may also pick a hidden number: {n} numbers win {points} points each (1 point = 1 FCFA).':
