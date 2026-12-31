@@ -1,10 +1,10 @@
 # Building Zebron, episode 1: three mistakes we made (public script)
 
-**Draft.** On 31 December 2026 the owner agreed to tell these mistakes publicly, including that part of the job board was broken for about a month. Still open: the owner's own words for scene 2, and a French speaker reading the French aloud. Nothing is recorded or published.
+**Draft.** On 31 December 2026 the owner agreed to tell these mistakes publicly, including that part of the job board was broken for about a month. Scene 2 is written from the owner's own words. Still open: the owner reads the whole script, and a French speaker reads the French aloud. Nothing is recorded or published.
 
 | | |
 | --- | --- |
-| **Length** | About 4 to 5 minutes, with your own words in scene 2 and pauses |
+| **Length** | About 4 to 5 minutes, with pauses |
 | **For** | Business owners, students and builders, in Cameroon and elsewhere |
 | **Message** | Building is only half the work. The other half is checking, listening and being used |
 | **Told by** | The owner, on camera or as a voice. Say "we" |
@@ -13,8 +13,8 @@
 
 ## 1. Before you record
 
-- **Scene 2 needs your own words.** The note says what to answer. Our records do not
-  tell why Zebron was started, so nobody else can write it.
+- **Scene 2 is your story.** Change any word that does not sound like you, and say
+  nothing that did not happen. Do not name the agency without its agreement.
 - Film paper, hands, a shop shelf, a notebook. Where a screen is shown, use
   invented data, never a customer's page or an administrator's page.
 - Speak slowly, with short pauses. Read it aloud twice first.
@@ -37,16 +37,26 @@
 > Nous construisons Zebron, une plateforme pour l'emploi, la formation et la gestion d'une organisation.
 > Et en chemin, nous avons fait des erreurs. En voici trois, et ce que chacune nous a appris.
 
-### Scene 2. Why we started (about 30 seconds): your words
+### Scene 2. Why we started (about 40 seconds)
 
-**Picture:** you, or a place that matters to the story.
+**Picture:** you, or a place that matters to the story: a street in the morning, someone holding a folder with a CV.
 **On screen:** *Why Zebron?* / *Pourquoi Zebron ?*
 
-Answer these three questions, one or two sentences each, as you would to a friend:
+Written from the owner's own account of 31 December 2026. Nothing was added to the facts.
 
-1. What did you see, or live through, that made you want to build this?
-2. Who did you want to help first?
-3. What did you believe would be easy, and was not?
+**English**
+> But first, why Zebron?
+> In Cameroon, finding a job is hard. And getting the first experience is even harder. Employers ask for experience. But who gives you the first one?
+> I worked in an employment and placement agency. I know these challenges from the inside.
+> So we are building Zebron for people who are motivated and ready to make the effort. A place to learn, to show what they can do, and to have a real chance at a good, well-paid job.
+> That is a good reason to start. But a good reason does not protect you from mistakes.
+
+**Français**
+> Mais d'abord, pourquoi Zebron ?
+> Au Cameroun, il est difficile de trouver un emploi. Et obtenir sa première expérience, c'est encore plus dur. Les employeurs demandent de l'expérience. Mais qui vous donne la première ?
+> J'ai travaillé dans une agence d'emploi et de placement. Ces difficultés, je les connais de l'intérieur.
+> Nous construisons donc Zebron pour les personnes motivées, prêtes à faire des efforts. Un endroit pour apprendre, montrer ce qu'elles savent faire, et avoir une vraie chance de trouver un bon emploi, bien payé.
+> C'est une bonne raison de commencer. Mais une bonne raison ne protège pas des erreurs.
 
 ### Scene 3. Mistake one: nobody was looking (about 50 seconds)
 
