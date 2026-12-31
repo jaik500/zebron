@@ -333,6 +333,8 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   `recordCommunityPostView` keeps `authorId` on view records for it
 - **Weekly quiz:** weeklyQuizAction (members), weeklyQuizAdminAction (Admin →
   Pick a Number), weeklyQuizTick (every 10 minutes, one read when idle);
+  3 to 20 questions of 2 to 6 choices, corrected (`editQuiz`, `version`) until
+  the first answers, past questions used again;
   prizes are a setting that starts off (ZEB-PLT-STR-002)
 - **AI tools:** aiAssist, draftTopicContent (platform admins; monthly and
   daily limits in settings)

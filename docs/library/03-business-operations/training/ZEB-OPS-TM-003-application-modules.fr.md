@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.69
+version: 1.70
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1169,21 +1169,24 @@ and how to start ».
 
 ---
 
-### Le quiz de la semaine, des questions au résultat (20 minutes, exercice en staging)
+### Le quiz de la semaine, des questions au résultat (25 minutes, exercice en staging)
 
 **Pour qui :** les administrateurs de la plateforme. **Il vous faut :** le rôle
 **Platform Administrator** en staging, une deuxième personne avec un compte membre, et
-cinq questions inventées. Les pages Admin sont en anglais.
+quatre questions inventées, dont une vrai ou faux. Les pages Admin sont en anglais.
 
-**Ensuite, vous savez :** préparer un quiz, l’annoncer, le suivre, traiter un
-signalement et dire qui fait chaque étape.
+**Ensuite, vous savez :** préparer un quiz de la longueur voulue, corriger une
+erreur, reprendre d’anciennes questions, annoncer le quiz, le suivre, traiter un
+signalement et dire qui fait chaque étape. Le nombre de questions, les corrections
+et les anciens quiz sont en staging seulement.
 
 | Étape | Qui | Page | Ce que les autres voient ensuite |
 | --- | --- | --- | --- |
-| 1. Écrire cinq questions, en anglais et en français | Zebron | Admin → Pick a Number → **New quiz** | Rien |
+| 1. Écrire 3 à 20 questions, en anglais et en français, ou en reprendre d’anciens quiz ; choisir combien de bonnes réponses donnent le badge | Zebron | Admin → Pick a Number → **New quiz** | Rien |
 | 2. Les vérifier | Un enseignant ; son nom va sous **Checked by** | Hors de Zebron | Rien |
 | 3. **Save and schedule** | La personne qui le prépare | La page du quiz | /community/quiz dit quand il ouvre |
 | 4. **Copy the RondConnect post**, puis publier | Administrateur de la plateforme | RondConnect | La publication avec le lien |
+| Une erreur est trouvée et personne n’a joué : **Edit questions**, **Save the corrected quiz** | Une personne qui le prépare | La page du quiz | Les questions corrigées ; les heures restent |
 | 5. Répondre, **Envoyer mes réponses** | Les membres | /community/quiz | Rien avant la fermeture |
 | 6. Lire les signalements le jour même | Administrateur de la plateforme | **Reports**, puis le quiz | Une question retirée compte comme juste pour tous |
 | 7. Le résultat | Automatique, en 10 minutes | /community/quiz | Score, réponses, badge |
@@ -1192,13 +1195,20 @@ Le quiz est terminé quand sa page indique **Finished**.
 
 **Exercice (staging)**
 
-1. Préparez un quiz avec une erreur dans la question 5 et programmez-le dans quelques
-   minutes.
-2. Votre binôme l’ouvre, envoie ses réponses, puis essaie de les envoyer encore.
+1. Préparez un quiz de quatre questions : utilisez une fois **Add a choice** et une
+   fois **True or false**, et donnez le badge à partir de 3 bonnes réponses sur 4.
+   Mettez une erreur dans la question 1 et une autre dans la question 4.
+   Programmez-le pour maintenant.
+2. Votre binôme l’ouvre sans envoyer. Corrigez la question 1 avec **Edit
+   questions**. Votre binôme appuie sur **Envoyer mes réponses** : que voit-il ? Il
+   répond de nouveau, envoie, puis essaie encore une fois. Regardez la page du quiz :
+   **Edit questions** a disparu.
 3. Avec un autre compte administrateur, ouvrez le quiz : que voyez-vous sous
    **Questions and answers** ?
-4. Après la fermeture, votre binôme signale la question 5. Retirez-la et fermez le
+4. Après la fermeture, votre binôme signale la question 4. Retirez-la et fermez le
    signalement. Regardez de nouveau le score de votre binôme.
+5. Quand le quiz est terminé, appuyez sur **Use again**. Regardez les marques sur les
+   questions, puis **Delete draft**.
 
 **Erreurs fréquentes**
 
@@ -1207,6 +1217,9 @@ Le quiz est terminé quand sa page indique **Finished**.
   vous ne pouvez plus participer.
 - Lire les signalements après la fin de la vérification : une question ne peut plus être
   retirée.
+- Corriger un quiz sans redemander à l’enseignant.
+- Remettre un quiz en brouillon (**Back to draft**) pour corriger un mot : l’heure
+  d’ouverture est perdue. Utilisez **Edit questions**.
 - Promettre des prix. Ils sont désactivés tant que le propriétaire ne les active pas.
 
 **Contrôle**
@@ -1215,6 +1228,8 @@ Le quiz est terminé quand sa page indique **Finished**.
 2. Un membre peut-il renvoyer ses réponses parce qu’il s’est trompé ?
 3. Qui décide que les prix commencent ?
 4. Un membre qui a des points gagnés veut supprimer son compte. Que fait-on d’abord ?
+5. Le quiz est ouvert, 12 personnes ont répondu et la question 2 est fausse. Que
+   pouvez-vous faire ?
 
 **Réponses**
 
@@ -1224,6 +1239,8 @@ Le quiz est terminé quand sa page indique **Finished**.
    hasard.
 4. **Prizes** → **One member** → **Pay everything**, ou **Points given up** si le membre
    le confirme.
+5. **Withdraw this question** : elle compte comme juste pour tout le monde. Elle ne
+   peut plus être corrigée.
 
 **En savoir plus :** UM-002 §11, UM-003 §9. Articles : « Admin → Pick a Number: running
 the weekly quiz », « The Quiz of the Week in RondConnect ».
@@ -1947,4 +1964,5 @@ school, from the switch to the class lists (whole process) ».
 | 1.66 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes que Zebron coche, Assigner une formation ? (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.67 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : Mes rendez-vous et le rappel sont sur zebron.org. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.68 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : signaler un problème depuis la caisse (staging seulement). Approbation du propriétaire nécessaire |
-| 1.69 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : la barre de Zebron sur la page de réservation, **Aller sur Zebron**. Approbation du propriétaire nécessaire |
+| 1.69 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : le quiz de la semaine avec le nombre de questions voulu, les corrections et les anciens quiz (staging). Approbation du propriétaire nécessaire |
+| 1.70 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : la barre de Zebron sur la page de réservation, **Aller sur Zebron**. Approbation du propriétaire nécessaire |

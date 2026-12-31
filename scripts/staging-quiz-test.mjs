@@ -3,6 +3,8 @@
 //   node scripts/staging-quiz-test.mjs admin      make Grace a platform administrator of staging
 //   node scripts/staging-quiz-test.mjs open       Grace prepares a quiz with prizes; it opens in one minute
 //   node scripts/staging-quiz-test.mjs answer     six demo people answer; five have five right answers
+//   node scripts/staging-quiz-test.mjs flexible   badges only: four mixed questions, a correction, two people answer; then next, next
+//   node scripts/staging-quiz-test.mjs again <id> after flexible: scores, past questions, use the quiz again
 //   node scripts/staging-quiz-test.mjs next       move on: open -> checking -> picking -> finished, without waiting for days
 //   node scripts/staging-quiz-test.mjs pick       three of them give their details and pick a number
 //   node scripts/staging-quiz-test.mjs refuse     Grace refuses the requests to redeem; no money is paid
@@ -131,6 +133,70 @@ async function answer() {
   }
 }
 
+/** Four questions: true or false, six choices, four and three choices. The first one has a mistake, corrected in "flexible". */
+const say = (en, fr) => ({ en, fr });
+const MIXED = [
+  { text: say('Lake Chad is a sea.', 'Le lac Tchad est une mer.'), choices: [say('True', 'Vrai'), say('False', 'Faux')], answer: 0, explanation: say('It is a lake.', 'C’est un lac.') },
+  { text: say('How many sides does a hexagon have?', 'Combien de côtés a un hexagone ?'), choices: ['3', '4', '5', '6', '7', '8'].map((n) => say(n, n)), answer: 3, explanation: say('Hexa means six.', 'Hexa veut dire six.') },
+  { text: say('What is 12 x 12?', 'Combien font 12 x 12 ?'), choices: ['124', '132', '144', '156'].map((n) => say(n, n)), answer: 2, explanation: say('12 x 12 = 144.', '12 x 12 = 144.') },
+  { text: say('Which one is a planet?', 'Laquelle est une planète ?'), choices: [say('The Moon', 'La Lune'), say('Mars', 'Mars'), say('The Sun', 'Le Soleil')], answer: 1, explanation: say('Mars is the fourth planet.', 'Mars est la quatrième planète.') },
+];
+function check(label, value) {
+  if (!value) throw new Error(`FAILED ${label}`);
+  console.log(`ok  ${label}`);
+}
+async function refused(label, promise, words) {
+  const message = await promise.then(() => '', (error) => error.message);
+  check(`${label}: "${message}"`, message.includes(words));
+}
+
+/** Any number of questions, a correction while someone has the page open, and a quiz used again. Badges only. */
+async function flexible() {
+  const { settings } = await manage('overview');
+  await manage('saveSettings', { settings: { ...settings, prizesOn: false } });
+  const { weekId } = await manage('createQuiz');
+  const draft = { weekId, questions: MIXED, checkedBy: TEST_CHECKER, pass: 3 };
+  check('the draft is complete', !(await manage('saveDraft', draft)).problems.length);
+  await manage('schedule', { weekId, opensAt: Date.now() });
+  const [first, second] = Object.values(PLAYERS);
+  const right = (quiz, wrong = 0) => quiz.questions.map((shown, index) => {
+    const known = MIXED.find((question) => question.text.en === shown.text.en);
+    const answer = known === MIXED[0] ? 'False' : known.choices[known.answer].en;
+    const at = shown.choices.findIndex((choice) => choice.en === answer);
+    return index < wrong ? (at + 1) % shown.choices.length : at;
+  });
+  const submit = (person, quiz, wrong) => play(person.email, 'submit', { weekId, version: quiz.version, answers: right(quiz, wrong), ageOk: true, inCameroon: true, language: 'fr' });
+  const old = (await play(first.email, 'state', { fresh: true })).quiz;
+  check(`${old.total} questions, ${old.pass} right for the badge`, old.weekId === weekId && old.total === 4 && old.pass === 3);
+  check('nobody has played: it can be corrected', (await manage('quiz', { weekId })).editable);
+  const corrected = MIXED.map((question, index) => (index ? question : { ...question, answer: 1 }));
+  await manage('editQuiz', { ...draft, questions: corrected });
+  await refused('the page opened before the correction', submit(first, old), 'corrected a moment ago');
+  await submit(first, (await play(first.email, 'state', { fresh: true })).quiz, 1);
+  await submit(second, (await play(second.email, 'state', { fresh: true })).quiz, 2);
+  await refused('a correction after an answer', manage('editQuiz', { ...draft, questions: corrected }), 'already sent answers');
+  console.log(`Now: next, next, then "again ${weekId}"`);
+}
+
+/** After "flexible" and two times "next". */
+async function again() {
+  const from = process.argv[3];
+  const [first, second] = Object.values(PLAYERS);
+  const scores = await Promise.all([first, second].map(async (person) => (await play(person.email, 'past', { weekId: from })).quiz));
+  check(`scores ${scores.map((quiz) => quiz.score)}, badges ${scores[0].perfect}`, scores[0].score === 3 && scores[1].score === 2 && scores[0].perfect === 1);
+  const past = (await manage('pastQuestions')).questions;
+  check(`${past.length} past questions`, past.some((item) => item.text.en === MIXED[1].text.en));
+  const { weekId } = await manage('createQuiz', { from });
+  const copy = await manage('quiz', { weekId });
+  check('the copy has the questions, marked as used', copy.questions.length === 4 && copy.pass === 3 && copy.usedAt.every(Boolean) && !copy.checkedBy);
+  const { settings } = await manage('overview');
+  await manage('saveDraft', { weekId, questions: MIXED, checkedBy: TEST_CHECKER, pass: 4 });
+  await manage('saveSettings', { settings: { ...settings, prizesOn: true }, rulesChecked: true });
+  await refused('used questions with prizes', manage('schedule', { weekId, opensAt: Date.now() + 86400000 }), 'not complete');
+  await manage('saveSettings', { settings: { ...settings, prizesOn: false } });
+  await manage('deleteDraft', { weekId });
+}
+
 /** Moves the test quiz to its next time, then runs the job. */
 async function next() {
   const settings = await read('pickSettings/current');
@@ -196,7 +262,7 @@ async function setAdmin(on) {
   console.log(`${ADMIN} is ${on ? 'now' : 'no longer'} a platform administrator of ${PROJECT_ID}`);
 }
 
-const steps = { open, answer, next, pick, refuse, report, off, admin: () => setAdmin(true), 'admin-off': () => setAdmin(false) };
+const steps = { open, answer, flexible, again, next, pick, refuse, report, off, admin: () => setAdmin(true), 'admin-off': () => setAdmin(false) };
 const step = steps[process.argv[2]];
 if (!step) {
   console.log(`Use: ${Object.keys(steps).join(', ')}`);

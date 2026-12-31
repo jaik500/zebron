@@ -7,9 +7,11 @@ import {createHash, createHmac} from "crypto";
 
 export const HOUR_MS = 3600000;
 export const DAY_MS = 24 * HOUR_MS;
-/** Questions in one quiz, and choices for each question. */
-export const QUESTIONS = 5;
-export const CHOICES = 4;
+/** Questions in one quiz, and choices for each question: fewest, most, and what a new quiz starts with. */
+export const QUESTIONS = {min: 3, max: 20, start: 5};
+export const CHOICES = {min: 2, max: 6, start: 4};
+/** With prizes, someone who guesses everything must have at most one chance in this many. */
+export const MIN_GUESSES = 1000;
 export const MIN_AGE = 15;
 /** The job acts this long after a closing time, so that answers on their way are in. */
 export const GRACE_MS = 60000;
@@ -107,17 +109,22 @@ const text2 = (value: unknown, max: number): Text2 => {
   return {en: clean(data.en), fr: clean(data.fr)};
 };
 
-/** The questions as typed: always five, with missing parts left empty. */
+/** How many there are, kept within the limits; the starting number when there is no list yet. */
+const howMany = (list: unknown[], limits: {min: number; max: number; start: number}): number =>
+  list.length ? Math.min(limits.max, Math.max(limits.min, list.length)) : limits.start;
+
+/** The questions as typed, with missing parts left empty. */
 export function questionsFrom(input: unknown): Question[] {
   const list = Array.isArray(input) ? input : [];
-  return Array.from({length: QUESTIONS}, (_, i) => {
+  return Array.from({length: howMany(list, QUESTIONS)}, (_, i) => {
     const data = (list[i] ?? {}) as Record<string, unknown>;
     const choices = Array.isArray(data.choices) ? data.choices : [];
     const answer = data.answer;
+    const count = howMany(choices, CHOICES);
     return {
       text: text2(data.text, 400),
-      choices: Array.from({length: CHOICES}, (_c, c) => text2(choices[c], 160)),
-      answer: whole(answer) && answer >= 0 && answer < CHOICES ? answer : -1,
+      choices: Array.from({length: count}, (_c, c) => text2(choices[c], 160)),
+      answer: whole(answer) && answer >= 0 && answer < count ? answer : -1,
       explanation: text2(data.explanation, 600),
     };
   });
@@ -129,7 +136,7 @@ export function questionProblems(questions: Question[]): string[] {
   questions.forEach((question, index) => {
     const at = `Question ${index + 1}`;
     if (!question.text.en || !question.text.fr) problems.push(`${at}: write the question in English and in French.`);
-    if (question.choices.some((choice) => !choice.en || !choice.fr)) problems.push(`${at}: write the four choices in English and in French.`);
+    if (question.choices.some((choice) => !choice.en || !choice.fr)) problems.push(`${at}: write every choice in English and in French.`);
     for (const language of ["en", "fr"] as const) {
       const words = question.choices.map((choice) => choice[language].toLowerCase()).filter(Boolean);
       if (new Set(words).size !== words.length) problems.push(`${at}: two choices are the same (${language === "en" ? "English" : "French"}).`);
@@ -139,6 +146,27 @@ export function questionProblems(questions: Question[]): string[] {
   });
   return problems;
 }
+
+/** Right answers needed for the badge: from half of the questions to all. 0 or anything else means all. */
+export function passFrom(value: unknown, questions: number): number {
+  return whole(value) && value >= Math.ceil(questions / 2) && value <= questions ? value : questions;
+}
+
+/** What prizes ask of a quiz: every answer right, hard to guess, and no question whose answer is public. */
+export function prizeProblems(questions: Question[], pass: number, usedAt: number[]): string[] {
+  const problems: string[] = [];
+  if (pass < questions.length) problems.push("With prizes on, the badge needs every answer right.");
+  if (questions.reduce((total, question) => total * question.choices.length, 1) < MIN_GUESSES) {
+    problems.push("With prizes on, this quiz is too easy to guess. Add questions or choices.");
+  }
+  usedAt.forEach((at, index) => {
+    if (at) problems.push(`Question ${index + 1}: it was used in an earlier quiz, so its answer is public. With prizes on, write another one.`);
+  });
+  return problems;
+}
+
+/** Recognizes a question used before: the same words, whatever the capitals, accents and signs. */
+export const questionKey = (text: string): string => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 export interface QuizTimes { opensAt: number; closesAt: number; picksOpenAt: number; endsAt: number }
 
@@ -200,23 +228,28 @@ export function shuffled(count: number, key: string, label: string): number[] {
 
 export interface PersonalOrder { questions: number[]; choices: number[][] }
 
-/** The order of the questions and choices for one person: "1B, 2A" is of no use to a friend. */
-export function orderFor(weekId: string, uid: string): PersonalOrder {
+/**
+ * The order of the questions and choices for one person: "1B, 2A" is of no use
+ * to a friend. Two choices (True, False) keep their order. sizes: how many
+ * choices each question has.
+ */
+export function orderFor(weekId: string, uid: string, sizes: number[]): PersonalOrder {
   const key = `${weekId}|${uid}`;
   return {
-    questions: shuffled(QUESTIONS, key, "questions"),
-    choices: Array.from({length: QUESTIONS}, (_, q) => shuffled(CHOICES, key, `choices${q}`)),
+    questions: shuffled(sizes.length, key, "questions"),
+    choices: sizes.map((size, q) => size === 2 ? [0, 1] : shuffled(size, key, `choices${q}`)),
   };
 }
 
 /** Answers as sent (positions on the person's screen) to the stored order; null when they are not complete. */
 export function answersFromScreen(sent: unknown, order: PersonalOrder): number[] | null {
-  if (!Array.isArray(sent) || sent.length !== QUESTIONS) return null;
-  const result = new Array<number>(QUESTIONS).fill(-1);
-  for (let position = 0; position < QUESTIONS; position++) {
+  const count = order.questions.length;
+  if (!Array.isArray(sent) || sent.length !== count) return null;
+  const result = new Array<number>(count).fill(-1);
+  for (let position = 0; position < count; position++) {
     const choice = sent[position];
-    if (!whole(choice) || choice < 0 || choice >= CHOICES) return null;
     const question = order.questions[position];
+    if (!whole(choice) || choice < 0 || choice >= order.choices[question].length) return null;
     result[question] = order.choices[question][choice];
   }
   return result;
@@ -284,7 +317,7 @@ export function closePicks(input: {seed: string; weekId: string; winning: number
 // People
 // ---------------------------------------------------------------------------
 
-/** Why someone with five right answers does not pick a number; "" when they may. */
+/** Why someone with every answer right does not pick a number; "" when they may. */
 export type NoPick = "" | "young" | "abroad" | "staff";
 
 export function noPickReason(person: {staff: boolean; ageOk: boolean; inCameroon: boolean}): NoPick {

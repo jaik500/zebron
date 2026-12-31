@@ -239,7 +239,7 @@ const NEXT_PAGE = 10;
               }
               <span class="inline-flex items-center gap-0.5 text-xs text-emerald-700">
                 <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">verified</mat-icon>
-                {{ evidence(subject().type, review.evidence) | t }}@if (review.about) { : {{ review.about }} }
+                {{ evidence(subject().type, review.evidence) | t }}@if (review.about) {<span>{{ ': {about}' | t: { about: review.about } }}</span>}
               </span>
               <span class="text-xs text-slate-500">{{ dateOf(review) }}@if (review.edited) { · {{ 'edited' | t }} }</span>
             </div>

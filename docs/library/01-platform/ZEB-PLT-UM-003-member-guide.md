@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.109
+version: 1.110
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -363,6 +363,9 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
   with your first name and the first letter of your last name. **Edit your
   review** and **Delete my review** change or remove it. Zebron does not take
   the payment, so a review never proves that a sale took place.
+
+![The reviews of a seller: stars, Confirmed purchase with the item, and the seller's reply](/images/guide/reviews/seller-reviews.en.png)
+
 - **If people review you:** you get a notification; open your own shop or
   service and press **Reply** (public, up to 500 characters). You cannot
   remove a review: **Report** one that insults, shows private details or
@@ -708,7 +711,7 @@ dates, the points and the rules. When no campaign is running, the page says
 
 ### Quiz of the Week
 
-A free school quiz in RondConnect: five questions, one try. Press **Quiz**
+A free school quiz in RondConnect: a few questions, one try. Press **Quiz**
 on RondConnect's home page, in the card **Share something with the
 community…**, after **Poll**; it is always there. The post that announces a
 quiz has a link too, and the address is `/community/quiz`. There is not a quiz every
@@ -716,20 +719,23 @@ week; the page says when the next one opens.
 
 ![The card on RondConnect's home page with Photo, Resource, Poll and Quiz](/images/guide/quiz/home-button.en.png)
 
-- **Play**: choose an answer for each question, then press **Send my
-  answers**. After that nothing can be changed. The page shows the time left.
+- **Play**: the page says how many questions there are (3 to 20), how many
+  right answers earn the badge, and the time left. Choose an answer for each
+  question, then press **Send my answers**. After that nothing can be changed.
+- **"This quiz was corrected a moment ago"**: Zebron corrected a mistake while
+  you had the page open. Read the questions again and answer; nothing was sent.
 
 ![A quiz question with four choices; the chosen one is green](/images/guide/quiz/play.en.png)
 
 - **Results**: about 10 minutes after closing you see your score, the right
-  answers with an explanation, and how many people had five right. Nobody
-  sees anything before.
-- **Badges**: five right answers earn a badge; weeks in a row make a streak.
-  Both are on **My points** (`/rewards/me`).
+  answers with an explanation, and how many people earned the badge.
+  Nobody sees anything before.
+- **Badges**: the page says how many right answers earn a badge, often all of
+  them; weeks in a row make a streak. Both are on **My points** (`/rewards/me`).
 - **A wrong question**: **Report this question**. If it is withdrawn, it
   counts as right for everyone.
 - **Prizes are not switched on yet.** When they are, the page says so before
-  you answer: people with five right answers who are 15 or older and live in
+  you answer: people with every answer right who are 15 or older and live in
   Cameroon pick a hidden number, and some numbers win points (1 point = 1
   FCFA). You give your nickname, date of birth and MTN or Orange number once,
   before you pick. Winners are shown by nickname, never by real name. Points
@@ -994,3 +1000,4 @@ ticket at `/support`.
 | 1.107 | 2026-12-31 | Zebron platform team (written with Claude) | §3: **Forgot your password?** on the sign-in page, with a picture. Owner approval needed |
 | 1.108 | 2026-12-31 | Zebron platform team (written with Claude) | §7: reviews of Market sellers and services, Who bought it? On staging. Owner approval needed |
 | 1.109 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron also ticks onboarding steps (staging only until released). Owner approval needed |
+| 1.110 | 2026-12-31 | Zebron platform team (written with Claude) | §9: the Quiz of the Week has 3 to 20 questions, says how many right answers earn the badge, and can be corrected before anybody has played (staging). Owner approval needed |

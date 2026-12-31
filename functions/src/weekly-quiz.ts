@@ -18,7 +18,7 @@ import {
 } from "./weekly-quiz-core";
 import {
   Current, Data, Entry, Player, Week, Winner, boardRef, contentFrom, contentRef, creditWin, currentFrom, db, detailsComplete, entryFrom,
-  entryRef, isId, newNeutral, now, numberRef, playerFrom, playerRef, pointsRef, refuse, settingsRef, textOf, timesOf, totalsRef, weekFrom,
+  entryRef, isId, newNeutral, now, numberRef, playerFrom, playerRef, pointsRef, refuse, settingsRef, sizesOf, textOf, timesOf, totalsRef, weekFrom,
   weekIdOf, weekRef,
 } from "./weekly-quiz-store";
 
@@ -47,7 +47,7 @@ export const weeklyQuizAction = onCall({region: "us-central1"}, async (request) 
   if (!uid) throw refuse("002", "Sign in to take part in the quiz.", "unauthenticated");
   const data = (request.data ?? {}) as Data;
   switch (data.action) {
-  case "state": return state(uid);
+  case "state": return state(uid, data.fresh === true);
   case "past": return past(uid, data);
   case "history": return history();
   case "submit": return submit(uid, data);
@@ -66,7 +66,9 @@ export const weeklyQuizAction = onCall({region: "us-central1"}, async (request) 
 // ---------------------------------------------------------------------------
 
 /** The quiz to show now: the one running, else the last one finished; and the next one. */
-async function state(uid: string) {
+async function state(uid: string, fresh: boolean) {
+  // After "This quiz was corrected": the copy kept here may be the old one.
+  if (fresh) forgetCache();
   const current = await loadCurrent();
   const running = current.schedule.find((item) => item.opensAt <= now());
   const next = current.schedule.find((item) => item.opensAt > now());
@@ -113,12 +115,12 @@ async function quizFor(uid: string, weekId: string, player: Player): Promise<Dat
   const base: Data = {
     weekId, phase, ...timesOf(week),
     prizes: week.settings.prizesOn && week.settings.winners > 0 ? {numbers: week.settings.winners, points: week.settings.prizePoints, unpicked: week.settings.unpicked} : null,
-    fingerprint: week.fingerprint,
+    fingerprint: week.fingerprint, total: week.questions.length, pass: week.pass, version: week.version,
     answered: !!entry, answeredAt: entry?.at ?? 0,
   };
   if (phase === "open") {
     if (entry) return base;
-    const order = orderFor(weekId, uid);
+    const order = orderFor(weekId, uid, sizesOf(week));
     return {...base, questions: order.questions.map((q, position) => screenQuestion(week, order, q, position)), ask: await questionsAboutPerson(uid, player)};
   }
   if (!week.results.length || phase === "counting" && week.status !== "picking") return base;
@@ -182,8 +184,6 @@ async function history() {
 /** One try: the entry is created, never changed. */
 async function submit(uid: string, data: Data) {
   const weekId = weekIdOf(data.weekId);
-  const answers = answersFromScreen(data.answers, orderFor(weekId, uid));
-  if (!answers) throw refuse("004", "Answer the five questions first.", "invalid-argument");
   const user = await db().doc(`users/${uid}`).get();
   const role = user.get("platformRole");
   const staff = (typeof role === "string" && STAFF_ROLES.includes(role)) || (role === undefined && user.get("role") === "admin");
@@ -199,6 +199,10 @@ async function submit(uid: string, data: Data) {
     if ([...week.preparers, ...week.revealed].some((person) => person.uid === uid)) {
       throw refuse("007", "You have seen the answers of this quiz, so you cannot take part in it.", "permission-denied");
     }
+    // Nobody's answers are compared with questions they did not see.
+    if ((data.version ?? 0) !== week.version) throw refuse("053", "This quiz was corrected a moment ago. Read the questions again, then send your answers.");
+    const answers = answersFromScreen(data.answers, orderFor(weekId, uid, sizesOf(week)));
+    if (!answers) throw refuse("004", "Answer all the questions first.", "invalid-argument");
     const player = playerFrom(playerSnap.data());
     const ageOk = player.birthDate ? ageOn(player.birthDate, now()) >= MIN_AGE : player.ageOk ?? data.ageOk;
     const inCameroon = accountCountry ? accountCountry === "CM" : player.inCameroon ?? data.inCameroon;
@@ -326,7 +330,7 @@ async function pick(uid: string, data: Data) {
     const entry = entryFrom(entrySnap.data());
     if (entry?.number) return {...mine(entry), already: true};
     if (phaseOf(week.status, timesOf(week), now()) !== "picking") throw refuse("016", "Numbers cannot be picked now.");
-    if (!entry?.perfect || entry.noPick) throw refuse("017", "Only people with five right answers who can win a prize pick a number.", "permission-denied");
+    if (!entry?.perfect || entry.noPick) throw refuse("017", "Only people with every answer right who can win a prize pick a number.", "permission-denied");
     const player = playerFrom(playerSnap.data());
     if (player.frozen) throw refuse("018", "Your account is being checked. Write to Zebron support.", "permission-denied");
     if (player.birthDate && ageOn(player.birthDate, now()) < MIN_AGE) throw refuse("012", "You can pick a number from the day you turn 15. Your badge stays.");
@@ -409,7 +413,7 @@ async function report(uid: string, data: Data) {
   }
   if (text.length < 5) throw refuse("024", "Say in a few words what is wrong.", "invalid-argument");
   // While the quiz is open the person sees the questions in their own order.
-  const stored = phase === "open" ? orderFor(week.weekId, uid).questions[question] : question;
+  const stored = phase === "open" ? orderFor(week.weekId, uid, sizesOf(week)).questions[question] : question;
   await saveReport(`${week.weekId}_q${stored}_${uid}`, {what: "question", weekId: week.weekId, question: stored, text, by: uid});
   return {sent: true};
 }

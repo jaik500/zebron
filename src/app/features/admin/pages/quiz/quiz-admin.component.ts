@@ -111,7 +111,7 @@ type Tab = 'quizzes' | 'prizes' | 'reports' | 'settings';
                       <a [routerLink]="['/admin/quiz', quiz.weekId]" class="flex items-center gap-3 py-3 hover:bg-gray-50">
                         <span class="min-w-0 flex-1">
                           <span class="block font-semibold text-[#032D42]">{{ quiz.opensAt ? 'Quiz of ' + (quiz.opensAt | date: 'd MMMM y, HH:mm') : 'Draft without a date' }}</span>
-                          <span class="block text-xs text-gray-500">{{ quiz.took === null ? 'Not counted yet' : quiz.took + ' took part, ' + quiz.perfect + ' five right' }}{{ quiz.winners ? ', ' + quiz.winners + ' winners' : '' }}{{ quiz.prizes ? '' : ' · badges only' }}</span>
+                          <span class="block text-xs text-gray-500">{{ quiz.took === null ? 'Not counted yet' : quiz.took + ' took part, ' + quiz.perfect + ' earned the badge' }}{{ quiz.winners ? ', ' + quiz.winners + ' winners' : '' }}{{ quiz.prizes ? '' : ' · badges only' }}</span>
                         </span>
                         <span class="shrink-0 rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-700">{{ phaseLabel[quiz.phase] }}</span>
                         <mat-icon aria-hidden="true" class="shrink-0 text-gray-400">chevron_right</mat-icon>
@@ -236,7 +236,7 @@ type Tab = 'quizzes' | 'prizes' | 'reports' | 'settings';
                   <div class="rounded-lg border border-amber-200 bg-amber-50 p-4">
                     <label class="flex items-start gap-3 text-sm font-semibold text-amber-950">
                       <input type="checkbox" name="prizesOn" [(ngModel)]="form.prizesOn" class="mt-0.5 h-5 w-5" />
-                      <span>Prizes on: people with five right answers pick a hidden number and can win points worth money</span>
+                      <span>Prizes on: people with every answer right pick a hidden number and can win points worth money</span>
                     </label>
                     @if (form.prizesOn && !d.settings.prizesOn) {
                       <label class="mt-3 flex items-start gap-3 text-sm text-amber-950">

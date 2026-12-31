@@ -2,6 +2,7 @@
 //
 //   node scripts/staging-reviews-test.mjs setup    Paul sells a stool and offers a service
 //   node scripts/staging-reviews-test.mjs check    refusals, reviews, "Who bought it?", a reply and the stars
+//   node scripts/staging-reviews-test.mjs french   the same reviews in French, for French pictures
 //   node scripts/staging-reviews-test.mjs clean    remove everything the two steps made
 //
 // Needs the demo people of scripts/seed-staging-demo.mjs and
@@ -18,6 +19,8 @@ const DOCUMENTS = `projects/${PROJECT_ID}/databases/(default)/documents`;
 const NOTES = 'stagingTests/reviews';
 const ITEM = 'review-test-stool';
 const ITEM_TITLE = 'Wooden stool (demo)';
+const SECOND = 'review-test-stool-2';
+const SECOND_TITLE = 'Small stool (demo)';
 const SERVICE_TITLE = 'Shop shelves arranged (demo)';
 const SELLER = 'manager@douala-supermarket.test';
 /** joy is named as the buyer; nadia only wrote; kevin got no answer. */
@@ -98,13 +101,9 @@ function expect(label, value) {
   console.log(`ok  ${label}`);
 }
 
-async function setup() {
-  const seller = await signIn(SELLER);
-  if (!(await read(`serviceSellers/${seller.uid}`))?.marketRulesVersion) {
-    await market('seller', { accept: true, birthDate: '1990-05-14', country: 'CM' });
-  }
+async function listStool(seller, id, title, price) {
   const bucket = `${PROJECT_ID}.firebasestorage.app`;
-  const path = `marketItems/${seller.uid}/${ITEM}/stool.jpg`;
+  const path = `marketItems/${seller.uid}/${id}/stool.jpg`;
   // A drawing, so that nobody takes it for a real offer.
   const upload = await fetch(`https://firebasestorage.googleapis.com/v0/b/${bucket}/o?name=${encodeURIComponent(path)}`, {
     method: 'POST',
@@ -115,9 +114,19 @@ async function setup() {
   if (!upload.ok) throw new Error(`Photo: ${JSON.stringify(stored).slice(0, 200)}`);
   const url = `https://firebasestorage.googleapis.com/v0/b/${bucket}/o/${encodeURIComponent(path)}?alt=media&token=${stored.downloadTokens}`;
   await market('save', {
-    id: ITEM, title: ITEM_TITLE, category: 'home', description: 'An invented item for a test. Not for sale.', price: 7500, currency: 'XAF',
+    id, title, category: 'home', description: 'An invented item for a test. Not for sale.', price, currency: 'XAF',
     condition: 'used', country: 'CM', city: 'Douala', neighbourhood: 'Akwa', delivery: false, photos: [{ url, path, width: 900, height: 900 }],
   });
+}
+
+async function setup() {
+  const seller = await signIn(SELLER);
+  if (!(await read(`serviceSellers/${seller.uid}`))?.marketRulesVersion) {
+    await market('seller', { accept: true, birthDate: '1990-05-14', country: 'CM' });
+  }
+  await listStool(seller, ITEM, ITEM_TITLE, 7500);
+  // Stays for sale, so that visitors can open the seller's page.
+  await listStool(seller, SECOND, SECOND_TITLE, 5000);
   const service = await callAs(SELLER, 'serviceListingAction', 'save', {
     title: SERVICE_TITLE, category: 'business', description: 'An invented service for a test. Nobody offers this work.', country: 'CM', city: 'Douala',
     mode: 'onsite', price: 15000, currency: 'XAF', deliveryDays: 2, languages: ['English', 'French'], portfolio: [],
@@ -185,6 +194,20 @@ async function check() {
   console.log(`Look at /market/seller/${notes.sellerId} and /services/${notes.serviceId}`);
 }
 
+/** The same reviews in French, for the French pictures. */
+async function french() {
+  const notes = await read(NOTES);
+  if (!notes) throw new Error('Run setup and check first.');
+  const shop = { type: 'market-seller', itemKey: `m-${notes.sellerId}`, language: 'fr' };
+  const service = { type: 'service', itemKey: notes.serviceId, language: 'fr' };
+  await review(BUYERS.nadia, { ...shop, rating: 4, tags: ['quick-replies'], text: 'Il a répondu en quelques minutes et il était poli.' });
+  await review(BUYERS.joy, { ...shop, rating: 5, tags: ['as-described', 'friendly'], text: 'Le tabouret était exactement comme sur la photo. Rendez-vous dans un lieu fréquenté.' });
+  const { uid } = await signIn(BUYERS.joy);
+  await callAs(SELLER, 'reviewAction', 'reply', { id: `${shop.type}_${shop.itemKey}_${uid}`, text: 'Merci. Profitez bien du tabouret !' });
+  await review(BUYERS.nadia, { ...service, rating: 5, tags: ['good-work', 'on-time'], text: 'Les étagères ont été rangées à temps et la boutique est belle.' });
+  console.log('The reviews are in French.');
+}
+
 async function clean() {
   const notes = await read(NOTES);
   if (!notes) throw new Error('Nothing to remove.');
@@ -198,12 +221,13 @@ async function clean() {
     await remove(conversationPath(key));
   }
   await attempt('item', market('delete', { id: ITEM }));
+  await attempt('second item', market('delete', { id: SECOND }));
   await attempt('service', callAs(SELLER, 'serviceListingAction', 'delete', { id: notes.serviceId }));
   await remove(`marketSales/${ITEM}`);
   await remove(NOTES);
   console.log('Removed.');
 }
 
-const step = { setup, check, clean }[process.argv[2]];
-if (!step) throw new Error('Use setup, check or clean.');
+const step = { setup, check, french, clean }[process.argv[2]];
+if (!step) throw new Error('Use setup, check, french or clean.');
 await step();

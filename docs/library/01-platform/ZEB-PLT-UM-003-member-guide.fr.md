@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.109
+version: 1.110
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -404,6 +404,9 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
   prénom et la première lettre de votre nom. Vous pouvez ensuite modifier ou
   supprimer votre avis. Zebron ne prend pas le paiement : un avis ne prouve
   donc jamais qu’une vente a eu lieu.
+
+![Les avis sur un vendeur : étoiles, Achat confirmé avec l’article, et la réponse du vendeur](/images/guide/reviews/seller-reviews.fr.png)
+
 - **Si l’on donne un avis sur vous :** vous recevez une notification ; ouvrez
   votre propre boutique ou service et touchez **Répondre** (public, 500
   caractères au maximum). Vous ne pouvez pas retirer un avis : **signalez**
@@ -795,7 +798,7 @@ ouvertes pour le moment.**
 
 ### Quiz de la semaine
 
-Un quiz scolaire gratuit dans RondConnect : cinq questions, un seul essai.
+Un quiz scolaire gratuit dans RondConnect : quelques questions, un seul essai.
 Appuyez sur **Quiz** sur l’accueil de RondConnect, dans la carte **Partagez
 quelque chose avec la communauté…**, après **Sondage** ; le bouton est toujours
 là. La publication qui annonce un quiz a aussi un lien, et l’adresse est
@@ -804,21 +807,25 @@ a pas de quiz chaque semaine ; la page indique quand le prochain ouvre.
 
 ![La carte de l’accueil de RondConnect avec Photo, Ressource, Sondage et Quiz](/images/guide/quiz/home-button.fr.png)
 
-- **Jouer** : choisissez une réponse à chaque question, puis appuyez sur
-  **Envoyer mes réponses**. Ensuite, rien ne peut être modifié. La page montre
-  le temps qui reste.
+- **Jouer** : la page indique le nombre de questions (de 3 à 20), le nombre de
+  bonnes réponses qui donnent le badge et le temps qui reste. Choisissez une
+  réponse à chaque question, puis appuyez sur **Envoyer mes réponses**.
+  Ensuite, rien ne peut être modifié.
+- **« Ce quiz vient d’être corrigé »** : Zebron a corrigé une erreur pendant
+  que la page était ouverte. Relisez les questions et répondez ; rien n’a été
+  envoyé.
 
 ![Une question du quiz avec quatre choix ; le choix fait est en vert](/images/guide/quiz/play.fr.png)
 
 - **Résultats** : environ 10 minutes après la fermeture, vous voyez votre
-  score, les bonnes réponses expliquées et le nombre de personnes qui ont eu
-  cinq bonnes réponses. Personne ne voit rien avant.
-- **Badges** : cinq bonnes réponses donnent un badge ; des semaines à la suite
-  forment une série. Les deux sont dans **Mes points** (`/rewards/me`).
+  score, les bonnes réponses expliquées et le nombre de badges gagnés.
+  Personne ne voit rien avant.
+- **Badges** : la page indique combien de bonnes réponses donnent un badge,
+  souvent toutes ; des semaines à la suite forment une série. Les deux sont dans **Mes points** (`/rewards/me`).
 - **Une question fausse** : **Signaler cette question**. Si elle est retirée,
   elle compte comme juste pour tout le monde.
 - **Les prix ne sont pas encore activés.** Quand ils le seront, la page le dira
-  avant que vous répondiez : les personnes qui ont cinq bonnes réponses, 15 ans
+  avant que vous répondiez : les personnes qui ont tout juste, 15 ans
   ou plus et qui vivent au Cameroun choisissent un numéro caché, et certains
   numéros gagnent des points (1 point = 1 FCFA). Vous donnez une seule fois
   votre pseudo, votre date de naissance et votre numéro MTN ou Orange, avant de
@@ -1087,3 +1094,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.107 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : **Mot de passe oublié ?** sur la page de connexion, avec une image. Approbation du propriétaire nécessaire |
 | 1.108 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : avis sur les vendeurs du Marché et sur les services, Qui l’a acheté ? Sur staging. Approbation du propriétaire nécessaire |
 | 1.109 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche aussi des étapes d’intégration (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.110 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : le Quiz de la semaine a de 3 à 20 questions, indique combien de bonnes réponses donnent le badge et peut être corrigé avant que quelqu’un ait joué (staging). Approbation du propriétaire nécessaire |

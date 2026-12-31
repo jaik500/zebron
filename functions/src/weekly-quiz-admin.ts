@@ -13,7 +13,8 @@ import {onCall} from "firebase-functions/v2/https";
 import {requirePlatformAdministrator} from "./platform-admin-authorization";
 import {forgetCache, askPayment, publicWinner, renameInLists} from "./weekly-quiz";
 import {
-  HOUR_MS, LIMITS, QUESTIONS, checkSettings, nicknameKey, overlaps, phaseOf, questionProblems, questionsFrom, seedFingerprint, timesFor,
+  CHOICES, HOUR_MS, LIMITS, QUESTIONS, Question, QuizSettings, checkSettings, nicknameKey, overlaps, passFrom, phaseOf, prizeProblems, questionKey, questionProblems,
+  questionsFrom, seedFingerprint, timesFor,
 } from "./weekly-quiz-core";
 import {mark, newSeed, rescheduled, runDue} from "./weekly-quiz-job";
 import {
@@ -23,6 +24,8 @@ import {
 
 const PAGE = 50;
 const LIST = 40;
+/** Earlier quizzes searched for a question used before: about ten years of them. */
+const PAST = 500;
 interface Admin { uid: string; name: string }
 
 export const weeklyQuizAdminAction = onCall({region: "us-central1", timeoutSeconds: 540, memory: "512MiB"}, async (request) => {
@@ -35,8 +38,10 @@ export const weeklyQuizAdminAction = onCall({region: "us-central1", timeoutSecon
     switch (data.action) {
     case "overview": return await overview();
     case "saveSettings": return await saveSettings(by, data);
-    case "createQuiz": return await createQuiz(by);
+    case "createQuiz": return await createQuiz(by, data);
     case "saveDraft": return await saveDraft(by, data);
+    case "editQuiz": return await editQuiz(by, data);
+    case "pastQuestions": return await pastQuestions();
     case "deleteDraft": return await deleteDraft(by, data);
     case "schedule": return await schedule(by, data);
     case "backToDraft": return await backToDraft(by, data);
@@ -124,29 +129,119 @@ async function saveSettings(by: Admin, data: Data) {
 // Preparing a quiz
 // ---------------------------------------------------------------------------
 
-async function createQuiz(by: Admin) {
+/** An empty draft, or a copy of a finished or cancelled quiz (data.from). */
+async function createQuiz(by: Admin, data: Data) {
   const weekId = db().collection("pickWeekly").doc().id;
+  let questions = questionsFrom([]);
+  let pass = 0;
+  const from = data.from === undefined ? "" : weekIdOf(data.from);
+  if (from) {
+    const [weekSnap, contentSnap] = await Promise.all([weekRef(from).get(), contentRef(from).get()]);
+    const week = weekFrom(from, weekSnap.data());
+    if (!["done", "cancelled"].includes(week.status)) throw refuse("054", "Only a finished or cancelled quiz can be used again.");
+    questions = questionsFrom(contentFrom(contentSnap.data()).questions);
+    pass = weekSnap.get("pass") ?? 0;
+  }
   const batch = db().batch();
-  batch.create(weekRef(weekId), {status: "draft", createdAt: now(), preparers: [by]});
-  batch.create(contentRef(weekId), {questions: questionsFrom([])});
+  batch.create(weekRef(weekId), {status: "draft", createdAt: now(), preparers: [by], pass});
+  batch.create(contentRef(weekId), {questions});
   await batch.commit();
-  await audit(by, "create", weekId);
+  await audit(by, "create", weekId, from ? {from} : {});
   return {weekId};
 }
 
+/** Finished quizzes: their answers are public. */
+async function finishedQuizzes(): Promise<Week[]> {
+  const snap = await db().collection("pickWeekly").orderBy("closesAt", "desc").limit(PAST).get();
+  return snap.docs.map((doc) => weekFrom(doc.id, doc.data())).filter((week) => week.results.length);
+}
+
+/** For each question: when a finished quiz last used it, or 0. */
+async function usedAtOf(questions: Question[], weekId: string): Promise<number[]> {
+  const last = new Map<string, number>();
+  for (const week of await finishedQuizzes()) {
+    if (week.weekId === weekId) continue;
+    for (const {text} of week.questions) {
+      for (const key of [questionKey(text.en), questionKey(text.fr)]) if (key && !last.has(key)) last.set(key, week.closesAt);
+    }
+  }
+  return questions.map(({text}) => Math.max(last.get(questionKey(text.en)) ?? 0, last.get(questionKey(text.fr)) ?? 0));
+}
+
+/** The questions of finished quizzes, to take some into a draft. The same question is listed once, with its last use. */
+async function pastQuestions() {
+  const seen = new Set<string>();
+  const questions: Data[] = [];
+  for (const week of await finishedQuizzes()) {
+    week.questions.forEach((question, index) => {
+      const key = questionKey(question.text.en);
+      if (seen.has(key)) return;
+      seen.add(key);
+      const {answer, explanation, counts} = week.results[index];
+      questions.push({...question, answer, explanation, usedAt: week.closesAt, took: week.took, right: counts[answer] ?? 0, withdrawn: week.withdrawn.includes(index)});
+    });
+  }
+  return {questions};
+}
+
+/** Everything still missing before members may play these questions. */
+function allProblems(questions: Question[], pass: number, checkedBy: string, settings: QuizSettings, usedAt: number[]): string[] {
+  const problems = questionProblems(questions);
+  if (!checkedBy) problems.push("Write the name of the person who checked the questions.");
+  if (settings.prizesOn && settings.winners > 0) problems.push(...prizeProblems(questions, pass, usedAt));
+  return problems;
+}
+
+/** The questions as members may see them. */
+const withoutAnswers = (questions: Question[]) => questions.map(({text, choices}) => ({text, choices}));
+
 const isPreparer = (week: Week, by: Admin) => week.preparers.some((person) => person.uid === by.uid);
+/** Whoever has seen the answers cannot play, so they may correct them. */
+const mayEdit = (week: Week, by: Admin) => isPreparer(week, by) || week.revealed.some((person) => person.uid === by.uid);
 
 async function saveDraft(by: Admin, data: Data) {
   const weekId = weekIdOf(data.weekId);
   const questions = questionsFrom(data.questions);
+  const pass = passFrom(data.pass, questions.length);
   await db().runTransaction(async (transaction) => {
     const week = weekFrom(weekId, (await transaction.get(weekRef(weekId))).data());
     if (week.status !== "draft") throw refuse("034", "This quiz is no longer a draft. Take it back to a draft first.");
     if (!isPreparer(week, by)) throw refuse("035", "Only the people who prepare this quiz can change it.", "permission-denied");
     transaction.update(contentRef(weekId), {questions});
-    transaction.update(weekRef(weekId), {checkedBy: textOf(data.checkedBy, 120), updatedAt: now()});
+    transaction.update(weekRef(weekId), {checkedBy: textOf(data.checkedBy, 120), pass, updatedAt: now()});
   });
-  return {saved: true, problems: questionProblems(questions)};
+  return {saved: true, problems: questionProblems(questions), usedAt: await usedAtOf(questions, weekId)};
+}
+
+/**
+ * Corrects a scheduled or open quiz while nobody has sent answers. Its times,
+ * secret code and fingerprint stay. Answers sent meanwhile either stop the
+ * change (056) or carry the old version number and are refused (053): both
+ * transactions read the quiz's record.
+ */
+async function editQuiz(by: Admin, data: Data) {
+  const weekId = weekIdOf(data.weekId);
+  const questions = questionsFrom(data.questions);
+  const pass = passFrom(data.pass, questions.length);
+  const checkedBy = textOf(data.checkedBy, 120);
+  const usedAt = await usedAtOf(questions, weekId);
+  await db().runTransaction(async (transaction) => {
+    const [weekSnap, contentSnap, played] = await Promise.all([
+      transaction.get(weekRef(weekId)), transaction.get(contentRef(weekId)), transaction.get(weekRef(weekId).collection("entries").limit(1)),
+    ]);
+    const week = weekFrom(weekId, weekSnap.data());
+    if (!["soon", "open"].includes(phase(week))) throw refuse("055", "Only a quiz that is scheduled or open can be corrected.");
+    if (!mayEdit(week, by)) throw refuse("035", "Only the people who prepare this quiz can change it.", "permission-denied");
+    if (!played.empty) throw refuse("056", "Someone has already sent answers, so the questions can no longer be changed. You can withdraw a wrong question.");
+    const problems = allProblems(questions, pass, checkedBy, week.settings, usedAt);
+    if (problems.length) throw refuse("037", "The quiz is not complete.", "failed-precondition", {problems});
+    const before = contentFrom(contentSnap.data()).questions;
+    const changed = questions.map((question, index) => JSON.stringify(question) === JSON.stringify(questionsFrom(before)[index]) ? 0 : index + 1).filter(Boolean);
+    transaction.update(contentRef(weekId), {questions});
+    transaction.update(weekRef(weekId), {questions: withoutAnswers(questions), pass, checkedBy, version: week.version + 1, withdrawn: [], updatedAt: now()});
+    audit(by, "editQuiz", weekId, {changed, before: before.length, after: questions.length, pass}, transaction);
+  });
+  return {saved: true};
 }
 
 async function deleteDraft(by: Admin, data: Data) {
@@ -167,6 +262,8 @@ async function schedule(by: Admin, data: Data) {
   const weekId = weekIdOf(data.weekId);
   const opensAt = data.opensAt;
   if (typeof opensAt !== "number" || !Number.isInteger(opensAt) || opensAt < now() - 5 * 60000) throw refuse("036", "Choose an opening time that is not in the past.", "invalid-argument");
+  // Read before the transaction: past quizzes do not change.
+  const usedAt = await usedAtOf(contentFrom((await contentRef(weekId).get()).data()).questions, weekId);
   return db().runTransaction(async (transaction) => {
     const [weekSnap, contentSnap, settingsSnap] = await Promise.all([
       transaction.get(weekRef(weekId)), transaction.get(contentRef(weekId)), transaction.get(settingsRef()),
@@ -175,18 +272,18 @@ async function schedule(by: Admin, data: Data) {
     if (week.status !== "draft") throw refuse("034", "This quiz is no longer a draft. Take it back to a draft first.");
     if (!isPreparer(week, by)) throw refuse("035", "Only the people who prepare this quiz can change it.", "permission-denied");
     const {questions} = contentFrom(contentSnap.data());
-    const problems = questionProblems(questions);
-    if (!week.checkedBy) problems.push("Write the name of the person who checked the questions.");
-    if (problems.length) throw refuse("037", "The quiz is not complete.", "failed-precondition", {problems});
     const current = currentFrom(settingsSnap.data());
+    const pass = passFrom(weekSnap.get("pass"), questions.length);
+    const problems = allProblems(questions, pass, week.checkedBy, current.settings, usedAt);
+    if (problems.length) throw refuse("037", "The quiz is not complete.", "failed-precondition", {problems});
     const times = timesFor(opensAt, current.settings);
     if (current.schedule.some((item) => overlaps(item, times))) throw refuse("038", "Another quiz is not finished at that time. Choose a later opening.");
     const seed = newSeed();
     const next: Week = {...week, ...times, status: "scheduled", settings: current.settings};
     transaction.update(contentRef(weekId), {seed});
     transaction.update(weekRef(weekId), {
-      status: "scheduled", ...times, settings: {...current.settings}, fingerprint: seedFingerprint(seed), withdrawn: [],
-      questions: questions.map((question) => ({text: question.text, choices: question.choices})),
+      status: "scheduled", ...times, settings: {...current.settings}, fingerprint: seedFingerprint(seed), withdrawn: [], pass,
+      questions: withoutAnswers(questions),
     });
     transaction.set(settingsRef(), {schedule: rescheduled(current, next)}, {merge: true});
     audit(by, "schedule", weekId, {opensAt}, transaction);
@@ -249,7 +346,9 @@ async function extend(by: Admin, data: Data) {
 
 async function quizPage(by: Admin, data: Data) {
   const weekId = weekIdOf(data.weekId);
-  const week = weekFrom(weekId, (await weekRef(weekId).get()).data());
+  const weekSnap = await weekRef(weekId).get();
+  const week = weekFrom(weekId, weekSnap.data());
+  const rawPass = weekSnap.get("pass");
   const now_ = phase(week);
   const closed = ["checking", "picking", "done"].includes(now_) || (now_ === "counting" && week.status === "picking");
   const revealed = week.revealed.some((person) => person.uid === by.uid);
@@ -258,9 +357,14 @@ async function quizPage(by: Admin, data: Data) {
   // While the quiz is open the database counts the entries; afterwards the total is stored.
   const took = closed ? week.took : week.status === "draft" ? 0 : (await weekRef(weekId).collection("entries").count().get()).data().count;
   const taken = week.status === "picking" ? (await boardRef(weekId).get()).get("taken") : null;
+  const draft = week.status === "draft" && content;
   await audit(by, "open", weekId);
   return {
     now: now(), weekId, phase: now_, ...timesOf(week), settings: week.settings, checkedBy: week.checkedBy, preparers: week.preparers, revealed: week.revealed,
+    pass: draft ? passFrom(rawPass, content.questions.length) : week.pass, total: draft ? content.questions.length : week.questions.length, limits: {questions: QUESTIONS, choices: CHOICES},
+    usedAt: draft ? await usedAtOf(content.questions, weekId) : [],
+    // Until the first answers arrive the questions can be corrected.
+    editable: ["soon", "open"].includes(now_) && !took && mayEdit(week, by),
     preparer: isPreparer(week, by), fingerprint: week.fingerprint, cancelReason: week.cancelReason, withdrawn: week.withdrawn,
     steps: {
       took, perfect: closed ? week.perfect : null, mayPick: closed && week.settings.prizesOn ? week.mayPick : null,
@@ -307,13 +411,14 @@ async function withdraw(by: Admin, data: Data) {
   const weekId = weekIdOf(data.weekId);
   const reason = reasonOf(data.reason);
   const question = data.question;
-  if (typeof question !== "number" || !Number.isInteger(question) || question < 0 || question >= QUESTIONS) throw refuse("023", "Choose the question you want to report.", "invalid-argument");
+  if (typeof question !== "number" || !Number.isInteger(question) || question < 0) throw refuse("023", "Choose the question you want to report.", "invalid-argument");
   const again = await db().runTransaction(async (transaction) => {
     const [weekSnap, settingsSnap] = await Promise.all([transaction.get(weekRef(weekId)), transaction.get(settingsRef())]);
     const week = weekFrom(weekId, weekSnap.data());
     const state = phase(week);
     const checking = week.status === "checking" && now() < week.picksOpenAt;
     if (!checking && state !== "open") throw refuse("044", "A question can be withdrawn while the quiz is open and until the check is over.");
+    if (question >= week.questions.length) throw refuse("023", "Choose the question you want to report.", "invalid-argument");
     if (week.withdrawn.includes(question)) return false;
     transaction.update(weekRef(weekId), {withdrawn: [...week.withdrawn, question], ...(checking ? {status: "marking"} : {})});
     if (checking) transaction.set(settingsRef(), {schedule: rescheduled(currentFrom(settingsSnap.data()), {...week, status: "marking"})}, {merge: true});
@@ -326,7 +431,7 @@ async function withdraw(by: Admin, data: Data) {
 
 const shownName = (player: Player) => player.nickname || (player.neutral ? `Player ${player.neutral}` : "Player");
 
-/** People with five right answers, 50 at a time. No number that wins, no phone number, no date of birth. */
+/** People who earned the badge, 50 at a time. No number that wins, no phone number, no date of birth. */
 async function peoplePage(weekId: string, after: string, size: number) {
   const week = weekFrom(weekId, (await weekRef(weekId).get()).data());
   let query = weekRef(weekId).collection("entries").where("perfect", "==", true).orderBy(FieldPath.documentId()).limit(size);
