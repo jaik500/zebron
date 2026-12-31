@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.72
+version: 1.74
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1967,4 +1967,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.69 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : le quiz de la semaine avec le nombre de questions voulu, les corrections et les anciens quiz (staging). Approbation du propriétaire nécessaire |
 | 1.70 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : la barre de Zebron sur la page de réservation, **Aller sur Zebron**. Approbation du propriétaire nécessaire |
 | 1.71 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école est en staging, avec une image. Approbation du propriétaire nécessaire |
-| 1.72 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : aperçus, image de l’école, Bientôt (cette version pas encore en staging). Approbation du propriétaire nécessaire |
+| 1.74 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : aperçus, image de l’école, Bientôt (cette version pas encore en staging). Approbation du propriétaire nécessaire |

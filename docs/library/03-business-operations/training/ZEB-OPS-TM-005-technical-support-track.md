@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.37
+version: 1.38
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -953,4 +953,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.34 | 2026-12-31 | Zebron platform team (written with Claude) | Tickets sent from a till (staging only). Owner approval needed |
 | 1.35 | 2026-12-31 | Zebron platform team (written with Claude) | Weekly quiz: ZPLT-QUZ-053 and the badge (staging). Owner approval needed |
 | 1.36 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school is on staging. Owner approval needed |
-| 1.37 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: blocks that say Coming soon. Owner approval needed |
+| 1.38 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: blocks that say Coming soon. Owner approval needed |

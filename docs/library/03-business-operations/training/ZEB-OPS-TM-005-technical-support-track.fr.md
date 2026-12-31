@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.37
+version: 1.38
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -985,4 +985,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.34 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Tickets envoyés depuis une caisse (staging seulement). Approbation du propriétaire nécessaire |
 | 1.35 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Quiz de la semaine : ZPLT-QUZ-053 et le badge (staging). Approbation du propriétaire nécessaire |
 | 1.36 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école est en staging. Approbation du propriétaire nécessaire |
-| 1.37 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : blocs qui disent Bientôt. Approbation du propriétaire nécessaire |
+| 1.38 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : blocs qui disent Bientôt. Approbation du propriétaire nécessaire |
