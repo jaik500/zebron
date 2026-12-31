@@ -1972,18 +1972,18 @@ school, from the switch to the class lists (whole process) ».
 | 1.62 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : les rendez-vous de chacun et le rappel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.63 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : **Mot de passe oublié ?** sur la page de connexion. Approbation du propriétaire nécessaire |
 | 1.64 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école dans EduCore (pas encore en staging). Approbation du propriétaire nécessaire |
-| 1.65 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : avis sur les vendeurs et les services, sur staging seulement. Approbation du propriétaire nécessaire |
+| 1.65 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : avis sur les vendeurs et les services, sur staging seulement. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.66 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes que Zebron coche, Assigner une formation ? (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.67 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : Mes rendez-vous et le rappel sont sur zebron.org. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.68 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : signaler un problème depuis la caisse (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.69 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : le quiz de la semaine avec le nombre de questions voulu, les corrections et les anciens quiz (staging). Approbation du propriétaire nécessaire |
+| 1.69 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : le quiz de la semaine avec le nombre de questions voulu, les corrections et les anciens quiz (staging). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.70 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : la barre de Zebron sur la page de réservation, **Aller sur Zebron**. Approbation du propriétaire nécessaire |
 | 1.71 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école est en staging, avec une image. Approbation du propriétaire nécessaire |
-| 1.72 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : la liste Nom de l’onglet Personnel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.72 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : la liste Nom de l’onglet Personnel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.74 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : aperçus, image de l’école, Bientôt (cette version pas encore en staging). Approbation du propriétaire nécessaire |
 | 1.75 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : où se trouve **Assigner**, image des étapes cochées. Approbation du propriétaire nécessaire |
 | 1.76 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.77 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approbation du propriétaire nécessaire |
+| 1.77 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.78 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes d’intégration sont en ligne (ZEB-PLT-RN-163). Approbation du propriétaire nécessaire |
 | 1.80 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : le nouvel accueil de l’école est en staging, avec son image. Approbation du propriétaire nécessaire |
 | 1.81 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : le menu ⋮ de la page de réservation sur téléphone. Approbation du propriétaire nécessaire |

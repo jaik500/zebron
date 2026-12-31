@@ -863,5 +863,5 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.41 | 2026-12-27 | Zebron platform team (written with Claude) | §6: the EduCore preview for platform administrators. Owner approval needed |
 | 1.42 | 2026-12-27 | Zebron platform team (written with Claude) | §11: the weekly quiz, Admin → Pick a Number. Owner approval needed |
 | 1.42 | 2026-12-31 | Zebron owner | Approved 1.41 to 1.42 ("approve the updated manual and staff training") |
-| 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §10: reviews of Market sellers and services, texts about sellers under 18. On staging. Owner approval needed |
-| 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §11: the weekly quiz has 3 to 20 questions of 2 to 6 choices, True or false, a chosen badge, **Edit questions** until somebody has played, **Take from past quizzes** and **Use again** (staging). Owner approval needed |
+| 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §10: reviews of Market sellers and services, texts about sellers under 18. On staging. Approved by the Zebron owner on 31 December 2026 |
+| 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §11: the weekly quiz has 3 to 20 questions of 2 to 6 choices, True or false, a chosen badge, **Edit questions** until somebody has played, **Take from past quizzes** and **Use again** (staging). Approved by the Zebron owner on 31 December 2026 |
