@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.41
+version: 1.42
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -103,7 +103,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Portail partenaire, Administration | Tableau de bord, personnes, rôles, apparence | Membres ; gestionnaires et au-dessus | /partner | ✔ | 11 | UM-001 §5 à §7 |
 | Contrat et facturation | Applications, demandes, contrat | Gestionnaires et au-dessus | Administration | ✔ | 11 | UM-001 §8 |
 | Bannières, tableaux de bord, messagerie | Outils pour faire vivre l’organisation | Gestionnaires et au-dessus | Cartes du tableau de bord | ✔ | 11 | UM-001 §9 à §11 |
-| Mon travail, Mon équipe | Ce qu’une personne a à faire, toutes applications confondues, dans une liste ; tâches, tâches répétées, commentaires ; équipes avec un chef | Personnel et au-dessus ; Mon équipe : gestionnaires et au-dessus, et chefs d’équipe | Première carte du tableau de bord ; menu Espace de travail | **S** | 11 | UM-001 §5, UM-003 §6 |
+| Mon travail, Mon équipe | Ce qu’une personne a à faire, toutes applications confondues, dans une liste ; tâches, tâches répétées, commentaires ; équipes avec un chef | Personnel et au-dessus ; Mon équipe : gestionnaires et au-dessus, et chefs d’équipe | Première carte du tableau de bord ; menu Espace de travail | ✔ | 11 | UM-001 §5, UM-003 §6 |
 | À propos de nous / À propos de notre école | Mission, vision, équipe et règles en onglets, en français et en anglais, avec brouillons, photos et versions des règles | Le personnel et au-dessus lisent ; propriétaire, administrateurs et rédacteurs désignés écrivent | Carte du tableau de bord ; onglets d’EduCore | ✔ | 11 | UM-001 §5 |
 | Journal d’audit | Qui a changé quoi | Administrateurs, propriétaires | Administration | ✔ | 11 | UM-001 §14 |
 | Centre de connaissances | Articles d’aide de Zebron et de l’organisation | Les membres lisent ; le personnel écrit | Carte du tableau de bord | ✔ | 11 | UM-001 §12 |
@@ -218,3 +218,4 @@ les organisations :
 | 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Ajuster la photo (Marché) est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.22 à 1.41 (« approve the updated manual and staff training ») |
+| 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail et Mon équipe : publiés. Approbation du propriétaire nécessaire |

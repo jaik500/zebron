@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.39
+version: 1.40
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -784,3 +784,4 @@ reason on that page; contact Zebron.
 | 1.38 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.39 | 2026-12-31 | Zebron platform team (written with Claude) | §5: pictures of My team and Give a task |
 | 1.39 | 2026-12-31 | Zebron owner | Approved 1.33 to 1.39 ("approve the updated manual and staff training") |
+| 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |

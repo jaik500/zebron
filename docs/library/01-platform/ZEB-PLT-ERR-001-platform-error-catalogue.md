@@ -3,7 +3,7 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.10
+version: 0.11
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -785,3 +785,4 @@ ZEB-PLT-UM-002 §15.
 | 0.8 | 2026-12-27 | Zebron platform team (written with Claude) | ZPLT-ABT-001 to 021: the page About us / About our school (staging only) |
 | 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school is on zebron.org (ZEB-PLT-RN-149) |
 | 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | ZPLT-WRK-001 to 022: My work (staging only) |
+| 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | ZPLT-WRK-001 to 022: My work is released on zebron.org |
