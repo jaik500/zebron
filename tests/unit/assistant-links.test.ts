@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { cutText, namedLink, plainTextWithLinks, withoutAddresses } from '../../functions/src/assistant-links';
+import { applyLine, buttonAddress, cutText, namedLink, plainTextWithLinks, withoutAddresses } from '../../functions/src/assistant-links';
 import { collectLinks, formatMessage, withoutAdminPages } from '../../src/app/shared/text-format/text-format';
 
 type Links = ReadonlyMap<string, string>;
@@ -179,5 +179,32 @@ describe('help assistant links (window)', () => {
   it('leaves chat messages and posts as they were', () => {
     const plain = formatMessage('Go to /resources or [a](/support)').flatMap((block) => block.parts);
     expect(plain.some((part) => part.href)).toBe(false);
+  });
+});
+
+describe('jobs that take applications by email (server and window)', () => {
+  const stored = 'mailto:jobs@example.org?subject=Application%20-%20Officer%20%26%20Assistant';
+
+  it('keeps an email address as one, and leaves out what is not an address', () => {
+    expect(buttonAddress(stored)).toBe(stored);
+    expect(buttonAddress('https://' + stored)).toBe(stored);
+    expect(buttonAddress('jobs@example.org')).toBe('mailto:jobs@example.org');
+    expect(buttonAddress('tel:+237600000000')).toBe('tel:+237600000000');
+    expect(buttonAddress('https://example.org/apply')).toBe('https://example.org/apply');
+    expect(buttonAddress('www.example.org/apply')).toBe('https://www.example.org/apply');
+    expect(buttonAddress('example.org:8080/apply')).toBe('https://example.org:8080/apply');
+    for (const bad of ['', '  ', 'javascript:alert(1)', 'data:text/html,x']) expect(buttonAddress(bad)).toBeNull();
+  });
+
+  it('says how to apply in words the assistant can copy', () => {
+    expect(applyLine(buttonAddress(stored))).toBe('Apply by email: jobs@example.org.');
+    expect(applyLine(buttonAddress('tel:+237600000000'))).toBe('Apply by phone: +237600000000.');
+    expect(applyLine(buttonAddress('example.org/apply'))).toBe('Apply: https://example.org/apply.');
+    expect(applyLine(null)).toBe('');
+  });
+
+  it('opens the email address in an answer', () => {
+    const found = collectLinks([applyLine(buttonAddress(stored))], [buttonAddress(stored)]);
+    expect(links('Send your application to jobs@example.org.', found)).toEqual([['jobs@example.org', 'mailto:jobs@example.org']]);
   });
 });

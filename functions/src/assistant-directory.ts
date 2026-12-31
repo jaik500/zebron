@@ -2,7 +2,7 @@
 import { DocumentData, QuerySnapshot, getFirestore } from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
 
-import { cutText, namedLink, plainTextWithLinks } from "./assistant-links";
+import { applyLine, buttonAddress, cutText, namedLink, plainTextWithLinks } from "./assistant-links";
 import { countryCodeFromText } from "./organization-country";
 
 /**
@@ -106,9 +106,7 @@ function shortDate(value: string): string {
 }
 
 function website(value: unknown): string | null {
-  const url = text(value, 500);
-  if (!url) return null;
-  return /^https?:\/\//i.test(url) ? url : `https://${url}`;
+  return buttonAddress(text(value, 500));
 }
 
 /** Public directory content as assistant sources, cached for a few minutes. */
@@ -259,7 +257,7 @@ export async function loadDirectory(): Promise<{ sources: DirectorySource[]; loc
           program.requiresDegree === false ? "No college degree needed." : "",
           text(program.prerequisites, 300) && `Prerequisites: ${text(program.prerequisites, 300)}.`,
           typeof program.placementRate === "number" ? `Graduates hired within 6 months: ${program.placementRate}%.` : "",
-          website(program.applyUrl) && `Apply: ${website(program.applyUrl)}.`,
+          applyLine(website(program.applyUrl)),
           text(program.summary, 600),
         ].filter(Boolean).join(" "),
         tags: ["bootcamp", "training", "course", field, ...(Array.isArray(program.skills) ? program.skills : [])].filter(Boolean),
@@ -305,7 +303,7 @@ export async function loadDirectory(): Promise<{ sources: DirectorySource[]; loc
         text(data.employmentType) && `Type: ${text(data.employmentType)}.`,
         pay,
         Array.isArray(data.skills) && data.skills.length ? `Skills: ${data.skills.slice(0, 12).join(", ")}.` : "",
-        website(data.applicationUrl) && `Apply: ${website(data.applicationUrl)}.`,
+        applyLine(website(data.applicationUrl)),
         text(data.description, 800),
       ].filter(Boolean).join(" "),
       tags: ["job", "jobs", "work", "employment", "hiring", text(data.categoryName, 80), ...(Array.isArray(data.skills) ? data.skills.slice(0, 12) : [])].filter(Boolean),
