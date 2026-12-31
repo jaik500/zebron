@@ -207,6 +207,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-153 | 2026-12-31: an enlarged page goes back to the screen size; Keep my zoom | `1d2d857a` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-153-2026-12-31.md` |
 | ZEB-PLT-RN-154 | 2026-12-31: the list of people in Assign keeps its height | `58c9eee0` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-154-2026-12-31.md` |
 | ZEB-PLT-RN-155 | 2026-12-31: links in the help assistant open | `d5f6a1f7` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-155-2026-12-31.md` |
+| ZEB-PLT-RN-156 | 2026-12-31: My work and tasks, phase 1 | `338d00d2` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-156-2026-12-31.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
