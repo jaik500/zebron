@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.60
+version: 1.61
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -682,18 +682,29 @@ account.
 4. The customer's private **Cancel or change** link.
 5. WhatsApp confirmations: Zebron writes the message, staff press Send.
 6. Admin → Online booking.
+7. **Staging only:** as staff, the **Appointments** page: **Today**, **Coming
+   next**, the place; and the small reminder 15 to 20 minutes before.
+
+![The page Appointments of a staff member: today, then the coming ones](/images/guide/appointments/my-appointments.en.png)
+
+![The small reminder at the bottom left of the screen](/images/guide/appointments/reminder.en.png)
 
 **Exercise (staging)**
 
 1. In Douala Beauty Salon, add a 45-minute service offered by one person.
 2. Book it as a customer. Confirm it as staff.
 3. Close the salon on one date and check that no time is offered.
+4. In the settings, set **Minimum notice** to 0 and book a time about 30 minutes
+   from now with the person whose sign-in email is on the staff list. Stay signed in
+   as that person: the reminder comes 15 to 20 minutes before. Close it with **×**
+   and find it again under the bell. Then put the minimum notice back.
 
 **Check**
 
 1. "No time is offered." What do you check?
 2. A customer lost the cancel link. Who helps?
 3. A staff member sees no booking. Why?
+4. A staff member sees the bookings but gets nothing on the phone. Why?
 
 **Answers**
 
@@ -701,6 +712,8 @@ account.
    how far ahead booking is allowed, and that someone offers the service.
 2. The business: it can cancel the booking. The customer contacts it directly.
 3. Their **Zebron sign-in email** is missing in Settings → Staff.
+4. Phone notifications are not turned on on that phone, or **Bookings** is off in
+   the notification settings. The bell and the small reminder still work.
 
 **Read more:** article "Appointments: online booking for small businesses".
 
@@ -1707,3 +1720,4 @@ switch to the class lists (whole process)".
 | 1.58 | 2026-12-31 | Zebron owner | Approved 1.29 to 1.58 ("approve the updated manual and staff training") |
 | 1.59 | 2026-12-31 | Zebron platform team (written with Claude) | Module 14: links in the help assistant are on zebron.org, with a picture. Owner approval needed |
 | 1.60 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: My work is released. Owner approval needed |
+| 1.61 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: a staff member's own appointments and the reminder (staging only). Owner approval needed |
