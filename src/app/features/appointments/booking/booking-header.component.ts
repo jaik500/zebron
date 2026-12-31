@@ -1,17 +1,20 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 
+import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { LocalizationService } from '../../../core/services/localization.service';
 import { BookingLanguageComponent } from './booking-language.component';
 import { BookingBusiness } from './booking.service';
 
-/** Top of the booking pages: the business, with a link to its own website when it gave one. */
+/** Top of the booking pages: the business, with a link to its own website when it gave one. On phones, Call and the language are in the ⋮ menu. */
 @Component({
   selector: 'zb-booking-header',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatButtonModule, MatIconModule, TranslatePipe, BookingLanguageComponent],
+  imports: [MatButtonModule, MatIconModule, MatMenuModule, TranslatePipe, BookingLanguageComponent],
   template: `
     <header class="bg-teal-800 text-white">
       <div class="mx-auto flex items-center gap-3 px-4 py-4" [class]="wide() ? 'max-w-5xl' : 'max-w-3xl'">
@@ -30,12 +33,36 @@ import { BookingBusiness } from './booking.service';
             </a>
           }
         </div>
-        @if (business().phone; as phone) {
-          <a mat-icon-button [href]="'tel:' + phone" class="!text-white" [attr.aria-label]="'Call' | t">
-            <mat-icon>call</mat-icon>
-          </a>
-        }
-        <zb-booking-language />
+        <!-- Computers and tablets -->
+        <div class="hidden shrink-0 items-center gap-3 sm:flex">
+          @if (business().phone; as phone) {
+            <a mat-icon-button [href]="'tel:' + phone" class="!text-white" [attr.aria-label]="'Call' | t">
+              <mat-icon>call</mat-icon>
+            </a>
+          }
+          <zb-booking-language />
+        </div>
+        <!-- Phones -->
+        <div class="-mr-2 shrink-0 sm:hidden">
+          <button mat-icon-button type="button" class="!text-white" [matMenuTriggerFor]="more" #trigger="matMenuTrigger" [attr.aria-label]="'More' | t" data-testid="booking-more">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #more="matMenu" xPosition="before">
+            @if (business().phone; as phone) {
+              <a mat-menu-item [href]="'tel:' + phone" (keydown.tab)="$event.stopPropagation()" data-testid="booking-call"><mat-icon>call</mat-icon>{{ 'Call' | t }} {{ phone }}</a>
+            }
+            <!-- A list inside a menu: keep the menu's own click and keys away from it. -->
+            <label class="flex min-h-12 items-center gap-3 px-3 text-sm text-slate-900" (click)="$event.stopPropagation()" (keydown)="$event.key !== 'Escape' && $event.key !== 'Tab' && $event.stopPropagation()">
+              <mat-icon class="shrink-0 text-slate-600" aria-hidden="true">language</mat-icon>
+              <span class="flex-1">{{ 'Language' | t }}</span>
+              <select class="h-10 rounded-md border border-slate-300 bg-white px-2 text-base text-slate-900" data-testid="booking-language-list"
+                [value]="i18n.language() === 'fr' ? 'fr' : 'en-US'" (change)="setLanguage($any($event.target).value); trigger.closeMenu()">
+                <option value="en-US" lang="en" [selected]="i18n.language() !== 'fr'">English</option>
+                <option value="fr" lang="fr" [selected]="i18n.language() === 'fr'">Français</option>
+              </select>
+            </label>
+          </mat-menu>
+        </div>
       </div>
     </header>
   `,
@@ -44,4 +71,10 @@ export class BookingHeaderComponent {
   readonly business = input.required<BookingBusiness>();
   readonly subtitle = input('');
   readonly wide = input(false);
+  protected readonly i18n = inject(I18nService);
+  private readonly localization = inject(LocalizationService);
+
+  protected setLanguage(code: string): void {
+    this.localization.chooseLanguage(code);
+  }
 }
