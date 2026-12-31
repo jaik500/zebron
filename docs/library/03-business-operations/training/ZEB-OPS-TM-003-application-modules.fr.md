@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.74
+version: 1.77
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -273,6 +273,11 @@ un employé ne voit rien.
    **Assigner une formation ? → Oui → Choisir les cours**, puis comment
    **Formation attribuée** se coche toute seule (staging seulement jusqu’à la mise
    en ligne).
+   **Assigner** se trouve dans le menu à trois points d’un cours publié ; un
+   brouillon ne l’a pas.
+
+   ![Les étapes d’intégration : compte connecté et formation attribuée sont cochées](/images/guide/employees/steps-ticked.fr.png)
+
 3. **Documents** : un contrat, puis un document de paie. Comparer la vue du
    propriétaire et celle du gestionnaire.
 4. **Mon emploi**, côté employé.
@@ -594,7 +599,7 @@ groups: create, join and invite ».
 **En savoir plus :** UM-003 §7 ; UM-002 §11. Articles : « Market: buy and sell items
 near you », « Services: find a freelancer or offer your services ».
 
-### Avis sur les vendeurs et les services (staging seulement)
+### Avis sur les vendeurs et les services (exercice en staging)
 
 **Pour :** l’assistance, les formateurs et les administrateurs de la plateforme.
 **Objectif :** expliquer qui peut donner un avis sur un vendeur ou un service, et
@@ -980,7 +985,7 @@ administrateur l’active. 5. Aucun gérant ne peut venir et la caisse n’est p
 Un administrateur ou le propriétaire désactive le contrôle depuis n’importe quel
 appareil.
 
-**Signaler un problème depuis la caisse** (staging seulement)
+**Signaler un problème depuis la caisse**
 
 *Démonstration :* mettez trois produits dans une vente. **⋮ → Signaler un problème**,
 **Imprimante**, **Oui** ; lisez **Ce qui sera envoyé** à voix haute, puis **Envoyer**.
@@ -1183,8 +1188,7 @@ quatre questions inventées, dont une vrai ou faux. Les pages Admin sont en angl
 
 **Ensuite, vous savez :** préparer un quiz de la longueur voulue, corriger une
 erreur, reprendre d’anciennes questions, annoncer le quiz, le suivre, traiter un
-signalement et dire qui fait chaque étape. Le nombre de questions, les corrections
-et les anciens quiz sont en staging seulement.
+signalement et dire qui fait chaque étape.
 
 | Étape | Qui | Page | Ce que les autres voient ensuite |
 | --- | --- | --- | --- |
@@ -1969,9 +1973,12 @@ school, from the switch to the class lists (whole process) ».
 | 1.65 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : avis sur les vendeurs et les services, sur staging seulement. Approbation du propriétaire nécessaire |
 | 1.66 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes que Zebron coche, Assigner une formation ? (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.67 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : Mes rendez-vous et le rappel sont sur zebron.org. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.68 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : signaler un problème depuis la caisse (staging seulement). Approbation du propriétaire nécessaire |
+| 1.68 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : signaler un problème depuis la caisse (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.69 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : le quiz de la semaine avec le nombre de questions voulu, les corrections et les anciens quiz (staging). Approbation du propriétaire nécessaire |
 | 1.70 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : la barre de Zebron sur la page de réservation, **Aller sur Zebron**. Approbation du propriétaire nécessaire |
 | 1.71 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école est en staging, avec une image. Approbation du propriétaire nécessaire |
 | 1.72 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : la liste Nom de l’onglet Personnel (staging seulement). Approbation du propriétaire nécessaire |
 | 1.74 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : aperçus, image de l’école, Bientôt (cette version pas encore en staging). Approbation du propriétaire nécessaire |
+| 1.75 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : où se trouve **Assigner**, image des étapes cochées. Approbation du propriétaire nécessaire |
+| 1.76 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
+| 1.77 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approbation du propriétaire nécessaire |

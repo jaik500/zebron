@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.74
+version: 1.77
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -255,7 +255,11 @@ sees nothing.
 1. **Create employee** on a Hired application; **Add employee** by hand.
 2. **Onboarding**: ticking a step; the template under **Onboarding checklist**;
    **Assign training? → Yes → Choose the courses**, then how **Training assigned**
-   ticks itself (staging only until released).
+   ticks itself (staging only until released). **Assign** is in the three-dot
+   menu of a published course; a draft does not have it.
+
+   ![The onboarding steps: account connected and training assigned are ticked](/images/guide/employees/steps-ticked.en.png)
+
 3. **Documents**: a contract, then a pay document. Compare the owner's and the
    manager's view.
 4. **My employment** as the employee.
@@ -561,7 +565,7 @@ calls in Messages", "RondConnect groups: create, join and invite".
 **Read more:** UM-003 §7; UM-002 §11. Articles: "Market: buy and sell items near
 you", "Services: find a freelancer or offer your services".
 
-### Reviews of sellers and services (staging only)
+### Reviews of sellers and services (exercise on staging)
 
 **For:** support, trainers and platform administrators. **Goal:** explain who can
 review a seller or a service, and decide on a text that waits.
@@ -917,7 +921,7 @@ were not sent. Are they lost? No: when it is online they arrive once, marked for
 administrator switches it on. 5. No manager can come and the till is not approved? An
 administrator or owner switches the check off from any device.
 
-**Report a problem from the till** (staging only)
+**Report a problem from the till**
 
 *Demonstrate:* put three products in a sale. **⋮ → Report a problem**, **Printer**,
 **Yes**; read **What will be sent** aloud, then **Send**. The sale is still there:
@@ -1115,7 +1119,7 @@ invented questions, one of them true or false.
 
 **Afterwards you can:** prepare a quiz of any length, correct a mistake, use past
 questions, announce the quiz, follow it, handle a report and say who acts at each
-step. The number of questions, corrections and past quizzes are on staging only.
+step.
 
 | Step | Who | Page | What the others then see |
 | --- | --- | --- | --- |
@@ -1852,9 +1856,12 @@ switch to the class lists (whole process)".
 | 1.65 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: reviews of sellers and services, on staging only. Owner approval needed |
 | 1.66 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Owner approval needed |
 | 1.67 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
-| 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Owner approval needed |
+| 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.69 | 2026-12-31 | Zebron platform team (written with Claude) | Module 15: the weekly quiz with any number of questions, corrections and past quizzes (staging). Owner approval needed |
 | 1.70 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: Zebron's bar on the booking page, **Go to Zebron**. Owner approval needed |
 | 1.71 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school is on staging, with a picture. Owner approval needed |
 | 1.72 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: the Name list of the Staff tab (staging only). Owner approval needed |
 | 1.74 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: snapshots, image of the school, Coming soon (this version not on staging yet). Owner approval needed |
+| 1.75 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: where **Assign** is, picture of the ticked steps. Owner approval needed |
+| 1.76 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
+| 1.77 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Owner approval needed |
