@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-001
 title: "Zebron EduCore (design)"
 application: Zebron EduCore
 type: Architecture
-version: 0.10
+version: 0.14
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -139,6 +139,8 @@ switch and the person's roles.
 | `people` (who can be given a role), `saveStaff`, `removeStaff` | owner, head (for registrar and teacher only) |
 | `savePupil`, `movePupil`, `leavePupil`, `checkPupils`, `importPupils` | owner, head, registrar |
 | `saveFees`, `recordPayment`, `cancelPayment`, `saveDiscount` | owner, bursar |
+| `saveHome`, `sumResults` (section 14) | owner, head |
+| `sumFees` (section 14) | owner, head, bursar |
 
 - Adding a pupil reserves the number, writes the pupil and raises the counts in **one
   transaction**, so two people never give the same number.
@@ -165,6 +167,8 @@ In `firestore.rules` of the `zebron-pos` repository, under
 | `marks` | owner, head; a teacher: where `key` (class and subject) is in their `markKeys` |
 | `classTerms` | owner, head; a teacher: their classes |
 | `classResults` | owner, head |
+| `summaries/results_…` | owner, head; one at a time, no list |
+| `summaries/fees_…` | owner, head, bursar; one at a time, no list |
 | `pupilNumbers` | nobody |
 
 A teacher who loses a class loses its pupils at once: the rule reads the
@@ -178,7 +182,9 @@ school's initial, name and year, and tabs with a red line under the open one.
 | Page | Address | Who |
 | --- | --- | --- |
 | Set up a school | shown when there is none | the organization's owner |
-| Pupils: class, search, left | `` | all roles; a teacher chooses among their classes |
+| Home of the school (section 14) | `` | all roles, each their blocks |
+| Arrange the home | `arrange` | owner, head |
+| Pupils: class, search, left | `pupils` | all roles; a teacher chooses among their classes |
 | Pupil: details, class history, change, move, left | `pupil/{id}` | as above |
 | Import | `import` | owner, head, registrar |
 | Classes, by level in school order (the level is read from the name, not stored) | `classes`, `classes/{id}` | all roles |
@@ -448,6 +454,82 @@ Not repeated by signing in as a teacher, registrar or bursar: the rules tests an
 
 Found and corrected: on a phone the paper made the whole page slide sideways; now only its table does.
 
+## 14. School home (ZEB-EDU-ARC-002, phase A)
+
+On staging since 31 December 2026, **not released to zebron.org**. The second version of the page (snapshots, image, examples; 14.5) is on staging since the same day. The first page of a school, made of blocks
+that the owner and the head choose, put in order, size, name and give to roles.
+
+### 14.1 Data
+
+| Document | Content |
+| --- | --- |
+| the school: `home` | `widgets` (at most 20: `id`, `type`, `size`, `roles`, `lines`, `title`, and `text` for the blocks in `TEXT_LIMITS`) and `known`: the kinds of blocks that existed at that moment. Missing: the starting page Balanced |
+| the school: `image` | File name of the image the school uploaded, in Storage under `organizations/{org}/schools/`; empty: the drawing. Written by `saveImage` |
+| the school: `teacherCount`, `about` | Teachers, kept by `saveStaff` and `removeStaff`; motto and first photo of About our school, copied by `aboutPageAction` when that page changes. `saveHome` brings both up to date |
+| `…/summaries/results_{year}_{term}` | For each closed class: average, highest, lowest, ranked, passed, and the sum of the averages in hundredths |
+| `…/summaries/fees_{year}` | To receive, received, left, late, pupils, who still owe, pupils without a fee list, and when it was worked out |
+
+### 14.2 Decisions
+
+| Question | Answer | Why |
+| --- | --- | --- |
+| Can arranging give access? | No. `WIDGET_ROLES` is the most a block can be shown to; the server cuts the rest, the page checks again, and each block reads with the person's own rights | The layout is not a security setting |
+| Where is the layout? | On the school, which is read when EduCore opens | No extra read |
+| Average of the school | Each pupil counts once, closed classes only, "closed 5 of 18" beside it | A small class would weigh as much as a large one |
+| Results summary | Written in the transaction that closes or opens a term. A term closed before gets its summary at the next closing, or when the owner or head looks | Never different from `classResults` |
+| Fees summary | Worked out when somebody looks, at most once an hour, from `pupils`, `classFees` and `pupilAccounts`. Same sums as **Who owes** (a test compares) | One read per pupil and account: 1,000 pupils are about 2,000 reads |
+| New blocks by Zebron | Never appear by themselves; the owner and head see **New blocks** | The page is the school's |
+| A block without data | The owner and head see what to do first; for the others it is not shown | No empty frames |
+| The image | The school's own (about 200 KB, made smaller on the device, kept by the browser because each file has a new name); else, from 768 px wide only, the first photo of About our school; else a drawing in the code, without any download | Data on phones |
+| Who opens the image | Every member of the organization (`storage.rules`); written only by the function | Teachers may be plain members |
+
+Each block reads only when it comes into view, and fails alone, with **Try again**.
+
+### 14.3 Not done, and known limits
+
+- One layout for each school, not one for each person.
+- Notes are on the school's document: anyone with a role in the school could read them, also when the block is not shown to them. The page says so.
+- The fees can be one hour old; the page shows the time.
+- Classes are counted for the office only: a teacher's list holds their own.
+- A school without its own image shows the first photo of About our school on a wide screen and the drawn school on a phone.
+- A school opened before the home existed shows its number of teachers and its motto only after the first **Save** of the page.
+- Not tried on staging: the registrar's sign-in, a payment made on the same day, and closing a term with the home open.
+
+**On staging, 31 December 2026** (Collège Démo Kolaba, invented pupils):
+
+| Who | What was checked |
+| --- | --- |
+| Owner | English and French, 375 px and 1,280 px, no sideways scroll. Results equal the page Averages and ranks (12.63; 13.98; 11.31; 20 of 20). Fees equal Who owes, class by class (left 4,165,000; late 2,820,000). Ready-made page, note in two languages, order, a role taken off, See the page as, Save |
+| Head | Sees all blocks of the layout; changed the order and saved |
+| Bursar | Sees the fees; not Pupils by level (taken off for this role), not Progress of the term; no button; the address `arrange` answers ZEDU-ACC-002 |
+| Teacher | Note, My classes (their own), shortcuts and numbers; no money; `arrange` and `fees` answer ZEDU-ACC-002 |
+
+The page opened in about 3.5 seconds in a visible browser. In a hidden browser pane it took about 20 seconds, and a second Zebron tab once held the browser's Firestore storage, so that every page stayed on loading: test with one visible tab.
+
+### 14.4 Release order
+
+`storage.rules`, the rules of `summaries` (zebron-pos) and the functions go before the web app; otherwise the blocks Results and Fees show an error.
+
+### 14.5 Second version: snapshots, after the owner's pictures
+
+- Each block is a snapshot with **View …** to the page behind it. The block Shortcuts is gone: `savedWidgets` drops it from pages saved before.
+- New: Today at school (`isSchoolDay`, `nextSchoolDay`: Monday to Friday inside a term, no public holidays), Next dates (`nextDates`: terms only), Parents and pupils, Announcements, Clubs and activities, School library.
+- What Zebron has not built has `soon` in `WIDGET_INFO`: the mark **Coming soon** and labelled examples. An example never looks like a fact: no date, no number, no name of a person.
+- **In the owner's pictures and not on the page:** attendance and programmes (Zebron holds neither; the page shows levels), and the menu entries Clubs, Discipline, Communication and Reports (nothing behind them yet).
+- Size `l` is 8 of 12 columns. The first page fills whole rows for the owner and the head (a test checks it).
+
+**Second version on staging, 31 December 2026** (Collège Démo Kolaba, invented pupils):
+
+| Who | What was checked |
+| --- | --- |
+| Owner | 375 px in English and French, 1,440 px in English, no sideways scroll. **Balanced** chosen and saved over a page of the first version. Image: a file that is not a picture refused, a picture saved and still there after a reload, then removed |
+| Teacher | Own class with **Enter marks**; no money, no results, no button to arrange; 375 px in both languages, 1,440 px in English |
+| Bursar | Fees and money of today; no results, no progress of the term; the address `arrange` answers ZEDU-ACC-002 |
+
+Not tried with this version: the head and the registrar (the same role table as before, covered by the server tests).
+
+Found and corrected in the code, not on staging yet: words broke in a narrow block **The school in numbers**, and a teacher saw a gap beside it on a wide screen. The tiles now fill the width and keep at least 8.5 rem each.
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -462,3 +544,7 @@ Found and corrected: on a phone the paper made the whole page slide sideways; no
 | 0.8 | 2026-12-26 | Zebron platform team (written with Claude) | Marks: what was checked on staging as teacher |
 | 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | Preview on zebron.org for platform administrators only (section 7) |
 | 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | Section 13: remarks, comments, publishing and printing report cards (step 4); checked on staging |
+| 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14: the school home, arranged by each school; pupils move to the address `pupils` (in the code, not on staging) |
+| 0.12 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14: the school home is on staging; what was checked as owner, head, bursar and teacher |
+| 0.13 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14.5: the page as snapshots, image of the school, labelled examples for what is not built (in the code, not on staging yet) |
+| 0.14 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14.5: the second version is on staging; what was checked as owner, teacher and bursar |

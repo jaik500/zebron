@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.41
+version: 1.49
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -193,10 +193,15 @@ Tasks people write down for themselves are private: you do not see them.
 With the application **Appointments**, customers book online. Managers and above
 see every booking; staff see only their own.
 
-1. Open the gear on the **Appointments** card → **Staff** and enter each person's
-   **Zebron sign-in email**. Without it they see no booking and get no reminder.
+1. Open the gear on the **Appointments** card → **Staff**. Click the field
+   **Name** and choose the person: the list shows everybody in your organization
+   with the Staff role or higher. Their sign-in email is filled in. Then **Save**.
+   For somebody without a Zebron account, type the name: a yellow note says that
+   they see no booking and get no reminder.
 2. On the **Appointments** page, choose a person in the list **Everyone** to see
    their bookings. If you take bookings yourself, choose **My appointments**.
+
+![The Name list in the tab Staff: choose a person of your organization](/images/guide/appointments/staff-list.en.png)
 
 ![The page Appointments of a staff member: today, then the coming ones](/images/guide/appointments/my-appointments.en.png)
 
@@ -206,6 +211,13 @@ organization gets nothing more.
 
 Bookings come from your public booking page. Staff cannot type in a booking for a
 customer who telephones yet.
+
+Customers see only your business on that page, with **Go to Zebron** at the bottom.
+When you open it signed in, Zebron's usual bar is at the top, so you can go back
+to **Workspace** or any other page. **Visit our website** opens your own website
+when your organization's details have one; ask Zebron support to add it.
+
+![A booking page seen by somebody signed in: Zebron's bar, then the business](/images/guide/appointments/booking-signed-in.en.png)
 
 ### The page About us (About our school)
 
@@ -456,6 +468,22 @@ employee gets: add, rename, reorder (arrows) and remove steps, up to 30, then
 **Save checklist**; until then Zebron's suggested steps are used. Older records
 have **Add the onboarding checklist**.
 
+Zebron ticks two steps itself. **Zebron account connected** is ticked when the
+record belongs to a Zebron account: the person applied on Zebron, or signs in
+with the (confirmed) email on the record. **Training assigned** is ticked when
+somebody assigns the person a course of your organization. Until then the step
+asks **Assign training?**: press **Yes**, then **Choose the courses**, press
+the three dots (⋮) beside a published course, then **Assign**, and tick the
+person. A draft has no **Assign**. Only members of your
+organization are in that list, so invite the person first (**Administration →
+Invite member**). An organization without Courses is told so there, and how to
+request it. You can also tick the training step by hand. A step whose
+wording you change is no longer ticked by Zebron.
+
+![The three dots beside a published course, with Assign in the menu](/images/guide/employees/assign-menu.en.png)
+
+![The onboarding steps: account connected and training assigned are ticked](/images/guide/employees/steps-ticked.en.png)
+
 **Documents** on a record: owners and administrators **Add document** (kind:
 Contract, ID document, Pay document, Certificate or diploma, Other; name, date,
 optional expiry; a PDF or picture up to 10 MB), and **View**, **Download**,
@@ -520,6 +548,15 @@ Owner requests go straight to Zebron. The requester or the owner can
    you need a copy. The owner can **Cancel termination** before the end.
 4. When it ends, the organization is suspended, everyone is emailed, and data
    is kept for 90 days for export.
+
+**Reports from a till** (organizations with Zebron POS)
+
+A cashier who presses **⋮ → Report a problem** at the till sends a ticket to
+your managers: **Administration → Support Tickets → Requests from members**. The
+subject names the till, the shop and the problem. **Can you still sell? No**
+makes it high priority: call the shop first. Answer it, set **Resolved**, or
+press **Send to Zebron Support** when the problem is Zebron's own. A manager can
+do that with a request they sent themselves too.
 
 ## 9. Dashboard banners (managers and above)
 
@@ -595,6 +632,12 @@ Learners see it under **Assigned to you** on My learning. Follow progress in
 - **Hide** needs a reason, which the author sees. A low rating is not a reason:
   reply instead. You can't change a review's words or stars, and only Zebron
   publishes a review it holds or hid.
+- **Your shop on Market:** what buyers say about your company is on the same
+  page and on your shop, and it is **public**. **Reply** as above. You can't
+  hide these reviews: press **Report** under the review on your shop. Nobody
+  who works in your organization can review it.
+- After an item is marked as sold, **Who bought it?** lets the person who
+  listed it choose the buyer, whose review then says **Confirmed purchase**.
 
 **Offer Zebron courses and certifications** (administrators and owners)
 
@@ -804,4 +847,12 @@ reason on that page; contact Zebron.
 | 1.39 | 2026-12-31 | Zebron platform team (written with Claude) | §5: pictures of My team and Give a task |
 | 1.39 | 2026-12-31 | Zebron owner | Approved 1.33 to 1.39 ("approve the updated manual and staff training") |
 | 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |
-| 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | §5: Appointments of your staff, My appointments and the reminder (staging only). Owner approval needed |
+| 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | §5: Appointments of your staff, My appointments and the reminder (staging only). Approved by the Zebron owner on 31 December 2026 |
+| 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | §12: reviews of the organization's shop on Market. On staging. Owner approval needed |
+| 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron ticks the account and training steps itself; Assign training? on the record (staging only until released). Owner approval needed |
+| 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §8: reports of a problem from a till (being tested); a manager can pass on their own request. Approved by the Zebron owner on 31 December 2026 |
+| 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the booking page shows Zebron's bar to people signed in, **Go to Zebron** to customers, and **Visit our website**. Owner approval needed |
+| 1.46 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Assign training? tells an organization without Courses how to request it (staging only until released). Owner approval needed |
+| 1.47 | 2026-12-31 | Zebron platform team (written with Claude) | §5: choose staff for online booking in the Name list (staging only). Owner approval needed |
+| 1.48 | 2026-12-31 | Zebron platform team (written with Claude) | §7: where **Assign** is (three dots of a published course); two pictures. Owner approval needed |
+| 1.49 | 2026-12-31 | Zebron platform team (written with Claude) | §8: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |

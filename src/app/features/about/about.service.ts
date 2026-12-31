@@ -26,24 +26,26 @@ export class AboutService {
   private readonly i18n = inject(I18nService);
   /** Photos already opened, by file: their names never change. */
   private readonly photos = new Map<string, Promise<string>>();
-  private direct = true;
 
   async read(organizationId: string): Promise<View | null> {
-    const token = await firebaseAuth.currentUser?.getIdTokenResult();
-    const role = ((token?.claims['zorg'] ?? {}) as Record<string, string>)[organizationId];
-    this.direct = role !== 'org_member';
-    if (!this.direct) return (await this.call<{ view: View | null }>(organizationId, 'read')).view;
+    if (!(await this.direct(organizationId))) return (await this.call<{ view: View | null }>(organizationId, 'read')).view;
     const page = await getDoc(doc(firestore, 'organizations', organizationId, 'aboutViews', 'staff'));
     return page.exists() ? (page.data() as View) : null;
+  }
+
+  /** Whether the rules let this person read for themselves. */
+  private async direct(organizationId: string): Promise<boolean> {
+    const token = await firebaseAuth.currentUser?.getIdTokenResult();
+    return ((token?.claims['zorg'] ?? {}) as Record<string, string>)[organizationId] !== 'org_member';
   }
 
   photo(organizationId: string, file: string): Promise<string> {
     const key = `${organizationId}/${file}`;
     let opened = this.photos.get(key);
     if (!opened) {
-      opened = this.direct
+      opened = this.direct(organizationId).then((direct) => direct
         ? getBlob(ref(firebaseStorage, `organizations/${organizationId}/about/staff/${file}`)).then((blob) => URL.createObjectURL(blob))
-        : this.call<{ photo: string }>(organizationId, 'photo', { file }).then((answer) => answer.photo);
+        : this.call<{ photo: string }>(organizationId, 'photo', { file }).then((answer) => answer.photo));
       this.photos.set(key, opened);
       opened.catch(() => this.photos.delete(key));
     }

@@ -4,6 +4,7 @@
  * tests/unit/educore.test.ts checks that they match.
  */
 import { ABSENT, Mark, MarkPart, TermResults } from './educore-results';
+import type { HomeLayout } from './home/home-model';
 
 export const ROLES = ['owner', 'head', 'bursar', 'registrar', 'teacher'] as const;
 export type Role = (typeof ROLES)[number];
@@ -41,7 +42,16 @@ export const LIMITS = { importRows: 1000, importBatch: 200, terms: 6, bands: 12,
 export interface TwoNames { en: string; fr: string }
 export interface Band extends TwoNames { from: number | null; letter: string }
 export interface Scale { kind: 'numbers' | 'letters'; max: number | null; pass: number | null; bands: Band[] }
-export interface School { id: string; name: string; town: string; language: string; numberPrefix: string; currentYearId: string; pupilCount: number; scale: Scale; markParts: MarkPart[] }
+export interface School { id: string; name: string; town: string; language: string; numberPrefix: string; currentYearId: string; pupilCount: number; scale: Scale; markParts: MarkPart[];
+  /** Null: not counted yet (a school opened before the home page). */
+  teacherCount: number | null;
+  /** Null: the school never arranged its home. */
+  home: HomeLayout | null;
+  /** The file of the image the school uploaded, or ''. */
+  image: string;
+  /** Copied from the page About our school. */
+  about: { motto: TwoNames; photo: string };
+}
 export interface Term extends TwoNames { id: string; startsOn: string; endsOn: string }
 export interface Year { id: string; name: string; startsOn: string; endsOn: string; terms: Term[] }
 export interface Subject extends TwoNames { id: string; coefficient: number; active: boolean }

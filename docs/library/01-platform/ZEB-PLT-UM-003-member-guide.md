@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.107
+version: 1.110
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-31
 created: 2026-12-05
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-31
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -233,7 +233,7 @@ have open. Rules show the date since when they are in force.
   employer on Zebron records you as an employee (hired through Zebron, or with
   the email you sign in with), you see your job, dates, manager, your
   **contract** (**View**, **Download**) and your **onboarding checklist**. Tick
-  the steps marked **You do this**; your employer ticks the others. Read-only
+  the steps marked **You do this**; your employer or Zebron ticks the others. Read-only
   otherwise; no pay, no other documents, no emails.
 - **My equipment** (when your organization uses Zebron Assets & Inventory):
   open **Assets and inventory** in the organization to see what you were given.
@@ -301,8 +301,12 @@ about the service ready to send.
 - **Sellers under 18** offer remote services only, are contacted only
   through Zebron Messages, and their service shows that the seller is under
   18 (not the age). Never share your phone number or address.
-- Not yet: search and filters, service requests, packages, reviews and
-  paying through Zebron.
+- **Reviews:** a service shows its stars, from 3 reviews, and **Reviews of
+  this service** at the bottom of its page. Once you have written with
+  **Contact** and the provider has answered, **Write a review**. More under
+  **Reviews of sellers** in Market, below.
+- Not yet: search and filters, service requests, packages and paying
+  through Zebron.
 
 ### Market
 
@@ -351,6 +355,25 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
   deposit before you have seen it. Zebron never asks you for payment.
   **Report this item** asks what is wrong; an item is hidden after 3
   reports, or at once when a young person's safety is at risk.
+- **Reviews of sellers:** items and shops show the seller's stars (**New
+  seller** below 3 reviews); tap them to read **Reviews of this seller**. You
+  can **Write a review** when the seller named you as the buyer (**Confirmed
+  purchase**) or answered you about an item (**Contacted the seller**): 1 to 5
+  stars, up to three words and, if you like, a text of 20 to 800 characters
+  with your first name and the first letter of your last name. **Edit your
+  review** and **Delete my review** change or remove it. Zebron does not take
+  the payment, so a review never proves that a sale took place.
+
+![The reviews of a seller: stars, Confirmed purchase with the item, and the seller's reply](/images/guide/reviews/seller-reviews.en.png)
+
+- **If people review you:** you get a notification; open your own shop or
+  service and press **Reply** (public, up to 500 characters). You cannot
+  remove a review: **Report** one that insults, shows private details or
+  comes from someone who did not deal with you. A low rating is not a reason.
+- **Who bought it?** opens after **Mark as sold** and lists the people who
+  wrote to you about the item. Choose the buyer and **Save**, or **Someone
+  else**. You can do it once, also later from **My items**. Only the buyer is
+  told.
 - **Buttons at the top:** **Saved**, **My items** and **Sell** are on the
   green bar at the top of Market. On phones the bar shows the heart
   (**Saved**), **Sell** and a **⋮** menu with **My items**.
@@ -688,7 +711,7 @@ dates, the points and the rules. When no campaign is running, the page says
 
 ### Quiz of the Week
 
-A free school quiz in RondConnect: five questions, one try. Press **Quiz**
+A free school quiz in RondConnect: a few questions, one try. Press **Quiz**
 on RondConnect's home page, in the card **Share something with the
 community…**, after **Poll**; it is always there. The post that announces a
 quiz has a link too, and the address is `/community/quiz`. There is not a quiz every
@@ -696,20 +719,23 @@ week; the page says when the next one opens.
 
 ![The card on RondConnect's home page with Photo, Resource, Poll and Quiz](/images/guide/quiz/home-button.en.png)
 
-- **Play**: choose an answer for each question, then press **Send my
-  answers**. After that nothing can be changed. The page shows the time left.
+- **Play**: the page says how many questions there are (3 to 20), how many
+  right answers earn the badge, and the time left. Choose an answer for each
+  question, then press **Send my answers**. After that nothing can be changed.
+- **"This quiz was corrected a moment ago"**: Zebron corrected a mistake while
+  you had the page open. Read the questions again and answer; nothing was sent.
 
 ![A quiz question with four choices; the chosen one is green](/images/guide/quiz/play.en.png)
 
 - **Results**: about 10 minutes after closing you see your score, the right
-  answers with an explanation, and how many people had five right. Nobody
-  sees anything before.
-- **Badges**: five right answers earn a badge; weeks in a row make a streak.
-  Both are on **My points** (`/rewards/me`).
+  answers with an explanation, and how many people earned the badge.
+  Nobody sees anything before.
+- **Badges**: the page says how many right answers earn a badge, often all of
+  them; weeks in a row make a streak. Both are on **My points** (`/rewards/me`).
 - **A wrong question**: **Report this question**. If it is withdrawn, it
   counts as right for everyone.
 - **Prizes are not switched on yet.** When they are, the page says so before
-  you answer: people with five right answers who are 15 or older and live in
+  you answer: people with every answer right who are 15 or older and live in
   Cameroon pick a hidden number, and some numbers win points (1 point = 1
   FCFA). You give your nickname, date of birth and MTN or Orange number once,
   before you pick. Winners are shown by nickname, never by real name. Points
@@ -970,5 +996,8 @@ ticket at `/support`.
 | 1.103 | 2026-12-31 | Zebron platform team (written with Claude) | §13: links of the sources in the help assistant are on zebron.org (ZEB-PLT-RN-155), with a picture. Owner approval needed |
 | 1.104 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |
 | 1.105 | 2026-12-31 | Zebron platform team (written with Claude) | §3: creating an account, signing in and a forgotten password, with a picture; corrected: there is no sign-in with Google. Owner approval needed |
-| 1.106 | 2026-12-31 | Zebron platform team (written with Claude) | §6: Your appointments and the small reminder; §12 (staging only). Owner approval needed |
+| 1.106 | 2026-12-31 | Zebron platform team (written with Claude) | §6: Your appointments and the small reminder; §12 (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.107 | 2026-12-31 | Zebron platform team (written with Claude) | §3: **Forgot your password?** on the sign-in page, with a picture. Owner approval needed |
+| 1.108 | 2026-12-31 | Zebron platform team (written with Claude) | §7: reviews of Market sellers and services, Who bought it? On staging. Owner approval needed |
+| 1.109 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron also ticks onboarding steps (staging only until released). Owner approval needed |
+| 1.110 | 2026-12-31 | Zebron platform team (written with Claude) | §9: the Quiz of the Week has 3 to 20 questions, says how many right answers earn the badge, and can be corrected before anybody has played (staging). Owner approval needed |

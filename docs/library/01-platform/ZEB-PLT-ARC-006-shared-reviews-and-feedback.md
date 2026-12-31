@@ -3,13 +3,13 @@ id: ZEB-PLT-ARC-006
 title: "Platform: Shared reviews and feedback (design)"
 application: Platform
 type: Architecture
-version: 0.2
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
 approved_on:
 created: 2026-12-23
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-31
 next_review:
 classification: Internal
 language: en
@@ -18,8 +18,9 @@ language: en
 # Shared reviews and feedback: design
 
 **The owner accepted the seven recommendations of section 14 on 23 December
-2026 ("yes build reviews"). Phase 1 (courses) is built; section 17 says what
-differs from this design. The later phases wait for the owner.** The owner
+2026 ("yes build reviews"). Phase 1 (courses) is built, and
+phase 2 (Market sellers and services) is released ("Yes, build it" and "Release
+both", 31 December 2026, ZEB-PLT-RN-162); sections 17 and 18 say what differs from this design. The later phases wait for the owner.** The owner
 asked on 23 December 2026 that reviews be "expanded and used to review
 products or sellers in market and services and elsewhere where we need to
 track feedback from customers like rondconnect applications or courses/
@@ -355,9 +356,34 @@ status and date; by owner and date; by status and date.
   (section 13); a review of the ZEB-PLT-SEC-004, POL-001 and SOP-002 texts, which
   are with the lawyer or the owner.
 
+## 18. Phase 2 as built
+
+- **What is reviewed.** `market-seller`: the member (`m-{uid}`) or the company
+  (`c-{organizationId}`), not the item. `service`: the listing.
+- **Proof.** `purchase`: the seller chose the buyer in **Who bought it?**, among the
+  people who wrote about the item (`marketSales/{itemId}`, private, 90 days).
+  `contacted`: a message that carries the item or service, answered by the seller.
+  Labels say **Confirmed purchase** and **Contacted the seller**, never "verified".
+- **Stars.** On the service; for sellers in one document,
+  `reviewSummaries/marketSellers`, which `/api/market` reads once per refresh; for a
+  company also in `companyStats/{slug}`. Beyond some 10,000 rated sellers that
+  document must be split (1 MiB).
+- **Sellers under 18.** The stars count at once; a person reads every text first.
+- **Replies.** The seller on the shop or service; a company's managers and above also
+  on Reviews and feedback. They cannot hide a review.
+- **Differences.** No private note for sellers and services. "Contacted" reviews
+  count as much as purchases in the average. A buyer can be named once per item, and
+  only if they wrote in Messages. Messages about a service sent before this change
+  carry no service, so they do not count.
+- **No change** to the security rules or the indexes.
+- **Not built:** phases 3 (applications, private feedback) and 4 (organizations after
+  an appointment); sorting by stars; photos; reviews of buyers.
+
 ## Revision history
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft, for the owner's decisions |
 | 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Decisions accepted by the owner; rules size measured; §17 phase 1 as built |
+| 0.3 | 2026-12-31 | Zebron platform team (written with Claude) | Phase 2 (Market sellers and services) built, on staging; §18 |
+| 0.4 | 2026-12-31 | Zebron platform team (written with Claude) | Phase 2 released (ZEB-PLT-RN-162) |

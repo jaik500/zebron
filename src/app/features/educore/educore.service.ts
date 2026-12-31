@@ -3,11 +3,13 @@ import {
   DocumentData, Firestore, QueryDocumentSnapshot, collection, doc, getDoc, getDocs, getFirestore, limit, orderBy, query, startAfter, where,
 } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
+import { getBlob, ref } from 'firebase/storage';
 
 import { I18nService } from '../../core/i18n/i18n.service';
-import { firebaseApp, firebaseAuth, firebaseFunctions } from '../../core/services/firebase-config';
+import { firebaseApp, firebaseAuth, firebaseFunctions, firebaseStorage } from '../../core/services/firebase-config';
 import { CardState, ClosedResults, FeeLine, MAY, OFFICE, Payment, Pupil, PupilAccount, PupilDetails, ROLES, ReportCard, Right, Role, STARTING_PARTS, School, SchoolClass, StaffPerson, Subject, Teaching, TwoNames, Year, byName, inSchoolOrder, matches, searchTerm, startingYear } from './educore-model';
 import { PupilMarks } from './educore-results';
+import type { ClassSummary, FeesSummary, HomeLayout } from './home/home-model';
 
 type Data = Record<string, unknown>;
 /** The shared database of business data; an organization can have its own (tenants/{org}.dataHome). */
@@ -21,6 +23,10 @@ export type EducoreState = 'loading' | 'off' | 'new' | 'no-role' | 'ready' | 'er
 /** A refusal in the person's language, ending in its error ID (ZEB-EDU-ERR-001). */
 export class EducoreFailure extends Error {}
 
+const toCards = (data: DocumentData | undefined): CardState => {
+  const cards = (data?.['cards'] ?? {}) as Data;
+  return { closed: data?.['closed'] === true, pending: data?.['cardsPending'] === true || !number(cards['version']), version: number(cards['version']), on: text(cards['on']), byName: text(cards['byName']) };
+};
 const text = (value: unknown): string => (typeof value === 'string' ? value : '');
 const number = (value: unknown): number => (typeof value === 'number' ? value : 0);
 const list = <T>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : []);
@@ -30,6 +36,10 @@ const toSchool = (id: string, data: DocumentData): School => ({
   id, name: text(data['name']), town: text(data['town']), language: text(data['language']) || 'fr', numberPrefix: text(data['numberPrefix']),
   currentYearId: text(data['currentYearId']), pupilCount: number(data['pupilCount']), scale: data['scale'],
   markParts: list(data['markParts']).length ? list(data['markParts']) : [...STARTING_PARTS],
+  teacherCount: typeof data['teacherCount'] === 'number' ? data['teacherCount'] : null,
+  home: list((data['home'] as Data | undefined)?.['widgets']).length ? (data['home'] as HomeLayout) : null,
+  image: text(data['image']),
+  about: { motto: { en: text(data['about']?.motto?.en), fr: text(data['about']?.motto?.fr) }, photo: text(data['about']?.photo) },
 });
 const toClass = (id: string, data: DocumentData): SchoolClass => ({
   id, yearId: text(data['yearId']), name: text(data['name']), sortName: text(data['sortName']), subjects: list(data['subjects']), pupilCount: number(data['pupilCount']),
@@ -312,9 +322,7 @@ export class EducoreService {
   // ---------------------------------------------------------- report cards (owner, head)
 
   async cardState(classId: string, termId: string): Promise<CardState> {
-    const found = await getDoc(this.document('classTerms', `${classId}_${termId}`));
-    const cards = (found.get('cards') ?? {}) as Data;
-    return { closed: found.get('closed') === true, pending: found.get('cardsPending') === true || !number(cards['version']), version: number(cards['version']), on: text(cards['on']), byName: text(cards['byName']) };
+    return toCards((await getDoc(this.document('classTerms', `${classId}_${termId}`))).data());
   }
   async comments(classId: string, termId: string): Promise<Record<string, string>> {
     return ((await getDoc(this.document('cardNotes', `${classId}_${termId}`))).get('comments') ?? {}) as Record<string, string>;
@@ -332,6 +340,42 @@ export class EducoreService {
     const found = await getDoc(this.document('reportCards', id));
     return found.exists() ? (found.data() as ReportCard) : null;
   }
+
+  // ---------------------------------------------------------- the school home
+
+  /** Each class that was closed in a term, by class. */
+  async cardStates(termId: string): Promise<Map<string, CardState>> {
+    const found = await getDocs(query(this.collection('classTerms'), where('termId', '==', termId)));
+    return new Map(found.docs.map((item) => [text(item.get('classId')), toCards(item.data())]));
+  }
+  /** The closed classes of a term of this year. A term closed before summaries existed gets its own first. */
+  async resultsSummary(termId: string): Promise<Record<string, ClassSummary>> {
+    const yearId = this.year()?.id ?? '';
+    const read = () => getDoc(this.document('summaries', `results_${yearId}_${termId}`));
+    let found = await read();
+    if (!found.exists()) {
+      await this.call('sumResults', { yearId, termId });
+      found = await read();
+    }
+    return found.get('classes') ?? {};
+  }
+  async feesSummary(): Promise<FeesSummary | null> {
+    const found = await getDoc(this.document('summaries', `fees_${this.year()?.id ?? ''}`));
+    return found.exists() ? ({ ...found.data(), at: found.get('at').toDate() } as FeesSummary) : null;
+  }
+
+  /** The image the school uploaded, as an address for the page; '' without one. The browser keeps the file: its name never changes. */
+  async schoolImage(): Promise<string> {
+    const file = this.school()?.image;
+    if (!file) return '';
+    let url = this.images.get(file);
+    if (!url) {
+      url = URL.createObjectURL(await getBlob(ref(firebaseStorage, `organizations/${this.organizationId()}/schools/${file}`)));
+      this.images.set(file, url);
+    }
+    return url;
+  }
+  private readonly images = new Map<string, string>();
 
   /** 12.5 as the person writes it; an average always with two decimals. */
   mark(value: number, language?: string): string {

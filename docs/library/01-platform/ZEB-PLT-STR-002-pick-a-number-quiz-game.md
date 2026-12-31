@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.18
+version: 0.19
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -994,7 +994,7 @@ Choices made while building, where the plan was open or said something else. The
 | Phone numbers | One list with the rewards campaign: one account per number in both |
 | A wrong question found after the check | It can no longer be withdrawn; extra winning numbers are not built |
 | Who prepares and checks | The same administrator may prepare and schedule, but must name the teacher who checked |
-| Questions | Typed for each quiz. No question bank and no import |
+| Questions | Typed for each quiz, or taken from past quizzes. 3 to 20 questions of 2 to 6 choices, with a chosen badge, and corrections until somebody has played (ZEB-PLT-STR-003, section 4.1). No question bank and no import |
 | Deleting an account | An administrator settles the prize points first; the deletion is refused until then |
 
 Still to do before the first prize: section 16.2, and App Check.
@@ -1029,3 +1029,4 @@ Still to do before the first prize: section 16.2, and App Check.
 | 0.16 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's requirement: an Admin page for each weekly quiz (section 12.2), also in steps 1 and 3 of section 19. Decision 24 added |
 | 0.17 | 2026-12-27 | Zebron platform team (written with Claude) | Phase 1 built, prizes switched off (section 19.1, with the choices made while building) |
 | 0.18 | 2026-12-27 | Zebron platform team (written with Claude) | Phase 1 tested on staging and released (ZEB-PLT-RN-146), prizes off |
+| 0.19 | 2026-12-31 | Zebron platform team (written with Claude) | Section 19.1: the flexible quiz of ZEB-PLT-STR-003, section 4.1, is built |

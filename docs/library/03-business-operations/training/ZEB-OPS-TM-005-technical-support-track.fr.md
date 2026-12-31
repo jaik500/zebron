@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.31
+version: 1.40
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -154,6 +154,7 @@ qui tient le Centre de connaissances. La prochaine demande sera plus facile.
 | « Vous seul voyez cet avis pour l’instant » | Zebron le lit d’abord. Un administrateur de la plateforme décide dans Admin → Reviews → Cours |
 | « Retirez ce mauvais avis » | Jamais à cause des étoiles. L’équipe peut répondre ; insultes ou informations privées : **Signaler** |
 | ZPLT-REV-001 à 004 | Recharger et réessayer. Si cela se répète, transmettre avec le code |
+| « Vous pourrez donner votre avis sur ce vendeur après lui avoir écrit… » | La personne a écrit par WhatsApp ou téléphoné, a retiré l’article du message, ou n’a pas encore de réponse. Elle doit écrire depuis la page de l’article et attendre la réponse. Pour un service : **Contacter** sur sa page |
 
 **Emplois et recrutement**
 
@@ -333,6 +334,8 @@ inventaire (les remboursements aussi avec Zebron POS seul) :
 | Cet appareil n’est pas encore une caisse (ZPOS-DEV-002) | Un gérant se connecte sur cet appareil et l’approuve. Aucun gérant ne peut venir : un administrateur ou le propriétaire utilise **⋮ → Caisses → Désactiver le contrôle**. **Ne faites jamais effacer le navigateur** : les ventes non envoyées seraient perdues |
 | Cette caisse est maintenant sur un autre appareil, ou cet appareil est bloqué (ZPOS-DEV-003, 004) | **⋮ → Caisses** dit qui l’a fait et quand. Laissez l’ancien appareil en ligne jusqu’à l’envoi de ses ventes. Autres numéros : ZEB-POS-ERR-001 |
 | Les reçus commencent soudain par C1B-000001 | C’est voulu : la caisse a changé d’appareil |
+| Un ticket **Caisse C1, … : imprimante** | Envoyé depuis la caisse. Lisez **Pouvez-vous encore vendre ?**, puis les ventes refusées et la dernière erreur (ZEB-POS-ERR-001). Refusées au-dessus de 0 : section 8, et **personne ne vide le navigateur**. L’imprimante ou l’internet du magasin concerne son gestionnaire |
+| « Mon signalement n’est jamais arrivé » | **Ventes non envoyées → Signalements non envoyés** sur cette caisse : il attend internet ou son auteur, ou le magasin a atteint 10 par heure. **Envoyer maintenant** |
 | **Performance** diffère du rapport Z | Choisissez le même jour et la même caisse. Les ventes arrivées après la clôture font la différence : la liste le dit. Sinon, transmettez avec le magasin, le jour et les deux totaux |
 | **Performance** affiche « pas de comparaison » | C’est voulu : pas de chiffres à toutes ces dates |
 | Les dernières ventes manquent dans **Performance** | Elle s’arrête à la dernière heure pleine. Pour les suivantes : le **Journal**. Une caisse est-elle hors ligne ? Remettez-la en ligne |
@@ -407,13 +410,16 @@ transmettez le contact au propriétaire de Zebron.
 | Je suis enseignant et Notes dit que mon rôle ne le permet pas (ZEDU-ACC-002) | Le chef d’établissement ouvre l’enseignant dans **Paramètres → Personnes** et appuie sur **Enregistrer** |
 | Je ne peux pas changer une note (ZEDU-MRK-002) | Le trimestre est clôturé. Le chef d’établissement le rouvre, avec une raison. L’assistance ne change jamais une note |
 | Une note est fausse sur un bulletin imprimé | Le chef d’établissement rouvre le trimestre avec une raison, la note est corrigée, le trimestre clôturé et la classe publiée de nouveau : version 2. L’assistance ne change jamais un bulletin |
+| Un bloc de l’Accueil dit **Bientôt disponible** (staging seulement) | Cette partie n’est pas encore construite ; elle montre des exemples. Ne promettez pas de date. Le propriétaire ou le chef d’établissement peut le retirer dans **Organiser cette page** |
+| Un bloc manque sur Accueil (staging seulement) | L’école a organisé sa page : le propriétaire ou le chef d’établissement ouvre **Organiser cette page** et regarde **Qui le voit**. Un bloc sans rien à montrer est caché au personnel |
+| Frais de l’année scolaire n’est pas à jour | Le calcul se fait au plus une fois par heure ; l’heure est sous les chiffres. **Qui doit** est toujours à jour |
 | Où l’école écrit-elle sa mission et sa vision ? | **À propos de notre école**, sur le tableau de bord et dans les onglets d’EduCore. Le propriétaire, les administrateurs et les rédacteurs désignés l’écrivent |
 | Le personnel ne voit pas ce qui est écrit dans À propos de notre école | C’est un brouillon : le rédacteur appuie sur **Publier**. Ou la section est masquée ou réservée aux rédacteurs, ou toute la page est désactivée (**Montrer cette page au personnel**) |
 | Je ne peux pas modifier À propos de notre école (ZPLT-ABT-001) | Le propriétaire ou un administrateur désigne la personne dans **Qui peut modifier cette page** |
 | Je ne vois pas la carte **Mon travail** | Il faut le rôle Personnel ou un rôle supérieur dans cette organisation |
 | Un collègue n’est pas dans la liste quand je donne une tâche | La personne est membre, pas personnel. Un gestionnaire lui donne le rôle Personnel, si elle y travaille |
 | Mon travail affiche « Lecture impossible pour le moment » | Une application n’a pas répondu ; le reste est complet. Si cela dure, transmettez avec le nom affiché |
-| Personnel : je ne vois aucun rendez-vous (« Votre courriel de connexion n’est associé à aucune personne de l’équipe ») | Un gestionnaire ajoute le courriel avec lequel la personne se connecte : engrenage de **Rendez-vous** → **Personnel** |
+| Personnel : je ne vois aucun rendez-vous (« Votre courriel de connexion n’est associé à aucune personne de l’équipe ») | Un gestionnaire ouvre l’engrenage de **Rendez-vous** → **Personnel**, clique sur **Nom** et choisit la personne : son courriel de connexion est rempli. Puis **Enregistrer**. Absente de la liste ? Il lui faut le rôle Personnel dans l’organisation |
 | Personnel : pas de rappel avant mon rendez-vous | Il vient 15 à 20 minutes avant, seulement pour un rendez-vous **confirmé**, à la personne réservée, et plus après **Arrivé**. Vérifiez le courriel dans **Personnel** et que la personne a toujours le rôle Personnel. Sur le téléphone : notifications activées, **Réservations** activé |
 | Il n’y a pas de bouton **Publier** | Le trimestre est ouvert, ou rien n’a changé depuis la dernière version |
 | Supprimer un élève | Impossible à l’écran. **Marquer comme parti**, raison **Ajouté par erreur** |
@@ -426,8 +432,10 @@ transmettez le contact au propriétaire de Zebron.
 | Je me suis trompé, je veux répondre encore (ZPLT-QUZ-005) | Un seul essai pour tout le monde. L’assistance ne peut pas le rouvrir |
 | J’ai envoyé mes réponses et je ne vois pas de score | Personne ne voit de score avant la fermeture. Il apparaît environ 10 minutes après |
 | Une question est fausse | **Signaler cette question**, sous la question, après la fermeture du quiz. Prévenez un administrateur de la plateforme le jour même |
+| « Ce quiz vient d’être corrigé » (ZPLT-QUZ-053) | Rien n’a été envoyé. La page montre maintenant les questions corrigées : il faut les relire et répondre |
+| Combien de bonnes réponses donnent le badge ? | La page du quiz le dit, avant les questions. Cela peut changer d’un quiz à l’autre |
 | Où est mon prix ? | Les prix ne sont pas activés. Dites-le, sans promettre de date |
-| Pourquoi ne puis-je pas choisir un numéro (ZPLT-QUZ-017) ? | Il faut cinq bonnes réponses, 15 ans ou plus, vivre au Cameroun et ne pas faire partie de l’équipe Zebron. Le badge reste |
+| Pourquoi ne puis-je pas choisir un numéro (ZPLT-QUZ-017) ? | Il faut avoir tout juste, 15 ans ou plus, vivre au Cameroun et ne pas faire partie de l’équipe Zebron. Le badge reste |
 | Mon numéro est utilisé par un autre compte (ZPLT-QUZ-011) | Un compte par numéro. Transmettez ; ne dites jamais à qui est le compte |
 | Qui se cache derrière ce pseudo ? | Ne le dites jamais. Un pseudo se signale avec le drapeau à côté |
 | Mon compte est en cours de vérification (ZPLT-QUZ-018) | Transmettez à un administrateur de la plateforme, sans deviner la raison |
@@ -970,5 +978,14 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.27 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.19 à 1.27 (« approve the updated manual and staff training ») |
 | 1.28 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié. Approbation du propriétaire nécessaire |
 | 1.29 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : corrigé, il n’y a pas de connexion avec Google ; le nouvel article sur les comptes. Approbation du propriétaire nécessaire |
-| 1.30 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les rendez-vous du personnel et le rappel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.30 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les rendez-vous du personnel et le rappel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.31 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 et exercice 1 : la personne utilise d’abord **Mot de passe oublié ?** ; les messages de connexion sont en français. Approbation du propriétaire nécessaire |
+| 1.32 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : deux questions sur l’accueil de l’école (pas encore en staging). Approbation du propriétaire nécessaire |
+| 1.33 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Avis sur les vendeurs et les services : le message qui demande d’écrire d’abord. Approbation du propriétaire nécessaire |
+| 1.34 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Tickets envoyés depuis une caisse (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
+| 1.35 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Quiz de la semaine : ZPLT-QUZ-053 et le badge (staging). Approbation du propriétaire nécessaire |
+| 1.36 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école est en staging. Approbation du propriétaire nécessaire |
+| 1.37 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Personnel sans rendez-vous : le choisir dans la liste Nom (staging seulement). Approbation du propriétaire nécessaire |
+| 1.38 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : blocs qui disent Bientôt. Approbation du propriétaire nécessaire |
+| 1.39 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
+| 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approbation du propriétaire nécessaire |

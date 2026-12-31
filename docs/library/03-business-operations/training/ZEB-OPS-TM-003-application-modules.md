@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.63
+version: 1.80
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -253,7 +253,13 @@ sees nothing.
 **Demonstrate**
 
 1. **Create employee** on a Hired application; **Add employee** by hand.
-2. **Onboarding**: ticking a step; the template under **Onboarding checklist**.
+2. **Onboarding**: ticking a step; the template under **Onboarding checklist**;
+   **Assign training? → Yes → Choose the courses**, then how **Training assigned**
+   ticks itself. **Assign** is in the three-dot
+   menu of a published course; a draft does not have it.
+
+   ![The onboarding steps: account connected and training assigned are ticked](/images/guide/employees/steps-ticked.en.png)
+
 3. **Documents**: a contract, then a pay document. Compare the owner's and the
    manager's view.
 4. **My employment** as the employee.
@@ -272,6 +278,7 @@ sees nothing.
 1. A manager cannot find an employee's ID card. Is it a fault?
 2. An employee sees **No employment recorded for you yet**. Give two causes.
 3. How long is a record kept?
+4. **Zebron account connected** stays empty. What does the manager check?
 
 **Answers**
 
@@ -279,6 +286,8 @@ sees nothing.
 2. The record's email is not the one they sign in with, or that email is not
    verified. Their employer checks the record. (Or the employer made no record.)
 3. 5 years after the last day; then Zebron deletes it with its documents.
+4. That the email on the record is the one the person signs in with, that it is
+   confirmed, and that the person has opened **My employment** or **My work** once.
 
 **Read more:** UM-001 §7; UM-003 §7;
 [error catalogue](../../01-platform/ZEB-PLT-ERR-001-platform-error-catalogue.md)
@@ -357,8 +366,8 @@ test@example.com". See that only you see it. As administrator, press **Publish
 without contact details**, then reply. Check the course page and the
 notification, and delete the review.
 
-**Common mistakes:** hiding a review for its stars; promising reviews of Market
-sellers, services or applications (not built); replying for an organization.
+**Common mistakes:** hiding a review for its stars; promising reviews of
+applications or organizations (not built); replying for an organization.
 
 **Check**
 
@@ -556,6 +565,52 @@ calls in Messages", "RondConnect groups: create, join and invite".
 **Read more:** UM-003 §7; UM-002 §11. Articles: "Market: buy and sell items near
 you", "Services: find a freelancer or offer your services".
 
+### Reviews of sellers and services (exercise on staging)
+
+**For:** support, trainers and platform administrators. **Goal:** explain who can
+review a seller or a service, and decide on a text that waits.
+
+**You need:** two staging accounts with different people's names, one with an item
+for sale; for step 5, a platform administrator account on staging.
+
+**Demonstrate**
+
+1. Market: the stars or **New seller** on an item, then the shop with **Reviews of
+   this seller**.
+2. As the buyer: **Is this still available?** Before the seller answers, **Write a
+   review** says why it is too early. After the answer it opens.
+3. As the seller: **Mark as sold**, then **Who bought it?** Show that only people
+   who wrote about the item are listed.
+4. As the buyer: **Review the seller** in the chat. The review says **Confirmed
+   purchase**. As the seller: **Reply** on the shop.
+5. **Admin → Reviews → Courses, sellers and services**: a held review, and a text
+   about a seller under 18 (**Publish the text**).
+
+**The whole process:** the buyer writes → the seller answers → the item is sold →
+the seller names the buyer → the buyer reviews → automatic checks → the seller is
+notified and replies. It is complete when the review shows on the shop.
+
+**Exercise (staging):** do the whole process once with an invented item, then
+delete the review, and the item under **My items**.
+
+**Common mistakes:** calling a review "verified" (Zebron does not see the payment);
+hiding a review for its stars; promising that a seller can remove one.
+
+**Check**
+
+1. "I bought from this seller by WhatsApp and I can't review them."
+2. "The seller chose the wrong person as the buyer."
+3. "My 2-star review disappeared."
+
+**Answers**
+
+1. Zebron only knows what goes through Messages. They can write about an item of
+   this seller from its page; after the answer they can review.
+2. It can be chosen once. If the item is put up for sale again and then marked as
+   sold, the question comes back.
+3. Look at Admin → Reviews: the reason is on the card, and the author sees it on the
+   shop. A low rating alone is never the reason.
+
 ---
 
 ## Module 11. Running an organization
@@ -681,13 +736,20 @@ account.
 **Demonstrate**
 
 1. **Online booking** settings: **Booking page**, **Hours**, **Staff**,
-   **Services**.
-2. The public page /book/{address}: service, person, time, details.
+   **Services**. In **Staff**, click **Name** and choose a person: the sign-in
+   email is filled in. Then type a name that is not in the list and show the
+   yellow note.
+
+![The Name list in the tab Staff: choose a person of your organization](/images/guide/appointments/staff-list.en.png)
+
+2. The public page /book/{address}: service, person, time, details. Signed in,
+   Zebron's bar is at the top; a customer sees **Go to Zebron** at the bottom.
+   **Visit our website** shows only when the organization has a website.
 3. The bookings list: **Confirm**, **Decline**, **Arrived**, **No-show**.
 4. The customer's private **Cancel or change** link.
 5. WhatsApp confirmations: Zebron writes the message, staff press Send.
 6. Admin → Online booking.
-7. **Staging only:** as staff, the **Appointments** page: **Today**, **Coming
+7. As staff, the **Appointments** page: **Today**, **Coming
    next**, the place; and the small reminder 15 to 20 minutes before.
 
 ![The page Appointments of a staff member: today, then the coming ones](/images/guide/appointments/my-appointments.en.png)
@@ -716,7 +778,8 @@ account.
 1. The person's hours, the opening hours and closed dates, the minimum notice,
    how far ahead booking is allowed, and that someone offers the service.
 2. The business: it can cancel the booking. The customer contacts it directly.
-3. Their **Zebron sign-in email** is missing in Settings → Staff.
+3. They are not linked in Settings → Staff: choose them in the **Name** list, which
+   fills in their sign-in email.
 4. Phone notifications are not turned on on that phone, or **Bookings** is off in
    the notification settings. The bell and the small reminder still work.
 
@@ -857,6 +920,24 @@ were not sent. Are they lost? No: when it is online they arrive once, marked for
 4. A shop had tills before this change. Do they stop? No. The check is off until an
 administrator switches it on. 5. No manager can come and the till is not approved? An
 administrator or owner switches the check off from any device.
+
+**Report a problem from the till**
+
+*Demonstrate:* put three products in a sale. **⋮ → Report a problem**, **Printer**,
+**Yes**; read **What will be sent** aloud, then **Send**. The sale is still there:
+finish it. As the owner, open **Administration → Support Tickets → Requests from
+members**, answer the ticket and set **Resolved**.
+
+![The form at the till](/images/guide/pos/report-form.en.png)
+
+*Exercise:* switch the connection off, report **Scanner**, find the report on **Unsent
+sales**, switch the connection on and wait for the ticket number. Then report the same
+again: what does the till say?
+
+*Check:* 1. The till cannot sell. Is a report enough? No, the cashier also calls. 2.
+Can a cashier write to Zebron Support from the till? No, only a manager. 3. Does the
+report show what the customer bought? No, never. 4. Why does a ticket name two people?
+A colleague sent a report that was waiting.
 
 **Read more:** POS manual §4 to §14. Articles: "Zebron POS: the till for your
 shop", "Zebron POS: closing the day (cash count and Z report)", "Zebron POS:
@@ -1030,36 +1111,46 @@ start".
 
 ---
 
-### The weekly quiz, from the questions to the result (20 minutes, exercise on staging)
+### The weekly quiz, from the questions to the result (25 minutes, exercise on staging)
 
 **Who it is for:** platform administrators. **You need:** the role **Platform
-Administrator** on staging, a second person with a member account, and five
-invented questions.
+Administrator** on staging, a second person with a member account, and four
+invented questions, one of them true or false.
 
-**Afterwards you can:** prepare a quiz, announce it, follow it, handle a report
-and say who acts at each step.
+**Afterwards you can:** prepare a quiz of any length, correct a mistake, use past
+questions, announce the quiz, follow it, handle a report and say who acts at each
+step.
 
 | Step | Who | Page | What the others then see |
 | --- | --- | --- | --- |
-| 1. Write five questions, English and French | Zebron | Admin → Pick a Number → **New quiz** | Nothing |
+| 1. Write 3 to 20 questions, English and French, or take some from past quizzes; choose how many right answers earn the badge | Zebron | Admin → Pick a Number → **New quiz** | Nothing |
 | 2. Check them | A teacher; their name goes under **Checked by** | Outside Zebron | Nothing |
 | 3. **Save and schedule** | The person who prepares it | The page of the quiz | /community/quiz says when it opens |
 | 4. **Copy the RondConnect post**, publish it | Platform administrator | RondConnect | The post with the link |
+| A mistake is found and nobody has played: **Edit questions**, **Save the corrected quiz** | Someone who prepares it | The page of the quiz | The corrected questions; the times stay |
 | 5. Answer, **Send my answers** | Members | /community/quiz | Nothing before closing |
 | 6. Read the reports the same day | Platform administrator | **Reports**, then the quiz | A withdrawn question counts as right for everyone |
 | 7. The result | Automatic, within 10 minutes | /community/quiz | Score, answers, badge |
 
 The quiz is complete when its page says **Finished**.
 
+![A scheduled quiz nobody has played: the Edit questions button](/images/guide/quiz/admin-edit.en.png)
+
 **Exercise (staging)**
 
-1. Prepare a quiz named by its opening date, with one mistake in question 5, and
-   schedule it a few minutes from now.
-2. Your partner opens it, sends the answers, and tries to send again.
+1. Prepare a quiz of four questions: use **Add a choice** once and **True or false**
+   once, and let 3 of 4 right answers earn the badge. Write a mistake in question 1
+   and another in question 4. Schedule it for now.
+2. Your partner opens it without sending. Correct question 1 with **Edit
+   questions**. Your partner now presses **Send my answers**: what do they see? They
+   answer again and send, then try to send once more. Look at the page of the quiz:
+   **Edit questions** is gone.
 3. As another administrator, open the quiz: what do you see under **Questions
    and answers**?
-4. After closing, your partner reports question 5. Withdraw it and close the
+4. After closing, your partner reports question 4. Withdraw it and close the
    report. Look at your partner's score again.
+5. When the quiz has finished, press **Use again**. Look at the marks on the
+   questions, then **Delete draft**.
 
 **Common mistakes**
 
@@ -1068,6 +1159,9 @@ The quiz is complete when its page says **Finished**.
   and you cannot take part.
 - Reading the reports after the check is over: a question can no longer be
   withdrawn.
+- Correcting a quiz without asking the teacher again.
+- Taking a quiz **Back to draft** to correct one word: the opening time is lost.
+  Use **Edit questions**.
 - Promising prizes. They are off until the owner turns them on.
 
 **Check**
@@ -1076,6 +1170,8 @@ The quiz is complete when its page says **Finished**.
 2. Can a member send the answers again because of a mistake?
 3. Who decides that prizes begin?
 4. A member with prize points wants their account deleted. What comes first?
+5. The quiz is open, 12 people have answered, and question 2 is wrong. What can you
+   do?
 
 **Answers**
 
@@ -1084,6 +1180,8 @@ The quiz is complete when its page says **Finished**.
 3. The Zebron owner, after the rules on prizes by chance were checked.
 4. **Prizes** → **One member** → **Pay everything**, or **Points given up** if the
    member confirms it.
+5. **Withdraw this question**: it counts as right for everyone. The question can no
+   longer be corrected.
 
 **Read more:** UM-002 §11, UM-003 §9. Articles: "Admin → Pick a Number: running
 the weekly quiz", "The Quiz of the Week in RondConnect".
@@ -1643,9 +1741,37 @@ closed, the head opens it again first.
 class gets version 2, because ranks and the class average can change. (a) The version at the foot
 of the card; the newest counts. (b) The owner and the head. (c) No, the school hands out the paper.
 
+**Fifth part: the home of the school** (20 minutes)
+
+**Demonstrate**
+
+1. As head: **Home**. Name each block and where its numbers come from.
+2. **Arrange this page**: choose **Fees first**, look, then **Balanced** again.
+
+![Arrange this page: Image of the school with Choose a picture, three ready-made pages, then the blocks with arrows for the order and a cross to take one off](/images/guide/educore/home-arrange.en.png)
+3. Open **Pupils by level**: change the title and untick **Registrar**.
+4. **See the page as** → **Teacher**, then **Bursar**: other blocks. **Save**.
+5. As teacher: **Home** shows **My classes**, with **Enter marks**. No money, no averages.
+
+**Exercise (staging)**
+
+1. Add a **Note of the school** with three steps for the end of a term. Show it to teachers only.
+2. Under **Image of the school**, choose a photo of a building (never one with pupils), look at **Home**, then **Remove** it. Which blocks say **Coming soon**?
+3. Compare **Fees of the school year** with the classes under **Who owes**.
+4. Choose **Balanced** and save, so that the next group starts from the same page.
+
+**Check:** (a) A school wants teachers to see the money. Possible? (b) The average on the page
+is not the one the head expected. What do you look at first? (c) The bursar took a payment a
+minute ago and **Fees of the school year** did not change. An error?
+
+**Answers:** exercise 2: the drawn school comes back; Parents and pupils, Announcements, Clubs and activities, School library, the calendar and the number of clubs are not built yet and show examples. (a) No. A school can
+show a block to fewer roles, never to more. (b) How many classes have closed the term: only those
+count, and each pupil counts once. (c) No. It is worked out once an hour at most; the time is
+under the numbers. **Money of today** has the payment when the page is opened again.
+
 **Read more:** [the manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md),
 [error catalogue](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
-Articles (staging): "EduCore: report cards, comments, publishing and printing", "Training: report cards in EduCore,
+Articles (staging): "EduCore: the home of your school, and how to arrange it", "Training: arrange the home of your school in EduCore (owner, head)", "EduCore: report cards, comments, publishing and printing", "Training: report cards in EduCore,
 from the closed term to the paper (owner, head)", "EduCore: marks, averages, ranks and closing a term", "Training: a term of marks, from
 the settings to the printed report cards (whole process)", "EduCore: fees, payments and receipts", "Training: fees from the fee list to the
 cash box (whole process)", "EduCore: open a school and set it up", "EduCore: roles, and who sees
@@ -1726,5 +1852,20 @@ switch to the class lists (whole process)".
 | 1.59 | 2026-12-31 | Zebron platform team (written with Claude) | Module 14: links in the help assistant are on zebron.org, with a picture. Owner approval needed |
 | 1.60 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: My work is released. Owner approval needed |
 | 1.61 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: creating an account and signing in, with a picture and the new article. Owner approval needed |
-| 1.62 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: a staff member's own appointments and the reminder (staging only). Owner approval needed |
+| 1.62 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: a staff member's own appointments and the reminder (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.63 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: **Forgot your password?** on the sign-in page. Owner approval needed |
+| 1.64 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school in EduCore (not on staging yet). Owner approval needed |
+| 1.65 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: reviews of sellers and services, on staging only. Owner approval needed |
+| 1.66 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Owner approval needed |
+| 1.67 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
+| 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Approved by the Zebron owner on 31 December 2026 |
+| 1.69 | 2026-12-31 | Zebron platform team (written with Claude) | Module 15: the weekly quiz with any number of questions, corrections and past quizzes (staging). Owner approval needed |
+| 1.70 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: Zebron's bar on the booking page, **Go to Zebron**. Owner approval needed |
+| 1.71 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school is on staging, with a picture. Owner approval needed |
+| 1.72 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: the Name list of the Staff tab (staging only). Owner approval needed |
+| 1.74 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: snapshots, image of the school, Coming soon (this version not on staging yet). Owner approval needed |
+| 1.75 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: where **Assign** is, picture of the ticked steps. Owner approval needed |
+| 1.76 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
+| 1.77 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Owner approval needed |
+| 1.78 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the onboarding steps are released (ZEB-PLT-RN-163). Owner approval needed |
+| 1.80 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the new home of the school is on staging, with its picture. Owner approval needed |

@@ -3,13 +3,13 @@ id: ZEB-POS-ERR-001
 title: "Zebron POS: Error catalogue"
 application: Zebron POS
 type: Error catalogue
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
 approved_on:
 created: 2026-12-27
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-31
 next_review:
 classification: Internal
 language: en
@@ -45,6 +45,10 @@ clear the browser's data on a till with unsent sales.**
 | ZPOS-DEV-015 | No approved device yet | Low |
 | ZPOS-DEV-016 | The sale does not wait for a review | Low |
 | ZPOS-DEV-017 | Refund away from the till | Medium |
+| ZPOS-SYNC-001 | The server refused a sale | High |
+| ZPOS-SYNC-002 | The till cannot keep its own copy of sales | High |
+| ZPOS-PRN-001 | The receipt printer did not print | Medium |
+| ZPOS-NET-001 | No connection for something that needs it | Low |
 
 ---
 
@@ -136,6 +140,51 @@ clear the browser's data on a till with unsent sales.**
 
 **Diagnostic steps (support):** these come from the function `inventoryAction` (operations `approveTill`, `blockTill`, `acceptSale`, `checkTills`, `refundSale`). Every change is in the history of the organization (`tenants/{org}/audit`).
 
+## ZPOS-SYNC-001: The server refused a sale
+
+| Field | Value |
+| --- | --- |
+| Severity | High (money recorded only on this till) |
+| Message shown | "Refused by the server: … (ZPOS-SYNC-001)", in red on **Unsent sales** |
+
+**What the person can do:** a manager signs in on this till and clicks **Check and send now**. Still red: **Export**, and keep the file. Selling goes on.
+
+**Possible causes:** the person or device was never allowed in this store; a product of the sale no longer exists.
+
+**Must never happen:** the browser's data is cleared while a sale is red.
+
+## ZPOS-SYNC-002: The till cannot keep its own copy of sales
+
+| Field | Value |
+| --- | --- |
+| Severity | High |
+| Message shown | "This till cannot keep its own copy of sales (browser storage is full or private). Sales are still sent, but check this till. (ZPOS-SYNC-002)", on **Unsent sales** |
+
+**Possible causes:** a private window; the device's disk is full.
+
+**Resolution:** open the till in the usual browser, not a private window; free space on the device without touching the browser's data. Keep the till online meanwhile.
+
+## ZPOS-PRN-001: The receipt printer did not print
+
+| Field | Value |
+| --- | --- |
+| Severity | Medium |
+| Message shown | "Printing failed: … (ZPOS-PRN-001)" or "Could not print: … (ZPOS-PRN-001)" |
+
+**What the person can do:** check that the printer is on, has paper and is on the same network; then **Reprint last receipt**. The sale itself is recorded.
+
+**Diagnostic steps (support):** **⋮ → Settings**: printer address and port, then the test receipt.
+
+## ZPOS-NET-001: No connection for something that needs it
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "This needs a connection to the internet. (ZPOS-NET-001)" |
+| Where | Refunds, stock corrections, approving tills, Performance: never selling |
+
+**What the person can do:** connect the till and try again. If the top bar says **Online**, Zebron gave no answer in time: try again in a moment.
+
 ---
 
 ## Revision history
@@ -144,3 +193,4 @@ clear the browser's data on a till with unsent sales.**
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-27 | Zebron platform team (written with Claude) | First draft: the messages of the approved tills (ZEB-POS-ARC-001, phase 1), on staging |
 | 0.2 | 2026-12-28 | Zebron platform team (written with Claude) | The messages of the approved tills are on the live till |
+| 0.3 | 2026-12-31 | Zebron platform team (written with Claude) | ZPOS-SYNC-001, ZPOS-SYNC-002, ZPOS-PRN-001 and ZPOS-NET-001: messages that had no ID, for reports of a problem (ZEB-POS-ARC-004), on staging |

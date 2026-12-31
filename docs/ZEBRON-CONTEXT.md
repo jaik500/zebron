@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 31 December 2026 (guide edition 509)
+- **Last updated:** 31 December 2026 (guide edition 521)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -294,7 +294,7 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   sendOrganizationMailboxEmail, sendContactReply, sendNewContactMessage,
   submitContactMessage, receiveInboundEmail (Resend webhook, signature checked),
   getMailAttachmentUrl (fresh Resend link for a received attachment; mail-attachments.ts)
-- **Support:** createSupportTicket (guests allowed), list…SupportTickets,
+- **Support:** createSupportTicket (guests allowed; reports from a till carry `requestId` and `till`, till-report.ts), list…SupportTickets,
   getSupportTicket, addSupportTicketMessage, updateSupportTicket,
   askSupportAssistant (Gemini; emergency numbers and service area from the country profile; sources from the person's country rank first, assistant-country.ts)
 - **Configuration:** updateCountryProfile (platform administrators; country-profiles.ts), pricingAction (platform administrators; pricing.ts, `pricing-core.ts` is a copy of `src/app/core/pricing/pricing-core.ts`)
@@ -333,6 +333,8 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   `recordCommunityPostView` keeps `authorId` on view records for it
 - **Weekly quiz:** weeklyQuizAction (members), weeklyQuizAdminAction (Admin →
   Pick a Number), weeklyQuizTick (every 10 minutes, one read when idle);
+  3 to 20 questions of 2 to 6 choices, corrected (`editQuiz`, `version`) until
+  the first answers, past questions used again;
   prizes are a setting that starts off (ZEB-PLT-STR-002)
 - **AI tools:** aiAssist, draftTopicContent (platform admins; monthly and
   daily limits in settings)
@@ -352,6 +354,9 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   `tenants/{orgId}` of the `zebron-pos` database. The POS app itself is the
   separate private repository https://github.com/jaik500/zebron-pos (folder
   `zebron-pos` next to this one) (see the `dev-zebron-pos` article).
+  **Report a problem** (ZEB-POS-ARC-004, phase 1, live since 31 December 2026): **⋮ → Report
+  a problem** on the till makes a ticket for the shop's managers or Zebron Support; kept in the till's own
+  IndexedDB `zebron-pos-reports` without internet; one report is always one ticket.
   **Approved tills** (live since 28 December 2026, on zebron.org since 31 December, ZEB-POS-ARC-001): a till sells
   only on its approved device (`tillDevices`), and Staff only with
   `organizationMemberships.canUseTill` (copied to `tenants/{orgId}.tillStaff`);
@@ -493,8 +498,15 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   platform admins: /admin/reviews. Code: `shared/reviews`,
   `functions/src/reviews.ts` and `reviews-policy.ts`; data `reviews`,
   `reviewStats`, `reviewPrivate`, `reviewReports`, and `rating` on the course
-  (scripts that replace a course must keep it). Later phases (Market,
-  services, applications) wait for the owner.
+  (scripts that replace a course must keep it).
+- **Reviews of Market sellers and services** (phase 2, live since 31 December
+  2026): same functions and component (`app-reviews`); who may review and the
+  proof (a buyer named by the seller, or a message about the item or service
+  that got an answer) in `functions/src/review-items.ts`. Data: private
+  `marketSales/{itemId}`; stars in `serviceListings.rating`,
+  `reviewSummaries/marketSellers` (read by `/api/market`) and
+  `companyStats/{slug}.rating`. Later phases (applications, organizations)
+  wait for the owner.
 - **Bot protection on public forms (free, no reCAPTCHA):** contact form and
   support tickets: honeypot field, forms sent within 3 s are quietly dropped,
   hourly limits per account or hashed network address (contact 5, guest
@@ -604,7 +616,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 - Mailbox reading (`shared/mail-popups.ts`): HTML email in a sandboxed frame (links open in a new tab), full screen, Important stars (`contactMessages.starred`, `outboundMessages.starred`), received attachments opened via `getMailAttachmentUrl`; composer with formatting toolbar, attachments (≤ 5 files, 7 MB; `functions/src/mail-content.ts`, sanitize-html) and drafts (`mailDrafts`, owner only). Article `dev-mailbox-reading`.
 - Community member Activity on profiles: `member-activity.component.ts` (Posts via the public feed query; Comments via callable `getMemberCommunityComments`, public posts only, collection-group index on comments authorId+status+createdAt). Post page scrolls to `#comment-{id}`. Article `community-member-activity`.
 - Business Operations → Partnerships (/admin/business, Zebron only, platform admins): templates in `docs/library/03-business-operations/partnerships` (ZEB-OPS-AGR-001…029, ZEB-OPS-COM-001…004; built into `features/business/partnerships/partnership-templates.generated.ts` by `node scripts/build-partnership-templates.mjs`), generator (`partnership-template.engine.ts`: `[Label]` placeholders, `<!-- if key=value -->` options), agreement records `partnershipAgreements/{id}` (no Firestore rules, server only: callables in `functions/src/partnerships.ts`, checks in `partnerships-policy.ts`; restricted ones only for uids in `accessUids`) and signed files in Storage `partnership-agreements/{id}/` (rules read the record). Tests: tests/firestore/partnership-agreements.rules.test.ts, tests/storage/ (needs firestore,storage emulators), tests/unit/partnership-templates.test.ts. E-signatures: later phase. Article `dev-business-operations-partnerships`.
-- Appointments application (in progress, steps 1–2 done): `functions/src/appointments/` (`slots.ts` pure engine; `appointments.ts` callables for setup, public booking page, availability, guest booking, guest manage link (get/cancel/reschedule), hourly `sendAppointmentReminders`; `appointment-emails.ts` EN/FR emails via organizationEmailOutbox, optional emails limited by Resend's 100/day). Frontend `features/appointments/booking/` at `/book/:slug` and `/book/:slug/manage/:appointmentId?t=` (no Zebron header/footer/assistant). Data under `organizations/{id}/appointment*` and `appointmentSlugs/{slug}`, server-only (no rules). Standalone businesses go live instantly; Zebron reviews later and suspends spam (suspension hides the booking page). Businesses get it through /organizations/apply (no separate /apps entry: it would duplicate the organization application). Settings page `/partner/org/:id/appointments/settings` (managers; dashboard gear + Administration → Application settings), Admin → Online booking `/admin/appointments` (getAppointmentsOverview; search, status, activity, sort and ListFilter chips; **Add online booking** uses setOrganizationApplicationStatus action "add", which now provisions any application for platform admins). Services have location (in person/phone/video link) and an optional booking question. /apps card "Book an appointment with Zebron" → `/book/zebron` (Zebron org must have Appointments with address `zebron`). Bookings list `/partner/org/:id/appointments` (staff+; staff see own via staff `email`; listAppointments, updateAppointmentStatus: confirm/decline/cancel/arrived/completed/no_show/undo). WhatsApp option (no API, wa.me links): settings `confirmationChannel` email|whatsapp|both, `whatsappNumber`, `phoneCountryCode`; WhatsApp bookings have `contactBy:"whatsapp"` (no customer emails, no email reminder); staff callable `getAppointmentWhatsAppMessage` returns a wa.me link with a fresh manage link; booking page "Save to WhatsApp". Staff reminder: `remindStaffOfAppointments` (every 5 minutes, `appointments/staff-reminders.ts`) writes the bell line `users/{uid}/notifications/bookings_booking-{id}` with `startsAt` and `timeZone` 15 to 20 minutes before a confirmed booking, only to a person with an active Staff role or higher; `features/appointments/reminder` shows it as a small notice from the listener the bell already has. Staff's own bookings are read with the index staffId + startAt; My work lists them too. Next: calendar view, New booking (walk-ins), time off, customers. Articles `appointments-overview`, `my-appointments`, `training-my-appointments-staff`, `training-appointments-managers`.
+- Appointments application (in progress, steps 1–2 done): `functions/src/appointments/` (`slots.ts` pure engine; `appointments.ts` callables for setup, public booking page, availability, guest booking, guest manage link (get/cancel/reschedule), hourly `sendAppointmentReminders`; `appointment-emails.ts` EN/FR emails via organizationEmailOutbox, optional emails limited by Resend's 100/day). Frontend `features/appointments/booking/` at `/book/:slug` and `/book/:slug/manage/:appointmentId?t=` (no Zebron footer/assistant; Zebron's header only for signed-in people, `app.ts`; `booking-footer.component.ts` links guests to Zebron; `getBookingPage` returns the organization's `website`, checked by `business-website.ts`). Data under `organizations/{id}/appointment*` and `appointmentSlugs/{slug}`, server-only (no rules). Standalone businesses go live instantly; Zebron reviews later and suspends spam (suspension hides the booking page). Businesses get it through /organizations/apply (no separate /apps entry: it would duplicate the organization application). Settings page `/partner/org/:id/appointments/settings` (managers; dashboard gear + Administration → Application settings); Staff tab: the Name field lists the organization's staff with their sign-in emails (`getAppointmentSetup` with `people: true`, `appointments/staff-people.ts`, read on the first click), Admin → Online booking `/admin/appointments` (getAppointmentsOverview; search, status, activity, sort and ListFilter chips; **Add online booking** uses setOrganizationApplicationStatus action "add", which now provisions any application for platform admins). Services have location (in person/phone/video link) and an optional booking question. /apps card "Book an appointment with Zebron" → `/book/zebron` (Zebron org must have Appointments with address `zebron`). Bookings list `/partner/org/:id/appointments` (staff+; staff see own via staff `email`; listAppointments, updateAppointmentStatus: confirm/decline/cancel/arrived/completed/no_show/undo). WhatsApp option (no API, wa.me links): settings `confirmationChannel` email|whatsapp|both, `whatsappNumber`, `phoneCountryCode`; WhatsApp bookings have `contactBy:"whatsapp"` (no customer emails, no email reminder); staff callable `getAppointmentWhatsAppMessage` returns a wa.me link with a fresh manage link; booking page "Save to WhatsApp". Staff reminder: `remindStaffOfAppointments` (every 5 minutes, `appointments/staff-reminders.ts`) writes the bell line `users/{uid}/notifications/bookings_booking-{id}` with `startsAt` and `timeZone` 15 to 20 minutes before a confirmed booking, only to a person with an active Staff role or higher; `features/appointments/reminder` shows it as a small notice from the listener the bell already has. Staff's own bookings are read with the index staffId + startAt; My work lists them too. Next: calendar view, New booking (walk-ins), time off, customers. Articles `appointments-overview`, `my-appointments`, `training-my-appointments-staff`, `training-appointments-managers`.
 - The ☰ menu has blocks that open and close (organization, **Zebron pages**, account): rules in `shared/components/zebron-header/header-menu-blocks.ts`, choices kept in localStorage `zebron:menu-blocks`.
 - The top bar has no RondConnect button and no light/dark button (removed 17 December 2026 to keep it light): RondConnect is in the bottom bar's ⋯ menu, ☰, All apps and the site footer; Mode is in the bottom bar's ⋯ menu and, for visitors on computers, in the site footer (`app-appearance-button`).
 - Notifications in the app: one bell, in the top bar (`zebron-header`), and one page, /notifications (each notification shows its application; filters: All, then the applications that have something; settings behind the gear). `features/notifications/notification-center.service.ts` merges two live lists: `communityNotifications` (RondConnect) and `users/{uid}/notifications` (learning, Assets & Inventory and its help desk, and, kept by `sendPush`, jobs, support and bookings); pure parts in `notification-list.ts` (`sourceOf`) and `functions/src/notification-list-core.ts`. Don't add another bell to a page.
@@ -763,7 +775,7 @@ products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
 **Zebron EduCore** (school management; steps 1 to 4, with fees, marks and report cards, in the code since 27 December 2026, **offered on
 staging only, invented pupils only**; on zebron.org since 27 December 2026 a preview that only platform administrators see and use):
 schools, years and terms, subjects with coefficients, classes, marking scale, five roles per
-school, pupils one by one or from CSV, fees and receipts, marks with averages, ranks and closing a term, report cards published in fixed versions and printed by class. Pages `src/app/features/educore/`
+school, pupils one by one or from CSV, fees and receipts, marks with averages, ranks and closing a term, report cards published in fixed versions and printed by class. The first page is a home that each school arranges from blocks (`home/`, field `home` of the school, sums in `summaries`; on staging since 31 December 2026, not on zebron.org). Pages `src/app/features/educore/`
 (`/partner/org/{org}/educore`); one callable `educoreAction` (`functions/src/educore/`)
 makes every write. Data in `tenants/{orgId}/schools/{school}` of the business data home,
 rules and indexes in the **zebron-pos repository**. Roles are in `staff/{uid}` of the school;
@@ -772,7 +784,7 @@ the organization role gives nothing, except to the owner. The displayed name is 
 production the web registry and the provisioning policy keep it switched off, `adminPreview` opens it
 to platform administrators, `educoreAction` refuses everyone else, and `stagingOnly` keeps its help
 articles out. Before the first real pupil: the lawyer's opinion on Law No. 2024/017, and export and
-deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001.
+deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001, school home and portals ZEB-EDU-ARC-002 (accepted; portals not built).
 **My work** (phase 1, live since 31 December 2026): staff and above see what they have to do at `/partner/org/{org}/work`; managers and
 team leads give tasks at `/work/team`; `/work/me` is the person's job. Pages `src/app/features/work/`; one callable
 `workAction` reads and writes `organizations/{org}/workTasks` and `workTeams` (no access rule) and gathers courses,

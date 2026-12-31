@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.41
+version: 1.49
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -214,12 +214,16 @@ Avec l’application **Rendez-vous**, les clients réservent en ligne. Les
 gestionnaires et au-dessus voient toutes les réservations ; le personnel ne voit
 que les siennes.
 
-1. Ouvrez l’engrenage de la carte **Rendez-vous** → **Personnel** et saisissez pour
-   chacun **Son courriel de connexion Zebron**. Sans lui, la personne ne voit aucune
-   réservation et ne reçoit aucun rappel.
+1. Ouvrez l’engrenage de la carte **Rendez-vous** → **Personnel**. Cliquez dans le
+   champ **Nom** et choisissez la personne : la liste montre tous ceux qui ont le
+   rôle Personnel ou plus dans votre organisation. Son courriel de connexion est
+   rempli. Puis **Enregistrer**. Pour quelqu’un sans compte Zebron, écrivez le nom :
+   une note jaune rappelle qu’il ne voit aucune réservation et ne reçoit aucun rappel.
 2. Sur la page **Rendez-vous**, choisissez une personne dans la liste **Tout le
    monde** pour voir ses réservations. Si vous recevez aussi des clients, choisissez
    **Mes rendez-vous**.
+
+![La liste Nom dans l’onglet Personnel : choisissez une personne de votre organisation](/images/guide/appointments/staff-list.fr.png)
 
 ![La page Rendez-vous d’un membre du personnel : aujourd’hui, puis la suite](/images/guide/appointments/my-appointments.fr.png)
 
@@ -229,6 +233,14 @@ l’organisation ne reçoit plus rien.
 
 Les réservations viennent de votre page publique. Le personnel ne peut pas encore
 saisir la réservation d’un client qui téléphone.
+
+Sur cette page, les clients ne voient que votre entreprise, avec **Aller sur Zebron**
+en bas. Quand vous l'ouvrez en étant connecté, la barre habituelle de Zebron est en
+haut : vous pouvez revenir à votre espace de travail ou aller sur toute autre page.
+**Visiter notre site** ouvre votre propre site quand il figure dans les informations
+de votre organisation ; demandez au support Zebron de l'ajouter.
+
+![Une page de réservation vue par une personne connectée : la barre de Zebron, puis l'entreprise](/images/guide/appointments/booking-signed-in.fr.png)
 
 ### La page À propos de nous (À propos de notre école)
 
@@ -507,6 +519,24 @@ nouvel employé : ajouter, renommer, réordonner (flèches) et supprimer des
 proposées par Zebron s’appliquent. Les fiches plus anciennes ont **Ajouter la
 liste d’intégration**.
 
+Zebron coche lui-même deux étapes. **Compte Zebron connecté** est cochée quand
+la fiche appartient à un compte Zebron : la personne a postulé sur Zebron, ou
+elle se connecte avec l’e-mail (confirmé) de la fiche. **Formation attribuée**
+est cochée quand quelqu’un assigne à la personne un cours de votre
+organisation. D’ici là, l’étape demande **Assigner une formation ?** : appuyez
+sur **Oui**, puis sur **Choisir les cours**, appuyez sur les trois points (⋮) à
+côté d’un cours publié, puis sur **Assigner**, et cochez la personne. Un
+brouillon n’a pas **Assigner**. Cette liste ne contient que les membres de
+votre organisation : invitez donc d’abord la personne (**Administration →
+Inviter un membre**). Une organisation sans les cours en est informée à cet
+endroit, avec la façon de les demander. Vous pouvez aussi cocher l’étape de
+formation à la main.
+Une étape dont vous changez le texte n’est plus cochée par Zebron.
+
+![Les trois points à côté d’un cours publié, avec Assigner dans le menu](/images/guide/employees/assign-menu.fr.png)
+
+![Les étapes d’intégration : compte connecté et formation attribuée sont cochées](/images/guide/employees/steps-ticked.fr.png)
+
 **Documents** sur une fiche : les propriétaires et administrateurs utilisent
 **Ajouter un document** (type : Contrat, Pièce d’identité, Document de paie,
 Certificat ou diplôme, Autre ; nom, date, expiration facultative ; un PDF ou
@@ -577,6 +607,16 @@ propriétaire peut **Retirer la demande** tant qu’elle est ouverte.
    propriétaire peut **Annuler la résiliation** avant la fin.
 4. À la fin, l’organisation est suspendue, tout le monde reçoit un e-mail et
    les données sont gardées 90 jours pour export.
+
+**Signalements depuis une caisse** (organisations avec Zebron POS)
+
+Un caissier qui clique sur **⋮ → Signaler un problème** à la caisse envoie un
+ticket à vos gestionnaires : **Administration → Demandes d’assistance → Demandes
+des membres**. L’objet nomme la caisse, le magasin et le problème. **Pouvez-vous
+encore vendre ? Non** le rend prioritaire : appelez d’abord le magasin. Répondez,
+mettez **Résolue**, ou cliquez sur **Transmettre à l’assistance Zebron** quand le
+problème vient de Zebron. Un gestionnaire peut aussi le faire pour une demande
+qu’il a envoyée lui-même.
 
 ## 9. Bannières du tableau de bord (gestionnaires et au-dessus)
 
@@ -660,6 +700,14 @@ Les apprenants le voient dans **Assigné à vous**. Suivez la progression dans
 - **Masquer** demande un motif, que l’auteur voit. Une mauvaise note n’est pas un
   motif : répondez plutôt. Vous ne pouvez changer ni les mots ni les étoiles, et
   seul Zebron publie un avis qu’il retient ou qu’il a masqué.
+- **Votre boutique sur le Marché :** ce que les acheteurs disent de votre
+  entreprise se trouve sur la même page et sur votre boutique, et c’est
+  **public**. **Répondez** comme ci-dessus. Vous ne pouvez pas masquer ces avis :
+  touchez **Signaler** sous l’avis, sur votre boutique. Aucune personne qui
+  travaille dans votre organisation ne peut donner un avis sur elle.
+- Quand un article est marqué comme vendu, **Qui l’a acheté ?** permet à la
+  personne qui l’a publié de choisir l’acheteur ; son avis porte alors la mention
+  **Achat confirmé**.
 
 **Proposer les cours et certifications Zebron** (administrateurs et
 propriétaires)
@@ -889,4 +937,12 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.39 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : images de Mon équipe et de Donner une tâche |
 | 1.39 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.33 à 1.39 (« approve the updated manual and staff training ») |
 | 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |
-| 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : Les rendez-vous de votre personnel, Mes rendez-vous et le rappel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : Les rendez-vous de votre personnel, Mes rendez-vous et le rappel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
+| 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis sur la boutique de l’organisation sur le Marché. Sur staging. Approbation du propriétaire nécessaire |
+| 1.43 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche lui-même les étapes du compte et de la formation ; Assigner une formation ? sur la fiche (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.44 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : signalements d’un problème depuis une caisse (en test) ; un gestionnaire peut transmettre sa propre demande. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
+| 1.45 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : la page de réservation montre la barre de Zebron aux personnes connectées, **Aller sur Zebron** aux clients, et **Visiter notre site**. Approbation du propriétaire nécessaire |
+| 1.46 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Assigner une formation ? indique à une organisation sans les cours comment les demander (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.47 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : choisir le personnel des rendez-vous dans la liste Nom (staging seulement). Approbation du propriétaire nécessaire |
+| 1.48 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : où se trouve **Assigner** (trois points d’un cours publié) ; deux images. Approbation du propriétaire nécessaire |
+| 1.49 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |

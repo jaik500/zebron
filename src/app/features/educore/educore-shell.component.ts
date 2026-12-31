@@ -10,7 +10,7 @@ import { isProductionEnvironment } from '../../core/environment/environments';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PageBarComponent } from '../../shared/components/page-bar/page-bar.component';
-import { ROLE_LABELS } from './educore-model';
+import { ROLE_LABELS, schoolDay } from './educore-model';
 import { EDUCORE_STYLES } from './educore-ui';
 import { PartnerAccessService } from '../../core/services/partner-access.service';
 import { PartnerOrganizationContextService } from '../../core/services/partner-organization-context.service';
@@ -40,7 +40,7 @@ import { SchoolFormComponent } from './settings/school-form.component';
             <div class="min-w-0 flex-1">
               <p class="m-0 truncate text-base font-bold" translate="no">{{ school.name }}</p>
               <p class="m-0 text-xs text-slate-200">
-                @if (educore.year(); as year) { {{ 'School year {name}' | t: { name: year.name } }} · }
+                @if (educore.year(); as year) { {{ 'School year {name}' | t: { name: year.name } }} · @if (term(); as now) { {{ educore.name(now) }} · } }
                 <span data-testid="my-roles">{{ myRoles() }}</span>
               </p>
             </div>
@@ -54,16 +54,16 @@ import { SchoolFormComponent } from './settings/school-form.component';
         <nav class="border-b border-slate-200 bg-white" [attr.aria-label]="'School' | t">
           <div class="mx-auto flex max-w-7xl overflow-x-auto px-2 sm:gap-1 sm:px-6 lg:px-8">
             @for (tab of tabs(); track tab.path) {
-              <a [routerLink]="tab.path ? [educore.base(), tab.path] : [educore.base()]" [attr.aria-current]="open() === tab.path ? 'page' : null" [attr.data-testid]="'tab-' + (tab.path || 'pupils')"
-                class="inline-flex items-center gap-1.5 shrink-0 border-b-2 px-2 py-2.5 sm:px-3 text-sm font-semibold hover:text-brand"
-                [class]="open() === tab.path ? 'border-[#c2211b] text-navy' : 'border-transparent text-slate-600'">
+              <a [routerLink]="tab.path ? [educore.base(), tab.path] : [educore.base()]" [attr.aria-current]="open() === tab.path ? 'page' : null" [attr.data-testid]="'tab-' + (tab.path || 'home')"
+                class="my-1.5 inline-flex min-h-9 items-center gap-1.5 shrink-0 rounded-lg px-2.5 sm:px-3 text-sm font-semibold"
+                [class]="open() === tab.path ? 'bg-brand text-white' : 'text-slate-600 hover:text-brand'">
                 <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]" [class]="tabs().length > 4 ? 'max-sm:!hidden' : ''">{{ tab.icon }}</mat-icon>{{ tab.label | t }}
               </a>
             }
             <!-- The organization's own page: mission, vision, team, rules. A plain member with a role here reads it too. -->
             @if (aboutPage()) {
               <a [routerLink]="['/partner/org', educore.organizationId(), 'about']" data-testid="tab-about"
-                class="inline-flex shrink-0 items-center gap-1.5 border-b-2 border-transparent px-2 py-2.5 text-sm font-semibold text-slate-600 hover:text-brand sm:px-3">
+                class="my-1.5 inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold text-slate-600 hover:text-brand sm:px-3">
                 <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]" [class]="tabs().length > 4 ? 'max-sm:!hidden' : ''">info</mat-icon>{{ access.aboutPageName() | t }}
               </a>
             }
@@ -110,6 +110,8 @@ export class EducoreShellComponent {
     ),
     { initialValue: this.router.url },
   );
+  /** The term of today; none between terms. */
+  protected readonly term = computed(() => this.educore.year()?.terms.find((term) => term.startsOn <= schoolDay() && schoolDay() <= term.endsOn));
   protected readonly name = EDUCORE_NAME;
   /** On zebron.org it is not released: only Zebron's administrators open it. */
   protected readonly preview = isProductionEnvironment();
@@ -118,7 +120,8 @@ export class EducoreShellComponent {
   private readonly organizationId = computed(() => this.params()?.get('organizationId') ?? '');
 
   protected readonly tabs = computed(() => [
-    { path: '', label: 'Pupils', icon: 'groups' },
+    { path: '', label: 'Home', icon: 'home' },
+    { path: 'pupils', label: 'Pupils', icon: 'groups' },
     { path: 'classes', label: 'Classes', icon: 'meeting_room' },
     ...(this.educore.may('marks') ? [{ path: 'marks', label: 'Marks', icon: 'grading' }] : []),
     ...(this.educore.may('seeFees') ? [{ path: 'fees', label: 'Fees', icon: 'payments' }] : []),
@@ -126,7 +129,8 @@ export class EducoreShellComponent {
   ]);
   protected readonly open = computed(() => {
     const page = this.url().split('?')[0].split('/educore/')[1]?.split('/')[0] ?? '';
-    return ['classes', 'marks', 'fees', 'settings'].includes(page) ? page : '';
+    if (page === 'pupil' || page === 'import') return 'pupils';
+    return ['pupils', 'classes', 'marks', 'fees', 'settings'].includes(page) ? page : '';
   });
 
   constructor() {
@@ -141,11 +145,11 @@ export class EducoreShellComponent {
     void this.educore.open(this.organizationId(), true);
   }
 
-  /** The page open belongs to the other school: start at its pupils. */
+  /** The page open belongs to the other school: start at its home. */
   protected async choose(schoolId: string, picker: HTMLSelectElement): Promise<void> {
     await this.router.navigate([this.educore.base()]);
-    // Marks not saved: the person chose to stay.
-    if (this.open()) {
+    // Marks, comments or the home not saved: the person chose to stay.
+    if (this.url().split('?')[0] !== this.educore.base()) {
       picker.value = this.educore.schoolId();
       return;
     }

@@ -12,6 +12,8 @@
  *   saveMarks (with the remarks)                               owner, head, and teachers in their subjects (educore-marks.ts)
  *   saveParts, closeTerm, reopenTerm                           owner, head      (educore-marks.ts)
  *   saveComments, publishCards                                 owner, head      (educore-cards.ts)
+ *   saveHome, saveImage, sumResults                            owner, head      (educore-home.ts)
+ *   sumFees                                                    owner, head, bursar (educore-home.ts)
  *
  * No email or SMS is ever sent.
  */
@@ -23,12 +25,13 @@ import {ORGANIZATION_ROLE_RANK, loadOrganizationCaller} from "../organization-ca
 import {CARD_ACTIONS} from "./educore-cards";
 import {Data, EducoreError, refuseRole} from "./educore-core";
 import {FEE_ACTIONS} from "./educore-fees";
+import {HOME_ACTIONS} from "./educore-home";
 import {MARK_ACTIONS} from "./educore-marks";
 import {PUPIL_ACTIONS} from "./educore-pupils";
 import {SCHOOL_ACTIONS, createSchool} from "./educore-school";
 import {ID, educoreHome, gone, id, rolesOf} from "./educore-store";
 
-const ACTIONS = {...SCHOOL_ACTIONS, ...PUPIL_ACTIONS, ...FEE_ACTIONS, ...MARK_ACTIONS, ...CARD_ACTIONS};
+const ACTIONS = {...SCHOOL_ACTIONS, ...PUPIL_ACTIONS, ...FEE_ACTIONS, ...MARK_ACTIONS, ...CARD_ACTIONS, ...HOME_ACTIONS};
 
 export async function runEducoreAction(request: CallableRequest<unknown>): Promise<Data> {
   const data = (request.data ?? {}) as Data;
