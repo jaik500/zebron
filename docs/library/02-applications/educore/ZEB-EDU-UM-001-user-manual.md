@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.12
+version: 0.13
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -263,6 +263,8 @@ says which version it replaces. Print it and hand it out again. The comments are
 
 **Home** is the first page. Each school decides what is on it, so two schools can have different pages, and each role sees its own blocks.
 
+![The home of a demo school on a phone: a drawn school with its name, the welcome and motto, and Today at school](/images/guide/educore/home-school.en.png)
+
 | Block | Who can see it at most |
 | --- | --- |
 | Welcome to the school (image, name, motto, your words), Today at school, The school in numbers, Parents and pupils, Announcements, Next dates, Clubs and activities, Discipline and conduct, School library, Note of the school | Everyone with a role |
@@ -271,11 +273,15 @@ says which version it replaces. Print it and hand it out again. The comments are
 | Money of today, Fees of the school year | Owner, head, bursar |
 | Pupils by level | Owner, head, bursar, registrar |
 
+![Further down: the school in numbers, the two portals marked Coming soon, and Fees of the school year with a ring and View fees](/images/guide/educore/home-snapshots.en.png)
+
 **Coming soon.** Parents and pupils, Announcements, Clubs and activities, School library, the calendar and the number of clubs are not built yet. These blocks carry the mark **Coming soon** and show examples, not facts about your school. Take them off if you prefer to wait.
 
 **The image of the school** (owner, head): on **Arrange this page**, press **Choose a picture** under **Image of the school**. It is made smaller on your device and saved at once, for everyone. A wide photo of the building or the gate is best. **Do not use a photo that shows pupils.** Without an image, Zebron shows a drawn school with the name of yours. **Remove** brings the drawing back.
 
 **Arrange the page** (owner, head)
+
+![Arrange this page: Image of the school with Choose a picture, three ready-made pages, then the blocks with arrows for the order and a cross to take one off](/images/guide/educore/home-arrange.en.png)
 
 1. Press **Arrange this page**.
 2. To begin again, choose **Balanced**, **Fees first** or **Results first**.
@@ -286,6 +292,8 @@ says which version it replaces. Print it and hand it out again. The comments are
 7. Press **Save**. Everyone has the new page the next time they open EduCore.
 
 A block never shows anybody more than their role allows. You can show it to fewer roles, not to more.
+
+![Home as a teacher sees it: My classes with Enter marks, and Announcements marked Coming soon](/images/guide/educore/home-teacher.en.png)
 
 **Note of the school** is your own text, for example "Before closing the term: 1. all marks, 2. remarks, 3. tell the head". **Never write about a pupil in it.**
 
@@ -333,3 +341,4 @@ yourself.
 | 0.10 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: the home of the school and how to arrange it (not on staging yet; no pictures yet) |
 | 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: on staging, with pictures; the picture of the pupils' list taken again (the menu starts with Home) |
 | 0.12 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: snapshots with a link instead of shortcuts, image of the school, new blocks, Coming soon. New pictures to be taken on staging |
+| 0.13 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: the new page is on staging; four pictures |

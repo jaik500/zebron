@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.12
+version: 0.13
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -277,6 +277,8 @@ précédentes, sous **Bulletins**. Appuyez sur l’un d’eux pour l’imprimer 
 
 **Accueil** est la première page. Chaque école décide de ce qui s’y trouve : deux écoles peuvent avoir des pages différentes, et chaque rôle voit ses propres blocs.
 
+![L’accueil d’une école de démonstration sur un téléphone : une école dessinée avec son nom, le mot de bienvenue et la devise, et Aujourd’hui à l’école](/images/guide/educore/home-school.fr.png)
+
 | Bloc | Qui peut le voir au maximum |
 | --- | --- |
 | Bienvenue à l’école (image, nom, devise, vos mots), Aujourd’hui à l’école, L’école en chiffres, Parents et élèves, Annonces, Prochaines dates, Clubs et activités, Discipline et conduite, Bibliothèque de l’école, Note de l’école | Toute personne ayant un rôle |
@@ -285,11 +287,15 @@ précédentes, sous **Bulletins**. Appuyez sur l’un d’eux pour l’imprimer 
 | Argent du jour, Frais de l’année scolaire | Propriétaire, chef d’établissement, intendant |
 | Élèves par niveau | Propriétaire, chef d’établissement, intendant, secrétaire |
 
+![Plus bas : l’école en chiffres, les deux portails marqués Bientôt disponible, et Frais de l’année scolaire avec un anneau et Voir les frais](/images/guide/educore/home-snapshots.fr.png)
+
 **Bientôt disponible.** Parents et élèves, Annonces, Clubs et activités, Bibliothèque de l’école, le calendrier et le nombre de clubs ne sont pas encore construits. Ces blocs portent la marque **Bientôt disponible** et montrent des exemples, pas des faits sur votre école. Retirez-les si vous préférez attendre.
 
 **L’image de l’école** (propriétaire, chef d’établissement) : sur **Organiser cette page**, appuyez sur **Choisir une image** sous **Image de l’école**. Elle est réduite sur votre appareil et enregistrée tout de suite, pour tout le monde. Une photo large du bâtiment ou du portail convient le mieux. **N’utilisez pas de photo qui montre des élèves.** Sans image, Zebron montre une école dessinée avec le nom de la vôtre. **Retirer** ramène le dessin.
 
 **Organiser la page** (propriétaire, chef d’établissement)
+
+![Organiser cette page : Image de l’école avec Choisir une image, trois pages toutes prêtes, puis les blocs avec des flèches pour l’ordre et une croix pour en retirer un](/images/guide/educore/home-arrange.fr.png)
 
 1. Appuyez sur **Organiser cette page**.
 2. Pour repartir de zéro, choisissez **Équilibrée**, **Les frais d’abord** ou **Les résultats d’abord**.
@@ -300,6 +306,8 @@ précédentes, sous **Bulletins**. Appuyez sur l’un d’eux pour l’imprimer 
 7. Appuyez sur **Enregistrer**. Chacun a la nouvelle page à la prochaine ouverture d’EduCore.
 
 Un bloc ne montre jamais à quelqu’un plus que son rôle ne permet. Vous pouvez le montrer à moins de rôles, pas à plus.
+
+![L’accueil vu par un enseignant : Mes classes avec Saisir les notes, et Annonces marquées Bientôt disponible](/images/guide/educore/home-teacher.fr.png)
 
 **Note de l’école** est votre propre texte, par exemple « Avant la clôture : 1. toutes les notes, 2. les appréciations, 3. prévenir le chef d’établissement ». **N’y écrivez jamais rien sur un élève.**
 
@@ -347,3 +355,4 @@ la suppression des données de l’école par vous-même.
 | 0.10 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : l’accueil de l’école et comment l’organiser (pas encore en staging ; pas encore d’images) |
 | 0.11 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : en staging, avec des images ; image de la liste des élèves refaite (le menu commence par Accueil) |
 | 0.12 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : aperçus avec un lien à la place des raccourcis, image de l’école, nouveaux blocs, Bientôt. Nouvelles images à prendre en staging |
+| 0.13 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : la nouvelle page est en staging ; quatre images |
