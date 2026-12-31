@@ -3,13 +3,13 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.16
+version: 1.17
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-05
-last_reviewed: 2026-12-05
+last_reviewed: 2026-12-28
 next_review: 2027-06-05
 classification: Public
 language: en
@@ -58,10 +58,10 @@ Managers, also:
 - **Zebron POS switched on** for your organization. The owner requests it in
   Zebron (**Contract & Billing → Applications → Zebron POS → Request**) and
   Zebron approves it.
-- **Can use the till**, for people with the Staff role (being tested): a manager
+- **Can use the till**, for people with the Staff role: a manager
   ticks it on their line in Zebron (**Administration → Staff & Access
   Management**). Managers, administrators and owners always have it.
-- **An approved device** (being tested): each till is one device that a manager
+- **An approved device**: each till is one device that a manager
   approved (chapter 10).
 - **A computer or tablet with Chrome** at the till. A barcode scanner and an
   Epson TM-T20IV receipt printer are recommended, but not required.
@@ -302,7 +302,7 @@ A sale is never counted twice.
 till to the internet. You can go on selling.
 
 With internet, the till sends waiting sales by itself. If Zebron does not answer just
-after a restart, the till tries again after 10 seconds, then less often (being tested).
+after a restart, the till tries again after 10 seconds, then less often.
 
 Click the count in the top bar to open **Unsent sales**:
 
@@ -336,7 +336,7 @@ back.
 
 ![The first store details. The receipt footer, VAT rate and receipt language are further down](/images/guide/pos/store-settings.en.png)
 
-**Each till** (being tested): approve its device, on the device itself, with
+**Each till**: approve its device, on the device itself, with
 internet
 
 1. Sign in as a manager. The page **Use this device as a till** opens, or open
@@ -631,3 +631,4 @@ The product has no English name yet. A manager adds it on the product.
 | 1.14 | 2026-12-26 | Zebron owner | Approved 1.14 ("Approve it") |
 | 1.15 | 2026-12-27 | Zebron platform team (written with Claude) | §1, §3 to §5, §8 to §10, §13, §16: approved devices, **Can use the till**, replacing a till, late sales, the 3-day reminder (being tested). Owner approval needed |
 | 1.16 | 2026-12-28 | Zebron platform team (written with Claude) | §9: waiting sales are tried again by themselves; §10: pictures of moving a till, a replaced till and late sales (being tested). Owner approval needed |
+| 1.17 | 2026-12-28 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |

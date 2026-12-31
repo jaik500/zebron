@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.56
+version: 1.57
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-31
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -866,7 +866,7 @@ lié au catalogue : où change-t-on la photo ? Dans **Équipements et inventaire
 une fois pour tous les magasins. 5. Un magasin peut-il copier des images sur internet ?
 Non, seulement ses propres photos.
 
-**Caisses approuvées et Peut utiliser la caisse** (staging seulement)
+**Caisses approuvées et Peut utiliser la caisse**
 
 *Démonstration :* dans **Administration → Personnel et accès**, montrez **Peut utiliser
 la caisse** sur la ligne du caissier. Sur la caisse, comme gérant : **⋮ → Caisses →
@@ -1800,3 +1800,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.54 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 14 : les liens dans l’assistant d’aide (staging seulement). Approbation du propriétaire nécessaire |
 | 1.55 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11, Mon travail et Mon équipe (staging seulement). Approbation du propriétaire nécessaire |
 | 1.56 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : l’ajustement des photos du Marché est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |
+| 1.57 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
