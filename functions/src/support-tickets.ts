@@ -24,6 +24,7 @@ import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { recordEmailUsage } from "./email-usage";
 import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "./form-guard";
 import { organizationManagerUids, pushToPlatformAdmins, sendPush, whatsappNumberOf } from "./push-notifications";
+import { SHOP_HOURLY_LIMIT, TillReport, cleanTillReport, reportDocumentId, reportRequestId } from "./till-report";
 
 /**
  * Zebron Support Tickets
@@ -50,6 +51,10 @@ import { organizationManagerUids, pushToPlatformAdmins, sendPush, whatsappNumber
  * organization's ticket can be linked to up to 10 of its items (ciIds,
  * ciLinks). Staff and above link and unlink; a member reports a problem with
  * their own equipment. The items keep how many tickets they have.
+ *
+ * Reports from a till (ZEB-POS-ARC-004): Zebron POS sends requestId and till
+ * with an organization's ticket. requestId makes the document ID, so sending
+ * the same report again, by anyone, gives the first ticket back.
  *
  * Internal notes carry an audience: "zebron" (Zebron staff only; notes
  * without one), "organization" (that organization's handlers only), or
@@ -239,6 +244,17 @@ async function rankIn(uid: string, organizationId: string): Promise<number> {
   return membership.get("active") === true ? ORGANIZATION_ROLE_RANK[clean(membership.get("role"))] ?? 0 : 0;
 }
 
+/**
+ * Who may pass a request on to Zebron Support: whoever answers it for the
+ * organization, and a manager who asked it themselves (in a small shop the
+ * manager is often the cashier).
+ */
+async function mayPassOn(access: Access, caller: Caller & { uid: string }, ticket: DocumentData): Promise<boolean> {
+  if (handledByOf(ticket) !== "organization") return false;
+  if (access === "organization" || access === "staff") return true;
+  return access === "requester" && (await rankIn(caller.uid, clean(ticket.organizationId))) >= ORGANIZATION_ROLE_RANK.org_manager;
+}
+
 /** The items on a ticket. */
 const itemsOf = (ticket: DocumentData): TicketItem[] => (Array.isArray(ticket.ciLinks) ? ticket.ciLinks : []);
 const itemIdsOf = (ticket: DocumentData): string[] => (Array.isArray(ticket.ciIds) ? ticket.ciIds : []);
@@ -321,6 +337,15 @@ export const createSupportTicket = onCall(
     const handledBy: HandledBy = data.handledBy === "organization" ? "organization" : "zebron";
     const pageUrl = clean(data.pageUrl).slice(0, 500) || null;
     const userAgent = clean(data.userAgent).slice(0, 300) || null;
+    let requestId: string | null = null;
+    let till: TillReport | null = null;
+    try {
+      requestId = reportRequestId(data.requestId);
+      till = cleanTillReport(data.till);
+      if ((requestId || till) && !organizationId) throw new Error("organization");
+    } catch {
+      throw new HttpsError("invalid-argument", "This report from the till is not complete.");
+    }
 
     if (!subject || subject.length < 4) {
       throw new HttpsError("invalid-argument", "Add a short subject (at least 4 characters).");
@@ -389,6 +414,14 @@ export const createSupportTicket = onCall(
       organizationName = clean(organization.data()?.name) || "Organization";
     }
 
+    // The same report sent again (the till got no answer, or a colleague sends
+    // it): the first ticket, before any limit, so it is never refused or counted.
+    const ticketRef = requestId ? tickets().doc(reportDocumentId(organizationId as string, requestId)) : tickets().doc();
+    if (requestId) {
+      const first = await ticketRef.get();
+      if (first.exists) return { ticketId: first.id, ticketNumber: clean(first.get("number")) };
+    }
+
     // Equipment the request is about: checked against the organization's register.
     let items: TicketItem[] = [];
     try {
@@ -414,15 +447,20 @@ export const createSupportTicket = onCall(
       throw new HttpsError("resource-exhausted", "Several tickets were opened from your network in the last hour. Please try again later.");
     }
 
+    // Reports from the tills of one shop.
+    if (till && !(await withinHourlyLimit("till_report", `${organizationId}_${till.storeId}`, SHOP_HOURLY_LIMIT))) {
+      throw new HttpsError("resource-exhausted", "This shop has sent many reports in the last hour. Call your manager.");
+    }
+
     // Ticket number: date + random code (e.g. ZB-261030-7K4QXM). No shared
     // counter document, so ticket creation never queues behind other
     // tickets. The document ID stays the unique key; the number is for people.
-    const ticketRef = tickets().doc();
     const number = ticketNumberFor(new Date());
     const batch = db().batch();
 
     {
-      batch.set(ticketRef, {
+      // create, not set: of two sendings at the same moment only one is saved.
+      batch.create(ticketRef, {
         id: ticketRef.id,
         number,
         subject,
@@ -443,6 +481,7 @@ export const createSupportTicket = onCall(
         assigneeName: null,
         pageUrl,
         userAgent,
+        ...(till ? { till } : {}),
         ...(items.length ? { ciIds: items.map((item) => item.ciId), ciLinks: items } : {}),
         messageCount: 1,
         lastMessageAt: FieldValue.serverTimestamp(),
@@ -462,7 +501,14 @@ export const createSupportTicket = onCall(
       });
     }
 
-    await batch.commit();
+    try {
+      await batch.commit();
+    } catch (error) {
+      // 6: already exists.
+      const first = requestId && (error as { code?: unknown }).code === 6 ? await ticketRef.get() : null;
+      if (first?.exists) return { ticketId: first.id, ticketNumber: clean(first.get("number")) };
+      throw error;
+    }
     const ticketNumber = number;
     if (items.length) await refreshTicketCounters(organizationId as string, items.map((item) => item.ciId));
 
@@ -471,6 +517,7 @@ export const createSupportTicket = onCall(
     logger.info("Support ticket created.", { ticketId: ticketRef.id, ticketNumber, category, organizationId, handledBy, guest: !caller.uid });
 
     if (handledBy === "organization") {
+      const managers = await organizationManagerUids(organizationId as string, caller.uid);
       await Promise.all([
         notify(
           [email],
@@ -480,7 +527,7 @@ export const createSupportTicket = onCall(
             `Your message:\n${description}`,
           null,
         ),
-        sendPush(await organizationManagerUids(organizationId as string, caller.uid), {
+        sendPush(managers, {
           category: "support",
           title: `New request from ${name}`,
           body: subject,
@@ -488,7 +535,7 @@ export const createSupportTicket = onCall(
           tag: `ticket-${ticketRef.id}`,
         }),
         notify(
-          await organizationHandlerEmails(organizationId as string, caller.uid),
+          await emailsOf(managers.slice(0, 25)),
           `[${ticketNumber}] New request from ${name}: ${subject}`,
           `${name} <${email}> sent a request to ${organizationName}.\n` +
             `Category: ${CATEGORY_LABELS[category]}\nPriority: ${priority}\n` +
@@ -654,7 +701,7 @@ export const getSupportTicket = onCall({ region: REGION }, async (request) => {
     access,
     handler,
     requesterWhatsApp: requesterWhatsApp || null,
-    canEscalate: access === "organization" && handledByOf(ticket) === "organization",
+    canEscalate: access !== "staff" && (await mayPassOn(access, caller, ticket)),
     messages: messages.docs
       .map((document) => ({ id: document.id, ...document.data() }) as DocumentData)
       .filter((message) => message.internal !== true || canSeeInternal(access, message))
@@ -1141,19 +1188,17 @@ function requesterOnly(ticket: DocumentData): string[] {
 
 /** The organization's managers, admins and owners (up to 25), without the person acting. */
 async function organizationHandlerEmails(organizationId: string, exceptUid: string | null): Promise<string[]> {
-  if (!organizationId) return [];
-  const memberships = await db().collection("organizationMemberships").where("organizationId", "==", organizationId).get();
-  const handlers = memberships.docs
-    .map((document) => document.data())
-    .filter((data) => data.active === true && MANAGER_ROLES.includes(clean(data.role)) && clean(data.userId) && clean(data.userId) !== exceptUid)
-    .slice(0, 25);
+  return emailsOf((await organizationManagerUids(organizationId, exceptUid)).slice(0, 25));
+}
+
+/** The email address of each person: from the profile, else from the account. */
+async function emailsOf(uids: readonly string[]): Promise<string[]> {
   const addresses = await Promise.all(
-    handlers.map(async (data) => {
-      const profile = (await db().collection("users").doc(clean(data.userId)).get()).data() ?? {};
-      let address = clean(profile.email);
+    uids.map(async (uid) => {
+      let address = clean((await db().collection("users").doc(uid).get()).get("email"));
       if (!address) {
         try {
-          address = clean((await getAuth().getUser(clean(data.userId))).email);
+          address = clean((await getAuth().getUser(uid)).email);
         } catch {
           address = "";
         }
@@ -1175,7 +1220,7 @@ async function escalateTicket(
   caller: Caller & { uid: string },
   note: string,
 ): Promise<{ status: Status; escalated: true }> {
-  if (!(access === "organization" || access === "staff") || handledByOf(ticket) !== "organization") {
+  if (!(await mayPassOn(access, caller, ticket))) {
     throw new HttpsError("failed-precondition", "Only the organization answering this request can send it to Zebron Support.");
   }
   const organizationName = clean(ticket.organizationName) || "Organization";

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.32
+version: 1.34
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -147,6 +147,7 @@ Knowledge Center. That is how the next request becomes easy.
 | "Only you can see this review for now" | Zebron reads it first. A platform administrator decides at Admin → Reviews → Courses |
 | "Remove this bad review" | Never for the stars. The team can reply; insults or private details: **Report** |
 | ZPLT-REV-001 to 004 | Reload and try again. If it repeats, escalate with the code |
+| "You can review this seller once you have written to them…" (staging) | They wrote by WhatsApp or phone, removed the item from the message, or have no answer yet. Ask them to write from the item's page and wait for the answer. For a service: **Contact** on its page |
 
 **Jobs and hiring**
 
@@ -322,6 +323,8 @@ with Zebron POS alone):
 | This device is not a till yet (ZPOS-DEV-002) | A manager signs in on that device and approves it. No manager can come: an administrator or owner uses **⋮ → Tills → Switch the check off**. **Never tell them to clear the browser**: unsent sales would be lost |
 | This till is on another device now, or this device is blocked (ZPOS-DEV-003, 004) | **⋮ → Tills** says who did it and when. Leave the old device online until its sales are sent. Other numbers: ZEB-POS-ERR-001 |
 | Receipts suddenly start at C1B-000001 | Intended: the till moved to another device |
+| A ticket **Till C1, …: printer** (staging only) | Sent from the till. Read **Can you still sell?**, then refused sales and the last error (ZEB-POS-ERR-001). Refused above 0: section 8, and **nobody clears the browser**. The shop's printer or internet is for its manager |
+| "My report never arrived" (staging only) | **Unsent sales → Reports not sent** on that till: it waits for the internet or for its author, or the shop reached 10 an hour. **Send now** |
 | **Performance** differs from the Z report | Choose the same day and the same till. Sales that arrived after the close are the difference: the list says so. Anything else: escalate with the store, the day and both totals |
 | **Performance** shows "no comparison" | Intended: no figures for all of those dates |
 | **Performance** lacks the last sales | It stops at the last full hour. Later sales: the **Journal**. Is a till offline? Bring it online |
@@ -940,6 +943,8 @@ number of sales, exact message, and "nothing was cleared".
 | 1.27 | 2026-12-31 | Zebron owner | Approved 1.19 to 1.27 ("approve the updated manual and staff training") |
 | 1.28 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released. Owner approval needed |
 | 1.29 | 2026-12-31 | Zebron platform team (written with Claude) | §6: corrected, there is no sign-in with Google; the new article on accounts. Owner approval needed |
-| 1.30 | 2026-12-31 | Zebron platform team (written with Claude) | Questions about staff appointments and the reminder (staging only). Owner approval needed |
+| 1.30 | 2026-12-31 | Zebron platform team (written with Claude) | Questions about staff appointments and the reminder (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.31 | 2026-12-31 | Zebron platform team (written with Claude) | §6 and practice 1: people use **Forgot your password?** first. Owner approval needed |
 | 1.32 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: two questions about the home of the school (not on staging yet). Owner approval needed |
+| 1.33 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of sellers and services: the message about writing first. Owner approval needed |
+| 1.34 | 2026-12-31 | Zebron platform team (written with Claude) | Tickets sent from a till (staging only). Owner approval needed |

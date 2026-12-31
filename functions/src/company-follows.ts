@@ -25,7 +25,8 @@ export const companyFollowCount = onDocumentWritten(
       await db.doc(`companyStats/${slug}`).set({
         followers: counted.data().count,
         updatedAt: FieldValue.serverTimestamp(),
-      });
+        // The company's review stars are kept in the same document (reviews.ts).
+      }, {merge: true});
     } catch (error) {
       logger.error("Company follower count failed", {slug, error});
     }

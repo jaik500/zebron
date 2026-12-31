@@ -8,6 +8,8 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { AuthService } from '../../core/services/auth.service';
 import { CompanyPageService } from '../companies/company-page.service';
 import { CommunityUserService } from '../community/services/community-user.service';
+import { ReviewSubject } from '../../shared/reviews/review.model';
+import { ReviewsComponent } from '../../shared/reviews/reviews.component';
 import { MarketCardComponent } from './market-card.component';
 import { MarketFollowService } from './market-follow.service';
 import { MarketItem, shopItems } from './market.model';
@@ -17,6 +19,8 @@ interface ShopOwner {
   kind: 'member' | 'company';
   /** Member uid or company page slug. */
   key: string;
+  /** m-{uid} or c-{organizationId}: whose reviews these are. */
+  reviewKey: string;
   name: string;
   photoUrl: string;
   verified: boolean;
@@ -31,7 +35,7 @@ interface ShopOwner {
 @Component({
   selector: 'app-market-shop',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, MatIconModule, TranslatePipe, MarketCardComponent],
+  imports: [RouterLink, MatIconModule, TranslatePipe, MarketCardComponent, ReviewsComponent],
   template: `
     <div class="zb-page mt-16 py-4 sm:py-6">
       <a routerLink="/market" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
@@ -91,6 +95,17 @@ interface ShopOwner {
       } @else if (owner()) {
         <p class="mt-6 rounded-2xl border border-dashed border-brand-line bg-white p-6 text-center text-sm text-slate-600">{{ 'Nothing for sale right now.' | t }}</p>
       }
+
+      <!-- Reviews of the seller: loaded when they scroll into view -->
+      @if (reviewed(); as subject) {
+        <div id="reviews-place" class="mt-8 scroll-mt-20">
+          @defer (on viewport) {
+            <app-reviews [subject]="subject" />
+          } @placeholder {
+            <div class="h-32 rounded-2xl border border-slate-200 bg-white" aria-hidden="true"></div>
+          }
+        </div>
+      }
     </div>
   `,
 })
@@ -121,6 +136,11 @@ export class MarketShopComponent {
   protected readonly items = computed(() => {
     const o = this.owner();
     return o ? shopItems(this.all(), o.kind, o.key) : [];
+  });
+  protected readonly reviewed = computed<ReviewSubject | null>(() => {
+    const o = this.owner();
+    // The stars come with their items; with nothing for sale the list does not say, so the totals are read.
+    return o ? { type: 'market-seller', key: o.reviewKey, visibleTo: null, rating: this.items().length ? this.items()[0].sellerRating : null, own: this.isMe() } : null;
   });
   protected readonly following = computed(() => {
     const o = this.owner();
@@ -153,14 +173,14 @@ export class MarketShopComponent {
   private async readOwner(sellerId: string, slug: string): Promise<ShopOwner | null> {
     if (slug) {
       const page = await this.companies.find(slug).catch(() => null);
-      return page ? { kind: 'company', key: page.slug, name: page.name, photoUrl: page.logoUrl, verified: page.verified } : null;
+      return page ? { kind: 'company', key: page.slug, reviewKey: `c-${page.id}`, name: page.name, photoUrl: page.logoUrl, verified: page.verified } : null;
     }
     if (!/^[A-Za-z0-9_-]{1,128}$/.test(sellerId)) return null;
     const user = await this.users.getUserById(sellerId).catch(() => null);
-    if (user) return { kind: 'member', key: sellerId, name: user.displayName || this.i18n.t('Member'), photoUrl: user.photoUrl ?? '', verified: false };
+    if (user) return { kind: 'member', key: sellerId, reviewKey: `m-${sellerId}`, name: user.displayName || this.i18n.t('Member'), photoUrl: user.photoUrl ?? '', verified: false };
     // Profile not readable (signed out): the name on their items.
     const item = (await this.market.list().catch(() => [] as MarketItem[])).find((i) => i.sellerId === sellerId && !i.company);
-    return item ? { kind: 'member', key: sellerId, name: item.sellerName, photoUrl: '', verified: false } : null;
+    return item ? { kind: 'member', key: sellerId, reviewKey: `m-${sellerId}`, name: item.sellerName, photoUrl: '', verified: false } : null;
   }
 
   protected async toggleFollow(): Promise<void> {

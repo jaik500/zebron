@@ -1,6 +1,7 @@
 import { formatMoney } from '../../core/country/money';
 import { normaliseText, searchWords } from '../community/models/people-directory';
 import type { ChatItemRef } from '../community/chat/models/chat-message.model';
+import { Rating, toRating } from '../../shared/reviews/review.model';
 import { searchItems } from './market-search';
 
 /**
@@ -56,6 +57,8 @@ export interface MarketItem {
   sellerSince: number | null;
   sellerEmailVerified: boolean;
   company: MarketCompany | null;
+  /** The seller's stars; only in the list copy (/api/market). */
+  sellerRating?: Rating;
   status: MarketStatus;
   /** Search words (title, category, neighbourhood, city), written by the server. */
   words: string[];
@@ -574,6 +577,7 @@ export function readMarketItem(id: string, data: Record<string, unknown>): Marke
             verified: company['verified'] === true,
           }
         : null,
+    sellerRating: toRating(data['sellerRating']),
     status: (['active', 'paused', 'sold', 'expired', 'hidden'].includes(str(data['status'])) ? data['status'] : 'paused') as MarketStatus,
     words: Array.isArray(data['words']) ? data['words'].filter((w): w is string => typeof w === 'string') : [],
     reportCount: num(data['reportCount']) ?? 0,

@@ -23,12 +23,12 @@ export interface ChatAttachment {
 
 /**
  * What a message is about: a Market item the buyer wrote from
- * (Is this still available?, Message, Make an offer). A copy taken when
+ * (Is this still available?, Message, Make an offer), or a service (Contact). A copy taken when
  * the message is sent, so showing it costs no reads; the card links to
  * the item page, which has the current status.
  */
 export interface ChatItemRef {
-  kind: 'market';
+  kind: 'market' | 'service';
   id: string;
   title: string;
   /** 0 with no price ("Negotiable"). */
@@ -77,11 +77,12 @@ export function normalizeChatItem(value: unknown): ChatItemRef | null {
   const text = (x: unknown, max: number) => (typeof x === 'string' ? x.slice(0, max) : '');
   const id = text(v['id'], 128);
   const title = text(v['title'], 200);
-  if (v['kind'] !== 'market' || !/^[A-Za-z0-9_-]+$/.test(id) || !title) return null;
+  const kind = v['kind'];
+  if ((kind !== 'market' && kind !== 'service') || !/^[A-Za-z0-9_-]+$/.test(id) || !title) return null;
   const price = typeof v['price'] === 'number' && Number.isFinite(v['price']) && v['price'] > 0 ? v['price'] : 0;
   const photoUrl = text(v['photoUrl'], 2000);
   return {
-    kind: 'market',
+    kind,
     id,
     title,
     price,

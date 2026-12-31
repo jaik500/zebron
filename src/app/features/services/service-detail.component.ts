@@ -10,7 +10,11 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { AuthService } from '../../core/services/auth.service';
 import { ConfirmationService } from '../../core/services/confirmation.service';
-import { SERVICE_REPORT_REASONS, ServiceListing, categoryOf, contactMessage, listingPrice, modeLabel } from './service-listing.model';
+import { RatingComponent } from '../../shared/reviews/rating.component';
+import { ReviewSubject } from '../../shared/reviews/review.model';
+import { ReviewsComponent } from '../../shared/reviews/reviews.component';
+import { ChatItemHandoffService } from '../community/chat/services/chat-item-handoff.service';
+import { SERVICE_REPORT_REASONS, ServiceListing, categoryOf, chatServiceFrom, contactMessage, listingPrice, modeLabel } from './service-listing.model';
 import { ServiceListingService } from './service-listing.service';
 
 /**
@@ -21,7 +25,7 @@ import { ServiceListingService } from './service-listing.service';
 @Component({
   selector: 'app-service-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RouterLink, MatIconModule, TranslatePipe],
+  imports: [FormsModule, RouterLink, MatIconModule, TranslatePipe, RatingComponent, ReviewsComponent],
   template: `
     <div class="mx-auto mt-16 w-full max-w-3xl px-3 py-4 sm:px-6 sm:py-6">
       <a routerLink="/services" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
@@ -53,6 +57,7 @@ import { ServiceListingService } from './service-listing.service';
             </span>
             <span class="min-w-0">
               <span class="block truncate font-semibold text-navy">{{ item.sellerName }}</span>
+              @if (item.rating) { <app-rating class="block text-xs text-slate-500" [rating]="item.rating" /> }
               @if (item.sellerUnder18) {
                 <span class="block text-xs text-slate-500" data-testid="seller-under-18">{{ 'Young seller (under 18): remote work only, contact through Zebron' | t }}</span>
               }
@@ -128,6 +133,16 @@ import { ServiceListingService } from './service-listing.service';
             }
           }
         </aside>
+
+        @if (reviewed(); as subject) {
+          <div id="reviews-place" class="mt-4 scroll-mt-20">
+            @defer (on viewport) {
+              <app-reviews [subject]="subject" />
+            } @placeholder {
+              <div class="h-32 rounded-2xl border border-slate-200 bg-white" aria-hidden="true"></div>
+            }
+          </div>
+        }
       } @else {
         <section class="mt-4 rounded-2xl border border-brand-line-soft bg-white p-6 text-center">
           <h1 class="text-lg font-semibold text-navy">{{ 'Service not found' | t }}</h1>
@@ -146,6 +161,7 @@ export class ServiceDetailComponent {
   private readonly i18n = inject(I18nService);
   private readonly router = inject(Router);
   private readonly toast = inject(HotToastService);
+  private readonly itemHandoff = inject(ChatItemHandoffService);
   private readonly confirmation = inject(ConfirmationService);
   private readonly document = inject(DOCUMENT);
 
@@ -161,6 +177,11 @@ export class ServiceDetailComponent {
   protected readonly listing = signal<ServiceListing | null>(null);
   private readonly uid = computed(() => this.auth.firebaseUser()?.uid ?? '');
   protected readonly isMine = computed(() => !!this.uid() && this.listing()?.sellerId === this.uid());
+
+  protected readonly reviewed = computed<ReviewSubject | null>(() => {
+    const item = this.listing();
+    return item?.status === 'published' ? { type: 'service', key: item.id, visibleTo: null, rating: item.rating, own: this.isMine() } : null;
+  });
 
   constructor() {
     // Reload when the id changes or the member signs in (a paused listing is readable only by its seller).
@@ -195,6 +216,7 @@ export class ServiceDetailComponent {
       return;
     }
     const origin = this.document.location?.origin ?? 'https://zebron.org';
+    this.itemHandoff.pendingItem.set(chatServiceFrom(item));
     await this.router.navigate(['/community/chat'], { queryParams: { to: item.sellerId, text: contactMessage(item, origin) } });
   }
 

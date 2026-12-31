@@ -4,6 +4,8 @@
  * tags, reasons and limits.
  */
 
+export type ReviewType = 'course' | 'market-seller' | 'service';
+
 /** Kept on the reviewed item itself, so lists need no extra read. */
 export interface Rating {
   average: number;
@@ -28,6 +30,111 @@ export const COURSE_TAGS: Readonly<Record<string, string>> = {
   'too-hard': 'Too hard',
   'too-easy': 'Too easy',
 };
+
+/** The words that differ by what is reviewed. Labels are translation keys. */
+export interface ReviewKind {
+  tags: Readonly<Record<string, string>>;
+  title: string;
+  /** Above the form, before the person has written. */
+  ask: string;
+  why: string;
+  /** Under the list, for people who are not signed in. */
+  who: string;
+  placeholder: string;
+  notCustomer: string;
+  spam: string;
+}
+
+export const REVIEW_KINDS: Readonly<Record<ReviewType, ReviewKind>> = {
+  course: {
+    tags: COURSE_TAGS,
+    title: 'Reviews from learners',
+    ask: 'How was this course?',
+    why: 'Your review helps the next learner choose, and tells the authors what to improve.',
+    who: 'Learners who have done at least half of the lessons can write a review.',
+    placeholder: 'What did you learn? What should others know before they start?',
+    notCustomer: 'The author did not take this course',
+    spam: 'Advertising or not about the course',
+  },
+  'market-seller': {
+    tags: {
+      'as-described': 'Item as described',
+      'quick-replies': 'Quick replies',
+      'fair-price': 'Fair price',
+      friendly: 'Friendly',
+      'slow-replies': 'Slow replies',
+      'not-as-described': 'Item not as described',
+    },
+    title: 'Reviews of this seller',
+    ask: 'How was this seller?',
+    why: 'Your review helps the next buyer choose.',
+    who: 'People who bought from this seller, or wrote about an item and got an answer, can write a review.',
+    placeholder: 'Was the item as described? How did the meeting or the delivery go?',
+    notCustomer: 'The author did not deal with this seller',
+    spam: 'Advertising or not about the seller',
+  },
+  service: {
+    tags: {
+      'good-work': 'Good work',
+      'on-time': 'On time',
+      'quick-replies': 'Quick replies',
+      'fair-price': 'Fair price',
+      late: 'Late',
+      'not-as-agreed': 'Not as agreed',
+    },
+    title: 'Reviews of this service',
+    ask: 'How was this service?',
+    why: 'Your review helps the next client choose.',
+    who: 'People who wrote to the provider from this page and got an answer can write a review.',
+    placeholder: 'How was the work? Was it done as agreed?',
+    notCustomer: 'The author did not deal with this provider',
+    spam: 'Advertising or not about the service',
+  },
+};
+
+export function kindOf(type: string | undefined): ReviewKind {
+  return REVIEW_KINDS[(type ?? 'course') as ReviewType] ?? REVIEW_KINDS.course;
+}
+
+export type ReviewEvidence = 'finished' | 'halfway' | 'purchase' | 'contacted';
+
+/** What the label beside the author's name says: only what is known. */
+export function evidenceLabel(type: string | undefined, evidence: ReviewEvidence): string {
+  switch (evidence) {
+    case 'finished':
+      return 'Finished the course';
+    case 'purchase':
+      return 'Confirmed purchase';
+    case 'contacted':
+      return type === 'service' ? 'Contacted the provider' : 'Contacted the seller';
+    default:
+      return 'Did half of the course or more';
+  }
+}
+
+export function reasonText(type: string | undefined, reason: ReviewReason): string {
+  return reason === 'not-customer' ? kindOf(type).notCustomer : reason === 'spam' ? kindOf(type).spam : (REVIEW_REASONS[reason] ?? reason);
+}
+
+/** What a list of reviews is about. */
+export interface ReviewSubject {
+  type: ReviewType;
+  /** Course key, m-{uid} or c-{organizationId} for a Market seller, or the service's id. */
+  key: string;
+  /** The organization whose members alone see it, or null. */
+  visibleTo: string | null;
+  /** The copy on the item. null: not known here, so the totals are read. */
+  rating: Rating | null | undefined;
+  /** The course that is open. */
+  course?: { id: string; organizationId: string | null };
+  /** It is the person's own shop or service: they answer instead of reviewing. */
+  own?: boolean;
+}
+
+/** Who sells a Market item, as sellerKeyOf in functions/src/reviews-policy.ts. */
+export function sellerKeyOf(item: { sellerId: string; company?: { id: string } | null }): string {
+  return item.company?.id ? `c-${item.company.id}` : `m-${item.sellerId}`;
+}
 
 export const REVIEW_REASONS: Readonly<Record<ReviewReason, string>> = {
   insult: 'Insults, threats or hate',
@@ -54,7 +161,11 @@ export interface Review {
   tags: string[];
   text: string;
   language: 'en' | 'fr';
-  evidence: 'finished' | 'halfway';
+  evidence: ReviewEvidence;
+  /** The item bought, when the seller named the buyer. */
+  about: string;
+  /** The stars count; Zebron reads the text first (a seller under 18). */
+  textPending: boolean;
   status: ReviewStatus;
   edited: boolean;
   reply: ReviewReply | null;
@@ -75,7 +186,10 @@ export interface ReviewDecision {
 }
 
 /** A review in the organization's inbox or on Admin → Reviews. */
-export interface ListedReview extends Omit<Review, 'authorId' | 'updatedAt'> {
+export interface ListedReview extends Omit<Review, 'authorId' | 'updatedAt' | 'textPending'> {
+  type?: ReviewType;
+  /** The company page of a Market seller. */
+  slug?: string | null;
   itemId: string;
   itemTitle: string;
   organizationId: string | null;
