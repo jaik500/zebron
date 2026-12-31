@@ -9,6 +9,7 @@
 //   node scripts/staging-quiz-test.mjs pick       three of them give their details and pick a number
 //   node scripts/staging-quiz-test.mjs refuse     Grace refuses the requests to redeem; no money is paid
 //   node scripts/staging-quiz-test.mjs report     show the quiz and the points
+//   node scripts/staging-quiz-test.mjs remove <id> remove a test quiz that has not opened
 //   node scripts/staging-quiz-test.mjs off        prizes off again
 //   node scripts/staging-quiz-test.mjs admin-off  take Grace's role away again
 //
@@ -262,7 +263,17 @@ async function setAdmin(on) {
   console.log(`${ADMIN} is ${on ? 'now' : 'no longer'} a platform administrator of ${PROJECT_ID}`);
 }
 
-const steps = { open, answer, flexible, again, next, pick, refuse, report, off, admin: () => setAdmin(true), 'admin-off': () => setAdmin(false) };
+/** Removes a test quiz that has not opened: back to draft, then deleted. */
+async function remove() {
+  const weekId = process.argv[3];
+  const week = await read(`pickWeekly/${weekId}`);
+  if (week?.checkedBy !== TEST_CHECKER) throw new Error('This is not a test quiz. Nothing was changed.');
+  if (week.status === 'scheduled') await manage('backToDraft', { weekId });
+  await manage('deleteDraft', { weekId });
+  console.log(`Quiz ${weekId} removed`);
+}
+
+const steps = { remove, open, answer, flexible, again, next, pick, refuse, report, off, admin: () => setAdmin(true), 'admin-off': () => setAdmin(false) };
 const step = steps[process.argv[2]];
 if (!step) {
   console.log(`Use: ${Object.keys(steps).join(', ')}`);
