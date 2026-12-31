@@ -468,11 +468,16 @@ record belongs to a Zebron account: the person applied on Zebron, or signs in
 with the (confirmed) email on the record. **Training assigned** is ticked when
 somebody assigns the person a course of your organization. Until then the step
 asks **Assign training?**: press **Yes**, then **Choose the courses**, press
-**Assign** next to a course and tick the person. Only members of your
+the three dots (⋮) beside a published course, then **Assign**, and tick the
+person. A draft has no **Assign**. Only members of your
 organization are in that list, so invite the person first (**Administration →
 Invite member**). An organization without Courses is told so there, and how to
 request it. You can also tick the training step by hand. A step whose
 wording you change is no longer ticked by Zebron.
+
+![The three dots beside a published course, with Assign in the menu](/images/guide/employees/assign-menu.en.png)
+
+![The onboarding steps: account connected and training assigned are ticked](/images/guide/employees/steps-ticked.en.png)
 
 **Documents** on a record: owners and administrators **Add document** (kind:
 Contract, ID document, Pay document, Certificate or diploma, Other; name, date,

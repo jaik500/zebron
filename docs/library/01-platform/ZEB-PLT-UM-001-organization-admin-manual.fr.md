@@ -520,13 +520,18 @@ la fiche appartient à un compte Zebron : la personne a postulé sur Zebron, ou
 elle se connecte avec l’e-mail (confirmé) de la fiche. **Formation attribuée**
 est cochée quand quelqu’un assigne à la personne un cours de votre
 organisation. D’ici là, l’étape demande **Assigner une formation ?** : appuyez
-sur **Oui**, puis sur **Choisir les cours**, appuyez sur **Assigner** à côté
-d’un cours et cochez la personne. Cette liste ne contient que les membres de
+sur **Oui**, puis sur **Choisir les cours**, appuyez sur les trois points (⋮) à
+côté d’un cours publié, puis sur **Assigner**, et cochez la personne. Un
+brouillon n’a pas **Assigner**. Cette liste ne contient que les membres de
 votre organisation : invitez donc d’abord la personne (**Administration →
 Inviter un membre**). Une organisation sans les cours en est informée à cet
 endroit, avec la façon de les demander. Vous pouvez aussi cocher l’étape de
 formation à la main.
 Une étape dont vous changez le texte n’est plus cochée par Zebron.
+
+![Les trois points à côté d’un cours publié, avec Assigner dans le menu](/images/guide/employees/assign-menu.fr.png)
+
+![Les étapes d’intégration : compte connecté et formation attribuée sont cochées](/images/guide/employees/steps-ticked.fr.png)
 
 **Documents** sur une fiche : les propriétaires et administrateurs utilisent
 **Ajouter un document** (type : Contrat, Pièce d’identité, Document de paie,

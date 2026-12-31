@@ -101,7 +101,7 @@ function normalize(value: string): string {
             <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-brand" aria-hidden="true">
               <mat-icon>library_add_check</mat-icon>
             </span>
-            <div class="min-w-0 flex-1">
+            <div class="min-w-40 flex-1">
               <h2 id="zebron-courses-title" class="text-sm font-semibold text-slate-900">{{ 'Zebron courses for your members' | t }}</h2>
               <p class="text-xs text-slate-500">
                 @if (enabledLoading()) {

@@ -572,7 +572,7 @@ export const FR_ORGANIZATION: Readonly<Record<string, string>> = {
   "Choose the courses": "Choisir les cours",
   "Your organization does not use Zebron courses yet. An owner or administrator can request them: Contract & Billing, then Applications.": "Votre organisation n’utilise pas encore les cours Zebron. Un propriétaire ou un administrateur peut les demander : Contrat et facturation, puis Applications.",
   "Training given another way? Tick this step yourself.": "Formation donnée autrement ? Cochez cette étape vous-même.",
-  "Press Assign next to a course and tick {name}. This step then ticks itself.": "Appuyez sur Assigner à côté d’un cours et cochez {name}. Cette étape se coche alors toute seule.",
+  "Press the three dots beside a published course, then Assign, and tick {name}. This step then ticks itself.": "Appuyez sur les trois points à côté d’un cours publié, puis sur Assigner, et cochez {name}. Cette étape se coche alors toute seule.",
   "{name} is not in the list? Invite them first: Administration, then Invite member.": "{name} n’est pas dans la liste ? Invitez d’abord cette personne : Administration, puis Inviter un membre.",
   "Workplace rules read": "Règlement intérieur lu",
   "Training assigned": "Formation attribuée",

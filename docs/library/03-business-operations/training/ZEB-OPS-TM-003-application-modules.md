@@ -255,7 +255,11 @@ sees nothing.
 1. **Create employee** on a Hired application; **Add employee** by hand.
 2. **Onboarding**: ticking a step; the template under **Onboarding checklist**;
    **Assign training? → Yes → Choose the courses**, then how **Training assigned**
-   ticks itself (staging only until released).
+   ticks itself (staging only until released). **Assign** is in the three-dot
+   menu of a published course; a draft does not have it.
+
+   ![The onboarding steps: account connected and training assigned are ticked](/images/guide/employees/steps-ticked.en.png)
+
 3. **Documents**: a contract, then a pay document. Compare the owner's and the
    manager's view.
 4. **My employment** as the employee.

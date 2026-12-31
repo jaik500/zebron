@@ -273,6 +273,11 @@ un employé ne voit rien.
    **Assigner une formation ? → Oui → Choisir les cours**, puis comment
    **Formation attribuée** se coche toute seule (staging seulement jusqu’à la mise
    en ligne).
+   **Assigner** se trouve dans le menu à trois points d’un cours publié ; un
+   brouillon ne l’a pas.
+
+   ![Les étapes d’intégration : compte connecté et formation attribuée sont cochées](/images/guide/employees/steps-ticked.fr.png)
+
 3. **Documents** : un contrat, puis un document de paie. Comparer la vue du
    propriétaire et celle du gestionnaire.
 4. **Mon emploi**, côté employé.
