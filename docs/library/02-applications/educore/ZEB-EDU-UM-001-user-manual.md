@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.10
+version: 0.11
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -261,9 +261,9 @@ says which version it replaces. Print it and hand it out again. The comments are
 
 ## 11. Home of the school
 
-> In the code, not on staging yet.
-
 **Home** is the first page. Each school decides what is on it, so two schools can have different pages, and each role sees its own blocks.
+
+![The home of a demo school: its name and motto, Money of today, and the note End of the term](/images/guide/educore/home-school.en.png)
 
 | Block | Who can see it at most |
 | --- | --- |
@@ -275,6 +275,8 @@ says which version it replaces. Print it and hand it out again. The comments are
 
 **Arrange the page** (owner, head)
 
+![Arrange this page: three ready-made pages, then the blocks with arrows for the order and a cross to take one off](/images/guide/educore/home-arrange.en.png)
+
 1. Press **Arrange this page**.
 2. To begin again, choose **Balanced**, **Fees first** or **Results first**.
 3. Under **Blocks you can add**, press **Add**. Take one away with the cross. The page holds 12 blocks at most.
@@ -284,6 +286,8 @@ says which version it replaces. Print it and hand it out again. The comments are
 7. Press **Save**. Everyone has the new page the next time they open EduCore.
 
 A block never shows anybody more than their role allows. You can show it to fewer roles, not to more.
+
+![Home as a teacher sees it: the note, My classes with Enter marks, and Shortcuts, without any money](/images/guide/educore/home-teacher.en.png)
 
 **Note of the school** is your own text, for example "Before closing the term: 1. all marks, 2. remarks, 3. tell the head". **Never write about a pupil in it.** **Shortcuts** are buttons to the pages you use most; each person sees only those they may open.
 
@@ -322,3 +326,4 @@ yourself.
 | 0.8 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 3: the page About our school, with mission, vision, team and rules (staging only) |
 | 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 3: the page About our school is on zebron.org for every organization (ZEB-PLT-RN-149) |
 | 0.10 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: the home of the school and how to arrange it (not on staging yet; no pictures yet) |
+| 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: on staging, with pictures; the picture of the pupils' list taken again (the menu starts with Home) |

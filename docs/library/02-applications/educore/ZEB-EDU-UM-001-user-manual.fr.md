@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.10
+version: 0.11
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -275,9 +275,9 @@ précédentes, sous **Bulletins**. Appuyez sur l’un d’eux pour l’imprimer 
 
 ## 11. Accueil de l’école
 
-> Dans le code, pas encore en staging.
-
 **Accueil** est la première page. Chaque école décide de ce qui s’y trouve : deux écoles peuvent avoir des pages différentes, et chaque rôle voit ses propres blocs.
+
+![L’accueil d’une école de démonstration : son nom et sa devise, Argent du jour, et la note Fin du trimestre](/images/guide/educore/home-school.fr.png)
 
 | Bloc | Qui peut le voir au maximum |
 | --- | --- |
@@ -289,6 +289,8 @@ précédentes, sous **Bulletins**. Appuyez sur l’un d’eux pour l’imprimer 
 
 **Organiser la page** (propriétaire, chef d’établissement)
 
+![Organiser cette page : trois pages toutes prêtes, puis les blocs avec des flèches pour l’ordre et une croix pour en retirer un](/images/guide/educore/home-arrange.fr.png)
+
 1. Appuyez sur **Organiser cette page**.
 2. Pour repartir de zéro, choisissez **Équilibrée**, **Les frais d’abord** ou **Les résultats d’abord**.
 3. Dans **Blocs que vous pouvez ajouter**, appuyez sur **Ajouter**. La croix retire un bloc. La page contient 12 blocs au maximum.
@@ -298,6 +300,8 @@ précédentes, sous **Bulletins**. Appuyez sur l’un d’eux pour l’imprimer 
 7. Appuyez sur **Enregistrer**. Chacun a la nouvelle page à la prochaine ouverture d’EduCore.
 
 Un bloc ne montre jamais à quelqu’un plus que son rôle ne permet. Vous pouvez le montrer à moins de rôles, pas à plus.
+
+![L’accueil vu par un enseignant : la note, Mes classes avec Saisir les notes, et Raccourcis, sans aucun argent](/images/guide/educore/home-teacher.fr.png)
 
 **Note de l’école** est votre propre texte, par exemple « Avant la clôture : 1. toutes les notes, 2. les appréciations, 3. prévenir le chef d’établissement ». **N’y écrivez jamais rien sur un élève.** Les **Raccourcis** sont des boutons vers les pages que vous utilisez le plus ; chacun ne voit que ceux qu’il peut ouvrir.
 
@@ -336,3 +340,4 @@ la suppression des données de l’école par vous-même.
 | 0.8 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 3 : la page À propos de notre école, avec la mission, la vision, l’équipe et les règles (staging seulement) |
 | 0.9 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 3 : la page À propos de notre école est sur zebron.org pour toutes les organisations (ZEB-PLT-RN-149) |
 | 0.10 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : l’accueil de l’école et comment l’organiser (pas encore en staging ; pas encore d’images) |
+| 0.11 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : en staging, avec des images ; image de la liste des élèves refaite (le menu commence par Accueil) |

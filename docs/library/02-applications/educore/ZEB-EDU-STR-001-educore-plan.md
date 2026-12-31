@@ -3,7 +3,7 @@ id: ZEB-EDU-STR-001
 title: "Zebron EduCore: school management application (plan)"
 application: Zebron EduCore
 type: Strategy or roadmap
-version: 0.7
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -37,7 +37,7 @@ The owner's full idea has 16 modules. The first version has three. This order is
 | --- | --- | --- |
 | **Preview** | A page to click through, with an invented school | Ready |
 | **1. Core** | Pupils, classes and school years; fees, instalments, payments and receipts; marks, averages, ranks and report cards | Now, on staging (section 7) |
-| **After version 1: school home** | A first page that each school arranges itself (ZEB-EDU-ARC-002, phase A) | Accepted 31 December 2026; built, not on staging yet |
+| **After version 1: school home** | A first page that each school arranges itself (ZEB-EDU-ARC-002, phase A) | Accepted 31 December 2026; on staging, not on zebron.org |
 | **Then: achievements and activities** | Awards, scholarships, clubs, responsibilities, competitions (section 10) | Report cards and phase 1 of the About page (ZEB-PLT-ARC-008) are finished |
 | **2. School life** | Attendance, timetables, admissions, promotion to the next class | Pilot schools have finished one full term with version 1 |
 | **3. Parents** | Access to report cards, balances and announcements (ZEB-EDU-ARC-002) | The lawyer has answered, and a pilot school works with EduCore. Sign-in with Google or email first |
@@ -193,3 +193,4 @@ A scholarship says something about a family's situation, so it follows the right
 | 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | Step 4 (report cards) built, on the owner's word ("Yes, start"): ZEB-EDU-ARC-001 section 13 |
 | 0.6 | 2026-12-27 | Zebron platform team (written with Claude) | Section 10: awards, scholarships, clubs and other achievements of a pupil, accepted by the owner |
 | 0.7 | 2026-12-31 | Zebron platform team (written with Claude) | Order accepted by the owner: school home, awards and scholarships, calendar and announcements, a pilot school, then parents (ZEB-EDU-ARC-002) |
+| 0.8 | 2026-12-31 | Zebron platform team (written with Claude) | The school home is on staging |
