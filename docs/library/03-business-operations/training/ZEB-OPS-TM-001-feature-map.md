@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.43
+version: 1.44
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -119,6 +119,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Your data: export and delete the inventory (POS had it already) | A zip of everything with the photos; deletion after 30 days, cancelled at any time before | Owner and administrators export; only an owner deletes | **Administration → Your data** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §14 |
 | Application access | Choose the lowest role that may see, open, change and delete in Zebron POS and Assets & Inventory; stricter than the role rules, never wider | Owner, administrators | **Administration → Application access** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Approved tills and **Can use the till** | One approved device per till; a tick for each Staff person who sells; late sales are marked for review | Managers approve; owner and administrators switch the check on | Till: **Tills**; **Administration → Staff & Access Management** | ✔ | 13 | POS manual §10 |
+| Report a problem from the till | Printer, scanner, payment, price: a ticket to the shop's managers without losing the sale; waits on the till without internet | Everyone at the till; managers answer, or choose Zebron Support | Till: **⋮ → Report a problem**; **Administration → Support Tickets** | **S** | 13 | POS manual §17 |
 | Refunds and Adjust stock at the till | Refund goods of a receipt; correct stock with a reason | Managers | Till: **Journal**, **Products** | ✔ | 13 | POS manual §11, §13 |
 | Sales performance: sales over time, compared with before and last year | By store, till and cashier, with a file for Excel. No profit and no best products yet | Managers | Till: **Performance** | ✔ | 13 | POS manual §13.1 |
 | Product pictures, **Find an item**, names in French and English | Pictures at the till for cashiers who do not know the goods; each till shows the name in its language | Staff see; managers add | Till: **Find an item**, **Products**; **Assets and inventory → Stock** | ✔ | 13, 17 | POS manual §6, §11 |
@@ -218,3 +219,4 @@ For organizations:
 | 1.41 | 2026-12-31 | Zebron owner | Approved 1.22 to 1.41 ("approve the updated manual and staff training") |
 | 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | My work and My team: released. Owner approval needed |
 | 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | My appointments and the reminder, on staging only. Owner approval needed |
+| 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | Report a problem from the till, on staging only. Owner approval needed |

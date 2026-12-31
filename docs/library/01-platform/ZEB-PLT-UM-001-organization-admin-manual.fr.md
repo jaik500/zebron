@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.41
+version: 1.42
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -578,6 +578,17 @@ propriétaire peut **Retirer la demande** tant qu’elle est ouverte.
 4. À la fin, l’organisation est suspendue, tout le monde reçoit un e-mail et
    les données sont gardées 90 jours pour export.
 
+**Signalements depuis une caisse** (organisations avec Zebron POS ; *en test, pas
+encore sur zebron.org*)
+
+Un caissier qui clique sur **⋮ → Signaler un problème** à la caisse envoie un
+ticket à vos gestionnaires : **Administration → Demandes d’assistance → Demandes
+des membres**. L’objet nomme la caisse, le magasin et le problème. **Pouvez-vous
+encore vendre ? Non** le rend prioritaire : appelez d’abord le magasin. Répondez,
+mettez **Résolue**, ou cliquez sur **Transmettre à l’assistance Zebron** quand le
+problème vient de Zebron. Un gestionnaire peut aussi le faire pour une demande
+qu’il a envoyée lui-même.
+
 ## 9. Bannières du tableau de bord (gestionnaires et au-dessus)
 
 1. **Administration → Bannières du tableau de bord → Nouvelle bannière**.
@@ -890,3 +901,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.39 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.33 à 1.39 (« approve the updated manual and staff training ») |
 | 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : Les rendez-vous de votre personnel, Mes rendez-vous et le rappel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : signalements d’un problème depuis une caisse (en test) ; un gestionnaire peut transmettre sa propre demande. Approbation du propriétaire nécessaire |

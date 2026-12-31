@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.62
+version: 1.63
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -913,6 +913,25 @@ caisses. S’arrêtent-elles ? Non. Le contrôle reste désactivé jusqu’à ce
 administrateur l’active. 5. Aucun gérant ne peut venir et la caisse n’est pas approuvée ?
 Un administrateur ou le propriétaire désactive le contrôle depuis n’importe quel
 appareil.
+
+**Signaler un problème depuis la caisse** (staging seulement)
+
+*Démonstration :* mettez trois produits dans une vente. **⋮ → Signaler un problème**,
+**Imprimante**, **Oui** ; lisez **Ce qui sera envoyé** à voix haute, puis **Envoyer**.
+La vente est toujours là : terminez-la. Comme propriétaire, ouvrez **Administration →
+Demandes d’assistance → Demandes des membres**, répondez au ticket et mettez **Résolue**.
+
+![Le formulaire à la caisse](/images/guide/pos/report-form.fr.png)
+
+*Exercice :* coupez la connexion, signalez **Lecteur**, trouvez le signalement dans
+**Ventes non envoyées**, remettez la connexion et attendez le numéro du ticket. Puis
+signalez la même chose : que dit la caisse ?
+
+*Contrôle :* 1. La caisse ne peut plus vendre. Un signalement suffit-il ? Non, le
+caissier appelle aussi. 2. Un caissier peut-il écrire à Zebron Support depuis la
+caisse ? Non, seulement un gestionnaire. 3. Le signalement montre-t-il ce que le client
+a acheté ? Non, jamais. 4. Pourquoi un ticket nomme-t-il deux personnes ? Un collègue a
+envoyé un signalement qui attendait.
 
 **En savoir plus :** manuel POS §4 à §14. Articles : « Zebron POS: the till for your
 shop », « Zebron POS: closing the day (cash count and Z report) », « Zebron POS:
@@ -1834,3 +1853,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : Mon travail est publié. Approbation du propriétaire nécessaire |
 | 1.61 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : créer un compte et se connecter, avec une image et le nouvel article. Approbation du propriétaire nécessaire |
 | 1.62 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : les rendez-vous de chacun et le rappel (staging seulement). Approbation du propriétaire nécessaire |
+| 1.63 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : signaler un problème depuis la caisse (staging seulement). Approbation du propriétaire nécessaire |
