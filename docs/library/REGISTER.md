@@ -215,6 +215,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-161 | 2026-12-31: report a problem from the till | `cf80f72b` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-161-2026-12-31.md` |
 | ZEB-PLT-RN-162 | 2026-12-31: reviews of sellers and services; a flexible Quiz of the Week | `00e83e28` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-162-2026-12-31.md` |
 | ZEB-PLT-RN-163 | 2026-12-31: onboarding steps tick themselves, Assign training? | `7f4fa29f` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-163-2026-12-31.md` |
+| ZEB-PLT-RN-164 | 2026-12-31: Appointments, staff chosen from a list | `f54409c9` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-164-2026-12-31.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).

@@ -738,7 +738,7 @@ account.
 1. **Online booking** settings: **Booking page**, **Hours**, **Staff**,
    **Services**. In **Staff**, click **Name** and choose a person: the sign-in
    email is filled in. Then type a name that is not in the list and show the
-   yellow note (staging only).
+   yellow note.
 
 ![The Name list in the tab Staff: choose a person of your organization](/images/guide/appointments/staff-list.en.png)
 
