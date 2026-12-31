@@ -17,7 +17,7 @@ language: en
 
 # Zebron EduCore: school home, parent portal and student portal (plan)
 
-**Status:** accepted by the owner on 31 December 2026, all ten decisions of section 14. Phase A (school home) is on staging and checked there, not on zebron.org: ZEB-EDU-ARC-001, section 14. The other phases are not built.
+**Status:** accepted by the owner on 31 December 2026, all ten decisions of section 14. Phase A (school home) is on staging and, for platform administrators only, on zebron.org: ZEB-EDU-ARC-001, section 14. The other phases are not built.
 
 ## 1. Purpose
 

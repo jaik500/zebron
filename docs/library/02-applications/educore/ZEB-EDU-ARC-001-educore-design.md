@@ -456,7 +456,7 @@ Found and corrected: on a phone the paper made the whole page slide sideways; no
 
 ## 14. School home (ZEB-EDU-ARC-002, phase A)
 
-On staging since 31 December 2026, **not released to zebron.org**. The second version of the page (snapshots, image, examples; 14.5) is on staging since the same day. The first page of a school, made of blocks
+On staging since 31 December 2026, and on zebron.org since the same day, for platform administrators only (ZEB-PLT-RN-165). The second version of the page (snapshots, image, examples; 14.5) is on staging since the same day. The first page of a school, made of blocks
 that the owner and the head choose, put in order, size, name and give to roles.
 
 ### 14.1 Data
@@ -528,7 +528,7 @@ The page opened in about 3.5 seconds in a visible browser. In a hidden browser p
 
 Not tried with this version: the head and the registrar (the same role table as before, covered by the server tests).
 
-Found and corrected in the code, not on staging yet: words broke in a narrow block **The school in numbers**, and a teacher saw a gap beside it on a wide screen. The tiles now fill the width and keep at least 8.5 rem each.
+Found and corrected, and seen on staging as teacher the same day: words broke in a narrow block **The school in numbers**, and a teacher saw a gap beside it on a wide screen. The tiles now fill the width and keep at least 8.5 rem each.
 
 ## Revision history
 

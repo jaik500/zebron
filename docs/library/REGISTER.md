@@ -217,6 +217,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-162 | 2026-12-31: reviews of sellers and services; a flexible Quiz of the Week | `00e83e28` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-162-2026-12-31.md` |
 | ZEB-PLT-RN-163 | 2026-12-31: onboarding steps tick themselves, Assign training? | `7f4fa29f` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-163-2026-12-31.md` |
 | ZEB-PLT-RN-164 | 2026-12-31: Appointments, staff chosen from a list | `f54409c9` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-164-2026-12-31.md` |
+| ZEB-PLT-RN-165 | 2026-12-31: EduCore, home of the school (platform administrators only) | `e540da70` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-165-2026-12-31.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
@@ -255,7 +256,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-EDU-STR-001 | Zebron EduCore: school management application (plan) | 0.8 | Draft (for the owner's review) | Internal | en | — | `02-applications/educore/ZEB-EDU-STR-001-educore-plan.md` (clickable preview: `preview/educore-preview.html`) |
 | ZEB-EDU-ARC-001 | Zebron EduCore (design, steps 1 to 4: schools, roles, pupils, fees, marks, report cards; school home) | 0.14 | Draft (staging; preview on zebron.org) | Internal | en | — | `02-applications/educore/ZEB-EDU-ARC-001-educore-design.md` |
-| ZEB-EDU-ARC-002 | Zebron EduCore: school home, parent portal and student portal (plan) | 1.2 | Approved (ten decisions accepted 2026-12-31; phase A on staging, not on zebron.org) | Internal | en | 2027-12-31 | `02-applications/educore/ZEB-EDU-ARC-002-school-home-and-portals.md` |
+| ZEB-EDU-ARC-002 | Zebron EduCore: school home, parent portal and student portal (plan) | 1.2 | Approved (ten decisions accepted 2026-12-31; phase A on staging and, for platform administrators only, on zebron.org) | Internal | en | 2027-12-31 | `02-applications/educore/ZEB-EDU-ARC-002-school-home-and-portals.md` |
 | ZEB-EDU-COM-001 | Zebron EduCore: questions for the lawyer (children's data) | 0.1 | Draft (for the owner to send; not sent) | Internal | fr, en | — | `02-applications/educore/ZEB-EDU-COM-001-questions-for-the-lawyer.md` |
 | ZEB-EDU-UM-001 | User manual | 0.13 | Draft (staging only; Public when released) | Internal | en, fr | — | `02-applications/educore/ZEB-EDU-UM-001-user-manual.md`, `.fr.md` |
 | ZEB-EDU-ERR-001 | Error catalogue (`ZEDU-…`) | 0.7 | Draft (staging; preview on zebron.org) | Internal | en | — | `02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md` |
