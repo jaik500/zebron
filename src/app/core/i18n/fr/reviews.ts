@@ -211,4 +211,5 @@ export const FR_REVIEWS: Readonly<Record<string, string>> = {
   'Service: {0}': 'Service : {0}',
   'Services · View service': 'Services · Voir le service',
   'This seller has nothing for sale right now. Members can open the page.': 'Ce vendeur n’a rien à vendre en ce moment. Les membres peuvent ouvrir la page.',
+  ': {about}': ' : {about}',
 };

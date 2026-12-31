@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-003
 title: "Zebron Games: question bank, riddles, Risk It or Keep It, and live games (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -372,10 +372,10 @@ Each phase is tested on staging in English and French on a phone, documented wit
 | 8 | The name: Risk It or Keep It; in French "Tu gardes ou tu risques ?" | Yes. Check first that nobody uses it for a game |
 | 9 | May people play a live game without an account? | Yes, with a nickname only. Otherwise birthdays and classes will not work |
 | 10 | Is it free for organizations? | Yes, until at least five use it regularly. Then decide the package |
-| 11 | The flexible quiz (section 4.1, with corrections and past quizzes) now, before the rest? | Yes. It is small, and no quiz is planned yet, so nothing is disturbed |
+| 11 | The flexible quiz (section 4.1, with corrections and past quizzes) now, before the rest? | **Accepted 31 December 2026** ("Build them"). Built, for staging first. It is small, and no quiz is planned yet, so nothing is disturbed |
 | 12 | When do we build several quizzes and sponsors (section 4.2)? | When a second quiz or a first sponsor is certain |
 | 13 | Do we agree on the sponsor rules: paid before, questions by Zebron, totals only, always marked? | Yes |
-| 14 | May a question from a past quiz be used again when prizes are on? | No: its answer is public. Without prizes, yes |
+| 14 | May a question from a past quiz be used again when prizes are on? | No: its answer is public. Without prizes, yes. Built this way with decision 11; the owner can still change it |
 
 ## 13. Related documents
 
@@ -391,3 +391,4 @@ Each phase is tested on staging in English and French on a phone, documented wit
 | 0.1 | 2026-12-31 | Zebron platform team (written with Claude) | First draft, from the owner's ideas of 31 December 2026 |
 | 0.2 | 2026-12-31 | Zebron platform team (written with Claude) | The owner's remarks: the number of questions and answers is a setting (section 4.1); several quizzes and sponsors (section 4.2). Decisions 11 to 13 added |
 | 0.3 | 2026-12-31 | Zebron platform team (written with Claude) | The owner's remarks: a quiz nobody has played can be corrected, also when it is open, and past quizzes can be used again (section 4.1). Decision 14 added |
+| 0.4 | 2026-12-31 | Zebron platform team (written with Claude) | Decision 11 accepted by the owner and section 4.1 built. The other decisions are still open |

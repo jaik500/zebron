@@ -64,7 +64,7 @@ const isCourse = (review: ListedReview) => (review.type ?? 'course') === 'course
           }
           <p class="mt-2 text-xs text-slate-600">
             <span class="font-semibold">{{ review.authorName }}</span> ·
-            {{ evidence(review.type, review.evidence) | t }}@if (review.about) { : {{ review.about }} }
+            {{ evidence(review.type, review.evidence) | t }}@if (review.about) {<span>{{ ': {about}' | t: { about: review.about } }}</span>}
             @if (review.edited) { · {{ 'edited' | t }} }
           </p>
 
