@@ -998,6 +998,6 @@ ticket at `/support`.
 | 1.105 | 2026-12-31 | Zebron platform team (written with Claude) | §3: creating an account, signing in and a forgotten password, with a picture; corrected: there is no sign-in with Google. Owner approval needed |
 | 1.106 | 2026-12-31 | Zebron platform team (written with Claude) | §6: Your appointments and the small reminder; §12 (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.107 | 2026-12-31 | Zebron platform team (written with Claude) | §3: **Forgot your password?** on the sign-in page, with a picture. Owner approval needed |
-| 1.108 | 2026-12-31 | Zebron platform team (written with Claude) | §7: reviews of Market sellers and services, Who bought it? On staging. Owner approval needed |
+| 1.108 | 2026-12-31 | Zebron platform team (written with Claude) | §7: reviews of Market sellers and services, Who bought it? On staging. Approved by the Zebron owner on 31 December 2026 |
 | 1.109 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron also ticks onboarding steps (staging only until released). Owner approval needed |
-| 1.110 | 2026-12-31 | Zebron platform team (written with Claude) | §9: the Quiz of the Week has 3 to 20 questions, says how many right answers earn the badge, and can be corrected before anybody has played (staging). Owner approval needed |
+| 1.110 | 2026-12-31 | Zebron platform team (written with Claude) | §9: the Quiz of the Week has 3 to 20 questions, says how many right answers earn the badge, and can be corrected before anybody has played (staging). Approved by the Zebron owner on 31 December 2026 |

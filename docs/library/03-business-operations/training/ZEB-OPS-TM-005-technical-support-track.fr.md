@@ -981,11 +981,11 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.30 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les rendez-vous du personnel et le rappel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.31 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 et exercice 1 : la personne utilise d’abord **Mot de passe oublié ?** ; les messages de connexion sont en français. Approbation du propriétaire nécessaire |
 | 1.32 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : deux questions sur l’accueil de l’école (pas encore en staging). Approbation du propriétaire nécessaire |
-| 1.33 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Avis sur les vendeurs et les services : le message qui demande d’écrire d’abord. Approbation du propriétaire nécessaire |
+| 1.33 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Avis sur les vendeurs et les services : le message qui demande d’écrire d’abord. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.34 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Tickets envoyés depuis une caisse (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.35 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Quiz de la semaine : ZPLT-QUZ-053 et le badge (staging). Approbation du propriétaire nécessaire |
+| 1.35 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Quiz de la semaine : ZPLT-QUZ-053 et le badge (staging). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.36 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école est en staging. Approbation du propriétaire nécessaire |
 | 1.37 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Personnel sans rendez-vous : le choisir dans la liste Nom (staging seulement). Approbation du propriétaire nécessaire |
 | 1.38 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : blocs qui disent Bientôt. Approbation du propriétaire nécessaire |
 | 1.39 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approbation du propriétaire nécessaire |
+| 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
