@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-001
 title: "Zebron EduCore (design)"
 application: Zebron EduCore
 type: Architecture
-version: 0.11
+version: 0.12
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -456,7 +456,7 @@ Found and corrected: on a phone the paper made the whole page slide sideways; no
 
 ## 14. School home (ZEB-EDU-ARC-002, phase A)
 
-In the code since 31 December 2026, **not on staging yet**. The first page of a school, made of blocks
+On staging since 31 December 2026, **not released to zebron.org**. The first page of a school, made of blocks
 that the owner and the head choose, put in order, size, name and give to roles.
 
 ### 14.1 Data
@@ -489,7 +489,19 @@ Each block reads only when it comes into view, and fails alone, with **Try again
 - Notes are on the school's document: anyone with a role in the school could read them, also when the block is not shown to them. The page says so.
 - The fees can be one hour old; the page shows the time.
 - Classes are counted for the office only: a teacher's list holds their own.
-- Not looked at on staging yet: phone, computer, French and English, each role. No pictures yet.
+- A school opened before the home existed shows its number of teachers and its motto only after the first **Save** of the page.
+- Not tried on staging: the registrar's sign-in, a payment made on the same day, and closing a term with the home open.
+
+**On staging, 31 December 2026** (Collège Démo Kolaba, invented pupils):
+
+| Who | What was checked |
+| --- | --- |
+| Owner | English and French, 375 px and 1,280 px, no sideways scroll. Results equal the page Averages and ranks (12.63; 13.98; 11.31; 20 of 20). Fees equal Who owes, class by class (left 4,165,000; late 2,820,000). Ready-made page, note in two languages, order, a role taken off, See the page as, Save |
+| Head | Sees all blocks of the layout; changed the order and saved |
+| Bursar | Sees the fees; not Pupils by level (taken off for this role), not Progress of the term; no button; the address `arrange` answers ZEDU-ACC-002 |
+| Teacher | Note, My classes (their own), shortcuts and numbers; no money; `arrange` and `fees` answer ZEDU-ACC-002 |
+
+The page opened in about 3.5 seconds in a visible browser. In a hidden browser pane it took about 20 seconds, and a second Zebron tab once held the browser's Firestore storage, so that every page stayed on loading: test with one visible tab.
 
 ### 14.4 Release order
 
@@ -510,3 +522,4 @@ The rules of `summaries` (zebron-pos) and the functions go before the web app; o
 | 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | Preview on zebron.org for platform administrators only (section 7) |
 | 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | Section 13: remarks, comments, publishing and printing report cards (step 4); checked on staging |
 | 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14: the school home, arranged by each school; pupils move to the address `pupils` (in the code, not on staging) |
+| 0.12 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14: the school home is on staging; what was checked as owner, head, bursar and teacher |

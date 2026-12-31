@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.68
+version: 1.69
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1712,7 +1712,9 @@ closed, the head opens it again first.
 class gets version 2, because ranks and the class average can change. (a) The version at the foot
 of the card; the newest counts. (b) The owner and the head. (c) No, the school hands out the paper.
 
-**Fifth part: the home of the school** (20 minutes; only once it is on staging)
+**Fifth part: the home of the school** (20 minutes)
+
+![Arrange this page: three ready-made pages, then the blocks with arrows for the order and a cross to take one off](/images/guide/educore/home-arrange.en.png)
 
 **Demonstrate**
 
@@ -1828,3 +1830,4 @@ switch to the class lists (whole process)".
 | 1.66 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Owner approval needed |
 | 1.67 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
 | 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Owner approval needed |
+| 1.69 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school is on staging, with a picture. Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.34
+version: 1.35
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -410,7 +410,7 @@ transmettez le contact au propriétaire de Zebron.
 | Je suis enseignant et Notes dit que mon rôle ne le permet pas (ZEDU-ACC-002) | Le chef d’établissement ouvre l’enseignant dans **Paramètres → Personnes** et appuie sur **Enregistrer** |
 | Je ne peux pas changer une note (ZEDU-MRK-002) | Le trimestre est clôturé. Le chef d’établissement le rouvre, avec une raison. L’assistance ne change jamais une note |
 | Une note est fausse sur un bulletin imprimé | Le chef d’établissement rouvre le trimestre avec une raison, la note est corrigée, le trimestre clôturé et la classe publiée de nouveau : version 2. L’assistance ne change jamais un bulletin |
-| Un bloc manque sur Accueil (pas encore en staging) | L’école a organisé sa page : le propriétaire ou le chef d’établissement ouvre **Organiser cette page** et regarde **Qui le voit**. Un bloc sans rien à montrer est caché au personnel |
+| Un bloc manque sur Accueil (staging seulement) | L’école a organisé sa page : le propriétaire ou le chef d’établissement ouvre **Organiser cette page** et regarde **Qui le voit**. Un bloc sans rien à montrer est caché au personnel |
 | Frais de l’année scolaire n’est pas à jour | Le calcul se fait au plus une fois par heure ; l’heure est sous les chiffres. **Qui doit** est toujours à jour |
 | Où l’école écrit-elle sa mission et sa vision ? | **À propos de notre école**, sur le tableau de bord et dans les onglets d’EduCore. Le propriétaire, les administrateurs et les rédacteurs désignés l’écrivent |
 | Le personnel ne voit pas ce qui est écrit dans À propos de notre école | C’est un brouillon : le rédacteur appuie sur **Publier**. Ou la section est masquée ou réservée aux rédacteurs, ou toute la page est désactivée (**Montrer cette page au personnel**) |
@@ -980,3 +980,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.32 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : deux questions sur l’accueil de l’école (pas encore en staging). Approbation du propriétaire nécessaire |
 | 1.33 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Avis sur les vendeurs et les services : le message qui demande d’écrire d’abord. Approbation du propriétaire nécessaire |
 | 1.34 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Tickets envoyés depuis une caisse (staging seulement). Approbation du propriétaire nécessaire |
+| 1.35 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école est en staging. Approbation du propriétaire nécessaire |
