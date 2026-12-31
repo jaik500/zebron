@@ -36,6 +36,7 @@ import {
   zonedMoment,
 } from "./slots";
 import { publicWebsite } from "./business-website";
+import { staffPeople } from "./staff-people";
 import { bookingTag, bookingsPage, endStaffReminder, staffAccount, staffIdsOf } from "./staff-reminders";
 
 /**
@@ -289,6 +290,8 @@ async function readSetup(db: Firestore, organizationId: string) {
 
 export const getAppointmentSetup = onCall({ region: REGION }, async (request) => {
   const { db, organizationId } = await requireManager(request);
+  // The Name field of the Staff tab was opened: only the people to choose from.
+  if ((request.data as Record<string, unknown>).people === true) return { people: await staffPeople(organizationId) };
   const setup = await readSetup(db, organizationId);
   if (setup.settings) return setup;
   // First time: start from the organization's country profile.
