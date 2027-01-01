@@ -1,0 +1,200 @@
+---
+id: ZEB-PLT-ARC-011
+title: "Demo space: example data in every application, switched on and off (plan)"
+application: Platform
+type: Architecture
+version: 0.1
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2027-01-01
+last_reviewed:
+next_review:
+classification: Internal
+language: en
+---
+
+# Demo space: example data in every application, switched on and off (plan)
+
+**Status:** plan for the owner's decision. Nothing is built. The decisions are in section 10.
+
+## 1. The goal
+
+The owner asked on 1 January 2027 for example data that shows customers how things work, that can be switched on and off, and that can be used in all applications.
+
+A new shop opens Zebron and finds every page empty. With the demo it opens a small invented shop that already sells, orders and counts its stock. The owner tries everything there, then sets up the real shop.
+
+**It succeeds when:**
+
+- an owner opens a filled demo within one minute of switching it on, without help;
+- nothing done in the demo ever changes a number, a document or a person in the real organization;
+- nobody outside receives a message from a demo, and nobody finds one on the public site;
+- a new application joins by adding its example set, without changing the shared part.
+
+## 2. The choice: a separate demo organization
+
+| Way | For | Against |
+| --- | --- | --- |
+| A. Examples among the real records, with a mark | Seen at once, no second place | Every list, total, report, export, rule and later feature must leave them out. One miss gives a wrong cash total or a wrong report card |
+| B. One shared demo for everybody, view only | Cheapest; nothing to clean | Nobody can try anything |
+| **C. A demo organization for each customer** | Real practice; real data stays clean | A little storage for each customer; people must see clearly where they are |
+
+**Recommended: C.** The applications already keep the data of each organization apart, and the access rules check the organization at every read. A demo that is its own organization gets that separation without touching the totals and reports of any application. Our trial site works this way too, with an invented supermarket and an invented school.
+
+## 3. What people see
+
+| Where | What |
+| --- | --- |
+| **Administration → Demo** | The switch, which applications have examples, when it was filled, **Start again**, **Switch off** |
+| Organization list and switcher | "My shop (Demo)" below the real one, with another color and the word **Demo** |
+| Every page of the demo | A band that stays visible: **"Demo: nothing here is real."** with **Go to my organization** |
+| An empty page of the real organization | One line: **See an example**, which opens the same page in the demo. Only when a demo is on |
+| Printed papers, PDFs and exports | The word **DEMO** across the page. A demo receipt must never pass for a real one |
+
+**Start again** removes what people tried and puts the examples back. It asks first.
+
+**Switch off** hides the demo at once. It is kept for a waiting time, in case somebody wants it back, and then deleted.
+
+## 4. How it is built
+
+### 4.1 The demo organization
+
+- It is an ordinary document `organizations/{id}` with two fields that only a function may write: `demo: true` and `demoOf: <the real organization>`. Its id is made from the real one, so an organization can never have two.
+- It copies the country, currency, time zone and language. It does not copy people, prices, logo, tax numbers or any record.
+- It gets the applications that have an example set (section 5) and that the owner of the platform has released for demos.
+- The people allowed in (decision 2) get an ordinary membership of the demo, with the role they have in the real organization. When somebody leaves the real organization, they lose the demo in the same step.
+
+### 4.2 One function, one contract for the applications
+
+A function `demoSpaceAction` does `status`, `on`, `off` and `restart`. Filling and deleting run in the background, in small parts that can be repeated safely; the page shows how far it is.
+
+Each application gives one **example set**:
+
+| Part | Meaning |
+| --- | --- |
+| Name, version, application | Which set filled this demo. A new version applies at the next **Start again** |
+| `fill(target, language, today)` | Writes the records. Dates count from today, so "yesterday's sales" are always yesterday's |
+| `clear(target)` | Removes everything of this application in the demo |
+| Counts | How many records it writes, with an upper limit checked by a test |
+
+`fill` and `clear` refuse to run when the target does not carry `demo: true`. This check sits in the shared part, so that no application can forget it.
+
+### 4.3 The switch for the platform
+
+**Admin → Control Center** gets one switch for all demos and one for each application, both off at the start. An application that is not offered to customers yet stays off there.
+
+## 5. The examples
+
+Every name, address and number is invented. Phone numbers and email addresses cannot belong to anybody. Texts exist in English and French.
+
+| Application | Example | Can start from | Notes |
+| --- | --- | --- | --- |
+| Assets & Inventory | One store, a stock room, about 40 products, suppliers, two purchase orders, a count, a few machines with a service due | The list of Supermarché Démo Akwa (ZEB-OPS-ENV-001) | First: its data is already deleted and exported as one piece |
+| Zebron POS | The same store: 30 days of sales, a refund, a closed day, a cashier | The same products | Section 7 |
+| Employees, My work | Six invented employees without an account, tasks late and today | New | No pay figures that look like advice |
+| EduCore | One school, two classes, 20 pupils, fees, marks, one closed term | `tests/fixtures/educore-demo-pupils.csv` | Only when EduCore opens to schools |
+| Test Center, Courses, Training groups | One short course, one quiz with results, one group | New | Results belong to invented learners |
+| Knowledge, mailbox, support | Three articles, four received messages, two requests | New | Answers stay in the demo and are never sent |
+| Appointments | One service with opening hours, a few bookings this week | New | Its public booking page stays closed; no reminder leaves |
+| Tax & Pay | **Not planned** | | Invented figures could be taken as advice |
+| RondConnect, jobs, blog, resources, services, market | **No demo** | | Public places with real people. An invented job or seller would mislead |
+
+The store is shared by the till and the stock, so their sets are written together: a sale in the example also moves the stock.
+
+## 6. What a demo must never do
+
+Each line is a place in today's code that treats every active organization alike. Each gets a check for `demo` and a test.
+
+| Never | Where it would happen today | What we do |
+| --- | --- | --- |
+| Show publicly | `company-pages.ts` makes a public page for every active organization | No company page, no search entry, no address in the site map |
+| Send email | Eight files of the functions send email through `resendFetch` (`environment.ts`), which does not know the organization | Sending needs the organization; for a demo nothing leaves, and the page says **"Demo: not sent"** |
+| Notify people | Notifications of tasks, orders, appointments | Only inside the demo; never on a phone's lock screen |
+| Be charged or paused | `subscriptions.ts` | No subscription, no invoice, no reminder |
+| Count in figures | `usage-meter.ts`, `dashboard-stats.ts`, Management dashboard | Left out of customer and use figures; the cost of demos is shown on a line of its own |
+| Take money | No payment provider is connected today | Written here so that Mobile Money (ZEB-PLT-STR-004) leaves demos out from its first day |
+| Invite outsiders | Invitations by email, parents of EduCore | Invitations are refused, with a message that says why |
+| Sign people out | When a role is taken away, `user-claims.ts` ends the person's sign-ins. Switching off a demo would do that to its owner | Removing a demo role only refreshes the sign-in |
+| Fill the sign-in token | Roles of all organizations share 800 bytes there; beyond it, every page costs more reads | One demo for each organization; a test with a person in many organizations |
+
+The daily jobs (stock, tasks, subscriptions, reminders) run for demos only where the example needs them.
+
+## 7. The till
+
+Zebron POS needs more care than the others, because it also works without a connection.
+
+- **Sales waiting on the device.** The till keeps them in a store on the device until they are sent. Today that is one store for the device (`zebron-pos-journal`), whatever the organization. Demo sales need a store of their own, so that lists, exports and re-sending never mix them, and the till must show which one is open.
+- **The device.** Trying the demo must not register the tablet as a till of the real shop, and must not use up a till name.
+- **Receipts.** Another number series, **DEMO** across the paper, and no tax numbers.
+- **Clearly another screen.** A cashier who sells to a real customer in the demo loses that sale. The band, another color, and a question when the demo is opened on a device that is a till of the real shop.
+- **Work in two places.** The till's screens and access rules are in the zebron-pos repository; each release there is asked for separately.
+
+## 8. Cost, size and keeping
+
+- A demo is made only when somebody switches it on. Nobody pays for an unused one.
+- An example set stays under 1,500 records for each application. The true cost of filling, keeping and deleting one is measured on staging in phase 1, before anything goes to customers.
+- Uploads in a demo are limited: small files, and few of them.
+- A demo nobody opens for 60 days is switched off, after a notice to its owner. Thirty days after switching off it is deleted, with its files.
+- Somebody will type real names into a demo. The page says not to, the demo is never used for anything else, and deleting really deletes. The record of processing (ZEB-PLT-SEC-002) and the privacy policy get a line in the same change.
+
+**What exists for deleting, and what is missing:** `organization-data-deletion.ts` already deletes the till's and the stock's data of an organization, after 30 days. It leaves EduCore's schools and the rest of an organization (members, tasks, courses, files) alone on purpose. The demo needs its own complete deletion, allowed only on an organization with `demo: true`.
+
+## 9. The order of work
+
+| Phase | What | Done when |
+| --- | --- | --- |
+| **1** | The shared part (sections 3, 4, 6, 8) with **Assets & Inventory** | On staging, an owner switches it on, tries an order and a count, starts again and switches off; the real organization is unchanged, record for record; every line of section 6 has a test |
+| **2** | **Zebron POS** | On a real tablet, with and without a connection, demo sales never reach the real shop, and the other way round. Before the till is offered to customers |
+| **3** | Employees, My work, appointments, knowledge, mailbox, support | The same test |
+| **4** | Test Center, Courses, Training groups | The same test |
+| **5** | **EduCore** | With the first school, after the lawyer's answer |
+
+Each phase is useful alone, and brings its articles, manuals and training guides. The demo also becomes the place where the training exercises of customers are done, so the guides can say exactly what to press.
+
+## 10. Decisions for the owner
+
+| # | Question | Recommendation |
+| --- | --- | --- |
+| 1 | A separate demo organization, or examples among the real records? | Separate (section 2) |
+| 2 | Who switches it on, and who may enter? | Owners and administrators switch it. They and the managers may enter. Staff only when the owner allows it, for example to train a cashier |
+| 3 | On or off at the start? | Off, with an offer at the end of the first set-up: **"Would you like to see an example first?"** |
+| 4 | How long is it kept? | Switched off after 60 days without use; deleted 30 days later |
+| 5 | May the demo show applications the customer does not have? | Yes, marked **Not in your plan**, once those applications are offered. It lets people try before they ask. Not in phase 1 |
+| 6 | Is it free? | Yes, for every organization |
+| 7 | Which application first? | Assets & Inventory, then the till |
+| 8 | When? | Phases 1 and 2 before the till is offered to customers |
+
+## 11. Risks
+
+| Risk | What we do |
+| --- | --- |
+| Somebody does real work in the demo | Band and color on every page, **DEMO** on every paper, no logo of the customer. Nothing is moved from a demo to the real organization |
+| A new feature forgets the demo | The checks sit in shared places (sending, figures, public pages). A test makes a demo organization and fails when something leaves it |
+| The filling or deleting code touches a real organization | It refuses without `demo: true`, which only the function can write; tests try it on a real one |
+| Examples grow old when a page changes | The set has a version and is filled in the automatic tests: a changed field breaks the test, not the customer's demo |
+| An example is taken as advice (prices, taxes, pay, marks) | Round invented figures, and the band |
+| The access rules grow | No rule is planned for the demo: `organizations/{id}` and memberships stay as they are. If one is needed, a check goes into a function |
+
+## 12. Tests
+
+- Two people switch the demo on at the same moment: one demo.
+- Filling stops half way and runs again: no doubles.
+- A cleared demo leaves no record and no file behind, in both databases.
+- The real organization before and after on, use, start again and off: no difference.
+- Email, notification, public page, site map, invoice and figures: nothing from a demo.
+- Somebody leaves the real organization: no access to the demo. Switching off signs nobody out.
+- An ordinary member, another organization and a visitor try the demo's address: refused.
+- Both languages, dark mode, 320 and 375 px wide.
+
+## 13. What was checked for this plan, and what was not
+
+Read in the code on 1 January 2027: how an organization reaches the applications' database (`pos-tenants.ts`), deletion, public company pages, email sending, roles on the sign-in token, the list of applications, and the till's store of sales on the device (`journal.ts` in the zebron-pos repository).
+
+**Not checked yet:** every page that lists organizations; the cost of one demo; whether each application can be filled without its own functions; the rest of what the till keeps on the device (Firestore's own copy, the till's registration). Phase 1 starts with the first three, phase 2 with the last.
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2027-01-01 | Zebron platform team (written with Claude) | First draft, from the owner's request of 1 January 2027 |
