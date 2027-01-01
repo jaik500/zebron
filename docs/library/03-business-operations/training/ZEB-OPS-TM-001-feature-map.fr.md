@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.60
+version: 1.61
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -159,7 +159,7 @@ les organisations :
 | Partenariats | Modèles d’accords et suivi | Administrateurs de la plateforme | /admin/business | ✔ | 15 | UM-002 §18 |
 | Activité d’apprentissage | Données des apprenants en direct | Administrateurs de la plateforme | /admin/learning-activity | ✔ | 15 | UM-002 §16 |
 | Usage, coûts, sauvegardes | E-mails, IA, stockage ; sauvegarde hebdomadaire | Administrateurs de la plateforme | /admin/usage, /admin/backups | ✔ | 15 | UM-002 §14, §15 |
-| Pick a Number (quiz de la semaine) | Préparer les quiz, voir qui est qualifié, traiter les signalements ; nombre de questions et de choix, corrections, anciens quiz ; import depuis un tableur (**S**) ; autres quiz et sponsors (**S**) | Administrateurs de la plateforme | /admin/quiz | ✔ | 15 | UM-002 §11 |
+| Pick a Number (quiz de la semaine) | Préparer les quiz, voir qui est qualifié, traiter les signalements ; nombre de questions et de choix, corrections, anciens quiz ; import depuis un tableur ; autres quiz et sponsors (**S**) | Administrateurs de la plateforme | /admin/quiz | ✔ | 15 | UM-002 §11 |
 | Management dashboard (tableau de bord de direction) | Visites, résultats, vitesse ; dates au choix, Comparer des périodes, Voir les enregistrements | Administrateurs de la plateforme | /admin/insights | ✔ | 16 | UM-002 §15 |
 
 ## Pas construit ✖ : ne jamais le promettre
@@ -242,3 +242,4 @@ les organisations :
 | 1.58 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Quiz de la semaine : import des questions (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.59 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |
 | 1.60 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Plusieurs quiz et quiz avec un sponsor, en staging seulement. Approbation du propriétaire nécessaire |
+| 1.61 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Quiz de la semaine : **Import questions** est sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-179). Approbation du propriétaire nécessaire |

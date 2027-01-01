@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.49
+version: 1.50
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -561,7 +561,7 @@ closes, marks and finishes each quiz by itself, within about 10 minutes.
    - **Right answers needed for the badge**: from half of the questions to all.
    - **Take from past quizzes**: search the questions of finished quizzes and
      press **Take**. A question used before is marked with its date.
-   - **Import questions**, at the top right of a draft (staging only): press
+   - **Import questions**, at the top right of a draft: press
      **Model file**, write one question on each line, save it as CSV UTF-8 and
      press **Choose a file**. **Right answer** is the number of the choice. Read
      what is found and the lines to complete, choose **Add** or **Replace**, and
@@ -933,3 +933,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.47 | 2027-01-01 | Zebron platform team (written with Claude) | §11: **Import questions** for the weekly quiz, from a CSV file (staging only). Owner approval needed |
 | 1.48 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Subscriptions are on zebron.org since 1 January 2027; none for a real customer yet. Owner approval needed |
 | 1.49 | 2027-01-01 | Zebron platform team (written with Claude) | §11: several quizzes at the same time, and quizzes with a sponsor (staging only). Owner approval needed |
+| 1.50 | 2027-01-01 | Zebron platform team (written with Claude) | §11: **Import questions** is on zebron.org since 1 January 2027 (ZEB-PLT-RN-179). Owner approval needed |
