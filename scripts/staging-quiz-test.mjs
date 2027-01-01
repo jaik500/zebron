@@ -5,7 +5,9 @@
 //   node scripts/staging-quiz-test.mjs answer     six demo people answer; five have five right answers
 //   node scripts/staging-quiz-test.mjs flexible   badges only: four mixed questions, a correction, two people answer; then next, next
 //   node scripts/staging-quiz-test.mjs again <id> after flexible: scores, past questions, use the quiz again
-//   node scripts/staging-quiz-test.mjs next       move on: open -> checking -> picking -> finished, without waiting for days
+//   node scripts/staging-quiz-test.mjs several    a Quiz of the Week and a quiz with an invented sponsor at the same time, and one coming
+//   node scripts/staging-quiz-test.mjs totals <id> after several and next <id>: what the sponsor receives, badges and streaks
+//   node scripts/staging-quiz-test.mjs next [id]  move on: open -> checking -> picking -> finished, without waiting for days
 //   node scripts/staging-quiz-test.mjs pick       three of them give their details and pick a number
 //   node scripts/staging-quiz-test.mjs refuse     Grace refuses the requests to redeem; no money is paid
 //   node scripts/staging-quiz-test.mjs report     show the quiz and the points
@@ -22,6 +24,7 @@
 // account by hand.
 import fs from 'node:fs';
 import { execSync } from 'node:child_process';
+import zlib from 'node:zlib';
 
 const PROJECT_ID = 'zebron-staging';
 const ACCOUNTS_FILE = process.env.STAGING_ACCOUNTS ?? 'scripts/.staging-demo-accounts.local.json';
@@ -198,10 +201,92 @@ async function again() {
   await manage('deleteDraft', { weekId });
 }
 
+/** An invented logo: a teal square with a white cross, as a data address. */
+function logo() {
+  const size = 48;
+  const rows = Buffer.alloc((size * 3 + 1) * size);
+  for (let y = 0; y < size; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      const white = (Math.abs(x - 23.5) < 5 && Math.abs(y - 23.5) < 15) || (Math.abs(y - 23.5) < 5 && Math.abs(x - 23.5) < 15);
+      rows.set(white ? [255, 255, 255] : [0, 121, 107], y * (size * 3 + 1) + 1 + x * 3);
+    }
+  }
+  const chunk = (type, data) => {
+    const body = Buffer.concat([Buffer.from(type), data]);
+    const length = Buffer.alloc(4);
+    length.writeUInt32BE(data.length);
+    const crc = Buffer.alloc(4);
+    crc.writeUInt32BE(zlib.crc32(body));
+    return Buffer.concat([length, body, crc]);
+  };
+  const head = Buffer.from([0, 0, 0, size, 0, 0, 0, size, 8, 2, 0, 0, 0]);
+  const png = Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', zlib.deflateSync(rows)), chunk('IEND', Buffer.alloc(0))]);
+  return `data:image/png;base64,${png.toString('base64')}`;
+}
+const TEETH = [
+  { text: say('How many times a day should you brush your teeth?', 'Combien de fois par jour faut-il se brosser les dents ?'), choices: [say('Once a week', 'Une fois par semaine'), say('Twice a day', 'Deux fois par jour'), say('Once a month', 'Une fois par mois')], answer: 1, explanation: say('Brush in the morning and before you sleep.', 'Brossez-les le matin et avant de dormir.') },
+  { text: say('Sweet drinks can damage teeth.', 'Les boissons sucrées peuvent abîmer les dents.'), choices: [say('True', 'Vrai'), say('False', 'Faux')], answer: 0, explanation: say('Sugar feeds the bacteria that attack teeth.', 'Le sucre nourrit les bactéries qui attaquent les dents.') },
+  { text: say('How many teeth does an adult usually have?', 'Combien de dents un adulte a-t-il en général ?'), choices: ['20', '28', '32', '40'].map((n) => say(n, n)), answer: 2, explanation: say('32, with the wisdom teeth.', '32, avec les dents de sagesse.') },
+];
+const SPONSOR = { name: 'Clinique Démo Sourire', url: 'https://www.example.com', agreement: 'TEST-AGREEMENT-1', allowed: true };
+
+/** Two quizzes open at the same time, and one coming. Badges only. */
+async function several() {
+  const { settings } = await manage('overview');
+  await manage('saveSettings', { settings: { ...settings, prizesOn: false } });
+  const make = async (kind, questions, opensAt, about) => {
+    const { weekId } = await manage('createQuiz', { kind });
+    if (about) await manage('saveAbout', { weekId, kind, openHours: 72, ...about });
+    const { problems } = await manage('saveDraft', { weekId, questions, checkedBy: TEST_CHECKER });
+    return { weekId, problems, schedule: () => manage('schedule', { weekId, opensAt }) };
+  };
+  const weekly = await make('weekly', QUESTIONS.slice(0, 4), Date.now());
+  await weekly.schedule();
+  const title = say('Healthy teeth', 'Des dents saines');
+  const sponsor = { ...SPONSOR, logo: logo() };
+  const other = await make('other', TEETH, Date.now(), { title, sponsor: { ...sponsor, agreement: '' } });
+  check(`without the agreement: "${other.problems.join(' ')}"`, other.problems.length === 1);
+  await refused('scheduling without the agreement', other.schedule(), 'not complete');
+  await manage('saveAbout', { weekId: other.weekId, kind: 'other', openHours: 72, title, sponsor });
+  await other.schedule();
+  const coming = await make('other', MIXED.map((question, index) => (index ? question : { ...question, answer: 1 })), Date.now() + 2 * 86400000, { title: say('Lakes and planets', 'Lacs et planètes'), sponsor: null });
+  await coming.schedule();
+
+  const people = Object.values(PLAYERS).slice(0, 4);
+  const home = await play(people[0].email, 'home');
+  check('two quizzes to play: the button opens the list, the Quiz of the Week first', home.quizzes?.open.map((quiz) => quiz.weekId).join() === [weekly.weekId, other.weekId].join());
+  check('the coming one is listed', home.quizzes.soon.some((quiz) => quiz.weekId === coming.weekId));
+  for (const [at, person] of people.entries()) {
+    for (const [weekId, questions] of [[weekly.weekId, QUESTIONS], [other.weekId, TEETH]]) {
+      if (at === 3 && weekId === weekly.weekId) continue;
+      const reply = await play(person.email, 'one', { weekId });
+      check('no agreement is sent to members', !JSON.stringify(reply).includes(SPONSOR.agreement));
+      const answers = reply.quiz.questions.map((shown) => {
+        const known = questions.find((question) => question.text.en === shown.text.en);
+        return shown.choices.findIndex((choice) => choice.en === known.choices[known.answer].en);
+      });
+      if (at === 2) answers[0] = (answers[0] + 1) % reply.quiz.questions[0].choices.length;
+      await play(person.email, 'submit', { weekId, answers, ageOk: true, inCameroon: true, language: 'fr' });
+    }
+  }
+  const { steps } = await manage('quiz', { weekId: other.weekId });
+  check(`sponsor's quiz: opened ${steps.opened}, took part ${steps.took}`, steps.opened === 4 && steps.took === 4);
+  console.log(JSON.stringify({ weekly: weekly.weekId, other: other.weekId, coming: coming.weekId }));
+}
+
+/** After "several" and "next <id>" two times: three of four have all answers right. */
+async function totals() {
+  const weekId = process.argv[3];
+  const { steps, phase, title } = await manage('quiz', { weekId });
+  console.log(title.en, phase, JSON.stringify(steps));
+  check('a badge for three of four people', steps.perfect === 3);
+  await report();
+}
+
 /** Moves the test quiz to its next time, then runs the job. */
 async function next() {
   const settings = await read('pickSettings/current');
-  const item = settings?.schedule?.[0];
+  const item = process.argv[3] ? settings?.schedule?.find((entry) => entry.weekId === process.argv[3]) : settings?.schedule?.[0];
   if (!item) throw new Error('No quiz is running.');
   const week = await read(`pickWeekly/${item.weekId}`);
   if (week.checkedBy !== TEST_CHECKER) throw new Error('This is not the test quiz. Nothing was changed.');
@@ -276,7 +361,7 @@ async function remove() {
   console.log(`Quiz ${weekId} removed`);
 }
 
-const steps = { remove, open, answer, flexible, again, next, pick, refuse, report, off, admin: () => setAdmin(true), 'admin-off': () => setAdmin(false) };
+const steps = { several, totals, remove, open, answer, flexible, again, next, pick, refuse, report, off, admin: () => setAdmin(true), 'admin-off': () => setAdmin(false) };
 const step = steps[process.argv[2]];
 if (!step) {
   console.log(`Use: ${Object.keys(steps).join(', ')}`);
