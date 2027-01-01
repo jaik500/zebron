@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.15
+version: 0.16
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -289,7 +289,7 @@ précédentes, sous **Bulletins**. Appuyez sur l’un d’eux pour l’imprimer 
 | Argent du jour, Frais de l’année scolaire | Propriétaire, chef d’établissement, intendant |
 | Élèves par niveau | Propriétaire, chef d’établissement, intendant, secrétaire |
 
-**Annonces, prochaines dates, clubs et bibliothèque** montrent ce qui est saisi dans **Vie de l’école** (chapitre 12). **Parents et élèves** dit si les deux portails sont ouverts (chapitre 13).
+**Annonces, prochaines dates, clubs et bibliothèque** montrent ce qui est saisi dans **Vie de l’école** (chapitre 12). **Parents et élèves** dit si les deux portails sont ouverts (chapitre 13). Quand un portail est ouvert, sa carte est cliquable : le propriétaire et le chef d’établissement voient ce que voit une famille, avec un enfant inventé ; le secrétaire arrive aux liens à confirmer. Quand il est désactivé, **Paramètres** sur la carte ouvre ses réglages (propriétaire, chef d’établissement).
 
 **L’image de l’école** (propriétaire, chef d’établissement) : sur **Organiser cette page**, appuyez sur **Choisir une image** sous **Image de l’école**. Elle est réduite sur votre appareil et enregistrée tout de suite, pour tout le monde. Une photo large du bâtiment ou du portail convient le mieux. **N’utilisez pas de photo qui montre des élèves.** Sans image, Zebron montre une école dessinée avec le nom de la vôtre. **Retirer** ramène le dessin.
 
@@ -401,3 +401,4 @@ la suppression des données de l’école par vous-même.
 | 0.13 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : la nouvelle page est en staging ; quatre images |
 | 0.14 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 12 (vie de l’école) et 13 (portails des parents et des élèves) ; chapitre 11 sans « Bientôt disponible ». Pas encore en staging ; les images suivent |
 | 0.15 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 11 à 13 : vérifiés en staging avec chaque rôle ; images de l’accueil, de l’accueil de l’enseignant, du calendrier, de l’invitation et de Mon école |
+| 0.16 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : la carte d’un portail ouvert est cliquable sur l’accueil |

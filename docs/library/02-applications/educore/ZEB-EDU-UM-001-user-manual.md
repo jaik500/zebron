@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.15
+version: 0.16
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -275,7 +275,7 @@ says which version it replaces. Print it and hand it out again. The comments are
 | Money of today, Fees of the school year | Owner, head, bursar |
 | Pupils by level | Owner, head, bursar, registrar |
 
-**Announcements, next dates, clubs and library** show what is entered under **School life** (chapter 12). **Parents and pupils** says whether the two portals are open (chapter 13).
+**Announcements, next dates, clubs and library** show what is entered under **School life** (chapter 12). **Parents and pupils** says whether the two portals are open (chapter 13). When a portal is open, its card can be pressed: the owner and the head see what a family sees, with an invented child; the registrar gets to the links to confirm. When it is switched off, **Settings** on the card opens its settings (owner, head).
 
 **The image of the school** (owner, head): on **Arrange this page**, press **Choose a picture** under **Image of the school**. It is made smaller on your device and saved at once, for everyone. A wide photo of the building or the gate is best. **Do not use a photo that shows pupils.** Without an image, Zebron shows a drawn school with the name of yours. **Remove** brings the drawing back.
 
@@ -387,3 +387,4 @@ yourself.
 | 0.13 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: the new page is on staging; four pictures |
 | 0.14 | 2027-01-01 | Zebron platform team (written with Claude) | Chapters 12 (school life) and 13 (parent and student portals); chapter 11 without "Coming soon". Not on staging yet; pictures follow |
 | 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | Chapters 11 to 13: checked on staging with each role; pictures of the home, the teacher’s home, the calendar, the invitation and My school |
+| 0.16 | 2027-01-01 | Zebron platform team (written with Claude) | Chapter 11: the card of an open portal on the home can be pressed |
