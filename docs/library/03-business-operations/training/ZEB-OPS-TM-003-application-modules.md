@@ -7,7 +7,7 @@ version: 1.87
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-31
+approved_on: 2027-01-01
 created: 2026-12-23
 last_reviewed: 2026-12-31
 next_review: 2027-06-23
@@ -1907,7 +1907,7 @@ switch to the class lists (whole process)".
 | 1.67 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
 | 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.69 | 2026-12-31 | Zebron platform team (written with Claude) | Module 15: the weekly quiz with any number of questions, corrections and past quizzes (staging). Approved by the Zebron owner on 31 December 2026 |
-| 1.70 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: Zebron's bar on the booking page, **Go to Zebron**. Owner approval needed |
+| 1.70 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: Zebron's bar on the booking page, **Go to Zebron**. Approved by the Zebron owner on 1 January 2027 |
 | 1.71 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school is on staging, with a picture. Owner approval needed |
 | 1.72 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: the Name list of the Staff tab (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.74 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: snapshots, image of the school, Coming soon (this version not on staging yet). Owner approval needed |
@@ -1916,7 +1916,7 @@ switch to the class lists (whole process)".
 | 1.77 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Approved by the Zebron owner on 31 December 2026 |
 | 1.78 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the onboarding steps are released (ZEB-PLT-RN-163). Owner approval needed |
 | 1.80 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the new home of the school is on staging, with its picture. Owner approval needed |
-| 1.81 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: the ⋮ menu of the booking page on phones. Owner approval needed |
+| 1.81 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: the ⋮ menu of the booking page on phones. Approved by the Zebron owner on 1 January 2027 |
 | 1.82 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: the **My jobs** button on a job page. Owner approval needed |
 | 1.83 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Owner approval needed |
 | 1.84 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: picture of the **My jobs** button. Owner approval needed |

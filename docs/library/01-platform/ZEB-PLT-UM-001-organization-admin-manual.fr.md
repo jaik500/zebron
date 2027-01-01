@@ -7,7 +7,7 @@ version: 1.53
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-31
+approved_on: 2027-01-01
 created: 2026-12-05
 last_reviewed: 2026-12-31
 next_review: 2027-06-06
@@ -972,12 +972,12 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis sur la boutique de l’organisation sur le Marché. Sur staging. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.43 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche lui-même les étapes du compte et de la formation ; Assigner une formation ? sur la fiche (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.44 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : signalements d’un problème depuis une caisse (en test) ; un gestionnaire peut transmettre sa propre demande. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.45 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : la page de réservation montre la barre de Zebron aux personnes connectées, **Aller sur Zebron** aux clients, et **Visiter notre site**. Approbation du propriétaire nécessaire |
+| 1.45 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : la page de réservation montre la barre de Zebron aux personnes connectées, **Aller sur Zebron** aux clients, et **Visiter notre site**. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.46 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Assigner une formation ? indique à une organisation sans les cours comment les demander (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.47 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : choisir le personnel des rendez-vous dans la liste Nom (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.48 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : où se trouve **Assigner** (trois points d’un cours publié) ; deux images. Approbation du propriétaire nécessaire |
 | 1.49 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.50 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le menu ⋮ de la page de réservation sur téléphone. Approbation du propriétaire nécessaire |
+| 1.50 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le menu ⋮ de la page de réservation sur téléphone. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.51 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le lien vers le site sur la page de réservation vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.52 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7, §12 : assigner un cours Zebron à des personnes (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
 | 1.53 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : **Envoyer par e-mail** pour les lettres d’offre (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
