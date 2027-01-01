@@ -764,8 +764,8 @@ screenshot is fine).
 
 ## 12. Known issues and backlog
 
-- Demo space (plan ZEB-PLT-ARC-011, 1 January 2027, waits for the owner's decisions,
-  not built): example data for customers in a separate demo organization, never
+- Demo space (plan ZEB-PLT-ARC-011, decisions accepted 1 January 2027, phase 1
+  being built): example data for customers in a separate demo organization, never
   among real records. New code that lists, emails, charges or publishes every
   active organization will need to leave demos out.
 - Organization configuration (found 23 Dec 2026, not fixed): the page

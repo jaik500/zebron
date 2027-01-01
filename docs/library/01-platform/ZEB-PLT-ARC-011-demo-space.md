@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-011
 title: "Demo space: example data in every application, switched on and off (plan)"
 application: Platform
 type: Architecture
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Demo space: example data in every application, switched on and off (plan)
 
-**Status:** plan for the owner's decision. Nothing is built. The decisions are in section 10.
+**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is being built.
 
 ## 1. The goal
 
@@ -152,7 +152,9 @@ Zebron POS needs more care than the others, because it also works without a conn
 
 Each phase is useful alone, and brings its articles, manuals and training guides. The demo also becomes the place where the training exercises of customers are done, so the guides can say exactly what to press.
 
-## 10. Decisions for the owner
+## 10. Decisions of the owner
+
+All eight recommendations were accepted on 1 January 2027.
 
 | # | Question | Recommendation |
 | --- | --- | --- |
@@ -198,3 +200,4 @@ Read in the code on 1 January 2027: how an organization reaches the applications
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2027-01-01 | Zebron platform team (written with Claude) | First draft, from the owner's request of 1 January 2027 |
+| 0.2 | 2027-01-01 | Zebron platform team (written with Claude) | The owner accepted the eight recommendations; phase 1 begins |
