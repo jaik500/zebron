@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.91
+version: 1.92
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1198,7 +1198,7 @@ step.
 
 | Step | Who | Page | What the others then see |
 | --- | --- | --- | --- |
-| 1. Write 3 to 20 questions, English and French, or take some from past quizzes; choose how many right answers earn the badge | Zebron | Admin → Pick a Number → **New quiz** | Nothing |
+| 1. Write 3 to 20 questions, English and French, or take some from past quizzes, or bring them in with **Import questions** (staging only); choose how many right answers earn the badge | Zebron | Admin → Pick a Number → **New quiz** | Nothing |
 | 2. Check them | A teacher; their name goes under **Checked by** | Outside Zebron | Nothing |
 | 3. **Save and schedule** | The person who prepares it | The page of the quiz | /community/quiz says when it opens |
 | 4. **Copy the RondConnect post**, publish it | Platform administrator | RondConnect | The post with the link |
@@ -1210,6 +1210,8 @@ step.
 The quiz is complete when its page says **Finished**.
 
 ![A scheduled quiz nobody has played: the Edit questions button](/images/guide/quiz/admin-edit.en.png)
+
+![The import window: the questions found, the line to complete, and Add or Replace](/images/guide/quiz/admin-import.en.png)
 
 **Exercise (staging)**
 
@@ -1226,6 +1228,11 @@ The quiz is complete when its page says **Finished**.
    report. Look at your partner's score again.
 5. When the quiz has finished, press **Use again**. Look at the marks on the
    questions, then **Delete draft**.
+6. Press **New quiz**, then **Import questions** at the top right. Download the
+   **Model file** and write three questions under the examples; leave one right
+   answer empty. Save it as CSV UTF-8 and choose it. Which line does Zebron name?
+   Press **Import**, mark the missing answer on the page, press **Save draft**,
+   then **Delete draft**.
 
 **Common mistakes**
 
@@ -1235,6 +1242,8 @@ The quiz is complete when its page says **Finished**.
 - Reading the reports after the check is over: a question can no longer be
   withdrawn.
 - Correcting a quiz without asking the teacher again.
+- Importing questions and trusting the file. Zebron finds a missing right answer,
+  not a wrong one: the teacher checks the list after the import.
 - Taking a quiz **Back to draft** to correct one word: the opening time is lost.
   Use **Edit questions**.
 - Promising prizes. They are off until the owner turns them on.
@@ -1981,4 +1990,5 @@ switch to the class lists (whole process)".
 | 1.88 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: on staging, checked with each role. Approved by the Zebron owner on 1 January 2027 |
 | 1.89 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: a subscription, from the agreement to the receipt (staging only). Owner approval needed |
 | 1.90 | 2027-01-01 | Zebron platform team (written with Claude) | Module 3: the **⋮** menu of the job board, with a picture. Owner approval needed |
-| 1.91 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
+| 1.91 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: **Import questions** for the weekly quiz (staging only). Owner approval needed |
+| 1.92 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |

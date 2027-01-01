@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.91
+version: 1.92
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1265,7 +1265,7 @@ signalement et dire qui fait chaque étape.
 
 | Étape | Qui | Page | Ce que les autres voient ensuite |
 | --- | --- | --- | --- |
-| 1. Écrire 3 à 20 questions, en anglais et en français, ou en reprendre d’anciens quiz ; choisir combien de bonnes réponses donnent le badge | Zebron | Admin → Pick a Number → **New quiz** | Rien |
+| 1. Écrire 3 à 20 questions, en anglais et en français, ou en reprendre d’anciens quiz, ou les importer avec **Import questions** (en staging seulement) ; choisir combien de bonnes réponses donnent le badge | Zebron | Admin → Pick a Number → **New quiz** | Rien |
 | 2. Les vérifier | Un enseignant ; son nom va sous **Checked by** | Hors de Zebron | Rien |
 | 3. **Save and schedule** | La personne qui le prépare | La page du quiz | /community/quiz dit quand il ouvre |
 | 4. **Copy the RondConnect post**, puis publier | Administrateur de la plateforme | RondConnect | La publication avec le lien |
@@ -1292,6 +1292,11 @@ Le quiz est terminé quand sa page indique **Finished**.
    signalement. Regardez de nouveau le score de votre binôme.
 5. Quand le quiz est terminé, appuyez sur **Use again**. Regardez les marques sur les
    questions, puis **Delete draft**.
+6. Appuyez sur **New quiz**, puis sur **Import questions** en haut à droite.
+   Téléchargez le modèle (**Model file**) et écrivez trois questions sous les
+   exemples ; laissez une bonne réponse vide. Enregistrez en CSV UTF-8 et choisissez
+   le fichier. Quelle ligne Zebron indique-t-il ? Appuyez sur **Import**, marquez la
+   réponse manquante sur la page, appuyez sur **Save draft**, puis **Delete draft**.
 
 **Erreurs fréquentes**
 
@@ -1301,6 +1306,8 @@ Le quiz est terminé quand sa page indique **Finished**.
 - Lire les signalements après la fin de la vérification : une question ne peut plus être
   retirée.
 - Corriger un quiz sans redemander à l’enseignant.
+- Importer des questions et faire confiance au fichier. Zebron voit une bonne réponse
+  manquante, pas une réponse fausse : l’enseignant vérifie la liste après l’import.
 - Remettre un quiz en brouillon (**Back to draft**) pour corriger un mot : l’heure
   d’ouverture est perdue. Utilisez **Edit questions**.
 - Promettre des prix. Ils sont désactivés tant que le propriétaire ne les active pas.
@@ -2096,4 +2103,5 @@ school, from the switch to the class lists (whole process) ».
 | 1.88 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : en staging, vérifiée avec chaque rôle. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.89 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : un abonnement, de l’accord au reçu (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.90 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : le menu **⋮** de la page des offres, avec une image. Approbation du propriétaire nécessaire |
-| 1.91 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |
+| 1.91 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : **Import questions** pour le quiz de la semaine (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.92 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |
