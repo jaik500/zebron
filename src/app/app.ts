@@ -48,7 +48,7 @@ import { AppointmentReminderComponent } from './features/appointments/reminder/a
 import { ClosedPageComponent } from './core/site-status/closed-page.component';
 import { blockedPage } from './core/site-status/site-status';
 import { SiteStatusService } from './core/site-status/site-status.service';
-import { isKidsRoute } from './features/kids/kids-games';
+import { isKidsRoute } from './features/kids/kids-route';
 import { isStoriesRoute } from './features/stories/stories';
 import { TranslatePipe } from './core/i18n/translate.pipe';
 

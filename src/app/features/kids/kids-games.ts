@@ -91,14 +91,6 @@ export function gamePath(game: KidsGame, area: KidsArea): string {
   return `${kidsHomePath(area)}/${area === 'cm' ? game.slugFr : game.slugEn}`;
 }
 
-/**
- * Kids pages (/kids, /cm/jeux and their games): the site hides the help
- * assistant there (no chat for children).
- */
-export function isKidsRoute(url: string): boolean {
-  return /^\/(kids|cm\/jeux)(?:[/?#]|$)/.test(url);
-}
-
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------

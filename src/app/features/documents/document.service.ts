@@ -16,7 +16,8 @@ import {
 import { httpsCallable } from 'firebase/functions';
 import { deleteObject, getBytes, getDownloadURL, ref, uploadBytes, uploadBytesResumable } from 'firebase/storage';
 
-import { firebaseFunctions, firebaseStorage, firestore } from '../../core/services/firebase-config';
+import { firebaseFunctions, firestore } from '../../core/services/firebase-config';
+import { firebaseStorage } from '../../core/services/firebase-storage';
 import { AuthService } from '../../core/services/auth.service';
 import { LoggerService } from '../../core/services/logger.service';
 import { deleteDocumentAnnotations } from './document-annotation.store';

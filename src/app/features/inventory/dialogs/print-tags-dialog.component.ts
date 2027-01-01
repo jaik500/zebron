@@ -5,7 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { getBlob, ref } from 'firebase/storage';
 
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { firebaseStorage } from '../../../core/services/firebase-config';
+import { firebaseStorage } from '../../../core/services/firebase-storage';
 import { OrganizationBrandingService } from '../../partner/branding/organization-branding';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';

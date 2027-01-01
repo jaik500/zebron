@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.115
+version: 1.116
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -742,7 +742,7 @@ week; the page says when the next one opens.
 - **Results**: about 10 minutes after closing you see your score, the right
   answers with an explanation, and how many people earned the badge.
   Nobody sees anything before.
-- **Several quizzes (staging only)**: when two or more are open, **Quiz** opens
+- **Several quizzes**: when two or more are open, **Quiz** opens
   the page **Quizzes**: **Quizzes open now**, **Quizzes coming soon** and **Finished quizzes: my
   results**. Press **Play the quiz** beside the one you want; **Done** means you
   have answered. **All quizzes**, under a quiz, opens this page at any time.
@@ -1036,3 +1036,4 @@ a few seconds, then press **Try Again**. If it stays, ask your organization.
 | 1.113 | 2026-12-31 | Zebron platform team (written with Claude) | §14: signed in but the sign-in page opens; Partner access unavailable. Approved by the Zebron owner on 1 January 2027 |
 | 1.114 | 2027-01-01 | Zebron platform team (written with Claude) | §7: the **⋮** menu of the job board (List, Cards, My jobs), with a picture. Owner approval needed |
 | 1.115 | 2027-01-01 | Zebron platform team (written with Claude) | §9: the page Quizzes, and quizzes with a sponsor (staging only). Owner approval needed |
+| 1.116 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |

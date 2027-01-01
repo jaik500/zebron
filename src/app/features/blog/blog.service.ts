@@ -21,9 +21,7 @@ import {
   where,
 } from 'firebase/firestore';
 
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
-
-import { firebaseStorage, firestore } from '../../core/services/firebase-config';
+import { firestore } from '../../core/services/firebase-config';
 
 import {
   BlogComment,
@@ -99,6 +97,8 @@ export class BlogService {
         ? `organizations/${context.organizationId}/blog-images`
         : 'blog-images';
 
+    // Downloaded only here: readers (and the home page) never upload.
+    const { firebaseStorage, getDownloadURL, ref, uploadBytes } = await import('../../core/services/firebase-storage');
     const target = ref(firebaseStorage, `${folder}/${name}`);
     await uploadBytes(target, file, { contentType: file.type, cacheControl: 'public, max-age=31536000' });
     return getDownloadURL(target);

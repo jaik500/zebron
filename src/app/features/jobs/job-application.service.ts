@@ -11,7 +11,8 @@ import {
 import { httpsCallable } from 'firebase/functions';
 import type { OfferEmailOptions, OfferLetter } from './review/offer-letter-template';
 import { ref, uploadBytesResumable } from 'firebase/storage';
-import { firebaseFunctions, firebaseStorage, firestore } from '../../core/services/firebase-config';
+import { firebaseFunctions, firestore } from '../../core/services/firebase-config';
+import { firebaseStorage } from '../../core/services/firebase-storage';
 import { AuthService } from '../../core/services/auth.service';
 import {
   APPLICATION_FILE_TYPES,

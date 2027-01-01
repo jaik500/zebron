@@ -8,21 +8,14 @@ import { partnerAdminGuard } from './core/guards/partner-admin.guard';
 import { partnerOrganizationGuard } from './core/guards/partner-organization.guard';
 import { partnerRoleGuard } from './core/guards/partner-role.guard';
 import { applicationAccessGuard } from './core/guards/application-access.guard';
-import { resourceResolver } from './features/resources/resolvers/resource.resolver';
-import { bootcampDirectoryResolver } from './features/bootcamps/bootcamp-directory.resolver';
-import { pricingResolver } from './features/pricing/pricing.service';
 import { testCenterOrganizationGuard } from './core/guards/test-center-organization.guard';
 import { leaveCourseBuilderGuard } from './features/courses/builder/leave-course-builder.guard';
 import { leaveDashboardsGuard } from './features/dashboards/leave-dashboards.guard';
 import { leaveDocumentReaderGuard } from './features/documents/leave-document-reader.guard';
 import { legacyJobSearch } from './features/jobs/job-search-params';
-import { directoryFirstViewResolver } from './features/resources/resolvers/directory-first-view.resolver';
-import { jobBoardFirstViewResolver } from './features/jobs/resolvers/job-board-first-view.resolver';
-import { jobResolver } from './features/jobs/resolvers/job.resolver';
-import { publicBlogFeedResolver, publicBlogPostResolver } from './features/blog/blog-public.resolvers';
-import { publicCourseCatalogResolver, publicCourseResolver } from './features/courses/course-public.resolvers';
 import { storiesOpen } from './features/stories/stories';
 import { storyExists } from './features/stories/story-exists.guard';
+import { resolveWithPage } from './core/performance/resolve-with-page';
 import { cameroonFrontDoorGuard } from './core/country/cameroon-front-door.guard';
 export const routes: Routes = [
     // =====================================================
@@ -154,7 +147,7 @@ export const routes: Routes = [
             title: 'Zebron prices',
         },
         resolve: {
-            pricing: pricingResolver,
+            pricing: resolveWithPage(() => import('./features/pricing/pricing-page.component').then((m) => m.pricingResolver)),
         },
         loadComponent: () => import('./features/pricing/pricing-page.component').then((m) => m.PricingPageComponent),
     },
@@ -175,7 +168,7 @@ export const routes: Routes = [
                 path: '',
                 pathMatch: 'full',
                 data: { blogPreloaded: true },
-                resolve: { blogFeed: publicBlogFeedResolver },
+                resolve: { blogFeed: resolveWithPage(() => import('./features/blog/pages/blog-feed.component').then((m) => m.publicBlogFeedResolver)) },
                 loadComponent: () => import('./features/blog/pages/blog-feed.component').then((m) => m.BlogFeedComponent),
             },
             {
@@ -196,7 +189,7 @@ export const routes: Routes = [
             {
                 path: ':postId',
                 data: { blogPreloaded: true },
-                resolve: { blogPost: publicBlogPostResolver },
+                resolve: { blogPost: resolveWithPage(() => import('./features/blog/pages/blog-post.component').then((m) => m.publicBlogPostResolver)) },
                 loadComponent: () => import('./features/blog/pages/blog-post.component').then((m) => m.BlogPostComponent),
             },
         ],
@@ -241,7 +234,7 @@ export const routes: Routes = [
             {
                 path: 'catalog',
                 data: { title: 'Zebron | Course catalog' },
-                resolve: { catalog: publicCourseCatalogResolver },
+                resolve: { catalog: resolveWithPage(() => import('./features/courses/pages/course-catalog.component').then((m) => m.publicCourseCatalogResolver)) },
                 loadComponent: () => import('./features/courses/pages/course-catalog.component').then((m) => m.CourseCatalogComponent),
             },
             {
@@ -295,7 +288,7 @@ export const routes: Routes = [
             },
             {
                 path: ':courseId',
-                resolve: { course: publicCourseResolver },
+                resolve: { course: resolveWithPage(() => import('./features/courses/pages/course-page.component').then((m) => m.publicCourseResolver)) },
                 loadComponent: () => import('./features/courses/pages/course-page.component').then((m) => m.CoursePageComponent),
             },
             {
@@ -370,7 +363,7 @@ export const routes: Routes = [
             header: 'Resources',
         },
         resolve: {
-            firstView: directoryFirstViewResolver,
+            firstView: resolveWithPage(() => import('./features/resources/pages/resource-list/resource-list.component').then((m) => m.directoryFirstViewResolver)),
         },
         loadComponent: () => import('./features/resources/pages/resource-list/resource-list.component').then((m) => m.ResourceListComponent),
     },
@@ -383,7 +376,7 @@ export const routes: Routes = [
             header: 'Bootcamps',
         },
         resolve: {
-            bootcamps: bootcampDirectoryResolver,
+            bootcamps: resolveWithPage(() => import('./features/bootcamps/bootcamp-directory.component').then((m) => m.bootcampDirectoryResolver)),
         },
         loadComponent: () => import('./features/bootcamps/bootcamp-directory.component').then((m) => m.BootcampDirectoryComponent),
     },
@@ -395,7 +388,7 @@ export const routes: Routes = [
             title: 'Zebron | Resources',
         },
         resolve: {
-            resource: resourceResolver,
+            resource: resolveWithPage(() => import('./features/resources/pages/resource-detail/resource-detail.component').then((m) => m.resourceResolver)),
         },
         loadComponent: () => import('./features/resources/pages/resource-detail/resource-detail.component').then((m) => m.ResourceDetailComponent),
     },
@@ -444,7 +437,7 @@ export const routes: Routes = [
             header: 'Job board',
         },
         resolve: {
-            firstView: jobBoardFirstViewResolver,
+            firstView: resolveWithPage(() => import('./features/jobs/pages/job-board/job-board.component').then((m) => m.jobBoardFirstViewResolver)),
         },
         loadComponent: () => import('./features/jobs/pages/job-board/job-board.component').then((m) => m.JobBoardComponent),
     },
@@ -484,7 +477,7 @@ export const routes: Routes = [
         },
         // Loaded before rendering, so the server-rendered page has the job (Google job listings).
         resolve: {
-            job: jobResolver,
+            job: resolveWithPage(() => import('./features/jobs/pages/job-detail/job-detail.component').then((m) => m.jobResolver)),
         },
         loadComponent: () => import('./features/jobs/pages/job-detail/job-detail.component').then((m) => m.JobDetailComponent),
     },

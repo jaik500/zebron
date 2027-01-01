@@ -1,5 +1,4 @@
 import { initializeApp, getApp, getApps } from 'firebase/app';
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import {
   browserLocalPersistence,
   browserSessionPersistence,
@@ -16,7 +15,6 @@ import {
   type Firestore,
 } from 'firebase/firestore';
 import { getFunctions } from 'firebase/functions';
-import { getStorage } from 'firebase/storage';
 
 import { ZEBRON_ENVIRONMENT } from '../environment/environments';
 
@@ -130,7 +128,7 @@ export const firestore = createFirestore();
 
 export const firebaseFunctions = getFunctions(firebaseApp, 'us-central1');
 
-export const firebaseStorage = getStorage(firebaseApp);
+// Cloud Storage is in firebase-storage.ts, loaded with the pages that use it.
 
 // ------------------------------------------------------------------
 // PHONE NOTIFICATIONS (web push)
@@ -157,35 +155,12 @@ export const PUSH_VAPID_KEY = 'BINVdH0XFS-TTynaMVcQvrQCOJkFClyacwvHSX5NOKUcNP1Bw
  * proving it came from the real Zebron site. Turning on enforcement in
  * the Firebase console then blocks scripts and bots that call the
  * backend directly. See docs/SCALING-AND-SECURITY-RUNBOOK.md.
+ *
+ * While it is off, its code (app-check.ts, about 23 KB) is not part of what
+ * every page downloads. **To turn it on**, set the key and also add, at the
+ * top of this file:   import { startAppCheck } from './app-check';
+ * and at the end:     startAppCheck(firebaseApp, APP_CHECK_SITE_KEY);
+ * (not a dynamic import: the first requests must already carry the token).
+ * tests/unit/startup-code.test.ts fails when the key is set without them.
  */
 export const APP_CHECK_SITE_KEY = '';
-
-/**
- * Starts App Check in the browser only. Server-side rendering has no
- * document or window (that crash is why App Check was removed before).
- *
- * On localhost a debug token is used: its value is printed in the
- * browser console the first time; add it in Firebase console →
- * App Check → Apps → Manage debug tokens.
- */
-function startAppCheck(): void {
-  if (!APP_CHECK_SITE_KEY || typeof window === 'undefined' || typeof document === 'undefined') {
-    return;
-  }
-
-  try {
-    if (['localhost', '127.0.0.1'].includes(window.location.hostname)) {
-      (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN?: boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
-    }
-
-    initializeAppCheck(firebaseApp, {
-      provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY),
-      isTokenAutoRefreshEnabled: true,
-    });
-  } catch (error) {
-    // Already started (hot reload) or blocked by the browser.
-    console.info('[App Check] Not started.', error);
-  }
-}
-
-startAppCheck();

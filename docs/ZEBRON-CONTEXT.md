@@ -662,6 +662,10 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   (`forServerPage`, core/performance/drawn-by-server.ts). Pages the browser
   builds show the top bar and grey lines until the app starts (`#zb-start` in
   index.html).
+- Keep the startup code small (`tests/unit/startup-code.test.ts`): route data
+  loaders go through `resolveWithPage()`, `firebaseStorage` comes from
+  `core/services/firebase-storage.ts`, large libraries through `await import()`
+  (developer article `dev-installable-app`, Startup code).
 - Endless CSS animations run only from 1024 px up: on phones they keep the
   processor busy for as long as the page is open.
 - New user-facing text goes through the `t` pipe, with French added.
@@ -903,7 +907,7 @@ status badge. Still open:
 | High | Firestore rules are close to Firebase's compiled-size limit (256,000 bytes; on 23 November 2026 a deploy went 918 bytes over and the rules were trimmed back under it). New rules must be small or go through a function; see CLAUDE.md | firestore.rules |
 | Medium | App Check is initialized but not enforced on public callables (support tickets, contact form). They have a honeypot, a minimum fill time and per-email and per-network limits, and guest confirmations repeat none of the guest's text (fixed 22 Dec 2026) | `createSupportTicket`, `submitContactMessage` |
 | Medium | Messages calls use STUN only, no TURN relay: calls fail between some networks (strict firewalls, some mobile networks). Needs a TURN provider and a callable issuing short-lived credentials | chat-call.service.ts |
-| Medium | Startup code is about 2.03 MB (over the 1.8 MB budget): about 570 KB is Firestore (with `re2js`), needed by AuthService and the home page; About and the help assistant already load later. `minInstances: 0` gives cold starts (`minInstances: 1` costs a steady monthly amount) | angular.json, apphosting.yaml |
+| Medium | Startup code is about 2.15 MB, 508 KB compressed (warning at 2.2 MB, error at 2.4 MB): about 590 KB is Firestore (with `re2js`), needed by AuthService and the home page; About and the help assistant already load later. `minInstances: 0` gives cold starts (`minInstances: 1` costs a steady monthly amount) | angular.json, apphosting.yaml |
 | Low | `xlsx@0.18.5` has known vulnerabilities in reading files; Zebron only writes business report exports with it (loaded on demand), so they don't apply, but a maintained library would be better | business-report-export.service.ts, package.json |
 | Low | CSP is report-only and allows inline scripts | src/server.ts |
 | Low | functions lint: TypeScript 6 with @typescript-eslint 5 and ESLint 8 | functions/package.json |
