@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.83
+version: 1.84
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -274,7 +274,9 @@ un employé ne voit rien.
    **Assigner une formation ? → Oui → Choisir les cours**, puis comment
    **Formation attribuée** se coche toute seule.
    **Assigner** se trouve dans le menu à trois points d’un cours publié ; un
-   brouillon ne l’a pas.
+   brouillon ne l’a pas. Pour un cours Zebron : **Assigner un cours Zebron**, puis
+   **Assigner** à côté (staging seulement). Montrer qu’**Enregistrer** sous
+   **Choisir des cours Zebron** n’assigne rien à personne.
 
    ![Les étapes d’intégration : compte connecté et formation attribuée sont cochées](/images/guide/employees/steps-ticked.fr.png)
 
@@ -1991,3 +1993,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.81 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : le menu ⋮ de la page de réservation sur téléphone. Approbation du propriétaire nécessaire |
 | 1.82 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : le bouton **Mes emplois** sur la page d’une offre. Approbation du propriétaire nécessaire |
 | 1.83 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Rendez-vous : le lien vers le site vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.84 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : assigner un cours Zebron (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |

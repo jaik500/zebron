@@ -3,7 +3,7 @@ import { inject } from '@angular/core';
 import { DashboardStatsService, LearningStats } from '../../shared/dashboards/dashboard-stats.service';
 import { DashboardContext, DataSourceDefinition, NumberData, ProgressData, SeriesData } from '../../shared/dashboards/data-source.registry';
 import { CourseAssignmentService } from './course-assignment.service';
-import { isCourseComplete, progressId } from './course.model';
+import { assignedProgressId, isCourseComplete } from './course.model';
 import { CourseService } from './course.service';
 
 /**
@@ -175,7 +175,7 @@ export const LEARNING_DATA_SOURCES: DataSourceDefinition[] = [
       ]);
       const examById = new Map(exams.map((exam) => [exam.id, exam]));
       const done = mine.filter((assignment) => {
-        const id = progressId({ id: assignment.courseId, organizationId: context.organizationId });
+        const id = assignedProgressId(context.organizationId, assignment.courseId, (key) => progress.some((item) => item.id === key));
         const record = progress.find((item) => item.id === id);
         return assignment.lessonId ? !!record?.completedLessonIds.includes(assignment.lessonId) : isCourseComplete(record, examById.get(id));
       }).length;
@@ -200,7 +200,7 @@ export const LEARNING_DATA_SOURCES: DataSourceDefinition[] = [
       const examById = new Map(exams.map((exam) => [exam.id, exam]));
       const open = mine
         .filter((assignment) => {
-          const id = progressId({ id: assignment.courseId, organizationId: context.organizationId });
+          const id = assignedProgressId(context.organizationId, assignment.courseId, (key) => progress.some((item) => item.id === key));
           const record = progress.find((item) => item.id === id);
           return assignment.lessonId ? !record?.completedLessonIds.includes(assignment.lessonId) : !isCourseComplete(record, examById.get(id));
         })

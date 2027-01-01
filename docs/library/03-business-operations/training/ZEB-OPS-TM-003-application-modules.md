@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.83
+version: 1.84
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -257,7 +257,9 @@ sees nothing.
 2. **Onboarding**: ticking a step; the template under **Onboarding checklist**;
    **Assign training? → Yes → Choose the courses**, then how **Training assigned**
    ticks itself. **Assign** is in the three-dot
-   menu of a published course; a draft does not have it.
+   menu of a published course; a draft does not have it. For a Zebron course:
+   **Assign a Zebron course**, then **Assign** beside it (staging only). Show that
+   **Save** under **Choose Zebron courses** assigns nobody.
 
    ![The onboarding steps: account connected and training assigned are ticked](/images/guide/employees/steps-ticked.en.png)
 
@@ -1875,3 +1877,4 @@ switch to the class lists (whole process)".
 | 1.81 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: the ⋮ menu of the booking page on phones. Owner approval needed |
 | 1.82 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: the **My jobs** button on a job page. Owner approval needed |
 | 1.83 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Owner approval needed |
+| 1.84 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: assigning a Zebron course (staging only until released). Owner approval needed |

@@ -244,6 +244,16 @@ export function courseContextFromRoute(route: ActivatedRoute): CourseContext {
     : { organizationId: null, basePath: '/courses' };
 }
 
+/**
+ * Where the progress of an assigned course is kept. An assignment does not
+ * say whose course it is: the organization's own course wins, otherwise it
+ * is a Zebron course. Same rule as courseAssignmentDone on the server.
+ */
+export function assignedProgressId(organizationId: string, courseId: string, has: (id: string) => boolean): string {
+  const own = progressId({ id: courseId, organizationId });
+  return !has(own) && has(courseId) ? courseId : own;
+}
+
 /** Progress for a Zebron course is shared wherever it is taken. */
 export function progressId(course: Pick<Course, 'id' | 'organizationId'>): string {
   return course.organizationId ? `${course.organizationId}__${course.id}` : course.id;

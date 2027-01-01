@@ -3,6 +3,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getCountFromServer,
   getDocs,
   limit,
   query,
@@ -26,6 +27,9 @@ import { firebaseFunctions, firestore } from '../../core/services/firebase-confi
  * done when the course is complete (final exam passed, when it has one)
  * or, for a lesson, when that lesson is done. A lesson on its own never
  * earns an exam or a certificate.
+ *
+ * The course is one of the organization's own, or a Zebron course the
+ * organization offers its members.
  */
 export interface CourseAssignment {
   id: string;
@@ -128,6 +132,17 @@ export class CourseAssignmentService {
   async listForCourse(organizationId: string, courseId: string): Promise<CourseAssignment[]> {
     const snapshot = await getDocs(query(this.assignments(organizationId), where('courseId', '==', courseId), limit(1000)));
     return snapshot.docs.map((document) => toAssignment(document.id, organizationId, document.data())).sort(byName);
+  }
+
+  /** How many assignments these courses have (managers and above). */
+  async countForCourses(organizationId: string, courseIds: string[]): Promise<number> {
+    let total = 0;
+    // An "in" filter takes at most 30 values.
+    for (let index = 0; index < courseIds.length; index += 30) {
+      const found = await getCountFromServer(query(this.assignments(organizationId), where('courseId', 'in', courseIds.slice(index, index + 30))));
+      total += found.data().count;
+    }
+    return total;
   }
 
   /** The signed-in learner's own assignments. */
