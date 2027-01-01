@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.46
+version: 1.47
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -462,9 +462,9 @@ transmettez le contact au propriétaire de Zebron.
 | Mon numéro est utilisé par un autre compte (ZPLT-QUZ-011) | Un compte par numéro. Transmettez ; ne dites jamais à qui est le compte |
 | Qui se cache derrière ce pseudo ? | Ne le dites jamais. Un pseudo se signale avec le drapeau à côté |
 | Mon compte est en cours de vérification (ZPLT-QUZ-018) | Transmettez à un administrateur de la plateforme, sans deviner la raison |
-| J’appuie sur **Quiz** et je vois une liste | Deux quiz ou plus sont ouverts. Appuyez sur **Jouer** à côté d’un quiz ; **Terminé** veut dire qu’il y a déjà répondu (en staging seulement) |
-| Le sponsor voit-il mes réponses ? | Non. Un sponsor reçoit seulement des totaux, jamais de noms, de réponses ni de scores (en staging seulement) |
-| Pourquoi ma série n’a-t-elle pas augmenté ? | Seul le Quiz de la semaine compte. Un autre quiz donne son propre badge (en staging seulement) |
+| J’appuie sur **Quiz** et je vois une liste | Deux quiz ou plus sont ouverts. Appuyez sur **Jouer** à côté d’un quiz ; **Terminé** veut dire qu’il y a déjà répondu |
+| Le sponsor voit-il mes réponses ? | Non. Un sponsor reçoit seulement des totaux, jamais de noms, de réponses ni de scores |
+| Pourquoi ma série n’a-t-elle pas augmenté ? | Seul le Quiz de la semaine compte. Un autre quiz donne son propre badge |
 
 ## 12. Mises en situation
 
@@ -1021,3 +1021,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.44 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les abonnements (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.45 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |
 | 1.46 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur plusieurs quiz et les sponsors (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.47 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Plusieurs quiz et les quiz avec un sponsor sont sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-180). Approbation du propriétaire nécessaire |

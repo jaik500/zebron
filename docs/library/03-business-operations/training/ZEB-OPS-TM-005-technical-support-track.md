@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.46
+version: 1.47
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -445,9 +445,9 @@ contact to the Zebron owner.
 | A question is wrong | **Report this question**, under it, once the quiz has closed. Tell a platform administrator the same day |
 | "This quiz was corrected a moment ago" (ZPLT-QUZ-053) | Nothing was sent. The page now shows the corrected questions: read them again and answer |
 | How many right answers earn the badge? | The page of the quiz says it, before the questions. It can differ from quiz to quiz |
-| I press **Quiz** and see a list | Two or more quizzes are open. Press **Play the quiz** beside one; **Done** means it is already answered (staging only) |
-| Does the sponsor see my answers? | No. A sponsor receives totals only, never names, answers or scores (staging only) |
-| Why did my streak not grow? | Only the Quiz of the Week counts for it. Another quiz gives its own badge (staging only) |
+| I press **Quiz** and see a list | Two or more quizzes are open. Press **Play the quiz** beside one; **Done** means it is already answered |
+| Does the sponsor see my answers? | No. A sponsor receives totals only, never names, answers or scores |
+| Why did my streak not grow? | Only the Quiz of the Week counts for it. Another quiz gives its own badge |
 | Where is my prize? | Prizes are not switched on. Say so, and promise no date |
 | Why can I not pick a number (ZPLT-QUZ-017)? | It takes every answer right, 15 years or older, living in Cameroon, and not being Zebron staff. The badge stays |
 | My number is used by another account (ZPLT-QUZ-011) | One account per number. Escalate; never say whose account it is |
@@ -989,3 +989,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.44 | 2027-01-01 | Zebron platform team (written with Claude) | Subscription questions (staging only). Owner approval needed |
 | 1.45 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
 | 1.46 | 2027-01-01 | Zebron platform team (written with Claude) | Questions about several quizzes and sponsors (staging only). Owner approval needed |
+| 1.47 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |

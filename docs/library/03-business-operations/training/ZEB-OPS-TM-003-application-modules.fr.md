@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.94
+version: 1.95
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1337,8 +1337,6 @@ the quizzes », « The Quiz of the Week in RondConnect ».
 
 ### Un quiz avec un sponsor, de l’accord aux totaux (20 minutes, exercice en staging)
 
-**En staging seulement pour le moment.**
-
 **Pour qui :** les administrateurs de la plateforme. **Il vous faut :** le rôle
 **Platform Administrator** en staging, un compte membre, un sponsor inventé et un
 petit logo inventé. Les pages Admin sont en anglais.
@@ -2175,3 +2173,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.92 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |
 | 1.93 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 9 et 15 : plusieurs quiz, et un quiz avec un sponsor, de l’accord aux totaux (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.94 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : **Import questions** est sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-179). Approbation du propriétaire nécessaire |
+| 1.95 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Plusieurs quiz et les quiz avec un sponsor sont sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-180). Approbation du propriétaire nécessaire |
