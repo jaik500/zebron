@@ -64,7 +64,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Mes candidatures | Statut simple et entretiens | Candidats | /jobs/applications | ✔ | 4 | UM-003 §7 |
 | Candidatures et entretiens | Examen, notes, invitations | Gestionnaires et au-dessus | Gérer les offres → Candidatures | ✔ | 4 | UM-001 §7 |
 | Lettres d’offre | Lettre d’après un modèle, envoyée par l’employeur | Propriétaires et administrateurs rédigent ; gestionnaires lisent | Candidature au statut Offre d’emploi ou Embauché | ✔ | 4 | UM-001 §7 |
-| Lettres d’offre par e-mail | **Envoyer par e-mail** : le PDF depuis la messagerie RH ou l’organisation, après vérification | Propriétaires, administrateurs, gestionnaires | La fenêtre de la lettre d’offre | **S** | 4 | UM-001 §7 |
+| Lettres d’offre par e-mail | **Envoyer par e-mail** : le PDF depuis la messagerie RH ou l’organisation, après vérification | Propriétaires, administrateurs, gestionnaires | La fenêtre de la lettre d’offre | ✔ | 4 | UM-001 §7 |
 | Employés | Fiches, documents, liste d’intégration | Gestionnaires et au-dessus | Tableau de bord partenaire → Employés | ✔ | 5 | UM-001 §7 |
 | Mon emploi | Son contrat et sa liste | Employés | /jobs/employment | ✔ | 5 | UM-003 §7 |
 
@@ -234,4 +234,4 @@ les organisations :
 | 1.51 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.52 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.53 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Assigner un cours Zebron (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
-| 1.54 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Lettres d’offre par e-mail (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.54 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Lettres d’offre par e-mail (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approbation du propriétaire nécessaire |

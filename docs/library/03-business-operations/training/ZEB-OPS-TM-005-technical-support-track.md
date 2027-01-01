@@ -658,7 +658,7 @@ Offer first (ZPLT-OFR-003)*."
 
 **Model answer:** "Hello Marc, the application is at another status. Set it to
 **Offer**, then press **Save letter** again. Then send it: press **Send by
-email** (staging only until released), or print it, send it yourself and press **Mark as
+email**, or print it, send it yourself and press **Mark as
 sent**."
 
 **You do:** resolve. If the person is a manager, the ID is ZPLT-OFR-002 instead: only
@@ -964,4 +964,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.39 | 2026-12-31 | Zebron platform team (written with Claude) | **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Approved by the Zebron owner on 31 December 2026 |
 | 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | §6: sign-in page although signed in; Partner access unavailable. Approved by the Zebron owner on 1 January 2027 |
-| 1.42 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-OFR-005 to 007: offer letters by email (staging only until released). Owner approval needed |
+| 1.42 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-OFR-005 to 007: offer letters by email (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |

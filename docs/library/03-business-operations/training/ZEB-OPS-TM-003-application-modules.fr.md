@@ -219,8 +219,8 @@ company's jobs ».
 **Objectif :** suivre un candidat du CV à l’offre, et savoir ce que chacun voit.
 
 > **Les lettres d’offre** sont sur zebron.org depuis le 23 décembre 2026. Zebron
-> n’envoie jamais la lettre de lui-même. **Envoyer par e-mail** (staging seulement jusqu’à
-> la mise en ligne) l’envoie quand une personne appuie et confirme.
+> n’envoie jamais la lettre de lui-même. **Envoyer par e-mail**
+> l’envoie quand une personne appuie et confirme.
 
 **Démonstration**
 
@@ -230,7 +230,7 @@ company's jobs ».
 3. **Planifier un entretien** : un e-mail et une notification sur le téléphone.
 4. Statut **Offre d’emploi** → **Lettre d’offre** → **Enregistrer la lettre** →
    **Imprimer ou enregistrer en PDF** → **Marquer comme envoyée**.
-5. **Envoyer par e-mail** (staging seulement) : l’adresse en grand, **Envoyer depuis**, où
+5. **Envoyer par e-mail** : l’adresse en grand, **Envoyer depuis**, où
    arrivent les réponses, **Voir le PDF joint**, **Envoyer la lettre**, puis **E-mails
    envoyés par Zebron**.
 
@@ -2014,4 +2014,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.83 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Rendez-vous : le lien vers le site vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.84 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : image du bouton **Mes emplois**. Approbation du propriétaire nécessaire |
 | 1.85 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : assigner un cours Zebron (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
-| 1.86 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 4 : **Envoyer par e-mail** pour les lettres d’offre, avec une image (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.86 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 4 : **Envoyer par e-mail** pour les lettres d’offre, avec une image (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approbation du propriétaire nécessaire |

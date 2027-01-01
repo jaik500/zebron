@@ -678,7 +678,7 @@ la candidature à Offre d’emploi (ZPLT-OFR-003)*. »
 
 **Réponse modèle :** « Bonjour Marc, la candidature est à un autre statut. Passez-la à
 **Offre d’emploi**, puis appuyez encore sur **Enregistrer la lettre**. Ensuite,
-appuyez sur **Envoyer par e-mail** (staging seulement jusqu’à la mise en ligne), ou
+appuyez sur **Envoyer par e-mail**, ou
 imprimez-la, envoyez-la vous-même, puis **Marquer comme envoyée**. »
 
 **Vous faites :** passez en résolue. Si la personne est gestionnaire, le code est plutôt
@@ -995,4 +995,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.39 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : page de connexion alors que la personne était connectée ; Accès partenaire indisponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
-| 1.42 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | ZPLT-OFR-005 à 007 : lettres d’offre par e-mail (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.42 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | ZPLT-OFR-005 à 007 : lettres d’offre par e-mail (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approbation du propriétaire nécessaire |

@@ -487,7 +487,7 @@ change pendant la saisie. **Enregistrer la lettre** la garde avec la
 candidature ; un nouvel enregistrement crée une nouvelle révision (elle n’est
 alors plus marquée comme envoyée). Il y a deux façons de l’envoyer :
 
-- **Envoyer par e-mail** (staging seulement jusqu’à la mise en ligne) :
+- **Envoyer par e-mail** :
   vérifiez l’adresse du candidat, choisissez **Envoyer depuis** (la messagerie
   RH si vous en avez une, ou votre organisation), lisez le message et ouvrez
   **Voir le PDF joint**, puis appuyez sur **Envoyer la lettre**. Zebron envoie le
@@ -984,4 +984,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.50 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le menu ⋮ de la page de réservation sur téléphone. Approbation du propriétaire nécessaire |
 | 1.51 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le lien vers le site sur la page de réservation vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.52 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7, §12 : assigner un cours Zebron à des personnes (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
-| 1.53 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : **Envoyer par e-mail** pour les lettres d’offre, avec images (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.53 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : **Envoyer par e-mail** pour les lettres d’offre, avec images (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approbation du propriétaire nécessaire |

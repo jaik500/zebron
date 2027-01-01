@@ -443,7 +443,7 @@ the preview changes as you type. **Save letter** keeps it with the
 application; saving again makes a new revision (it is then no longer marked
 as sent). There are two ways to send it:
 
-- **Send by email** (staging only until released): check the candidate's
+- **Send by email**: check the candidate's
   address, choose **Send from** (the HR mailbox when you have one, or your
   organization), look at the message and **See the attached PDF**, then press
   **Send the letter**. Zebron emails the PDF and marks the letter as sent.
@@ -896,4 +896,4 @@ reason on that page; contact Zebron.
 | 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the ⋮ menu of the booking page on phones. Owner approval needed |
 | 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the website link of the booking page comes from the booking settings (staging only until released). Owner approval needed |
 | 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | §7, §12: assigning a Zebron course to people (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
-| 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §7, §11: **Send by email** for offer letters, with pictures (staging only until released). Owner approval needed |
+| 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §7, §11: **Send by email** for offer letters, with pictures (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
