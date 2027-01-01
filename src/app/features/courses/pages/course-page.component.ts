@@ -22,6 +22,9 @@ import { ProgressRingComponent } from '../components/progress-ring.component';
 import { COURSE_COVERS, COURSE_LEVEL_LABELS, courseContextFromRoute, formatMinutes, hasCertificate, isCourseComplete } from '../course.model';
 import { CourseStore } from '../course.store';
 
+// The route loads it from here (resolveWithPage), so it is not in the startup code.
+export { publicCourseResolver } from '../course-public.resolvers';
+
 /** A course: what you will learn, your progress, and the modules and lessons. */
 @Component({
   selector: 'app-course-page',

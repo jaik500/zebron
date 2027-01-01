@@ -9,7 +9,7 @@ import { getBlob, ref } from 'firebase/storage';
 import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { firebaseStorage } from '../../../core/services/firebase-config';
+import { firebaseStorage } from '../../../core/services/firebase-storage';
 import { OrganizationBrandingService, accentPreset } from '../../partner/branding/organization-branding';
 import { InventoryBar } from '../inventory-bar.service';
 import { InventoryDialogs } from '../inventory-dialogs.service';

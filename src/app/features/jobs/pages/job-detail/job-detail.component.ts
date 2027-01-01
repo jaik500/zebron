@@ -18,6 +18,9 @@ import { SaveJobButtonComponent } from '../../components/save-job-button.compone
 
 import { CourseService } from '../../../courses/course.service';
 
+// The route loads it from here (resolveWithPage), so it is not in the startup code.
+export { jobResolver } from '../../resolvers/job.resolver';
+
 @Component({
   selector: 'app-job-detail',
 

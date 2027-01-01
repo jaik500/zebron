@@ -12,6 +12,9 @@ import { PricingViewComponent } from './pricing-view.component';
 import { pricingText } from './pricing.i18n';
 import { PricingService } from './pricing.service';
 
+// The route loads it from here (resolveWithPage), so it is not in the startup code.
+export { pricingResolver } from './pricing.service';
+
 /**
  * Prices of the applications and packages (/pricing), for everyone.
  *

@@ -3,7 +3,8 @@ import { collection, deleteDoc, doc, getDocs, serverTimestamp, setDoc, updateDoc
 import { deleteObject, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 
 import { BrandMark, LookCircle, LookLetter, LookPlacement, clampPlacement, customLook } from '../../../../core/config/brand-marks';
-import { firebaseStorage, firestore } from '../../../../core/services/firebase-config';
+import { firestore } from '../../../../core/services/firebase-config';
+import { firebaseStorage } from '../../../../core/services/firebase-storage';
 import { AuthService } from '../../../../core/services/auth.service';
 
 /** Pictures the builder accepts (storage.rules checks the same). */

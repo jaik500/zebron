@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { httpsCallable } from 'firebase/functions';
 import { deleteObject, getBlob, ref, uploadBytes } from 'firebase/storage';
-import { firebaseFunctions, firebaseStorage } from '../../core/services/firebase-config';
+import { firebaseFunctions } from '../../core/services/firebase-config';
+import { firebaseStorage } from '../../core/services/firebase-storage';
 
 /**
  * Employee records (ZEB-PLT-ARC-004, phase 1), all through the employeeAction

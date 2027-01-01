@@ -23,7 +23,6 @@ import {
   gameBySlug,
   gamePath,
   hideFirstLetter,
-  isKidsRoute,
   kidsLanguage,
   makeMarketQuestion,
   makeRounds,
@@ -33,6 +32,7 @@ import {
   shuffle,
   starsFor,
 } from '../../src/app/features/kids/kids-games';
+import { isKidsRoute } from '../../src/app/features/kids/kids-route';
 
 /** A repeatable random number source (mulberry32). */
 function seeded(seed: number): () => number {

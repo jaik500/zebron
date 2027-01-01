@@ -25,7 +25,8 @@ import { isProductionEnvironment } from '../../core/environment/environments';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { ApplicationAccess, accessOf, deletingRank, effectiveRank } from '../../core/application-access';
 import { PARTNER_ROLE_RANK, PartnerRole } from '../../core/services/partner-access.service';
-import { OFFLINE_INVENTORY_KEY, firebaseApp, firebaseAuth, firebaseFunctions, firebaseStorage } from '../../core/services/firebase-config';
+import { OFFLINE_INVENTORY_KEY, firebaseApp, firebaseAuth, firebaseFunctions } from '../../core/services/firebase-config';
+import { firebaseStorage } from '../../core/services/firebase-storage';
 import {
   CatalogueItem,
   Ci,

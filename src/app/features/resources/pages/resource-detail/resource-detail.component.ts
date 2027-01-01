@@ -64,6 +64,9 @@ const DAYS: { key: keyof Availability; label: string }[] = [
   { key: 'sunday', label: 'Sunday' },
 ];
 
+// The route loads it from here (resolveWithPage), so it is not in the startup code.
+export { resourceResolver } from '../../resolvers/resource.resolver';
+
 /**
  * Public resource page (/resources/:slug), rendered on the server.
  *
