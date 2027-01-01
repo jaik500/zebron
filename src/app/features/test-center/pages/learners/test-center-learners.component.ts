@@ -61,7 +61,7 @@ import { GroupFilter, TrainingGroupService } from '../../../training-groups/trai
           <div class="min-w-0">
             <p class="text-xs text-slate-500">{{ 'Current organization' | t }}</p>
             <p class="truncate text-sm font-semibold text-slate-800">
-              {{ organizationId() || ('Select an organization' | t) }}
+              {{ organizationName() || ('Select an organization' | t) }}
             </p>
           </div>
         </div>
@@ -435,7 +435,10 @@ import { GroupFilter, TrainingGroupService } from '../../../training-groups/trai
                       <a
                         class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
                         [routerLink]="[
-                          '/test-center/learners',
+                          '/partner/org',
+                          organizationId(),
+                          'test-center',
+                          'learners',
                           learner.userId
                         ]"
                       >
@@ -490,6 +493,8 @@ export class TestCenterLearnersComponent {
   readonly organizationId = computed(
     () => this.organizationContext.organizationId()
   );
+
+  readonly organizationName = this.organizationContext.organizationName;
 
   readonly learners = signal<TestCenterLearner[]>([]);
   readonly loading = signal(false);
