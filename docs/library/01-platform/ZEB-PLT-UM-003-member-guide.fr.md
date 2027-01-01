@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.113
+version: 1.114
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-05
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -266,6 +266,9 @@ ouvert. Les règles indiquent depuis quand elles sont en vigueur.
   demande** demande un achat à votre organisation. Écrivez quoi, combien, le prix ou
   votre meilleure estimation, et pourquoi, puis **Envoyer pour validation**. Une
   notification vous donne la décision.
+- **Liste ou cartes :** sur la page des offres, appuyez sur **⋮** à droite de la
+  recherche et choisissez **Liste** ou **Cartes** ; le choix actuel est coché. Zebron
+  le garde sur cet appareil. Le même menu ouvre **Mes emplois**.
 - **Save** enregistre une offre (connecté) ; vos offres sont dans **Mes emplois**
   (`/jobs/my`). Sur la page d’une offre, le bouton **Mes emplois**, à gauche de la
   barre verte, l’ouvre, sur téléphone et sur ordinateur. Pas connecté ? Mes emplois
@@ -1114,3 +1117,4 @@ reste, demandez à votre organisation.
 | 1.111 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : le bouton **Mes emplois** sur la page d’une offre. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.112 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : image du bouton **Mes emplois**. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.113 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : connecté mais la page de connexion s’ouvre ; Accès partenaire indisponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.114 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : le menu **⋮** de la page des offres (Liste, Cartes, Mes emplois). Approbation du propriétaire nécessaire |
