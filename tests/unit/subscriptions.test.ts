@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { SubscriptionInvoice, SubscriptionPayment, subscriptionMoney } from '../../src/app/core/billing/subscription.model';
+import { SubscriptionInvoice, SubscriptionPayment, subscriptionDay, subscriptionMoney } from '../../src/app/core/billing/subscription.model';
 import { subscriptionPaper } from '../../src/app/core/billing/subscription-pdf';
 import { SubscriptionEmailKind, buildSubscriptionEmail } from '../../functions/src/subscription-emails';
 import {
@@ -188,6 +188,11 @@ describe('invoice and receipt PDFs', () => {
   it('mark what was cancelled', () => {
     expect(subscriptionPaper(invoice, { ...payment, status: 'cancelled', cancelReason: 'Wrong shop' }, how, 'en').cancelled).toBe('CANCELLED: Wrong shop');
     expect(subscriptionPaper(invoice, payment, how, 'en').cancelled).toBe('');
+  });
+
+  it('write days in the language of the reader', () => {
+    expect(subscriptionDay('2027-01-08', 'en')).toBe('January 8, 2027');
+    expect(subscriptionDay('2027-01-08', 'fr')).toBe('8 janvier 2027');
   });
 
   it('write amounts as the emails do', () => {

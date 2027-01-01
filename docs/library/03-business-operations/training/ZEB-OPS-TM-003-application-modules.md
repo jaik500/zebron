@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.89
+version: 1.91
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -163,13 +163,16 @@ its page.
 
 **Demonstrate**
 
-1. /jobs: search, filters, **Save**, a job page.
-2. **My jobs**, the button at the left of the green bar on the job page: saved
+1. /jobs: search, filters, **Save**, a job page. Show **⋮** at the right of the
+   search box: **List** or **Cards**, and **My jobs**.
+2. **My jobs**, also the button at the left of the green bar on the job page: saved
    jobs, then **New alert** (up to 5, one email a day).
 3. A job with **Apply** (employer's site) and one with **Apply Now** (on
    Zebron).
 4. /companies: country menu, **Follow**, **Claim its page** on a job.
 5. As an administrator: Admin → Jobs → **Add job**, country and pay in FCFA.
+
+![The job board on a phone: the ⋮ menu is open, with List (chosen), Cards and My jobs](/images/guide/jobs/board-menu.en.png)
 
 ![A job page on a phone: the My jobs button at the left of the green bar](/images/guide/jobs/my-jobs-button.en.png)
 
@@ -1157,6 +1160,10 @@ It is complete when the organization shows **Active** with the right **Paid unti
 
 **Exercise (staging)**
 
+![Record the payment: how it arrived, the day, its reference and the full amount](/images/guide/subscriptions/record-payment.en.png)
+
+![The Subscription card on a phone: an invoice is waiting, with the last day before a pause and how to pay](/images/guide/subscriptions/card.en.png)
+
 1. Open **Seller and payment details**. Type names that say TEST.
 2. Start a monthly subscription for a demo organization, first day today. Say the
    amount before you confirm.
@@ -1191,7 +1198,7 @@ step.
 
 | Step | Who | Page | What the others then see |
 | --- | --- | --- | --- |
-| 1. Write 3 to 20 questions, English and French, or take some from past quizzes; choose how many right answers earn the badge | Zebron | Admin → Pick a Number → **New quiz** | Nothing |
+| 1. Write 3 to 20 questions, English and French, or take some from past quizzes, or bring them in with **Import questions** (staging only); choose how many right answers earn the badge | Zebron | Admin → Pick a Number → **New quiz** | Nothing |
 | 2. Check them | A teacher; their name goes under **Checked by** | Outside Zebron | Nothing |
 | 3. **Save and schedule** | The person who prepares it | The page of the quiz | /community/quiz says when it opens |
 | 4. **Copy the RondConnect post**, publish it | Platform administrator | RondConnect | The post with the link |
@@ -1203,6 +1210,8 @@ step.
 The quiz is complete when its page says **Finished**.
 
 ![A scheduled quiz nobody has played: the Edit questions button](/images/guide/quiz/admin-edit.en.png)
+
+![The import window: the questions found, the line to complete, and Add or Replace](/images/guide/quiz/admin-import.en.png)
 
 **Exercise (staging)**
 
@@ -1219,6 +1228,11 @@ The quiz is complete when its page says **Finished**.
    report. Look at your partner's score again.
 5. When the quiz has finished, press **Use again**. Look at the marks on the
    questions, then **Delete draft**.
+6. Press **New quiz**, then **Import questions** at the top right. Download the
+   **Model file** and write three questions under the examples; leave one right
+   answer empty. Save it as CSV UTF-8 and choose it. Which line does Zebron name?
+   Press **Import**, mark the missing answer on the page, press **Save draft**,
+   then **Delete draft**.
 
 **Common mistakes**
 
@@ -1228,6 +1242,8 @@ The quiz is complete when its page says **Finished**.
 - Reading the reports after the check is over: a question can no longer be
   withdrawn.
 - Correcting a quiz without asking the teacher again.
+- Importing questions and trusting the file. Zebron finds a missing right answer,
+  not a wrong one: the teacher checks the list after the import.
 - Taking a quiz **Back to draft** to correct one word: the opening time is lost.
   Use **Edit questions**.
 - Promising prizes. They are off until the owner turns them on.
@@ -1973,3 +1989,5 @@ switch to the class lists (whole process)".
 | 1.87 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: school life and the portals (not on staging yet); fifth part without Coming soon. Approved by the Zebron owner on 1 January 2027 |
 | 1.88 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: on staging, checked with each role. Approved by the Zebron owner on 1 January 2027 |
 | 1.89 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: a subscription, from the agreement to the receipt (staging only). Owner approval needed |
+| 1.90 | 2027-01-01 | Zebron platform team (written with Claude) | Module 3: the **⋮** menu of the job board, with a picture. Owner approval needed |
+| 1.91 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: **Import questions** for the weekly quiz (staging only). Owner approval needed |

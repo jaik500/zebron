@@ -1,14 +1,16 @@
-import { Component, DestroyRef, OnInit, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, DestroyRef, OnInit, afterNextRender, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
 
+import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 
 import { EmploymentType, Job, WorkArrangement } from '../../../../core/models/job.model';
 import { JobStore } from '../../stores/job.store';
 import { SaveJobButtonComponent } from '../../components/save-job-button.component';
 import { LIST_FILTER, ListFilter } from '../../../../shared/list-filter';
-import { PageViewOptionsService } from '../../../../shared/page-view/page-view-options.service';
+import { PageViewOption, PageViewOptionsService } from '../../../../shared/page-view/page-view-options.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 import { CountryCode } from '../../../../core/country/country';
@@ -53,7 +55,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
   standalone: true,
   // Show matching / Filter out (shared/list-filter): filter buttons on company, location, arrangement and type.
   providers: [ListFilter],
-  imports: [RouterLink, MatIconModule, SaveJobButtonComponent, TranslatePipe, ...LIST_FILTER],
+  imports: [RouterLink, MatDividerModule, MatIconModule, MatMenuModule, SaveJobButtonComponent, TranslatePipe, ...LIST_FILTER],
   template: `
     <main class="min-h-screen overflow-x-clip bg-gray-50 mt-16">
       <!-- Search and filters stay in view below the universal header (fixed; h-14, 56 px). -->
@@ -64,8 +66,10 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
           <!-- The universal header shows the page name ("Job board"). -->
           <h1 class="sr-only">{{ 'Job board' | t }}</h1>
 
+          <!-- items-start: on phones the open keyword search makes the box taller; the menu stays at the top. -->
+          <div class="flex items-start gap-1">
           <form
-            class="flex flex-col overflow-hidden rounded-xl bg-white text-gray-900 shadow-sm sm:flex-row sm:items-center"
+            class="flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-white text-gray-900 shadow-sm sm:flex-row sm:items-center"
             role="search"
             (submit)="$event.preventDefault()"
           >
@@ -118,6 +122,48 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
             </button>
             </div>
           </form>
+
+          <!-- ⋮ menu: list or card view (remembered on this device), then My jobs. -->
+          <!-- The ::before makes the tap area 44px without a taller bar. -->
+          <button
+            type="button"
+            [matMenuTriggerFor]="boardMenu"
+            data-testid="job-board-menu"
+            class="relative -mr-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white transition before:absolute before:-inset-1 before:content-[''] hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            [attr.aria-label]="'More' | t"
+            [title]="'More' | t"
+          >
+            <mat-icon aria-hidden="true">more_vert</mat-icon>
+          </button>
+          <mat-menu #boardMenu="matMenu" xPosition="before">
+            <div role="group" [attr.aria-label]="'View' | t">
+              @for (option of viewOptions; track option.value) {
+                <button
+                  mat-menu-item
+                  type="button"
+                  role="menuitemradio"
+                  [attr.aria-checked]="view() === option.value"
+                  [attr.data-testid]="'job-view-' + option.value"
+                  (click)="setView(option.value)"
+                >
+                  <mat-icon aria-hidden="true" [class]="view() === option.value ? '!text-brand' : ''">{{ option.icon }}</mat-icon>
+                  <!-- The check mark sits inside the text: the menu moves every other icon to the front. -->
+                  <span class="flex items-center">
+                    <span [class]="view() === option.value ? 'font-semibold text-brand' : ''">{{ option.label | t }}</span>
+                    @if (view() === option.value) {
+                      <mat-icon class="!ml-2 !mr-0 !text-brand" aria-hidden="true">check</mat-icon>
+                    }
+                  </span>
+                </button>
+              }
+            </div>
+            <mat-divider></mat-divider>
+            <a mat-menu-item routerLink="/jobs/my" data-testid="job-board-my-jobs">
+              <mat-icon aria-hidden="true">work_outline</mat-icon>
+              <span>{{ 'My jobs' | t }}</span>
+            </a>
+          </mat-menu>
+          </div>
         </div>
       </header>
 
@@ -187,41 +233,13 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
             <button type="button" (click)="reload()" class="ml-2 font-semibold underline">{{ 'Try again' | t }}</button>
           </div>
         } @else {
-          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <p class="text-sm text-gray-600" aria-live="polite">
-              <strong class="text-navy">{{ results().length }}</strong>
-              {{ (results().length === 1 ? 'job' : 'jobs') | t }}{{ (anyFilter() ? ' match your search' : ' open now') | t }}
-              @if (anyFilter()) {
-                · <a routerLink="/jobs/my" class="font-medium text-brand hover:underline">{{ 'Set a job alert' | t }}</a>
-              }
-            </p>
-            <!-- List or card view, remembered on this device. Computers only:
-                 phones and tablets choose it in the bottom bar's ⋯ menu. -->
-            <div class="hidden rounded-lg border border-gray-300 bg-white p-0.5 lg:inline-flex" role="group" [attr.aria-label]="'View' | t">
-              <button
-                type="button"
-                (click)="setView('list')"
-                [attr.aria-pressed]="view() === 'list'"
-                [title]="'List' | t"
-                class="inline-flex h-8 w-8 items-center justify-center rounded-md transition"
-                [class]="view() === 'list' ? 'bg-brand text-white' : 'text-gray-600 hover:bg-gray-100'"
-              >
-                <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">view_list</mat-icon>
-                <span class="sr-only">{{ 'List' | t }}</span>
-              </button>
-              <button
-                type="button"
-                (click)="setView('cards')"
-                [attr.aria-pressed]="view() === 'cards'"
-                [title]="'Cards' | t"
-                class="inline-flex h-8 w-8 items-center justify-center rounded-md transition"
-                [class]="view() === 'cards' ? 'bg-brand text-white' : 'text-gray-600 hover:bg-gray-100'"
-              >
-                <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">grid_view</mat-icon>
-                <span class="sr-only">{{ 'Cards' | t }}</span>
-              </button>
-            </div>
-          </div>
+          <p class="mb-3 text-sm text-gray-600" aria-live="polite">
+            <strong class="text-navy">{{ results().length }}</strong>
+            {{ (results().length === 1 ? 'job' : 'jobs') | t }}{{ (anyFilter() ? ' match your search' : ' open now') | t }}
+            @if (anyFilter()) {
+              · <a routerLink="/jobs/my" class="font-medium text-brand hover:underline">{{ 'Set a job alert' | t }}</a>
+            }
+          </p>
 
           @if (!results().length && !anyFilter() && !store.filteredJobs().length) {
             <!-- No jobs at all in the visitor's country (for example Cameroon, while the board starts there). -->
@@ -369,15 +387,21 @@ export class JobBoardComponent implements OnInit {
   private readonly limit = signal(PAGE_SIZE);
   private typingTimer: ReturnType<typeof setTimeout> | null = null;
 
-  /** List or card view, remembered on this device. */
-  protected readonly view = signal<'list' | 'cards'>(this.savedView());
+  /**
+   * List or card view, remembered on this device. The server draws the list,
+   * so the first drawing in the browser must too; the saved choice follows at once.
+   */
+  protected readonly view = signal<'list' | 'cards'>('list');
+  private readonly useSavedView = afterNextRender(() => this.view.set(this.savedView()));
 
-  // Phones and tablets: List / Cards in the bottom bar's ⋯ menu.
+  protected readonly viewOptions: (PageViewOption & { value: 'list' | 'cards' })[] = [
+    { value: 'list', label: 'List', icon: 'view_list' },
+    { value: 'cards', label: 'Cards', icon: 'grid_view' },
+  ];
+
+  // Phones and tablets: also in the bottom bar's ⋯ menu, as on the other pages with views.
   private readonly offerViews = inject(PageViewOptionsService).offer({
-    options: [
-      { value: 'list', label: 'List', icon: 'view_list' },
-      { value: 'cards', label: 'Cards', icon: 'grid_view' },
-    ],
+    options: this.viewOptions,
     value: this.view,
     select: (value) => this.setView(value === 'cards' ? 'cards' : 'list'),
   });

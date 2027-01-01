@@ -82,3 +82,8 @@ export function subscriptionMoney(amount: number, currency: PriceCurrency, langu
   if (currency === 'XAF') return `${grouped} FCFA`;
   return fr ? `${grouped},${cents} $ US` : `$${grouped}.${cents}`;
 }
+
+/** "January 8, 2027" or "8 janvier 2027", the same on every device whatever its time zone. */
+export function subscriptionDay(day: string, language: string): string {
+  return new Intl.DateTimeFormat(language === 'fr' ? 'fr-FR' : 'en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`));
+}

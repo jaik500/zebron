@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.57
+version: 1.58
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -159,7 +159,7 @@ les organisations :
 | Partenariats | Modèles d’accords et suivi | Administrateurs de la plateforme | /admin/business | ✔ | 15 | UM-002 §18 |
 | Activité d’apprentissage | Données des apprenants en direct | Administrateurs de la plateforme | /admin/learning-activity | ✔ | 15 | UM-002 §16 |
 | Usage, coûts, sauvegardes | E-mails, IA, stockage ; sauvegarde hebdomadaire | Administrateurs de la plateforme | /admin/usage, /admin/backups | ✔ | 15 | UM-002 §14, §15 |
-| Pick a Number (quiz de la semaine) | Préparer les quiz, voir qui est qualifié, traiter les signalements ; nombre de questions et de choix, corrections, anciens quiz | Administrateurs de la plateforme | /admin/quiz | ✔ | 15 | UM-002 §11 |
+| Pick a Number (quiz de la semaine) | Préparer les quiz, voir qui est qualifié, traiter les signalements ; nombre de questions et de choix, corrections, anciens quiz ; import depuis un tableur (**S**) | Administrateurs de la plateforme | /admin/quiz | ✔ | 15 | UM-002 §11 |
 | Management dashboard (tableau de bord de direction) | Visites, résultats, vitesse ; dates au choix, Comparer des périodes, Voir les enregistrements | Administrateurs de la plateforme | /admin/insights | ✔ | 16 | UM-002 §15 |
 
 ## Pas construit ✖ : ne jamais le promettre
@@ -239,3 +239,4 @@ les organisations :
 | 1.55 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : vie de l’école et portails des parents et des élèves (pas encore en staging). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.56 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : la vie de l’école et les portails sont en staging. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.57 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Abonnements payés à la main (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.58 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Quiz de la semaine : import des questions (en staging seulement). Approbation du propriétaire nécessaire |

@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.46
+version: 1.47
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-05
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-06
 classification: Internal
 language: en
@@ -258,6 +258,10 @@ recorded here. An organization without a subscription is never invoiced or pause
    receipt stays, marked as cancelled, and the invoice is to be paid again. Nothing
    is erased.
 5. **End subscription…** stops the invoices. The applications stay as they are.
+
+![The list of subscriptions: what needs a person comes first](/images/guide/subscriptions/admin-list.en.png)
+
+![Record the payment: how it arrived, the day, its reference and the full amount](/images/guide/subscriptions/record-payment.en.png)
 
 Every morning at 7 (Cameroon time) Zebron sends what is due: the invoice 7 days
 before the payment day, a reminder on the day, and after 7 extra days it pauses the
@@ -555,6 +559,12 @@ closes, marks and finishes each quiz by itself, within about 10 minutes.
    - **Right answers needed for the badge**: from half of the questions to all.
    - **Take from past quizzes**: search the questions of finished quizzes and
      press **Take**. A question used before is marked with its date.
+   - **Import questions**, at the top right of a draft (staging only): press
+     **Model file**, write one question on each line, save it as CSV UTF-8 and
+     press **Choose a file**. **Right answer** is the number of the choice. Read
+     what is found and the lines to complete, choose **Add** or **Replace**, and
+     press **Import**. Nothing is saved until **Save draft**, and **Checked by**
+     is emptied, because a teacher must check the new questions.
 2. Choose when it **Opens**, then **Save and schedule**.
 3. **Copy the RondConnect post** and publish it as a post.
 4. A mistake? **Edit questions** works before it opens, and also while it is
@@ -571,6 +581,8 @@ closes, marks and finishes each quiz by itself, within about 10 minutes.
    only until the check is over.
 6. **Use again**, on a finished or cancelled quiz, makes a new draft with the
    same questions. The old quiz, its results and its badges do not change.
+
+![The import window: the questions found, the line to complete, and Add or Replace](/images/guide/quiz/admin-import.en.png)
 
 ![A true or false question in a draft, with the mark of a question used before](/images/guide/quiz/admin-question.en.png)
 
@@ -899,3 +911,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §11: the weekly quiz has 3 to 20 questions of 2 to 6 choices, True or false, a chosen badge, **Edit questions** until somebody has played, **Take from past quizzes** and **Use again** (staging). Approved by the Zebron owner on 31 December 2026 |
 | 1.45 | 2027-01-01 | Zebron platform team (written with Claude) | §9: **Send by email** for offer letters, and the Resend webhook events it needs (released on 1 January 2027, ZEB-PLT-RN-172). Approved by the Zebron owner on 1 January 2027 |
 | 1.46 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Subscriptions, payments recorded by hand, invoices and receipts (staging only). Owner approval needed |
+| 1.47 | 2027-01-01 | Zebron platform team (written with Claude) | §11: **Import questions** for the weekly quiz, from a CSV file (staging only). Owner approval needed |
