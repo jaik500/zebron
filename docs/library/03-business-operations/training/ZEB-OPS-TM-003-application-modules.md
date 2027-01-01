@@ -260,7 +260,7 @@ sees nothing.
    **Assign training? → Yes → Choose the courses**, then how **Training assigned**
    ticks itself. **Assign** is in the three-dot
    menu of a published course; a draft does not have it. For a Zebron course:
-   **Assign a Zebron course**, then **Assign** beside it (staging only). Show that
+   **Assign a Zebron course**, then **Assign** beside it. Show that
    **Save** under **Choose Zebron courses** assigns nobody. A course in English
    and French is one line, and finishing it in either language counts.
 
@@ -1883,4 +1883,4 @@ switch to the class lists (whole process)".
 | 1.82 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: the **My jobs** button on a job page. Owner approval needed |
 | 1.83 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Owner approval needed |
 | 1.84 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: picture of the **My jobs** button. Owner approval needed |
-| 1.85 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: assigning a Zebron course (staging only until released). Owner approval needed |
+| 1.85 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: assigning a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
