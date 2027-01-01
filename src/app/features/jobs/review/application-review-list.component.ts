@@ -130,8 +130,8 @@ function pad(value: number): string {
                   (click)="openOfferLetter(application)" data-testid="application-offer-letter">
                   <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">description</mat-icon> {{ 'Offer letter' | t }}
                   @if (application.offerLetter; as letter) {
-                    <span class="rounded-full px-2 py-0.5 text-xs" [class]="letter.sentAt ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'">
-                      {{ letter.sentAt ? ('Sent {date}' | t: { date: (letter.sentAt | date: 'mediumDate') ?? '' }) : ('Revision {n}, not sent' | t: { n: letter.revision }) }}
+                    <span class="rounded-full px-2 py-0.5 text-xs" [class]="letter.notDelivered ? 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200' : letter.sentAt ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'">
+                      {{ letter.notDelivered ? ('Not delivered' | t) : letter.sentAt ? ('Sent {date}' | t: { date: (letter.sentAt | date: 'mediumDate') ?? '' }) : ('Revision {n}, not sent' | t: { n: letter.revision }) }}
                     </span>
                   }
                 </button>

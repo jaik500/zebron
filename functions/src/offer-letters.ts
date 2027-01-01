@@ -15,12 +15,14 @@
  * Stored in jobOfferLetters/{applicationId}: no Firestore rule, so no
  * browser (candidate, other organizations, or the organization's own staff)
  * reads it directly; a short summary goes on jobApplicationReviews (also
- * server-only) for the review list. Zebron sends no email, notification or
- * message about a letter (owner decision 23 December 2026).
+ * server-only) for the review list. Nothing here emails the candidate: only
+ * "Send by email" does, when a person presses it (offer-letter-email.ts;
+ * owner decision 1 January 2027).
  */
 import { DocumentData, DocumentReference, FieldValue, Timestamp, getFirestore } from "firebase-admin/firestore";
 import { HttpsError } from "firebase-functions/v2/https";
 import { ORGANIZATION_ROLE_RANK, OrganizationCaller, recordOrganizationEvent } from "./organization-caller";
+import { OfferEmailEntry } from "./offer-letter-email-core";
 import {
   OfferLetterInput,
   canEditOfferLetter,
@@ -50,8 +52,9 @@ export function letterCaller(caller: OrganizationCaller | null, uid: string, tok
 
 const millis = (value: unknown): number | null => (value instanceof Timestamp ? value.toMillis() : typeof value === "number" ? value : null);
 
-function toLetter(data: DocumentData): Data {
+export function toLetter(data: DocumentData): Data {
   const sent = (data.sent ?? null) as Data | null;
+  const emails = (Array.isArray(data.emails) ? data.emails : []) as OfferEmailEntry[];
   return {
     language: data.language,
     candidateName: data.candidateName,
@@ -71,15 +74,16 @@ function toLetter(data: DocumentData): Data {
     revision: data.revision ?? 1,
     updatedAt: millis(data.updatedAt),
     updatedByName: data.updatedByName ?? "",
-    sent: sent ? { at: millis(sent.at), byName: sent.byName ?? "", note: sent.note ?? "" } : null,
+    sent: sent ? { at: millis(sent.at), byName: sent.byName ?? "", note: sent.note ?? "", emailId: sent.emailId ?? "", notDelivered: sent.notDelivered === true } : null,
+    emails: emails.map(({ id, revision, at, byName, to, senderName, replyTo, status }) => ({ id, revision, at, byName, to, senderName, replyTo, status })),
   };
 }
 
-function letterRef(applicationId: string) {
+export function letterRef(applicationId: string) {
   return getFirestore().collection("jobOfferLetters").doc(applicationId);
 }
 
-function audit(organizationId: string, who: LetterCaller, applicationId: string, label: string, verb: string, summary: string) {
+export function auditLetter(organizationId: string, who: LetterCaller, applicationId: string, label: string, verb: string, summary: string) {
   if (!organizationId) return Promise.resolve();
   return recordOrganizationEvent(organizationId, who.caller, {
     id: `jobApplication_${applicationId}_${verb}_${Date.now()}`,
@@ -148,7 +152,7 @@ export async function saveOfferLetter(applicationId: string, application: Docume
   const input: OfferLetterInput = check.value;
   const organizationId = typeof application.organizationId === "string" ? application.organizationId : "";
   const ref = letterRef(applicationId);
-  const revision = await getFirestore().runTransaction(async (transaction) => {
+  const { next: revision, emails } = await getFirestore().runTransaction(async (transaction) => {
     const current = (await transaction.get(ref)).data();
     const next = (typeof current?.revision === "number" ? current.revision : 0) + 1;
     transaction.set(ref, {
@@ -162,17 +166,21 @@ export async function saveOfferLetter(applicationId: string, application: Docume
       updatedByName: who.name,
       updatedAt: FieldValue.serverTimestamp(),
       sent: null,
+      // What was emailed before, and today's count, outlive the revision.
+      emails: current?.emails ?? [],
+      emailDay: current?.emailDay ?? "",
+      emailCount: current?.emailCount ?? 0,
     });
     transaction.set(reviewRef, {
       organizationId: organizationId || null,
       jobId: application.jobId ?? "",
       offerLetter: offerLetterSummary({ revision: next, language: input.language, sentAt: null, sentByName: "" }),
     }, { merge: true });
-    return next;
+    return { next, emails: current?.emails ?? [] };
   });
   const label = `${application.name ?? ""} · ${application.jobTitle ?? ""}`;
-  await audit(organizationId, who, applicationId, label, "offer_letter_saved", `Offer letter revision ${revision} saved (${input.language}): ${label}`);
-  return { letter: toLetter({ ...input, revision, updatedAt: Date.now(), updatedByName: who.name, sent: null }) };
+  await auditLetter(organizationId, who, applicationId, label, "offer_letter_saved", `Offer letter revision ${revision} saved (${input.language}): ${label}`);
+  return { letter: toLetter({ ...input, revision, updatedAt: Date.now(), updatedByName: who.name, sent: null, emails }) };
 }
 
 export async function markOfferSent(applicationId: string, application: DocumentData, reviewRef: DocumentReference, who: LetterCaller, data: Data, undo: boolean): Promise<Data> {
@@ -186,6 +194,9 @@ export async function markOfferSent(applicationId: string, application: Document
   const letter = await getFirestore().runTransaction(async (transaction) => {
     const current = (await transaction.get(ref)).data();
     if (!current) throw new HttpsError("failed-precondition", "There is no offer letter for this application yet (ZPLT-OFR-003).");
+    if (undo && current.sent?.emailId && current.sent.notDelivered !== true) {
+      throw new HttpsError("failed-precondition", "Zebron emailed this letter, so it stays marked as sent (ZPLT-OFR-005).");
+    }
     transaction.update(ref, { sent, sentUpdatedAt: FieldValue.serverTimestamp() });
     transaction.set(reviewRef, {
       offerLetter: offerLetterSummary({ revision: current.revision ?? 1, language: current.language ?? "en", sentAt: sent?.at ?? null, sentByName: sent?.byName ?? "" }),
@@ -194,7 +205,7 @@ export async function markOfferSent(applicationId: string, application: Document
   });
   const organizationId = typeof application.organizationId === "string" ? application.organizationId : "";
   const label = `${application.name ?? ""} · ${application.jobTitle ?? ""}`;
-  await audit(organizationId, who, applicationId, label, undo ? "offer_letter_unsent" : "offer_letter_sent",
+  await auditLetter(organizationId, who, applicationId, label, undo ? "offer_letter_unsent" : "offer_letter_sent",
     undo ? `Offer letter no longer marked as sent: ${label}` : `Offer letter marked as sent by ${who.name}: ${label}${note ? ` (${note})` : ""}`);
   return { letter: toLetter(letter) };
 }

@@ -10,7 +10,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ReviewedApplication } from '../../../core/models/job.model';
 import { EMPLOYEE_TYPE_LABELS, EmployeeType, dateInputMillis, dateInputValue } from '../../companies/employees.service';
 import { JobApplicationService } from '../job-application.service';
-import { OfferLetter, offerLetterBlocks, offerLetterFileName, offerLetterHtml } from './offer-letter-template';
+import { OfferEmailOptions, OfferLetter, offerLetterBlocks, offerLetterFileName, offerLetterHtml } from './offer-letter-template';
 
 export interface OfferLetterDialogData {
   application: ReviewedApplication;
@@ -23,7 +23,9 @@ export interface OfferLetterDialogData {
  * Offer or Hired. Owners and administrators write it (form with a live
  * preview, saved as a new revision); owners, administrators and managers
  * print it, download it for Word, copy the candidate's email and mark it as
- * sent. Zebron sends nothing to the candidate: the person sends it.
+ * sent, or press "Send by email": after a check of the sender and the address,
+ * Zebron emails the letter as a PDF (ZEB-PLT-ARC-004 §12). Nothing is sent
+ * without that press and confirmation.
  */
 @Component({
   selector: 'app-offer-letter-dialog',
@@ -43,7 +45,7 @@ export interface OfferLetterDialogData {
 
       <div class="min-h-0 flex-1 overflow-y-auto p-5 text-sm">
         <p class="m-0 rounded-lg bg-amber-50 p-3 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-100" data-testid="offer-letter-law-note">
-          {{ 'This letter is a template. Check it against the labour law of your country, and your own contracts, before you send it. Zebron does not send it: you send it to the candidate yourself.' | t }}
+          {{ 'This letter is a template. Check it against the labour law of your country, and your own contracts, before you send it. Zebron sends it only when you press Send by email and confirm.' | t }}
         </p>
 
         @if (loading()) {
@@ -119,24 +121,75 @@ export interface OfferLetterDialogData {
 
           @if (!editing() && letter()!.revision) {
             <div class="mt-4 flex flex-wrap gap-2" data-testid="offer-letter-actions">
+              <button type="button" (click)="openSend()" [disabled]="busy() || !!options()" class="action !border-brand !bg-brand text-white disabled:opacity-60" data-testid="offer-letter-email"><mat-icon aria-hidden="true">send</mat-icon>{{ (letter()!.sent?.emailId ? 'Send again by email' : 'Send by email') | t }}</button>
               <button type="button" (click)="print()" class="action"><mat-icon aria-hidden="true">print</mat-icon>{{ 'Print or save as PDF' | t }}</button>
               <button type="button" (click)="download()" class="action" data-testid="offer-letter-download"><mat-icon aria-hidden="true">download</mat-icon>{{ 'Download for Word (.doc)' | t }}</button>
               <button type="button" (click)="copyEmail()" class="action"><mat-icon aria-hidden="true">content_copy</mat-icon>{{ 'Copy email address' | t }}</button>
               <a [href]="mailto()" class="action"><mat-icon aria-hidden="true">mail</mat-icon>{{ 'Open my email' | t }}</a>
               @if (canEdit()) {
-                <button type="button" (click)="editing.set(true)" class="action"><mat-icon aria-hidden="true">edit</mat-icon>{{ 'Edit letter' | t }}</button>
+                <button type="button" (click)="closeSend(); editing.set(true)" class="action"><mat-icon aria-hidden="true">edit</mat-icon>{{ 'Edit letter' | t }}</button>
               }
             </div>
             <p class="mt-2 text-xs text-slate-500">{{ '"Open my email" starts an empty email to {email}: attach the letter yourself.' | t: { email: data.application.email } }}</p>
 
+            @if (sendError()) { <p class="mt-3 text-red-700 dark:text-red-300" role="alert" data-testid="offer-letter-email-error">{{ sendError() }}</p> }
+
+            @if (options(); as o) {
+              <section class="mt-4 rounded-xl border-2 border-brand p-4" data-testid="offer-letter-email-check">
+                <h3 class="m-0 text-base font-semibold">{{ 'Send by email' | t }}</h3>
+                <p class="m-0 mt-3 text-xs text-slate-500">{{ 'This letter goes to' | t }}</p>
+                <p class="m-0 break-all text-lg font-semibold" data-testid="offer-letter-email-to">{{ o.to }}</p>
+                <p class="m-0 text-xs text-slate-500">{{ 'The candidate typed this address when applying. Check it: the letter may show the pay.' | t }}</p>
+
+                @if (o.reason) {
+                  <p class="mt-3 text-red-700 dark:text-red-300" role="alert">{{ o.reason | t }}</p>
+                } @else if (!o.senders.length) {
+                  <p class="mt-3 text-red-700 dark:text-red-300" role="alert">{{ 'Your organization has no Mailbox and your own email address is not confirmed, so the candidate could not reply. Confirm your address, or send the letter yourself.' | t }}</p>
+                } @else {
+                  @if (o.senders.length > 1) {
+                    <label class="field mt-3">{{ 'Send from' | t }}
+                      <select [ngModel]="senderId()" (ngModelChange)="chooseSender($event)" [disabled]="busy()" data-testid="offer-letter-email-sender">
+                        @for (s of o.senders; track s.id) { <option [value]="s.id">{{ s.name }}</option> }
+                      </select>
+                    </label>
+                  } @else {
+                    <p class="m-0 mt-3"><strong>{{ 'Send from' | t }}:</strong> {{ o.senders[0].name }}</p>
+                  }
+                  @if (sender(); as s) { <p class="m-0 mt-1 break-words text-xs text-slate-500">{{ 'Replies go to {email}.' | t: { email: s.replyTo } }}</p> }
+
+                  <div class="mt-3 rounded-lg bg-slate-50 p-3 dark:bg-slate-800">
+                    <p class="m-0 font-semibold">{{ o.subject }}</p>
+                    <p class="m-0 mt-2 whitespace-pre-line">{{ o.message }}</p>
+                  </div>
+                  <button type="button" (click)="openPdf()" class="action mt-3"><mat-icon aria-hidden="true">description</mat-icon>{{ 'See the attached PDF' | t }}</button>
+
+                  @if (late()) { <p class="mt-3 text-amber-800 dark:text-amber-200">{{ 'The reply-by date has passed. Change it in the letter first.' | t }}</p> }
+                  @if (letter()!.sent?.emailId && !letter()!.sent?.notDelivered) { <p class="mt-3 text-amber-800 dark:text-amber-200">{{ 'This letter was already emailed. The candidate gets it a second time.' | t }}</p> }
+                  @if (o.testOnly) { <p class="mt-3 text-amber-800 dark:text-amber-200" data-testid="offer-letter-email-test">{{ 'Test site: this address gets no email. The letter is only marked as sent, to try the steps.' | t }}</p> }
+                }
+
+                <div class="mt-4 flex flex-wrap gap-2">
+                  @if (!o.reason && o.senders.length) {
+                    <button type="button" (click)="send()" [disabled]="busy() || late()" class="h-10 rounded-full bg-brand px-4 font-semibold text-white disabled:opacity-60" data-testid="offer-letter-email-send">{{ (busy() ? 'Sending...' : 'Send the letter') | t }}</button>
+                  }
+                  <button type="button" (click)="closeSend()" [disabled]="busy()" class="h-10 rounded-full border border-slate-300 px-4 font-semibold dark:border-slate-600">{{ 'Cancel' | t }}</button>
+                </div>
+              </section>
+            }
+
             <section class="mt-4 rounded-xl border border-slate-200 p-3 dark:border-slate-700" data-testid="offer-letter-sent">
-              @if (letter()!.sent; as sent) {
+              @if (letter()!.sent?.notDelivered) {
+                <p class="m-0 mb-2 rounded-lg bg-red-50 p-3 text-red-800 dark:bg-red-950 dark:text-red-200" role="alert" data-testid="offer-letter-not-delivered">{{ 'Not delivered: the email did not reach the candidate. Call them to check the address, then send the letter another way.' | t }}</p>
+              }
+              @if (delivered(); as sent) {
                 <p class="m-0 font-semibold text-emerald-700 dark:text-emerald-300">
                   <mat-icon aria-hidden="true" class="!h-5 !w-5 align-middle !text-[20px]">mark_email_read</mat-icon>
                   {{ 'Sent on {date} by {name}' | t: { date: (sent.at | date: 'mediumDate') ?? '', name: sent.byName } }}
                 </p>
                 @if (sent.note) { <p class="m-0 mt-1 text-slate-600 dark:text-slate-300">{{ sent.note }}</p> }
-                <button type="button" (click)="markSent(true)" [disabled]="busy()" class="mt-2 text-sm font-semibold text-brand hover:underline">{{ 'Not sent after all' | t }}</button>
+                @if (!sent.emailId) {
+                  <button type="button" (click)="markSent(true)" [disabled]="busy()" class="mt-2 text-sm font-semibold text-brand hover:underline">{{ 'Not sent after all' | t }}</button>
+                }
               } @else {
                 <p class="m-0 font-semibold">{{ 'Mark as sent' | t }}</p>
                 <p class="m-0 text-xs text-slate-500">{{ 'After you send the letter yourself (email, WhatsApp, by hand), record it here.' | t }}</p>
@@ -145,6 +198,21 @@ export interface OfferLetterDialogData {
                   <label class="field min-w-[12rem] flex-1">{{ 'Note (optional)' | t }}<input [(ngModel)]="sentNote" maxlength="500" [placeholder]="'For example: sent by email' | t" /></label>
                   <button type="button" (click)="markSent(false)" [disabled]="busy()" class="h-10 rounded-full bg-brand px-4 font-semibold text-white disabled:opacity-60" data-testid="offer-letter-mark-sent">{{ 'Mark as sent' | t }}</button>
                 </div>
+              }
+              @if (letter()!.emails?.length) {
+                <h3 class="m-0 mt-4 text-sm font-semibold">{{ 'Emails sent by Zebron' | t }}</h3>
+                <ul class="m-0 mt-1 list-none p-0" data-testid="offer-letter-emails">
+                  @for (email of letter()!.emails; track email.id) {
+                    <li class="flex flex-wrap items-center gap-x-3 border-t border-slate-200 py-2 dark:border-slate-700">
+                      <span class="min-w-0 flex-1 break-words">
+                        {{ 'Revision {n} to {email}, {date}, by {name}' | t: { n: email.revision, email: email.to, date: (email.at | date: 'medium') ?? '', name: email.byName } }}
+                        @if (email.status === 'not_delivered') { <strong class="text-red-700 dark:text-red-300">· {{ 'Not delivered' | t }}</strong> }
+                        @if (email.status === 'test') { <strong class="text-amber-800 dark:text-amber-200">· {{ 'Test, no email left' | t }}</strong> }
+                      </span>
+                      <button type="button" (click)="openPdf(email.id)" class="font-semibold text-brand hover:underline">{{ 'See the PDF sent' | t }}</button>
+                    </li>
+                  }
+                </ul>
               }
             </section>
           }
@@ -178,6 +246,20 @@ export class OfferLetterDialogComponent {
   protected readonly letter = signal<OfferLetter | null>(null);
   protected readonly canEdit = signal(false);
   protected readonly editing = signal(false);
+  /** The sent record, unless the email came back. */
+  protected readonly delivered = computed(() => {
+    const sent = this.letter()?.sent;
+    return sent && !sent.notDelivered ? sent : null;
+  });
+  /** The "Send by email" step, open while this is set. */
+  protected readonly options = signal<OfferEmailOptions | null>(null);
+  protected readonly senderId = signal('');
+  protected readonly sendError = signal('');
+  protected readonly sender = computed(() => this.options()?.senders.find((s) => s.id === this.senderId()) ?? null);
+  /** The letter asks for an answer before today. */
+  protected readonly late = computed(() => (this.letter()?.replyBy ?? Infinity) + 86400000 < Date.now());
+  /** One per confirmation: pressing Send again after a lost connection never sends twice. */
+  private requestId = '';
   /** Bumped on every form change so the preview follows. */
   private readonly tick = signal(0);
 
@@ -249,7 +331,7 @@ export class OfferLetterDialogComponent {
     this.busy.set(true);
     this.formError.set('');
     try {
-      const { revision: _r, updatedAt: _u, updatedByName: _n, sent: _s, ...input } = form;
+      const { revision: _r, updatedAt: _u, updatedByName: _n, sent: _s, emails: _e, ...input } = form;
       const { letter } = await this.service.saveOfferLetter(this.data.application.id, input);
       this.letter.set(letter);
       this.fill(letter);
@@ -293,6 +375,74 @@ export class OfferLetterDialogComponent {
     }
   }
 
+  /** Opens the check before sending; nothing is sent yet. */
+  protected async openSend(): Promise<void> {
+    if (this.busy()) return;
+    this.busy.set(true);
+    this.sendError.set('');
+    try {
+      const options = await this.service.offerEmailOptions(this.data.application.id);
+      this.chooseSender(options.defaultSender);
+      this.options.set(options);
+    } catch (error) {
+      this.sendError.set(this.message(error, 'That didn’t work. Try again.'));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /** Another sender is another email, so it gets its own request. */
+  protected chooseSender(id: string): void {
+    this.senderId.set(id);
+    this.requestId = crypto.randomUUID();
+  }
+
+  protected closeSend(): void {
+    this.options.set(null);
+    this.sendError.set('');
+  }
+
+  protected async send(): Promise<void> {
+    const options = this.options();
+    const letter = this.letter();
+    if (this.busy() || !options || !letter) return;
+    this.busy.set(true);
+    this.sendError.set('');
+    try {
+      const result = await this.service.sendOfferLetter(this.data.application.id, {
+        requestId: this.requestId, senderId: this.senderId(), revision: letter.revision, to: options.to,
+      });
+      this.letter.set(result.letter);
+      this.options.set(null);
+      this.toast.success(this.i18n.t(options.testOnly ? 'Test: marked as sent, no email left.' : 'Offer letter sent to {email}.', { email: options.to }));
+      this.report(result.letter);
+    } catch (error) {
+      this.sendError.set(this.message(error, 'The email could not be sent. Press Send again, or send the letter yourself (ZPLT-OFR-007).'));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /** The PDF of the saved letter, or of an email already sent. */
+  protected async openPdf(emailId = ''): Promise<void> {
+    // Opened before the wait, or browsers block it as a pop-up.
+    const win = window.open('', '_blank');
+    if (!win) {
+      this.toast.error(this.i18n.t('Allow pop-ups for Zebron to see the PDF.'));
+      return;
+    }
+    try {
+      const { pdf } = await this.service.offerLetterPdf(this.data.application.id, emailId);
+      const bytes = Uint8Array.from(atob(pdf), (c) => c.charCodeAt(0));
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      win.location.href = url;
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (error) {
+      win.close();
+      this.sendError.set(this.message(error, 'That didn’t work. Try again.'));
+    }
+  }
+
   protected mailto(): string {
     const letter = this.letter();
     const subject = letter?.language === 'fr' ? `Offre d’emploi : ${letter.jobTitle}` : `Job offer: ${letter?.jobTitle ?? ''}`;
@@ -321,11 +471,12 @@ export class OfferLetterDialogComponent {
   }
 
   private report(letter: OfferLetter): void {
-    this.data.changed({ revision: letter.revision, language: letter.language, sentAt: letter.sent?.at ?? null, sentByName: letter.sent?.byName ?? '' });
+    this.data.changed({ revision: letter.revision, language: letter.language, sentAt: letter.sent?.at ?? null, sentByName: letter.sent?.byName ?? '', notDelivered: letter.sent?.notDelivered === true });
   }
 
   private message(error: unknown, fallback: string): string {
     const text = error instanceof Error && error.message && !/^internal$/i.test(error.message) ? error.message : fallback;
-    return this.i18n.t(text);
+    const character = (error as { details?: { character?: string } } | null)?.details?.character;
+    return this.i18n.t(text) + (character ? ` [${character}]` : '');
   }
 }

@@ -267,7 +267,7 @@ export interface ReviewedApplication {
   employeeId?: string | null;
   employerOrganizationId?: string | null;
   /** Offer letter summary (staff only): revision, language, when it was marked as sent. */
-  offerLetter?: { revision: number; language: 'en' | 'fr'; sentAt: number | null; sentByName: string } | null;
+  offerLetter?: { revision: number; language: 'en' | 'fr'; sentAt: number | null; sentByName: string; notDelivered?: boolean } | null;
   createdAt: number | null;
   updatedAt: number | null;
 }
