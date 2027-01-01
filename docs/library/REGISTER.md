@@ -218,6 +218,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-163 | 2026-12-31: onboarding steps tick themselves, Assign training? | `7f4fa29f` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-163-2026-12-31.md` |
 | ZEB-PLT-RN-164 | 2026-12-31: Appointments, staff chosen from a list | `f54409c9` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-164-2026-12-31.md` |
 | ZEB-PLT-RN-165 | 2026-12-31: EduCore, home of the school (platform administrators only) | `e540da70` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-165-2026-12-31.md` |
+| ZEB-PLT-RN-166 | 2026-12-31: booking pages on phones, menu and compact list | `50934862` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-166-2026-12-31.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).

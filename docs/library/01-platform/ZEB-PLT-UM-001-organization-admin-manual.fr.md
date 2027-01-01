@@ -244,6 +244,8 @@ de la carte **Rendez-vous** → **Page de réservation** → **Site web (faculta
 
 ![Une page de réservation vue par une personne connectée : la barre de Zebron, puis l'entreprise](/images/guide/appointments/booking-signed-in.fr.png)
 
+![La page de réservation sur téléphone : le menu ⋮ avec Appeler et la liste Langue](/images/guide/appointments/booking-phone-menu.fr.png)
+
 ### La page À propos de nous (À propos de notre école)
 
 Chaque organisation a une page pour sa **mission, sa vision, sa devise, ses
