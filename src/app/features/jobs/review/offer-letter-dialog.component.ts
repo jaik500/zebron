@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Injector, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
@@ -135,7 +135,7 @@ export interface OfferLetterDialogData {
             @if (sendError()) { <p class="mt-3 text-red-700 dark:text-red-300" role="alert" data-testid="offer-letter-email-error">{{ sendError() }}</p> }
 
             @if (options(); as o) {
-              <section class="mt-4 rounded-xl border-2 border-brand p-4" data-testid="offer-letter-email-check">
+              <section #emailCheck class="mt-4 rounded-xl border-2 border-brand p-4" data-testid="offer-letter-email-check">
                 <h3 class="m-0 text-base font-semibold">{{ 'Send by email' | t }}</h3>
                 <p class="m-0 mt-3 text-xs text-slate-500">{{ 'This letter goes to' | t }}</p>
                 <p class="m-0 break-all text-lg font-semibold" data-testid="offer-letter-email-to">{{ o.to }}</p>
@@ -235,6 +235,8 @@ export class OfferLetterDialogComponent {
   private readonly service = inject(JobApplicationService);
   private readonly toast = inject(HotToastService);
   private readonly i18n = inject(I18nService);
+  private readonly injector = inject(Injector);
+  private readonly emailCheck = viewChild<ElementRef<HTMLElement>>('emailCheck');
 
   protected readonly typeLabels = EMPLOYEE_TYPE_LABELS;
   protected readonly types = Object.keys(EMPLOYEE_TYPE_LABELS) as EmployeeType[];
@@ -384,6 +386,8 @@ export class OfferLetterDialogComponent {
       const options = await this.service.offerEmailOptions(this.data.application.id);
       this.chooseSender(options.defaultSender);
       this.options.set(options);
+      // The check opens under the letter, often below what is visible.
+      afterNextRender({ read: () => this.emailCheck()?.nativeElement.scrollIntoView({ block: 'start' }) }, { injector: this.injector });
     } catch (error) {
       this.sendError.set(this.message(error, 'That didn’t work. Try again.'));
     } finally {
