@@ -7,7 +7,7 @@ version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-22
+approved_on: 2027-01-01
 created: 2026-12-22
 last_reviewed: 2026-12-22
 next_review: 2027-06-22
@@ -344,4 +344,4 @@ add one in Country profiles when an official number is confirmed.
 | 0.1 | 2026-12-22 | Zebron platform team (written with Claude) | First draft, from the owner's proposal of 22 December 2026 and the code as of commit `278b8bd` |
 | 1.0 | 2026-12-22 | Zebron owner | Approved ("Approve, start phase 1") |
 | 1.1 | 2026-12-22 | Zebron platform team (written with Claude) | §13: what phase 1 built (register, resolver, country profiles, first users); organization layer moved to phase 2 |
-| 1.2 | 2026-12-22 | Zebron platform team (written with Claude) | §6: points to ZEB-PLT-ARC-005 for the access switches and delegation design. Owner approval needed |
+| 1.2 | 2026-12-22 | Zebron platform team (written with Claude) | §6: points to ZEB-PLT-ARC-005 for the access switches and delegation design. Approved by the Zebron owner on 1 January 2027 |

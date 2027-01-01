@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-010
 title: "Subscriptions paid by hand: invoices, receipts, reminders and pauses"
 application: Platform
 type: Architecture
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Subscriptions paid by hand: invoices, receipts, reminders and pauses
 
-**Status:** step 1 of the plan in ZEB-PLT-STR-004. The owner accepted it on 1 January 2027 ("Yes, start step 1"). It is for staging; it goes to zebron.org only on the owner's word.
+**Status:** step 1 of the plan in ZEB-PLT-STR-004. The owner accepted it on 1 January 2027 ("Yes, start step 1"). Checked on staging the same day, then released to zebron.org on the owner's word ("Yes, release it", ZEB-PLT-RN-177). No subscription is started for a real customer before the open questions of §8 are answered.
 
 ## 1. What it does
 
@@ -119,3 +119,4 @@ Done with two demo shops and a test seller: start, a wrong amount refused, the p
 | --- | --- | --- | --- |
 | 0.1 | 2027-01-01 | Zebron platform team (written with Claude) | First version, with the build for staging |
 | 0.2 | 2027-01-01 | Zebron platform team (written with Claude) | §10: staging check |
+| 0.3 | 2027-01-01 | Zebron platform team (written with Claude) | Released to zebron.org (ZEB-PLT-RN-177) |

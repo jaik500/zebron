@@ -19,7 +19,7 @@ const LARGEST = 1_000_000;
   template: `
     <h2 mat-dialog-title>Import questions</h2>
     <mat-dialog-content>
-      <div class="space-y-4 text-sm text-gray-700">
+      <div class="space-y-4 py-4 text-sm text-gray-700">
         <ol class="list-decimal space-y-1 pl-5">
           <li>Download the model file and open it in Excel or Google Sheets.</li>
           <li>Write one question on each line, in English and in French. <b>Right answer</b> is the number of the choice.</li>

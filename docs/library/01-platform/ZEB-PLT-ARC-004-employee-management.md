@@ -7,7 +7,7 @@ version: 1.4
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-22
+approved_on: 2027-01-01
 created: 2026-12-22
 last_reviewed: 2026-12-23
 next_review: 2027-06-22
@@ -267,7 +267,7 @@ hire. One scheduled job: the retention clean-up, daily, one query on `deleteAfte
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-22 | Zebron platform team (written with Claude) | First draft, after Apply on Zebron, organization applications and interviews were built |
 | 1.0 | 2026-12-22 | Zebron platform team (written with Claude) | Approved by the owner; decisions recorded in section 9 |
-| 1.1 | 2026-12-22 | Zebron platform team (written with Claude) | Phase 2 built (section 10): documents, onboarding checklists, My employment, daily retention clean-up; checklist kept on the record. Owner approval needed |
-| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Decision 4 recorded (letter generated, sent manually, no email); phase 3 built (section 11): offer letters. Owner approval needed |
-| 1.3 | 2026-12-31 | Zebron platform team (written with Claude) | Onboarding: the account and training steps tick themselves; Assign training? (asked by the owner on 31 December 2026). Owner approval needed |
-| 1.4 | 2027-01-01 | Zebron platform team (written with Claude) | Decision 4 changed by the owner: Send by email (section 12). Released on 1 January 2027 (ZEB-PLT-RN-172). Owner approval needed |
+| 1.1 | 2026-12-22 | Zebron platform team (written with Claude) | Phase 2 built (section 10): documents, onboarding checklists, My employment, daily retention clean-up; checklist kept on the record. Approved by the Zebron owner on 1 January 2027 |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Decision 4 recorded (letter generated, sent manually, no email); phase 3 built (section 11): offer letters. Approved by the Zebron owner on 1 January 2027 |
+| 1.3 | 2026-12-31 | Zebron platform team (written with Claude) | Onboarding: the account and training steps tick themselves; Assign training? (asked by the owner on 31 December 2026). Approved by the Zebron owner on 1 January 2027 |
+| 1.4 | 2027-01-01 | Zebron platform team (written with Claude) | Decision 4 changed by the owner: Send by email (section 12). Released on 1 January 2027 (ZEB-PLT-RN-172). Approved by the Zebron owner on 1 January 2027 |

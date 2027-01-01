@@ -7,7 +7,7 @@ version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-05
+approved_on: 2027-01-01
 created: 2026-12-05
 last_reviewed: 2026-12-05
 next_review: 2027-12-05
@@ -255,8 +255,8 @@ read in the repository and summarised into articles.
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-05 | Zebron platform team | First version, approved by the Zebron owner |
 | 1.1 | 2026-12-07 | Zebron platform team | Section 7: document types AGR (agreement templates) and COM (external communication templates), for the Partnerships library in `03-business-operations/partnerships/` |
-| 1.2 | 2026-12-22 | Zebron platform team (written with Claude) | Section 7: area code INV (Zebron Assets & Inventory), error IDs `ZINV-...`; section 6: folder `02-applications/assets-inventory/`. Awaiting the owner's approval with ZEB-INV-ARC-001 |
+| 1.2 | 2026-12-22 | Zebron platform team (written with Claude) | Section 7: area code INV (Zebron Assets & Inventory), error IDs `ZINV-...`; section 6: folder `02-applications/assets-inventory/`. Approved by the Zebron owner on 1 January 2027 |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Sections 6 and 8: folder `03-business-operations/training/`, and the internal staff training kit in French and English. Approved by the Zebron owner on 23 December 2026 with ZEB-OPS-TM-001 to 005 |
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Every change also writes or corrects the training guide for the people it affects (the owner's instruction of 23 December 2026) |
-| 1.5 | 2026-12-24 | Zebron platform team (written with Claude) | §9: pictures of the main steps in manuals, training guides and articles. Owner approval needed |
-| 1.6 | 2026-12-26 | Zebron platform team (written with Claude) | Section 7: area code EDU (Zebron EduCore); section 6: folder `02-applications/educore/`. Owner approval needed |
+| 1.5 | 2026-12-24 | Zebron platform team (written with Claude) | §9: pictures of the main steps in manuals, training guides and articles. Approved by the Zebron owner on 1 January 2027 |
+| 1.6 | 2026-12-26 | Zebron platform team (written with Claude) | Section 7: area code EDU (Zebron EduCore); section 6: folder `02-applications/educore/`. Approved by the Zebron owner on 1 January 2027 |

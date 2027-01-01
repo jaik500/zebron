@@ -4,12 +4,12 @@ title: Platform Architecture
 application: Platform
 type: Architecture
 version: 1.2
-status: Draft
+status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-05
+approved_on: 2027-01-01
 created: 2026-12-05
-last_reviewed: 2026-12-05
+last_reviewed: 2027-01-01
 next_review: 2027-12-05
 classification: Internal
 language: en
@@ -262,4 +262,4 @@ never appear in code or documents.
 | 0.1 | 2026-12-05 | Zebron platform team | First draft, from ZEBRON-CONTEXT.md and the approved hosting decision |
 | 1.0 | 2026-12-05 | Zebron platform team | Approved by the Zebron owner |
 | 1.1 | 2026-12-05 | Zebron platform team | POS database `zebron-pos` in europe-west9 and POS on staging; data residency limit and principle |
-| 1.2 | 2027-01-01 | Zebron platform team (written with Claude) | Website: pages drawn by the server and kept ready, job list per country. Owner approval needed |
+| 1.2 | 2027-01-01 | Zebron platform team (written with Claude) | Website: pages drawn by the server and kept ready, job list per country. Approved by the Zebron owner on 1 January 2027 |

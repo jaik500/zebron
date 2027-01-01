@@ -3,7 +3,7 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.15
+version: 0.16
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -732,7 +732,7 @@ ZEB-PLT-UM-002 §15.
 
 | Field | Value |
 | --- | --- |
-| Application | Platform (Admin → Subscriptions). Staging only, not on zebron.org yet |
+| Application | Platform (Admin → Subscriptions) |
 | Severity | Low: nothing is written when a message is shown. Medium for 010, 011 and 013, where a payment may be recorded twice or wrongly |
 | Where | `subscriptionAction` |
 
@@ -960,4 +960,5 @@ ZEB-PLT-UM-002 §15.
 | 0.12 | 2026-12-31 | Zebron platform team (written with Claude) | ZPLT-QUZ-053 to 056, and the words of 004 and 017: quizzes with other numbers of questions, corrections, past quizzes |
 | 0.13 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-OFR-005 to 007: offer letters by email (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
 | 0.14 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-BIL-001 to 020: subscriptions and payments (staging only) |
-| 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-QUZ-057 and 058: several quizzes and sponsors (staging only) |
+| 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions are on zebron.org since 1 January 2027 |
+| 0.16 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-QUZ-057 and 058: several quizzes and sponsors (staging only) |

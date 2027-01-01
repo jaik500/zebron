@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.59
+version: 1.60
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -165,7 +165,7 @@ For organizations:
 | --- | --- |
 | Ordering without a person, sending orders to suppliers, paying invoices, reminders by email or SMS in Assets & Inventory | Not built. A rule can prepare a draft request; a person checks it. The organization sends the order itself. |
 | Showing response times to the people who ask, public holidays in the opening hours, tickets answered or closed automatically | Not built. Response times are for the managers. |
-| Online payment for organizations (MTN, Orange, card) | Not built. Subscriptions paid outside Zebron and recorded by hand are on staging only. Quote only a price shown on /pricing. If it says "Prices are being prepared", pass the question to the Zebron owner. |
+| Online payment for organizations (MTN, Orange, card) | Not built. Subscriptions paid outside Zebron and recorded by hand are on zebron.org, but no real customer has one yet. Quote only a price shown on /pricing. If it says "Prices are being prepared", pass the question to the Zebron owner. |
 | Payment, delivery or buyer protection in Market and Services | People pay each other outside Zebron. |
 | Turning a feature off for managers only | The role decides what a person can do. |
 | Payroll, electronic signatures, group calls | Not available. |
@@ -237,4 +237,5 @@ For organizations:
 | 1.56 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the portals are on staging. Approved by the Zebron owner on 1 January 2027 |
 | 1.57 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions paid by hand (staging only). Owner approval needed |
 | 1.58 | 2027-01-01 | Zebron platform team (written with Claude) | Weekly quiz: import of questions (staging only). Owner approval needed |
-| 1.59 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor, on staging only. Owner approval needed |
+| 1.59 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
+| 1.60 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor, on staging only. Owner approval needed |

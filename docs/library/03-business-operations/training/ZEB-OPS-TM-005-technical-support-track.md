@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.45
+version: 1.46
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -297,7 +297,7 @@ You may be asked for numbers. Learn module 16 first.
 
 ### Subscription questions
 
-On staging only, not on zebron.org yet. Support never records a payment: pass it to a
+No real customer has one yet. Support never records a payment: pass it to a
 platform administrator with the invoice number and the reference.
 
 | Question | Answer |
@@ -987,4 +987,5 @@ number of sales, exact message, and "nothing was cleared".
 | 1.42 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-OFR-005 to 007: offer letters by email (released on 1 January 2027, ZEB-PLT-RN-172). Approved by the Zebron owner on 1 January 2027 |
 | 1.43 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and portals (not on staging yet), in place of Coming soon. Approved by the Zebron owner on 1 January 2027 |
 | 1.44 | 2027-01-01 | Zebron platform team (written with Claude) | Subscription questions (staging only). Owner approval needed |
-| 1.45 | 2027-01-01 | Zebron platform team (written with Claude) | Questions about several quizzes and sponsors (staging only). Owner approval needed |
+| 1.45 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
+| 1.46 | 2027-01-01 | Zebron platform team (written with Claude) | Questions about several quizzes and sponsors (staging only). Owner approval needed |

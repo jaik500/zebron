@@ -3,11 +3,11 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.48
+version: 1.49
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-31
+approved_on: 2027-01-01
 created: 2026-12-05
 last_reviewed: 2027-01-01
 next_review: 2027-06-06
@@ -236,7 +236,9 @@ ownership**…). Reject with a note. Terminations are acknowledged, not rejected
 The **Partner agreement** tab edits the agreement: saving creates a new version
 that every owner is asked to accept.
 
-**Subscriptions** (**Admin → Subscriptions**; on staging only, not on zebron.org yet)
+**Subscriptions** (**Admin → Subscriptions**)
+
+> Do not start one for a real customer before the owner has the accountant's and the lawyer's answers and the seller details are filled in.
 
 What organizations pay for and until when. Payments are made outside Zebron and
 recorded here. An organization without a subscription is never invoiced or paused.
@@ -582,6 +584,8 @@ closes, marks and finishes each quiz by itself, within about 10 minutes.
 6. **Use again**, on a finished or cancelled quiz, makes a new draft with the
    same questions. The old quiz, its results and its badges do not change.
 
+![The import window: the questions found, the line to complete, and Add or Replace](/images/guide/quiz/admin-import.en.png)
+
 ![A true or false question in a draft, with the mark of a question used before](/images/guide/quiz/admin-question.en.png)
 
 ![Take from past quizzes: the date, how many had it right, and the Take button](/images/guide/quiz/admin-past-questions.en.png)
@@ -924,7 +928,8 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.42 | 2026-12-31 | Zebron owner | Approved 1.41 to 1.42 ("approve the updated manual and staff training") |
 | 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §10: reviews of Market sellers and services, texts about sellers under 18. On staging. Approved by the Zebron owner on 31 December 2026 |
 | 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §11: the weekly quiz has 3 to 20 questions of 2 to 6 choices, True or false, a chosen badge, **Edit questions** until somebody has played, **Take from past quizzes** and **Use again** (staging). Approved by the Zebron owner on 31 December 2026 |
-| 1.45 | 2027-01-01 | Zebron platform team (written with Claude) | §9: **Send by email** for offer letters, and the Resend webhook events it needs (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
+| 1.45 | 2027-01-01 | Zebron platform team (written with Claude) | §9: **Send by email** for offer letters, and the Resend webhook events it needs (released on 1 January 2027, ZEB-PLT-RN-172). Approved by the Zebron owner on 1 January 2027 |
 | 1.46 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Subscriptions, payments recorded by hand, invoices and receipts (staging only). Owner approval needed |
 | 1.47 | 2027-01-01 | Zebron platform team (written with Claude) | §11: **Import questions** for the weekly quiz, from a CSV file (staging only). Owner approval needed |
-| 1.48 | 2027-01-01 | Zebron platform team (written with Claude) | §11: several quizzes at the same time, and quizzes with a sponsor (staging only). Owner approval needed |
+| 1.48 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Subscriptions are on zebron.org since 1 January 2027; none for a real customer yet. Owner approval needed |
+| 1.49 | 2027-01-01 | Zebron platform team (written with Claude) | §11: several quizzes at the same time, and quizzes with a sponsor (staging only). Owner approval needed |

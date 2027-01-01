@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.92
+version: 1.93
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1208,7 +1208,7 @@ and how to start ».
 
 ### Un abonnement, de l’accord au reçu (20 minutes, exercice en staging)
 
-**En staging seulement, pas encore sur zebron.org.**
+**Faites l’exercice en staging seulement.** N’en commencez pas pour un vrai client avant que le propriétaire ait les réponses du comptable et de l’avocat et que les coordonnées du vendeur soient remplies.
 
 **Pour qui :** les administrateurs de la plateforme. **Il faut :** le rôle **Platform
 Administrator** en staging, et un tarif d’essai publié.
@@ -1228,8 +1228,6 @@ erreur, et dire ce qui se passe quand personne ne paie.
 C’est terminé quand l’organisation est **Active** avec le bon **Paid until**.
 
 **Exercice (staging)**
-
-![Enregistrer le paiement : comment il est arrivé, le jour, sa référence et le montant entier (page en anglais)](/images/guide/subscriptions/record-payment.en.png)
 
 ![La carte Abonnement sur un téléphone : une facture attend, avec le dernier jour avant la pause et comment payer](/images/guide/subscriptions/card.fr.png)
 
@@ -2172,4 +2170,5 @@ school, from the switch to the class lists (whole process) ».
 | 1.89 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : un abonnement, de l’accord au reçu (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.90 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : le menu **⋮** de la page des offres, avec une image. Approbation du propriétaire nécessaire |
 | 1.91 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : **Import questions** pour le quiz de la semaine (en staging seulement). Approbation du propriétaire nécessaire |
-| 1.92 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 9 et 15 : plusieurs quiz, et un quiz avec un sponsor, de l’accord aux totaux (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.92 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |
+| 1.93 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 9 et 15 : plusieurs quiz, et un quiz avec un sponsor, de l’accord aux totaux (en staging seulement). Approbation du propriétaire nécessaire |

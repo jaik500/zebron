@@ -3,7 +3,7 @@ id: ZEB-PLT-SEC-002
 title: "Record of processing: what Zebron stores, where, why and for how long"
 application: Platform
 type: Security
-version: 0.14
+version: 0.15
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -64,7 +64,7 @@ facts to confirm in the Google Cloud console before the record is approved.
 | Resources and their reports (`resources`, `resourceReports`) | Mostly organization contact details; the name and email of whoever reports a problem | Keep the resource listings correct | Public (listings); administrators (reports) | Listings while current; reports **To decide** |
 | Contact and support (`contactMessages`, `supportTickets`, `inboundMessages`, `outboundMessages`, `sentMessages`, `platformMailboxes`) | Name, email, phone, message text, attachments | Answer questions and support requests | Platform administrators and support | **To decide** (suggested: 2 years after the last message) |
 | Offer letters (`jobOfferLetters` with `emails`, `offerLetterDeliveries`) | Candidate's name and email, job, pay, start date, who sent the letter and when, an exact copy of each letter emailed | Make an offer of employment and prove what was offered | The organization's owners, administrators and managers (never in the browser directly); Zebron platform administrators for Zebron's jobs | **To decide** (no automatic deletion yet); Resend keeps its copy 30 days |
-| Subscriptions of organizations (`subscriptions`, `subscriptionInvoices`, `subscriptionPayments`, `subscriptionReferences`; staging only, not on zebron.org yet) | Billing contact's name and address, the organization's tax numbers, payment reference, method and day; which administrator recorded it | Invoice, receipt, reminders; prove what was paid | Managers and above of the organization; platform administrators | **To decide** (tax rules may set a minimum) |
+| Subscriptions of organizations (`subscriptions`, `subscriptionInvoices`, `subscriptionPayments`, `subscriptionReferences`) | Billing contact's name and address, the organization's tax numbers, payment reference, method and day; which administrator recorded it | Invoice, receipt, reminders; prove what was paid | Managers and above of the organization; platform administrators | **To decide** (tax rules may set a minimum) |
 | Donations (Stripe Checkout) | Name and email given to Stripe; Zebron keeps the amount, date and email | Accept donations and thank donors | Platform administrators | **To decide** (tax rules may set a minimum) |
 | Help assistant and AI tools (`aiUsage`, `aiUsageDaily`, `aiUsageLog`, `assistantUsage`) | User id, which tool, token counts and cost; **not the questions or answers** | Limit use and pay for the AI service | Platform administrators | **To decide** (suggested: 13 months) |
 | Abuse protection (`formSubmissionLimits`, reCAPTCHA) | Counters per form; reCAPTCHA signals sent to Google | Stop spam on public forms | Nobody (automatic) | 2 days (automatic) |
@@ -134,4 +134,5 @@ an authorization), and should more of the data move to europe-west9?
 | 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org |
 | 0.12 | 2027-01-01 | Zebron platform team (written with Claude) | Offer letters, and the copies of those emailed (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
 | 0.13 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions: invoices and payments recorded by hand (staging only) |
-| 0.14 | 2027-01-01 | Zebron platform team (written with Claude) | Quizzes with a sponsor: who opened the quiz is kept to count people, and the sponsor receives totals only |
+| 0.14 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions are on zebron.org since 1 January 2027 |
+| 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | Quizzes with a sponsor: who opened the quiz is kept to count people, and the sponsor receives totals only |

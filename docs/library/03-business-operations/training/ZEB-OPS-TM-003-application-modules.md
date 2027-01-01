@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.92
+version: 1.93
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1140,7 +1140,7 @@ start".
 
 ### A subscription, from the agreement to the receipt (20 minutes, exercise on staging)
 
-**On staging only, not on zebron.org yet.**
+**Do the exercise on staging only.** Do not start one for a real customer before the owner has the accountant's and the lawyer's answers and the seller details are filled in.
 
 **Who it is for:** platform administrators. **You need:** the role **Platform
 Administrator** on staging, and a published test price.
@@ -1211,6 +1211,8 @@ step.
 The quiz is complete when its page says **Finished**.
 
 ![A scheduled quiz nobody has played: the Edit questions button](/images/guide/quiz/admin-edit.en.png)
+
+![The import window: the questions found, the line to complete, and Add or Replace](/images/guide/quiz/admin-import.en.png)
 
 **Exercise (staging)**
 
@@ -2050,4 +2052,5 @@ switch to the class lists (whole process)".
 | 1.89 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: a subscription, from the agreement to the receipt (staging only). Owner approval needed |
 | 1.90 | 2027-01-01 | Zebron platform team (written with Claude) | Module 3: the **⋮** menu of the job board, with a picture. Owner approval needed |
 | 1.91 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: **Import questions** for the weekly quiz (staging only). Owner approval needed |
-| 1.92 | 2027-01-01 | Zebron platform team (written with Claude) | Modules 9 and 15: several quizzes, and a quiz with a sponsor from the agreement to the totals (staging only). Owner approval needed |
+| 1.92 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
+| 1.93 | 2027-01-01 | Zebron platform team (written with Claude) | Modules 9 and 15: several quizzes, and a quiz with a sponsor from the agreement to the totals (staging only). Owner approval needed |
