@@ -437,7 +437,9 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   when first opened. Firestore keeps data on the device
   (`persistentLocalCache` in firebase-config.ts), deleted at sign-out
   (`AuthService.protectOfflineData`: flag, reload, delete before Firestore
-  opens). Storage uploads set `cacheControl` so the browser caches images.
+  opens). When the browser's storage fails at the start, Firebase says
+  "nobody" although the sign-in is saved: `AuthService` reloads the page
+  once, and reads a refused own profile once more. Storage uploads set `cacheControl` so the browser caches images.
   Community works offline: writes go through `PendingWritesService`
   (`settleWrite`: wait 4 s, then treat as queued; "Waiting to send"),
   posts with photos wait in the `zebron-outbox` IndexedDB queue

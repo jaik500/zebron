@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.112
+version: 1.113
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -873,6 +873,15 @@ Their message settings don't allow it, or they blocked you.
 Profile → **Settings → Change password** while signed in; otherwise open a
 ticket at `/support`.
 
+**I was signed in, but the sign-in page opens.**
+On a busy computer the browser sometimes cannot read your saved sign-in. Zebron
+opens the page again by itself, once. If the sign-in page still shows, wait a
+moment and open the address again before you type your password.
+
+**"Partner access unavailable. Missing or insufficient permissions."**
+Another Zebron tab may have lost its sign-in. Close the other Zebron tabs, wait
+a few seconds, then press **Try Again**. If it stays, ask your organization.
+
 ## 15. Related documents
 
 - ZEB-PLT-UM-001 Organization owner and administrator manual
@@ -1009,3 +1018,4 @@ ticket at `/support`.
 | 1.110 | 2026-12-31 | Zebron platform team (written with Claude) | §9: the Quiz of the Week has 3 to 20 questions, says how many right answers earn the badge, and can be corrected before anybody has played (staging). Approved by the Zebron owner on 31 December 2026 |
 | 1.111 | 2026-12-31 | Zebron platform team (written with Claude) | §7: the **My jobs** button on a job page. Owner approval needed |
 | 1.112 | 2026-12-31 | Zebron platform team (written with Claude) | §7: picture of the **My jobs** button. Owner approval needed |
+| 1.113 | 2026-12-31 | Zebron platform team (written with Claude) | §14: signed in but the sign-in page opens; Partner access unavailable. Owner approval needed |
