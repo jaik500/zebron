@@ -15,6 +15,11 @@ describe('the green bar of a job page', () => {
     expect(FR_MEMBER['My jobs']).toBe('Mes emplois');
   });
 
+  it('says Postuler, not Appliquer, on the Apply button in French', () => {
+    expect(bar).toContain("{{ 'Apply##for' | t }}");
+    expect(bar).not.toContain("'Apply' | t");
+  });
+
   it('shows the link at every width (no hiding class, no retired back arrow)', () => {
     const classes = /routerLink="\/jobs\/my"[\s\S]*?class="([^"]*)"/.exec(bar)![1].split(/\s+/);
     expect(classes).not.toContain('hidden');

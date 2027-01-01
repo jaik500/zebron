@@ -540,6 +540,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   limits.
 - **French:** English text is the translation key (`{{ 'Text' | t }}`);
   French lives in `core/i18n/fr`. Missing French falls back to English.
+  One English word with two French words: a `##note` on the key (`'Apply##for'` is Postuler; never shown).
   Every page but Platform admin (/admin) is translated. `node
   scripts/i18n-untranslated.mjs` lists untranslated text;
   `tests/unit/i18n-coverage.test.ts` stops new gaps. Seeded programs
