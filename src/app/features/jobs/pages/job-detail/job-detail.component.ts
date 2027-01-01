@@ -63,7 +63,7 @@ import { CourseService } from '../../../courses/course.service';
                   data-testid="job-apply-bar"
                   class="inline-flex h-9 items-center gap-1 rounded-lg bg-white px-3 text-sm font-semibold text-brand shadow-sm hover:bg-gray-100"
                 >
-                  {{ 'Apply' | t }}
+                  {{ 'Apply##for' | t }}
                 </a>
               } @else if (barJob.applicationUrl) {
                 <a
@@ -72,7 +72,7 @@ import { CourseService } from '../../../courses/course.service';
                   rel="noopener noreferrer"
                   class="inline-flex h-9 items-center gap-1 rounded-lg bg-white px-3 text-sm font-semibold text-brand shadow-sm hover:bg-gray-100"
                 >
-                  {{ 'Apply' | t }}
+                  {{ 'Apply##for' | t }}
                   <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">open_in_new</mat-icon>
                   <span class="sr-only">{{ '(opens the employer\\'s site)' | t }}</span>
                 </a>
@@ -540,13 +540,13 @@ import { CourseService } from '../../../courses/course.service';
                     : 'Review the requirements and submit your application through the employer.') | t }}
                 </p>
 
-                <!-- Apply (two thirds) and Save (one third) on one line. -->
-                <div class="mt-5 grid grid-cols-3 items-start gap-3">
+                <!-- Save takes the width of its text (long in French: Enregistrer), Apply the rest. -->
+                <div class="mt-5 flex items-start gap-3">
                   @if (currentJob.applyOnZebron) {
                     <a
                       [routerLink]="['/jobs', currentJob.id, 'apply']"
                       data-testid="job-apply"
-                      class="col-span-2 flex h-11 items-center justify-center whitespace-nowrap rounded-lg bg-brand px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark"
+                      class="flex h-11 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-lg bg-brand px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark"
                     >
                       {{ 'Apply Now →' | t }}
                     </a>
@@ -555,16 +555,16 @@ import { CourseService } from '../../../courses/course.service';
                       [href]="currentJob.applicationUrl"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="col-span-2 flex h-11 items-center justify-center whitespace-nowrap rounded-lg bg-brand px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark"
+                      class="flex h-11 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-lg bg-brand px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark"
                     >
                       {{ 'Apply Now →' | t }}
                     </a>
                   } @else {
-                    <div class="col-span-2 flex min-h-11 items-center justify-center rounded-lg bg-gray-50 p-2 text-center text-xs text-gray-500">
+                    <div class="flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-lg bg-gray-50 p-2 text-center text-xs text-gray-500">
                       {{ 'No application link provided.' | t }}
                     </div>
                   }
-                  <div class="col-span-1">
+                  <div class="shrink-0">
                     <app-save-job-button [job]="currentJob" [full]="true" />
                   </div>
                 </div>
