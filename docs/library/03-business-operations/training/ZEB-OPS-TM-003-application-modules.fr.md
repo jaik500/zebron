@@ -1352,7 +1352,7 @@ montrer aux membres où il est, et donner au sponsor les totaux et rien d’autr
 | 2. Titre, heures, sponsor, logo, référence de l’accord signé (**Reference of the signed agreement**) | Zebron | Admin → Pick a Number → **Another quiz** | Rien |
 | 3. Écrire les questions ; le sponsor peut seulement proposer le sujet | Zebron | Le même brouillon | Rien |
 | 4. Les vérifier | Un enseignant | Hors de Zebron | Rien |
-| 5. **Save and schedule**, puis **Copy the RondConnect post** | Zebron | La page du quiz, RondConnect | Le quiz sous **Bientôt**, puis **Ouverts maintenant**, avec **Offert par** |
+| 5. **Save and schedule**, puis **Copy the RondConnect post** | Zebron | La page du quiz, RondConnect | Le quiz sous **Quiz à venir**, puis **Quiz ouverts maintenant**, avec **Offert par** |
 | 6. Jouer | Les membres | Bouton **Quiz** → page **Quiz**, ou le lien de la publication | **Terminé** à côté du quiz |
 | 7. Le résultat | Automatique, en 10 minutes | La même adresse | Score, réponses, badge |
 | 8. **Copy the totals for the sponsor**, puis les envoyer | Zebron | La page du quiz | Le sponsor : trois nombres |

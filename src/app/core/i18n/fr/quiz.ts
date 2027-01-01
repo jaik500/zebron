@@ -157,8 +157,8 @@ export const FR_QUIZ: Readonly<Record<string, string>> = {
   // Several quizzes, and quizzes with a sponsor.
   Quizzes: 'Quiz',
   'All quizzes': 'Tous les quiz',
-  'Open now': 'Ouverts maintenant',
-  'Coming soon': 'Bientôt',
+  'Quizzes open now': 'Quiz ouverts maintenant',
+  'Quizzes coming soon': 'Quiz à venir',
   'Finished quizzes: my results': 'Quiz terminés : mes résultats',
   'No quiz is open at the moment.': 'Aucun quiz n’est ouvert en ce moment.',
   'Play the quiz': 'Jouer',

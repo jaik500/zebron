@@ -1288,7 +1288,7 @@ members where it is, and give the sponsor the totals and nothing more.
 | 2. Title, hours, sponsor, logo, **Reference of the signed agreement** | Zebron | Admin → Pick a Number → **Another quiz** | Nothing |
 | 3. Write the questions; the sponsor may only propose the subject | Zebron | The same draft | Nothing |
 | 4. Check them | A teacher | Outside Zebron | Nothing |
-| 5. **Save and schedule**, then **Copy the RondConnect post** | Zebron | The page of the quiz, RondConnect | The quiz under **Coming soon**, then **Open now**, with **Sponsored by** |
+| 5. **Save and schedule**, then **Copy the RondConnect post** | Zebron | The page of the quiz, RondConnect | The quiz under **Quizzes coming soon**, then **Quizzes open now**, with **Sponsored by** |
 | 6. Play | Members | **Quiz** button → **Quizzes**, or the link in the post | **Done** beside the quiz |
 | 7. The result | Automatic, within 10 minutes | The same address | Score, answers, badge |
 | 8. **Copy the totals for the sponsor** and send them | Zebron | The page of the quiz | The sponsor: three numbers |

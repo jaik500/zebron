@@ -832,7 +832,7 @@ a pas de quiz chaque semaine ; la page indique quand le prochain ouvre.
   score, les bonnes réponses expliquées et le nombre de badges gagnés.
   Personne ne voit rien avant.
 - **Plusieurs quiz (en staging seulement)** : quand deux quiz ou plus sont
-  ouverts, **Quiz** ouvre la page **Quiz** : **Ouverts maintenant**, **Bientôt**
+  ouverts, **Quiz** ouvre la page **Quiz** : **Quiz ouverts maintenant**, **Quiz à venir**
   et **Quiz terminés : mes résultats**. Appuyez sur **Jouer** à côté du quiz
   voulu ; **Terminé** veut dire que vous avez répondu. **Tous les quiz**, sous un
   quiz, ouvre cette page à tout moment.

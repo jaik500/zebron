@@ -1091,7 +1091,7 @@ export const routes: Routes = [
         canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
         data: {
             featureKey: 'community',
-            title: 'Zebron | Quiz of the Week',
+            title: 'Zebron | Quizzes',
             header: 'RondConnect',
         },
         loadComponent: () => import('./features/quiz/weekly-quiz.component').then((m) => m.WeeklyQuizComponent),

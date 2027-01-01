@@ -12,11 +12,12 @@ import { QuizSponsorComponent } from './quiz-sponsor.component';
 /** The Quizzes page: open now (the Quiz of the Week first), coming soon, and finished with the member's own result. */
 @Component({
   selector: 'app-quiz-list',
+  host: { class: 'block space-y-4' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet, RouterLink, MatIconModule, LocalDatePipe, TranslatePipe, QuizSponsorComponent],
   template: `
     <section class="min-w-0 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6" data-testid="quizzes-open">
-      <h2 class="text-lg font-semibold text-navy">{{ 'Open now' | t }}</h2>
+      <h2 class="text-lg font-semibold text-navy">{{ 'Quizzes open now' | t }}</h2>
       <ul class="mt-1 divide-y divide-brand-line-soft">
         @for (quiz of quizzes().open; track quiz.weekId) {
           <li class="flex items-center gap-3 py-3" data-testid="quizzes-item">
@@ -43,7 +44,7 @@ import { QuizSponsorComponent } from './quiz-sponsor.component';
 
     @if (quizzes().soon.length) {
       <section class="min-w-0 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6" data-testid="quizzes-soon">
-        <h2 class="text-lg font-semibold text-navy">{{ 'Coming soon' | t }}</h2>
+        <h2 class="text-lg font-semibold text-navy">{{ 'Quizzes coming soon' | t }}</h2>
         <ul class="mt-1 divide-y divide-brand-line-soft">
           @for (quiz of quizzes().soon; track quiz.weekId) {
             <li class="flex items-center gap-3 py-3"><ng-container [ngTemplateOutlet]="about" [ngTemplateOutletContext]="{ $implicit: quiz }" /></li>

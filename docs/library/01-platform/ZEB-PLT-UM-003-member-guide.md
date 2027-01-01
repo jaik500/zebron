@@ -743,7 +743,7 @@ week; the page says when the next one opens.
   answers with an explanation, and how many people earned the badge.
   Nobody sees anything before.
 - **Several quizzes (staging only)**: when two or more are open, **Quiz** opens
-  the page **Quizzes**: **Open now**, **Coming soon** and **Finished quizzes: my
+  the page **Quizzes**: **Quizzes open now**, **Quizzes coming soon** and **Finished quizzes: my
   results**. Press **Play the quiz** beside the one you want; **Done** means you
   have answered. **All quizzes**, under a quiz, opens this page at any time.
 - **Sponsored by** and a name: Zebron still writes the questions. The sponsor
