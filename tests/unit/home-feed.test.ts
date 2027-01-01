@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { Firestore } from 'firebase-admin/firestore';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { BRAND_MARKS } from '../../src/app/core/config/brand-marks';
 import { cameroonFeed, cameroonPosts, nextStarts, readHomeFeed } from '../../src/server/home-feed';
 
 type Row = Record<string, unknown>;
@@ -116,6 +117,13 @@ describe('home page on a slow phone', () => {
     // Only on large screens anyway (the orbit), or only under the mouse (the heart).
     for (const name of endless.filter((item) => !/orbit|heart/.test(item))) expect(phones, name).toContain(`.${name}`);
     for (const ping of page.match(/class="[^"]*animate-ping[^"]*"/g) ?? []) expect(ping).toContain('max-lg:animate-none');
+  });
+  it('shows the moving pictures on the e standing still', () => {
+    for (const mark of BRAND_MARKS) {
+      if (!mark.image || !/animat/.test(readFileSync(`public${mark.image}`, 'utf8'))) continue;
+      expect(mark.stillImage, mark.key).toBeTruthy();
+      expect(readFileSync(`public${mark.stillImage}`, 'utf8')).not.toMatch(/animat/);
+    }
   });
   it('waits with the reviews and the sponsored clip until they are near', () => {
     expect(page).toMatch(/@defer \(on viewport\(reviewsPlace\)[^{]*\{\s*<app-home-reviews \/>/);

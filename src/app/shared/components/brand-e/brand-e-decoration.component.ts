@@ -18,14 +18,18 @@ import { BrandMark, placementStyle } from '../../../core/config/brand-marks';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (source(); as src) {
-      <img
-        [src]="src"
-        alt=""
-        aria-hidden="true"
-        draggable="false"
-        class="pointer-events-none absolute max-w-none select-none"
-        [style]="style()"
-      />
+      <picture aria-hidden="true">
+        @if (still(); as srcset) {
+          <source media="(max-width: 1023.98px)" [attr.srcset]="srcset" />
+        }
+        <img
+          [src]="src"
+          alt=""
+          draggable="false"
+          class="pointer-events-none absolute max-w-none select-none"
+          [style]="style()"
+        />
+      </picture>
     }
   `,
   styles: `
@@ -39,5 +43,7 @@ export class BrandEDecorationComponent {
   readonly image = input<string | null>(null);
 
   protected readonly source = computed(() => this.image() ?? this.mark().image);
+  /** Phones and tablets show a picture that moves standing still. */
+  protected readonly still = computed(() => (this.image() ? null : (this.mark().stillImage ?? null)));
   protected readonly style = computed(() => placementStyle(this.mark().placement));
 }
