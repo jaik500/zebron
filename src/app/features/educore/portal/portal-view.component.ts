@@ -173,7 +173,7 @@ type Page = 'home' | 'cards' | 'fees' | 'news' | 'dates' | 'clubs' | 'library' |
           }
         }
       </div>
-      <nav class="sticky bottom-[calc(var(--zb-app-nav-offset,0px)+0.5rem)] z-10 mt-4 flex rounded-2xl border border-slate-200 bg-white p-1 shadow-lg print:hidden" [attr.aria-label]="'School' | t" data-testid="portal-nav">
+      <nav class="sticky bottom-[calc(var(--zb-app-nav-offset,0px)+0.5rem)] z-10 mr-20 mt-4 flex rounded-2xl border border-slate-200 bg-white p-1 shadow-lg print:hidden sm:mr-60 lg:mr-20 xl:mr-0" [attr.aria-label]="'School' | t" data-testid="portal-nav">
         @for (item of bar(); track item.page) {
           <button type="button" class="flex min-h-12 flex-1 flex-col items-center justify-center rounded-xl text-xs font-semibold" [class]="inBar() === item.page ? 'bg-brand-soft text-brand' : 'text-slate-600'" [attr.aria-current]="inBar() === item.page ? 'page' : null" (click)="show(item.page)"><mat-icon aria-hidden="true">{{ item.icon }}</mat-icon>{{ item.label | t }}</button>
         }
