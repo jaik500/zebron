@@ -6,7 +6,8 @@ import { httpsCallable } from 'firebase/functions';
 import { getBlob, ref } from 'firebase/storage';
 
 import { I18nService } from '../../core/i18n/i18n.service';
-import { firebaseApp, firebaseAuth, firebaseFunctions, firebaseStorage } from '../../core/services/firebase-config';
+import { firebaseApp, firebaseAuth, firebaseFunctions } from '../../core/services/firebase-config';
+import { firebaseStorage } from '../../core/services/firebase-storage';
 import { CardState, ClosedResults, FeeLine, MAY, OFFICE, Payment, Pupil, PupilAccount, PupilDetails, ROLES, ReportCard, Right, Role, STARTING_PARTS, School, SchoolClass, StaffPerson, Subject, Teaching, TwoNames, Year, byName, inSchoolOrder, matches, searchTerm, startingYear } from './educore-model';
 import { PupilMarks } from './educore-results';
 import { Announcement, Book, Club, SchoolCalendar } from './life/life-model';

@@ -16,7 +16,8 @@ import {
 import { httpsCallable } from 'firebase/functions';
 import { deleteObject, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 
-import { firebaseFunctions, firebaseStorage, firestore } from '../../core/services/firebase-config';
+import { firebaseFunctions, firestore } from '../../core/services/firebase-config';
+import { firebaseStorage } from '../../core/services/firebase-storage';
 import { fitWithin } from '../community/components/post-attachments/post-attachments';
 import { MarketItem, MarketPhoto, readMarketItem, readSaved, toggleSaved } from './market.model';
 

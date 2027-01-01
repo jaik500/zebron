@@ -45,6 +45,9 @@ interface BoardFilters {
 
 const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arrangement: '' };
 
+// The route loads it from here (resolveWithPage), so it is not in the startup code.
+export { jobBoardFirstViewResolver } from '../../resolvers/job-board-first-view.resolver';
+
 /**
  * /jobs: the public Zebron job board. Every open listing, with filters kept
  * in the address (?q=&location=&category=&type=&arrangement=) so searches

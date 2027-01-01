@@ -3,7 +3,8 @@ import { Timestamp, collection, doc, getDoc, getDocs, query, where } from 'fireb
 import { httpsCallable } from 'firebase/functions';
 import { deleteObject, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 
-import { firebaseFunctions, firebaseStorage, firestore } from '../../core/services/firebase-config';
+import { firebaseFunctions, firestore } from '../../core/services/firebase-config';
+import { firebaseStorage } from '../../core/services/firebase-storage';
 import { CodeLanguage } from '../coding-lab/code-lab.model';
 
 /**

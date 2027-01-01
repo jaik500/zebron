@@ -46,6 +46,9 @@ interface DirectoryFilters {
 
 const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type: '', free: false, online: false, verified: false, all: false };
 
+// The route loads it from here (resolveWithPage), so it is not in the startup code.
+export { directoryFirstViewResolver } from '../../resolvers/directory-first-view.resolver';
+
 /**
  * /resources: the public directory of help (legal, health, housing, food,
  * jobs, education…). Filters live in the address so searches can be shared:

@@ -30,6 +30,9 @@ import { CourseStore } from '../course.store';
 
 const LEVEL_ORDER: Record<CourseLevel, number> = { beginner: 0, intermediate: 1, advanced: 2, all: 3 };
 
+// The route loads it from here (resolveWithPage), so it is not in the startup code.
+export { publicCourseCatalogResolver } from '../course-public.resolvers';
+
 /**
  * Every published course: Zebron's, plus the organization's own on
  * organization pages. When browsing (no search or topic), courses that

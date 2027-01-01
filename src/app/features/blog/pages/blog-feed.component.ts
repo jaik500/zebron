@@ -13,6 +13,9 @@ import { BlogCardComponent } from '../components/blog-card.component';
 import { BlogHeaderComponent } from '../components/blog-header.component';
 import { ChipScrollerComponent } from '../../../shared/components/chip-scroller/chip-scroller.component';
 
+// The route loads it from here (resolveWithPage), so it is not in the startup code.
+export { publicBlogFeedResolver } from '../blog-public.resolvers';
+
 /** The blog feed for one section: Public, an organization, or Internal. */
 @Component({
   selector: 'app-blog-feed',

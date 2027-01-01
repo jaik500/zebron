@@ -41,6 +41,9 @@ import {
 import { BlogStore } from '../blog.store';
 import { ContinueOnZebronComponent } from '../components/continue-on-zebron.component';
 
+// The route loads it from here (resolveWithPage), so it is not in the startup code.
+export { publicBlogPostResolver } from '../blog-public.resolvers';
+
 /** One blog post: article, contents list, reactions and comments. */
 @Component({
   selector: 'app-blog-post',
