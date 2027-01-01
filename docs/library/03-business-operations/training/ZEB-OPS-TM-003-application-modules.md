@@ -219,6 +219,9 @@ jobs".
 5. **Send by email** (staging only): the address in large letters, **Send from**, where
    replies go, **See the attached PDF**, **Send the letter**, then **Emails sent by
    Zebron**.
+
+   ![The check before sending: the address, Send from with the HR mailbox, and the message](/images/guide/jobs/offer-send-check.en.png)
+
 6. The candidate's page again: a simple status, no notes, no letter.
 
 **Exercise (staging)**
@@ -1894,4 +1897,4 @@ switch to the class lists (whole process)".
 | 1.83 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Owner approval needed |
 | 1.84 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: picture of the **My jobs** button. Owner approval needed |
 | 1.85 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: assigning a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
-| 1.86 | 2027-01-01 | Zebron platform team (written with Claude) | Module 4: **Send by email** for offer letters (staging only until released). Owner approval needed |
+| 1.86 | 2027-01-01 | Zebron platform team (written with Claude) | Module 4: **Send by email** for offer letters, with a picture (staging only until released). Owner approval needed |

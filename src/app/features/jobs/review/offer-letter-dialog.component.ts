@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, ElementRef, Injector, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { HotToastService } from '@ngxpert/hot-toast';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ReviewedApplication } from '../../../core/models/job.model';
 import { EMPLOYEE_TYPE_LABELS, EmployeeType, dateInputMillis, dateInputValue } from '../../companies/employees.service';
@@ -31,7 +31,7 @@ export interface OfferLetterDialogData {
   selector: 'app-offer-letter-dialog',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatDialogModule, MatIconModule, TranslatePipe],
+  imports: [LocalDatePipe, FormsModule, MatDialogModule, MatIconModule, TranslatePipe],
   template: `
     <div class="flex max-h-[92vh] flex-col" data-testid="offer-letter">
       <div class="flex items-center gap-2 border-b border-slate-200 px-5 py-3 dark:border-slate-700">
@@ -203,7 +203,7 @@ export interface OfferLetterDialogData {
                 <h3 class="m-0 mt-4 text-sm font-semibold">{{ 'Emails sent by Zebron' | t }}</h3>
                 <ul class="m-0 mt-1 list-none p-0" data-testid="offer-letter-emails">
                   @for (email of letter()!.emails; track email.id) {
-                    <li class="flex flex-wrap items-center gap-x-3 border-t border-slate-200 py-2 dark:border-slate-700">
+                    <li class="flex flex-col items-start gap-x-3 border-t sm:flex-row sm:items-center border-slate-200 py-2 dark:border-slate-700">
                       <span class="min-w-0 flex-1 break-words">
                         {{ 'Revision {n} to {email}, {date}, by {name}' | t: { n: email.revision, email: email.to, date: (email.at | date: 'medium') ?? '', name: email.byName } }}
                         @if (email.status === 'not_delivered') { <strong class="text-red-700 dark:text-red-300">· {{ 'Not delivered' | t }}</strong> }

@@ -455,6 +455,10 @@ as sent). There are two ways to send it:
   letter), WhatsApp or by hand. Then **Mark as sent** (date and an optional
   note); **Not sent after all** undoes it.
 
+![The buttons under a saved offer letter, with Send by email first](/images/guide/jobs/offer-send-button.en.png)
+
+![The check before sending: the address, Send from with the HR mailbox, and the message](/images/guide/jobs/offer-send-check.en.png)
+
 **Zebron never sends the letter by itself**, and a change of status sends the
 candidate nothing. Managers can open, print, download, email and mark a letter
 as sent, and see the pay only in the finished
@@ -892,4 +896,4 @@ reason on that page; contact Zebron.
 | 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the ⋮ menu of the booking page on phones. Owner approval needed |
 | 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the website link of the booking page comes from the booking settings (staging only until released). Owner approval needed |
 | 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | §7, §12: assigning a Zebron course to people (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
-| 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §7, §11: **Send by email** for offer letters (staging only until released). Owner approval needed |
+| 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §7, §11: **Send by email** for offer letters, with pictures (staging only until released). Owner approval needed |
