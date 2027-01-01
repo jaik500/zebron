@@ -29,7 +29,9 @@ import {
 } from "./contract-terms";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { recordEmailUsage } from "./email-usage";
+import { ownerEmails } from "./organization-owners";
 import { pushToPlatformAdmins } from "./push-notifications";
+import { subscriptionOverview } from "./subscriptions";
 
 /**
  * Zebron Contract & Billing
@@ -342,7 +344,7 @@ export const getOrganizationContractOverview = onCall({ region: REGION }, async 
   const terms = await loadTerms();
   const contract = await ensureContract(organization, terms);
 
-  const [applicationsSnapshot, requestsSnapshot] = await Promise.all([
+  const [applicationsSnapshot, requestsSnapshot, subscription] = await Promise.all([
     db().collection("organizations").doc(organizationId).collection("applications").get(),
     db()
       .collection("organizationServiceRequests")
@@ -350,6 +352,7 @@ export const getOrganizationContractOverview = onCall({ region: REGION }, async 
       .orderBy("createdAt", "desc")
       .limit(50)
       .get(),
+    subscriptionOverview(organizationId),
   ]);
 
   return {
@@ -380,6 +383,7 @@ export const getOrganizationContractOverview = onCall({ region: REGION }, async 
       };
     }),
     requests: requestsSnapshot.docs.map((document) => serializeRequest(document.id, document.data())),
+    subscription,
   };
 });
 
@@ -1444,36 +1448,6 @@ function requestSummary(
     reason ? `\nReason:\n${reason}` : "",
     "\nReview it in Zebron Admin → Partner Requests.",
   ].filter(Boolean).join("\n");
-}
-
-async function ownerEmails(organizationId: string): Promise<string[]> {
-  const owners = await db()
-    .collection("organizationMemberships")
-    .where("organizationId", "==", organizationId)
-    .where("role", "==", "org_owner")
-    .get();
-
-  const emails = await Promise.all(
-    owners.docs
-      .filter((document) => document.data().active === true)
-      .map(async (document) => {
-        const userId = clean(document.data().userId);
-        const profile = (await db().collection("users").doc(userId).get()).data() ?? {};
-        let email = clean(profile.email);
-
-        if (!email) {
-          try {
-            email = clean((await getAuth().getUser(userId)).email);
-          } catch {
-            email = "";
-          }
-        }
-
-        return email.toLowerCase();
-      }),
-  );
-
-  return [...new Set(emails.filter(Boolean))];
 }
 
 async function displayNameFor(userId: string): Promise<string | null> {

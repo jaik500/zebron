@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.56
+version: 1.57
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -151,6 +151,7 @@ For organizations:
 | Moderation | Reports on posts, groups, services, items | Platform administrators | RondConnect, Groups, Services, Market cards | ✔ | 15 | UM-002 §11 |
 | Control Center, country profiles | Status, switches, security, emergency numbers | Platform administrators | /admin/configuration | ✔ | 15 | UM-002 §4, §5 |
 | Pick a Number (weekly quiz) | Prepare quizzes, see who qualified, answer reports; number of questions and choices, corrections, past quizzes | Platform administrators | /admin/quiz | ✔ | 15 | UM-002 §11 |
+| Subscriptions | Start a subscription, record a payment received outside Zebron, invoices and receipts, pause after 7 extra days | Platform administrators | /admin/subscriptions | S | 15 | UM-002 §6 |
 | Prices | Packages and prices on the public page /pricing: draft, preview, publish | Platform administrators; the Zebron owner decides the prices | /admin/pricing | ✔ | 15 | UM-002 §4 |
 | Resources, jobs, content | Listings, jobs, blog, articles, home page look | Platform administrators | Admin dashboard | ✔ | 15 | UM-002 §8, §9, §12 |
 | Partnerships | Agreement templates and records | Platform administrators | /admin/business | ✔ | 15 | UM-002 §18 |
@@ -164,7 +165,7 @@ For organizations:
 | --- | --- |
 | Ordering without a person, sending orders to suppliers, paying invoices, reminders by email or SMS in Assets & Inventory | Not built. A rule can prepare a draft request; a person checks it. The organization sends the order itself. |
 | Showing response times to the people who ask, public holidays in the opening hours, tickets answered or closed automatically | Not built. Response times are for the managers. |
-| Subscriptions or online payment for organizations | Not built. Quote only a price shown on /pricing. If it says "Prices are being prepared", pass the question to the Zebron owner. |
+| Online payment for organizations (MTN, Orange, card) | Not built. Subscriptions paid outside Zebron and recorded by hand are on staging only. Quote only a price shown on /pricing. If it says "Prices are being prepared", pass the question to the Zebron owner. |
 | Payment, delivery or buyer protection in Market and Services | People pay each other outside Zebron. |
 | Turning a feature off for managers only | The role decides what a person can do. |
 | Payroll, electronic signatures, group calls | Not available. |
@@ -234,3 +235,4 @@ For organizations:
 | 1.54 | 2027-01-01 | Zebron platform team (written with Claude) | Offer letters by email (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
 | 1.55 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the parent and student portals (not on staging yet). Owner approval needed |
 | 1.56 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the portals are on staging. Owner approval needed |
+| 1.57 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions paid by hand (staging only). Owner approval needed |
