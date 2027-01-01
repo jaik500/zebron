@@ -36,7 +36,7 @@ import { PortalViewComponent } from './portal-view.component';
         @else {
           @if (people().length > 1) {
             <label class="field mb-3 print:hidden">{{ 'Choose' | t }}
-              <select [ngModel]="key()" (ngModelChange)="key.set($event)" data-testid="portal-picker">@for (item of people(); track item.key) { <option [value]="item.key">{{ label(item) }}</option> }</select>
+              <select [ngModel]="person()?.key" (ngModelChange)="key.set($event)" data-testid="portal-picker">@for (item of people(); track item.key) { <option [value]="item.key">{{ label(item) }}</option> }</select>
             </label>
           }
           @if (person(); as at) {
