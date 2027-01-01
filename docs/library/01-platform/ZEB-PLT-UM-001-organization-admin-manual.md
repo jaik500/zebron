@@ -221,6 +221,8 @@ when you entered one: the gear on the **Appointments** card → **Booking page**
 
 ![A booking page seen by somebody signed in: Zebron's bar, then the business](/images/guide/appointments/booking-signed-in.en.png)
 
+![The booking page on a phone: the menu ⋮ with Call and the list Language](/images/guide/appointments/booking-phone-menu.en.png)
+
 ### The page About us (About our school)
 
 Every organization has one page for its **mission, vision, motto, values, team
