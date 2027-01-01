@@ -24,7 +24,6 @@ import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { renderKnowledgeContent } from '../../partner/knowledge/knowledge-content.util';
 
-import { shrinkBlogImage } from '../blog-image';
 import { BlogAccessService, blogContextFromRoute } from '../blog-access.service';
 import {
   BLOG_COVERS,
@@ -704,7 +703,7 @@ export class BlogEditorComponent implements OnInit {
 
     this.uploading.set(kind);
     try {
-      return await this.blog.uploadImage(this.context, kind === 'video' ? file : await shrinkBlogImage(file));
+      return await this.blog.uploadImage(this.context, file);
     } catch {
       this.toast.error(this.i18n.t(kind === 'video' ? 'The video could not be uploaded. Please try again.' : 'The image could not be uploaded. Please try again.'));
       return null;
