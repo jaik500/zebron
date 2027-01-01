@@ -807,7 +807,7 @@ interface PageSearchItem {
               >
                 <span class="flex min-w-0 items-center gap-3">
                   <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-800">
-                    <mat-icon>science</mat-icon>
+                    <mat-icon>lightbulb</mat-icon>
                   </span>
                   <span class="min-w-0">
                     <span class="block text-xs font-semibold uppercase tracking-wider text-[color:var(--zb-accent,#007979)]">{{ 'Learn by trying' | t }}</span>
@@ -1278,7 +1278,7 @@ export class OrganizationManagementComponent implements OnInit {
       section('application-access', 'Application access', 'Choose which roles see, open, change and delete in each application.', 'lock_person', 'application access roles permissions hide card open edit delete pos inventory', { scroll: 'organization-application-access', expand: 'application-access' });
     }
     if (this.canUseDemo()) {
-      section('demo', 'Demo', 'An example with invented data, apart from your own.', 'science', 'demo example try practice training invented data sample', { scroll: 'organization-demo', expand: 'demo' });
+      section('demo', 'Demo', 'An example with invented data, apart from your own.', 'lightbulb', 'demo example try practice training invented data sample', { scroll: 'organization-demo', expand: 'demo' });
     }
     if (this.canManageBilling()) {
       section('contract', 'Contract & Billing', 'Your agreement, applications, billing contact and requests to Zebron.', 'handshake', 'contract billing invoice agreement partnership payment applications', { route: ['/partner/org', this.organizationStore.selectedOrganizationId(), 'contract'] });

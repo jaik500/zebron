@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
  */
 const ROOT = process.cwd();
 /** In app.ts only inside @defer: the compiler loads these after the page is ready. */
-const DEFERRED = /support-assistant\.component|chat-call-panel\.component|appointment-reminder\.component/;
+const DEFERRED = /support-assistant\.component|chat-call-panel\.component|appointment-reminder\.component|demo-band\.component/;
 
 /** The names a file imports or re-exports while running (types are removed by the compiler). */
 function staticImports(source: string): string[] {

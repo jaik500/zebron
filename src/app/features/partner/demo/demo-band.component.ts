@@ -21,7 +21,7 @@ const SEEN = 'zb-demo-seen';
   template: `
     <div class="flex h-9 items-center bg-amber-300 text-amber-950 print:hidden" role="status" data-testid="demo-band">
       <div class="mx-auto flex w-full max-w-7xl items-center gap-2 px-3 text-xs sm:gap-3 sm:px-6 sm:text-sm lg:px-8">
-        <mat-icon aria-hidden="true" class="!h-5 !w-5 shrink-0 !text-[20px]">science</mat-icon>
+        <mat-icon aria-hidden="true" class="!h-5 !w-5 shrink-0 !text-[20px]">lightbulb</mat-icon>
         <p class="m-0 min-w-0 flex-1 truncate font-semibold">{{ 'Demo: nothing here is real.' | t }}</p>
         <a class="shrink-0 font-semibold text-amber-950 underline underline-offset-2" [routerLink]="['/partner/org', real(), 'dashboard']" data-testid="demo-leave"><span class="max-sm:hidden">{{ 'Go to my organization' | t }}</span><span class="sm:hidden">{{ 'Leave the demo' | t }}</span></a>
       </div>

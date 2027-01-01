@@ -113,11 +113,17 @@ import { TranslatePipe } from './core/i18n/translate.pipe';
         }
         <!-- Hidden, not removed: taking the outlet away leaves pages rendered by the server on screen. -->
         @if (demoOrganizationId(); as demoId) {
-          <app-demo-band [organizationId]="demoId" />
+          @defer (on immediate) {
+            <app-demo-band [organizationId]="demoId" />
+          } @placeholder {
+            <div class="sticky top-14 z-40 mt-16 h-9 bg-amber-300"></div>
+          }
         }
         <!-- In a demo the page starts right under the band, which already leaves the room for the header. -->
-        <div [class.contents]="!closed() && !demoOrganizationId()" [class.-mt-16]="!!demoOrganizationId()" [class.hidden]="!!closed()">
-          <router-outlet />
+        <div [class.contents]="!demoOrganizationId()" [class.-mt-16]="!!demoOrganizationId()">
+          <div [class.contents]="!closed()" [class.hidden]="!!closed()">
+            <router-outlet />
+          </div>
         </div>
       </main>
 
