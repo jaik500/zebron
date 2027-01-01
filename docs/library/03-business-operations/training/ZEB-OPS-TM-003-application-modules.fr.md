@@ -1227,6 +1227,10 @@ C’est terminé quand l’organisation est **Active** avec le bon **Paid until*
 
 **Exercice (staging)**
 
+![Enregistrer le paiement : comment il est arrivé, le jour, sa référence et le montant entier (page en anglais)](/images/guide/subscriptions/record-payment.en.png)
+
+![La carte Abonnement sur un téléphone : une facture attend, avec le dernier jour avant la pause et comment payer](/images/guide/subscriptions/card.fr.png)
+
 1. Ouvrez **Seller and payment details**. Saisissez des noms qui disent TEST.
 2. Ouvrez un abonnement mensuel pour une organisation de démonstration, premier jour
    aujourd’hui. Dites le montant avant de confirmer.
