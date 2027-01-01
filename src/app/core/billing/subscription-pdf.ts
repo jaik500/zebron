@@ -1,4 +1,4 @@
-import { PAYMENT_METHODS, SubscriptionInvoice, SubscriptionPayment, subscriptionMoney } from './subscription.model';
+import { PAYMENT_METHODS, SubscriptionInvoice, SubscriptionPayment, subscriptionDay, subscriptionMoney } from './subscription.model';
 
 const MARGIN = 54;
 const DARK: [number, number, number] = [3, 45, 66];
@@ -10,9 +10,6 @@ const RED: [number, number, number] = [185, 28, 28];
 /** The PDF's own letters have no typographic spaces, quotes or dashes. */
 const plain = (text: string): string =>
   text.replace(/[\u00a0\u202f\u2009]/g, ' ').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014\u2212]/g, '-');
-
-const longDay = (day: string, language: string): string =>
-  new Intl.DateTimeFormat(language === 'fr' ? 'fr-FR' : 'en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`));
 
 export interface SubscriptionPaper {
   title: string;
@@ -30,7 +27,7 @@ export function subscriptionPaper(invoice: SubscriptionInvoice, payment: Subscri
   const fr = language === 'fr';
   const word = (en: string, french: string): string => (fr ? french : en);
   const amount = (value: number): string => subscriptionMoney(value, invoice.currency, language);
-  const day = (value: string): string => longDay(value, language);
+  const day = (value: string): string => subscriptionDay(value, language);
   const { seller, customer } = invoice;
   const method = PAYMENT_METHODS.find((item) => item.id === payment?.method)?.label ?? PAYMENT_METHODS[4].label;
   const period = payment ?? invoice;
