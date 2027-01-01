@@ -1,7 +1,7 @@
 /* eslint-disable max-len */
 /**
- * The weekly quiz in RondConnect, for members (/community/quiz and
- * /rewards/me). The rules are in weekly-quiz-core.ts, the records in
+ * The quizzes in RondConnect, for members (/community/quiz and
+ * /rewards/me): the Quiz of the Week and the others. The rules are in weekly-quiz-core.ts, the records in
  * weekly-quiz-store.ts, the plan in ZEB-PLT-STR-002.
  *
  * No answer leaves the server before the quiz closes: the quiz's own record
@@ -14,11 +14,11 @@ import {directoryCountry} from "./people-directory-policy";
 import {ageOn, checkJoin} from "./rewards-policy";
 import {
   MIN_AGE, NICKNAME_EVERY_MS, PEOPLE_BEFORE_TOTAL, PersonalOrder, answersFromScreen, checkNickname, checkRedeem, nicknameKey,
-  noPickReason, orderFor, phaseOf, scoreOf, streakNow,
+  isActive, noPickReason, orderFor, phaseOf, publicSponsor, scoreOf, streakNow,
 } from "./weekly-quiz-core";
 import {
   Current, Data, Entry, Player, Week, Winner, boardRef, contentFrom, contentRef, creditWin, currentFrom, db, detailsComplete, entryFrom,
-  entryRef, isId, newNeutral, now, numberRef, playerFrom, playerRef, pointsRef, refuse, settingsRef, sizesOf, textOf, timesOf, totalsRef, weekFrom,
+  entryRef, isId, isWeekly, newNeutral, now, numberRef, openRef, playerFrom, playerRef, pointsRef, refuse, settingsRef, sizesOf, textOf, timesOf, totalsRef, weekFrom,
   weekIdOf, weekRef,
 } from "./weekly-quiz-store";
 
@@ -26,6 +26,10 @@ const STAFF_ROLES = ["platform-admin", "operator", "support", "auditor"];
 /** The settings and the quiz are kept this long per instance: many people open the page in the same minutes. */
 const CACHE_MS = 20000;
 const HISTORY = 12;
+/** Quizzes read for the lists of finished ones, the newest first. */
+const RECENT = 30;
+/** Finished quizzes, and coming ones, on the Quizzes page. */
+const LISTED = 6;
 
 const cache = new Map<string, {at: number; value: unknown}>();
 async function cached<T>(key: string, load: () => Promise<T>): Promise<T> {
@@ -47,6 +51,10 @@ export const weeklyQuizAction = onCall({region: "us-central1"}, async (request) 
   if (!uid) throw refuse("002", "Sign in to take part in the quiz.", "unauthenticated");
   const data = (request.data ?? {}) as Data;
   switch (data.action) {
+  case "home": return home(uid);
+  case "list": return list(uid);
+  case "one": return one(uid, data);
+  // "state" and "past" are for pages opened before there were several quizzes.
   case "state": return state(uid, data.fresh === true);
   case "past": return past(uid, data);
   case "history": return history();
@@ -65,13 +73,72 @@ export const weeklyQuizAction = onCall({region: "us-central1"}, async (request) 
 // What the page shows
 // ---------------------------------------------------------------------------
 
-/** The quiz to show now: the one running, else the last one finished; and the next one. */
+/**
+ * What the Quiz button opens: the list when members can play or pick in two
+ * quizzes or more, else the quiz itself. With nothing to play it is the
+ * Quiz of the Week being counted, or the last one finished.
+ */
+async function home(uid: string) {
+  const current = await loadCurrent();
+  const active = current.schedule.filter((item) => isActive(item, now()));
+  if (active.length > 1) return {quizzes: await list(uid)};
+  const next = current.schedule.find((item) => item.opensAt > now());
+  const weekId = active[0]?.weekId ?? current.schedule.find((item) => isWeekly(item) && item.opensAt <= now())?.weekId ?? current.lastDoneId;
+  const player = playerFrom((await playerRef(uid).get()).data());
+  return {now: now(), quiz: weekId ? await quizFor(uid, weekId, player) : null, next: next ? {opensAt: next.opensAt} : null, me: me(player, current)};
+}
+
+/** One quiz by its own address: coming, open or finished. */
+async function one(uid: string, data: Data) {
+  if (data.fresh === true) forgetCache();
+  const [week, current, player] = await Promise.all([loadWeek(weekIdOf(data.weekId)), loadCurrent(), playerRef(uid).get()]);
+  if (week.status === "draft") throw refuse("001", "This quiz was not found.", "not-found");
+  const person = playerFrom(player.data());
+  return {now: now(), quiz: await quizFor(uid, week.weekId, person), next: null, me: me(person, current)};
+}
+
+/** The newest quizzes that have a closing time. */
+const recent = () => cached("recent", async () => {
+  const snap = await db().collection("pickWeekly").orderBy("closesAt", "desc").limit(RECENT).get();
+  return snap.docs.map((doc) => weekFrom(doc.id, doc.data()));
+});
+
+/** The Quizzes page: open now (the Quiz of the Week first), coming soon, finished. */
+async function list(uid: string) {
+  const current = await loadCurrent();
+  const at = now();
+  const active = current.schedule.filter((item) => isActive(item, at)).sort((a, b) => Number(isWeekly(b)) - Number(isWeekly(a)) || a.closesAt - b.closesAt);
+  const coming = current.schedule.filter((item) => item.opensAt > at).slice(0, LISTED);
+  const [open, soon, latest] = await Promise.all([
+    Promise.all(active.map((item) => loadWeek(item.weekId))), Promise.all(coming.map((item) => loadWeek(item.weekId))), recent(),
+  ]);
+  const shown = new Set([...active, ...coming].map((item) => item.weekId));
+  const finished = latest.filter((week) => !shown.has(week.weekId) && ["counting", "checking", "picking", "done"].includes(phaseOf(week.status, timesOf(week), at))).slice(0, LISTED);
+  const played = [...open, ...finished];
+  const entries = played.length ? await db().getAll(...played.map((week) => entryRef(week.weekId, uid))) : [];
+  const mineIn = new Map(entries.map((snap, index) => [played[index].weekId, entryFrom(snap.data())]));
+  const card = (week: Week) => {
+    const phase = phaseOf(week.status, timesOf(week), at);
+    const entry = mineIn.get(week.weekId) ?? null;
+    const counted = week.results.length > 0 && ["checking", "picking", "done"].includes(phase);
+    return {
+      weekId: week.weekId, kind: week.kind, title: week.title, sponsor: publicSponsor(week.sponsor), phase, opensAt: week.opensAt, closesAt: week.closesAt, endsAt: week.endsAt,
+      total: week.questions.length, pass: week.pass, answered: !!entry,
+      score: entry && counted ? scoreOf(entry.answers, week.results.map((result) => result.answer), week.withdrawn) : null,
+      mayPick: phase === "picking" && !!entry?.perfect && !entry.noPick && !entry.number,
+    };
+  };
+  return {now: at, open: open.map(card), soon: soon.map(card), finished: finished.map(card)};
+}
+
+/** The Quiz of the Week to show now: the one running, else the last one finished; and the next one. */
 async function state(uid: string, fresh: boolean) {
   // After "This quiz was corrected": the copy kept here may be the old one.
   if (fresh) forgetCache();
   const current = await loadCurrent();
-  const running = current.schedule.find((item) => item.opensAt <= now());
-  const next = current.schedule.find((item) => item.opensAt > now());
+  const weekly = current.schedule.filter(isWeekly);
+  const running = weekly.find((item) => item.opensAt <= now());
+  const next = weekly.find((item) => item.opensAt > now());
   const weekId = running?.weekId ?? current.lastDoneId;
   const player = playerFrom((await playerRef(uid).get()).data());
   return {
@@ -97,7 +164,7 @@ function me(player: Player, current: Current) {
     // The last digits only: enough to recognize one's own number.
     payoutEnding: player.payoutNumber.slice(-3), operator: player.operator,
     ageOk: player.ageOk ?? null,
-    badges: player.badges.length, streak: streakNow(player, current.lastSeq), bestStreak: player.bestStreak,
+    badges: player.badges.length + player.otherBadges.length, streak: streakNow(player, current.lastSeq), bestStreak: player.bestStreak,
     balance: player.balance, asked: player.asked,
   };
 }
@@ -113,12 +180,13 @@ async function quizFor(uid: string, weekId: string, player: Player): Promise<Dat
   const phase = phaseOf(week.status, timesOf(week), now());
   const entry = entryFrom((await entryRef(weekId, uid).get()).data());
   const base: Data = {
-    weekId, phase, ...timesOf(week),
+    weekId, phase, ...timesOf(week), kind: week.kind, title: week.title, sponsor: publicSponsor(week.sponsor),
     prizes: week.settings.prizesOn && week.settings.winners > 0 ? {numbers: week.settings.winners, points: week.settings.prizePoints, unpicked: week.settings.unpicked} : null,
     fingerprint: week.fingerprint, total: week.questions.length, pass: week.pass, version: week.version,
     answered: !!entry, answeredAt: entry?.at ?? 0,
   };
   if (phase === "open") {
+    if (week.sponsor) await countOpen(weekId, uid);
     if (entry) return base;
     const order = orderFor(weekId, uid, sizesOf(week));
     return {...base, questions: order.questions.map((q, position) => screenQuestion(week, order, q, position)), ask: await questionsAboutPerson(uid, player)};
@@ -152,6 +220,11 @@ async function quizFor(uid: string, weekId: string, player: Player): Promise<Dat
   return result;
 }
 
+/** A sponsor is told how many people opened its quiz, never who. Counting must not stop anyone from playing. */
+async function countOpen(weekId: string, uid: string): Promise<void> {
+  await openRef(weekId, uid).create({at: now()}).catch(() => undefined);
+}
+
 const mine = (entry: Entry) => ({number: entry.number, won: entry.number > 0 && entry.won});
 
 function screenQuestion(week: Week, order: PersonalOrder, question: number, position: number) {
@@ -166,15 +239,12 @@ async function questionsAboutPerson(uid: string, player: Player) {
 }
 
 async function history() {
-  return cached("history", async () => {
-    const snap = await db().collection("pickWeekly").orderBy("closesAt", "desc").limit(HISTORY + 4).get();
-    return {
-      quizzes: snap.docs.map((doc) => weekFrom(doc.id, doc.data())).filter((week) => week.status === "done").slice(0, HISTORY).map((week) => ({
-        weekId: week.weekId, closesAt: week.closesAt, took: week.took, perfect: week.perfect, points: week.settings.prizePoints,
-        winningNumbers: week.winning, winners: week.winners.map(publicWinner),
-      })),
-    };
-  });
+  return {
+    quizzes: (await recent()).filter((week) => week.status === "done" && week.kind === "weekly").slice(0, HISTORY).map((week) => ({
+      weekId: week.weekId, closesAt: week.closesAt, took: week.took, perfect: week.perfect, points: week.settings.prizePoints,
+      winningNumbers: week.winning, winners: week.winners.map(publicWinner),
+    })),
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -443,7 +513,10 @@ export async function forgetQuizPlayer(uid: string): Promise<void> {
   await renameInLists(uid, player.wonWeeks, "", {former: true, neutral: 0, uid: ""});
   const batch = db().batch();
   const weeks = new Set([...current.schedule.map((item) => item.weekId), ...current.retire.filter((item) => item.what === "entries").map((item) => item.weekId)]);
-  weeks.forEach((weekId) => batch.delete(entryRef(weekId, uid)));
+  weeks.forEach((weekId) => {
+    batch.delete(entryRef(weekId, uid));
+    batch.delete(openRef(weekId, uid));
+  });
   if (player.nickname) batch.delete(db().doc(`pickNames/${nicknameKey(player.nickname)}`));
   if (player.payoutNumber && member.get("payoutNumber") !== player.payoutNumber) batch.delete(db().doc(`rewardPayoutNumbers/${player.payoutNumber}`));
   batch.delete(playerRef(uid));
