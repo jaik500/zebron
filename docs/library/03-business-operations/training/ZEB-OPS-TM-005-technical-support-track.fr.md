@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.44
+version: 1.45
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -308,7 +308,7 @@ une présentation.
 
 ### Questions sur les abonnements
 
-En staging seulement, pas encore sur zebron.org. L’assistance n’enregistre jamais un
+Aucun vrai client n’en a encore. L’assistance n’enregistre jamais un
 paiement : transmettez-le à un administrateur de la plateforme, avec le numéro de la
 facture et la référence.
 
@@ -1016,3 +1016,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.42 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | ZPLT-OFR-005 à 007 : lettres d’offre par e-mail (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.43 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : vie de l’école et portails (pas encore en staging), à la place de Bientôt disponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.44 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les abonnements (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.45 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |

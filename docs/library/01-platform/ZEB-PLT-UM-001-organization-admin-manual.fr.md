@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.54
+version: 1.55
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -619,7 +619,7 @@ Un tarif sur la page Tarifs (montants d’exemple) :
 Les demandes du propriétaire vont directement à Zebron. Le demandeur ou le
 propriétaire peut **Retirer la demande** tant qu’elle est ouverte.
 
-**Votre abonnement** (en staging seulement, pas encore sur zebron.org)
+**Votre abonnement** (seulement quand Zebron en a commencé un pour votre organisation)
 
 Quand Zebron a ouvert un abonnement pour votre organisation, Contrat et
 facturation montre une carte **Abonnement** : la formule, son prix, **Payé
@@ -1007,3 +1007,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.52 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7, §12 : assigner un cours Zebron à des personnes (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
 | 1.53 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : **Envoyer par e-mail** pour les lettres d’offre, avec images (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approbation du propriétaire nécessaire |
 | 1.54 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la carte Abonnement, factures, reçus, rappels et pauses (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.55 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.54
+version: 1.55
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -560,7 +560,7 @@ A price on the Prices page (example amounts):
 Owner requests go straight to Zebron. The requester or the owner can
 **Withdraw** an open request.
 
-**Your subscription** (on staging only, not on zebron.org yet)
+**Your subscription** (only when Zebron has started one for your organization)
 
 When Zebron has started a subscription for your organization, Contract &
 Billing shows a **Subscription** card: the package, its price, **Paid until**,
@@ -918,3 +918,4 @@ reason on that page; contact Zebron.
 | 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | §7, §12: assigning a Zebron course to people (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
 | 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §7, §11: **Send by email** for offer letters, with pictures (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
 | 1.54 | 2027-01-01 | Zebron platform team (written with Claude) | §8: the Subscription card, invoices, receipts, reminders and pauses (staging only). Owner approval needed |
+| 1.55 | 2027-01-01 | Zebron platform team (written with Claude) | §8: Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |

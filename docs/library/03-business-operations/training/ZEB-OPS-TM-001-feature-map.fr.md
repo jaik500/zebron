@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.57
+version: 1.58
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -168,7 +168,7 @@ les organisations :
 | --- | --- |
 | Commande sans personne, envoi des bons aux fournisseurs, paiement des factures, rappels par e-mail ou SMS dans Équipements et inventaire | Pas construit. Une règle peut préparer un brouillon de demande ; une personne le vérifie. L’organisation envoie elle-même le bon. |
 | Montrer les délais de réponse aux personnes qui demandent, jours fériés dans les heures d’ouverture, réponse ou fermeture automatique des demandes | Pas construit. Les délais de réponse sont pour les gestionnaires. |
-| Paiement en ligne pour les organisations (MTN, Orange, carte) | Pas construit. Les abonnements payés en dehors de Zebron et enregistrés à la main sont en staging seulement. Ne donnez qu’un prix affiché sur /pricing. Si la page dit « Les tarifs sont en préparation », transmettez la question au propriétaire de Zebron. |
+| Paiement en ligne pour les organisations (MTN, Orange, carte) | Pas construit. Les abonnements payés en dehors de Zebron et enregistrés à la main sont sur zebron.org, mais aucun vrai client n’en a encore. Ne donnez qu’un prix affiché sur /pricing. Si la page dit « Les tarifs sont en préparation », transmettez la question au propriétaire de Zebron. |
 | Paiement, livraison ou protection de l’acheteur au Marché et dans Services | Les personnes se paient en dehors de Zebron. |
 | Retirer une fonctionnalité aux seuls gestionnaires | C’est le rôle qui décide de ce qu’une personne peut faire. |
 | Paie, signature électronique, appels de groupe | Non disponible. |
@@ -239,3 +239,4 @@ les organisations :
 | 1.55 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : vie de l’école et portails des parents et des élèves (pas encore en staging). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.56 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : la vie de l’école et les portails sont en staging. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.57 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Abonnements payés à la main (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.58 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |

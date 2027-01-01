@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.46
+version: 1.47
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -236,7 +236,9 @@ ownership**…). Reject with a note. Terminations are acknowledged, not rejected
 The **Partner agreement** tab edits the agreement: saving creates a new version
 that every owner is asked to accept.
 
-**Subscriptions** (**Admin → Subscriptions**; on staging only, not on zebron.org yet)
+**Subscriptions** (**Admin → Subscriptions**)
+
+> Do not start one for a real customer before the owner has the accountant's and the lawyer's answers and the seller details are filled in.
 
 What organizations pay for and until when. Payments are made outside Zebron and
 recorded here. An organization without a subscription is never invoiced or paused.
@@ -903,3 +905,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §11: the weekly quiz has 3 to 20 questions of 2 to 6 choices, True or false, a chosen badge, **Edit questions** until somebody has played, **Take from past quizzes** and **Use again** (staging). Approved by the Zebron owner on 31 December 2026 |
 | 1.45 | 2027-01-01 | Zebron platform team (written with Claude) | §9: **Send by email** for offer letters, and the Resend webhook events it needs (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
 | 1.46 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Subscriptions, payments recorded by hand, invoices and receipts (staging only). Owner approval needed |
+| 1.47 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Subscriptions are on zebron.org since 1 January 2027; none for a real customer yet. Owner approval needed |

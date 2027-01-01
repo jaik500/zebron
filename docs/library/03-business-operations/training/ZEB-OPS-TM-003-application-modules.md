@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.90
+version: 1.91
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1137,7 +1137,7 @@ start".
 
 ### A subscription, from the agreement to the receipt (20 minutes, exercise on staging)
 
-**On staging only, not on zebron.org yet.**
+**Do the exercise on staging only.** Do not start one for a real customer before the owner has the accountant's and the lawyer's answers and the seller details are filled in.
 
 **Who it is for:** platform administrators. **You need:** the role **Platform
 Administrator** on staging, and a published test price.
@@ -1979,3 +1979,4 @@ switch to the class lists (whole process)".
 | 1.88 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: on staging, checked with each role. Approved by the Zebron owner on 1 January 2027 |
 | 1.89 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: a subscription, from the agreement to the receipt (staging only). Owner approval needed |
 | 1.90 | 2027-01-01 | Zebron platform team (written with Claude) | Module 3: the **⋮** menu of the job board. Owner approval needed |
+| 1.91 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
