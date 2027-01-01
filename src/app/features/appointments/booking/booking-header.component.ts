@@ -49,7 +49,7 @@ import { BookingBusiness } from './booking.service';
           </button>
           <mat-menu #more="matMenu" xPosition="before">
             @if (business().phone; as phone) {
-              <a mat-menu-item [href]="'tel:' + phone" (keydown.tab)="$event.stopPropagation()" data-testid="booking-call"><mat-icon>call</mat-icon>{{ 'Call' | t }} {{ phone }}</a>
+              <a mat-menu-item [href]="'tel:' + phone" (keydown.tab)="$event.stopPropagation()" data-testid="booking-call"><mat-icon>call</mat-icon>{{ 'Call' | t }} <span class="whitespace-nowrap text-sm">{{ phone }}</span></a>
             }
             <!-- A list inside a menu: keep the menu's own click and keys away from it. -->
             <label class="flex min-h-12 items-center gap-3 px-3 text-sm text-slate-900" (click)="$event.stopPropagation()" (keydown)="$event.key !== 'Escape' && $event.key !== 'Tab' && $event.stopPropagation()">

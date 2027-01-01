@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.52
+version: 1.53
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -71,6 +71,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | --- | --- | --- | --- | --- | --- | --- |
 | Courses, programs, certificates | Lessons, quick checks, final exams | Everyone (progress needs an account) | /courses, /verify | ✔ | 6 | UM-003 §8 |
 | Course reviews and private feedback | Stars and texts from learners, replies, reports | Learners; managers and above reply; Zebron moderates | Course page; Manage courses → Reviews and feedback; /admin/reviews | ✔ | 6 | UM-003 §8, UM-001 §12, UM-002 §10 |
+| Assign a Zebron course | Give an offered Zebron course to people, with a due date | Managers and above | Manage courses → Assign a Zebron course | **S** | 5 | UM-001 §12 |
 | Certifications | Ordered courses, then an exam | Learners | Courses → Certifications | ✔ | 6 | UM-003 §8 |
 | Career paths | From a job to a learning plan | Learners | Courses → My learning | ✔ | 6 | Article "Career paths" |
 | Coding Lab | Write and run code in the browser | Learners | Courses → Coding Lab | ✔ | 6 | Article "Zebron Coding Lab" |
@@ -228,3 +229,4 @@ For organizations:
 | 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school is on staging. Owner approval needed |
 | 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Approved by the Zebron owner on 31 December 2026 |
+| 1.53 | 2026-12-31 | Zebron platform team (written with Claude) | Assign a Zebron course (staging only until released). Owner approval needed |

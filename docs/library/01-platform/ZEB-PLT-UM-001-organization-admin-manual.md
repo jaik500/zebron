@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.50
+version: 1.52
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -216,9 +216,14 @@ Customers see only your business on that page, with **Go to Zebron** at the bott
 When you open it signed in, Zebron's usual bar is at the top, so you can go back
 to **Workspace** or any other page. On phones, **⋮** beside your name opens **Call**
 and **Language**. **Visit our website** opens your own website
-when your organization's details have one; ask Zebron support to add it.
+when you entered one: the gear on the **Appointments** card → **Booking page** →
+**Website (optional)** → **Save**. Leave it empty for no link.
+
+![The field Website in the tab Booking page](/images/guide/appointments/booking-website-field.en.png)
 
 ![A booking page seen by somebody signed in: Zebron's bar, then the business](/images/guide/appointments/booking-signed-in.en.png)
+
+![The booking page on a phone: the menu ⋮ with Call and the list Language](/images/guide/appointments/booking-phone-menu.en.png)
 
 ### The page About us (About our school)
 
@@ -472,7 +477,7 @@ have **Add the onboarding checklist**.
 Zebron ticks two steps itself. **Zebron account connected** is ticked when the
 record belongs to a Zebron account: the person applied on Zebron, or signs in
 with the (confirmed) email on the record. **Training assigned** is ticked when
-somebody assigns the person a course of your organization. Until then the step
+somebody assigns the person a course (your own or a Zebron course). Until then the step
 asks **Assign training?**: press **Yes**, then **Choose the courses**, press
 the three dots (⋮) beside a published course, then **Assign**, and tick the
 person. A draft has no **Assign**. Only members of your
@@ -618,6 +623,9 @@ Limits: 10 recipients per email and 200 emails per organization per day.
    and tick **Required** if it is mandatory.
 3. Tick the people and click **Assign to …**.
 
+A **Zebron course** your organization offers: on **Manage courses** press
+**Assign a Zebron course**, then **Assign** beside it. The rest is the same.
+
 Learners see it under **Assigned to you** on My learning. Follow progress in
 **Learning administration → Team progress** (Assignments and People tabs,
 **Download CSV**).
@@ -642,7 +650,9 @@ Learners see it under **Assigned to you** on My learning. Follow progress in
 
 **Offer Zebron courses and certifications** (administrators and owners)
 
-- **Manage courses → Choose Zebron courses**, tick them and **Save**.
+- **Manage courses → Choose Zebron courses**, tick them and **Save**. This shows
+  them to all members; it assigns them to nobody. If a course you remove is
+  assigned to people, Zebron says so, and **Save anyway** removes it.
 - **Certifications → Certifications your members see**: tick **Zebron
   Certifications** and/or **External Professional Certifications**.
 
@@ -858,3 +868,5 @@ reason on that page; contact Zebron.
 | 1.48 | 2026-12-31 | Zebron platform team (written with Claude) | §7: where **Assign** is (three dots of a published course); two pictures. Owner approval needed |
 | 1.49 | 2026-12-31 | Zebron platform team (written with Claude) | §8: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the ⋮ menu of the booking page on phones. Owner approval needed |
+| 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the website link of the booking page comes from the booking settings (staging only until released). Owner approval needed |
+| 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | §7, §12: assigning a Zebron course to people (staging only until released). Owner approval needed |

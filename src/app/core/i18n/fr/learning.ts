@@ -320,6 +320,8 @@ export const FR_LEARNING: Readonly<Record<string, string>> = {
 
   // Organization course catalog
   "Zebron courses for your members": "Cours Zebron pour vos membres",
+  "Ticked courses appear on your organization's Courses pages.": "Les cours cochés apparaissent sur les pages Cours de votre organisation.",
+  "Managers create groups and lead them; instructors see their groups' members.": "Les gestionnaires créent les groupes et les animent ; les formateurs voient les membres de leurs groupes.",
   "{0} Zebron course is shown to your members, next to your own courses.": "{0} cours Zebron est proposé à vos membres, à côté de vos propres cours.",
   "{0} Zebron courses are shown to your members, next to your own courses.": "{0} cours Zebron sont proposés à vos membres, à côté de vos propres cours.",
   "Your members see only your own courses. Choose Zebron courses to offer them as well.": "Vos membres ne voient que vos propres cours. Choisissez des cours Zebron pour les leur proposer aussi.",

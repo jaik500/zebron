@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.40
+version: 1.41
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -128,6 +128,8 @@ qui tient le Centre de connaissances. La prochaine demande sera plus facile.
 | Mot de passe oublié | D’abord la personne : page de connexion, saisir l’adresse e-mail, **Mot de passe oublié ?** La page dit qu’un lien a été envoyé même si l’adresse n’a pas de compte. Pas d’e-mail : Admin → Users → le compte → **Reset Password** : un e-mail « Reset your Zebron password » part à l’adresse du compte. Regarder les indésirables. Article : « Creating a Zebron account and signing in » |
 | L’e-mail de réinitialisation n’arrive pas | Est-ce le bon compte ? La limite d’e-mails du jour est-elle atteinte (Admin → Usage and costs) ? Ensuite, transmettez |
 | « An account with this email address already exists » | La personne a déjà un compte : se connecter, ou réinitialiser |
+| « J’étais connecté et la page de connexion s’ouvre » | Le navigateur n’a pas pu lire la connexion enregistrée (ordinateur très occupé). Zebron ouvre la page une deuxième fois tout seul. Demandez d’ouvrir l’adresse à nouveau avant de taper un mot de passe |
+| « Accès partenaire indisponible. Missing or insufficient permissions. » alors que cela marchait avant | Un autre onglet Zebron a peut-être perdu sa connexion : fermer les autres onglets Zebron, attendre quelques secondes, **Réessayer**. Si le message reste, vérifiez l’adhésion de la personne |
 | Changement d’adresse e-mail | D’abord la section 9 (vérifier l’identité), puis un administrateur de la plateforme la change dans Admin → Users. Cela change la connexion |
 
 **Organisation et rôles**
@@ -989,3 +991,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.38 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : blocs qui disent Bientôt. Approbation du propriétaire nécessaire |
 | 1.39 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
+| 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : page de connexion alors que la personne était connectée ; Accès partenaire indisponible. Approbation du propriétaire nécessaire |

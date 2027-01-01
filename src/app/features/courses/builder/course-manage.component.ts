@@ -122,8 +122,30 @@ function normalize(value: string): string {
                     {{ 'Choose Zebron courses' | t }}
                   </button>
                 }
+                @if (canAssign() && enabledIds().size) {
+                  <button
+                    type="button"
+                    data-testid="assign-zebron-small"
+                    (click)="openZebronCourses('assign')"
+                    class="mt-1 inline-flex h-7 items-center gap-1 whitespace-nowrap rounded-md border border-brand px-2 align-middle text-xs font-semibold text-brand hover:bg-teal-50 sm:hidden"
+                  >
+                    <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">assignment_ind</mat-icon>
+                    {{ 'Assign a Zebron course' | t }}
+                  </button>
+                }
               </p>
             </div>
+            @if (canAssign() && enabledIds().size) {
+              <button
+                type="button"
+                data-testid="assign-zebron"
+                (click)="openZebronCourses('assign')"
+                class="hidden h-10 items-center gap-1.5 rounded-lg border border-brand px-4 text-sm font-semibold text-brand hover:bg-teal-50 sm:inline-flex"
+              >
+                <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">assignment_ind</mat-icon>
+                {{ 'Assign a Zebron course' | t }}
+              </button>
+            }
             @if (canChooseZebronCourses()) {
               <button
                 type="button"
@@ -470,8 +492,10 @@ function normalize(value: string): string {
         >
           <header class="flex shrink-0 items-center justify-between gap-3 bg-gradient-to-r from-brand via-brand-via to-brand-end px-5 py-3">
             <div class="min-w-0">
-              <h2 id="zebron-dialog-title" class="truncate text-lg font-semibold text-white">{{ 'Zebron courses for your members' | t }}</h2>
-              <p class="truncate text-xs text-white/85">{{ 'Ticked courses appear on your organization\u0027s Courses pages.' | t }}</p>
+              <h2 id="zebron-dialog-title" class="truncate text-lg font-semibold text-white">{{ (zebronMode() === 'assign' ? 'Assign a Zebron course' : 'Zebron courses for your members') | t }}</h2>
+              @if (zebronMode() === 'choose') {
+              <p class="truncate text-xs text-white/85">{{ 'Ticked courses appear on your organization\\u0027s Courses pages.' | t }}</p>
+              }
             </div>
             <button type="button" (click)="closeZebronCourses()" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-always-white/15" [attr.aria-label]="'Close' | t">
               <mat-icon>close</mat-icon>
@@ -486,12 +510,17 @@ function normalize(value: string): string {
               [value]="zebronQuery()"
               (input)="zebronQuery.set($any($event.target).value)"
             />
+            @if (zebronMode() === 'choose') {
             <button type="button" (click)="selectShownZebron(true)" class="h-9 rounded-lg border border-slate-300 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50">
               {{ 'Select all shown' | t }}
             </button>
             <button type="button" (click)="selectShownZebron(false)" class="h-9 rounded-lg border border-slate-300 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50">
               {{ 'Clear shown' | t }}
             </button>
+            }
+            <p class="w-full text-xs text-slate-600">
+              {{ (zebronMode() === 'assign' ? 'Press Assign beside a course, then choose the people.' : 'Save shows the ticked courses to all your members. To give a course to one person, save it first, then press Assign beside it.') | t }}
+            </p>
           </div>
 
           <div class="min-h-0 flex-1 overflow-y-auto px-5 py-3">
@@ -502,14 +531,16 @@ function normalize(value: string): string {
             } @else {
               <ul class="divide-y divide-slate-100 rounded-xl border border-slate-200">
                 @for (course of shownZebronCourses(); track course.id) {
-                  <li>
-                    <label class="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-slate-50">
-                      <input
-                        type="checkbox"
-                        class="h-4 w-4 shrink-0 accent-brand"
-                        [checked]="zebronSelection().has(course.id)"
-                        (change)="toggleZebron(course.id)"
-                      />
+                  <li class="flex items-center gap-2 pr-3 hover:bg-slate-50">
+                    <label class="flex min-w-0 flex-1 items-center gap-3 px-3 py-2" [class.cursor-pointer]="zebronMode() === 'choose'">
+                      @if (zebronMode() === 'choose') {
+                        <input
+                          type="checkbox"
+                          class="h-4 w-4 shrink-0 accent-brand"
+                          [checked]="zebronSelection().has(course.id)"
+                          (change)="toggleZebron(course.id)"
+                        />
+                      }
                       <span class="h-8 w-8 shrink-0 rounded-lg" [style.background]="cover(course)" aria-hidden="true"></span>
                       <span class="min-w-0 flex-1">
                         <span class="block truncate text-sm font-medium text-slate-900">{{ course.title }}</span>
@@ -521,9 +552,25 @@ function normalize(value: string): string {
                         </span>
                       </span>
                     </label>
+                    @if (canAssign() && enabledIds().has(course.id)) {
+                      <button
+                        type="button"
+                        data-testid="assign-zebron-course"
+                        (click)="openAssign(course)"
+                        class="h-9 shrink-0 rounded-lg border border-brand px-3 text-xs font-semibold text-brand hover:bg-teal-50"
+                        [attr.aria-label]="'Assign {0}' | t: [course.title]"
+                      >
+                        {{ 'Assign' | t }}
+                      </button>
+                    }
                   </li>
                 }
               </ul>
+            }
+            @if (zebronAssigned(); as count) {
+              <p class="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900" role="alert">
+                {{ 'You are removing courses that are assigned to people ({0}). They could no longer open them from your Courses pages. To go on, press Save anyway.' | t: [count] }}
+              </p>
             }
             @if (zebronError()) {
               <p class="mt-3 rounded-lg bg-rose-50 p-3 text-sm text-rose-700" role="alert">{{ zebronError()! | t }}</p>
@@ -531,19 +578,21 @@ function normalize(value: string): string {
           </div>
 
           <footer class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-5 py-3">
-            <span class="text-xs text-slate-500">{{ '{0} selected' | t: [zebronSelection().size] }}</span>
+            <span class="text-xs text-slate-500">{{ zebronMode() === 'choose' ? ('{0} selected' | t: [zebronSelection().size]) : '' }}</span>
             <div class="flex gap-2">
               <button type="button" (click)="closeZebronCourses()" class="h-10 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">
-                {{ 'Cancel' | t }}
+                {{ (zebronMode() === 'choose' ? 'Cancel' : 'Close') | t }}
               </button>
+              @if (zebronMode() === 'choose') {
               <button
                 type="button"
                 (click)="saveZebronCourses()"
                 [disabled]="zebronSaving() || zebronLoading()"
                 class="h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {{ (zebronSaving() ? 'Saving…' : 'Save') | t }}
+                {{ (zebronSaving() ? 'Saving…' : zebronAssigned() ? 'Save anyway' : 'Save') | t }}
               </button>
+              }
             </div>
           </footer>
         </section>
@@ -951,7 +1000,7 @@ export class CourseManageComponent {
 
   private readonly headerTitle = useLearningHeaderTitle(this.route);
 
-  // ---------- Assignments (organization courses, managers and above) ----------
+  // ---------- Assignments (own courses and offered Zebron courses, managers and above) ----------
   private readonly assignments = inject(CourseAssignmentService);
   private readonly auth = inject(AuthService);
 
@@ -990,6 +1039,10 @@ export class CourseManageComponent {
   protected readonly enabledIds = signal<Set<string>>(new Set());
   protected readonly enabledLoading = signal(false);
   protected readonly zebronDialogOpen = signal(false);
+  /** 'choose': admins tick what members see. 'assign': managers give an offered course to people. */
+  protected readonly zebronMode = signal<'choose' | 'assign'>('choose');
+  /** Assignments of the courses being removed, once Save found some. */
+  protected readonly zebronAssigned = signal(0);
   private readonly zebronCourses = signal<Course[]>([]);
   protected readonly zebronLoading = signal(false);
   protected readonly zebronSaving = signal(false);
@@ -1000,7 +1053,9 @@ export class CourseManageComponent {
   /** Published Zebron courses, in program and step order, filtered by the dialog's search. */
   protected readonly shownZebronCourses = computed(() => {
     const words = normalize(this.zebronQuery()).split(' ').filter(Boolean);
+    const assigning = this.zebronMode() === 'assign';
     return this.zebronCourses()
+      .filter((course) => !assigning || this.enabledIds().has(course.id))
       .filter((course) => {
         if (!words.length) return true;
         const haystack = normalize([course.title, course.summary, course.program, course.topic, ...(course.skills ?? [])].filter(Boolean).join(' '));
@@ -1028,7 +1083,9 @@ export class CourseManageComponent {
     }
   }
 
-  protected async openZebronCourses(): Promise<void> {
+  protected async openZebronCourses(mode: 'choose' | 'assign' = 'choose'): Promise<void> {
+    this.zebronMode.set(mode);
+    this.zebronAssigned.set(0);
     this.zebronSelection.set(new Set(this.enabledIds()));
     this.zebronQuery.set('');
     this.zebronError.set(null);
@@ -1058,6 +1115,7 @@ export class CourseManageComponent {
       next.add(courseId);
     }
     this.zebronSelection.set(next);
+    this.zebronAssigned.set(0);
   }
 
   protected selectShownZebron(selected: boolean): void {
@@ -1070,6 +1128,7 @@ export class CourseManageComponent {
       }
     }
     this.zebronSelection.set(next);
+    this.zebronAssigned.set(0);
   }
 
   protected async saveZebronCourses(): Promise<void> {
@@ -1084,6 +1143,15 @@ export class CourseManageComponent {
     this.zebronSaving.set(true);
     this.zebronError.set(null);
     try {
+      // Removing a course somebody was asked to take: say so once, then save on the second press.
+      const removed = [...this.enabledIds()].filter((id) => published.has(id) && !ids.includes(id));
+      if (removed.length && !this.zebronAssigned()) {
+        const count = await this.assignments.countForCourses(organizationId, removed);
+        if (count) {
+          this.zebronAssigned.set(count);
+          return;
+        }
+      }
       await this.service.setEnabledPlatformCourseIds(organizationId, ids, user.uid);
       this.enabledIds.set(new Set(ids));
       this.zebronDialogOpen.set(false);

@@ -37,6 +37,8 @@ export interface AppointmentSettings {
   timeZone: string;
   phone: string;
   address: string;
+  /** Shown on the booking page as Visit our website; empty: no link. */
+  website: string;
   about: string;
   language: 'en' | 'fr';
   businessHours: WeeklyHours;
@@ -210,6 +212,7 @@ export function defaultSettings(organization?: AppointmentOrganization): Appoint
     timeZone,
     phone: '',
     address: '',
+    website: '',
     about: '',
     language: language === 'fr' ? 'fr' : 'en',
     businessHours: defaultHours(),

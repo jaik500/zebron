@@ -14,6 +14,7 @@ import { CourseHeaderComponent } from '../components/course-header.component';
 import { ProgressRingComponent } from '../components/progress-ring.component';
 import {
   allLessons,
+  assignedProgressId,
   COURSE_COVERS,
   courseContextFromRoute,
   courseLink,
@@ -950,7 +951,7 @@ export class MyLearningComponent {
 
     return this.assignments()
       .map((assignment) => {
-        const id = `${assignment.organizationId}__${assignment.courseId}`;
+        const id = assignedProgressId(assignment.organizationId, assignment.courseId, (key) => progress.has(key));
         const record = progress.get(id) ?? null;
         const done = assignment.lessonId
           ? !!record?.completedLessonIds.includes(assignment.lessonId)

@@ -95,6 +95,8 @@ export interface AppointmentSettings {
   timeZone: string;
   phone: string;
   address: string;
+  /** The website shown on the booking page (full http or https address); empty: no link. */
+  website: string;
   about: string;
   language: "en" | "fr";
   businessHours: WeeklyHours;
@@ -170,6 +172,7 @@ export function cleanSettings(value: unknown, previous?: Partial<AppointmentSett
     timeZone: isTimeZone(data.timeZone) ? (data.timeZone as string) : previous?.timeZone || "America/New_York",
     phone: clean(data.phone, 40),
     address: clean(data.address, 300),
+    website: data.website === undefined ? previous?.website ?? "" : publicWebsite(data.website) ?? "",
     about: clean(data.about, 1000),
     language: data.language === "fr" ? "fr" : "en",
     businessHours: cleanWeeklyHours(data.businessHours),
@@ -337,6 +340,10 @@ export const saveAppointmentSetup = onCall({ region: REGION }, async (request) =
   if (data.settings) {
     settings = cleanSettings(data.settings, current.settings ?? undefined);
     if (!settings.businessName) throw new HttpsError("invalid-argument", "Enter the business name.");
+    const { website } = data.settings as Record<string, unknown>;
+    if (typeof website === "string" && website.trim() && !settings.website) {
+      throw new HttpsError("invalid-argument", "Enter a full website address, such as www.example.com.");
+    }
     if (settings.slug.length < 3) throw new HttpsError("invalid-argument", "Choose a booking address of at least 3 letters or numbers.");
   }
 
@@ -401,8 +408,7 @@ async function publicBusiness(db: Firestore, slugValue: unknown): Promise<Public
 export const getBookingPage = onCall({ region: REGION }, async (request) => {
   const business = await publicBusiness(getFirestore(), (request.data as Record<string, unknown> | undefined)?.slug);
   const { settings } = business;
-  const organization = getFirestore().doc(`organizations/${business.organizationId}`);
-  const [brand, profile] = await Promise.all([organization.collection("settings").doc("branding").get(), organization.get()]);
+  const brand = await getFirestore().doc(`organizations/${business.organizationId}/settings/branding`).get();
   return {
     business: {
       name: settings.businessName,
@@ -417,7 +423,7 @@ export const getBookingPage = onCall({ region: REGION }, async (request) => {
       confirmationChannel: settings.confirmationChannel,
       whatsappNumber: settings.whatsappNumber || null,
       logoUrl: clean(brand.get("logoUrl"), 2048) || null,
-      website: publicWebsite(profile.get("website")),
+      website: settings.website || null,
       accent: clean(brand.get("accent"), 40) || null,
     },
     services: business.services.map((service) => ({

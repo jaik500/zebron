@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.81
+version: 1.85
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -164,11 +164,14 @@ its page.
 **Demonstrate**
 
 1. /jobs: search, filters, **Save**, a job page.
-2. My jobs: **New alert** (up to 5, one email a day).
+2. **My jobs**, the button at the left of the green bar on the job page: saved
+   jobs, then **New alert** (up to 5, one email a day).
 3. A job with **Apply** (employer's site) and one with **Apply Now** (on
    Zebron).
 4. /companies: country menu, **Follow**, **Claim its page** on a job.
 5. As an administrator: Admin → Jobs → **Add job**, country and pay in FCFA.
+
+![A job page on a phone: the My jobs button at the left of the green bar](/images/guide/jobs/my-jobs-button.en.png)
 
 **Exercise (staging)**
 
@@ -256,7 +259,9 @@ sees nothing.
 2. **Onboarding**: ticking a step; the template under **Onboarding checklist**;
    **Assign training? → Yes → Choose the courses**, then how **Training assigned**
    ticks itself. **Assign** is in the three-dot
-   menu of a published course; a draft does not have it.
+   menu of a published course; a draft does not have it. For a Zebron course:
+   **Assign a Zebron course**, then **Assign** beside it (staging only). Show that
+   **Save** under **Choose Zebron courses** assigns nobody.
 
    ![The onboarding steps: account connected and training assigned are ticked](/images/guide/employees/steps-ticked.en.png)
 
@@ -744,7 +749,8 @@ account.
 
 2. The public page /book/{address}: service, person, time, details. Signed in,
    Zebron's bar is at the top; a customer sees **Go to Zebron** at the bottom.
-   **Visit our website** shows only when the organization has a website.
+   **Visit our website** shows only when **Website (optional)** is filled in the
+   booking settings, tab **Booking page**.
    On a phone, **⋮** opens **Call** and **Language**.
 3. The bookings list: **Confirm**, **Decline**, **Arrived**, **No-show**.
 4. The customer's private **Cancel or change** link.
@@ -1871,3 +1877,7 @@ switch to the class lists (whole process)".
 | 1.78 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the onboarding steps are released (ZEB-PLT-RN-163). Owner approval needed |
 | 1.80 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the new home of the school is on staging, with its picture. Owner approval needed |
 | 1.81 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: the ⋮ menu of the booking page on phones. Owner approval needed |
+| 1.82 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: the **My jobs** button on a job page. Owner approval needed |
+| 1.83 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Owner approval needed |
+| 1.84 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: picture of the **My jobs** button. Owner approval needed |
+| 1.85 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: assigning a Zebron course (staging only until released). Owner approval needed |
