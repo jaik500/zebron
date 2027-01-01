@@ -147,10 +147,13 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                   (click)="setView(option.value)"
                 >
                   <mat-icon aria-hidden="true" [class]="view() === option.value ? '!text-brand' : ''">{{ option.icon }}</mat-icon>
-                  <span [class]="view() === option.value ? 'font-semibold text-brand' : ''">{{ option.label | t }}</span>
-                  @if (view() === option.value) {
-                    <mat-icon class="!ml-2 !mr-0 !text-brand" aria-hidden="true">check</mat-icon>
-                  }
+                  <!-- The check mark sits inside the text: the menu moves every other icon to the front. -->
+                  <span class="flex items-center">
+                    <span [class]="view() === option.value ? 'font-semibold text-brand' : ''">{{ option.label | t }}</span>
+                    @if (view() === option.value) {
+                      <mat-icon class="!ml-2 !mr-0 !text-brand" aria-hidden="true">check</mat-icon>
+                    }
+                  </span>
                 </button>
               }
             </div>
