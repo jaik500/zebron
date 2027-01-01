@@ -247,6 +247,9 @@ have open. Rules show the date since when they are in force.
 - **List or cards:** on the job board, press **⋮** at the right of the search box
   and choose **List** or **Cards**; the current one has a check mark. Zebron
   remembers it on that device. The same menu opens **My jobs**.
+
+![The job board on a phone: the ⋮ menu is open, with List (chosen), Cards and My jobs](/images/guide/jobs/board-menu.en.png)
+
 - **Save** a job (signed in); saved jobs are on **My jobs** (`/jobs/my`).
   On a job page, the **My jobs** button at the left of the green bar opens it, on
   phones and computers. Not signed in? My jobs shows **Sign in** and brings you
@@ -1022,4 +1025,4 @@ a few seconds, then press **Try Again**. If it stays, ask your organization.
 | 1.111 | 2026-12-31 | Zebron platform team (written with Claude) | §7: the **My jobs** button on a job page. Approved by the Zebron owner on 1 January 2027 |
 | 1.112 | 2026-12-31 | Zebron platform team (written with Claude) | §7: picture of the **My jobs** button. Approved by the Zebron owner on 1 January 2027 |
 | 1.113 | 2026-12-31 | Zebron platform team (written with Claude) | §14: signed in but the sign-in page opens; Partner access unavailable. Approved by the Zebron owner on 1 January 2027 |
-| 1.114 | 2027-01-01 | Zebron platform team (written with Claude) | §7: the **⋮** menu of the job board (List, Cards, My jobs). Owner approval needed |
+| 1.114 | 2027-01-01 | Zebron platform team (written with Claude) | §7: the **⋮** menu of the job board (List, Cards, My jobs), with a picture. Owner approval needed |

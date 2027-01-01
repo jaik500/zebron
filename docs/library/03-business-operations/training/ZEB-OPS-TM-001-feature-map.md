@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.57
+version: 1.58
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -150,7 +150,7 @@ For organizations:
 | Users, organizations, requests | Accounts, approvals, suspensions | Platform administrators | /admin/users, /admin/organizations | ✔ | 15 | UM-002 §6 |
 | Moderation | Reports on posts, groups, services, items | Platform administrators | RondConnect, Groups, Services, Market cards | ✔ | 15 | UM-002 §11 |
 | Control Center, country profiles | Status, switches, security, emergency numbers | Platform administrators | /admin/configuration | ✔ | 15 | UM-002 §4, §5 |
-| Pick a Number (weekly quiz) | Prepare quizzes, see who qualified, answer reports; number of questions and choices, corrections, past quizzes | Platform administrators | /admin/quiz | ✔ | 15 | UM-002 §11 |
+| Pick a Number (weekly quiz) | Prepare quizzes, see who qualified, answer reports; number of questions and choices, corrections, past quizzes; import from a spreadsheet (**S**) | Platform administrators | /admin/quiz | ✔ | 15 | UM-002 §11 |
 | Subscriptions | Start a subscription, record a payment received outside Zebron, invoices and receipts, pause after 7 extra days | Platform administrators | /admin/subscriptions | S | 15 | UM-002 §6 |
 | Prices | Packages and prices on the public page /pricing: draft, preview, publish | Platform administrators; the Zebron owner decides the prices | /admin/pricing | ✔ | 15 | UM-002 §4 |
 | Resources, jobs, content | Listings, jobs, blog, articles, home page look | Platform administrators | Admin dashboard | ✔ | 15 | UM-002 §8, §9, §12 |
@@ -236,3 +236,4 @@ For organizations:
 | 1.55 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the parent and student portals (not on staging yet). Approved by the Zebron owner on 1 January 2027 |
 | 1.56 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the portals are on staging. Approved by the Zebron owner on 1 January 2027 |
 | 1.57 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions paid by hand (staging only). Owner approval needed |
+| 1.58 | 2027-01-01 | Zebron platform team (written with Claude) | Weekly quiz: import of questions (staging only). Owner approval needed |

@@ -142,6 +142,17 @@ export class QuizQuestionsFormComponent {
     return { questions: this.form().map(({ text, choices, answer, explanation }) => ({ text, choices, answer, explanation })), pass: this.pass(), checkedBy: this.checkedBy };
   }
 
+  /** The questions as they are typed now. */
+  current(): EditedQuestion[] {
+    return this.form();
+  }
+
+  /** The questions after an import. Their check by a teacher starts again. */
+  fill(questions: EditedQuestion[]): void {
+    this.setForm(structuredClone(questions).map((question) => ({ ...question, usedAt: (question as Partial<FormQuestion>).usedAt ?? 0 })));
+    this.checkedBy = '';
+  }
+
   /** After saving: which questions were used before, without losing what is typed. */
   markUsed(usedAt: number[]): void {
     this.form.update((list) => {

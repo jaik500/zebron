@@ -3,14 +3,17 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { HotToastService } from '@ngxpert/hot-toast';
+import { firstValueFrom } from 'rxjs';
 
 import { QuizKind, QuizPhase, QuizWinner, Text2 } from '../../../quiz/quiz.model';
 import { QuizService } from '../../../quiz/quiz.service';
 import { csvCell } from '../../../rewards/rewards.model';
 import { QuizAboutFormComponent } from './quiz-about-form.component';
 import { EditedQuestion, PERSON_STATE, PHASE_LABEL, QuizAbout, QuizAboutSponsor, QuizLimits, postText, sponsorTotals } from './quiz-admin.model';
+import { QuizImportData, QuizImportDialogComponent, QuizImportResult } from './quiz-import-dialog.component';
 import { QuizFormStart, QuizQuestionsFormComponent } from './quiz-questions-form.component';
 
 interface Page {
@@ -69,7 +72,14 @@ type View = 'questions' | 'qualified' | 'picked' | 'winners';
         } @else {
           @let p = page()!;
           <section class="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
-            <p class="font-semibold text-[#032D42]" data-testid="quiz-phase">{{ phaseLabel[p.phase] }}{{ p.phase === 'cancelled' ? ': ' + p.cancelReason : '' }}</p>
+            <div class="flex items-start justify-between gap-3">
+              <p class="min-w-0 font-semibold text-[#032D42]" data-testid="quiz-phase">{{ phaseLabel[p.phase] }}{{ p.phase === 'cancelled' ? ': ' + p.cancelReason : '' }}</p>
+              @if (p.phase === 'draft' && p.preparer && p.questions) {
+                <button type="button" (click)="importQuestions()" [disabled]="busy()" aria-label="Import questions" title="Import questions" data-testid="quiz-import" class="inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-2 text-sm font-semibold text-brand-dark hover:bg-gray-50 disabled:opacity-50 sm:px-4">
+                  <mat-icon aria-hidden="true">upload_file</mat-icon><span class="hidden sm:inline">Import questions</span>
+                </button>
+              }
+            </div>
             @if (p.sponsor) {
               <p class="text-sm text-gray-600" data-testid="quiz-admin-sponsor">Sponsored by {{ p.sponsor.name || '…' }}. Agreement: {{ p.sponsor.agreement || 'missing' }}.</p>
             }
@@ -291,6 +301,7 @@ type View = 'questions' | 'qualified' | 'picked' | 'winners';
 export class QuizAdminWeekComponent {
   private readonly quiz = inject(QuizService);
   private readonly toast = inject(HotToastService);
+  private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
 
   readonly weekId = input.required<string>();
@@ -425,6 +436,19 @@ export class QuizAdminWeekComponent {
     this.questionsForm()?.markUsed(result.usedAt);
     this.problems.set(result.problems);
     return result.problems;
+  }
+
+  /** Fills the form from a spreadsheet. The draft itself changes only with "Save draft". */
+  protected async importQuestions(): Promise<void> {
+    const form = this.questionsForm();
+    const start = this.start();
+    if (!form || !start) return;
+    const data: QuizImportData = { current: form.current(), limits: start.limits };
+    const result = await firstValueFrom(this.dialog.open<QuizImportDialogComponent, QuizImportData, QuizImportResult>(QuizImportDialogComponent, { data, width: '640px', maxWidth: '95vw' }).afterClosed());
+    if (!result) return;
+    form.fill(result.questions);
+    this.problems.set([]);
+    this.toast.success(`${result.added === 1 ? '1 question' : result.added + ' questions'} imported. Press Save draft to keep ${result.added === 1 ? 'it' : 'them'}.`);
   }
 
   protected async saveDraft(): Promise<void> {
