@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.87
+version: 1.88
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1792,7 +1792,7 @@ show a block to fewer roles, never to more. (b) How many classes have closed the
 count, and each pupil counts once. (c) No. It is worked out once an hour at most; the time is
 under the numbers. **Money of today** has the payment when the page is opened again.
 
-**Sixth part: school life and the portals** (35 minutes; not on staging yet)
+**Sixth part: school life and the portals** (35 minutes)
 
 **Demonstrate**
 
@@ -1926,3 +1926,4 @@ switch to the class lists (whole process)".
 | 1.85 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: assigning a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
 | 1.86 | 2027-01-01 | Zebron platform team (written with Claude) | Module 4: **Send by email** for offer letters, with a picture (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
 | 1.87 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: school life and the portals (not on staging yet); fifth part without Coming soon. Owner approval needed |
+| 1.88 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: on staging, checked with each role. Owner approval needed |
