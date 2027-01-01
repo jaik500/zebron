@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-004
 title: "Mobile Money in Zebron: receiving and sending with MTN and Orange in Cameroon (evaluation)"
 application: Platform
 type: Strategy
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -25,39 +25,39 @@ language: en
 
 **The recommendation**
 
-1. **Use one payment service that covers both MTN and Orange**, not two direct contracts. Ask **pawaPay** first. Of the services we could read, it is the only one that covers both networks in both directions, publishes its prices, shows no rule against a foreign company, and can pay into a bank account abroad.
-2. **Sign nothing until two answers are in writing:** it accepts a small US company for Cameroon, and it names the approved institution that holds the money. Today its own price page marks Cameroon "Enterprise" and "Contact Sales to launch", so a refusal is possible.
+1. **Use one payment service that covers both MTN and Orange**, not two direct contracts. Ask **pawaPay and dLocal at the same time**. Both cover both networks in both directions and can pay abroad in US dollars. dLocal says in writing that no local company is needed, but hides its prices. pawaPay publishes its prices and looks the better fit for a small platform, but does not say whether it takes a US company.
+2. **Sign nothing until two answers are in writing:** the service accepts a small US company for Cameroon, and it names the approved institution that holds the money. Both may find Zebron too small: pawaPay marks Cameroon "Enterprise" and "Contact Sales to launch", and dLocal speaks mostly to large companies.
 3. **Agree on receiving and sending together, but switch on receiving first.** Sending follows a few weeks later, with an administrator approving every payout.
 4. **Shops and schools come last, and their money never passes through Zebron's account.** Holding it may need a licence.
 
-**If pawaPay refuses:** the next route is a company or branch in Cameroon, with Notch Pay or with MTN and Orange directly. That is a bigger decision, for a lawyer and an accountant.
+**If both refuse:** the next route is a company in Cameroon, with Notch Pay or with MTN and Orange directly (section 5.5). That is a bigger decision, for a lawyer and an accountant.
 
 **The routes compared**
 
-| | pawaPay | Notch Pay | MTN and Orange directly | Stripe |
-| --- | --- | --- | --- | --- |
-| Receives MTN / Orange | Yes / Yes | Yes / Yes | Yes / Yes, two contracts | No |
-| Sends MTN / Orange | Yes / Yes | Yes / Yes | Yes / Orange through an API: not confirmed | No |
-| US company accepted | No rule against it found; **ask** | **No**, established in Cameroon only | Not found; **ask** | Not for Mobile Money in Cameroon |
-| Fee to receive | 1.75% MTN, 1.77% Orange | 2.5% | MTN about 1%; Orange not published | – |
-| Fee to send | 1.3% MTN, 2% Orange | 1% | MTN free; Orange not published | – |
-| Monthly or setup fee | None on Standard; Cameroon may need Enterprise: **ask** | None | Not found | – |
-| Money arrives | Bank in Cameroon 3 working days, abroad 5 | Balance at once; out to Mobile Money in Cameroon only | Wallet in Cameroon, then a bank | – |
-| Approval shown publicly | No; **ask** | Says unnamed "licensed partner institutions" | Yes, both on the treasury's list | – |
-| Work for Zebron | One connection | One connection | Two connections | – |
+| | pawaPay | dLocal | Notch Pay | MTN and Orange directly | Stripe |
+| --- | --- | --- | --- | --- | --- |
+| Receives MTN / Orange | Yes / Yes | Yes / Yes | Yes / Yes | Yes / Yes, two contracts | No |
+| Sends MTN / Orange | Yes / Yes | Yes / Yes | Yes / Yes | Yes / Orange through an API: not confirmed | No |
+| US company accepted | No rule against it found; **ask** | **Yes in general** ("without setting up a local entity"); Cameroon: ask | **No**, established in Cameroon only | Not found; **ask** | Not for Mobile Money in Cameroon |
+| Fee to receive | 1.75% MTN, 1.77% Orange | Not published | 2.5% | MTN about 1%; Orange not published | – |
+| Fee to send | 1.3% MTN, 2% Orange | Not published | 1% | MTN free; Orange not published | – |
+| Monthly or setup fee | None on Standard; Cameroon may need Enterprise: **ask** | Not published; a minimum is possible | None | Not found | – |
+| Money arrives | Bank in Cameroon 3 working days, abroad 5 | In USD, EUR or GBP; time: ask | Balance at once; out to Mobile Money in Cameroon only | Wallet in Cameroon, then a bank | – |
+| Approval shown publicly | No; **ask** | Says "local licenses", unnamed; **ask** | Says unnamed "licensed partner institutions" | Yes, both on the treasury's list | – |
+| Work for Zebron | One connection | One connection | One connection | Two connections | – |
 
 **Questions only the owner can answer**
 
 | # | Decision | Our recommendation |
 | --- | --- | --- |
-| 1 | May we prepare the questions in section 11 for you to send, to pawaPay first? | Yes. You send them; Claude contacts nobody |
+| 1 | May we prepare the questions in section 11 for you to send, to pawaPay and dLocal first? | Yes. You send them; Claude contacts nobody |
 | 2 | Do receiving and sending go live on the same day, as you decided on 27 December 2026? | Sign for both together, switch on receiving first (section 9) |
 | 3 | Does an administrator approve every payout? | Yes, and a second person above a limit you set |
 | 4 | If no service accepts a US company, would you open a company in Cameroon? | Decide only after the written answers |
 | 5 | When do you want to pay a lawyer and an accountant for the questions in section 7? | Before the first real payment; the quiz question before the first prize |
 | 6 | Who pays the fee, Zebron or the customer? | Zebron: the published price stays the price paid |
 
-**What we could not confirm:** which licence pawaPay works under in Cameroon; whether any route accepts a US company; the final text of the new regional payment regulation (reported adopted on 17 December 2026); and whether a free quiz with cash prizes needs an authorization.
+**What we could not confirm:** which licence pawaPay and dLocal work under in Cameroon; whether any route accepts a US company as small as Zebron; the final text of the new regional payment regulation (reported adopted on 17 December 2026); and whether a free quiz with cash prizes needs an authorization.
 
 **Cost, in short.** A 25,000 FCFA subscription would cost about 440 FCFA with pawaPay. Ten such customers a month: about 4,400 FCFA. No fixed monthly fee, if the Standard plan applies.
 
@@ -164,7 +164,7 @@ The clearest contract in Cameroon (1 November 2026) [N1].
 
 | Service | Why it is not first |
 | --- | --- |
-| dLocal | Lists MTN and Orange both ways [X1]. Fees, minimum volume and acceptance of small platforms not found. **Second to ask** |
+| dLocal | **Ask at the same time as pawaPay.** Lists MTN and Orange both ways [X1]. Works "without setting up a local entity" and pays in USD, EUR or GBP [X8, X9]. Prices are made for each customer and may include an exchange margin and minimums [X8]. Small platforms: not found |
 | Flutterwave | Its payout list for Cameroon (17 December 2026) shows Orange but **not MTN** [X2]. 2% in, 1% out [X3] |
 | Tranzak | Terms ask for residents of Cameroon, and refer to rules of the Reserve Bank of India [X4]. 3% to receive |
 | Fapshi | 3% in, 0% out [X5]. Forbids collecting for several merchants, and its guide warns that **the same payout sent twice pays twice** [X6] |
@@ -182,6 +182,30 @@ The clearest contract in Cameroon (1 November 2026) [N1].
 - In May 2025 the finance ministry gave unapproved platforms three months to comply and told businesses to stop working with them [P4]. In September 2026 the banking commission (COBAC) raised the customer money that passes through these services [P5].
 - **The practical protection:** leave little money with the service, withdraw every week, and build so that the provider can be replaced.
 
+### 5.5 Can a US company use each route, and how does the money reach the United States?
+
+| Route | US company without a company in Cameroon | If not, what it would take | How the money reaches a US account |
+| --- | --- | --- | --- |
+| dLocal | **Yes in general**, for receiving and sending [X8, X9]. Cameroon and a small company: ask | – | dLocal changes the money and pays in USD on an agreed cycle [X9]. For sending, Zebron adds money in USD [X8] |
+| pawaPay | **Not stated.** No rule against it found; its contract allows payment in the country the merchant chooses [W5] | Ask; perhaps the Enterprise plan | By bank in USD, 5 working days, from $100 [W4, W6]. Confirm that Cameroon and a US bank are included |
+| Notch Pay | **No** [N1] | A business established in Cameroon. Whether a branch is enough: ask | Not directly. Mobile Money in Cameroon, then a bank there, then a transfer abroad (section 7.2) |
+| MTN | **Not found** | Ask. A SIM and filling the account at banks in Cameroon are needed for sending [M2], so at least a person there | To a bank account [M1]; whether it may be abroad is not said. Otherwise a bank in Cameroon, then a transfer |
+| Orange | **Not found.** "Country of business" [O1] suggests a local registration | Ask | To a bank [O2]; abroad not said. Otherwise as above |
+| Flutterwave | Not found | Ask, after it confirms payouts to MTN | Not found |
+| Stripe | The US company is welcome, but there is no Mobile Money in Cameroon | Nothing would change that | Direct. Useful for customers who pay by **card** |
+
+**The ways to be present in Cameroon, if it comes to that** (all L and A)
+
+| Way | What we found | Our view |
+| --- | --- | --- |
+| **A local company** (SARL) owned by the US company | The law sets the smallest capital at 100,000 FCFA [C1]. Set-up cost and time: only commercial sites give figures, and they disagree. It brings yearly accounts, taxes, a local address and a manager | The solid solution: opens Notch Pay, MTN and Orange. The local company sells to customers in Cameroon and sends its profit or a service fee to the US, with papers and possible taxes |
+| **A branch** of the US company | It must become part of a local company after two years, or four with a ministry's exemption [C2] | Only a short step. Ask the providers whether they accept it |
+| **A representative office** | It normally does no business of its own. The rules for Cameroon were not found | Probably cannot receive customers' payments |
+| **A partner company** that receives for Zebron | It would hold Zebron's money and pass it on, which raises the licence question of section 7.1 | Not recommended |
+| **A relative's or an employee's Mobile Money account** | – | **Never.** Personal limits, no proof of whose money it is, tax and fraud risks |
+
+**Order to follow:** ask dLocal and pawaPay; then ask MTN and Orange in writing about a US company; only then study a local company. Do not create one before a provider says what it accepts.
+
 ## 6. What it would cost
 
 Calculated from the published fees; taxes on fees are extra.
@@ -194,6 +218,7 @@ Calculated from the published fees; taxes on fees are extra.
 | One prize of 500 FCFA | 7 (MTN) or 10 (Orange) | 5 | 0 |
 | 260 prizes a year (130,000 FCFA) | 1,690 to 2,600 a year | 1,300 | 0 |
 
+- **dLocal** is not in the table because it publishes no price. Its offer may add an exchange margin and a minimum; compare the whole cost, not only the percentage.
 - **Fixed monthly fee:** none published for pawaPay Standard or Notch Pay. For an Enterprise contract: ask.
 - **Zebron's own running cost:** not priced. We expect it to be small next to the fees, because each payment is a few records and function runs (estimate). MTN directly asks for a fixed internet address for sending [M10], which would add a monthly cost.
 - **The $100 minimum for a transfer abroad** is about 60,000 FCFA (at 600 FCFA to the dollar, an assumption): three subscriptions.
@@ -314,7 +339,7 @@ This is a recommendation. The decision is the owner's.
 
 | If... | Then... |
 | --- | --- |
-| pawaPay refuses a small US company, or asks for a high fixed fee | Ask dLocal. If it refuses too, study a company in Cameroon |
+| One of pawaPay and dLocal refuses a small US company, or asks for a high fixed fee | Take the other. If both do, study a company in Cameroon |
 | It does not name its approved institution | Do not sign |
 | MTN and Orange both accept a US company in writing | Compare again: cheaper and better protected, but twice the work |
 | Zebron opens a company in Cameroon | Notch Pay, MTN and Orange all become possible |
@@ -361,6 +386,7 @@ Ready to copy. They replace the letter of 27 December 2026. Fill in the brackets
 **For MTN, add:** Is the 1% fee fixed? Are refunds and the name check active in Cameroon?
 **For Orange, add:** Is sending through an API available? Which product do you recommend, Web Payment or OM API?
 **For pawaPay, add:** Is Cameroon open on the Standard plan? What are the "additional requirements"?
+**For dLocal, add:** Do you accept a small platform with a few dozen payments a month? Is there a minimum, and what is your exchange margin?
 
 ### Français
 
@@ -389,6 +415,7 @@ Ready to copy. They replace the letter of 27 December 2026. Fill in the brackets
 **Pour MTN, ajouter :** Le taux de 1 % est-il fixe ? Les remboursements et la vérification du nom sont-ils actifs au Cameroun ?
 **Pour Orange, ajouter :** L'envoi par API est-il disponible ? Quel produit conseillez-vous, Web Payment ou OM API ?
 **Pour pawaPay, ajouter :** Le Cameroun est-il ouvert avec l'offre Standard ? Quelles sont les « exigences supplémentaires » ?
+**Pour dLocal, ajouter :** Acceptez-vous une petite plateforme, avec quelques dizaines de paiements par mois ? Y a-t-il un minimum, et quelle est votre marge de change ?
 
 ## 12. Limits and open questions
 
@@ -434,12 +461,16 @@ All read on 1 January 2027. Undated unless a date is given.
 | X5 | https://fapshi.com/en/pricing | Official |
 | X6 | https://docs.fapshi.com/en/api-reference/endpoint/payout.md and https://docs.fapshi.com/en/guides/getting-started/activate-account.md | Official |
 | X7 | https://docs.mesomb.com/development and https://mesomb.com/terms-and-conditions | Official |
+| X8 | https://dlocal.com/our-solution/payouts/ | Official |
+| X9 | https://dlocal.com/our-solution/payins/ | Official |
 | S1 | https://stripe.com/global | Official |
 | S2 | https://docs.stripe.com/global-payouts/recipient-requirements.md | Official |
 | R1 | https://dgtcfm.cm/en/approved-payment-institutions/ | Government |
 | R2 | https://dgtcfm.cm/en/?p=7517 | Government |
 | L1 | https://www.sgg.cg/txts-droit-reg/cemac-reglement-2018-04-services-paiement.pdf (21 December 2018) | Law |
 | L2 | https://www.mincommerce.gov.cm/sites/default/files/documents/loi-n-2010-021-du-21-decembre-2010-regissant-le-commerce-electronique-au-cameroun.pdf | Law |
+| C1 | https://douala.eregulations.org/media/-2016-decembre-2016-fixant-22417.pdf (Law 2016/014, 14 December 2016) | Law (copy on a government site) |
+| C2 | https://blog.avocats.deloitte.fr/obligation-de-filialisation-des-succursales-en-afrique-prevue-par-le-droit-ohada-enjeux-juridiques-et-fiscaux/ | Law firm |
 | T1 | https://blog.avocats.deloitte.fr/les-specificites-de-la-taxe-sur-les-transferts-dargent-au-cameroun/ (2 February 2022) | Law firm |
 | T2 | https://minfi.gov.cm/wp-content/uploads/2025/01/expose_DGI.pdf (January 2025) | Government |
 | T3 | https://impots.cm/sites/default/files/documents/FICHE%20TVA.pdf (April 2025) | Government |
@@ -470,3 +501,4 @@ All read on 1 January 2027. Undated unless a date is given.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2027-01-01 | Zebron platform team (written with Claude) | First draft, for the owner's decision |
+| 0.2 | 2027-01-01 | Zebron platform team (written with Claude) | Section 5.5: whether each route takes a US company, what else it would take, and how the money reaches the United States. dLocal is now asked at the same time as pawaPay |
