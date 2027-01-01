@@ -55,8 +55,9 @@ describe('installable app', () => {
 
   it('keeps the compact open-jobs list for slow and offline visits', () => {
     const group = ngsw.dataGroups.find((item: { name: string }) => item.name === 'open-jobs');
-    expect(group.urls).toEqual(['/api/jobs/open']);
-    expect(group.cacheConfig).toMatchObject({ strategy: 'freshness', maxSize: 1 });
+    // One list per country (src/server/job-lists.ts).
+    expect(group.urls).toEqual(['/api/jobs/list/*']);
+    expect(group.cacheConfig).toMatchObject({ strategy: 'freshness', maxSize: 2 });
   });
 
   it('never stores videos or the Coding Lab sandbox on the device', () => {

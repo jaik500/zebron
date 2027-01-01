@@ -5,6 +5,8 @@ import { collection, doc, getDoc, getDocs, query, where } from 'firebase/firesto
 import { KnowledgeArticle } from '../../core/models/knowledge-article.model';
 import { firestore } from '../../core/services/firebase-config';
 
+const KEPT_MS = 5 * 60_000;
+
 /**
  * Zebron's published Knowledge Center articles for the public pages
  * (/knowledge). Everyone, including visitors who are not signed in, sees
@@ -18,7 +20,21 @@ export class PublicKnowledgeService {
     return signedIn ? ['all', 'user'] : ['all'];
   }
 
-  async list(signedIn: boolean): Promise<KnowledgeArticle[]> {
+  private kept: { signedIn: boolean; at: number; articles: Promise<KnowledgeArticle[]> } | null = null;
+
+  /** Every article this visitor may see, kept 5 minutes of the visit (Back and the site search read nothing). */
+  list(signedIn: boolean): Promise<KnowledgeArticle[]> {
+    if (this.kept?.signedIn !== signedIn || Date.now() - this.kept.at > KEPT_MS) {
+      const kept = { signedIn, at: Date.now(), articles: this.readAll(signedIn) };
+      this.kept = kept;
+      kept.articles.catch(() => {
+        if (this.kept === kept) this.kept = null;
+      });
+    }
+    return this.kept.articles;
+  }
+
+  private async readAll(signedIn: boolean): Promise<KnowledgeArticle[]> {
     const snapshot = await getDocs(
       query(
         collection(firestore, 'knowledgeArticles'),

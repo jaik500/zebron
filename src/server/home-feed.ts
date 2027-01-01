@@ -212,7 +212,7 @@ export function registerCameroonFeed(app: express.Express, firestore: Firestore,
  * copy is sent at once and replaced behind it, like /api/directory.
  */
 export function registerHomeFeed(app: express.Express, firestore: Firestore): void {
-  interface Copy { json: string; gzip: Buffer; at: number }
+  interface Copy { json: string; gzip: Buffer; at: number; complete: boolean }
   let saved: Copy | null = null;
   let loading: Promise<Copy> | null = null;
 
@@ -222,7 +222,10 @@ export function registerHomeFeed(app: express.Express, firestore: Firestore): vo
     // An answer with gaps never replaces a good copy, and the next visitor's request tries again.
     if (!complete && saved) return saved;
     const json = JSON.stringify(feed);
-    return (saved = { json, gzip: gzipSync(json), at: complete ? Date.now() : 0 });
+    const copy: Copy = { json, gzip: gzipSync(json), at: Date.now(), complete };
+    // Nothing better to show yet: this visitor gets what was read, and nobody keeps it.
+    if (complete) saved = copy;
+    return copy;
   };
   const renew = (): Promise<Copy> => (loading ??= read().finally(() => (loading = null)));
 
@@ -233,7 +236,7 @@ export function registerHomeFeed(app: express.Express, firestore: Firestore): vo
         renew().catch((error: unknown) => console.error('Home page lists not renewed:', error instanceof Error ? error.message : String(error)));
       }
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
-      res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300, stale-while-revalidate=600');
+      res.setHeader('Cache-Control', copy.complete ? 'public, max-age=300, s-maxage=300, stale-while-revalidate=600' : 'no-store');
       res.setHeader('Vary', 'Accept-Encoding');
       if (/\bgzip\b/.test(req.get('accept-encoding') ?? '')) {
         res.setHeader('Content-Encoding', 'gzip');

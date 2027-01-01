@@ -63,6 +63,8 @@ export interface ZebronRequestContext {
    * server-rendered /bootcamps reads nothing itself (DirectoryService).
    */
   directoryJson?: () => Promise<string>;
+  /** The open jobs of one country as /api/jobs/list sends them, for server-rendered /jobs (FirestoreJobRepository). */
+  jobListJson?: (country: string) => Promise<string>;
   /** The published prices, from server.ts's one-minute copy, for /pricing (PricingService). */
   pricing?: () => Promise<PublishedPricing>;
 }

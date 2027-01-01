@@ -114,7 +114,7 @@ describe('ready copies of public pages', () => {
   });
 
   it('holds only public lists, and not the prices', () => {
-    for (const path of KEPT_PAGES) expect(path).toMatch(/^\/(cm|blog|courses\/catalog|kids|cm\/jeux|stories|cm\/histoires|tax-calculator)?$/);
+    for (const path of KEPT_PAGES) expect(path).toMatch(/^\/(cm|resources|jobs|blog|courses\/catalog|kids|cm\/jeux|stories|cm\/histoires|tax-calculator)?$/);
   });
 
   it('comes after the Cameroon front door', () => {

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, REQUEST_CONTEXT, inject } from '@angular/core';
 
 import {
   addDoc,
@@ -17,6 +17,7 @@ import {
   where,
 } from 'firebase/firestore';
 
+import { CountryCode, ZebronRequestContext } from '../../country/country';
 import { firebaseAuth, firestore } from '../../services/firebase-config';
 
 import {
@@ -30,17 +31,18 @@ import {
 /** Every job in compact form for Admin → Jobs (server.ts, platform admins). */
 export const ADMIN_JOBS_URL = '/api/admin/jobs';
 
-/** Compact open jobs, built by server.ts (cached 5 minutes). */
-export const OPEN_JOBS_URL = '/api/jobs/open';
+/** One country's open jobs without descriptions, and the start of each description (src/server/job-lists.ts). */
+export const JOB_LIST_URL = '/api/jobs/list';
+export const JOB_EXCERPTS_URL = '/api/jobs/excerpts';
 
 /** Jobs read from Firestore when the compact list can't be used. */
 export const ACTIVE_JOBS_FALLBACK_LIMIT = 100;
 
-/** A job as /api/jobs/open sends it: dates in milliseconds. */
+/** A job as /api/jobs/list and /api/admin/jobs send it: dates in milliseconds; the list leaves out empty fields. */
 type CompactJob = Omit<
   Job,
-  'applicationDeadline' | 'postedAt' | 'expiresAt' | 'createdAt' | 'updatedAt' | 'createdBy'
-> & {
+  'applicationDeadline' | 'postedAt' | 'expiresAt' | 'createdAt' | 'updatedAt' | 'createdBy' | 'description' | 'organizationName' | 'applicationUrl' | 'skills' | 'tags' | 'featured'
+> & Partial<Pick<Job, 'description' | 'organizationName' | 'applicationUrl' | 'skills' | 'tags' | 'featured'>> & {
   applicationDeadline?: number | null;
   postedAt?: number | null;
   expiresAt?: number | null;
@@ -69,6 +71,12 @@ function timestampOrNull(value: number | null | undefined): Timestamp | null {
 /** A compact job as a Job (dates back to Timestamps). */
 export function fromCompactJob(job: CompactJob): Job {
   return {
+    description: '',
+    organizationName: '',
+    applicationUrl: '',
+    skills: [],
+    tags: [],
+    featured: false,
     ...job,
     createdBy: '',
     applicationDeadline: timestampOrNull(job.applicationDeadline),
@@ -84,6 +92,8 @@ export function fromCompactJob(job: CompactJob): Job {
 })
 export class FirestoreJobRepository
   implements JobRepository {
+
+  private readonly context = inject(REQUEST_CONTEXT, { optional: true }) as ZebronRequestContext | null;
 
   private readonly jobsCollection =
     collection(
@@ -183,35 +193,27 @@ export class FirestoreJobRepository
 
 
   /**
-   * Open jobs for the job board.
+   * Open jobs of one country for the job board.
    *
-   * In the browser: the compact list from /api/jobs/open (server.ts), about
-   * 300 bytes a job instead of about 10 KB, cached for 5 minutes and kept by
-   * the service worker for offline use. The description is a short
-   * plain-text excerpt; the job page reads the full job (getJob).
+   * The compact list from /api/jobs/list (src/server/job-lists.ts; on the
+   * server the same text from the request context), kept 5 minutes and, by
+   * the service worker, for offline use. Without descriptions: the job page
+   * reads the full job (getJob), keyword search asks for getJobExcerpts.
    *
-   * On the server (SSR), or when that list can't be reached: the newest
-   * ACTIVE_JOBS_FALLBACK_LIMIT jobs from Firestore (never all of them).
+   * When that list can't be reached: the newest ACTIVE_JOBS_FALLBACK_LIMIT
+   * jobs from Firestore (never all of them).
    */
-  async getActiveJobs(): Promise<Job[]> {
+  async getActiveJobs(country: CountryCode): Promise<Job[]> {
 
-    if (typeof window !== 'undefined' && typeof fetch === 'function') {
-      try {
-        const response =
-          await fetch(OPEN_JOBS_URL, { headers: { accept: 'application/json' } });
-
-        if (response.ok) {
-          const body =
-            (await response.json()) as { jobs?: CompactJob[] };
-
-          if (Array.isArray(body.jobs)) {
-            return body.jobs.map(fromCompactJob);
-          }
-        }
-      } catch {
-        // Offline with nothing saved, or the endpoint is missing (ng serve):
-        // use Firestore below.
-      }
+    try {
+      const text = this.context?.jobListJson
+        ? await this.context.jobListJson(country)
+        : typeof window === 'undefined' ? null : await this.read(`${JOB_LIST_URL}/${country}`);
+      const jobs = text ? (JSON.parse(text) as { jobs?: CompactJob[] }).jobs : null;
+      if (Array.isArray(jobs)) return jobs.map(fromCompactJob);
+    } catch {
+      // Offline with nothing saved, or the endpoint is missing (ng serve):
+      // use Firestore below.
     }
 
     const snapshot =
@@ -234,6 +236,17 @@ export class FirestoreJobRepository
   }
 
 
+
+  /** Nothing when it can't be read: the search then uses the titles, employers and places. */
+  async getJobExcerpts(country: CountryCode): Promise<Record<string, string>> {
+    const text = await this.read(`${JOB_EXCERPTS_URL}/${country}`);
+    return text ? ((JSON.parse(text) as { excerpts?: Record<string, string> }).excerpts ?? {}) : {};
+  }
+
+  private async read(url: string): Promise<string | null> {
+    const response = await fetch(url, { headers: { accept: 'application/json' } });
+    return response.ok ? response.text() : null;
+  }
 
   async createJob(
     job: Omit<

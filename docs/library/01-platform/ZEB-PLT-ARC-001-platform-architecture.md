@@ -3,8 +3,8 @@ id: ZEB-PLT-ARC-001
 title: Platform Architecture
 application: Platform
 type: Architecture
-version: 1.1
-status: Approved
+version: 1.2
+status: Draft
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-05
@@ -89,7 +89,7 @@ flowchart LR
 
 | Component | Technology | Where | Responsible for |
 | --- | --- | --- | --- |
-| Website | Angular 21 (standalone, signals), Angular Material, Tailwind CSS 4 | Firebase App Hosting (Cloud Run, us-east4): backend `zebron-web` (production), `zebron` (staging) | All pages; server rendering for SEO pages (`resources/:slug`, `jobs/:id`, `bootcamps`); security headers; `sitemap.xml`; compact JSON endpoints (`/api/jobs/open`, `/api/admin/jobs`) |
+| Website | Angular 21 (standalone, signals), Angular Material, Tailwind CSS 4 | Firebase App Hosting (Cloud Run, us-east4): backend `zebron-web` (production), `zebron` (staging) | All pages; server rendering for the public pages (home, `/cm`, `/resources`, `/jobs`, `/blog`, `/courses/catalog`, `/bootcamps` and their detail pages), the most visited kept ready in memory for up to 5 minutes; security headers; `sitemap.xml`; compact JSON endpoints (`/api/jobs/list/<country>`, `/api/directory`, `/api/home`, `/api/admin/jobs`) |
 | Sign-in | Firebase Authentication (email and password, Google) | Platform project | One Zebron account for every application |
 | Platform database | Cloud Firestore `(default)`, nam5 | Platform project | Users, organizations, memberships, content, learning, community, support, settings |
 | Files | Cloud Storage | Platform project (production bucket `zebron-2b49f.firebasestorage.app`; staging us-east1) | Uploads, documents, backups; CORS for in-browser reading |
@@ -262,3 +262,4 @@ never appear in code or documents.
 | 0.1 | 2026-12-05 | Zebron platform team | First draft, from ZEBRON-CONTEXT.md and the approved hosting decision |
 | 1.0 | 2026-12-05 | Zebron platform team | Approved by the Zebron owner |
 | 1.1 | 2026-12-05 | Zebron platform team | POS database `zebron-pos` in europe-west9 and POS on staging; data residency limit and principle |
+| 1.2 | 2027-01-01 | Zebron platform team (written with Claude) | Website: pages drawn by the server and kept ready, job list per country. Owner approval needed |

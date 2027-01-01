@@ -3,7 +3,7 @@ import type { Firestore } from 'firebase-admin/firestore';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { BRAND_MARKS } from '../../src/app/core/config/brand-marks';
-import { cameroonFeed, cameroonPosts, nextStarts, readHomeFeed } from '../../src/server/home-feed';
+import { cameroonFeed, cameroonPosts, nextStarts, readHomeFeed, registerHomeFeed } from '../../src/server/home-feed';
 
 type Row = Record<string, unknown>;
 const document = (id: string, data: Row | undefined) => ({ id, data: () => data, get: (field: string) => data?.[field] });
@@ -73,6 +73,23 @@ describe('home page lists (GET /api/home)', () => {
     expect(feed.jobs).toEqual([]);
     expect(feed.counts).toEqual({ resources: 2, jobs: 0, bootcamps: 2 });
     expect(feed.resources).toHaveLength(2);
+  });
+
+  it('never keeps an answer with gaps: the next visitor gets the right numbers', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    let firestore = store(data, 'jobs');
+    let answer!: (req: unknown, res: unknown) => Promise<void>;
+    const app = { get: (_path: string, handler: typeof answer) => (answer = handler) };
+    registerHomeFeed(app as never, { collection: (name: string) => firestore.collection(name), doc: (path: string) => firestore.doc(path), getAll: (...refs: never[]) => (firestore.getAll as (...all: never[]) => unknown)(...refs) } as unknown as Firestore);
+    const visit = async () => {
+      const headers: Record<string, string> = {};
+      let body = '';
+      await answer({ get: () => '' }, { setHeader: (name: string, value: string) => (headers[name] = value), send: (text: string) => (body = text) });
+      return { jobs: JSON.parse(body).counts.jobs, cache: headers['Cache-Control'] };
+    };
+    expect(await visit()).toEqual({ jobs: 0, cache: 'no-store' });
+    firestore = store(data);
+    expect(await visit()).toMatchObject({ jobs: 1, cache: expect.stringContaining('max-age=300') });
   });
 
   it('sorts the starting dates and survives odd data', () => {

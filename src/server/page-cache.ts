@@ -15,7 +15,7 @@ import type { Request, Response as ExpressResponse } from 'express';
  * cookie, the language header) must not be added here, nor one that must show
  * a change at once (/pricing).
  */
-export const KEPT_PAGES: ReadonlySet<string> = new Set(['/', '/cm', '/blog', '/courses/catalog', '/kids', '/cm/jeux', '/stories', '/cm/histoires', '/tax-calculator']);
+export const KEPT_PAGES: ReadonlySet<string> = new Set(['/', '/cm', '/resources', '/jobs', '/blog', '/courses/catalog', '/kids', '/cm/jeux', '/stories', '/cm/histoires', '/tax-calculator']);
 /** Sent as it is. */
 export const FRESH_MS = 60_000;
 /** Sent once more while a new copy is made; older than this the visitor waits for a new one. */

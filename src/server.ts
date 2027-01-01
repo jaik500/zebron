@@ -26,6 +26,7 @@ import { formatMoney } from './app/core/country/money';
 import { cleanVitalsRecord, VITALS_ENDPOINT } from './app/core/performance/web-vitals';
 import { registerInsightsRoutes } from './server/insights-routes';
 import { registerCameroonFeed, registerHomeFeed } from './server/home-feed';
+import { registerJobLists } from './server/job-lists';
 import { pageCache } from './server/page-cache';
 import { registerPricing } from './server/pricing';
 import { registerSiteStatus } from './server/site-status';
@@ -483,6 +484,8 @@ registerSiteStatus(app, adminFirestore, () => pricing.published());
 /** The numbers and newest lines of the home page (src/server/home-feed.ts). */
 registerHomeFeed(app, adminFirestore);
 registerCameroonFeed(app, adminFirestore, { openJobs, directory });
+/** The job board's list for one country (src/server/job-lists.ts). */
+const jobList = registerJobLists(app, openJobs);
 
 app.get('/api/jobs/open', async (req, res) => {
   try {
@@ -1355,7 +1358,7 @@ app.get('/', cameroonHome(join(browserDistFolder, 'index.csr.html'), requestIpCo
 /** One page as the Angular application renders it, with the visitor's country. */
 async function renderPage(req: express.Request): Promise<Response | null> {
   const ipCountry = requestIpCountry(req);
-  const context: ZebronRequestContext = { ipCountry, directoryJson: () => directory().then((payload) => payload.json), pricing: () => pricing.current() };
+  const context: ZebronRequestContext = { ipCountry, directoryJson: () => directory().then((payload) => payload.json), jobListJson: jobList, pricing: () => pricing.current() };
   const response = await angularApp.handle(req, context);
   return response && withIpCountry(response, ipCountry);
 }
