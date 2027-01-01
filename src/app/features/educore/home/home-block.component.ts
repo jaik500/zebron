@@ -91,7 +91,7 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
           @switch (widget().type) {
             @case ('today') {
               <p class="m-0 flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold" [class]="now().state === 'open' ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-700'" data-testid="today-state">
-                <span class="h-3 w-3 shrink-0 rounded-full" [class]="now().state === 'open' ? 'bg-emerald-600' : 'bg-slate-400'" aria-hidden="true"></span>{{ states_[now().state] | t }}@if (now().off; as off) { : <span translate="no">{{ either(off) }}</span> }
+                <span class="h-3 w-3 shrink-0 rounded-full" [class]="now().state === 'open' ? 'bg-emerald-600' : 'bg-slate-400'" aria-hidden="true"></span><span>@if (now().off; as off) { {{ '{label}: {text}' | t: { label: (states_[now().state] | t), text: either(off) } }} } @else { {{ states_[now().state] | t }} }</span>
               </p>
               <dl class="m-0 my-3 grid gap-2 text-sm">
                 <div class="flex justify-between gap-3"><dt class="shrink-0 font-semibold">{{ 'Today' | t }}</dt><dd class="m-0 text-right">{{ longDay(today) }}</dd></div>

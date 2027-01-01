@@ -80,7 +80,7 @@ export function inventedPortal(kind: 'parent' | 'pupil', settings: PortalSetting
   const fees = { due: 150_000, discount: 0, paid: 90_000, left: 60_000, late: 10_000, lateSince: day(-15), year, lines: [{ en: 'First instalment', fr: 'Première tranche', amount: 100_000, dueOn: day(-15), left: 10_000 }, { en: 'Second instalment', fr: 'Deuxième tranche', amount: 50_000, dueOn: day(40), left: 50_000 }] };
   const pages: PortalPages = {
     home: {
-      kind, name: 'EXEMPLE Aline', number: 'EX0001', className: '4e A', left: false, school, year, rights: { cards: true, fees: kind === 'parent' }, day: today, today: { open: true, hours: { open: '07:30', close: '15:30' }, next: day(1) }, dates,
+      kind, name: 'EXEMPLE Aline', number: 'EX0001', className: '4e A', left: false, school, year, rights: { cards: true, fees: kind === 'parent' }, day: today, today: { open: true, hours: { open: '07:30', close: '15:30' }, next: [1, 2, 3].map(day).find((date) => new Date(`${date}T12:00:00Z`).getUTCDay() % 6 !== 0)! }, dates,
       card: { term, yearName: year, average: card.average, rank: card.rank, ranked: card.ranked, classAverage: card.classAverage, max: 20, shownOn: card.shownOn }, fees: kind === 'parent' ? fees : null,
       news, newsCount: news.length, contact: settings.contact, care: settings.care, pupilAccount: null,
     },

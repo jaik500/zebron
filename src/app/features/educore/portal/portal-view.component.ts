@@ -86,7 +86,7 @@ type Page = 'home' | 'cards' | 'fees' | 'news' | 'dates' | 'clubs' | 'library' |
             <section class="card p-4">
               <div class="flex items-center gap-2"><h2 class="flex-1 text-navy">{{ 'Messages from the school' | t }}</h2>@if (at.newsCount) { <button type="button" class="min-h-9 text-sm font-semibold text-brand hover:underline" (click)="show('news')">{{ 'Show all ({count})' | t: { count: at.newsCount } }}</button> }</div>
               <ul class="lines text-sm" data-testid="portal-news">
-                @for (item of at.news; track item.id) { <li class="py-2"><strong class="block" translate="no">@if (item.important) { <span class="text-red-700">{{ 'Important' | t }}: </span> }{{ either(item.title) }}</strong><span translate="no">{{ either(item.body) }}</span></li> }
+                @for (item of at.news; track item.id) { <li class="py-2"><strong class="block" translate="no">@if (item.important) { <span class="text-red-700">{{ 'Important:' | t }} </span> }{{ either(item.title) }}</strong><span translate="no">{{ either(item.body) }}</span></li> }
                 @empty { <li class="py-2 text-slate-600">{{ 'No message now.' | t }}</li> }
               </ul>
             </section>
