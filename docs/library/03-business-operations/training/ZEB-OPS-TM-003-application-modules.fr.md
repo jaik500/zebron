@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.88
+version: 1.89
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1954,7 +1954,7 @@ trimestre : elles seules comptent, et chaque élève compte une fois. (c) Non. L
 plus une fois par heure ; l’heure est sous les chiffres. **Argent du jour** contient le paiement
 quand on rouvre la page.
 
-**Sixième partie : la vie de l’école et les portails** (35 minutes ; pas encore en staging)
+**Sixième partie : la vie de l’école et les portails** (35 minutes)
 
 **Montrer**
 
@@ -2088,4 +2088,5 @@ school, from the switch to the class lists (whole process) ».
 | 1.85 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : assigner un cours Zebron (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
 | 1.86 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 4 : **Envoyer par e-mail** pour les lettres d’offre, avec une image (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approbation du propriétaire nécessaire |
 | 1.87 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : vie de l’école et portails (pas encore en staging) ; cinquième partie sans « Bientôt disponible ». Approbation du propriétaire nécessaire |
-| 1.88 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : un abonnement, de l’accord au reçu (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.88 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : en staging, vérifiée avec chaque rôle. Approbation du propriétaire nécessaire |
+| 1.89 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : un abonnement, de l’accord au reçu (en staging seulement). Approbation du propriétaire nécessaire |

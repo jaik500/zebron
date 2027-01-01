@@ -6,15 +6,15 @@ import { Params, Router, RouterLink } from '@angular/router';
 
 import { MatIconModule } from '@angular/material/icon';
 
-import { collection, doc, getCountFromServer, getDoc, getDocs, limit, onSnapshot, orderBy, query, where } from 'firebase/firestore';
+import { doc, getDoc, onSnapshot } from 'firebase/firestore';
 
 import { firestore } from '../../../../core/services/firebase-config';
 import { LocalizationService } from '../../../../core/services/localization.service';
 import { CountryService } from '../../../../core/country/country.service';
-import { jobCountryCode, resourceCountry } from '../../../../core/country/country';
 import { AuthService, wasSignedIn } from '../../../../core/services/auth.service';
 import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 
+import { HOME_FEED_URL, HomeFeed } from '../../home-feed';
 import { HomeText, homeText } from './home.i18n';
 import { HomeReviewsComponent } from '../../reviews/home-reviews.component';
 import { BrandEDecorationComponent } from '../../../../shared/components/brand-e/brand-e-decoration.component';
@@ -105,8 +105,9 @@ interface RondpointItem {
 
 /** How many lines each Le RondPoint column shows. */
 const RONDPOINT_ROWS = 4;
-/** How many newest resources and jobs are read to find the visitor's country's first. */
-const RONDPOINT_PICK = 12;
+
+/** Large screens: the endless movements run and the numbers count up. Phones show both still (slow processors). */
+const LARGE_SCREEN = '(min-width: 1024px)';
 
 interface HomeStat {
   label: keyof HomeText;
@@ -146,7 +147,7 @@ interface HomeStat {
               >
                 <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#12BFC3] px-2 py-0.5 font-bold text-[#032D42]">
                   <span class="relative flex h-1.5 w-1.5">
-                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#032D42] opacity-60 motion-reduce:animate-none"></span>
+                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#032D42] opacity-60 max-lg:animate-none motion-reduce:animate-none"></span>
                     <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#032D42]"></span>
                   </span>
                   {{ t().blogNew }}
@@ -432,8 +433,8 @@ interface HomeStat {
                 <video
                   #sponsorVideo
                   class="aspect-video w-full"
-                  [src]="ad.video"
-                  [poster]="ad.poster"
+                  [attr.src]="sponsorNear() ? ad.video : null"
+                  [attr.poster]="sponsorNear() ? ad.poster : null"
                   [attr.aria-label]="ad.videoLabel"
                   controls
                   loop
@@ -574,7 +575,7 @@ interface HomeStat {
                 {{ 'Le RondPoint' | t }}
                 <span class="inline-flex items-center gap-1 rounded-full bg-[#007979]/10 px-2 py-0.5 text-[10px] tracking-wider">
                   <span class="relative flex h-1.5 w-1.5">
-                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#007979] opacity-60 motion-reduce:animate-none"></span>
+                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#007979] opacity-60 max-lg:animate-none motion-reduce:animate-none"></span>
                     <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#007979]"></span>
                   </span>
                   {{ t().blogLive }}
@@ -761,7 +762,12 @@ interface HomeStat {
            REVIEWS: approved reviews in a carousel, and the review form
            (features/home/reviews)
            ========================================================= -->
-      <app-home-reviews />
+      <!-- Loaded when the reader comes near, so the first view (and the server) never waits for it. -->
+      <!-- The marker reaches one screen up: the reviews are there before the reader is, and nothing jumps. -->
+      <div aria-hidden="true" class="pointer-events-none relative"><div #reviewsPlace class="absolute bottom-0 left-0 h-dvh w-px"></div></div>
+      @defer (on viewport(reviewsPlace); prefetch on idle) {
+        <app-home-reviews />
+      }
     </main>
   `,
 
@@ -854,6 +860,14 @@ interface HomeStat {
       .reveal-group > *:nth-child(5) { transition-delay: 320ms; }
       .reveal-group > *:nth-child(6) { transition-delay: 400ms; }
       .reveal-group > *:nth-child(7) { transition-delay: 480ms; }
+
+      /* Phones and tablets: the endless movements stand still. They kept the
+         processor of a slow phone busy for as long as the page was open. */
+      @media (max-width: 1023.98px) {
+        .home-drift, .home-drift-slow, .home-glow, .home-pulse, .home-bob { animation: none; }
+        .home-pulse { opacity: 0; }
+        .home-e { animation-iteration-count: 1; }
+      }
 
       /* Respect "reduce motion": everything shows, nothing moves. */
       @media (prefers-reduced-motion: reduce) {
@@ -955,6 +969,8 @@ export class HomeComponent {
 
   protected readonly sponsor = HOME_SPONSOR;
 
+  /** The reader is close to the sponsored clip: only then is it fetched. */
+  protected readonly sponsorNear = signal(false);
   private readonly sponsorVideo = viewChild<ElementRef<HTMLVideoElement>>('sponsorVideo');
 
   /** Search placeholder example; changes every few seconds. */
@@ -991,23 +1007,7 @@ export class HomeComponent {
     return Math.round(stat.value * this.progress()).toLocaleString(this.localization.language() === 'fr' ? 'fr-FR' : 'en-US');
   }
 
-  private async loadStats(): Promise<void> {
-    const count = async (name: string, field?: string, value?: string): Promise<number> => {
-      try {
-        const ref = collection(firestore, name);
-        const snapshot = await getCountFromServer(field ? query(ref, where(field, '==', value)) : ref);
-        return snapshot.data().count;
-      } catch {
-        return 0;
-      }
-    };
-
-    const [resources, jobs, bootcamps] = await Promise.all([
-      count('resources', 'status', 'published'),
-      count('jobs', 'status', 'active'),
-      count('bootcamps'),
-    ]);
-
+  private showStats({ resources, jobs, bootcamps }: HomeFeed['counts']): void {
     const all: HomeStat[] = [
       { label: 'statResources', icon: 'volunteer_activism', route: '/resources', value: resources },
       { label: 'statJobs', icon: 'work', route: '/jobs', value: jobs },
@@ -1033,7 +1033,7 @@ export class HomeComponent {
   });
 
   private countUp(): void {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    if (!window.matchMedia?.(LARGE_SCREEN).matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.progress.set(1);
       return;
     }
@@ -1073,101 +1073,73 @@ export class HomeComponent {
       this.newResources().length + this.upcomingClasses().length + this.newJobs().length > 0,
   );
 
-  private async loadRondpoint(): Promise<void> {
+  /** The numbers and the three columns: one small answer of the server (src/server/home-feed.ts). */
+  private async loadFeed(): Promise<void> {
+    try {
+      const response = await fetch(HOME_FEED_URL);
+      if (!response.ok) throw new Error(`Status ${response.status}`);
+      const feed = (await response.json()) as HomeFeed;
+      this.showStats(feed.counts);
+      this.showRondpoint(feed);
+    } catch {
+      // The page stays readable without the numbers and the newest lines.
+    } finally {
+      this.rondpointLoading.set(false);
+    }
+  }
+
+  private showRondpoint(feed: HomeFeed): void {
     const text = this.t();
     const locale = this.localization.language() === 'fr' ? 'fr-FR' : 'en-US';
     const day = (value: Date) => value.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
 
     // The newest few, the visitor's country first (then for anyone, then elsewhere).
     const here = this.country.country();
-    const preferCountry = <T extends { data: () => Record<string, unknown> }>(docs: T[], countryOf: (data: Record<string, unknown>) => string) =>
-      docs
-        .map((document, index) => { const where = countryOf(document.data()); return { document, index, rank: where === here ? 0 : where === 'WORLD' ? 1 : 2 }; })
-        .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    const rank = (country: string) => (country === here ? 0 : country === 'WORLD' ? 1 : 2);
+    const nearest = <T extends { country: string }>(rows: T[]): T[] =>
+      rows
+        .map((row, index) => ({ row, index }))
+        .sort((a, b) => rank(a.row.country) - rank(b.row.country) || a.index - b.index)
         .slice(0, RONDPOINT_ROWS)
-        .map(({ document }) => document);
+        .map(({ row }) => row);
 
-    const resources = async (): Promise<RondpointItem[]> => {
-      const snapshot = await getDocs(
-        query(collection(firestore, 'resources'), where('status', '==', 'published'), orderBy('createdAt', 'desc'), limit(RONDPOINT_PICK)),
-      );
-      return preferCountry(snapshot.docs, (data) => resourceCountry(data)).map((document) => {
-        const data = document.data();
-        const added = (data['createdAt'] as { toDate?: () => Date } | undefined)?.toDate?.();
-        const free = (data['cost'] as { free?: boolean } | undefined)?.free === true;
-        return {
-          id: document.id,
-          title: String(data['name'] ?? ''),
-          detail: added ? `${text.rondpointAdded} ${day(added)}` : '',
-          badge: free ? text.rondpointFree : data['online'] === true ? text.rondpointOnline : '',
-          link: `/resources/${data['slug'] ?? document.id}`,
-        };
-      });
-    };
+    this.newResources.set(
+      nearest(feed.resources).map((item) => ({
+        id: item.id,
+        title: item.name,
+        detail: item.addedAt ? `${text.rondpointAdded} ${day(new Date(item.addedAt))}` : '',
+        badge: item.free ? text.rondpointFree : item.online ? text.rondpointOnline : '',
+        link: `/resources/${item.slug}`,
+      })),
+    );
 
-    const classes = async (): Promise<RondpointItem[]> => {
-      const now = new Date();
-      const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-      const snapshot = await getDocs(collection(firestore, 'bootcamps'));
-      const starts: { resourceId: string; program: string; date: string }[] = [];
-      for (const document of snapshot.docs) {
-        const programs = (document.data()['programs'] as { title?: string; starts?: { date?: string }[] }[] | undefined) ?? [];
-        for (const program of programs) {
-          for (const start of program.starts ?? []) {
-            if (start.date && start.date >= today) {
-              starts.push({ resourceId: document.id, program: program.title ?? '', date: start.date });
-            }
-          }
-        }
-      }
-      starts.sort((a, b) => a.date.localeCompare(b.date));
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    this.upcomingClasses.set(
+      feed.classes
+        .filter((item) => item.date >= today)
+        .slice(0, RONDPOINT_ROWS)
+        .map((item) => {
+          const [year, month, date] = item.date.split('-').map(Number);
+          return {
+            id: `${item.resourceId}-${item.program}-${item.date}`,
+            title: item.program,
+            detail: item.school,
+            badge: day(new Date(year, month - 1, date)),
+            link: `/resources/${item.slug}`,
+          };
+        }),
+    );
 
-      const items: RondpointItem[] = [];
-      for (const start of starts) {
-        if (items.length >= RONDPOINT_ROWS) {
-          break;
-        }
-        // Only published bootcamp listings can be read (and linked to).
-        const resource = await getDoc(doc(firestore, 'resources', start.resourceId)).catch(() => null);
-        if (!resource?.exists()) {
-          continue;
-        }
-        const [year, month, date] = start.date.split('-').map(Number);
-        items.push({
-          id: `${start.resourceId}-${start.program}-${start.date}`,
-          title: start.program,
-          detail: String(resource.data()['name'] ?? ''),
-          badge: day(new Date(year, month - 1, date)),
-          link: `/resources/${resource.data()['slug'] ?? start.resourceId}`,
-        });
-      }
-      return items;
-    };
-
-    const jobs = async (): Promise<RondpointItem[]> => {
-      const snapshot = await getDocs(
-        query(collection(firestore, 'jobs'), where('status', '==', 'active'), orderBy('createdAt', 'desc'), limit(RONDPOINT_PICK)),
-      );
-      return preferCountry(snapshot.docs, (data) => jobCountryCode(data['location'] as { country?: string } | undefined)).map((document) => {
-        const data = document.data();
-        const place = (data['location'] as { city?: string; state?: string } | undefined) ?? {};
-        const area = [place.city, place.state].filter(Boolean).join(', ');
-        return {
-          id: document.id,
-          title: String(data['title'] ?? ''),
-          detail: [data['organizationName'], area].filter(Boolean).join(' · '),
-          badge: data['workArrangement'] === 'remote' ? text.rondpointRemote : '',
-          link: `/jobs/${document.id}`,
-        };
-      });
-    };
-
-    // Each column loads on its own, so one problem never hides the others.
-    const [r, c, j] = await Promise.allSettled([resources(), classes(), jobs()]);
-    this.newResources.set(r.status === 'fulfilled' ? r.value : []);
-    this.upcomingClasses.set(c.status === 'fulfilled' ? c.value : []);
-    this.newJobs.set(j.status === 'fulfilled' ? j.value : []);
-    this.rondpointLoading.set(false);
+    this.newJobs.set(
+      nearest(feed.jobs).map((item) => ({
+        id: item.id,
+        title: item.title,
+        detail: [item.organization, item.place].filter(Boolean).join(' · '),
+        badge: item.remote ? text.rondpointRemote : '',
+        link: `/jobs/${item.id}`,
+      })),
+    );
   }
 
   // =========================================================
@@ -1215,12 +1187,17 @@ export class HomeComponent {
 
     // Browser only, so server rendering never waits on Firestore.
     afterNextRender(() => {
-      this.watchBlog();
-      this.watchBrandMark();
+      void this.loadFeed();
+      // The live parts open a connection to the database: once the browser has time, so the page answers first.
+      const live = () => {
+        if (this.destroyRef.destroyed) return;
+        this.watchBlog();
+        this.watchBrandMark();
+      };
+      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(live, { timeout: 2000 });
+      else window.setTimeout(live, 1000);
       const clock = window.setInterval(() => this.clock.set(Date.now()), 60 * 60 * 1000);
       this.destroyRef.onDestroy(() => window.clearInterval(clock));
-      void this.loadStats();
-      void this.loadRondpoint();
 
       let index = 0;
       const timer = window.setInterval(() => {
@@ -1239,9 +1216,24 @@ export class HomeComponent {
    */
   private playSponsorWhenVisible(): void {
     const video = this.sponsorVideo()?.nativeElement;
-    if (!video || typeof IntersectionObserver === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    if (!video || typeof IntersectionObserver === 'undefined') {
+      this.sponsorNear.set(true);
       return;
     }
+
+    // Its picture and the start of the film are fetched shortly before it is on screen.
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        this.sponsorNear.set(true);
+        near.disconnect();
+      },
+      { rootMargin: '600px 0px' },
+    );
+    near.observe(video);
+    this.destroyRef.onDestroy(() => near.disconnect());
+
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
     video.muted = true;
     const observer = new IntersectionObserver(

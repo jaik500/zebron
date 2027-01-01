@@ -19,6 +19,8 @@ export const serverRoutes: ServerRoute[] = [
     path: 'resources/:slug',
     renderMode: RenderMode.Server,
   },
+  // The directory itself: ready to read from the server (directoryFirstViewResolver).
+  { path: 'resources', renderMode: RenderMode.Server },
 
   // =====================================================
   // ALL OTHER ROUTES
@@ -39,6 +41,8 @@ export const serverRoutes: ServerRoute[] = [
   // =====================================================
   // My applications and My employment are signed-in pages: render them in the browser, or the
   // server (which doesn't know who is signed in) sends everyone to /login.
+  { path: 'jobs', renderMode: RenderMode.Server },
+  { path: 'jobs/my', renderMode: RenderMode.Client },
   { path: 'jobs/applications', renderMode: RenderMode.Client },
   { path: 'jobs/employment', renderMode: RenderMode.Client },
   {

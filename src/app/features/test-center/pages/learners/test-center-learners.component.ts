@@ -13,7 +13,7 @@ import { RouterLink } from '@angular/router';
 import { TestCenterLearnersService } from '../../services/test-center-learners.service';
 import { TestCenterLearner } from '../../models/test-center-learner.model';
 
-import { OrganizationContextService } from '../../../../core/services/organization-context.service';
+import { PartnerOrganizationContextService } from '../../../../core/services/partner-organization-context.service';
 
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -36,7 +36,7 @@ import { GroupFilter, TrainingGroupService } from '../../../training-groups/trai
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
 
-  <main class="min-h-screen bg-slate-50 px-4 py-6 text-slate-900 sm:px-6 lg:px-8">
+  <main class="mt-15 min-h-screen bg-slate-50 px-4 py-6 text-slate-900 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-7xl space-y-8">
 
       <!-- Page Header -->
@@ -301,7 +301,7 @@ import { GroupFilter, TrainingGroupService } from '../../../training-groups/trai
 
                 <button
                   type="button"
-                  class="group flex w-full flex-wrap items-center gap-4 px-5 py-4 text-left transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500 sm:flex-nowrap sm:px-6"
+                  class="group flex w-full flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4 text-left transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500 sm:flex-nowrap sm:px-6"
                   [attr.aria-expanded]="expandedUserId() === learner.userId"
                   [attr.aria-label]="'Toggle details for ' + learner.name"
                   (click)="toggleLearner(learner.userId)"
@@ -321,7 +321,7 @@ import { GroupFilter, TrainingGroupService } from '../../../training-groups/trai
                   </span>
 
                   <!-- Identity -->
-                  <span class="flex min-w-0 flex-1 flex-col gap-1">
+                  <span class="flex min-w-0 grow basis-[calc(100%-8rem)] flex-col gap-1 sm:basis-0">
                     <span class="truncate text-sm font-semibold text-slate-900">
                       {{ learner.name }}
                     </span>
@@ -338,7 +338,7 @@ import { GroupFilter, TrainingGroupService } from '../../../training-groups/trai
 
                   <!-- Status -->
                   <span
-                    class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold"
+                    class="order-1 ml-15 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold sm:order-none sm:ml-0"
                     [class.bg-emerald-50]="learner.status === 'active'"
                     [class.text-emerald-700]="learner.status === 'active'"
                     [class.bg-rose-50]="learner.status === 'inactive'"
@@ -357,7 +357,7 @@ import { GroupFilter, TrainingGroupService } from '../../../training-groups/trai
                   </span>
 
                   <!-- Latest Score -->
-                  <span class="flex min-w-20 flex-col gap-1 text-right">
+                  <span class="order-1 ml-auto flex min-w-20 flex-col gap-1 text-right sm:order-none sm:ml-0">
                     <span class="text-sm font-bold text-slate-900">
                       {{
                         learner.latestScore === null
@@ -487,14 +487,17 @@ export class TestCenterLearnersComponent {
 
   private readonly i18n = inject(I18nService);
 
+  /** The organization of this address, set by partnerOrganizationGuard before the page opens. */
   private readonly organizationContext =
-    inject(OrganizationContextService);
+    inject(PartnerOrganizationContextService);
 
   readonly organizationId = computed(
     () => this.organizationContext.organizationId()
   );
 
-  readonly organizationName = this.organizationContext.organizationName;
+  readonly organizationName = computed(
+    () => this.organizationContext.organization()?.name ?? ''
+  );
 
   readonly learners = signal<TestCenterLearner[]>([]);
   readonly loading = signal(false);

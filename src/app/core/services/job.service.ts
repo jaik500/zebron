@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 
+import { CountryCode } from '../country/country';
 import { Job } from '../models/job.model';
 
 import {
@@ -56,10 +57,15 @@ export class JobService {
    * The repository is responsible for the
    * Firestore query.
    */
-  async getActiveJobs(): Promise<Job[]> {
+  async getActiveJobs(country: CountryCode): Promise<Job[]> {
 
-    return this.jobRepository.getActiveJobs();
+    return this.jobRepository.getActiveJobs(country);
 
+  }
+
+  /** The start of each description, by job id, for keyword search. */
+  getJobExcerpts(country: CountryCode): Promise<Record<string, string>> {
+    return this.jobRepository.getJobExcerpts(country);
   }
 
 

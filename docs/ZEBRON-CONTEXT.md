@@ -74,7 +74,7 @@ branch `master`).
 
 ```
 src/
-  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml (1 h cache), /api/jobs/open (compact job board list, 5 min cache), /api/directory (published resources, categories, places, resource types, bootcamps for /resources and /bootcamps, 5 min cache), /api/market (active Market items for /market, 5 min cache), /api/admin/jobs (compact admin job list, platform admins), /api/insights and /api/admin/insights (Management dashboard, src/server/insights-*.ts), /api/pricing (published prices, 1 min cache, src/server/pricing.ts), link previews for /blog, /courses and /market items
+  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml (1 h cache), /api/jobs/open (every compact open job, 5 min cache) and, made from it, /api/jobs/list/<country> and /api/jobs/excerpts/<country> (the job board, src/server/job-lists.ts), /api/directory (published resources, categories, places, resource types, bootcamps for /resources and /bootcamps, 5 min cache), /api/market (active Market items for /market, 5 min cache), /api/home and /api/home/cameroon (numbers and newest lines of the home page and of /cm, 5 min cache, src/server/home-feed.ts), ready copies of the public list pages (src/server/page-cache.ts), /api/admin/jobs (compact admin job list, platform admins), /api/insights and /api/admin/insights (Management dashboard, src/server/insights-*.ts), /api/pricing (published prices, 1 min cache, src/server/pricing.ts), link previews for /blog, /courses and /market items
   app/
     app.routes.ts           all routes (large, lazy-loaded)
     app.routes.server.ts    which routes render on the server
@@ -646,11 +646,23 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   loads behind it (`JobStore.loadPublicJob(id, preview)`; blog posts,
   courses, community posts and companies the same way). Public lists every
   visitor reads come from a server.ts endpoint with a 5-minute copy
-  (`/api/jobs/open`, `/api/directory` via `DirectoryService`, `/api/market`
-  via `MarketService`); the blog
+  (`/api/jobs/list/<country>`, `/api/directory` via `DirectoryService`, `/api/market`
+  via `MarketService`, `/api/home` for the home page); the blog
   feed and /companies are kept 5 minutes of a visit. A thin bar
   (`zb-nav-progress`, app.ts) shows when a navigation takes over 150 ms.
   Article `dev-detail-page-loading`.
+- The rendered HTML of `/`, `/cm`, `/resources`, `/jobs`, `/blog`, `/courses/catalog`, `/kids`,
+  `/cm/jeux`, `/stories`, `/cm/histoires` and `/tax-calculator` is kept in
+  each server's memory per visitor country (`src/server/page-cache.ts`: 1
+  minute, then once more while it is made again, never over 5 minutes).
+  Nothing on these pages may depend on a cookie or the language header
+  while the server renders. Never add a page for signed-in people.
+- `/resources` and `/jobs` are drawn by the server with their list
+  (`forServerPage`, core/performance/drawn-by-server.ts). Pages the browser
+  builds show the top bar and grey lines until the app starts (`#zb-start` in
+  index.html).
+- Endless CSS animations run only from 1024 px up: on phones they keep the
+  processor busy for as long as the page is open.
 - New user-facing text goes through the `t` pipe, with French added.
 - Logging through `LoggerService`; audit records through `AuditService`
   (browser) or audit triggers (server).
@@ -784,7 +796,7 @@ products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
 **Zebron EduCore** (school management; steps 1 to 4, with fees, marks and report cards, in the code since 27 December 2026, **offered on
 staging only, invented pupils only**; on zebron.org since 27 December 2026 a preview that only platform administrators see and use):
 schools, years and terms, subjects with coefficients, classes, marking scale, five roles per
-school, pupils one by one or from CSV, fees and receipts, marks with averages, ranks and closing a term, report cards published in fixed versions and printed by class. The first page is a home that each school arranges from blocks (`home/`, field `home` of the school, sums in `summaries`; on staging since 31 December 2026, not on zebron.org). Since 1 January 2027 in the code, not on staging yet: **School life** (calendar, announcements, clubs, library; `life/`) and the **parent and student portals** (`portal/`, route `/my-school`, any account; callable `educorePortal`, which is the only way a family reads anything; pupils from 16 years with a guardian's agreement). Pages `src/app/features/educore/`
+school, pupils one by one or from CSV, fees and receipts, marks with averages, ranks and closing a term, report cards published in fixed versions and printed by class. The first page is a home that each school arranges from blocks (`home/`, field `home` of the school, sums in `summaries`; on staging and, for platform administrators only, on zebron.org since 31 December 2026). In the same two places since 1 January 2027: **School life** (calendar, announcements, clubs, library; `life/`) and the **parent and student portals** (`portal/`, route `/my-school`, any account; callable `educorePortal`, which is the only way a family reads anything; pupils from 16 years with a guardian's agreement). Pages `src/app/features/educore/`
 (`/partner/org/{org}/educore`); one callable `educoreAction` (`functions/src/educore/`)
 makes every write. Data in `tenants/{orgId}/schools/{school}` of the business data home,
 rules and indexes in the **zebron-pos repository**. Roles are in `staff/{uid}` of the school;

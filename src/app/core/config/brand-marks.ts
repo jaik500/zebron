@@ -46,6 +46,8 @@ export interface BrandMark {
   description: string;
   /** The picture drawn on the "e", or null for the standard "e". */
   image: string | null;
+  /** The same picture without movement, for phones and tablets: a moving one keeps a slow processor a third busy. */
+  stillImage?: string;
   placement: LookPlacement;
   circle: LookCircle;
   letter: LookLetter;
@@ -113,6 +115,7 @@ export const BRAND_MARKS: readonly BrandMark[] = [
     occasion: 'New Year, July 4th and big celebrations',
     description: 'Colourful fireworks bursting above the "e", with a gentle twinkle (still for people who prefer less motion).',
     image: '/images/brand/e-fireworks.svg',
+    stillImage: '/images/brand/e-fireworks-still.svg',
     // Bigger than the hats, centred over the "e" and lifted above it.
     placement: { size: 1.1, x: 0.02, y: -0.3, rotate: 0 },
     circle: 'standard',
@@ -124,6 +127,7 @@ export const BRAND_MARKS: readonly BrandMark[] = [
     occasion: 'New Year, July 4th and big celebrations',
     description: 'The "e" glows gold, as if written with a sparkler, with fine sparks flickering around it.',
     image: '/images/brand/e-sparkler.svg',
+    stillImage: '/images/brand/e-sparkler-still.svg',
     // The sparks ring is centred on the "e".
     placement: { size: 1, x: 0, y: 0.26, rotate: 0 },
     circle: 'standard',

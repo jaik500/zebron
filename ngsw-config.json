@@ -61,11 +61,11 @@
   "dataGroups": [
     {
       "name": "open-jobs",
-      "urls": ["/api/jobs/open"],
+      "urls": ["/api/jobs/list/*"],
       "cacheConfig": {
         "strategy": "freshness",
         "timeout": "5s",
-        "maxSize": 1,
+        "maxSize": 2,
         "maxAge": "7d"
       }
     },

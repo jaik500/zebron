@@ -424,7 +424,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                   }
                 </div>
               } @else if (error()) {
-                <div class="rounded-2xl border border-red-200 bg-white p-6 text-center text-sm text-red-700">
+                <div class="rounded-2xl border border-red-200 bg-white p-6 text-center text-sm text-red-700" role="alert">
                   {{ error() }}
                   <button type="button" (click)="load()" class="ml-2 font-semibold underline">{{ 'Try again' | t }}</button>
                 </div>
@@ -807,7 +807,8 @@ export class ResourceListComponent implements OnInit {
     // One download per visit (/api/directory, kept 5 minutes), shared with
     // /bootcamps; it also hands everything to the resource page, so a
     // resource opened from this list renders at once with no reads.
-    const directory = await this.directoryService.load().catch((error) => {
+    // Already there (the server's page, or Back): shown in the same moment, without "Loading".
+    const directory = this.directoryService.ready() ?? await this.directoryService.load().catch((error) => {
       console.error('Failed to load resources:', error);
       this.error.set('Unable to load resources. Please try again.');
       return null;

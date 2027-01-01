@@ -16,6 +16,8 @@ import { leaveCourseBuilderGuard } from './features/courses/builder/leave-course
 import { leaveDashboardsGuard } from './features/dashboards/leave-dashboards.guard';
 import { leaveDocumentReaderGuard } from './features/documents/leave-document-reader.guard';
 import { legacyJobSearch } from './features/jobs/job-search-params';
+import { directoryFirstViewResolver } from './features/resources/resolvers/directory-first-view.resolver';
+import { jobBoardFirstViewResolver } from './features/jobs/resolvers/job-board-first-view.resolver';
 import { jobResolver } from './features/jobs/resolvers/job.resolver';
 import { publicBlogFeedResolver, publicBlogPostResolver } from './features/blog/blog-public.resolvers';
 import { publicCourseCatalogResolver, publicCourseResolver } from './features/courses/course-public.resolvers';
@@ -367,6 +369,9 @@ export const routes: Routes = [
             title: 'Find the help you need',
             header: 'Resources',
         },
+        resolve: {
+            firstView: directoryFirstViewResolver,
+        },
         loadComponent: () => import('./features/resources/pages/resource-list/resource-list.component').then((m) => m.ResourceListComponent),
     },
     {
@@ -437,6 +442,9 @@ export const routes: Routes = [
         data: {
             title: 'Zebron | Job board',
             header: 'Job board',
+        },
+        resolve: {
+            firstView: jobBoardFirstViewResolver,
         },
         loadComponent: () => import('./features/jobs/pages/job-board/job-board.component').then((m) => m.JobBoardComponent),
     },

@@ -52,11 +52,20 @@ export class DirectoryService {
   private readonly resourceTypeService = inject(ResourceTypeService);
   private readonly bootcampService = inject(BootcampService);
 
-  private current: { at: number; load: Promise<PublicDirectory> } | null = null;
+  private current: { at: number; load: Promise<PublicDirectory>; loaded?: PublicDirectory } | null = null;
+
+  /** What load() already has, without waiting (null: load() first). */
+  ready(): PublicDirectory | null {
+    return this.current && Date.now() - this.current.at <= VISIT_CACHE_MS ? (this.current.loaded ?? null) : null;
+  }
 
   load(): Promise<PublicDirectory> {
     if (!this.current || Date.now() - this.current.at > VISIT_CACHE_MS) {
-      const load = this.fetchDirectory().then((directory) => this.share(directory));
+      const load = this.fetchDirectory().then((directory) => {
+        this.share(directory);
+        if (this.current?.load === load) this.current.loaded = directory;
+        return directory;
+      });
       this.current = { at: Date.now(), load };
       load.catch(() => (this.current = null));
     }
