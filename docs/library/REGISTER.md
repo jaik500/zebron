@@ -235,6 +235,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-178 | 2027-01-01: job board menu (List, Cards, My jobs) | `5ec17d22` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-178-2027-01-01.md` |
 | ZEB-PLT-RN-179 | 2027-01-01: weekly quiz, Import questions | `83ea0d26` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-179-2027-01-01.md` |
 | ZEB-PLT-RN-180 | 2027-01-01: several quizzes, and quizzes with a sponsor | `7ce6683c` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-180-2027-01-01.md` |
+| ZEB-PLT-RN-181 | 2027-01-01: school home portal cards, help robot in the portal | `352460a6` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-181-2027-01-01.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
