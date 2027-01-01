@@ -1111,6 +1111,6 @@ reste, demandez à votre organisation.
 | 1.108 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : avis sur les vendeurs du Marché et sur les services, Qui l’a acheté ? Sur staging. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.109 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche aussi des étapes d’intégration (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.110 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : le Quiz de la semaine a de 3 à 20 questions, indique combien de bonnes réponses donnent le badge et peut être corrigé avant que quelqu’un ait joué (staging). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.111 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : le bouton **Mes emplois** sur la page d’une offre. Approbation du propriétaire nécessaire |
-| 1.112 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : image du bouton **Mes emplois**. Approbation du propriétaire nécessaire |
+| 1.111 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : le bouton **Mes emplois** sur la page d’une offre. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.112 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : image du bouton **Mes emplois**. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.113 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : connecté mais la page de connexion s’ouvre ; Accès partenaire indisponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
