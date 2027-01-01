@@ -26,7 +26,8 @@ const MAX_HARD_CODED_OUTSIDE_ADMIN = 17;
 // 2540: +150 for Admin → Pick a Number, the weekly quiz (27 December 2026), English like the other admin pages.
 // 2572: +33 for quizzes of any length, corrections and past quizzes in Admin → Pick a Number (31 December 2026).
 // 2640: +68 for Admin → Subscriptions (1 January 2027), English like the other admin pages.
-const MAX_UNTRANSLATED_IN_ADMIN = 2640;
+// 2683: +43 for Import questions in Admin → Pick a Number (1 January 2027), English like the other admin pages.
+const MAX_UNTRANSLATED_IN_ADMIN = 2683;
 
 const { rows } = scanApp(process.cwd()) as { rows: Row[] };
 const isAdmin = (row: Row) => row.area === 'Platform admin';
