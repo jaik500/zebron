@@ -233,6 +233,9 @@ company's jobs ».
 5. **Envoyer par e-mail** (staging seulement) : l’adresse en grand, **Envoyer depuis**, où
    arrivent les réponses, **Voir le PDF joint**, **Envoyer la lettre**, puis **E-mails
    envoyés par Zebron**.
+
+   ![La vérification avant l’envoi : l’adresse, Envoyer depuis avec la messagerie RH, et le message](/images/guide/jobs/offer-send-check.fr.png)
+
 6. De nouveau la page du candidat : un statut simple, pas de notes, pas de lettre.
 
 **Exercice (staging)**
@@ -2038,5 +2041,5 @@ school, from the switch to the class lists (whole process) ».
 | 1.83 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Rendez-vous : le lien vers le site vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.84 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : image du bouton **Mes emplois**. Approbation du propriétaire nécessaire |
 | 1.85 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : assigner un cours Zebron (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
-| 1.86 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 4 : **Envoyer par e-mail** pour les lettres d’offre (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.86 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 4 : **Envoyer par e-mail** pour les lettres d’offre, avec une image (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.87 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : vie de l’école et portails (pas encore en staging) ; cinquième partie sans « Bientôt disponible ». Approbation du propriétaire nécessaire |

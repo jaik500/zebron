@@ -501,6 +501,10 @@ alors plus marquée comme envoyée). Il y a deux façons de l’envoyer :
   comme envoyée** (date et note facultative) ; **Finalement pas envoyée**
   l’annule.
 
+![Les boutons sous une lettre enregistrée, avec Envoyer par e-mail en premier](/images/guide/jobs/offer-send-button.fr.png)
+
+![La vérification avant l’envoi : l’adresse, Envoyer depuis avec la messagerie RH, et le message](/images/guide/jobs/offer-send-check.fr.png)
+
 **Zebron n’envoie jamais la lettre de lui-même**, et un changement de statut
 n’envoie rien au candidat. Les gestionnaires peuvent ouvrir, imprimer,
 télécharger, envoyer et marquer une lettre comme envoyée, et ne
@@ -980,4 +984,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.50 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le menu ⋮ de la page de réservation sur téléphone. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.51 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le lien vers le site sur la page de réservation vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.52 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7, §12 : assigner un cours Zebron à des personnes (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
-| 1.53 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : **Envoyer par e-mail** pour les lettres d’offre (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.53 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : **Envoyer par e-mail** pour les lettres d’offre, avec images (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
