@@ -1925,5 +1925,5 @@ switch to the class lists (whole process)".
 | 1.84 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: picture of the **My jobs** button. Approved by the Zebron owner on 1 January 2027 |
 | 1.85 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: assigning a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
 | 1.86 | 2027-01-01 | Zebron platform team (written with Claude) | Module 4: **Send by email** for offer letters, with a picture (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
-| 1.87 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: school life and the portals (not on staging yet); fifth part without Coming soon. Owner approval needed |
-| 1.88 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: on staging, checked with each role. Owner approval needed |
+| 1.87 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: school life and the portals (not on staging yet); fifth part without Coming soon. Approved by the Zebron owner on 1 January 2027 |
+| 1.88 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: on staging, checked with each role. Approved by the Zebron owner on 1 January 2027 |

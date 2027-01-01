@@ -7,7 +7,7 @@ version: 1.56
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-31
+approved_on: 2027-01-01
 created: 2026-12-23
 last_reviewed: 2026-12-31
 next_review: 2027-06-23
@@ -232,5 +232,5 @@ For organizations:
 | 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Approved by the Zebron owner on 31 December 2026 |
 | 1.53 | 2026-12-31 | Zebron platform team (written with Claude) | Assign a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
 | 1.54 | 2027-01-01 | Zebron platform team (written with Claude) | Offer letters by email (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
-| 1.55 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the parent and student portals (not on staging yet). Owner approval needed |
-| 1.56 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the portals are on staging. Owner approval needed |
+| 1.55 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the parent and student portals (not on staging yet). Approved by the Zebron owner on 1 January 2027 |
+| 1.56 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the portals are on staging. Approved by the Zebron owner on 1 January 2027 |
