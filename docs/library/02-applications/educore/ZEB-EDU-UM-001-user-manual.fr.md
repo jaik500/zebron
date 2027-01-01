@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.14
+version: 0.15
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -400,3 +400,4 @@ la suppression des données de l’école par vous-même.
 | 0.12 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : aperçus avec un lien à la place des raccourcis, image de l’école, nouveaux blocs, Bientôt. Nouvelles images à prendre en staging |
 | 0.13 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : la nouvelle page est en staging ; quatre images |
 | 0.14 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 12 (vie de l’école) et 13 (portails des parents et des élèves) ; chapitre 11 sans « Bientôt disponible ». Pas encore en staging ; les images suivent |
+| 0.15 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 11 à 13 : vérifiés en staging avec chaque rôle ; images de l’accueil, de l’accueil de l’enseignant, du calendrier, de l’invitation et de Mon école |

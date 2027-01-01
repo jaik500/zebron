@@ -24,7 +24,7 @@ export interface GuideArticle {
   stagingOnly?: true;
 }
 
-export const GUIDE_EDITION = 549;
+export const GUIDE_EDITION = 551;
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
