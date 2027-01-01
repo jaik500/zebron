@@ -113,6 +113,12 @@ describe('ready copies of public pages', () => {
     expect((await site.get('/blog')).body.toString()).toBe('<p>posts</p>');
   });
 
+  it('never keeps a page sent before its list was there', async () => {
+    const site = start((_path, nth) => (nth === 1 ? new Response('<p>Loading jobs</p>', { headers: { 'content-type': 'text/html', 'cache-control': 'no-store' } }) : html('<p>jobs</p>')));
+    expect((await site.get('/jobs')).body.toString()).toContain('Loading');
+    expect((await site.get('/jobs')).body.toString()).toBe('<p>jobs</p>');
+  });
+
   it('holds only public lists, and not the prices', () => {
     for (const path of KEPT_PAGES) expect(path).toMatch(/^\/(cm|resources|jobs|blog|courses\/catalog|kids|cm\/jeux|stories|cm\/histoires|tax-calculator)?$/);
   });

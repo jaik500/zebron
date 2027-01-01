@@ -41,7 +41,8 @@ export function pageCache(render: (req: Request) => Promise<Response | null>, no
     const [br, gz] = await Promise.all([toBrotli(html, { params: { [constants.BROTLI_PARAM_QUALITY]: 6 } }), toGzip(html)]);
     const copy: Copy = { at, type, html, br, gzip: gz, etag: `W/"${createHash('sha1').update(html).digest('base64url')}"` };
     // A list that could not be read shows an error box: this visitor sees it, the next one gets a new try.
-    if (!html.includes('role="alert"')) copies.set(key, copy);
+    // The same for a page sent before its list was there (no-store, server.ts).
+    if (!html.includes('role="alert"') && !response.headers.get('cache-control')?.includes('no-store')) copies.set(key, copy);
     return copy;
   };
 

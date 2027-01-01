@@ -1360,6 +1360,7 @@ async function renderPage(req: express.Request): Promise<Response | null> {
   const ipCountry = requestIpCountry(req);
   const context: ZebronRequestContext = { ipCountry, directoryJson: () => directory().then((payload) => payload.json), jobListJson: jobList, pricing: () => pricing.current() };
   const response = await angularApp.handle(req, context);
+  if (response && context.unfinished) response.headers.set('Cache-Control', 'no-store');
   return response && withIpCountry(response, ipCountry);
 }
 
