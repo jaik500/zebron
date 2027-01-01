@@ -157,7 +157,8 @@ export class BookingService {
 /** The server's message (already written for people), or a general one. */
 export function bookingErrorMessage(error: unknown): string {
   if (error instanceof FirebaseError && error.code.startsWith('functions/') && error.message && error.code !== 'functions/internal') {
-    return error.message;
+    // Firebase adds the HTTP status (" [400]"): without it, the message can be translated.
+    return error.message.replace(/ \[\d{3}\]$/, '');
   }
   return 'Something went wrong. Please try again.';
 }
