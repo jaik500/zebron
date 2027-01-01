@@ -205,7 +205,7 @@ jobs".
 **Goal:** follow a candidate from CV to offer, and know what each side sees.
 
 > **Offer letters** have been on zebron.org since 23 December 2026. Zebron never
-> sends the letter by itself. **Send by email** (staging only until released) sends it
+> sends the letter by itself. **Send by email** sends it
 > when a person presses it and confirms.
 
 **Demonstrate**
@@ -216,7 +216,7 @@ jobs".
 3. **Schedule interview**: one email and one phone notification.
 4. Status **Offer** → **Offer letter** → **Save letter** → **Print or save as
    PDF** → **Mark as sent**.
-5. **Send by email** (staging only): the address in large letters, **Send from**, where
+5. **Send by email**: the address in large letters, **Send from**, where
    replies go, **See the attached PDF**, **Send the letter**, then **Emails sent by
    Zebron**.
 
@@ -1924,5 +1924,5 @@ switch to the class lists (whole process)".
 | 1.83 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Owner approval needed |
 | 1.84 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: picture of the **My jobs** button. Approved by the Zebron owner on 1 January 2027 |
 | 1.85 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: assigning a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
-| 1.86 | 2027-01-01 | Zebron platform team (written with Claude) | Module 4: **Send by email** for offer letters, with a picture (staging only until released). Owner approval needed |
+| 1.86 | 2027-01-01 | Zebron platform team (written with Claude) | Module 4: **Send by email** for offer letters, with a picture (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
 | 1.87 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: school life and the portals (not on staging yet); fifth part without Coming soon. Owner approval needed |
