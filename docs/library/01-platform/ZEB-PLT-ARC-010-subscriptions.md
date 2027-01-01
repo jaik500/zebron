@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-010
 title: "Subscriptions paid by hand: invoices, receipts, reminders and pauses"
 application: Platform
 type: Architecture
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -107,8 +107,15 @@ One function run and one query a day when nothing is due. Contract & Billing rea
 
 A provider's confirmed payment would call the same code as **Record payment**, with the provider's transaction number as its reference. Dates, invoices, receipts and pauses would not change.
 
+## 10. Staging check, 1 January 2027
+
+Done with two demo shops and a test seller: start, a wrong amount refused, the payment recorded, the same reference refused for another shop, the payment cancelled, the subscription ended, and the card in Contract & Billing in English and French on a phone. Both test subscriptions are ended.
+
+**Not seen on staging:** the emails arriving, and the reminders and the pause, which need days to pass. The integration tests cover the reminders and the pause by moving the date.
+
 ## Revision history
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2027-01-01 | Zebron platform team (written with Claude) | First version, with the build for staging |
+| 0.2 | 2027-01-01 | Zebron platform team (written with Claude) | §10: staging check |

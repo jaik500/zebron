@@ -31,6 +31,10 @@ describe('the ⋮ menu of the job board', () => {
     expect(menu).toContain("{{ 'My jobs' | t }}");
   });
 
+  it('puts the check mark after the word (an icon outside the text goes to the front)', () => {
+    expect(menu).toMatch(/<span class="flex items-center">\s*<span [^>]*>\{\{ option\.label \| t \}\}<\/span>\s*@if \([^)]*\) === option\.value\) \{\s*<mat-icon[^>]*>check<\/mat-icon>\s*\}\s*<\/span>/);
+  });
+
   it('is the only view switch in the page itself, and keeps the saved choice', () => {
     expect(page.match(/\(click\)="setView\(/g)).toHaveLength(1);
     expect(page).toContain("const VIEW_KEY = 'zebron.jobBoard.view'");
