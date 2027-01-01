@@ -88,13 +88,13 @@ import { downloadCsv } from '../../../../shared/csv-download';
           <ng-container>
             <!-- Header -->
             <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <div class="h-2 bg-gradient-to-r from-blue-600 via-indigo-500 to-violet-500"></div>
+              <div class="h-1 sm:h-2 bg-gradient-to-r from-blue-600 via-indigo-500 to-violet-500"></div>
 
-              <div class="p-6 sm:p-8">
-                <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                  <div class="flex items-center gap-4">
+              <div class="p-4 sm:p-8">
+                <div class="flex items-start justify-between gap-3 sm:items-center sm:gap-6">
+                  <div class="flex min-w-0 flex-1 items-start gap-3 sm:items-center sm:gap-4">
                     <div
-                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-xl font-bold text-blue-700"
+                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-base font-bold text-blue-700 sm:h-16 sm:w-16 sm:rounded-2xl sm:text-xl"
                     >
                       {{ getInitials(dashboard.learner.name) }}
                     </div>
@@ -105,25 +105,25 @@ import { downloadCsv } from '../../../../shared/csv-download';
                       </p>
 
                       <h1
-                        class="mt-1 break-words text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+                        class="break-words text-lg font-bold leading-snug tracking-tight text-slate-900 sm:mt-1 sm:text-3xl"
                       >
                         {{ dashboard.learner.name }}
                       </h1>
 
-                      <p class="mt-1 break-all text-sm text-slate-500">
+                      <p class="break-all text-sm text-slate-500 sm:mt-1">
                         {{ dashboard.learner.email || ('No email available' | t) }}
                       </p>
 
-                      <div class="mt-3 flex flex-wrap items-center gap-2">
+                      <div class="mt-2 flex flex-wrap items-center gap-2 sm:mt-3">
                         <span
-                          class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold"
+                          class="inline-flex items-center rounded-full px-2.5 py-0.5 sm:px-3 sm:py-1 text-xs font-semibold"
                           [ngClass]="getStatusClasses(dashboard.learner.status)"
                         >
                           {{ getStatusLabel(dashboard.learner.status) | t }}
                         </span>
 
                         <span
-                          class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600"
+                          class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 sm:px-3 sm:py-1"
                         >
                           {{ 'Organization Member' | t }}
                         </span>
@@ -133,10 +133,12 @@ import { downloadCsv } from '../../../../shared/csv-download';
 
                   <a
                     [routerLink]="learnersLink"
-                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                    [attr.aria-label]="'Back to learners' | t"
+                    [title]="'Back to learners' | t"
+                    class="inline-flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:h-auto sm:w-auto sm:px-4 sm:py-2.5"
                   >
                     <span aria-hidden="true">←</span>
-                    {{ 'Back to learners' | t }}
+                    <span class="hidden sm:inline">{{ 'Back to learners' | t }}</span>
                   </a>
                 </div>
               </div>
