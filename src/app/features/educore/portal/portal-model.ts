@@ -19,7 +19,7 @@ export function portalSettings(value: unknown): PortalSettings {
 }
 
 export type LinkState = 'invited' | 'waiting' | 'active' | 'stopped';
-export const LINK_LABELS: Record<LinkState, string> = { invited: 'Invitation not used yet', waiting: 'Waits for your confirmation', active: 'Open', stopped: 'Stopped' };
+export const LINK_LABELS: Record<LinkState, string> = { invited: 'Invitation not used yet', waiting: 'Waits for your confirmation', active: 'Now open', stopped: 'Stopped' };
 /** A link as the office sees it. */
 export interface FamilyLink {
   id: string; pupilId: string; pupilNumber: string; pupilName?: string; kind: 'parent' | 'pupil'; name: string; relation: Relation | ''; phone: string; state: LinkState;

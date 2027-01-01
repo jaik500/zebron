@@ -7,7 +7,7 @@ import {
   RulesTestEnvironment,
 } from '@firebase/rules-unit-testing';
 
-import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { collection, doc, getDoc, getDocs, query, serverTimestamp, setDoc, where } from 'firebase/firestore';
 
 import fs from 'node:fs';
 
@@ -233,6 +233,24 @@ describe('Zebron Firestore Security Rules - Test Center exams', () => {
 
     await assertSucceeds(getDoc(doc(db(MANAGER_UID), 'quizResults/org-result')));
     await assertFails(getDoc(doc(db(STAFF_UID), 'quizResults/org-result')));
+  });
+
+  it('allows the Learners page queries to managers, for their own organization only', async () => {
+    await seed();
+    const results = (uid: string, organizationId: string, userId?: string) =>
+      getDocs(query(
+        collection(db(uid), 'quizResults'),
+        where('organizationId', '==', organizationId),
+        ...(userId ? [where('userId', '==', userId)] : []),
+      ));
+
+    await assertSucceeds(results(MANAGER_UID, ORGANIZATION_ID));
+    await assertSucceeds(results(MANAGER_UID, ORGANIZATION_ID, MEMBER_UID));
+    await assertFails(results(STAFF_UID, ORGANIZATION_ID));
+    await assertFails(results(OTHER_UID, ORGANIZATION_ID));
+    await assertFails(results(MANAGER_UID, 'another-organization'));
+    // Names come from Cloud Functions: profiles stay private, also to managers.
+    await assertFails(getDoc(doc(db(MANAGER_UID), `users/${MEMBER_UID}`)));
   });
 
   // ==========================================================
