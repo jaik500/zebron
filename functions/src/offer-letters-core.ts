@@ -4,9 +4,9 @@
  * Used by offer-letters.ts (jobApplicationAction) and unit-tested in
  * tests/unit/offer-letters.test.ts.
  *
- * Owner decision (23 December 2026): Zebron generates the letter; an
- * administrator or manager sends it to the candidate themselves. Zebron
- * sends no email, notification or message about it.
+ * Owner decisions: Zebron generates the letter (23 December 2026) and emails
+ * it only when a person presses "Send by email" and confirms (1 January 2027,
+ * offer-letter-email.ts). Nothing is sent by itself.
  *
  * Access: owners and administrators (and Zebron platform administrators)
  * create and edit letters, because they hold the pay; managers open,
@@ -134,6 +134,6 @@ export function payFromJob(compensation: unknown, country: unknown): OfferLetter
 }
 
 /** What the review list shows about a letter (kept on jobApplicationReviews, never on the application). */
-export function offerLetterSummary(letter: { revision: number; language: string; sentAt: number | null; sentByName: string }): Record<string, unknown> {
-  return { revision: letter.revision, language: letter.language, sentAt: letter.sentAt, sentByName: letter.sentByName };
+export function offerLetterSummary(letter: { revision: number; language: string; sentAt: number | null; sentByName: string; notDelivered?: boolean }): Record<string, unknown> {
+  return { revision: letter.revision, language: letter.language, sentAt: letter.sentAt, sentByName: letter.sentByName, notDelivered: letter.notDelivered === true };
 }

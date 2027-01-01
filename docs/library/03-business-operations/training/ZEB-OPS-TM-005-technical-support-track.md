@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.41
+version: 1.42
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -190,6 +190,9 @@ Knowledge Center. That is how the next request becomes easy.
 | ZPLT-OFR-002 | Only owners and administrators write the letter | Ask one of them |
 | ZPLT-OFR-003 | Not at Offer, or no letter yet | Set **Offer**, or save the letter first |
 | ZPLT-OFR-004 | Letter not loaded or saved | Try again; reload |
+| ZPLT-OFR-005 | Letter may not be emailed now: daily limit, sender or address | Send it by hand, then **Mark as sent**; or tomorrow; or another sender |
+| ZPLT-OFR-006 | The PDF cannot show a character (in brackets) | Change it, or **Print or save as PDF** |
+| ZPLT-OFR-007 | Email not sent, or the letter changed meanwhile | Press Send again (never sent twice), or reopen the letter |
 | ZPLT-INS-001 | Management dashboard not available | Wait a minute, **Refresh** |
 
 Details of every ID:
@@ -654,8 +657,9 @@ Offer first (ZPLT-OFR-003)*."
 **Triage:** Zebron explains; normal.
 
 **Model answer:** "Hello Marc, the application is at another status. Set it to
-**Offer**, then press **Save letter** again. Remember that Zebron does not send the
-letter: print or download it, send it yourself, then press **Mark as sent**."
+**Offer**, then press **Save letter** again. Then send it: press **Send by
+email** (staging only until released), or print it, send it yourself and press **Mark as
+sent**."
 
 **You do:** resolve. If the person is a manager, the ID is ZPLT-OFR-002 instead: only
 owners and administrators write the letter.
@@ -960,3 +964,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.39 | 2026-12-31 | Zebron platform team (written with Claude) | **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Approved by the Zebron owner on 31 December 2026 |
 | 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | §6: sign-in page although signed in; Partner access unavailable. Approved by the Zebron owner on 1 January 2027 |
+| 1.42 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-OFR-005 to 007: offer letters by email (staging only until released). Owner approval needed |

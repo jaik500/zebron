@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.41
+version: 1.42
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -197,6 +197,9 @@ qui tient le Centre de connaissances. La prochaine demande sera plus facile.
 | ZPLT-OFR-002 | Seuls propriétaires et administrateurs rédigent la lettre | Demander à l’un d’eux |
 | ZPLT-OFR-003 | Pas au statut Offre d’emploi, ou pas encore de lettre | Mettre **Offre d’emploi**, ou enregistrer d’abord la lettre |
 | ZPLT-OFR-004 | Lettre non chargée ou non enregistrée | Réessayer ; recharger |
+| ZPLT-OFR-005 | La lettre ne peut pas partir par e-mail : limite du jour, expéditeur ou adresse | L’envoyer soi-même puis **Marquer comme envoyée** ; ou demain ; ou un autre expéditeur |
+| ZPLT-OFR-006 | Le PDF ne peut pas afficher un caractère (entre crochets) | Le changer, ou **Imprimer ou enregistrer en PDF** |
+| ZPLT-OFR-007 | E-mail non envoyé, ou lettre modifiée entre-temps | Appuyer encore sur Envoyer (jamais envoyé deux fois), ou rouvrir la lettre |
 | ZPLT-INS-001 | Management dashboard indisponible | Attendre une minute, **Actualiser** |
 
 Le détail de chaque code :
@@ -674,9 +677,9 @@ la candidature à Offre d’emploi (ZPLT-OFR-003)*. »
 **Tri :** Zebron explique ; normale.
 
 **Réponse modèle :** « Bonjour Marc, la candidature est à un autre statut. Passez-la à
-**Offre d’emploi**, puis appuyez encore sur **Enregistrer la lettre**. Rappel : Zebron
-n’envoie pas la lettre. Imprimez-la ou téléchargez-la, envoyez-la vous-même, puis
-**Marquer comme envoyée**. »
+**Offre d’emploi**, puis appuyez encore sur **Enregistrer la lettre**. Ensuite,
+appuyez sur **Envoyer par e-mail** (staging seulement jusqu’à la mise en ligne), ou
+imprimez-la, envoyez-la vous-même, puis **Marquer comme envoyée**. »
 
 **Vous faites :** passez en résolue. Si la personne est gestionnaire, le code est plutôt
 ZPLT-OFR-002 : seuls les propriétaires et administrateurs rédigent la lettre.
@@ -992,3 +995,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.39 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : page de connexion alors que la personne était connectée ; Accès partenaire indisponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.42 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | ZPLT-OFR-005 à 007 : lettres d’offre par e-mail (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |

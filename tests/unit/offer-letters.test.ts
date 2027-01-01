@@ -51,7 +51,7 @@ describe('offer letters: who does what', () => {
   });
 
   it('keeps no pay in the list summary', () => {
-    expect(offerLetterSummary({ revision: 2, language: 'fr', sentAt: null, sentByName: '' })).toEqual({ revision: 2, language: 'fr', sentAt: null, sentByName: '' });
+    expect(offerLetterSummary({ revision: 2, language: 'fr', sentAt: null, sentByName: '' })).toEqual({ revision: 2, language: 'fr', sentAt: null, sentByName: '', notDelivered: false });
   });
 });
 

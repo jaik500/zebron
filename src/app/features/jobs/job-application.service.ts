@@ -9,7 +9,7 @@ import {
   where,
 } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
-import type { OfferLetter } from './review/offer-letter-template';
+import type { OfferEmailOptions, OfferLetter } from './review/offer-letter-template';
 import { ref, uploadBytesResumable } from 'firebase/storage';
 import { firebaseFunctions, firebaseStorage, firestore } from '../../core/services/firebase-config';
 import { AuthService } from '../../core/services/auth.service';
@@ -146,13 +146,32 @@ export class JobApplicationService {
   }
 
   /** Owners and administrators: saves the next revision. */
-  saveOfferLetter(id: string, letter: Omit<OfferLetter, 'revision' | 'updatedAt' | 'updatedByName' | 'sent'>): Promise<{ letter: OfferLetter }> {
+  saveOfferLetter(id: string, letter: Omit<OfferLetter, 'revision' | 'updatedAt' | 'updatedByName' | 'sent' | 'emails'>): Promise<{ letter: OfferLetter }> {
     return this.action({ action: 'saveOfferLetter', applicationId: id, letter });
   }
 
   /** Owners, administrators and managers: records that someone sent it (or undoes that). */
   markOfferSent(id: string, sentAt: number, note: string, undo = false): Promise<{ letter: OfferLetter }> {
     return this.action({ action: undo ? 'clearOfferSent' : 'markOfferSent', applicationId: id, sentAt, note });
+  }
+
+  /** Send by email: who it can come from, who it goes to, what is left today. Sends nothing. */
+  offerEmailOptions(id: string): Promise<OfferEmailOptions> {
+    return this.offerEmail({ action: 'options', applicationId: id });
+  }
+
+  /** The PDF of the saved letter, or the exact copy of an email already sent. */
+  offerLetterPdf(id: string, emailId = ''): Promise<{ pdf: string; name: string }> {
+    return this.offerEmail({ action: 'pdf', applicationId: id, emailId });
+  }
+
+  /** Emails the saved revision to the candidate. The same requestId never sends twice. */
+  sendOfferLetter(id: string, input: { requestId: string; senderId: string; revision: number; to: string }): Promise<{ letter: OfferLetter }> {
+    return this.offerEmail({ action: 'send', applicationId: id, ...input });
+  }
+
+  private async offerEmail<T>(data: Record<string, unknown>): Promise<T> {
+    return (await httpsCallable<unknown, T>(firebaseFunctions, 'offerLetterEmail')(data)).data;
   }
 
   /** Cancels the interview (no email). */

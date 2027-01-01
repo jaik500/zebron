@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.52
+version: 1.53
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -485,19 +485,31 @@ limite de réponse, conditions supplémentaires et signataire. Elle est remplie
 à partir de l’offre et de votre organisation (nom, logo, adresse) ; l’aperçu
 change pendant la saisie. **Enregistrer la lettre** la garde avec la
 candidature ; un nouvel enregistrement crée une nouvelle révision (elle n’est
-alors plus marquée comme envoyée). **Imprimer ou enregistrer en PDF** ou
-**Télécharger pour Word (.doc)**, puis envoyez-la vous-même au candidat :
-**Copier l’adresse e-mail** ou **Ouvrir ma messagerie** (un e-mail vide ;
-joignez la lettre). **Zebron n’envoie pas la lettre et ne prévient pas le
-candidat.** Après l’envoi, **Marquer comme envoyée** (date et note
-facultative) ; **Finalement pas envoyée** l’annule. Les gestionnaires peuvent
-ouvrir, imprimer, télécharger et marquer une lettre comme envoyée, et ne
+alors plus marquée comme envoyée). Il y a deux façons de l’envoyer :
+
+- **Envoyer par e-mail** (staging seulement jusqu’à la mise en ligne) :
+  vérifiez l’adresse du candidat, choisissez **Envoyer depuis** (la messagerie
+  RH si vous en avez une, ou votre organisation), lisez le message et ouvrez
+  **Voir le PDF joint**, puis appuyez sur **Envoyer la lettre**. Zebron envoie le
+  PDF et marque la lettre comme envoyée. Sans la messagerie (§11), les
+  réponses arrivent à votre propre adresse e-mail. Au plus 3 envois par lettre
+  et 20 lettres par organisation et par jour. Si l’e-mail revient, la lettre
+  indique **Non remise** et vous recevez une notification.
+- **Vous-même :** **Imprimer ou enregistrer en PDF** ou **Télécharger pour Word
+  (.doc)**, puis **Copier l’adresse e-mail** ou **Ouvrir ma messagerie** (un e-mail
+  vide ; joignez la lettre), WhatsApp ou en main propre. Ensuite **Marquer
+  comme envoyée** (date et note facultative) ; **Finalement pas envoyée**
+  l’annule.
+
+**Zebron n’envoie jamais la lettre de lui-même**, et un changement de statut
+n’envoie rien au candidat. Les gestionnaires peuvent ouvrir, imprimer,
+télécharger, envoyer et marquer une lettre comme envoyée, et ne
 voient la rémunération que dans la lettre terminée ; ils ne peuvent ni la
 rédiger ni la modifier. Les candidats ne voient jamais la lettre sur Zebron.
 La lettre est un modèle : vérifiez-la au regard du droit du travail de votre
 pays et de vos propres contrats. Sur une candidature Embauché, **Créer
 l’employé** reprend la date de début, le type, le responsable et la
-rémunération de la lettre. Les messages d’erreur ZPLT-OFR-001 à 004 sont
+rémunération de la lettre. Les messages d’erreur ZPLT-OFR-001 à 007 sont
 expliqués dans l’article d’aide « Offer letters ».
 
 **Employés** (propriétaires, administrateurs et gestionnaires) : la carte **Employés**, sous
@@ -968,3 +980,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.50 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le menu ⋮ de la page de réservation sur téléphone. Approbation du propriétaire nécessaire |
 | 1.51 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le lien vers le site sur la page de réservation vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.52 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7, §12 : assigner un cours Zebron à des personnes (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
+| 1.53 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : **Envoyer par e-mail** pour les lettres d’offre (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
