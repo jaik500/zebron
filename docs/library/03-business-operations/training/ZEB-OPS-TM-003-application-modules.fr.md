@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.93
+version: 1.94
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1265,7 +1265,7 @@ signalement et dire qui fait chaque étape.
 
 | Étape | Qui | Page | Ce que les autres voient ensuite |
 | --- | --- | --- | --- |
-| 1. Écrire 3 à 20 questions, en anglais et en français, ou en reprendre d’anciens quiz, ou les importer avec **Import questions** (en staging seulement) ; choisir combien de bonnes réponses donnent le badge | Zebron | Admin → Pick a Number → **New Quiz of the Week** | Rien |
+| 1. Écrire 3 à 20 questions, en anglais et en français, ou en reprendre d’anciens quiz, ou les importer avec **Import questions** ; choisir combien de bonnes réponses donnent le badge | Zebron | Admin → Pick a Number → **New Quiz of the Week** | Rien |
 | 2. Les vérifier | Un enseignant ; son nom va sous **Checked by** | Hors de Zebron | Rien |
 | 3. **Save and schedule** | La personne qui le prépare | La page du quiz | /community/quiz dit quand il ouvre |
 | 4. **Copy the RondConnect post**, puis publier | Administrateur de la plateforme | RondConnect | La publication avec le lien |
@@ -2174,3 +2174,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.91 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : **Import questions** pour le quiz de la semaine (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.92 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |
 | 1.93 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 9 et 15 : plusieurs quiz, et un quiz avec un sponsor, de l’accord aux totaux (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.94 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : **Import questions** est sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-179). Approbation du propriétaire nécessaire |

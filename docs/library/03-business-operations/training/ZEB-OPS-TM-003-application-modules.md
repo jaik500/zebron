@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.93
+version: 1.94
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1199,7 +1199,7 @@ step.
 
 | Step | Who | Page | What the others then see |
 | --- | --- | --- | --- |
-| 1. Write 3 to 20 questions, English and French, or take some from past quizzes, or bring them in with **Import questions** (staging only); choose how many right answers earn the badge | Zebron | Admin → Pick a Number → **New Quiz of the Week** | Nothing |
+| 1. Write 3 to 20 questions, English and French, or take some from past quizzes, or bring them in with **Import questions**; choose how many right answers earn the badge | Zebron | Admin → Pick a Number → **New Quiz of the Week** | Nothing |
 | 2. Check them | A teacher; their name goes under **Checked by** | Outside Zebron | Nothing |
 | 3. **Save and schedule** | The person who prepares it | The page of the quiz | /community/quiz says when it opens |
 | 4. **Copy the RondConnect post**, publish it | Platform administrator | RondConnect | The post with the link |
@@ -2058,3 +2058,4 @@ switch to the class lists (whole process)".
 | 1.91 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: **Import questions** for the weekly quiz (staging only). Owner approval needed |
 | 1.92 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
 | 1.93 | 2027-01-01 | Zebron platform team (written with Claude) | Modules 9 and 15: several quizzes, and a quiz with a sponsor from the agreement to the totals (staging only). Owner approval needed |
+| 1.94 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: **Import questions** is on zebron.org since 1 January 2027 (ZEB-PLT-RN-179). Owner approval needed |
