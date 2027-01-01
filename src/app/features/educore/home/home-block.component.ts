@@ -61,7 +61,7 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
           <div class="flex items-center gap-2 rounded-2xl p-3 text-white" [style.background]="item.color" [attr.data-testid]="'portal-' + item.key">
             <mat-icon class="!h-8 !w-8 shrink-0 !text-[32px]" aria-hidden="true">{{ item.icon }}</mat-icon>
             <span class="min-w-0"><strong class="block text-sm">{{ item.label | t }}</strong><span class="mb-1 block text-xs">{{ item.text | t }}</span>
-              <span class="pill shrink-0" [class]="educore.portals()[item.key] ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-100 text-slate-700'">{{ (educore.portals()[item.key] ? 'Open' : 'Switched off') | t }}</span>
+              <span class="pill shrink-0" [class]="educore.portals()[item.key] ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-100 text-slate-700'">{{ (educore.portals()[item.key] ? 'Now open' : 'Switched off') | t }}</span>
               @if (portalLink(); as link) { <a class="ml-2 text-xs font-semibold text-white underline" [routerLink]="link.path">{{ link.label | t }}</a> }</span>
           </div>
         }

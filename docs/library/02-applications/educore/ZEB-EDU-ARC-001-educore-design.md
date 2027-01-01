@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-001
 title: "Zebron EduCore (design)"
 application: Zebron EduCore
 type: Architecture
-version: 0.15
+version: 0.16
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -572,7 +572,8 @@ States: invited, waiting, active, stopped.
 - Harassment: only the card "Worried about a child?" with the school's contacts, no form.
 - On zebron.org the function refuses everyone but platform administrators, as the rest of EduCore.
 - Before the first real pupil: the lawyer's answers, and export and deletion of a school.
-- Not on staging yet.
+- On staging since 1 January 2027. Checked there on Collège Démo Kolaba as owner, registrar, teacher, bursar, parent and pupil (the last two with the owner's own account); every role saw and could do only what its row in the table of roles allows. On zebron.org since the same day, for platform administrators only.
+- Not checked: printing the invitation on paper, and a pupil's page on a real phone.
 
 ### 16.4 Release order
 
@@ -601,3 +602,4 @@ Rules of zebron-pos (calendar, announcements, clubs, library), then the function
 | 0.13 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14.5: the page as snapshots, image of the school, labelled examples for what is not built (in the code, not on staging yet) |
 | 0.14 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14.5: the second version is on staging; what was checked as owner, teacher and bursar |
 | 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | Sections 15 (school life) and 16 (portals); the blocks marked Coming soon are built. Not on staging yet |
+| 0.16 | 2027-01-01 | Zebron platform team (written with Claude) | Sections 15 and 16: checked on staging with each role; on zebron.org for platform administrators only. An open portal or access is called **Now open** |

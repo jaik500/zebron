@@ -48,6 +48,7 @@ export const FR_EDUCORE: Readonly<Record<string, string>> = {
   'New pupil': 'Nouvel élève',
   'First name': 'Prénom',
   'Pupil number': 'Matricule',
+  'Now open': 'Ouvert',
   'Pupil number:': 'Matricule\u00a0:',
   'Code:': 'Code\u00a0:',
   'Important:': 'Important\u00a0:',
