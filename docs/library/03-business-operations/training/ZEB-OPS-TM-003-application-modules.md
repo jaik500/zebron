@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.86
+version: 1.87
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1776,7 +1776,7 @@ of the card; the newest counts. (b) The owner and the head. (c) No, the school h
 **Exercise (staging)**
 
 1. Add a **Note of the school** with three steps for the end of a term. Show it to teachers only.
-2. Under **Image of the school**, choose a photo of a building (never one with pupils), look at **Home**, then **Remove** it. Which blocks say **Coming soon**?
+2. Under **Image of the school**, choose a photo of a building (never one with pupils), look at **Home**, then **Remove** it. What takes its place?
 3. Compare **Fees of the school year** with the classes under **Who owes**.
 4. Choose **Balanced** and save, so that the next group starts from the same page.
 
@@ -1784,14 +1784,41 @@ of the card; the newest counts. (b) The owner and the head. (c) No, the school h
 is not the one the head expected. What do you look at first? (c) The bursar took a payment a
 minute ago and **Fees of the school year** did not change. An error?
 
-**Answers:** exercise 2: the drawn school comes back; Parents and pupils, Announcements, Clubs and activities, School library, the calendar and the number of clubs are not built yet and show examples. (a) No. A school can
+**Answers:** exercise 2: the drawn school comes back. (a) No. A school can
 show a block to fewer roles, never to more. (b) How many classes have closed the term: only those
 count, and each pupil counts once. (c) No. It is worked out once an hour at most; the time is
 under the numbers. **Money of today** has the payment when the page is opened again.
 
+**Sixth part: school life and the portals** (35 minutes; not on staging yet)
+
+**Demonstrate**
+
+1. As registrar: **School life → Calendar**. Save the hours, press **Add the public holidays**, add an event.
+2. **Announcements**: one for everybody with **Parents** ticked, one for the teachers of one class.
+3. **Clubs**: a club with two places; add pupils by number until it is full. **Library**: one entry.
+4. As head: **Home** shows all of it. **Settings → Portals**: write the contact, open the parent portal, **See as a parent**.
+5. As registrar: a pupil's page → **Family portal**: add a parent, **Make the invitation**. Read the paper aloud.
+6. As the parent, in a second browser: **/my-school**, the code, the pupil number. The page says that the school must confirm.
+7. As registrar: **Pupils → Links to confirm → Confirm**. As head: **Marks → Report cards → Show to parents**. Look again as the parent.
+
+**Exercise (staging, invented pupils)**
+
+1. Run steps 5 to 7 yourself with another pupil.
+2. Take the fees away from this parent, then press **Stop access**. What does the parent see each time?
+3. Try to give an account to a pupil of 12 years.
+
+**Check:** (a) A parent calls support: "my code does not work". What do you say? (b) A mother asks support to
+confirm her account, or to block the father. What do you do? (c) A parent does not see the new report card. Where do you
+look? (d) Does Zebron tell parents when something is new?
+
+**Answers:** exercise 2: first the page Fees is gone, then "This link was stopped by the school". Exercise 3: refused, ZEDU-POR-007.
+(a) Check the code and the number on the paper; then ask the school for a new invitation. Never ask for the code. (b) Nothing:
+only the school decides who sees a child. Send the person to the school. (c) The head published it but did not press **Show to
+parents**. (d) No.
+
 **Read more:** [the manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md),
 [error catalogue](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
-Articles (staging): "EduCore: the home of your school, and how to arrange it", "Training: arrange the home of your school in EduCore (owner, head)", "EduCore: report cards, comments, publishing and printing", "Training: report cards in EduCore,
+Articles (staging): "EduCore: announcements, calendar, clubs and library", "EduCore: open the parent and student portals", "My school: read the page of your child, or your own", "Training: the parent portal, from the switch to the first report card (whole process)", "EduCore: the home of your school, and how to arrange it", "Training: arrange the home of your school in EduCore (owner, head)", "EduCore: report cards, comments, publishing and printing", "Training: report cards in EduCore,
 from the closed term to the paper (owner, head)", "EduCore: marks, averages, ranks and closing a term", "Training: a term of marks, from
 the settings to the printed report cards (whole process)", "EduCore: fees, payments and receipts", "Training: fees from the fee list to the
 cash box (whole process)", "EduCore: open a school and set it up", "EduCore: roles, and who sees
@@ -1895,3 +1922,4 @@ switch to the class lists (whole process)".
 | 1.84 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: picture of the **My jobs** button. Owner approval needed |
 | 1.85 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: assigning a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
 | 1.86 | 2027-01-01 | Zebron platform team (written with Claude) | Module 4: **Send by email** for offer letters (staging only until released). Owner approval needed |
+| 1.87 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: school life and the portals (not on staging yet); fifth part without Coming soon. Owner approval needed |

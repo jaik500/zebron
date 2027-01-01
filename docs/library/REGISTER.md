@@ -260,12 +260,12 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 
 | ID | Title | Version | Status | Classification | Language | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-EDU-STR-001 | Zebron EduCore: school management application (plan) | 0.8 | Draft (for the owner's review) | Internal | en | — | `02-applications/educore/ZEB-EDU-STR-001-educore-plan.md` (clickable preview: `preview/educore-preview.html`) |
-| ZEB-EDU-ARC-001 | Zebron EduCore (design, steps 1 to 4: schools, roles, pupils, fees, marks, report cards; school home) | 0.14 | Draft (staging; preview on zebron.org) | Internal | en | — | `02-applications/educore/ZEB-EDU-ARC-001-educore-design.md` |
-| ZEB-EDU-ARC-002 | Zebron EduCore: school home, parent portal and student portal (plan) | 1.2 | Approved (ten decisions accepted 2026-12-31; phase A on staging and, for platform administrators only, on zebron.org) | Internal | en | 2027-12-31 | `02-applications/educore/ZEB-EDU-ARC-002-school-home-and-portals.md` |
+| ZEB-EDU-STR-001 | Zebron EduCore: school management application (plan) | 0.9 | Draft (for the owner's review) | Internal | en | — | `02-applications/educore/ZEB-EDU-STR-001-educore-plan.md` (clickable preview: `preview/educore-preview.html`) |
+| ZEB-EDU-ARC-001 | Zebron EduCore (design, steps 1 to 4: schools, roles, pupils, fees, marks, report cards; school home, school life, portals) | 0.15 | Draft (staging; preview on zebron.org) | Internal | en | — | `02-applications/educore/ZEB-EDU-ARC-001-educore-design.md` |
+| ZEB-EDU-ARC-002 | Zebron EduCore: school home, parent portal and student portal (plan) | 1.3 | Approved (ten decisions accepted 2026-12-31; phase A on staging and, for platform administrators only, on zebron.org) | Internal | en | 2027-12-31 | `02-applications/educore/ZEB-EDU-ARC-002-school-home-and-portals.md` |
 | ZEB-EDU-COM-001 | Zebron EduCore: questions for the lawyer (children's data) | 0.1 | Draft (for the owner to send; not sent) | Internal | fr, en | — | `02-applications/educore/ZEB-EDU-COM-001-questions-for-the-lawyer.md` |
-| ZEB-EDU-UM-001 | User manual | 0.13 | Draft (staging only; Public when released) | Internal | en, fr | — | `02-applications/educore/ZEB-EDU-UM-001-user-manual.md`, `.fr.md` |
-| ZEB-EDU-ERR-001 | Error catalogue (`ZEDU-…`) | 0.7 | Draft (staging; preview on zebron.org) | Internal | en | — | `02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md` |
+| ZEB-EDU-UM-001 | User manual | 0.14 | Draft (staging only; Public when released) | Internal | en, fr | — | `02-applications/educore/ZEB-EDU-UM-001-user-manual.md`, `.fr.md` |
+| ZEB-EDU-ERR-001 | Error catalogue (`ZEDU-…`) | 0.8 | Draft (staging; preview on zebron.org) | Internal | en | — | `02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md` |
 
 ### Appointments
 
@@ -288,11 +288,11 @@ For Zebron employees. Start with the training plan (TM-002).
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-OPS-TM-001 | Zebron staff training: Feature map | 1.54 | Approved (1.42, 1.44, 1.45, 1.50, 1.53 and 1.54 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-001-feature-map.md`, `.fr.md` |
+| ZEB-OPS-TM-001 | Zebron staff training: Feature map | 1.55 | Approved (1.42, 1.44, 1.45, 1.50, 1.53 and 1.54, 1.55 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-001-feature-map.md`, `.fr.md` |
 | ZEB-OPS-TM-002 | Zebron staff training: Training plan by role | 1.2 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-002-training-plan.md`, `.fr.md` |
-| ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.86 | Approved (1.59 to 1.61, 1.63, 1.64, 1.66, 1.70, 1.71, 1.74, 1.75, 1.78 and 1.80 to 1.86 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
+| ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.87 | Approved (1.59 to 1.61, 1.63, 1.64, 1.66, 1.70, 1.71, 1.74, 1.75, 1.78 and 1.80 to 1.86, 1.87 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
 | ZEB-OPS-TM-004 | Zebron staff training: Trainer guide and sign-off checklist | 1.0 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-004-trainer-guide.md`, `.fr.md` |
-| ZEB-OPS-TM-005 | Zebron staff training: Technical support track | 1.42 | Approved (1.28, 1.29, 1.31, 1.32, 1.36, 1.38 and 1.42 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-005-technical-support-track.md`, `.fr.md` |
+| ZEB-OPS-TM-005 | Zebron staff training: Technical support track | 1.43 | Approved (1.28, 1.29, 1.31, 1.32, 1.36, 1.38 and 1.42, 1.43 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-005-technical-support-track.md`, `.fr.md` |
 | ZEB-OPS-TM-006 | Zebron staff training: Configure the platform from start to finish | 0.5 | Draft (awaiting owner approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-006-configure-the-platform.md`, `.fr.md` |
 
 ### Partnerships: agreement and outreach templates

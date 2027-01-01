@@ -39,7 +39,7 @@ type Page = 'home' | 'cards' | 'fees' | 'news' | 'dates' | 'clubs' | 'library' |
       <div class="mt-3 h-40 animate-pulse rounded-2xl bg-slate-100" aria-hidden="true"></div>
     } @else if (home(); as at) {
       <div class="mt-3 grid grid-cols-1 gap-3" data-testid="portal-page" [attr.data-page]="page()">
-        @if (page() !== 'home' && page() !== 'more') { <button type="button" class="inline-flex items-center gap-1 self-start text-sm font-semibold text-brand hover:underline print:hidden" (click)="card.set(null); show(card_() ? 'cards' : 'home')"><mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">arrow_back</mat-icon>{{ 'Back' | t }}</button> }
+        @if (page() !== 'home' && page() !== 'more') { <button type="button" class="inline-flex items-center gap-1 self-start text-sm font-semibold text-brand hover:underline print:hidden" (click)="show(card() ? 'cards' : 'home')"><mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">arrow_back</mat-icon>{{ 'Back' | t }}</button> }
         @switch (page()) {
           @case ('home') {
             @if (attention().length) {
@@ -220,7 +220,6 @@ export class PortalViewComponent {
   protected readonly home = signal<PortalHome | null>(null);
   protected readonly cards = signal<FamilyCard[]>([]);
   protected readonly card = signal<FamilyCard | null>(null);
-  protected readonly card_ = computed(() => this.card() !== null);
   protected readonly fees = signal<PortalPages['fees'] | null>(null);
   protected readonly news = signal<PortalPages['news']['news']>([]);
   protected readonly dates = signal<PortalPages['dates'] | null>(null);

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.42
+version: 1.43
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -415,7 +415,11 @@ transmettez le contact au propriétaire de Zebron.
 | Je suis enseignant et Notes dit que mon rôle ne le permet pas (ZEDU-ACC-002) | Le chef d’établissement ouvre l’enseignant dans **Paramètres → Personnes** et appuie sur **Enregistrer** |
 | Je ne peux pas changer une note (ZEDU-MRK-002) | Le trimestre est clôturé. Le chef d’établissement le rouvre, avec une raison. L’assistance ne change jamais une note |
 | Une note est fausse sur un bulletin imprimé | Le chef d’établissement rouvre le trimestre avec une raison, la note est corrigée, le trimestre clôturé et la classe publiée de nouveau : version 2. L’assistance ne change jamais un bulletin |
-| Un bloc de l’Accueil dit **Bientôt disponible** (staging seulement) | Cette partie n’est pas encore construite ; elle montre des exemples. Ne promettez pas de date. Le propriétaire ou le chef d’établissement peut le retirer dans **Organiser cette page** |
+| Les annonces, les clubs ou la bibliothèque sont vides sur l’Accueil (EduCore) | Rien n’est encore saisi. Le propriétaire, le chef d’établissement ou le secrétaire le fait dans **Vie de l’école** |
+| Le code d’un parent ne marche pas (ZEDU-POR-002, EduCore) | Vérifier le code et le matricule sur le papier, puis une nouvelle invitation de l’école. Ne jamais demander le code, ne jamais dire lequel des deux est faux |
+| Un parent attend après avoir saisi le code (ZEDU-POR-005, EduCore) | Le secrétariat confirme dans **Élèves → Liens à confirmer**. L’assistance ne confirme jamais |
+| Un parent demande pourquoi il ne voit plus son enfant (ZEDU-POR-004, -011, EduCore) | Seule l’école décide. Ne dites pas pourquoi ; envoyez-le au secrétariat |
+| Un parent ne voit pas le nouveau bulletin (EduCore) | Le chef d’établissement appuie sur **Montrer aux parents** dans **Notes → Bulletins**, à nouveau après chaque version |
 | Un bloc manque sur Accueil (staging seulement) | L’école a organisé sa page : le propriétaire ou le chef d’établissement ouvre **Organiser cette page** et regarde **Qui le voit**. Un bloc sans rien à montrer est caché au personnel |
 | Frais de l’année scolaire n’est pas à jour | Le calcul se fait au plus une fois par heure ; l’heure est sous les chiffres. **Qui doit** est toujours à jour |
 | Où l’école écrit-elle sa mission et sa vision ? | **À propos de notre école**, sur le tableau de bord et dans les onglets d’EduCore. Le propriétaire, les administrateurs et les rédacteurs désignés l’écrivent |
@@ -996,3 +1000,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : page de connexion alors que la personne était connectée ; Accès partenaire indisponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.42 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | ZPLT-OFR-005 à 007 : lettres d’offre par e-mail (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.43 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : vie de l’école et portails (pas encore en staging), à la place de Bientôt disponible. Approbation du propriétaire nécessaire |
