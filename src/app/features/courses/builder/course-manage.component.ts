@@ -494,7 +494,7 @@ function normalize(value: string): string {
             <div class="min-w-0">
               <h2 id="zebron-dialog-title" class="truncate text-lg font-semibold text-white">{{ (zebronMode() === 'assign' ? 'Assign a Zebron course' : 'Zebron courses for your members') | t }}</h2>
               @if (zebronMode() === 'choose') {
-              <p class="truncate text-xs text-white/85">{{ 'Ticked courses appear on your organization\u0027s Courses pages.' | t }}</p>
+              <p class="truncate text-xs text-white/85">{{ 'Ticked courses appear on your organization\\u0027s Courses pages.' | t }}</p>
               }
             </div>
             <button type="button" (click)="closeZebronCourses()" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-always-white/15" [attr.aria-label]="'Close' | t">

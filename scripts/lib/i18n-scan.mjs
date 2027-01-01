@@ -163,13 +163,37 @@ function lineOf(source, offset) {
   return line;
 }
 
-/** Scans one TypeScript file. Returns { hardCoded: [], tKeys: [] } with line numbers. */
+/**
+ * Places where a template shows its code instead of its text, or does not parse.
+ * Usual cause: an apostrophe written with one backslash (\u0027 or \') in an
+ * inline template. TypeScript removes the backslash, the quoted text ends too
+ * early, and Angular shows "{{ 'Your organization's ...' | t }}" as it is.
+ */
+function findBroken(parsed) {
+  const found = (parsed.errors ?? []).map((error) => ({ text: error.msg, span: error.span }));
+  const seen = new Set();
+  const walk = (node) => {
+    if (!isNode(node) || seen.has(node)) return;
+    seen.add(node);
+    if (typeof node.value === 'string' && node.value.includes('{{')) found.push({ text: node.value.trim(), span: node.sourceSpan });
+    for (const [key, value] of Object.entries(node)) {
+      if (/span$/i.test(key) || key === 'i18n') continue;
+      if (Array.isArray(value)) value.forEach(walk);
+      else walk(value);
+    }
+  };
+  parsed.nodes.forEach(walk);
+  return found;
+}
+
+/** Scans one TypeScript file. Returns { hardCoded: [], tKeys: [], broken: [] } with line numbers. */
 export function scanFile(file) {
   const text = readFileSync(file, 'utf8');
   const hardCoded = [];
   const dynamic = [];
   const tKeys = [];
-  if (!text.includes('template')) return { hardCoded, tKeys, dynamic };
+  const broken = [];
+  if (!text.includes('template')) return { hardCoded, tKeys, dynamic, broken };
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
 
   const templates = [];
@@ -212,6 +236,7 @@ export function scanFile(file) {
       continue;
     }
     const lineAt = (span) => lineOf(text, template.offset + (span?.start?.offset ?? 0));
+    broken.push(...findBroken(parsed).map((item) => ({ text: item.text, line: lineAt(item.span) })));
     const seen = new Set();
     const walk = (node, skipText) => {
       if (!node || typeof node !== 'object' || seen.has(node)) return;
@@ -297,7 +322,7 @@ export function scanFile(file) {
     };
     parsed.nodes.forEach((node) => walk(node, false));
   }
-  return { hardCoded, tKeys, dynamic };
+  return { hardCoded, tKeys, dynamic, broken };
 }
 
 /** Scans the app. Returns one row per file with its hard-coded text and missing keys. */
@@ -305,11 +330,11 @@ export function scanApp(root) {
   const dictionary = loadFrenchDictionary(root);
   const rows = [];
   for (const file of walkFiles(join(root, 'src/app'))) {
-    const { hardCoded, tKeys, dynamic } = scanFile(file);
+    const { hardCoded, tKeys, dynamic, broken } = scanFile(file);
     const missing = tKeys.filter((key) => looksLikeWords(key.text) && !dictionary.has(key.text));
-    if (!hardCoded.length && !missing.length && !dynamic.length) continue;
+    if (!hardCoded.length && !missing.length && !dynamic.length && !broken.length) continue;
     const rel = relative(root, file).split(sep).join('/');
-    rows.push({ file: rel, area: areaOf(rel), hardCoded, missing, dynamic });
+    rows.push({ file: rel, area: areaOf(rel), hardCoded, missing, dynamic, broken });
   }
   return { dictionary, rows };
 }
