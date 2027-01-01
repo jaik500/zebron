@@ -230,6 +230,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-173 | 2027-01-01: job pages in French | `bfe84e20` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-173-2027-01-01.md` |
 | ZEB-PLT-RN-174 | 2027-01-01: EduCore, school life and the parent and student portals (platform administrators only) | `84b64394` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-174-2027-01-01.md` |
 | ZEB-PLT-RN-175 | 2027-01-01: Test Center Learners opens again | `24091736` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-175-2027-01-01.md` |
+| ZEB-PLT-RN-178 | 2027-01-01: job board menu (List, Cards, My jobs) | `5ec17d22` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-178-2027-01-01.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
