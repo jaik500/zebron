@@ -198,7 +198,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                             }
                             @if (citation.card!.applyUrl) {
                               <a [href]="citation.card!.applyUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-brand/30 bg-white px-2.5 py-1 text-xs font-semibold text-brand hover:bg-teal-50">
-                                <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">how_to_reg</mat-icon>{{ 'Apply' | t }}
+                                <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">how_to_reg</mat-icon>{{ 'Apply##for' | t }}
                               </a>
                             } @else if (citation.card!.website) {
                               <a [href]="citation.card!.website" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-brand/30 bg-white px-2.5 py-1 text-xs font-semibold text-brand hover:bg-teal-50">

@@ -834,7 +834,7 @@ export class ResourceDetailComponent {
     if (withLinks.length === 1) {
       found.set('apply', {
         type: 'apply',
-        label: 'Apply',
+        label: 'Apply##for',
         detail: withLinks[0].title,
         icon: 'how_to_reg',
         href: withLinks[0].applyUrl,
@@ -855,7 +855,7 @@ export class ResourceDetailComponent {
     if (!found.has('apply') && resource.applyUrl) {
       found.set('apply', {
         type: 'apply',
-        label: 'Apply',
+        label: 'Apply##for',
         detail: host(resource.applyUrl),
         icon: 'how_to_reg',
         href: resource.applyUrl,
