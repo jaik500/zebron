@@ -93,7 +93,7 @@ type StatusTab = 'all' | TrainingGroupStatus | 'archived';
                     @if (open.spotsLeft !== null) { · {{ (open.spotsLeft ? '{0} places left' : 'Full') | t: [open.spotsLeft] }} }
                   </p>
                   <a [routerLink]="['/join', organizationId, open.groupId]" class="mt-2 inline-flex h-8 items-center rounded-lg bg-[#007979] px-3 text-xs font-semibold text-white hover:bg-[#006666]">
-                    {{ (open.request ? 'View my request' : open.mode === 'application' ? 'Apply' : 'Ask to join') | t }}
+                    {{ (open.request ? 'View my request' : open.mode === 'application' ? 'Apply##for' : 'Ask to join') | t }}
                   </a>
                 </li>
               }
