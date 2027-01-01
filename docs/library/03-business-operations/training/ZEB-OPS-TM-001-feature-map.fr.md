@@ -73,7 +73,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | --- | --- | --- | --- | --- | --- | --- |
 | Cours, programmes, certificats | Leçons, contrôles rapides, examens finaux | Tout le monde (compte pour la progression) | /courses, /verify | ✔ | 6 | UM-003 §8 |
 | Avis sur les cours et retours privés | Étoiles et textes des apprenants, réponses, signalements | Apprenants ; les gestionnaires et au-dessus répondent ; Zebron modère | Page du cours ; Gérer les cours → Avis et retours ; /admin/reviews | ✔ | 6 | UM-003 §8, UM-001 §12, UM-002 §10 |
-| Assigner un cours Zebron | Donner un cours Zebron proposé à des personnes, avec une date limite | Gestionnaires et au-dessus | Gérer les cours → Assigner un cours Zebron | **S** | 5 | UM-001 §12 |
+| Assigner un cours Zebron | Donner un cours Zebron proposé à des personnes, avec une date limite | Gestionnaires et au-dessus | Gérer les cours → Assigner un cours Zebron | ✔ | 5 | UM-001 §12 |
 | Certifications | Cours dans l’ordre, puis un examen | Apprenants | Cours → Certifications | ✔ | 6 | UM-003 §8 |
 | Parcours de carrière | D’un métier à un plan d’apprentissage | Apprenants | Cours → Mon apprentissage | ✔ | 6 | Article « Career paths » |
 | Coding Lab | Écrire et exécuter du code dans le navigateur | Apprenants | Cours → Coding Lab | ✔ | 6 | Article « Zebron Coding Lab » |
@@ -232,4 +232,4 @@ les organisations :
 | 1.50 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école est en staging. Approbation du propriétaire nécessaire |
 | 1.51 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.52 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.53 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Assigner un cours Zebron (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.53 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Assigner un cours Zebron (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
