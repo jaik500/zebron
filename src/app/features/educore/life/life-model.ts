@@ -26,7 +26,7 @@ export const NEWS_LOOKS: Record<NewsKind, Look> = {
 };
 export const CLUB_LOOKS: Record<ClubKind, Look> = {
   sport: { label: 'Sport', icon: 'fitness_center' }, science: { label: 'Science', icon: 'lightbulb' }, coding: { label: 'Coding', icon: 'code' }, debate: { label: 'Debate', icon: 'mic' }, music: { label: 'Music', icon: 'headphones' },
-  arts: { label: 'Arts', icon: 'palette' }, language: { label: 'Languages', icon: 'translate' }, nature: { label: 'Nature', icon: 'eco' }, other: { label: 'Other', icon: 'diversity_3' },
+  arts: { label: 'Arts', icon: 'palette' }, language: { label: 'Languages', icon: 'translate' }, nature: { label: 'Nature', icon: 'forest' }, other: { label: 'Other', icon: 'diversity_3' },
 };
 export const SHELF_LOOKS: Record<Shelf, Look> = {
   textbook: { label: 'Textbooks', icon: 'menu_book' }, past_paper: { label: 'Past papers', icon: 'article' }, guide: { label: 'Study guides', icon: 'library_books' }, video: { label: 'Videos', icon: 'play_circle' }, document: { label: 'Documents', icon: 'folder_open' },
