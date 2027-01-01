@@ -183,6 +183,8 @@ comment une entreprise obtient sa page.
    revendiquer la page de son entreprise.
 5. En tant qu’administrateur : Admin → Jobs → **Add job**, pays et salaire en FCFA.
 
+![La page des offres sur un téléphone : le menu ⋮ est ouvert, avec Liste (choisi), Cartes et Mes emplois](/images/guide/jobs/board-menu.fr.png)
+
 ![La page d’une offre sur un téléphone : le bouton Mes emplois à gauche de la barre verte](/images/guide/jobs/my-jobs-button.fr.png)
 
 **Exercice (staging)**
@@ -2095,5 +2097,5 @@ school, from the switch to the class lists (whole process) ».
 | 1.87 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : vie de l’école et portails (pas encore en staging) ; cinquième partie sans « Bientôt disponible ». Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.88 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : en staging, vérifiée avec chaque rôle. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.89 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : un abonnement, de l’accord au reçu (en staging seulement). Approbation du propriétaire nécessaire |
-| 1.90 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : le menu **⋮** de la page des offres. Approbation du propriétaire nécessaire |
+| 1.90 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : le menu **⋮** de la page des offres, avec une image. Approbation du propriétaire nécessaire |
 | 1.91 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |
