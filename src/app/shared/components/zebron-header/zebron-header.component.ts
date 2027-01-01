@@ -223,10 +223,9 @@ import {
             "
           >
             <div
+              [class]="organizationPage() ? 'truncate' : 'max-w-[calc(100vw-210px)] whitespace-normal break-words'"
+              [attr.title]="organizationPage() ? currentTitle() : null"
               class="
-                max-w-[calc(100vw-210px)]
-                whitespace-normal
-                break-words
                 font-semibold
                 leading-tight
                 text-white
@@ -802,6 +801,10 @@ export class ZebronHeaderComponent {
    */
   protected readonly currentTitle =
     this.pageTitleService.title;
+
+  /** Organization names stay on one line on phones (cut with …). */
+  protected readonly organizationPage =
+    this.pageTitleService.organizationPage;
 
   // =========================================================
   // ORGANIZATION SECTION OF THE MENU
