@@ -212,7 +212,7 @@ import { TrainingGroupService, groupStatus } from '../../training-groups/trainin
               </div>
             </dl>
 
-            <p class="mt-3 text-xs text-slate-500">{{ 'Managers create groups and lead them; instructors see their groups\u0027 members.' | t }}</p>
+            <p class="mt-3 text-xs text-slate-500">{{ 'Managers create groups and lead them; instructors see their groups\\u0027 members.' | t }}</p>
 
             <div class="mt-auto flex flex-wrap gap-2 pt-4">
               <a [routerLink]="['/partner/org', organizationId, 'training-groups']" class="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">

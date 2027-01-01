@@ -1,9 +1,10 @@
 /* eslint-disable max-len */
-import { getFirestore, Timestamp } from "firebase-admin/firestore";
+import { DocumentSnapshot, getFirestore, Timestamp } from "firebase-admin/firestore";
 import { logger } from "firebase-functions";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 
 import { isPlatformAdministrator } from "./platform-admin-authorization";
+import { assignedKey, readAssignedZebronProgress } from "./zebron-assignment-progress";
 
 /**
  * Team progress for managers: what each member has started, completed and
@@ -11,7 +12,8 @@ import { isPlatformAdministrator } from "./platform-admin-authorization";
  *
  * Learner progress lives in users/{uid}/courseProgress and
  * users/{uid}/courseExams, which only the learner can read, so managers
- * ask this function. Only course progress for this organization is read.
+ * ask this function. Only course progress for this organization is read,
+ * plus the Zebron courses it assigned, for the people it assigned them to.
  *
  * Who can call it: platform administrators, and active managers, admins
  * and owners of the organization.
@@ -112,15 +114,7 @@ export const getTeamLearningProgress = onCall({ region: REGION, timeoutSeconds: 
           .where("organizationId", "==", organizationId)
           .get();
 
-        const records: ProgressRecord[] = progressSnapshot.docs.map((document) => ({
-          courseId: clean(document.get("courseId")),
-          completedLessonIds: Array.isArray(document.get("completedLessonIds")) ? (document.get("completedLessonIds") as unknown[]).map(String) : [],
-          percent: Number(document.get("percent") ?? 0),
-          status: clean(document.get("status")),
-          finalExam: document.get("finalExam") === true,
-          updatedAt: millis(document.get("updatedAt")),
-          completedAt: millis(document.get("completedAt")),
-        }));
+        const records = progressSnapshot.docs.map(toProgress);
         progressByUser.set(userId, records);
 
         const examRefs = progressSnapshot.docs.map((document) => db.doc(`users/${userId}/courseExams/${document.id}`));
@@ -129,11 +123,7 @@ export const getTeamLearningProgress = onCall({ region: REGION, timeoutSeconds: 
           const examSnapshots = await db.getAll(...examRefs);
           examSnapshots.forEach((snapshot, position) => {
             if (snapshot.exists) {
-              exams.set(records[position].courseId, {
-                passed: snapshot.get("passed") === true,
-                certificateCode: clean(snapshot.get("certificateCode")) || null,
-                passedAt: millis(snapshot.get("passedAt")),
-              });
+              exams.set(records[position].courseId, toExam(snapshot));
             }
           });
         }
@@ -145,15 +135,27 @@ export const getTeamLearningProgress = onCall({ region: REGION, timeoutSeconds: 
   const courseDone = (record: ProgressRecord | undefined, exam: ExamRecord | undefined) =>
     !!record && record.status === "completed" && (!record.finalExam || exam?.passed === true);
 
+  // ---------- Assigned Zebron courses: kept apart from the organization's own ----------
+  const zebron = await readAssignedZebronProgress(
+    db,
+    organizationId,
+    assignmentsSnapshot.docs
+      .map((document) => ({ userId: clean(document.get("userId")), courseId: clean(document.get("courseId")) }))
+      .filter((item) => progressByUser.has(item.userId) && !courseIds.has(item.courseId) &&
+        !progressByUser.get(item.userId)?.some((record) => record.courseId === item.courseId)),
+  );
+
   // ---------- Assignments with their status ----------
   const now = Date.now();
   const assignments = assignmentsSnapshot.docs.map((document) => {
     const userId = clean(document.get("userId"));
     const courseId = clean(document.get("courseId"));
     const lessonId = clean(document.get("lessonId")) || null;
-    const record = progressByUser.get(userId)?.find((item) => item.courseId === courseId);
-    const exam = examsByUser.get(userId)?.get(courseId);
-    const done = lessonId ? !!record?.completedLessonIds.includes(lessonId) : courseDone(record, exam);
+    const own = progressByUser.get(userId)?.find((item) => item.courseId === courseId);
+    const taken = own ? undefined : zebron.get(assignedKey({ userId, courseId }));
+    const record = taken ? toProgress(taken.progress) : own;
+    const exam = taken ? (taken.exam.exists ? toExam(taken.exam) : undefined) : examsByUser.get(userId)?.get(courseId);
+    const done = lessonId ? (taken?.lessonIds ?? record?.completedLessonIds ?? []).includes(lessonId) : courseDone(record, exam);
 
     return {
       id: document.id,
@@ -199,6 +201,27 @@ export const getTeamLearningProgress = onCall({ region: REGION, timeoutSeconds: 
 
   return { members, assignments, courses, generatedAt: now };
 });
+
+function toProgress(document: DocumentSnapshot): ProgressRecord {
+  const lessons = document.get("completedLessonIds");
+  return {
+    courseId: clean(document.get("courseId")),
+    completedLessonIds: Array.isArray(lessons) ? lessons.map(String) : [],
+    percent: Number(document.get("percent") ?? 0),
+    status: clean(document.get("status")),
+    finalExam: document.get("finalExam") === true,
+    updatedAt: millis(document.get("updatedAt")),
+    completedAt: millis(document.get("completedAt")),
+  };
+}
+
+function toExam(snapshot: DocumentSnapshot): ExamRecord {
+  return {
+    passed: snapshot.get("passed") === true,
+    certificateCode: clean(snapshot.get("certificateCode")) || null,
+    passedAt: millis(snapshot.get("passedAt")),
+  };
+}
 
 function clean(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";

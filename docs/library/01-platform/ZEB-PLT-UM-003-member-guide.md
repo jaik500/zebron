@@ -3,11 +3,11 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.111
+version: 1.113
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-31
+approved_on: 2027-01-01
 created: 2026-12-05
 last_reviewed: 2026-12-31
 next_review: 2027-06-06
@@ -248,6 +248,9 @@ have open. Rules show the date since when they are in force.
   On a job page, the **My jobs** button at the left of the green bar opens it, on
   phones and computers. Not signed in? My jobs shows **Sign in** and brings you
   back after.
+
+![A job page on a phone: the My jobs button at the left of the green bar](/images/guide/jobs/my-jobs-button.en.png)
+
 - **Job alerts**: on My jobs, **New alert** → keywords, state, arrangement, type
   → **Create alert**. Up to 5 alerts, emailed once a day.
 - **Prepare for this job** suggests free Zebron courses for the job's skills.
@@ -870,6 +873,15 @@ Their message settings don't allow it, or they blocked you.
 Profile → **Settings → Change password** while signed in; otherwise open a
 ticket at `/support`.
 
+**I was signed in, but the sign-in page opens.**
+On a busy computer the browser sometimes cannot read your saved sign-in. Zebron
+opens the page again by itself, once. If the sign-in page still shows, wait a
+moment and open the address again before you type your password.
+
+**"Partner access unavailable. Missing or insufficient permissions."**
+Another Zebron tab may have lost its sign-in. Close the other Zebron tabs, wait
+a few seconds, then press **Try Again**. If it stays, ask your organization.
+
 ## 15. Related documents
 
 - ZEB-PLT-UM-001 Organization owner and administrator manual
@@ -1001,7 +1013,9 @@ ticket at `/support`.
 | 1.105 | 2026-12-31 | Zebron platform team (written with Claude) | §3: creating an account, signing in and a forgotten password, with a picture; corrected: there is no sign-in with Google. Owner approval needed |
 | 1.106 | 2026-12-31 | Zebron platform team (written with Claude) | §6: Your appointments and the small reminder; §12 (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.107 | 2026-12-31 | Zebron platform team (written with Claude) | §3: **Forgot your password?** on the sign-in page, with a picture. Owner approval needed |
-| 1.108 | 2026-12-31 | Zebron platform team (written with Claude) | §7: reviews of Market sellers and services, Who bought it? On staging. Owner approval needed |
+| 1.108 | 2026-12-31 | Zebron platform team (written with Claude) | §7: reviews of Market sellers and services, Who bought it? On staging. Approved by the Zebron owner on 31 December 2026 |
 | 1.109 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron also ticks onboarding steps (staging only until released). Owner approval needed |
-| 1.110 | 2026-12-31 | Zebron platform team (written with Claude) | §9: the Quiz of the Week has 3 to 20 questions, says how many right answers earn the badge, and can be corrected before anybody has played (staging). Owner approval needed |
+| 1.110 | 2026-12-31 | Zebron platform team (written with Claude) | §9: the Quiz of the Week has 3 to 20 questions, says how many right answers earn the badge, and can be corrected before anybody has played (staging). Approved by the Zebron owner on 31 December 2026 |
 | 1.111 | 2026-12-31 | Zebron platform team (written with Claude) | §7: the **My jobs** button on a job page. Owner approval needed |
+| 1.112 | 2026-12-31 | Zebron platform team (written with Claude) | §7: picture of the **My jobs** button. Owner approval needed |
+| 1.113 | 2026-12-31 | Zebron platform team (written with Claude) | §14: signed in but the sign-in page opens; Partner access unavailable. Approved by the Zebron owner on 1 January 2027 |

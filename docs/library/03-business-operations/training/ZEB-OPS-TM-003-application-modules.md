@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.82
+version: 1.85
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -171,6 +171,8 @@ its page.
 4. /companies: country menu, **Follow**, **Claim its page** on a job.
 5. As an administrator: Admin → Jobs → **Add job**, country and pay in FCFA.
 
+![A job page on a phone: the My jobs button at the left of the green bar](/images/guide/jobs/my-jobs-button.en.png)
+
 **Exercise (staging)**
 
 1. In Admin → Jobs, add the job "Test cashier – your first name" in Douala, pay
@@ -257,7 +259,12 @@ sees nothing.
 2. **Onboarding**: ticking a step; the template under **Onboarding checklist**;
    **Assign training? → Yes → Choose the courses**, then how **Training assigned**
    ticks itself. **Assign** is in the three-dot
-   menu of a published course; a draft does not have it.
+   menu of a published course; a draft does not have it. For a Zebron course:
+   **Assign a Zebron course**, then **Assign** beside it (staging only). Show that
+   **Save** under **Choose Zebron courses** assigns nobody. A course in English
+   and French is one line, and finishing it in either language counts.
+
+   ![The list of offered Zebron courses, with Assign beside each one](/images/guide/courses/zebron-assign-list.en.png)
 
    ![The onboarding steps: account connected and training assigned are ticked](/images/guide/employees/steps-ticked.en.png)
 
@@ -745,7 +752,8 @@ account.
 
 2. The public page /book/{address}: service, person, time, details. Signed in,
    Zebron's bar is at the top; a customer sees **Go to Zebron** at the bottom.
-   **Visit our website** shows only when the organization has a website.
+   **Visit our website** shows only when **Website (optional)** is filled in the
+   booking settings, tab **Booking page**.
    On a phone, **⋮** opens **Call** and **Language**.
 3. The bookings list: **Confirm**, **Decline**, **Arrived**, **No-show**.
 4. The customer's private **Cancel or change** link.
@@ -1857,19 +1865,22 @@ switch to the class lists (whole process)".
 | 1.62 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: a staff member's own appointments and the reminder (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.63 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: **Forgot your password?** on the sign-in page. Owner approval needed |
 | 1.64 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school in EduCore (not on staging yet). Owner approval needed |
-| 1.65 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: reviews of sellers and services, on staging only. Owner approval needed |
+| 1.65 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: reviews of sellers and services, on staging only. Approved by the Zebron owner on 31 December 2026 |
 | 1.66 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Owner approval needed |
 | 1.67 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
 | 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Approved by the Zebron owner on 31 December 2026 |
-| 1.69 | 2026-12-31 | Zebron platform team (written with Claude) | Module 15: the weekly quiz with any number of questions, corrections and past quizzes (staging). Owner approval needed |
+| 1.69 | 2026-12-31 | Zebron platform team (written with Claude) | Module 15: the weekly quiz with any number of questions, corrections and past quizzes (staging). Approved by the Zebron owner on 31 December 2026 |
 | 1.70 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: Zebron's bar on the booking page, **Go to Zebron**. Owner approval needed |
 | 1.71 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school is on staging, with a picture. Owner approval needed |
-| 1.72 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: the Name list of the Staff tab (staging only). Owner approval needed |
+| 1.72 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: the Name list of the Staff tab (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.74 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: snapshots, image of the school, Coming soon (this version not on staging yet). Owner approval needed |
 | 1.75 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: where **Assign** is, picture of the ticked steps. Owner approval needed |
 | 1.76 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
-| 1.77 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Owner approval needed |
+| 1.77 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Approved by the Zebron owner on 31 December 2026 |
 | 1.78 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the onboarding steps are released (ZEB-PLT-RN-163). Owner approval needed |
 | 1.80 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the new home of the school is on staging, with its picture. Owner approval needed |
 | 1.81 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: the ⋮ menu of the booking page on phones. Owner approval needed |
 | 1.82 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: the **My jobs** button on a job page. Owner approval needed |
+| 1.83 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Owner approval needed |
+| 1.84 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: picture of the **My jobs** button. Owner approval needed |
+| 1.85 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: assigning a Zebron course (staging only until released). Owner approval needed |

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { scanApp } from '../../scripts/lib/i18n-scan.mjs';
 
 type Item = { text: string; line: number };
-type Row = { file: string; area: string; hardCoded: Item[]; missing: Item[] };
+type Row = { file: string; area: string; hardCoded: Item[]; missing: Item[]; broken: Item[] };
 
 /**
  * Keeps French from slipping back. List the gaps with
@@ -15,7 +15,7 @@ type Row = { file: string; area: string; hardCoded: Item[]; missing: Item[] };
  * matching number below. Platform admin (Zebron staff pages) is not
  * translated yet, so it has its own ceiling.
  */
-const MAX_HARD_CODED_OUTSIDE_ADMIN = 19;
+const MAX_HARD_CODED_OUTSIDE_ADMIN = 17;
 // 2350: +19 for Admin → Country profiles (22 December 2026), English like the other admin pages.
 // 2358: +8 for Admin → Jobs → Applications and the job form's Apply on Zebron switch (22 December 2026).
 // 2359: +1 for Admin → Jobs → ⋮ Post to Facebook (22 December 2026).
@@ -35,6 +35,11 @@ describe('French coverage', () => {
   it('has French for every text sent to t outside Platform admin', () => {
     const missing = rows.filter((row) => !isAdmin(row)).flatMap((row) => row.missing.map((item) => [row, item] as [Row, Item]));
     expect(list(missing)).toEqual([]);
+  });
+
+  it('shows no template code to people (an apostrophe in quoted text needs two backslashes: \\\\u0027)', () => {
+    const broken = rows.flatMap((row) => row.broken.map((item) => [row, item] as [Row, Item]));
+    expect(list(broken)).toEqual([]);
   });
 
   it('does not add hard-coded English outside Platform admin', () => {

@@ -5,6 +5,7 @@ import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { onSchedule } from "firebase-functions/v2/scheduler";
 
 import { isPlatformAdministrator } from "./platform-admin-authorization";
+import { assignedKey, readAssignedZebronProgress, zebronCourseDone } from "./zebron-assignment-progress";
 
 /**
  * Shared Dashboard Engine: org-wide summaries for dashboard widgets.
@@ -189,12 +190,24 @@ async function writeLearningStats(organizationId: string, source: "nightly" | "o
   const coursesStarted = records.length;
   const coursesCompleted = records.filter(isDone).length;
 
+  // Assigned Zebron courses count for the assignments only, not for the organization's own courses.
+  const zebron = await readAssignedZebronProgress(
+    db,
+    organizationId,
+    assignmentsSnapshot.docs
+      .map((document) => ({ userId: clean(document.get("userId")), courseId: clean(document.get("courseId")) }))
+      .filter((item) => progressByUser.has(item.userId) && !progressByUser.get(item.userId)?.some((record) => record.courseId === item.courseId)),
+  );
+
   const assignments = assignmentsSnapshot.docs.map((document) => {
     const userId = clean(document.get("userId"));
     const courseId = clean(document.get("courseId"));
     const lessonId = clean(document.get("lessonId"));
     const record = progressByUser.get(userId)?.find((item) => item.courseId === courseId);
-    const done = lessonId ? !!record?.completedLessonIds.includes(lessonId) : isDone(record);
+    const taken = record ? undefined : zebron.get(assignedKey({ userId, courseId }));
+    const done = taken ?
+      (lessonId ? taken.lessonIds.includes(lessonId) : zebronCourseDone(taken.progress, taken.exam)) :
+      (lessonId ? !!record?.completedLessonIds.includes(lessonId) : isDone(record));
     return { done, dueAt: millis(document.get("dueAt")) };
   });
 

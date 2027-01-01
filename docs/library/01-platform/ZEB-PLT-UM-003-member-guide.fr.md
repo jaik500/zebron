@@ -3,11 +3,11 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.111
+version: 1.113
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-31
+approved_on: 2027-01-01
 created: 2026-12-05
 last_reviewed: 2026-12-31
 next_review: 2027-06-06
@@ -270,6 +270,9 @@ ouvert. Les règles indiquent depuis quand elles sont en vigueur.
   (`/jobs/my`). Sur la page d’une offre, le bouton **Mes emplois**, à gauche de la
   barre verte, l’ouvre, sur téléphone et sur ordinateur. Pas connecté ? Mes emplois
   affiche **Se connecter**, puis vous y ramène.
+
+![La page d’une offre sur un téléphone : le bouton Mes emplois à gauche de la barre verte](/images/guide/jobs/my-jobs-button.fr.png)
+
 - **Alertes** : dans My jobs, **New alert** → mots-clés, région, mode, type →
   **Create alert**. Jusqu’à 5 alertes, envoyées une fois par jour.
 - **Prepare for this job** propose des cours Zebron gratuits pour les
@@ -963,6 +966,17 @@ Ses réglages de messages ne le permettent pas, ou il vous a bloqué.
 Profil → **Paramètres** → changement de mot de passe si vous êtes connecté ;
 sinon ouvrez une demande sur `/support`.
 
+**J’étais connecté, mais la page de connexion s’ouvre.**
+Sur un ordinateur très occupé, le navigateur n’arrive parfois pas à lire votre
+connexion enregistrée. Zebron ouvre alors la page une deuxième fois, tout seul.
+Si la page de connexion reste affichée, attendez un instant et ouvrez l’adresse
+à nouveau avant de taper votre mot de passe.
+
+**« Accès partenaire indisponible. Missing or insufficient permissions. »**
+Un autre onglet Zebron a peut-être perdu sa connexion. Fermez les autres onglets
+Zebron, attendez quelques secondes, puis appuyez sur **Réessayer**. Si le message
+reste, demandez à votre organisation.
+
 ## 15. Documents liés
 
 - ZEB-PLT-UM-001 Manuel du propriétaire et de l’administrateur d’organisation
@@ -1094,7 +1108,9 @@ sinon ouvrez une demande sur `/support`.
 | 1.105 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : créer un compte, se connecter et le mot de passe oublié, avec une image ; corrigé : il n’y a pas de connexion avec Google. Approbation du propriétaire nécessaire |
 | 1.106 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Vos rendez-vous et le petit rappel ; §12 (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.107 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : **Mot de passe oublié ?** sur la page de connexion, avec une image. Approbation du propriétaire nécessaire |
-| 1.108 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : avis sur les vendeurs du Marché et sur les services, Qui l’a acheté ? Sur staging. Approbation du propriétaire nécessaire |
+| 1.108 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : avis sur les vendeurs du Marché et sur les services, Qui l’a acheté ? Sur staging. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.109 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche aussi des étapes d’intégration (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
-| 1.110 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : le Quiz de la semaine a de 3 à 20 questions, indique combien de bonnes réponses donnent le badge et peut être corrigé avant que quelqu’un ait joué (staging). Approbation du propriétaire nécessaire |
+| 1.110 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : le Quiz de la semaine a de 3 à 20 questions, indique combien de bonnes réponses donnent le badge et peut être corrigé avant que quelqu’un ait joué (staging). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.111 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : le bouton **Mes emplois** sur la page d’une offre. Approbation du propriétaire nécessaire |
+| 1.112 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : image du bouton **Mes emplois**. Approbation du propriétaire nécessaire |
+| 1.113 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : connecté mais la page de connexion s’ouvre ; Accès partenaire indisponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |

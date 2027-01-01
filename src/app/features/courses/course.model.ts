@@ -244,6 +244,39 @@ export function courseContextFromRoute(route: ActivatedRoute): CourseContext {
     : { organizationId: null, basePath: '/courses' };
 }
 
+/** The two language copies of a Zebron course: "x" and its French copy "x-fr" (scripts/lib/seed-program.mjs). */
+export function courseCopies(courseId: string): string[] {
+  return courseId.endsWith('-fr') ? [courseId, courseId.slice(0, -3)] : [courseId, `${courseId}-fr`];
+}
+
+/** An organization that offers a Zebron course offers it in both languages. */
+export function isOffered(courseId: string, offered: ReadonlySet<string>): boolean {
+  return courseCopies(courseId).some((id) => offered.has(id));
+}
+
+/**
+ * How an assigned course stands for the learner. An assignment does not say
+ * whose course it is: the organization's own course wins, otherwise it is a
+ * Zebron course, taken in either language. Same rule as courseAssignmentDone
+ * on the server.
+ */
+export function assignedState(
+  assignment: { organizationId: string; courseId: string; lessonId: string | null },
+  progressOf: (id: string) => CourseProgress | undefined,
+  examOf: (id: string) => Parameters<typeof isCourseComplete>[1],
+): { done: boolean; percent: number } {
+  const own = progressId({ id: assignment.courseId, organizationId: assignment.organizationId });
+  const ids = progressOf(own) ? [own] : courseCopies(assignment.courseId).filter((id) => !!progressOf(id));
+  return {
+    done: ids.some((id) =>
+      assignment.lessonId
+        ? !!progressOf(id)?.completedLessonIds.includes(assignment.lessonId)
+        : isCourseComplete(progressOf(id), examOf(id)),
+    ),
+    percent: Math.max(0, ...ids.map((id) => progressOf(id)?.percent ?? 0)),
+  };
+}
+
 /** Progress for a Zebron course is shared wherever it is taken. */
 export function progressId(course: Pick<Course, 'id' | 'organizationId'>): string {
   return course.organizationId ? `${course.organizationId}__${course.id}` : course.id;
