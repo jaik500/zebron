@@ -1,24 +1,12 @@
 import { Injectable, inject } from '@angular/core';
 
-import {
-  Firestore,
-  collection,
-  
-  doc,
-  getDoc,
-  getDocs,
-  query,
-  where
-} from 'firebase/firestore';
+import { collection, getDocs, query, where } from 'firebase/firestore';
+import { httpsCallable } from 'firebase/functions';
 
-import {
-  combineLatest,
-  from,
-  map,
-  Observable,
-  of,
-  switchMap
-} from 'rxjs';
+import { from, Observable } from 'rxjs';
+
+import { firebaseFunctions, firestore } from '../../../core/services/firebase-config';
+import { TrainingGroupService } from '../../training-groups/training-group.service';
 
 import {
   LearnerAssessmentSummary,
@@ -30,227 +18,175 @@ import {
 
 import { TestResult } from '../models/test-result.model';
 
-interface OrganizationMembershipRecord {
-  id: string;
+/** What the pages show about a person. */
+interface LearnerPerson {
   userId: string;
-  organizationId: string;
-  role?: string;
-  active?: boolean;
+  name: string;
+  email: string;
+  photoURL: string | null;
+  role: string;
 }
 
-interface UserProfileRecord {
-  uid?: string;
-  displayName?: string;
-  name?: string;
-  firstName?: string;
-  lastName?: string;
-  email?: string;
-  photoURL?: string;
-  photoUrl?: string;
-  active?: boolean;
+/** The part of getOrganizationMemberProfile used here. */
+interface MemberProfile {
+  userId: string;
+  displayName: string | null;
+  email: string | null;
+  photoUrl: string | null;
+  role: string;
+  active: boolean;
 }
 
+/**
+ * Learners of one organization and their Test Center results (managers and
+ * above, firestore.rules canReviewTestCenterResults).
+ *
+ * User profiles are private, so names come from the Cloud Functions that
+ * return an organization's members, never from the users collection.
+ */
 @Injectable({
   providedIn: 'root'
 })
 export class TestCenterLearnersService {
-  private readonly firestore = inject(Firestore);
+  private readonly trainingGroups = inject(TrainingGroupService);
 
-  /**
-   * Returns active members of one organization.
-   *
-   * Firestore rules must independently authorize the query.
-   */
+  /** Active members of one organization, with a summary of their results. */
   getLearners(
     organizationId: string
   ): Observable<TestCenterLearner[]> {
-    if (!organizationId) {
-      return of([]);
-    }
-
-    const membershipsQuery = query(
-      collection(
-        this.firestore,
-        'organizationMemberships'
-      ),
-      where('organizationId', '==', organizationId),
-      where('active', '==', true)
-    );
-
-    return from(getDocs(membershipsQuery)).pipe(
-      switchMap(snapshot => {
-        const memberships = snapshot.docs.map(
-          membership => ({
-            id: membership.id,
-            ...membership.data()
-          }) as OrganizationMembershipRecord
-        );
-
-        return combineLatest(
-          memberships.map(membership =>
-            this.buildLearner(
-              membership,
-              organizationId
-            )
-          )
-        );
-      })
-    );
+    return from(this.loadLearners(organizationId));
   }
 
-  /**
-   * Loads a learner's dashboard within the specified organization.
-   */
+  /** One learner of the organization; null when not an active member of it. */
   getLearnerDashboard(
     organizationId: string,
     userId: string
   ): Observable<LearnerDashboard | null> {
-    if (!organizationId || !userId) {
-      return of(null);
+    return from(this.loadDashboard(organizationId, userId));
+  }
+
+  private async loadLearners(
+    organizationId: string
+  ): Promise<TestCenterLearner[]> {
+    if (!organizationId) {
+      return [];
     }
 
-    const membershipQuery = query(
-      collection(
-        this.firestore,
-        'organizationMemberships'
-      ),
-      where('organizationId', '==', organizationId),
-      where('userId', '==', userId),
-      where('active', '==', true)
-    );
+    // One query for the whole organization, not one per learner.
+    const [people, results] = await Promise.all([
+      this.trainingGroups.loadDirectory(organizationId),
+      this.getResults(organizationId)
+    ]);
 
-    return from(getDocs(membershipQuery)).pipe(
-      switchMap(snapshot => {
-        if (snapshot.empty) {
-          return of(null);
-        }
+    const resultsByUser = new Map<string, TestResult[]>();
 
-        const membership = {
-          id: snapshot.docs[0].id,
-          ...snapshot.docs[0].data()
-        } as OrganizationMembershipRecord;
+    for (const result of results) {
+      const existing = resultsByUser.get(result.userId) ?? [];
+      existing.push(result);
+      resultsByUser.set(result.userId, existing);
+    }
 
-        return this.buildDashboard(
-          membership,
-          organizationId
-        );
-      })
-    );
-  }
-
-  private buildLearner(
-    membership: OrganizationMembershipRecord,
-    organizationId: string
-  ): Observable<TestCenterLearner> {
-    return combineLatest([
-      from(
-        getDoc(
-          doc(
-            this.firestore,
-            'users',
-            membership.userId
-          )
-        )
-      ),
-      this.getResults(
-        organizationId,
-        membership.userId
-      )
-    ]).pipe(
-      map(([userSnapshot, results]) => {
-        const user = userSnapshot.exists()
-          ? userSnapshot.data() as UserProfileRecord
-          : {};
-
-        return this.createLearner(
-          membership,
-          user,
-          results
-        );
-      })
-    );
-  }
-
-  private buildDashboard(
-    membership: OrganizationMembershipRecord,
-    organizationId: string
-  ): Observable<LearnerDashboard | null> {
-    return this.buildLearner(
-      membership,
-      organizationId
-    ).pipe(
-      switchMap(learner =>
-        this.getResults(
+    return people
+      .filter(person => person.active)
+      .map(person =>
+        this.createLearner(
+          { ...person, photoURL: null },
           organizationId,
-          membership.userId
-        ).pipe(
-          map(results => {
-            const assessments =
-              results.map(result =>
-                this.toAssessmentSummary(result)
-              ).sort((a, b) =>
-                (b.completedAt?.getTime() ?? 0) -
-                (a.completedAt?.getTime() ?? 0)
-              );
-
-            const averageScore =
-              this.calculateAverageScore(results);
-
-            const lastActivityAt =
-              assessments[0]?.completedAt ?? null;
-
-            const courses =
-              this.buildCourseProgress(results);
-
-            return {
-              learner,
-              courses,
-              assessments,
-              totalAssessments: assessments.length,
-              averageScore,
-              completedCourses: learner.completedQuizIds.length,
-              lastActivityAt
-            };
-          })
+          resultsByUser.get(person.userId) ?? []
         )
-      )
-    );
+      );
   }
 
-  private getResults(
+  private async loadDashboard(
     organizationId: string,
     userId: string
-  ): Observable<TestResult[]> {
-    const resultsQuery = query(
-      collection(
-        this.firestore,
-        'quizResults'
-      ),
-      where('organizationId', '==', organizationId),
-      where('userId', '==', userId)
+  ): Promise<LearnerDashboard | null> {
+    if (!organizationId || !userId) {
+      return null;
+    }
+
+    const [person, results] = await Promise.all([
+      this.getPerson(organizationId, userId),
+      this.getResults(organizationId, userId)
+    ]);
+
+    if (!person) {
+      return null;
+    }
+
+    const learner = this.createLearner(person, organizationId, results);
+
+    const assessments = results
+      .map(result => this.toAssessmentSummary(result))
+      .sort((a, b) =>
+        (b.completedAt?.getTime() ?? 0) -
+        (a.completedAt?.getTime() ?? 0)
+      );
+
+    return {
+      learner,
+      courses: this.buildCourseProgress(results),
+      assessments,
+      totalAssessments: assessments.length,
+      averageScore: learner.averageScore,
+      completedCourses: learner.completedQuizIds.length,
+      lastActivityAt: assessments[0]?.completedAt ?? null
+    };
+  }
+
+  private async getPerson(
+    organizationId: string,
+    userId: string
+  ): Promise<LearnerPerson | null> {
+    const callable = httpsCallable<
+      { organizationId: string; userId: string },
+      MemberProfile
+    >(firebaseFunctions, 'getOrganizationMemberProfile');
+
+    try {
+      const { data } = await callable({ organizationId, userId });
+
+      return data.active
+        ? {
+            userId: data.userId,
+            name: data.displayName || data.email || 'Unnamed member',
+            email: data.email ?? '',
+            photoURL: data.photoUrl,
+            role: data.role
+          }
+        : null;
+    } catch (error: unknown) {
+      if ((error as { code?: string }).code === 'functions/not-found') {
+        return null;
+      }
+
+      throw error;
+    }
+  }
+
+  /** Results recorded in this organization: everyone's, or one person's. */
+  private async getResults(
+    organizationId: string,
+    userId?: string
+  ): Promise<TestResult[]> {
+    const snapshot = await getDocs(
+      query(
+        collection(firestore, 'quizResults'),
+        where('organizationId', '==', organizationId),
+        ...(userId ? [where('userId', '==', userId)] : [])
+      )
     );
 
-    return from(getDocs(resultsQuery)).pipe(
-      map(snapshot =>
-        snapshot.docs.map(result => ({ id: result.id, ...result.data() } as TestResult))
-      )
+    return snapshot.docs.map(
+      result => ({ ...result.data(), id: result.id }) as TestResult
     );
   }
 
   private createLearner(
-    membership: OrganizationMembershipRecord,
-    user: UserProfileRecord,
+    person: LearnerPerson,
+    organizationId: string,
     results: TestResult[]
   ): TestCenterLearner {
-    const name = [
-      user.firstName,
-      user.lastName
-    ].filter(Boolean).join(' ') ||
-      user.displayName ||
-      user.name ||
-      user.email ||
-      'Unnamed learner';
-
     const scores = results
       .map(result => result.scorePercentage)
       .filter(score => Number.isFinite(score));
@@ -262,17 +198,14 @@ export class TestCenterLearnersService {
     )[0];
 
     return {
-      id: membership.userId,
-      userId: membership.userId,
-      organizationId: membership.organizationId,
-      name,
-      email: user.email ?? '',
-      photoURL:
-        user.photoURL ??
-        user.photoUrl ??
-        null,
-      role: membership.role ?? 'org_member',
-      active: membership.active ?? true,
+      id: person.userId,
+      userId: person.userId,
+      organizationId,
+      name: person.name,
+      email: person.email,
+      photoURL: person.photoURL,
+      role: person.role,
+      active: true,
 
       // Membership and results alone do not establish course enrollment.
       enrolledQuizIds: [],
@@ -295,11 +228,7 @@ export class TestCenterLearnersService {
         ? timestampToDate(latestResult.completedAt)
         : null,
 
-      status: membership.active
-        ? results.length
-          ? 'active'
-          : 'not-started'
-        : 'inactive'
+      status: results.length ? 'active' : 'not-started'
     };
   }
 
@@ -319,27 +248,6 @@ export class TestCenterLearnersService {
       completedAt: timestampToDate(result.completedAt),
       mode: result.mode
     };
-  }
-
-  private calculateAverageScore(
-    results: TestResult[]
-  ): number | null {
-    if (!results.length) {
-      return null;
-    }
-
-    const scores = results
-      .map(result => result.scorePercentage)
-      .filter(score => Number.isFinite(score));
-
-    if (!scores.length) {
-      return null;
-    }
-
-    return Math.round(
-      scores.reduce((sum, score) => sum + score, 0) /
-      scores.length
-    );
   }
 
   private buildCourseProgress(

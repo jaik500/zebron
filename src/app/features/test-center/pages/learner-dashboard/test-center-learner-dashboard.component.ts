@@ -22,11 +22,11 @@ import { downloadCsv } from '../../../../shared/csv-download';
       <div class="mx-auto max-w-7xl space-y-6">
         <!-- Breadcrumb -->
         <nav class="flex items-center gap-2 text-sm text-slate-500">
-          <a routerLink="/test-center" class="transition hover:text-blue-600"> {{ 'Test Center' | t }} </a>
+          <a [routerLink]="testCenterLink" class="transition hover:text-blue-600"> {{ 'Test Center' | t }} </a>
 
           <span>/</span>
 
-          <a routerLink="/test-center/learners" class="transition hover:text-blue-600">
+          <a [routerLink]="learnersLink" class="transition hover:text-blue-600">
             {{ 'Learners' | t }}
           </a>
 
@@ -74,7 +74,7 @@ import { downloadCsv } from '../../../../shared/csv-download';
             </button>
 
             <a
-              routerLink="/test-center/learners"
+              [routerLink]="learnersLink"
               class="ml-3 inline-flex rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
             >
               {{ 'Back to learners' | t }}
@@ -132,7 +132,7 @@ import { downloadCsv } from '../../../../shared/csv-download';
                   </div>
 
                   <a
-                    routerLink="/test-center/learners"
+                    [routerLink]="learnersLink"
                     class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                   >
                     <span aria-hidden="true">←</span>
@@ -498,7 +498,7 @@ import { downloadCsv } from '../../../../shared/csv-download';
               <p>{{ 'Zebron Test Center · Learner Performance' | t }}</p>
 
               <a
-                routerLink="/test-center/learners"
+                [routerLink]="learnersLink"
                 class="font-semibold text-blue-600 hover:text-blue-800"
               >
                 {{ 'Return to learner directory →' | t }}
@@ -534,6 +534,10 @@ export class TestCenterLearnerDashboardComponent implements OnInit {
       ]),
     ]);
   }
+
+  /** The organization's own Test Center: these pages exist only under /partner/org. */
+  readonly testCenterLink = ['/partner/org', this.getOrganizationIdFromRoute() ?? '', 'test-center'];
+  readonly learnersLink = [...this.testCenterLink, 'learners'];
 
   dashboard: LearnerDashboard | null = null;
 
