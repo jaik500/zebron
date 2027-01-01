@@ -891,5 +891,5 @@ reason on that page; contact Zebron.
 | 1.49 | 2026-12-31 | Zebron platform team (written with Claude) | §8: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the ⋮ menu of the booking page on phones. Owner approval needed |
 | 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the website link of the booking page comes from the booking settings (staging only until released). Owner approval needed |
-| 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | §7, §12: assigning a Zebron course to people (staging only until released). Owner approval needed |
+| 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | §7, §12: assigning a Zebron course to people (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
 | 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §7, §11: **Send by email** for offer letters (staging only until released). Owner approval needed |

@@ -288,7 +288,7 @@ un employé ne voit rien.
    **Formation attribuée** se coche toute seule.
    **Assigner** se trouve dans le menu à trois points d’un cours publié ; un
    brouillon ne l’a pas. Pour un cours Zebron : **Assigner un cours Zebron**, puis
-   **Assigner** à côté (staging seulement). Montrer qu’**Enregistrer** sous
+   **Assigner** à côté. Montrer qu’**Enregistrer** sous
    **Choisir des cours Zebron** n’assigne rien à personne. Un cours en anglais et
    en français est une seule ligne, et le terminer dans l’une ou l’autre langue compte.
 
@@ -2010,5 +2010,5 @@ school, from the switch to the class lists (whole process) ».
 | 1.82 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : le bouton **Mes emplois** sur la page d’une offre. Approbation du propriétaire nécessaire |
 | 1.83 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Rendez-vous : le lien vers le site vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.84 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : image du bouton **Mes emplois**. Approbation du propriétaire nécessaire |
-| 1.85 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : assigner un cours Zebron (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.85 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : assigner un cours Zebron (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
 | 1.86 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 4 : **Envoyer par e-mail** pour les lettres d’offre (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
