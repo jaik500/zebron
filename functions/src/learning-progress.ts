@@ -155,7 +155,7 @@ export const getTeamLearningProgress = onCall({ region: REGION, timeoutSeconds: 
     const taken = own ? undefined : zebron.get(assignedKey({ userId, courseId }));
     const record = taken ? toProgress(taken.progress) : own;
     const exam = taken ? (taken.exam.exists ? toExam(taken.exam) : undefined) : examsByUser.get(userId)?.get(courseId);
-    const done = lessonId ? !!record?.completedLessonIds.includes(lessonId) : courseDone(record, exam);
+    const done = lessonId ? (taken?.lessonIds ?? record?.completedLessonIds ?? []).includes(lessonId) : courseDone(record, exam);
 
     return {
       id: document.id,

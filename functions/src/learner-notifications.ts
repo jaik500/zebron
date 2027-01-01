@@ -9,6 +9,7 @@ import { onSchedule } from "firebase-functions/v2/scheduler";
 import { EMAIL_FREE_DAILY_LIMIT } from "./email-usage";
 import { trainingWasAssigned } from "./employees-onboarding";
 import { sendPush } from "./push-notifications";
+import { courseCopies, zebronCourseDone } from "./zebron-assignment-progress";
 
 /**
  * Learner notifications: tell people when something needs them.
@@ -272,20 +273,19 @@ async function writeDueReminders(): Promise<number> {
 /** Same rule as the team progress report (learning-progress.ts). */
 export async function courseAssignmentDone(userId: string, organizationId: string, courseId: string, lessonId: string | null): Promise<boolean> {
   const db = getFirestore();
-  // Organization courses: "<orgId>__<courseId>"; a Zebron course the organization offers: "<courseId>".
-  const ids = [`${organizationId}__${courseId}`, courseId];
-  const progress = await db.getAll(...ids.map((id) => db.doc(`users/${userId}/courseProgress/${id}`)));
-  const index = progress.findIndex((snapshot) => snapshot.exists);
-  if (index < 0) return false;
-  const record = progress[index];
-  if (lessonId) {
-    const lessons = record.get("completedLessonIds");
-    return Array.isArray(lessons) && lessons.map(String).includes(lessonId);
+  // Organization courses: "<orgId>__<courseId>"; a Zebron course the organization offers: "<courseId>", in either language.
+  const ids = [`${organizationId}__${courseId}`, ...courseCopies(courseId)];
+  const [own, ...copies] = await db.getAll(...ids.map((id) => db.doc(`users/${userId}/courseProgress/${id}`)));
+  for (const record of own.exists ? [own] : copies.filter((snapshot) => snapshot.exists)) {
+    if (lessonId) {
+      const lessons = record.get("completedLessonIds");
+      if (Array.isArray(lessons) && lessons.map(String).includes(lessonId)) return true;
+    } else if (record.get("status") === "completed") {
+      const exam = record.get("finalExam") === true ? await db.doc(`users/${userId}/courseExams/${record.id}`).get() : undefined;
+      if (zebronCourseDone(record, exam)) return true;
+    }
   }
-  if (record.get("status") !== "completed") return false;
-  if (record.get("finalExam") !== true) return true;
-  const exam = await db.doc(`users/${userId}/courseExams/${ids[index]}`).get();
-  return exam.get("passed") === true;
+  return false;
 }
 
 /** Today's (UTC) sent emails across the platform (platformEmailUsage, see email-usage.ts). */

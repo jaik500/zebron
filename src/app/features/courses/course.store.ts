@@ -8,6 +8,7 @@ import {
   withState,
 } from '@ngrx/signals';
 
+import { I18nService } from '../../core/i18n/i18n.service';
 import { AuthService } from '../../core/services/auth.service';
 import { LoggerService } from '../../core/services/logger.service';
 
@@ -20,6 +21,7 @@ import {
   CourseProgress,
   dayKey,
   daysThisWeek,
+  inSiteLanguage,
   isCourseComplete,
   Lesson,
   mergeActivity,
@@ -147,7 +149,7 @@ export const CourseStore = signalStore(
     outline: computed(() => allLessons(store.course())),
   })),
 
-  withComputed((store) => ({
+  withComputed((store, i18n = inject(I18nService)) => ({
     streakWeeks: computed(() => weekStreak(store.activity())),
     weekMinutes: computed(() => minutesThisWeek(store.activity())),
     weekDays: computed(() => daysThisWeek(store.activity())),
@@ -160,8 +162,7 @@ export const CourseStore = signalStore(
     /** Courses not started yet and not dismissed by the learner, newest first. */
     recommended: computed(() => {
       const hidden = new Set(store.hiddenIds());
-      return store
-        .catalog()
+      return inSiteLanguage(store.catalog(), i18n.language())
         .filter((course) => !store.progressById().has(progressId(course)) && !hidden.has(progressId(course)))
         .slice(0, 6);
     }),
@@ -169,8 +170,7 @@ export const CourseStore = signalStore(
     /** Not-started courses the learner removed from Recommended; they can show them again. */
     dismissedRecommendations: computed(() => {
       const hidden = new Set(store.hiddenIds());
-      return store
-        .catalog()
+      return inSiteLanguage(store.catalog(), i18n.language())
         .filter((course) => !store.progressById().has(progressId(course)) && hidden.has(progressId(course)));
     }),
 

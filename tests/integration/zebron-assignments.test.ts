@@ -69,6 +69,27 @@ describe('Zebron courses assigned by an organization', () => {
     expect(JSON.stringify(report)).not.toContain('zebron2');
   });
 
+  it('counts the French copy of an assigned course, and the other way round', async () => {
+    await assign('aline', 'zebron1');
+    await assign('didier', 'zebron1-fr');
+    await assign('paul', 'zebron1', 'l1');
+    await progress('aline', 'zebron1', { percent: 20 });
+    await progress('aline', 'zebron1-fr', { percent: 100, finalExam: true, status: 'completed' });
+    await progress('didier', 'zebron1', { percent: 100, status: 'completed' });
+    await progress('paul', 'zebron1-fr', { completedLessonIds: ['l1'] });
+    expect(statusOf(await team(), 'aline__zebron1')).toMatchObject({ status: 'in_progress' });
+    expect(await courseAssignmentDone('aline', ORG, 'zebron1', null)).toBe(false);
+
+    await db().doc('users/aline/courseExams/zebron1-fr').set({ passed: true, passedAt: Timestamp.now() });
+    const report = await team();
+    for (const id of ['aline__zebron1', 'didier__zebron1-fr', 'paul__zebron1__l1']) expect(statusOf(report, id).status).toBe('completed');
+    expect(await courseAssignmentDone('aline', ORG, 'zebron1', null)).toBe(true);
+    expect(await courseAssignmentDone('didier', ORG, 'zebron1-fr', null)).toBe(true);
+    expect(await courseAssignmentDone('paul', ORG, 'zebron1', 'l1')).toBe(true);
+    await (refreshOrganizationStats as Any).run(request({ appId: 'learning' }));
+    expect((await db().doc(`organizations/${ORG}/stats/learning`).get()).data()).toMatchObject({ assignments: 3, assignmentsCompleted: 3, coursesStarted: 0 });
+  });
+
   it('counts them in the learning figures', async () => {
     const past = Timestamp.fromMillis(Date.now() - 86400000);
     await assign('aline', 'zebron1', null, past);

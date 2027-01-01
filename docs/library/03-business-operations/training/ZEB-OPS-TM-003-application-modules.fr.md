@@ -278,7 +278,10 @@ un employé ne voit rien.
    **Assigner** se trouve dans le menu à trois points d’un cours publié ; un
    brouillon ne l’a pas. Pour un cours Zebron : **Assigner un cours Zebron**, puis
    **Assigner** à côté (staging seulement). Montrer qu’**Enregistrer** sous
-   **Choisir des cours Zebron** n’assigne rien à personne.
+   **Choisir des cours Zebron** n’assigne rien à personne. Un cours en anglais et
+   en français est une seule ligne, et le terminer dans l’une ou l’autre langue compte.
+
+   ![La liste des cours Zebron proposés, avec Assigner à côté de chacun](/images/guide/courses/zebron-assign-list.fr.png)
 
    ![Les étapes d’intégration : compte connecté et formation attribuée sont cochées](/images/guide/employees/steps-ticked.fr.png)
 
