@@ -62,7 +62,7 @@ No collection has a Firestore rule, so no browser reads or writes them (`tests/f
 | `subscriptions/{organizationId}` | Package, applications, currency, price, period, first day, periods paid, `paidUntil`, the open invoice and its stage, `nextActionOn`, `pausedApplications`, `lastPayment` |
 | `subscriptionInvoices/{number}` | Lines, total, tax, period, payment day, and the seller's and customer's details as they were. `status`: open, paid, cancelled |
 | `subscriptionPayments/{number}` | The receipt: method, reference, day, amount, period, who recorded it. `status`: valid, cancelled. `before`: what to go back to |
-| `subscriptionReferences/{hash}` | Which receipt used a reference, for all organizations |
+| `subscriptionReferences/{hash}` | Which receipt used a reference with a payment method, for all organizations |
 | `platformBilling/settings` | Seller's name, address, tax number, tax rates, how to pay |
 | `platformBilling/counters` | Last number of each series and year |
 

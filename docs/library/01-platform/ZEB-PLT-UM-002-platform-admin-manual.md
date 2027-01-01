@@ -251,7 +251,8 @@ recorded here. An organization without a subscription is never invoiced or pause
    owners. Applications are not switched on here: use Partner Requests.
 3. **Record payment.** Open the organization. Only when you have **seen the money
    arrive**: how it arrived, the day, its reference and the amount. The amount must
-   be the full invoice. A reference can be used once, for all organizations. The
+   be the full invoice. The same reference with the same way of paying is
+   accepted only once, for all organizations. The
    receipt is emailed at once.
 4. **A mistake:** **Cancel payment** on the latest payment, with a reason. The
    receipt stays, marked as cancelled, and the invoice is to be paid again. Nothing
