@@ -131,4 +131,4 @@ an authorization), and should more of the data move to europe-west9?
 | 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | Zebron POS: the devices approved as tills (staging only) |
 | 0.10 | 2026-12-28 | Zebron platform team (written with Claude) | My work: tasks and teams of staff (staging only) |
 | 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org |
-| 0.12 | 2027-01-01 | Zebron platform team (written with Claude) | Offer letters, and the copies of those emailed (staging only until released). Owner approval needed |
+| 0.12 | 2027-01-01 | Zebron platform team (written with Claude) | Offer letters, and the copies of those emailed (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |

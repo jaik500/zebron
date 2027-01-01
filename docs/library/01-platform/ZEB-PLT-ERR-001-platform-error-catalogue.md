@@ -458,7 +458,7 @@ ZEB-PLT-UM-002 §15.
 | Severity | Low |
 | Message shown | One of: "This letter was already emailed 3 times today...", "Your organization already emailed 20 offer letters today...", "Zebron's emails for today are used up...", "Too many offer letters were emailed today...", "The email address on the application is not valid...", "You can't send from this mailbox...", "The organization must be active to send email", "Zebron emailed this letter, so it stays marked as sent", each ending (ZPLT-OFR-005). |
 | Where | **Send by email** in the offer letter window |
-| Since | 2027-01-01 (staging only until released) |
+| Since | 2027-01-01 |
 
 **What the person sees:** the message in the window. Nothing was sent.
 
@@ -493,7 +493,7 @@ ZEB-PLT-UM-002 §15.
 | Severity | Low |
 | Message shown | "The PDF can't show a character of this letter. Change it, or use Print or save as PDF and send the letter yourself (ZPLT-OFR-006)." followed by the character in brackets. |
 | Where | **Send by email** in the offer letter window |
-| Since | 2027-01-01 (staging only until released) |
+| Since | 2027-01-01 |
 
 **What the person sees:** the message, with the character. Nothing was sent.
 
@@ -524,7 +524,7 @@ ZEB-PLT-UM-002 §15.
 | Severity | Medium |
 | Message shown | "The email could not be sent. Press Send again, or send the letter yourself", "The letter or the address changed meanwhile. Close this window, open the letter again and check it" or "This letter is being sent. Wait a moment, then open it again", each ending (ZPLT-OFR-007). |
 | Where | **Send by email** in the offer letter window |
-| Since | 2027-01-01 (staging only until released) |
+| Since | 2027-01-01 |
 
 **What the person sees:** the message in the window. The letter is not marked as sent.
 
@@ -895,4 +895,4 @@ ZEB-PLT-UM-002 §15.
 | 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | ZPLT-WRK-001 to 022: My work (staging only) |
 | 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | ZPLT-WRK-001 to 022: My work is released on zebron.org |
 | 0.12 | 2026-12-31 | Zebron platform team (written with Claude) | ZPLT-QUZ-053 to 056, and the words of 004 and 017: quizzes with other numbers of questions, corrections, past quizzes |
-| 0.13 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-OFR-005 to 007: offer letters by email (staging only until released). Owner approval needed |
+| 0.13 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-OFR-005 to 007: offer letters by email (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
