@@ -3,7 +3,7 @@ id: ZEB-PLT-SEC-004
 title: "Privacy policy (proposed new text for zebron.org/privacy)"
 application: Platform
 type: Security
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -70,7 +70,8 @@ why, where, for how long, and your rights. Contact: the
 - **What you post and save:** profile, posts, comments, private messages,
   saved jobs and job alerts, course progress, quiz results and certificates,
   resource reports.
-- **Quiz of the Week:** your answers, score and badges, and whether you are 15
+- **Quizzes:** your answers, score and badges, that you opened a quiz with a
+  sponsor (the sponsor receives totals only, never who you are), and whether you are 15
   or older and live in Cameroon. Only if you want to win a prize: a nickname
   if you choose one, your date of birth and your MTN or Orange number. Other
   members see only the nickname of winners.
@@ -132,7 +133,7 @@ States. [Lawyer: the safeguards for these transfers under Law No. 2024/017.]
 - Messages to us and support requests: [2 years] after the last message.
 - Donation records: [as long as tax rules require].
 - Security and audit records: [2 years].
-- Answers to the Quiz of the Week: 90 days after the quiz.
+- Answers to a quiz, and that you opened it: 90 days after the quiz.
 - Records of post views: 30 days. Spam protection counters: 2 days.
 
 ### 8. Your rights
@@ -182,3 +183,4 @@ Questions about this policy or your data: the [contact page](/contact) or
 | 0.2 | 2026-12-22 | Zebron platform team (written with Claude) | §3: anonymous visit counts (Management dashboard), as on the live page |
 | 0.3 | 2026-12-22 | Zebron platform team (written with Claude) | §3 Visit counts: the channel name and the kind of landing page, as on the live page |
 | 0.4 | 2026-12-27 | Zebron platform team (written with Claude) | §3 and §7: Quiz of the Week |
+| 0.5 | 2027-01-01 | Zebron platform team (written with Claude) | §3 and §7: quizzes with a sponsor |

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.114
+version: 1.115
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -831,8 +831,15 @@ a pas de quiz chaque semaine ; la page indique quand le prochain ouvre.
 - **Résultats** : environ 10 minutes après la fermeture, vous voyez votre
   score, les bonnes réponses expliquées et le nombre de badges gagnés.
   Personne ne voit rien avant.
+- **Plusieurs quiz (en staging seulement)** : quand deux quiz ou plus sont
+  ouverts, **Quiz** ouvre la page **Quiz** : **Ouverts maintenant**, **Bientôt**
+  et **Quiz terminés : mes résultats**. Appuyez sur **Jouer** à côté du quiz
+  voulu ; **Terminé** veut dire que vous avez répondu. **Tous les quiz**, sous un
+  quiz, ouvre cette page à tout moment.
+- **Offert par** et un nom : Zebron écrit quand même les questions. Le sponsor
+  reçoit seulement des totaux, jamais votre nom, vos réponses ni votre score.
 - **Badges** : la page indique combien de bonnes réponses donnent un badge,
-  souvent toutes ; des semaines à la suite forment une série. Les deux sont dans **Mes points** (`/rewards/me`).
+  souvent toutes ; des Quiz de la semaine à la suite forment une série. Les deux sont dans **Mes points** (`/rewards/me`).
 - **Une question fausse** : **Signaler cette question**. Si elle est retirée,
   elle compte comme juste pour tout le monde.
 - **Les prix ne sont pas encore activés.** Quand ils le seront, la page le dira
@@ -1121,3 +1128,4 @@ reste, demandez à votre organisation.
 | 1.112 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : image du bouton **Mes emplois**. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.113 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : connecté mais la page de connexion s’ouvre ; Accès partenaire indisponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.114 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : le menu **⋮** de la page des offres (Liste, Cartes, Mes emplois), avec une image. Approbation du propriétaire nécessaire |
+| 1.115 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : la page Quiz et les quiz avec un sponsor (en staging seulement). Approbation du propriétaire nécessaire |

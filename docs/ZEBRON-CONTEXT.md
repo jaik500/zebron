@@ -223,7 +223,7 @@ security.
   admins read; functions write), server-only `rewardPayoutNumbers`,
   `rewardInviteCodes`, `rewardEvents`
 - Weekly quiz (`functions/src/weekly-quiz*.ts`), all server-only: `pickSettings`,
-  `pickWeekly/{id}` (+ private, entries, numbers), `pickPlayers`, `pickNames`,
+  `pickWeekly/{id}` (+ private, entries, numbers, opens), `pickPlayers`, `pickNames`,
   `pickPrizePoints`, `pickTotals`, `pickReports`, `pickAudit`
 - `organizations/{id}` (+ applications, announcements, auditLogs,
   knowledgeArticles, inboundMessages, sentMessages, mailboxes, mailboxUsage,
@@ -339,7 +339,8 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
 - **Weekly quiz:** weeklyQuizAction (members), weeklyQuizAdminAction (Admin →
   Pick a Number), weeklyQuizTick (every 10 minutes, one read when idle);
   3 to 20 questions of 2 to 6 choices, corrected (`editQuiz`, `version`) until
-  the first answers, past questions used again;
+  the first answers, past questions used again; several quizzes at once, some
+  with a sponsor who receives totals only (`/community/quiz/all`);
   prizes are a setting that starts off (ZEB-PLT-STR-002)
 - **AI tools:** aiAssist, draftTopicContent (platform admins; monthly and
   daily limits in settings)

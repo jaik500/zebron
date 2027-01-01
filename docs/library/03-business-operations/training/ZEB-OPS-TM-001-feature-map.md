@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.58
+version: 1.59
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -90,7 +90,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | People and connections | Professional profiles, network, recommendations | Signed-in people | /community/people, /community/network | ✔ | 9 | UM-003 §9 |
 | Communities and groups | Official hubs, and circles made by members | Signed-in people | /community/groups | ✔ | 9 | UM-003 §9 |
 | Rewards | Points campaign for Cameroon, only while one is open | Members in Cameroon | /rewards | ✔ | 9 | UM-003 §9 |
-| Quiz of the Week | A few questions, one try, badges; prizes are not switched on. 3 to 20 questions, True or false | Signed-in people | /community/quiz | ✔ | 9 | UM-003 §9 |
+| Quiz of the Week | A few questions, one try, badges; prizes are not switched on. 3 to 20 questions, True or false; several quizzes, some with a sponsor (**S**) | Signed-in people | /community/quiz | ✔ | 9 | UM-003 §9 |
 | Market | Members sell goods; no payment on Zebron | Sellers 18+ | /market | ✔ | 10 | UM-003 §7 |
 | Adjust photo (Market) | Crop, zoom, turn or show the whole photo of an item, before or after publishing | Sellers 18+ | /market/sell, My items → Edit | ✔ | 10 | UM-003 §7 |
 | Services | Members offer services; no payment on Zebron | Sellers 15+ in Cameroon, 18+ elsewhere | /services | ✔ | 10 | UM-003 §7 |
@@ -150,7 +150,7 @@ For organizations:
 | Users, organizations, requests | Accounts, approvals, suspensions | Platform administrators | /admin/users, /admin/organizations | ✔ | 15 | UM-002 §6 |
 | Moderation | Reports on posts, groups, services, items | Platform administrators | RondConnect, Groups, Services, Market cards | ✔ | 15 | UM-002 §11 |
 | Control Center, country profiles | Status, switches, security, emergency numbers | Platform administrators | /admin/configuration | ✔ | 15 | UM-002 §4, §5 |
-| Pick a Number (weekly quiz) | Prepare quizzes, see who qualified, answer reports; number of questions and choices, corrections, past quizzes; import from a spreadsheet (**S**) | Platform administrators | /admin/quiz | ✔ | 15 | UM-002 §11 |
+| Pick a Number (weekly quiz) | Prepare quizzes, see who qualified, answer reports; number of questions and choices, corrections, past quizzes; import from a spreadsheet (**S**); other quizzes and sponsors (**S**) | Platform administrators | /admin/quiz | ✔ | 15 | UM-002 §11 |
 | Subscriptions | Start a subscription, record a payment received outside Zebron, invoices and receipts, pause after 7 extra days | Platform administrators | /admin/subscriptions | S | 15 | UM-002 §6 |
 | Prices | Packages and prices on the public page /pricing: draft, preview, publish | Platform administrators; the Zebron owner decides the prices | /admin/pricing | ✔ | 15 | UM-002 §4 |
 | Resources, jobs, content | Listings, jobs, blog, articles, home page look | Platform administrators | Admin dashboard | ✔ | 15 | UM-002 §8, §9, §12 |
@@ -237,3 +237,4 @@ For organizations:
 | 1.56 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the portals are on staging. Approved by the Zebron owner on 1 January 2027 |
 | 1.57 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions paid by hand (staging only). Owner approval needed |
 | 1.58 | 2027-01-01 | Zebron platform team (written with Claude) | Weekly quiz: import of questions (staging only). Owner approval needed |
+| 1.59 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor, on staging only. Owner approval needed |
