@@ -7,7 +7,7 @@ version: 1.58
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-31
+approved_on: 2027-01-01
 created: 2026-12-23
 last_reviewed: 2027-01-01
 next_review: 2027-06-23
@@ -220,20 +220,20 @@ For organizations:
 | 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | Adjust photo in Market is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |
 | 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.41 | 2026-12-31 | Zebron owner | Approved 1.22 to 1.41 ("approve the updated manual and staff training") |
-| 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | My work and My team: released. Owner approval needed |
+| 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | My work and My team: released. Approved by the Zebron owner on 1 January 2027 |
 | 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | My appointments and the reminder, on staging only. Approved by the Zebron owner on 31 December 2026 |
-| 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | **Forgot your password?** is on the sign-in page: no longer in the list of what is not available. Owner approval needed |
-| 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school (not on staging yet). Owner approval needed |
+| 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | **Forgot your password?** is on the sign-in page: no longer in the list of what is not available. Approved by the Zebron owner on 1 January 2027 |
+| 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school (not on staging yet). Approved by the Zebron owner on 1 January 2027 |
 | 1.46 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of Market sellers and services, on staging only. Approved by the Zebron owner on 31 December 2026 |
 | 1.47 | 2026-12-31 | Zebron platform team (written with Claude) | My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
 | 1.48 | 2026-12-31 | Zebron platform team (written with Claude) | Report a problem from the till, on staging only. Approved by the Zebron owner on 31 December 2026 |
 | 1.49 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz, on staging only. Approved by the Zebron owner on 31 December 2026 |
-| 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school is on staging. Owner approval needed |
+| 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school is on staging. Approved by the Zebron owner on 1 January 2027 |
 | 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Approved by the Zebron owner on 31 December 2026 |
-| 1.53 | 2026-12-31 | Zebron platform team (written with Claude) | Assign a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
-| 1.54 | 2027-01-01 | Zebron platform team (written with Claude) | Offer letters by email (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
-| 1.55 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the parent and student portals (not on staging yet). Owner approval needed |
-| 1.56 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the portals are on staging. Owner approval needed |
+| 1.53 | 2026-12-31 | Zebron platform team (written with Claude) | Assign a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Approved by the Zebron owner on 1 January 2027 |
+| 1.54 | 2027-01-01 | Zebron platform team (written with Claude) | Offer letters by email (released on 1 January 2027, ZEB-PLT-RN-172). Approved by the Zebron owner on 1 January 2027 |
+| 1.55 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the parent and student portals (not on staging yet). Approved by the Zebron owner on 1 January 2027 |
+| 1.56 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the portals are on staging. Approved by the Zebron owner on 1 January 2027 |
 | 1.57 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions paid by hand (staging only). Owner approval needed |
 | 1.58 | 2027-01-01 | Zebron platform team (written with Claude) | Weekly quiz: import of questions (staging only). Owner approval needed |
