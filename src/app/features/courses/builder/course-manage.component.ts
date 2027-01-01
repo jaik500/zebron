@@ -505,7 +505,7 @@ function normalize(value: string): string {
           <div class="flex shrink-0 flex-wrap items-center gap-2 border-b border-slate-200 px-5 py-3">
             <input
               type="search"
-              class="h-9 min-w-0 flex-1 rounded-lg border border-slate-300 px-3 text-sm"
+              class="h-9 w-full min-w-0 rounded-lg border border-slate-300 px-3 text-sm sm:w-auto sm:flex-1"
               [placeholder]="'Search Zebron courses' | t"
               [value]="zebronQuery()"
               (input)="zebronQuery.set($any($event.target).value)"
@@ -543,7 +543,7 @@ function normalize(value: string): string {
                       }
                       <span class="h-8 w-8 shrink-0 rounded-lg" [style.background]="cover(course)" aria-hidden="true"></span>
                       <span class="min-w-0 flex-1">
-                        <span class="block truncate text-sm font-medium text-slate-900">{{ course.title }}</span>
+                        <span class="line-clamp-2 text-sm font-medium text-slate-900">{{ course.title }}</span>
                         <span class="block truncate text-xs text-slate-500">
                           @if (course.program) {
                             {{ course.program }}{{ course.programOrder ? ' · ' + ('Step {0}' | t: [course.programOrder]) : '' }} ·
@@ -567,17 +567,17 @@ function normalize(value: string): string {
                 }
               </ul>
             }
+          </div>
+
+          <footer class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-5 py-3">
             @if (zebronAssigned(); as count) {
-              <p class="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900" role="alert">
+              <p class="w-full rounded-lg bg-amber-50 p-3 text-sm text-amber-900" role="alert">
                 {{ 'You are removing courses that are assigned to people ({0}). They could no longer open them from your Courses pages. To go on, press Save anyway.' | t: [count] }}
               </p>
             }
             @if (zebronError()) {
-              <p class="mt-3 rounded-lg bg-rose-50 p-3 text-sm text-rose-700" role="alert">{{ zebronError()! | t }}</p>
+              <p class="w-full rounded-lg bg-rose-50 p-3 text-sm text-rose-700" role="alert">{{ zebronError()! | t }}</p>
             }
-          </div>
-
-          <footer class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-5 py-3">
             <span class="text-xs text-slate-500">{{ zebronMode() === 'choose' ? ('{0} selected' | t: [zebronSelection().size]) : '' }}</span>
             <div class="flex gap-2">
               <button type="button" (click)="closeZebronCourses()" class="h-10 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">
