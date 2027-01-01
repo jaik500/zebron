@@ -582,6 +582,8 @@ closes, marks and finishes each quiz by itself, within about 10 minutes.
 6. **Use again**, on a finished or cancelled quiz, makes a new draft with the
    same questions. The old quiz, its results and its badges do not change.
 
+![The import window: the questions found, the line to complete, and Add or Replace](/images/guide/quiz/admin-import.en.png)
+
 ![A true or false question in a draft, with the mark of a question used before](/images/guide/quiz/admin-question.en.png)
 
 ![Take from past quizzes: the date, how many had it right, and the Take button](/images/guide/quiz/admin-past-questions.en.png)

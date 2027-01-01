@@ -1211,6 +1211,8 @@ The quiz is complete when its page says **Finished**.
 
 ![A scheduled quiz nobody has played: the Edit questions button](/images/guide/quiz/admin-edit.en.png)
 
+![The import window: the questions found, the line to complete, and Add or Replace](/images/guide/quiz/admin-import.en.png)
+
 **Exercise (staging)**
 
 1. Prepare a quiz of four questions: use **Add a choice** once and **True or false**
