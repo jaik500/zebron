@@ -5,6 +5,7 @@ import {
   Data, EducoreError, ImportLine, ImportProblem, LEFT_REASONS, LIMITS, PupilFields, checkLines, checkPupil, enrol, isDate, lineProblem, nameKey, numberTaken, pupilDetails, pupilNumber, pupilRecord,
 } from "./educore-core";
 import {accountRef} from "./educore-fees";
+import {leaveClubs} from "./educore-life";
 import {Context, audit, gone, id, need, today} from "./educore-store";
 
 const now = () => FieldValue.serverTimestamp();
@@ -147,6 +148,7 @@ async function leavePupil(context: Context, data: Data): Promise<Data> {
     transaction.update(ref, {status: "left", classId: "", enrolments: enrol(pupil.get("enrolments"), null, day), leftOn, leftReason, updatedAt: now()});
     return String(pupil.get("number"));
   });
+  await leaveClubs(context, ref.id);
   await audit(context.home, context.caller, "updated", "pupil", ref.id, number, `Pupil ${number} left`, true);
   return {ok: true};
 }

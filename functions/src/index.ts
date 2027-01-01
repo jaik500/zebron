@@ -2842,6 +2842,7 @@ export { employeeAction } from "./employees";
 export { employeeRetentionCleanup } from "./employees-retention";
 export { inventoryAction } from "./inventory/inventory-action";
 export { educoreAction } from "./educore/educore-action";
+export { educorePortal } from "./educore/educore-portal";
 export { refreshInventorySummaries } from "./inventory/inventory-daily";
 export { reportFoundItem } from "./inventory/found-item";
 export { notifyGoogleOfJobChange } from "./job-indexing";

@@ -41,6 +41,8 @@ export const MAY = {
   /** A teacher: only the subjects they teach. */
   marks: ["owner", "head", "teacher"],
   results: ["owner", "head"],
+  /** The calendar, announcements, clubs and library. */
+  news: ["owner", "head", "registrar"],
 } as const satisfies Record<string, readonly Role[]>;
 export type Right = keyof typeof MAY;
 
