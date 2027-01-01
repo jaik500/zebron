@@ -315,6 +315,8 @@ Un bloc ne montre jamais à quelqu’un plus que son rôle ne permet. Vous pouve
 
 ![L’accueil d’une école de démonstration sur un téléphone : pas d’école aujourd’hui, Jour de l’An, avec le prochain jour de classe, l’école en chiffres, et les deux portails marqués Ouvert](/images/guide/educore/home-snapshots.fr.png)
 
+![L’accueil d’un enseignant sur un téléphone : Mes classes avec Saisir les notes, les annonces et les prochaines dates](/images/guide/educore/home-teacher.fr.png)
+
 **Ce que veulent dire les chiffres**
 
 - **Résultats du trimestre** ne compte que les classes qui ont clôturé le trimestre, et dit combien. Chaque élève compte une fois dans la moyenne de l’école.
