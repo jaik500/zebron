@@ -34,6 +34,8 @@ const files = (folder: string): string[] =>
 
 /** Names a file takes from the Firebase packages and then asks Angular for. */
 function injectedFromFirebase(source: string): string[] {
+  // Most files have neither: a plain search first keeps the test quick.
+  if (!source.includes('inject(') || !/(?:@angular\/fire|firebase)\//.test(source)) return [];
   const names = [...source.matchAll(/import\s+(?:type\s+)?\{([^}]*)\}\s*from\s*['"](?:@angular\/fire|firebase)\/[^'"]+['"]/g)]
     .flatMap(([, list]) => list.split(','))
     .map((name) => name.trim().replace(/^type\s+/, '').split(/\s+as\s+/).pop() ?? '')
