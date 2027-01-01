@@ -633,6 +633,8 @@ jusqu’au**, et **Factures et reçus** à télécharger en PDF.
 3. Zebron enregistre votre paiement et envoie le reçu par e-mail. **Payé
    jusqu’au** passe à la nouvelle date.
 
+![La carte Abonnement sur un téléphone : une facture attend, avec le dernier jour avant la pause et comment payer](/images/guide/subscriptions/card.fr.png)
+
 Sans paiement, les applications de la formule restent actives 7 jours de plus,
 puis elles sont mises en pause. **Vos données ne sont jamais supprimées pour un
 retard de paiement.** Les applications reviennent quand Zebron enregistre votre

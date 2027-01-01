@@ -259,6 +259,10 @@ recorded here. An organization without a subscription is never invoiced or pause
    is erased.
 5. **End subscription…** stops the invoices. The applications stay as they are.
 
+![The list of subscriptions: what needs a person comes first](/images/guide/subscriptions/admin-list.en.png)
+
+![Record the payment: how it arrived, the day, its reference and the full amount](/images/guide/subscriptions/record-payment.en.png)
+
 Every morning at 7 (Cameroon time) Zebron sends what is due: the invoice 7 days
 before the payment day, a reminder on the day, and after 7 extra days it pauses the
 applications of the package and tells you. Recording the payment brings them back.

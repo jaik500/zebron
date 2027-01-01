@@ -573,6 +573,8 @@ and **Invoices and receipts** to download as PDF.
 3. Zebron records your payment and emails the receipt. **Paid until** moves to
    the new date.
 
+![The Subscription card on a phone: an invoice is waiting, with the last day before a pause and how to pay](/images/guide/subscriptions/card.en.png)
+
 Without payment, the applications of the package stay on for 7 more days, then
 they are paused. **Your data is never deleted because of a late payment.** The
 applications come back when Zebron records your payment, and the new period

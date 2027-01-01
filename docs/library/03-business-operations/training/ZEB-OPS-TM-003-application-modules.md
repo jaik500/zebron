@@ -1158,6 +1158,10 @@ It is complete when the organization shows **Active** with the right **Paid unti
 
 **Exercise (staging)**
 
+![Record the payment: how it arrived, the day, its reference and the full amount](/images/guide/subscriptions/record-payment.en.png)
+
+![The Subscription card on a phone: an invoice is waiting, with the last day before a pause and how to pay](/images/guide/subscriptions/card.en.png)
+
 1. Open **Seller and payment details**. Type names that say TEST.
 2. Start a monthly subscription for a demo organization, first day today. Say the
    amount before you confirm.
