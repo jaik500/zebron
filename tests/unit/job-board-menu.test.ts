@@ -36,6 +36,11 @@ describe('the ⋮ menu of the job board', () => {
     expect(page).toContain("const VIEW_KEY = 'zebron.jobBoard.view'");
   });
 
+  it('draws the list first, like the server, and uses the saved choice after the first drawing', () => {
+    expect(page).toContain("protected readonly view = signal<'list' | 'cards'>('list');");
+    expect(page).toContain('afterNextRender(() => this.view.set(this.savedView()))');
+  });
+
   it('is in French too', () => {
     expect(FR_COMMON['List']).toBe('Liste');
     expect(FR_COMMON['Cards']).toBe('Cartes');

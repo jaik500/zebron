@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, DestroyRef, OnInit, afterNextRender, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
 
@@ -384,8 +384,12 @@ export class JobBoardComponent implements OnInit {
   private readonly limit = signal(PAGE_SIZE);
   private typingTimer: ReturnType<typeof setTimeout> | null = null;
 
-  /** List or card view, remembered on this device. */
-  protected readonly view = signal<'list' | 'cards'>(this.savedView());
+  /**
+   * List or card view, remembered on this device. The server draws the list,
+   * so the first drawing in the browser must too; the saved choice follows at once.
+   */
+  protected readonly view = signal<'list' | 'cards'>('list');
+  private readonly useSavedView = afterNextRender(() => this.view.set(this.savedView()));
 
   protected readonly viewOptions: (PageViewOption & { value: 'list' | 'cards' })[] = [
     { value: 'list', label: 'List', icon: 'view_list' },
