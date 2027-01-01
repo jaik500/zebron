@@ -70,6 +70,17 @@ async function newQuiz(settings: Result = {}): Promise<string> {
   return weekId;
 }
 
+const LOGO = 'data:image/png;base64,iVBORw0KGgo=';
+const sponsor = { name: 'Invented Clinic', url: 'https://www.example.com', logo: LOGO, agreement: 'AGR-SECRET-7', allowed: true };
+/** A quiz that is not the Quiz of the Week, opening in `inDays` days. */
+async function otherQuiz(more: Result = {}, inDays = 0): Promise<string> {
+  const { weekId } = await admin('createQuiz', { kind: 'other' });
+  await admin('saveAbout', { weekId, kind: 'other', title: { en: 'Healthy teeth', fr: 'Des dents saines' }, openHours: 72, sponsor, ...more });
+  await admin('saveDraft', { weekId, questions, checkedBy: 'A teacher' });
+  await admin('schedule', { weekId, opensAt: realNow() + shift + day(inDays) });
+  return weekId;
+}
+
 describe('the weekly quiz', () => {
   beforeEach(async () => {
     shift = 0;
@@ -387,6 +398,112 @@ describe('the weekly quiz', () => {
     // The old quiz and its badge stay as they were.
     expect((await member('ada', 'past', { weekId: first })).quiz.score).toBe(5);
     expect((await member('ada', 'state')).me.badges).toBe(1);
+  });
+
+  it('runs the Quiz of the Week and a quiz with a sponsor at the same time without mixing anything', async () => {
+    const weekly = await newQuiz({ winners: 2 });
+    // One quiz to play: the button opens it.
+    expect((await member('ada', 'home')).quiz.weekId).toBe(weekly);
+    const other = await otherQuiz();
+    const coming = await otherQuiz({ sponsor: null, title: { en: 'Rivers', fr: 'Fleuves' } }, 1);
+
+    // Two to play: the button opens the list, the Quiz of the Week first.
+    const before = (await member('ada', 'home')).quizzes;
+    expect(before.open.map((quiz: Result) => [quiz.weekId, quiz.answered])).toEqual([[weekly, false], [other, false]]);
+    expect(before.soon.map((quiz: Result) => quiz.weekId)).toEqual([coming]);
+    expect(before.open[1]).toMatchObject({ title: { en: 'Healthy teeth' }, sponsor: { name: 'Invented Clinic', url: 'https://www.example.com', logo: LOGO } });
+    // Pages opened before this release still find the Quiz of the Week.
+    expect((await member('ada', 'state')).quiz.weekId).toBe(weekly);
+
+    // By its own address; a coming one shows its date and no question, a draft does not exist.
+    const open = await member('ada', 'one', { weekId: other });
+    expect(open.quiz).toMatchObject({ phase: 'open', kind: 'other', prizes: null });
+    expect(open.quiz.questions).toHaveLength(5);
+    const soon = await member('ada', 'one', { weekId: coming });
+    expect(soon.quiz.phase).toBe('soon');
+    expect(JSON.stringify(soon)).not.toContain('Question 0');
+    const draft = (await admin('createQuiz', { kind: 'other' })).weekId;
+    expect(await refusal(member('ada', 'one', { weekId: draft }))).toBe('001');
+    await member('bob', 'one', { weekId: other });
+    await member('ada', 'one', { weekId: other });
+
+    await answer(weekly, 'ada');
+    await answer(other, 'ada');
+    await answer(other, 'cam', [0, 0, 0, 0, 0]);
+    const seen = JSON.stringify([await member('ada', 'home'), await member('ada', 'list'), await member('ada', 'one', { weekId: other }), before, open]);
+    expect(seen).not.toContain('AGR-SECRET');
+    expect(seen).not.toContain(SECRET);
+
+    shift = day(1, 1);
+    expect(await runDue()).toEqual([`${weekly}:marked`]);
+    expect((await member('ada', 'list')).finished.find((quiz: Result) => quiz.weekId === weekly)).toMatchObject({ score: 5, answered: true });
+    shift = day(2);
+    await runDue();
+    await member('ada', 'saveDetails', details(1, 'Etoile237'));
+    // The Quiz of the Week first, then the one that closes first.
+    expect((await member('ada', 'list')).open.map((quiz: Result) => [quiz.weekId, quiz.mayPick])).toEqual([[weekly, true], [other, false], [coming, false]]);
+
+    shift = day(3, 1);
+    expect(await runDue()).toEqual([`${other}:marked`]);
+    shift = day(4, 1);
+    await runDue();
+    const end = await member('ada', 'one', { weekId: other });
+    expect(end.quiz).toMatchObject({ phase: 'done', took: 2, perfect: 1, score: 5 });
+    expect(end.quiz.outcome).toBeUndefined();
+    // Two badges, and a streak of the Quiz of the Week only.
+    expect(end.me).toMatchObject({ badges: 2, streak: 1, bestStreak: 1, balance: 0 });
+    expect((await db().doc('pickSettings/current').get()).data()).toMatchObject({ lastSeq: 1, carried: 1 });
+    // Earlier weeks are Quizzes of the Week only.
+    expect((await member('ada', 'history')).quizzes.map((quiz: Result) => quiz.weekId)).not.toContain(other);
+
+    // Totals for the sponsor: ada and bob opened it, and cam answered without the page.
+    expect((await admin('quiz', { weekId: other })).steps).toMatchObject({ opened: 2, took: 2, perfect: 1, mayPick: null });
+    // A new quiz from an old one keeps the sponsor but needs its own agreement.
+    const again = (await admin('createQuiz', { from: other })).weekId;
+    expect((await admin('quiz', { weekId: again })).sponsor).toMatchObject({ name: 'Invented Clinic', agreement: '', allowed: false });
+    expect(await refusal(admin('schedule', { weekId: again, opensAt: realNow() + shift }))).toBe('037');
+
+    // Who opened it is deleted with the answers.
+    shift = day(100);
+    await runDue();
+    await runDue();
+    expect((await db().collection(`pickWeekly/${other}/opens`).get()).size).toBe(0);
+    expect((await db().collection(`pickWeekly/${other}/entries`).get()).size).toBe(0);
+  }, 30000);
+
+  it('asks for a title, an agreement and an allowed sponsor, and limits how many quizzes are open', async () => {
+    for (const wrong of [{ title: { en: 'Only English', fr: '' } }, { sponsor: { ...sponsor, agreement: '' } }, { sponsor: { ...sponsor, allowed: false } }, { sponsor: { ...sponsor, name: '' } }]) {
+      expect(await refusal(otherQuiz(wrong))).toBe('037');
+    }
+    expect(await refusal(otherQuiz({ sponsor: { ...sponsor, url: 'javascript:alert(1)' } }))).toBe('058');
+    expect(await refusal(otherQuiz({ sponsor: { ...sponsor, logo: 'data:image/svg+xml;base64,AAAA' } }))).toBe('058');
+    expect(await refusal(otherQuiz({ openHours: 500 }))).toBe('058');
+
+    await newQuiz();
+    const first = await otherQuiz();
+    await otherQuiz();
+    expect(await refusal(otherQuiz())).toBe('057');
+    // Other quizzes may overlap; a second Quiz of the Week may not.
+    const week = (await admin('createQuiz')).weekId;
+    await admin('saveDraft', { weekId: week, questions: questions.map((item, i) => ({ ...item, text: { en: `New ${i}`, fr: `Nouveau ${i}` } })), checkedBy: 'x' });
+    expect(await refusal(admin('schedule', { weekId: week, opensAt: realNow() + DAY_MS }))).toBe('038');
+    await otherQuiz({}, 4);
+
+    // The name can be corrected while it is open; the kind and the hours stay, and the agreement cannot be removed.
+    const before = await admin('quiz', { weekId: first });
+    await admin('saveAbout', { weekId: first, kind: 'other', title: { en: 'Healthy teeth!', fr: 'Des dents saines !' }, openHours: 5, sponsor });
+    expect(await admin('quiz', { weekId: first })).toMatchObject({ kind: 'other', closesAt: before.closesAt, openHours: 72 });
+    expect(await refusal(admin('saveAbout', { weekId: first, kind: 'other', title: { en: 'A', fr: 'B' }, openHours: 72, sponsor: { ...sponsor, agreement: '' } }))).toBe('037');
+    expect(await refusal(admin('saveAbout', { weekId: first, kind: 'other', title: { en: 'A', fr: 'B' }, openHours: 72, sponsor }, 'second'))).toBe('035');
+  }, 30000);
+
+  it('deletes who opened a quiz and their answers with the account', async () => {
+    const other = await otherQuiz();
+    await member('ada', 'one', { weekId: other });
+    await answer(other, 'ada');
+    await forgetQuizPlayer('ada');
+    expect((await db().doc(`pickWeekly/${other}/opens/ada`).get()).exists).toBe(false);
+    expect((await db().doc(`pickWeekly/${other}/entries/ada`).get()).exists).toBe(false);
   });
 
   it('protects the settings, the drafts and the calendar', async () => {

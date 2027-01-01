@@ -8,15 +8,22 @@ import { MatIconModule } from '@angular/material/icon';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { firstValueFrom } from 'rxjs';
 
-import { QuizPhase, QuizWinner } from '../../../quiz/quiz.model';
+import { QuizKind, QuizPhase, QuizWinner, Text2 } from '../../../quiz/quiz.model';
 import { QuizService } from '../../../quiz/quiz.service';
 import { csvCell } from '../../../rewards/rewards.model';
-import { EditedQuestion, PERSON_STATE, PHASE_LABEL, QuizLimits, postText } from './quiz-admin.model';
+import { QuizAboutFormComponent } from './quiz-about-form.component';
+import { EditedQuestion, PERSON_STATE, PHASE_LABEL, QuizAbout, QuizAboutSponsor, QuizLimits, postText, sponsorTotals } from './quiz-admin.model';
 import { QuizImportData, QuizImportDialogComponent, QuizImportResult } from './quiz-import-dialog.component';
 import { QuizFormStart, QuizQuestionsFormComponent } from './quiz-questions-form.component';
 
 interface Page {
   weekId: string;
+  kind: QuizKind;
+  title: Text2;
+  openHours: number;
+  sponsor: QuizAboutSponsor | null;
+  logoMax: number;
+  aboutEditable: boolean;
   phase: QuizPhase;
   opensAt: number;
   closesAt: number;
@@ -36,7 +43,8 @@ interface Page {
   fingerprint: string;
   cancelReason: string;
   withdrawn: number[];
-  steps: { took: number; perfect: number | null; mayPick: number | null; picked: number | null; won: number | null };
+  /** opened: only for a quiz with a sponsor. */
+  steps: { opened: number | null; took: number; perfect: number | null; mayPick: number | null; picked: number | null; won: number | null };
   questions: EditedQuestion[] | null;
   problems: string[];
   outcome: { numbers: number; winning: number[]; toNext: number; seed: string; winners: (QuizWinner & { uid: string })[] } | null;
@@ -48,12 +56,12 @@ type View = 'questions' | 'qualified' | 'picked' | 'winners';
 @Component({
   selector: 'app-quiz-admin-week',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, DecimalPipe, FormsModule, RouterLink, MatButtonModule, MatIconModule, QuizQuestionsFormComponent],
+  imports: [DatePipe, DecimalPipe, FormsModule, RouterLink, MatButtonModule, MatIconModule, QuizAboutFormComponent, QuizQuestionsFormComponent],
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
       <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
         <div class="mx-auto flex min-h-8 max-w-5xl items-center justify-between gap-3 px-4 py-1 sm:px-6">
-          <h1 class="truncate text-[13px] font-medium text-white">{{ page()?.opensAt ? 'Quiz of ' + (page()!.opensAt | date: 'd MMMM y') : 'New quiz' }}</h1>
+          <h1 class="truncate text-[13px] font-medium text-white">{{ page()?.title?.en || (page()?.opensAt ? 'Quiz of ' + (page()!.opensAt | date: 'd MMMM y') : page()?.kind === 'other' ? 'Another quiz' : 'New Quiz of the Week') }}</h1>
           <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" routerLink="/admin/quiz"><mat-icon>arrow_back</mat-icon>Pick a Number</a>
         </div>
       </header>
@@ -72,6 +80,9 @@ type View = 'questions' | 'qualified' | 'picked' | 'winners';
                 </button>
               }
             </div>
+            @if (p.sponsor) {
+              <p class="text-sm text-gray-600" data-testid="quiz-admin-sponsor">Sponsored by {{ p.sponsor.name || '…' }}. Agreement: {{ p.sponsor.agreement || 'missing' }}.</p>
+            }
             @if (p.opensAt) {
               <p class="text-sm text-gray-600">
                 Open {{ p.opensAt | date: 'EEE d MMM, HH:mm' }} to {{ p.closesAt | date: 'EEE d MMM, HH:mm' }}{{ p.settings.prizesOn ? '. Picking ' : '. Finished ' }}{{ p.picksOpenAt | date: 'EEE d MMM, HH:mm' }}{{ p.settings.prizesOn ? ' to ' + (p.endsAt | date: 'EEE d MMM, HH:mm') : '' }}.
@@ -94,6 +105,12 @@ type View = 'questions' | 'qualified' | 'picked' | 'winners';
               }
               @if (p.editable && !editing()) {
                 <button mat-stroked-button type="button" (click)="edit()" [disabled]="busy()"><mat-icon>edit</mat-icon>Edit questions</button>
+              }
+              @if (p.aboutEditable && p.kind === 'other' && p.phase !== 'draft' && !aboutOpen()) {
+                <button mat-stroked-button type="button" (click)="aboutOpen.set(true)" [disabled]="busy()">Edit title and sponsor</button>
+              }
+              @if (p.sponsor && p.steps.perfect !== null) {
+                <button mat-flat-button type="button" (click)="copyTotals()"><mat-icon>content_copy</mat-icon>Copy the totals for the sponsor</button>
               }
               @if (p.phase === 'done' || p.phase === 'cancelled') {
                 <button mat-stroked-button type="button" (click)="useAgain()" [disabled]="busy()"><mat-icon>replay</mat-icon>Use again</button>
@@ -118,6 +135,31 @@ type View = 'questions' | 'qualified' | 'picked' | 'winners';
               <p class="text-xs text-amber-800">{{ person.name }} opened the answers early on {{ person.at | date: 'd MMM, HH:mm' }}: {{ person.reason }}</p>
             }
           </section>
+
+          @if (p.kind === 'other' && p.aboutEditable && (p.phase === 'draft' || aboutOpen())) {
+            <section class="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
+              <h2 class="text-lg font-semibold text-[#032D42]">Title and sponsor</h2>
+              @if (aboutStart(); as from) {
+                <app-quiz-about-form [start]="from" [draft]="p.phase === 'draft'" [logoMax]="p.logoMax">
+                  @if (p.phase !== 'draft') {
+                    <div class="flex flex-wrap gap-2">
+                      <button mat-flat-button type="button" (click)="saveAbout()" [disabled]="busy()">Save title and sponsor</button>
+                      <button mat-stroked-button type="button" (click)="closeAbout()" [disabled]="busy()">Leave without saving</button>
+                    </div>
+                    @if (problems().length && !editing()) {
+                      <ul class="list-disc rounded-lg bg-amber-50 py-3 pl-8 pr-3 text-amber-950">
+                        @for (problem of problems(); track problem) {
+                          <li>{{ problem }}</li>
+                        }
+                      </ul>
+                    }
+                  } @else {
+                    <p class="text-xs text-gray-500">Saved together with the questions, by Save draft or Save and schedule.</p>
+                  }
+                </app-quiz-about-form>
+              }
+            </section>
+          }
 
           @if (p.phase !== 'draft') {
             <nav class="flex gap-2 overflow-x-auto" aria-label="Quiz">
@@ -277,6 +319,10 @@ export class QuizAdminWeekComponent {
   /** What the question form starts with, and whether a scheduled or open quiz is being corrected. */
   protected readonly start = signal<QuizFormStart | null>(null);
   protected readonly editing = signal(false);
+  /** The title and the sponsor of a quiz that is not the Quiz of the Week. */
+  protected readonly aboutStart = signal<QuizAbout | null>(null);
+  protected readonly aboutOpen = signal(false);
+  private readonly aboutForm = viewChild(QuizAboutFormComponent);
   private readonly questionsForm = viewChild(QuizQuestionsFormComponent);
   protected opensAt = '';
 
@@ -298,6 +344,8 @@ export class QuizAdminWeekComponent {
       const page = await this.quiz.admin<Page>('quiz', { weekId: this.weekId() });
       this.editing.set(false);
       this.start.set(this.startOf(page, page.checkedBy));
+      this.aboutOpen.set(false);
+      this.aboutStart.set(this.aboutOf(page));
       this.page.set(page);
     } catch (error) {
       this.failure.set(this.quiz.message(error));
@@ -305,7 +353,7 @@ export class QuizAdminWeekComponent {
   }
 
   protected steps(page: Page): { label: string; value: number | null }[] {
-    const all = [{ label: 'Took part', value: page.steps.took as number | null }, { label: 'Earned the badge', value: page.steps.perfect }];
+    const all = [...(page.steps.opened === null ? [] : [{ label: 'Opened it', value: page.steps.opened as number | null }]), { label: 'Took part', value: page.steps.took as number | null }, { label: 'Earned the badge', value: page.steps.perfect }];
     return page.settings.prizesOn ? [...all, { label: 'May pick', value: page.steps.mayPick }, { label: 'Picked', value: page.steps.picked }, { label: 'Won', value: page.steps.won }] : all;
   }
 
@@ -342,8 +390,48 @@ export class QuizAdminWeekComponent {
     return { questions: page.questions ?? [], pass: page.pass, checkedBy, usedAt: page.usedAt, limits: page.limits };
   }
 
+  private aboutOf(page: Page): QuizAbout {
+    return { kind: page.kind, title: page.title, openHours: page.openHours, sponsor: page.sponsor };
+  }
+
+  /** Only for a quiz that is not the Quiz of the Week: that one has no title and no sponsor. */
+  private async sendAbout(): Promise<void> {
+    const form = this.aboutForm();
+    const kind = this.page()?.kind;
+    if (form && kind === 'other') await this.quiz.admin('saveAbout', { weekId: this.weekId(), kind, ...form.value() });
+  }
+
+  protected closeAbout(): void {
+    const page = this.page();
+    if (page) this.aboutStart.set(this.aboutOf(page));
+    this.problems.set([]);
+    this.aboutOpen.set(false);
+  }
+
+  protected async saveAbout(): Promise<void> {
+    await this.work(async () => {
+      try {
+        await this.sendAbout();
+      } catch (error) {
+        this.problems.set(this.quiz.problems(error));
+        throw error;
+      }
+      this.problems.set([]);
+      this.toast.success('The title and the sponsor are saved.');
+      await this.load();
+    });
+  }
+
+  protected async copyTotals(): Promise<void> {
+    const page = this.page();
+    if (!page) return;
+    const { opened, took, perfect } = page.steps;
+    await this.copy(sponsorTotals({ ...page, opened: opened ?? 0, took, perfect: perfect ?? 0 }), 'Copied. The sponsor receives these totals only, never names.');
+  }
+
   /** Sends the draft as it is typed now. */
   private async sendDraft(): Promise<string[]> {
+    await this.sendAbout();
     const result = await this.quiz.admin<{ problems: string[]; usedAt: number[] }>('saveDraft', { weekId: this.weekId(), ...this.questionsForm()?.value() });
     this.questionsForm()?.markUsed(result.usedAt);
     this.problems.set(result.problems);
@@ -466,10 +554,14 @@ export class QuizAdminWeekComponent {
   protected async copyPost(): Promise<void> {
     const page = this.page();
     if (!page) return;
-    const text = postText({ opensAt: page.opensAt, closesAt: page.closesAt, prizes: page.settings.prizesOn, winners: page.settings.winners, points: page.settings.prizePoints, total: page.total, pass: page.pass }, `${location.origin}/community/quiz`);
+    const text = postText({ opensAt: page.opensAt, closesAt: page.closesAt, prizes: page.settings.prizesOn, winners: page.settings.winners, points: page.settings.prizePoints, total: page.total, pass: page.pass, title: page.title, sponsor: page.sponsor?.name }, `${location.origin}/community/quiz/${page.weekId}`);
+    await this.copy(text, 'Copied. Paste it as a post in RondConnect.');
+  }
+
+  private async copy(text: string, done: string): Promise<void> {
     try {
       await navigator.clipboard.writeText(text);
-      this.toast.success('Copied. Paste it as a post in RondConnect.');
+      this.toast.success(done);
     } catch {
       window.prompt('Copy this text:', text);
     }

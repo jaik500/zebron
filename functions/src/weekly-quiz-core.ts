@@ -1,6 +1,7 @@
 /* eslint-disable max-len */
 /**
- * The rules of the weekly quiz (ZEB-PLT-STR-002, sections 12.1, 12.2 and 17).
+ * The rules of the weekly quiz (ZEB-PLT-STR-002, sections 12.1, 12.2 and 17)
+ * and of the other quizzes, with or without a sponsor (ZEB-PLT-STR-003, 4.2).
  * No Firebase here: tests/unit/weekly-quiz-core.test.ts.
  */
 import {createHash, createHmac} from "crypto";
@@ -49,20 +50,23 @@ export interface QuizSettings {
   unpicked: Unpicked;
   /** Off at release: the owner turns prizes on. */
   prizesOn: boolean;
+  /** Quizzes of every kind that may be open at the same time. */
+  openAtOnce: number;
 }
 
 export const DEFAULT_SETTINGS: QuizSettings = {
-  openHours: 24, checkHours: 24, pickDays: 3, winners: 5, prizePoints: 500, minRedeem: 500, unpicked: "draw", prizesOn: false,
+  openHours: 24, checkHours: 24, pickDays: 3, winners: 5, prizePoints: 500, minRedeem: 500, unpicked: "draw", prizesOn: false, openAtOnce: 3,
 };
 
 /** Lowest and highest value of each number, and its name in messages. */
-export const LIMITS: Record<"openHours" | "checkHours" | "pickDays" | "winners" | "prizePoints" | "minRedeem", [number, number, string]> = {
+export const LIMITS: Record<"openHours" | "checkHours" | "pickDays" | "winners" | "prizePoints" | "minRedeem" | "openAtOnce", [number, number, string]> = {
   openHours: [1, 168, "Quiz stays open (hours)"],
   checkHours: [1, 48, "Time to check reported questions (hours)"],
   pickDays: [1, 5, "Picking stays open (days)"],
   winners: [0, 20, "Winning numbers"],
   prizePoints: [100, 5000, "Prize points for each"],
   minRedeem: [100, 500, "Smallest amount to redeem (points)"],
+  openAtOnce: [1, 5, "Quizzes open at the same time"],
 };
 type LimitKey = keyof typeof LIMITS;
 const LIMIT_KEYS = Object.keys(LIMITS) as LimitKey[];
@@ -85,7 +89,8 @@ export function settingsFrom(data: Record<string, unknown> | undefined): QuizSet
 export function checkSettings(input: Record<string, unknown>): Checked<QuizSettings> {
   for (const key of LIMIT_KEYS) {
     const [low, high, label] = LIMITS[key];
-    const value = input[key];
+    // A page opened before this setting existed does not send it.
+    const value = key === "openAtOnce" ? input[key] ?? DEFAULT_SETTINGS.openAtOnce : input[key];
     if (!whole(value) || value < low || value > high) return {ok: false, message: `${label}: enter a whole number from ${low} to ${high}.`};
   }
   if (!["draw", "next", "none"].includes(input.unpicked as string)) return {ok: false, message: "Choose what happens to a winning number nobody picked."};
@@ -193,6 +198,94 @@ export function phaseOf(status: StoredStatus, times: QuizTimes, now: number): Ph
   case "picking": return now < times.endsAt ? "picking" : "counting";
   default: return status;
   }
+}
+
+// ---------------------------------------------------------------------------
+// The Quiz of the Week, and the other quizzes
+// ---------------------------------------------------------------------------
+
+/** "weekly" counts for the streak and never overlaps another one; "other" has a title, its own hours, a badge and no prizes. */
+export type QuizKind = "weekly" | "other";
+export interface Sponsor {
+  name: string;
+  /** The sponsor's site, or "". */
+  url: string;
+  /** A small picture as a data address, or "". */
+  logo: string;
+  /** Reference of the signed agreement. Administrators only. */
+  agreement: string;
+  /** An administrator confirmed that this kind of sponsor is allowed. Administrators only. */
+  allowed: boolean;
+}
+export interface About { kind: QuizKind; title: Text2; openHours: number; sponsor: Sponsor | null }
+
+/** Longest logo, as a data address: about 30 KB of picture. */
+export const LOGO_MAX = 42000;
+const line = (value: unknown, max: number): string => typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, max) : "";
+const isSite = (value: string): boolean => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && url.hostname.includes(".") && !url.username;
+  } catch {
+    return false;
+  }
+};
+const isLogo = (value: string): boolean => value.length <= LOGO_MAX && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(value);
+
+/** What is stored or typed about a quiz, with missing parts left empty. The Quiz of the Week has no title and no sponsor. */
+export function aboutFrom(data: Record<string, unknown> | undefined): About {
+  const [low, high] = LIMITS.openHours;
+  const hours = data?.openHours;
+  const openHours = whole(hours) && hours >= low && hours <= high ? hours : DEFAULT_SETTINGS.openHours;
+  if (data?.kind !== "other") return {kind: "weekly", title: {en: "", fr: ""}, openHours, sponsor: null};
+  const given = data.sponsor && typeof data.sponsor === "object" ? data.sponsor as Record<string, unknown> : null;
+  const url = line(given?.url, 300);
+  const logo = typeof given?.logo === "string" ? given.logo : "";
+  return {
+    kind: "other", title: text2(data.title, 80), openHours,
+    sponsor: given && {
+      name: line(given.name, 80), url: isSite(url) ? url : "", logo: isLogo(logo) ? logo : "", agreement: line(given.agreement, 120), allowed: given.allowed === true,
+    },
+  };
+}
+
+/** Checks what an administrator typed: nothing is dropped without a word. */
+export function checkAbout(input: Record<string, unknown>): Checked<About> {
+  const [low, high, label] = LIMITS.openHours;
+  if (input.kind === "other" && (!whole(input.openHours) || input.openHours < low || input.openHours > high)) {
+    return {ok: false, message: `${label}: enter a whole number from ${low} to ${high}.`};
+  }
+  const value = aboutFrom(input);
+  const given = (input.sponsor ?? {}) as Record<string, unknown>;
+  if (value.sponsor && line(given.url, 300) && !value.sponsor.url) return {ok: false, message: "The sponsor's site must be a full address that starts with https://."};
+  if (value.sponsor && given.logo && !value.sponsor.logo) return {ok: false, message: "This logo cannot be used. Choose a PNG, JPEG or WebP picture."};
+  return {ok: true, value};
+}
+
+/** What is missing before a quiz with a title or a sponsor can be shown to members. */
+export function aboutProblems(about: About): string[] {
+  const problems: string[] = [];
+  if (about.kind !== "other") return problems;
+  if (!about.title.en || !about.title.fr) problems.push("Write the title of the quiz in English and in French.");
+  if (about.sponsor) {
+    if (!about.sponsor.name) problems.push("Write the name of the sponsor.");
+    if (!about.sponsor.agreement) problems.push("Write the reference of the agreement the sponsor signed.");
+    if (!about.sponsor.allowed) problems.push("Confirm that this kind of sponsor is allowed.");
+  }
+  return problems;
+}
+
+/** What members may see of a sponsor. */
+export const publicSponsor = (sponsor: Sponsor | null) => sponsor && {name: sponsor.name, url: sponsor.url, logo: sponsor.logo};
+
+/** Members can do something now: answer, or pick a number. */
+export const isActive = (times: QuizTimes, now: number): boolean =>
+  now >= times.opensAt && (now < times.closesAt || now >= times.picksOpenAt && now < times.endsAt);
+
+/** The most quizzes open at any moment while this one is, this one included. */
+export function mostOpen(others: Pick<QuizTimes, "opensAt" | "closesAt">[], times: Pick<QuizTimes, "opensAt" | "closesAt">): number {
+  const moments = [times.opensAt, ...others.map((item) => item.opensAt).filter((at) => at > times.opensAt && at < times.closesAt)];
+  return 1 + Math.max(...moments.map((at) => others.filter((item) => item.opensAt <= at && at < item.closesAt).length));
 }
 
 // ---------------------------------------------------------------------------

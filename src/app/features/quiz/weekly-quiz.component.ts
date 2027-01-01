@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -11,25 +11,29 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { LocalDatePipe } from '../../core/i18n/local-date.pipe';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { AuthService } from '../../core/services/auth.service';
-import { PastQuiz, QuizMe, QuizState, QuizView, Text2, timeLeft } from './quiz.model';
+import { PastQuiz, QuizLists, QuizMe, QuizState, QuizView, Text2, quizTitle, timeLeft } from './quiz.model';
 import { QuizDetailsComponent } from './quiz-details.component';
+import { QuizListComponent } from './quiz-list.component';
 import { QuizService } from './quiz.service';
+import { QuizSponsorComponent } from './quiz-sponsor.component';
 import { QuizWinnersComponent } from './quiz-winners.component';
 
 /**
- * /community/quiz: the Quiz of the Week. Questions answered once; after
- * closing the right answers; when there are prizes, picking a hidden number
- * and the winners by nickname. ?quiz=<id> shows an earlier one.
+ * /community/quiz: the quiz to play now, or the list when there are several;
+ * /community/quiz/all: always the list; /community/quiz/<id>: one quiz.
+ * Questions answered once; after closing the right answers; when there are
+ * prizes, picking a hidden number and the winners by nickname. ?quiz=<id> is
+ * the old address of an earlier one.
  */
 @Component({
   selector: 'app-weekly-quiz',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DecimalPipe, FormsModule, RouterLink, MatIconModule, LocalDatePipe, TranslatePipe, QuizDetailsComponent, QuizWinnersComponent],
+  imports: [DecimalPipe, FormsModule, RouterLink, MatIconModule, LocalDatePipe, TranslatePipe, QuizDetailsComponent, QuizListComponent, QuizSponsorComponent, QuizWinnersComponent],
   template: `
     <div class="mt-16">
       <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
         <div class="zb-page flex min-h-8 items-center justify-between gap-3 py-1">
-          <h1 class="truncate text-[13px] font-medium text-white">{{ 'Quiz of the Week' | t }}</h1>
+          <h1 class="truncate text-[13px] font-medium text-white" data-testid="quiz-title">{{ lists() ? ('Quizzes' | t) : otherTitle() || ('Quiz of the Week' | t) }}</h1>
           <a routerLink="/rewards/me" class="inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-white px-4 text-sm font-semibold text-brand hover:bg-teal-50">
             <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">military_tech</mat-icon>{{ 'My points' | t }}
           </a>
@@ -44,6 +48,8 @@ import { QuizWinnersComponent } from './quiz-winners.component';
             <p class="text-sm text-rose-800" role="alert">{{ failure() }}</p>
             <button type="button" (click)="load()" class="mt-3 h-10 rounded-full border border-brand-line px-4 text-sm font-semibold text-brand">{{ 'Try again' | t }}</button>
           </div>
+        } @else if (lists(); as all) {
+          <app-quiz-list [quizzes]="all" />
         } @else {
           @if (next(); as coming) {
             <p class="rounded-2xl bg-brand-soft p-4 text-sm font-semibold text-brand-dark" data-testid="quiz-next">{{ 'The next quiz opens on {date}.' | t: { date: (coming.opensAt | date: 'EEEE d MMMM, HH:mm') } }}</p>
@@ -51,8 +57,20 @@ import { QuizWinnersComponent } from './quiz-winners.component';
           @if (quiz(); as q) {
             <section class="min-w-0 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6" data-testid="quiz-card">
               <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">{{ 'Quiz of {date}' | t: { date: (q.opensAt | date: 'd MMMM y') } }}</p>
+              @if (otherTitle()) {
+                <p class="mt-1 break-words text-lg font-bold text-navy">{{ otherTitle() }}</p>
+              }
+              @if (q.sponsor) {
+                <app-quiz-sponsor [sponsor]="q.sponsor" />
+              }
 
               @switch (q.phase) {
+                @case ('soon') {
+                  <h2 class="mt-1 text-xl font-bold text-navy" data-testid="quiz-soon">{{ 'This quiz opens on {date}.' | t: { date: (q.opensAt | date: 'EEEE d MMMM, HH:mm') } }}</h2>
+                }
+                @case ('cancelled') {
+                  <h2 class="mt-1 text-xl font-bold text-navy">{{ 'This quiz was cancelled.' | t }}</h2>
+                }
                 @case ('open') {
                   @if (q.answered) {
                     <h2 class="mt-1 text-xl font-bold text-navy" data-testid="quiz-received">{{ 'Received. Thank you!' | t }}</h2>
@@ -62,7 +80,11 @@ import { QuizWinnersComponent } from './quiz-winners.component';
                     <p class="mt-1 text-sm font-semibold text-brand" role="timer">{{ left().text | t: left().params }}</p>
                     <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-600">
                       <li>{{ 'Your answers are sent only when you press Send my answers. After that they cannot be changed.' | t }}</li>
-                      <li>{{ (q.pass === q.total ? 'All {n} answers right earn a badge. Weeks in a row make a streak.' : '{pass} right answers out of {n} earn a badge. Weeks in a row make a streak.') | t: { pass: q.pass, n: q.total } }}</li>
+                      @if (q.kind === 'weekly') {
+                        <li>{{ (q.pass === q.total ? 'All {n} answers right earn a badge. Weeks in a row make a streak.' : '{pass} right answers out of {n} earn a badge. Weeks in a row make a streak.') | t: { pass: q.pass, n: q.total } }}</li>
+                      } @else {
+                        <li>{{ (q.pass === q.total ? 'All {n} answers right earn a badge.' : '{pass} right answers out of {n} earn a badge.') | t: { pass: q.pass, n: q.total } }}</li>
+                      }
                       @if (q.prizes; as p) {
                         <li>{{ 'With every answer right you may also pick a hidden number: {n} numbers win {points} points each (1 point = 1 FCFA).' | t: { n: p.numbers, points: (p.points | number) } }}</li>
                         <li>{{ 'To win a prize you must be 15 or older, live in Cameroon and have your own MTN or Orange number. Everyone can play and earn badges. Zebron staff cannot win.' | t }}</li>
@@ -241,10 +263,8 @@ import { QuizWinnersComponent } from './quiz-winners.component';
             </section>
           }
 
-          @if (showingPast()) {
-            <a routerLink="/community/quiz" class="inline-block text-sm font-semibold text-brand hover:underline">{{ 'Back to the quiz of this week' | t }}</a>
-          }
-          @if (quiz()) {
+          <a routerLink="/community/quiz/all" class="inline-flex min-h-8 items-center text-sm font-semibold text-brand hover:underline" data-testid="quiz-all">{{ 'All quizzes' | t }}</a>
+          @if (quiz()?.kind === 'weekly') {
             <section class="min-w-0 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6">
               @if (history(); as weeks) {
                 <h2 class="text-lg font-semibold text-navy">{{ 'Earlier weeks' | t }}</h2>
@@ -254,7 +274,7 @@ import { QuizWinnersComponent } from './quiz-winners.component';
                     @if (week.winningNumbers.length) {
                       <div class="mt-2"><app-quiz-winners [winners]="week.winners" [winningNumbers]="week.winningNumbers" [points]="week.points" (report)="reportName(week.weekId, $event)" /></div>
                     }
-                    <a [routerLink]="[]" [queryParams]="{ quiz: week.weekId }" class="mt-1 inline-block py-1 text-sm font-semibold text-brand">{{ 'Questions and answers' | t }}</a>
+                    <a [routerLink]="['/community/quiz', week.weekId]" class="mt-1 inline-block py-1 text-sm font-semibold text-brand">{{ 'Questions and answers' | t }}</a>
                   </details>
                 } @empty {
                   <p class="mt-1 text-sm text-slate-500">{{ 'There are no earlier quizzes yet.' | t }}</p>
@@ -275,7 +295,10 @@ export class WeeklyQuizComponent {
   private readonly i18n = inject(I18nService);
   private readonly toast = inject(HotToastService);
   private readonly router = inject(Router);
+  /** From the address: a quiz, "all" for the list, or nothing. */
+  readonly weekId = input<string>();
   private readonly pastId = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((params) => params.get('quiz') ?? '')), { initialValue: '' });
+  private readonly wanted = computed(() => this.weekId() || this.pastId());
 
   protected readonly noPickText: Record<string, string> = {
     young: 'You can pick a number from the day you turn 15. Your badge stays.',
@@ -288,6 +311,12 @@ export class WeeklyQuizComponent {
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly quiz = signal<QuizView | null>(null);
+  protected readonly lists = signal<QuizLists | null>(null);
+  /** The title of a quiz that is not the Quiz of the Week. */
+  protected readonly otherTitle = computed(() => {
+    const quiz = this.quiz();
+    return quiz ? quizTitle(quiz, this.i18n.language()) : '';
+  });
   protected readonly next = signal<QuizState['next']>(null);
   protected readonly me = signal<QuizMe | null>(null);
   protected readonly history = signal<PastQuiz[] | null>(null);
@@ -300,7 +329,6 @@ export class WeeklyQuizComponent {
   private readonly clockDifference = signal(0);
   private readonly tick = signal(Date.now());
   protected readonly left = computed(() => timeLeft((this.quiz()?.closesAt ?? 0) - this.tick() - this.clockDifference()));
-  protected readonly showingPast = computed(() => !!this.pastId());
   protected readonly taken = computed(() => new Set(this.quiz()?.pick?.taken ?? []));
   /** At most 100 buttons; with more numbers the member can also type one. */
   protected readonly shownNumbers = computed(() => Array.from({ length: Math.min(100, this.quiz()?.pick?.numbers ?? 0) }, (_, i) => i + 1));
@@ -309,7 +337,7 @@ export class WeeklyQuizComponent {
   constructor() {
     effect(() => {
       const uid = this.auth.firebaseUser()?.uid;
-      this.pastId();
+      this.wanted();
       if (uid) untracked(() => void this.load());
     });
     if (typeof window !== 'undefined') {
@@ -326,22 +354,33 @@ export class WeeklyQuizComponent {
     this.answers.update((list) => list.map((value, index) => (index === position ? choice : value)));
   }
 
+  /** Also when another quiz is opened on this same page. */
   protected async load(): Promise<void> {
     this.loading.set(true);
     this.failure.set('');
+    this.error.set('');
+    this.quiz.set(null);
+    this.lists.set(null);
+    this.history.set(null);
+    this.chosen.set(0);
+    this.answers.set([]);
     await this.refresh();
     this.loading.set(false);
   }
 
   private async refresh(fresh = false): Promise<void> {
+    const wanted = this.wanted();
+    // After the first load it is this quiz, also when another one has opened meanwhile.
+    const weekId = wanted || this.quiz()?.weekId;
     try {
-      const past = this.pastId();
-      if (past) {
-        this.quiz.set(await this.service.past(past));
-        this.next.set(null);
+      const reply = wanted === 'all' ? { quizzes: await this.service.list() } : weekId ? await this.service.one(weekId, fresh) : await this.service.home();
+      // The member has opened another quiz in the meantime.
+      if (wanted !== this.wanted()) return;
+      if ('quizzes' in reply) {
+        this.lists.set(reply.quizzes);
         return;
       }
-      const state = await this.service.state(fresh);
+      const state: QuizState = reply;
       const shown = this.quiz();
       if (state.quiz?.questions && (shown?.weekId !== state.quiz.weekId || shown.version !== state.quiz.version || !this.answers().length)) {
         this.answers.set(state.quiz.questions.map(() => -1));
@@ -352,7 +391,7 @@ export class WeeklyQuizComponent {
       this.next.set(state.next);
       this.me.set(state.me);
     } catch (error) {
-      this.failure.set(this.service.message(error));
+      if (wanted === this.wanted()) this.failure.set(this.service.message(error));
     }
   }
 
