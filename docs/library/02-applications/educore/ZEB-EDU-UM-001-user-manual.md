@@ -301,6 +301,8 @@ A block never shows anybody more than their role allows. You can show it to fewe
 
 ![The home of a demo school on a phone: No school today: New Year’s Day with the next school day, the school in numbers, and the two portals marked Now open](/images/guide/educore/home-snapshots.en.png)
 
+![The home of a teacher on a phone: My classes with Enter marks, the announcements and the next dates](/images/guide/educore/home-teacher.en.png)
+
 **What the numbers mean**
 
 - **Results of the term** counts only classes that have closed the term, and says how many. Each pupil counts once in the average of the school.
