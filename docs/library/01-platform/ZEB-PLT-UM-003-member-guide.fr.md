@@ -269,6 +269,9 @@ ouvert. Les règles indiquent depuis quand elles sont en vigueur.
 - **Liste ou cartes :** sur la page des offres, appuyez sur **⋮** à droite de la
   recherche et choisissez **Liste** ou **Cartes** ; le choix actuel est coché. Zebron
   le garde sur cet appareil. Le même menu ouvre **Mes emplois**.
+
+![La page des offres sur un téléphone : le menu ⋮ est ouvert, avec Liste (choisi), Cartes et Mes emplois](/images/guide/jobs/board-menu.fr.png)
+
 - **Save** enregistre une offre (connecté) ; vos offres sont dans **Mes emplois**
   (`/jobs/my`). Sur la page d’une offre, le bouton **Mes emplois**, à gauche de la
   barre verte, l’ouvre, sur téléphone et sur ordinateur. Pas connecté ? Mes emplois
@@ -1117,4 +1120,4 @@ reste, demandez à votre organisation.
 | 1.111 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : le bouton **Mes emplois** sur la page d’une offre. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.112 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : image du bouton **Mes emplois**. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.113 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : connecté mais la page de connexion s’ouvre ; Accès partenaire indisponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
-| 1.114 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : le menu **⋮** de la page des offres (Liste, Cartes, Mes emplois). Approbation du propriétaire nécessaire |
+| 1.114 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : le menu **⋮** de la page des offres (Liste, Cartes, Mes emplois), avec une image. Approbation du propriétaire nécessaire |

@@ -172,6 +172,8 @@ its page.
 4. /companies: country menu, **Follow**, **Claim its page** on a job.
 5. As an administrator: Admin → Jobs → **Add job**, country and pay in FCFA.
 
+![The job board on a phone: the ⋮ menu is open, with List (chosen), Cards and My jobs](/images/guide/jobs/board-menu.en.png)
+
 ![A job page on a phone: the My jobs button at the left of the green bar](/images/guide/jobs/my-jobs-button.en.png)
 
 **Exercise (staging)**
@@ -1978,4 +1980,4 @@ switch to the class lists (whole process)".
 | 1.87 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: school life and the portals (not on staging yet); fifth part without Coming soon. Approved by the Zebron owner on 1 January 2027 |
 | 1.88 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: on staging, checked with each role. Approved by the Zebron owner on 1 January 2027 |
 | 1.89 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: a subscription, from the agreement to the receipt (staging only). Owner approval needed |
-| 1.90 | 2027-01-01 | Zebron platform team (written with Claude) | Module 3: the **⋮** menu of the job board. Owner approval needed |
+| 1.90 | 2027-01-01 | Zebron platform team (written with Claude) | Module 3: the **⋮** menu of the job board, with a picture. Owner approval needed |
