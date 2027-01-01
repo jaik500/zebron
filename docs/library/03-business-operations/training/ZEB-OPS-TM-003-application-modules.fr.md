@@ -1360,6 +1360,8 @@ montrer aux membres où il est, et donner au sponsor les totaux et rien d’autr
 Le processus est terminé quand la page indique **Finished** et que le sponsor a reçu
 les totaux.
 
+![La page Quiz : deux quiz ouverts, dont un avec un sponsor déjà terminé, et un à venir](/images/guide/quiz/quizzes.fr.png)
+
 **Exercice (staging)**
 
 1. Appuyez sur **Another quiz**. Donnez un titre et un sponsor inventé avec un logo,

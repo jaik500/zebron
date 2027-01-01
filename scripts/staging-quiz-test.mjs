@@ -283,12 +283,12 @@ async function severalPlay() {
   console.log(JSON.stringify({ weekly: weekly.weekId, other: other.weekId, coming: coming.weekId }));
 }
 
-/** After "several" and "next <id>" two times: three of four have all answers right. */
+/** After "several" and "next <id>" two times: one person has a wrong answer. */
 async function totals() {
   const weekId = process.argv[3];
   const { steps, phase, title } = await manage('quiz', { weekId });
   console.log(title.en, phase, JSON.stringify(steps));
-  check('a badge for three of four people', steps.perfect === 3);
+  check('a badge for everyone except one person', steps.perfect === steps.took - 1);
   await report();
 }
 
@@ -364,9 +364,11 @@ const PREPARED_BY = 'owner@douala-supermarket.test';
 async function remove() {
   const weekId = process.argv[3];
   const week = await read(`pickWeekly/${weekId}`);
+  const { uid } = await signIn(ADMIN);
+  const by = week?.preparers?.some((person) => person.uid === uid) ? ADMIN : PREPARED_BY;
   if (week?.checkedBy !== TEST_CHECKER) throw new Error('This is not a test quiz. Nothing was changed.');
-  if (week.status === 'scheduled') await callAs(PREPARED_BY, 'weeklyQuizAdminAction', 'backToDraft', { weekId });
-  await callAs(PREPARED_BY, 'weeklyQuizAdminAction', 'deleteDraft', { weekId });
+  if (week.status === 'scheduled') await callAs(by, 'weeklyQuizAdminAction', 'backToDraft', { weekId });
+  await callAs(by, 'weeklyQuizAdminAction', 'deleteDraft', { weekId });
   console.log(`Quiz ${weekId} removed`);
 }
 

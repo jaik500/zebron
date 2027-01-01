@@ -1296,6 +1296,10 @@ members where it is, and give the sponsor the totals and nothing more.
 The process is complete when the page says **Finished** and the sponsor has the
 totals.
 
+![The sponsor of a quiz: name, site, logo and the reference of the signed agreement](/images/guide/quiz/admin-sponsor.en.png)
+
+![The Quizzes page: two open quizzes, one sponsored and already done, and one coming](/images/guide/quiz/quizzes.en.png)
+
 **Exercise (staging)**
 
 1. Press **Another quiz**. Give it a title and an invented sponsor with a logo, but
