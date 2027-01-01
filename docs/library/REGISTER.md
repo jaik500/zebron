@@ -220,6 +220,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-165 | 2026-12-31: EduCore, home of the school (platform administrators only) | `e540da70` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-165-2026-12-31.md` |
 | ZEB-PLT-RN-166 | 2026-12-31: booking pages on phones, menu and compact list | `50934862` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-166-2026-12-31.md` |
 | ZEB-PLT-RN-168 | 2026-12-31: booking page, website from the booking settings | `1bbfd813` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-168-2026-12-31.md` |
+| ZEB-PLT-RN-169 | 2026-12-31: sign-in on a busy computer | `2e5f1d81` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-169-2026-12-31.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
