@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 
 import { downloadSubscriptionPaper } from '../../../core/billing/subscription-pdf';
-import { SUBSCRIPTION_STATUS, SubscriptionInvoice, SubscriptionOverview, SubscriptionPayment, subscriptionMoney } from '../../../core/billing/subscription.model';
+import { SUBSCRIPTION_STATUS, SubscriptionInvoice, SubscriptionOverview, SubscriptionPayment, subscriptionDay, subscriptionMoney } from '../../../core/billing/subscription.model';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 
@@ -16,11 +15,11 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 @Component({
   selector: 'app-subscription-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatButtonModule, MatIconModule, TranslatePipe],
+  imports: [MatButtonModule, MatIconModule, TranslatePipe],
   template: `
     <section class="mt-6 rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6" data-testid="subscription-panel">
       <div class="flex flex-wrap items-center gap-2">
-        <mat-icon class="text-brand">event_repeat</mat-icon>
+        <mat-icon class="text-[#007979]">event_repeat</mat-icon>
         <h2 class="text-lg font-bold text-gray-900">{{ 'Subscription' | t }}</h2>
         <span class="ml-auto rounded-full px-2.5 py-1 text-xs font-semibold" [class]="status().classes" data-testid="subscription-status">{{ status().label | t }}</span>
       </div>
@@ -31,7 +30,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
         </p>
       } @else if (subscription().lastDayOn; as last) {
         <p class="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="status">
-          {{ 'An invoice is waiting for your payment. Without it, the applications of this package stay on until {0}, then they are paused. Your data is never deleted because of a late payment.' | t: [(last | date: 'longDate')] }}
+          {{ 'An invoice is waiting for your payment. Without it, the applications of this package stay on until {0}, then they are paused. Your data is never deleted because of a late payment.' | t: [day(last)] }}
         </p>
       }
 
@@ -43,7 +42,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
         </div>
         <div>
           <dt class="text-xs text-gray-500">{{ 'Paid until' | t }}</dt>
-          <dd class="font-medium text-gray-900" data-testid="subscription-paid-until">{{ subscription().paidUntil ? (subscription().paidUntil | date: 'longDate') : ('Not paid yet' | t) }}</dd>
+          <dd class="font-medium text-gray-900" data-testid="subscription-paid-until">{{ subscription().paidUntil ? day(subscription().paidUntil) : ('Not paid yet' | t) }}</dd>
         </div>
       </dl>
 
@@ -67,9 +66,9 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               <p class="text-gray-600">
                 {{ money(row.invoice.total) }} ·
                 @if (row.receipt; as receipt) {
-                  {{ 'Paid on {0}, for {1} to {2}' | t: [(receipt.receivedOn | date: 'mediumDate'), (receipt.from | date: 'mediumDate'), (receipt.to | date: 'mediumDate')] }}
+                  {{ 'Paid on {0}, for {1} to {2}' | t: [day(receipt.receivedOn), day(receipt.from), day(receipt.to)] }}
                 } @else {
-                  {{ 'Pay by {0}' | t: [(row.invoice.dueOn | date: 'mediumDate')] }}
+                  {{ 'Pay by {0}' | t: [day(row.invoice.dueOn)] }}
                 }
               </p>
             </div>
@@ -115,6 +114,10 @@ export class SubscriptionPanelComponent {
 
   protected money(amount: number): string {
     return subscriptionMoney(amount, this.subscription().currency, this.language());
+  }
+
+  protected day(day: string | null): string {
+    return day ? subscriptionDay(day, this.language()) : '';
   }
 
   protected async download(invoice: SubscriptionInvoice, receipt: SubscriptionPayment | null): Promise<void> {

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -79,6 +79,8 @@ const ORDER: SubscriptionStatus[] = ['paused', 'late', 'waiting', 'active', 'end
   imports: [DatePipe, FormsModule, RouterLink, MatButtonModule, MatIconModule],
   styles: `
     .field { display: block; width: 100%; min-height: 2.75rem; margin-top: 0.25rem; padding: 0.5rem 0.75rem; border: 1px solid var(--color-gray-300); border-radius: 0.5rem; background: var(--color-white); }
+    /* The shared dropdown style needs flex to keep its arrow beside the text. */
+    select.field { display: flex; }
   `,
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
@@ -156,7 +158,7 @@ const ORDER: SubscriptionStatus[] = ['paused', 'late', 'waiting', 'active', 'end
               <ul class="mt-2 divide-y divide-gray-100 text-sm">
                 @for (invoice of sub.invoices; track invoice.number) {
                   <li class="flex flex-wrap items-center gap-2 py-3">
-                    <span class="min-w-0 flex-1">
+                    <span class="min-w-0 grow basis-64">
                       <strong>{{ invoice.number }}</strong> · {{ money(invoice.total, invoice.currency) }} · due {{ invoice.dueOn | date: 'mediumDate' }} · {{ invoice.status }}
                       @if (invoice.cancelReason) { <span class="block text-gray-500">{{ invoice.cancelReason }}</span> }
                     </span>
@@ -168,7 +170,7 @@ const ORDER: SubscriptionStatus[] = ['paused', 'late', 'waiting', 'active', 'end
               <ul class="mt-2 divide-y divide-gray-100 text-sm">
                 @for (item of sub.payments; track item.number) {
                   <li class="flex flex-wrap items-center gap-2 py-3">
-                    <span class="min-w-0 flex-1 break-words" [class.line-through]="item.status === 'cancelled'">
+                    <span class="min-w-0 grow basis-64 break-words" [class.line-through]="item.status === 'cancelled'">
                       <strong>{{ item.number }}</strong> · {{ money(item.amount, item.currency) }} · {{ methodName(item.method) }}, {{ item.reference }} · received {{ item.receivedOn | date: 'mediumDate' }}
                       <span class="block text-gray-500">Recorded by {{ item.recordedByName }} {{ item.recordedAt | date: 'medium' }}. {{ item.note }}</span>
                     </span>
@@ -326,6 +328,10 @@ export class SubscriptionsAdminComponent {
   protected readonly notOn = computed(() => (this.detail()?.applications ?? []).filter((item) => item.status !== 'active').map((item) => pricedApplicationName(item.id, 'en')));
 
   constructor() {
+    // Messages are at the top: a button lower down would seem to do nothing.
+    effect(() => {
+      if (this.message() || this.error()) window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     const asked = this.route.snapshot.queryParamMap.get('organization');
     if (asked) {
       this.loading.set(false);

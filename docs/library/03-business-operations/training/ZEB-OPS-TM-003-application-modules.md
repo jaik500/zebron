@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.90
+version: 1.91
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -163,8 +163,9 @@ its page.
 
 **Demonstrate**
 
-1. /jobs: search, filters, **Save**, a job page.
-2. **My jobs**, the button at the left of the green bar on the job page: saved
+1. /jobs: search, filters, **Save**, a job page. Show **⋮** at the right of the
+   search box: **List** or **Cards**, and **My jobs**.
+2. **My jobs**, also the button at the left of the green bar on the job page: saved
    jobs, then **New alert** (up to 5, one email a day).
 3. A job with **Apply** (employer's site) and one with **Apply Now** (on
    Zebron).
@@ -1980,4 +1981,5 @@ switch to the class lists (whole process)".
 | 1.87 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: school life and the portals (not on staging yet); fifth part without Coming soon. Approved by the Zebron owner on 1 January 2027 |
 | 1.88 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: on staging, checked with each role. Approved by the Zebron owner on 1 January 2027 |
 | 1.89 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: a subscription, from the agreement to the receipt (staging only). Owner approval needed |
-| 1.90 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: **Import questions** for the weekly quiz (staging only). Owner approval needed |
+| 1.90 | 2027-01-01 | Zebron platform team (written with Claude) | Module 3: the **⋮** menu of the job board. Owner approval needed |
+| 1.91 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: **Import questions** for the weekly quiz (staging only). Owner approval needed |
