@@ -1,8 +1,9 @@
 import '@angular/compiler';
-import { createEnvironmentInjector, EnvironmentInjector, Injector } from '@angular/core';
+import { createEnvironmentInjector, EnvironmentInjector, Injector, signal } from '@angular/core';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { firstValueFrom } from 'rxjs';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
+import { firstValueFrom, of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const fake = vi.hoisted(() => ({
@@ -21,7 +22,13 @@ vi.mock('firebase/firestore', () => ({
 vi.mock('firebase/functions', () => ({ httpsCallable: () => fake.profile }));
 vi.mock('../../src/app/core/services/firebase-config', () => ({ firestore: {}, firebaseFunctions: {} }));
 vi.mock('../../src/app/features/training-groups/training-group.service', () => ({ TrainingGroupService: class {} }));
+vi.mock('../../src/app/core/services/partner-organization-context.service', () => ({ PartnerOrganizationContextService: class {} }));
+vi.mock('../../src/app/core/i18n/i18n.service', () => ({ I18nService: class {} }));
 
+import { I18nService } from '../../src/app/core/i18n/i18n.service';
+import { PartnerOrganizationContextService } from '../../src/app/core/services/partner-organization-context.service';
+import { TestCenterLearnerDashboardComponent } from '../../src/app/features/test-center/pages/learner-dashboard/test-center-learner-dashboard.component';
+import { TestCenterLearnersComponent } from '../../src/app/features/test-center/pages/learners/test-center-learners.component';
 import { TestCenterLearnersService } from '../../src/app/features/test-center/services/test-center-learners.service';
 import { TrainingGroupService } from '../../src/app/features/training-groups/training-group.service';
 
@@ -96,6 +103,48 @@ describe('Test Center learners', () => {
     expect(learners).toHaveLength(2);
     expect(learners[0]).toMatchObject({ name: 'Ada', assessmentCount: 2, averageScore: 66, latestScore: 81, status: 'active' });
     expect(learners[1]).toMatchObject({ name: 'Ben', assessmentCount: 0, averageScore: null, latestScore: null, status: 'not-started' });
+  });
+
+  it('opens with the organization of the address (the one the route guard sets)', () => {
+    const getLearners = vi.fn(() => of([]));
+    const organization = { id: 'org-a', name: 'Academy' };
+    const page = createEnvironmentInjector(
+      [
+        { provide: TestCenterLearnersService, useValue: { getLearners } },
+        { provide: TrainingGroupService, useValue: { loadGroupFilter: async () => null } },
+        { provide: I18nService, useValue: {} },
+        { provide: PartnerOrganizationContextService, useValue: { organization: signal(organization), organizationId: signal('org-a') } },
+      ],
+      Injector.NULL as EnvironmentInjector,
+    ).runInContext(() => new TestCenterLearnersComponent());
+
+    expect(getLearners).toHaveBeenCalledWith('org-a');
+    expect(page.organizationName()).toBe('Academy');
+    expect(page.error()).toBeNull();
+  });
+
+  it("redraws the learner's page when the answer arrives (signals, there is no zone.js)", () => {
+    const params = convertToParamMap({ organizationId: 'org-a', userId: 'u1' });
+    const open = (answer: unknown) => {
+      const page = createEnvironmentInjector(
+        [
+          { provide: TestCenterLearnersService, useValue: { getLearnerDashboard: () => of(answer) } },
+          { provide: I18nService, useValue: {} },
+          { provide: ActivatedRoute, useValue: { paramMap: of(params), snapshot: { paramMap: params }, parent: null } },
+        ],
+        Injector.NULL as EnvironmentInjector,
+      ).runInContext(() => new TestCenterLearnerDashboardComponent());
+      page.ngOnInit();
+      return page;
+    };
+
+    const page = open({ learner: { name: 'Ada' } });
+    expect(page.loading()).toBe(false);
+    expect(page.dashboard()).toMatchObject({ learner: { name: 'Ada' } });
+    expect(page.errorMessage()).toBe('');
+    expect(page.learnersLink.join('/')).toBe('/partner/org/org-a/test-center/learners');
+
+    expect(open(null).errorMessage()).toBe('The learner could not be found in the current organization.');
   });
 
   it('answers with an empty list when there are no members', async () => {

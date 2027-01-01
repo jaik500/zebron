@@ -13,7 +13,7 @@ import { RouterLink } from '@angular/router';
 import { TestCenterLearnersService } from '../../services/test-center-learners.service';
 import { TestCenterLearner } from '../../models/test-center-learner.model';
 
-import { OrganizationContextService } from '../../../../core/services/organization-context.service';
+import { PartnerOrganizationContextService } from '../../../../core/services/partner-organization-context.service';
 
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -487,14 +487,17 @@ export class TestCenterLearnersComponent {
 
   private readonly i18n = inject(I18nService);
 
+  /** The organization of this address, set by partnerOrganizationGuard before the page opens. */
   private readonly organizationContext =
-    inject(OrganizationContextService);
+    inject(PartnerOrganizationContextService);
 
   readonly organizationId = computed(
     () => this.organizationContext.organizationId()
   );
 
-  readonly organizationName = this.organizationContext.organizationName;
+  readonly organizationName = computed(
+    () => this.organizationContext.organization()?.name ?? ''
+  );
 
   readonly learners = signal<TestCenterLearner[]>([]);
   readonly loading = signal(false);
