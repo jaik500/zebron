@@ -901,18 +901,18 @@ reason on that page; contact Zebron.
 | 1.38 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.39 | 2026-12-31 | Zebron platform team (written with Claude) | §5: pictures of My team and Give a task |
 | 1.39 | 2026-12-31 | Zebron owner | Approved 1.33 to 1.39 ("approve the updated manual and staff training") |
-| 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |
+| 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Approved by the Zebron owner on 1 January 2027 |
 | 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | §5: Appointments of your staff, My appointments and the reminder (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | §12: reviews of the organization's shop on Market. On staging. Approved by the Zebron owner on 31 December 2026 |
-| 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron ticks the account and training steps itself; Assign training? on the record (staging only until released). Owner approval needed |
+| 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron ticks the account and training steps itself; Assign training? on the record (staging only until released). Approved by the Zebron owner on 1 January 2027 |
 | 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §8: reports of a problem from a till (being tested); a manager can pass on their own request. Approved by the Zebron owner on 31 December 2026 |
 | 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the booking page shows Zebron's bar to people signed in, **Go to Zebron** to customers, and **Visit our website**. Approved by the Zebron owner on 1 January 2027 |
-| 1.46 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Assign training? tells an organization without Courses how to request it (staging only until released). Owner approval needed |
+| 1.46 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Assign training? tells an organization without Courses how to request it (staging only until released). Approved by the Zebron owner on 1 January 2027 |
 | 1.47 | 2026-12-31 | Zebron platform team (written with Claude) | §5: choose staff for online booking in the Name list (staging only). Approved by the Zebron owner on 31 December 2026 |
-| 1.48 | 2026-12-31 | Zebron platform team (written with Claude) | §7: where **Assign** is (three dots of a published course); two pictures. Owner approval needed |
+| 1.48 | 2026-12-31 | Zebron platform team (written with Claude) | §7: where **Assign** is (three dots of a published course); two pictures. Approved by the Zebron owner on 1 January 2027 |
 | 1.49 | 2026-12-31 | Zebron platform team (written with Claude) | §8: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the ⋮ menu of the booking page on phones. Approved by the Zebron owner on 1 January 2027 |
-| 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the website link of the booking page comes from the booking settings (staging only until released). Owner approval needed |
-| 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | §7, §12: assigning a Zebron course to people (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
-| 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §7, §11: **Send by email** for offer letters, with pictures (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
+| 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the website link of the booking page comes from the booking settings (staging only until released). Approved by the Zebron owner on 1 January 2027 |
+| 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | §7, §12: assigning a Zebron course to people (released on 1 January 2027, ZEB-PLT-RN-170). Approved by the Zebron owner on 1 January 2027 |
+| 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §7, §11: **Send by email** for offer letters, with pictures (released on 1 January 2027, ZEB-PLT-RN-172). Approved by the Zebron owner on 1 January 2027 |
 | 1.54 | 2027-01-01 | Zebron platform team (written with Claude) | §8: the Subscription card, invoices, receipts, reminders and pauses (staging only). Owner approval needed |

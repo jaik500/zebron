@@ -3,11 +3,11 @@ id: ZEB-PLT-TM-001
 title: "Formation Zebron : Configurer votre organisation du début à la fin"
 application: Platform
 type: Training workbook
-version: 0.5
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by: —
-approved_on: —
+approved_by: Zebron owner
+approved_on: 2027-01-01
 created: 2026-12-23
 last_reviewed: 2026-12-25
 next_review: 2027-06-23
@@ -376,8 +376,9 @@ assistance**. Dites ce que vous faisiez, le message exact, et ajoutez une image.
 
 | Version | Date | Auteur | Modification |
 | --- | --- | --- | --- |
-| 0.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Première version, essayée sur une organisation de test. Approbation du propriétaire nécessaire |
-| 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Parties 5 et 6 : les invitations envoyées peuvent être renvoyées et annulées ; la réservation commence avec le fuseau du pays. Approbation du propriétaire nécessaire |
-| 0.3 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 4 : lien vers la page Tarifs. Approbation du propriétaire nécessaire |
-| 0.4 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 1 : choisir une formule dans le formulaire. Approbation du propriétaire nécessaire |
-| 0.5 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 6 : le formulaire d’invitation reste ouvert, Fermer à la fin. Approbation du propriétaire nécessaire |
+| 0.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Première version, essayée sur une organisation de test. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Parties 5 et 6 : les invitations envoyées peuvent être renvoyées et annulées ; la réservation commence avec le fuseau du pays. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 0.3 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 4 : lien vers la page Tarifs. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 0.4 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 1 : choisir une formule dans le formulaire. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 0.5 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 6 : le formulaire d’invitation reste ouvert, Fermer à la fin. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.0 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Approuvé par le propriétaire de Zebron |

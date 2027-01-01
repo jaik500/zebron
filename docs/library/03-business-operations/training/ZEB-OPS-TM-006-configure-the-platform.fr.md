@@ -3,11 +3,11 @@ id: ZEB-OPS-TM-006
 title: "Formation des employés Zebron : Configurer la plateforme du début à la fin"
 application: Business operations
 type: Training workbook
-version: 0.5
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by: —
-approved_on: —
+approved_by: Zebron owner
+approved_on: 2027-01-01
 created: 2026-12-23
 last_reviewed: 2026-12-25
 next_review: 2027-06-23
@@ -474,8 +474,9 @@ de réservation s’est ouverte sans compte, et qu’elle est maintenant archiv�
 
 | Version | Date | Auteur | Modification |
 | --- | --- | --- | --- |
-| 0.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Première version, essayée sur staging. Approbation du propriétaire nécessaire |
-| 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 8 : les interrupteurs marchent aussi sur zebron.org (ZEB-PLT-RN-093). Approbation du propriétaire nécessaire |
-| 0.3 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | La réservation commence avec le fuseau du pays ; les invitations envoyées se gèrent. Approbation du propriétaire nécessaire |
-| 0.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |
-| 0.5 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 6 : la formule voulue par le demandeur. Approbation du propriétaire nécessaire |
+| 0.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Première version, essayée sur staging. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 8 : les interrupteurs marchent aussi sur zebron.org (ZEB-PLT-RN-093). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 0.3 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | La réservation commence avec le fuseau du pays ; les invitations envoyées se gèrent. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 0.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 0.5 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 6 : la formule voulue par le demandeur. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.0 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Approuvé par le propriétaire de Zebron |

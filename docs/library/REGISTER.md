@@ -11,7 +11,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-GOV-STD-001 | Documentation Governance Standard | 1.6 | Approved (1.2 awaiting approval: area code INV; 1.5: pictures; 1.6: area code EDU) | Internal | en | 2027-12-05 | `00-governance/ZEB-GOV-STD-001-documentation-governance.md` |
+| ZEB-GOV-STD-001 | Documentation Governance Standard | 1.6 | Approved | Internal | en | 2027-12-05 | `00-governance/ZEB-GOV-STD-001-documentation-governance.md` |
 | ZEB-GOV-TPL-001 | Template: general document | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-001-document.md` |
 | ZEB-GOV-TPL-002 | Template: SOP | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-002-sop.md` |
 | ZEB-GOV-TPL-003 | Template: user manual or training workbook | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-003-manual.md` |
@@ -25,8 +25,8 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-PLT-ARC-001 | Platform Architecture | 1.2 | Draft | Internal | en | 2027-12-05 | `01-platform/ZEB-PLT-ARC-001-platform-architecture.md` |
 | ZEB-PLT-ARC-002 | Separate application databases (design, Community first) | 0.1 | Draft (for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-ARC-002-separate-application-databases.md` |
-| ZEB-PLT-ARC-003 | Configuration and automation foundation | 1.2 | Approved (1.2 awaiting approval) | Internal | en | 2027-06-22 | `01-platform/ZEB-PLT-ARC-003-configuration-and-automation-foundation.md` |
-| ZEB-PLT-ARC-004 | Employee management after hiring (design) | 1.4 | Approved (1.1 to 1.4 awaiting approval) | Internal | en | 2027-06-22 | `01-platform/ZEB-PLT-ARC-004-employee-management.md` |
+| ZEB-PLT-ARC-003 | Configuration and automation foundation | 1.2 | Approved | Internal | en | 2027-06-22 | `01-platform/ZEB-PLT-ARC-003-configuration-and-automation-foundation.md` |
+| ZEB-PLT-ARC-004 | Employee management after hiring (design) | 1.4 | Approved | Internal | en | 2027-06-22 | `01-platform/ZEB-PLT-ARC-004-employee-management.md` |
 | ZEB-PLT-ARC-005 | Access switches and delegation (design) | 1.4 | Draft (application access, §4.1, approved 23 December 2026; the rest awaits approval) | Internal | en |  | `01-platform/ZEB-PLT-ARC-005-access-switches-and-delegation.md` |
 | ZEB-PLT-ARC-006 | Shared reviews and feedback (design) | 0.4 | Draft (decisions accepted 23 December 2026; phases 1 and 2 released) | Internal | en | — | `01-platform/ZEB-PLT-ARC-006-shared-reviews-and-feedback.md` |
 | ZEB-PLT-ARC-007 | Zebron Library, offline books and connected drives (plan) | 0.2 | Draft (decisions accepted 24 December 2026; not built) | Internal | en | — | `01-platform/ZEB-PLT-ARC-007-library-and-drives.md` |
@@ -34,10 +34,10 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-ARC-009 | My work: tasks, customer service, objectives and performance (plan) | 0.6 | Draft (phase 1 live) | Internal | en | — | `01-platform/ZEB-PLT-ARC-009-my-work.md` (drawings: `preview/my-work-preview.html`) |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.2 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
 | ZEB-PLT-ARC-010 | Subscriptions paid by hand: invoices, receipts, reminders and pauses | 0.1 | Draft (staging only) | Internal | en | — | `01-platform/ZEB-PLT-ARC-010-subscriptions.md` |
-| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.54 | Approved (1.40, 1.43, 1.46, 1.48, 1.51 to 1.53 and 1.54 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
-| ZEB-PLT-UM-002 | Platform administrator manual | 1.46 | Approved (1.45 and 1.46 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
-| ZEB-PLT-UM-003 | Member guide | 1.113 | Approved (1.103 to 1.105, 1.107 and 1.109 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
-| ZEB-PLT-TM-001 | Training: Configure your organization from start to finish | 0.5 | Draft (awaiting owner approval) | Public | en, fr | 2027-06-23 | `01-platform/ZEB-PLT-TM-001-configure-your-organization.md`, `.fr.md` |
+| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.54 | Approved (1.54 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
+| ZEB-PLT-UM-002 | Platform administrator manual | 1.46 | Approved (1.46 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
+| ZEB-PLT-UM-003 | Member guide | 1.113 | Approved | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
+| ZEB-PLT-TM-001 | Training: Configure your organization from start to finish | 1.0 | Approved | Public | en, fr | 2027-06-23 | `01-platform/ZEB-PLT-TM-001-configure-your-organization.md`, `.fr.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |
 | ZEB-PLT-STR-002 | Pick a Number / Choisis ton numéro: educational quiz game, and a weekly quiz in RondConnect (plan) | 0.19 | Draft (weekly quiz built, prizes off; the game is for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-STR-002-pick-a-number-quiz-game.md` |
 | ZEB-PLT-STR-003 | Zebron Games: question bank, riddles, Risk It or Keep It, and live games (plan) | 0.4 | Draft (section 4.1 accepted and built; the rest is for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-STR-003-zebron-games.md` |
@@ -283,7 +283,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-OPS-SOP-001 | Organization onboarding | 1.4 | Draft | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-001-organization-onboarding.md` |
-| ZEB-OPS-SOP-002 | Incident management | 1.3 | Approved (1.2 and 1.3 awaiting approval) | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-002-incident-management.md` |
+| ZEB-OPS-SOP-002 | Incident management | 1.3 | Approved | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-002-incident-management.md` |
 | ZEB-OPS-SOP-004 | Set up a company laptop or tablet | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-004-set-up-company-device.md`, `.fr.md` |
 | ZEB-OPS-SOP-005 | When an employee leaves (access and devices) | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-005-employee-leaves.md`, `.fr.md` |
 
@@ -298,7 +298,7 @@ For Zebron employees. Start with the training plan (TM-002).
 | ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.89 | Approved (1.89 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
 | ZEB-OPS-TM-004 | Zebron staff training: Trainer guide and sign-off checklist | 1.0 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-004-trainer-guide.md`, `.fr.md` |
 | ZEB-OPS-TM-005 | Zebron staff training: Technical support track | 1.44 | Approved (1.44 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-005-technical-support-track.md`, `.fr.md` |
-| ZEB-OPS-TM-006 | Zebron staff training: Configure the platform from start to finish | 0.5 | Draft (awaiting owner approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-006-configure-the-platform.md`, `.fr.md` |
+| ZEB-OPS-TM-006 | Zebron staff training: Configure the platform from start to finish | 1.0 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-006-configure-the-platform.md`, `.fr.md` |
 
 ### Partnerships: agreement and outreach templates
 

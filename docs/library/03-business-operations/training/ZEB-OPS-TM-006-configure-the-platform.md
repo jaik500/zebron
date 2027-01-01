@@ -3,11 +3,11 @@ id: ZEB-OPS-TM-006
 title: "Zebron staff training: Configure the platform from start to finish"
 application: Business operations
 type: Training workbook
-version: 0.5
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by: —
-approved_on: —
+approved_by: Zebron owner
+approved_on: 2027-01-01
 created: 2026-12-23
 last_reviewed: 2026-12-25
 next_review: 2027-06-23
@@ -461,8 +461,9 @@ page opened without an account, and it is now archived.
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
-| 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft, tried on staging. Owner approval needed |
-| 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Part 8: the switches work on zebron.org too (ZEB-PLT-RN-093). Owner approval needed |
-| 0.3 | 2026-12-23 | Zebron platform team (written with Claude) | Booking starts with the country's time zone; sent invitations can be managed. Owner approval needed |
-| 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
-| 0.5 | 2026-12-25 | Zebron platform team (written with Claude) | Part 6: the package an applicant wants. Owner approval needed |
+| 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft, tried on staging. Approved by the Zebron owner on 1 January 2027 |
+| 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Part 8: the switches work on zebron.org too (ZEB-PLT-RN-093). Approved by the Zebron owner on 1 January 2027 |
+| 0.3 | 2026-12-23 | Zebron platform team (written with Claude) | Booking starts with the country's time zone; sent invitations can be managed. Approved by the Zebron owner on 1 January 2027 |
+| 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Approved by the Zebron owner on 1 January 2027 |
+| 0.5 | 2026-12-25 | Zebron platform team (written with Claude) | Part 6: the package an applicant wants. Approved by the Zebron owner on 1 January 2027 |
+| 1.0 | 2027-01-01 | Zebron platform team (written with Claude) | Approved by the Zebron owner |
