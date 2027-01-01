@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.43
+version: 1.44
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -294,6 +294,19 @@ You may be asked for numbers. Learn module 16 first.
 | Is Zebron slow? | Speed widgets: green, amber, red |
 
 **View records** shows names: do not copy them into a message or a slide.
+
+### Subscription questions
+
+On staging only, not on zebron.org yet. Support never records a payment: pass it to a
+platform administrator with the invoice number and the reference.
+
+| Question | Answer |
+| --- | --- |
+| I paid and still see To pay | Zebron records payments by hand. Ask for the invoice number, the day and the reference |
+| Our applications are paused | The invoice is unpaid more than 7 days after its payment day. Nothing is deleted; they come back when the payment is recorded |
+| Where is my receipt? | **Administration → Contract & Billing → Invoices and receipts** |
+| Can I pay in Zebron? | No. Pay as written under **How to pay** |
+| Someone asks me to pay another number | Do not pay. The right way is only the one in Contract & Billing. Tell Zebron |
 
 ### Assets & Inventory questions
 
@@ -970,3 +983,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | §6: sign-in page although signed in; Partner access unavailable. Approved by the Zebron owner on 1 January 2027 |
 | 1.42 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-OFR-005 to 007: offer letters by email (released on 1 January 2027, ZEB-PLT-RN-172). Approved by the Zebron owner on 1 January 2027 |
 | 1.43 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and portals (not on staging yet), in place of Coming soon. Approved by the Zebron owner on 1 January 2027 |
+| 1.44 | 2027-01-01 | Zebron platform team (written with Claude) | Subscription questions (staging only). Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.43
+version: 1.44
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -305,6 +305,20 @@ On peut vous demander des chiffres. Suivez d’abord le module 16.
 
 **Voir les enregistrements** montre des noms : ne les copiez ni dans un message ni dans
 une présentation.
+
+### Questions sur les abonnements
+
+En staging seulement, pas encore sur zebron.org. L’assistance n’enregistre jamais un
+paiement : transmettez-le à un administrateur de la plateforme, avec le numéro de la
+facture et la référence.
+
+| Question | Réponse |
+| --- | --- |
+| J’ai payé et je vois encore À payer | Zebron enregistre les paiements à la main. Demandez le numéro de la facture, le jour et la référence |
+| Nos applications sont en pause | La facture n’est pas payée plus de 7 jours après le jour du paiement. Rien n’est supprimé ; elles reviennent quand le paiement est enregistré |
+| Où est mon reçu ? | **Administration → Contrat et facturation → Factures et reçus** |
+| Puis-je payer dans Zebron ? | Non. Payez comme indiqué sous **Comment payer** |
+| On me demande de payer à un autre numéro | Ne payez pas. Seul compte ce qui est écrit dans Contrat et facturation. Prévenez Zebron |
 
 ### Questions sur Équipements et inventaire
 
@@ -1001,3 +1015,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : page de connexion alors que la personne était connectée ; Accès partenaire indisponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.42 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | ZPLT-OFR-005 à 007 : lettres d’offre par e-mail (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.43 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : vie de l’école et portails (pas encore en staging), à la place de Bientôt disponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.44 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les abonnements (en staging seulement). Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.53
+version: 1.54
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -619,6 +619,25 @@ Un tarif sur la page Tarifs (montants d’exemple) :
 Les demandes du propriétaire vont directement à Zebron. Le demandeur ou le
 propriétaire peut **Retirer la demande** tant qu’elle est ouverte.
 
+**Votre abonnement** (en staging seulement, pas encore sur zebron.org)
+
+Quand Zebron a ouvert un abonnement pour votre organisation, Contrat et
+facturation montre une carte **Abonnement** : la formule, son prix, **Payé
+jusqu’au**, et **Factures et reçus** à télécharger en PDF.
+
+1. Zebron envoie chaque facture par e-mail au contact de facturation et aux
+   propriétaires, 7 jours avant le jour du paiement, et vous le rappelle le jour
+   même.
+2. Payez comme indiqué sous **Comment payer**, en dehors de Zebron, et donnez le
+   numéro de la facture. Il n’y a pas de bouton de paiement.
+3. Zebron enregistre votre paiement et envoie le reçu par e-mail. **Payé
+   jusqu’au** passe à la nouvelle date.
+
+Sans paiement, les applications de la formule restent actives 7 jours de plus,
+puis elles sont mises en pause. **Vos données ne sont jamais supprimées pour un
+retard de paiement.** Les applications reviennent quand Zebron enregistre votre
+paiement, et la nouvelle période commence le jour où l’argent est arrivé.
+
 **Résilier le contrat** (propriétaire)
 
 1. **Contrat et facturation → Autres demandes → Résilier le contrat**.
@@ -985,3 +1004,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.51 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le lien vers le site sur la page de réservation vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.52 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7, §12 : assigner un cours Zebron à des personnes (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
 | 1.53 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : **Envoyer par e-mail** pour les lettres d’offre, avec images (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approbation du propriétaire nécessaire |
+| 1.54 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la carte Abonnement, factures, reçus, rappels et pauses (en staging seulement). Approbation du propriétaire nécessaire |
