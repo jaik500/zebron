@@ -5,7 +5,7 @@
 //   node scripts/staging-quiz-test.mjs answer     six demo people answer; five have five right answers
 //   node scripts/staging-quiz-test.mjs flexible   badges only: four mixed questions, a correction, two people answer; then next, next
 //   node scripts/staging-quiz-test.mjs again <id> after flexible: scores, past questions, use the quiz again
-//   node scripts/staging-quiz-test.mjs several    a Quiz of the Week and a quiz with an invented sponsor at the same time, and one coming
+//   node scripts/staging-quiz-test.mjs several    then several-play: a Quiz of the Week and a quiz with an invented sponsor at the same time, and one coming
 //   node scripts/staging-quiz-test.mjs totals <id> after several and next <id>: what the sponsor receives, badges and streaks
 //   node scripts/staging-quiz-test.mjs next [id]  move on: open -> checking -> picking -> finished, without waiting for days
 //   node scripts/staging-quiz-test.mjs pick       three of them give their details and pick a number
@@ -251,7 +251,16 @@ async function several() {
   await other.schedule();
   const coming = await make('other', MIXED.map((question, index) => (index ? question : { ...question, answer: 1 })), Date.now() + 2 * 86400000, { title: say('Lakes and planets', 'Lacs et planètes'), sponsor: null });
   await coming.schedule();
+  console.log('Each server keeps the list of quizzes for 20 seconds: wait, then "several-play".');
+}
 
+/** After "several": four people open the list and play; Marie is left out, to play by hand. */
+async function severalPlay() {
+  const { quizzes } = await manage('overview');
+  const ours = quizzes.filter((quiz) => quiz.checkedBy === TEST_CHECKER);
+  const weekly = ours.find((quiz) => quiz.phase === 'open' && quiz.kind === 'weekly');
+  const other = ours.find((quiz) => quiz.phase === 'open' && quiz.sponsored);
+  const coming = ours.find((quiz) => quiz.phase === 'soon');
   const people = Object.values(PLAYERS).slice(0, 4);
   const home = await play(people[0].email, 'home');
   check('two quizzes to play: the button opens the list, the Quiz of the Week first', home.quizzes?.open.map((quiz) => quiz.weekId).join() === [weekly.weekId, other.weekId].join());
@@ -361,7 +370,7 @@ async function remove() {
   console.log(`Quiz ${weekId} removed`);
 }
 
-const steps = { several, totals, remove, open, answer, flexible, again, next, pick, refuse, report, off, admin: () => setAdmin(true), 'admin-off': () => setAdmin(false) };
+const steps = { several, 'several-play': severalPlay, totals, remove, open, answer, flexible, again, next, pick, refuse, report, off, admin: () => setAdmin(true), 'admin-off': () => setAdmin(false) };
 const step = steps[process.argv[2]];
 if (!step) {
   console.log(`Use: ${Object.keys(steps).join(', ')}`);
