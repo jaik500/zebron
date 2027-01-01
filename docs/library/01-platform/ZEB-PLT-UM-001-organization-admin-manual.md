@@ -219,6 +219,8 @@ and **Language**. **Visit our website** opens your own website
 when you entered one: the gear on the **Appointments** card → **Booking page** →
 **Website (optional)** → **Save**. Leave it empty for no link.
 
+![The field Website in the tab Booking page](/images/guide/appointments/booking-website-field.en.png)
+
 ![A booking page seen by somebody signed in: Zebron's bar, then the business](/images/guide/appointments/booking-signed-in.en.png)
 
 ![The booking page on a phone: the menu ⋮ with Call and the list Language](/images/guide/appointments/booking-phone-menu.en.png)

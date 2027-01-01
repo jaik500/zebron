@@ -242,6 +242,8 @@ Sur téléphone, **⋮** à côté du nom ouvre **Appeler** et **Langue**.
 de la carte **Rendez-vous** → **Page de réservation** → **Site web (facultatif)** →
 **Enregistrer**. Laissez vide pour ne pas afficher de lien.
 
+![Le champ Site web dans l'onglet Page de réservation](/images/guide/appointments/booking-website-field.fr.png)
+
 ![Une page de réservation vue par une personne connectée : la barre de Zebron, puis l'entreprise](/images/guide/appointments/booking-signed-in.fr.png)
 
 ![La page de réservation sur téléphone : le menu ⋮ avec Appeler et la liste Langue](/images/guide/appointments/booking-phone-menu.fr.png)
