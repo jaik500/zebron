@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.40
+version: 1.41
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -121,6 +121,8 @@ Knowledge Center. That is how the next request becomes easy.
 | Forgot password | First the person: sign-in page, type the email address, **Forgot your password?** The page says a link was sent even when the address has no account. No email: Admin → Users → the account → **Reset Password**: an email "Reset your Zebron password" goes to the account's address. Check spam. Article: "Creating a Zebron account and signing in" |
 | The reset email never arrives | Is it the right account? Is the daily email limit reached (Admin → Usage and costs)? Then escalate |
 | "An account with this email address already exists" | They have an account: sign in, or reset |
+| "I was signed in and the sign-in page opens" | The browser could not read the saved sign-in (busy computer). Zebron opens the page again once by itself. Ask them to open the address again before typing a password |
+| "Partner access unavailable. Missing or insufficient permissions." although it worked before | Another Zebron tab may have lost its sign-in: close the other Zebron tabs, wait a few seconds, **Try Again**. If it stays, check their membership |
 | Changed email address | Section 9 first (check identity), then a platform administrator changes it in Admin → Users. It changes the sign-in |
 
 **Organization and roles**
@@ -957,3 +959,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.38 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: blocks that say Coming soon. Owner approval needed |
 | 1.39 | 2026-12-31 | Zebron platform team (written with Claude) | **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Approved by the Zebron owner on 31 December 2026 |
+| 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | §6: sign-in page although signed in; Partner access unavailable. Owner approval needed |

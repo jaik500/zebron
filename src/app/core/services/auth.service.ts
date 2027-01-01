@@ -56,6 +56,41 @@ export function wasSignedIn(): boolean {
 
 const SIGN_OUT_RELOAD_DELAY_MS = 400;
 
+/** sessionStorage: this tab already opened the page again to find a saved sign-in. */
+const SIGN_IN_RETRY_KEY = 'zebron.signInRetry';
+
+/**
+ * Wait before reading a refused profile again. Firestore lets one tab talk to
+ * the server for all tabs, and another tab can take over after 5 seconds.
+ */
+const PROFILE_RETRY_DELAY_MS = 6000;
+
+/**
+ * Firebase says "nobody is signed in" at the start, but someone was at the
+ * last visit. When the browser's storage fails (a busy computer), Firebase
+ * gives that answer although the sign-in is still saved, and it does not look
+ * again. Opens the page again, once. True: the page is being reopened.
+ */
+function reopenForSavedSignIn(): boolean {
+  if (typeof window === 'undefined' || !wasSignedIn()) return false;
+  try {
+    if (sessionStorage.getItem(SIGN_IN_RETRY_KEY)) return false;
+    sessionStorage.setItem(SIGN_IN_RETRY_KEY, '1');
+  } catch {
+    return false; // Without this note the page could reopen forever.
+  }
+  window.location.reload();
+  return true;
+}
+
+function forgetSignInRetry(): void {
+  try {
+    if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem(SIGN_IN_RETRY_KEY);
+  } catch {
+    // Storage blocked: nothing was kept.
+  }
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -141,6 +176,13 @@ export class AuthService {
     const stopListening = onAuthStateChanged(
       firebaseAuth,
       async (firebaseUser) => {
+        // Nobody signed in, but someone was at the last visit: look once more
+        // before the guards send the person to /login (isLoading stays true).
+        const firstAnswer = !this.answered;
+        this.answered = true;
+        if (firstAnswer && !firebaseUser && reopenForSavedSignIn()) return;
+        forgetSignInRetry();
+
         // --------------------------------------------------------
         // Update Firebase authentication state.
         // --------------------------------------------------------
@@ -197,6 +239,9 @@ export class AuthService {
 
   private lastUid: string | null = null;
 
+  /** Firebase has said at least once who is signed in. */
+  private answered = false;
+
   // ============================================================
   // USER PROFILE LOADING
   // ============================================================
@@ -216,7 +261,13 @@ export class AuthService {
         firebaseUser.uid,
       );
 
-      const snapshot = await getDoc(userRef);
+      // People can always read their own profile. A refusal means the request
+      // went out without the sign-in (through another tab that lost it).
+      const snapshot = await getDoc(userRef).catch(async (error) => {
+        if (error?.code !== 'permission-denied') throw error;
+        await new Promise((resolve) => setTimeout(resolve, PROFILE_RETRY_DELAY_MS));
+        return getDoc(userRef);
+      });
 
       if (!snapshot.exists()) {
         this.logger.warn(
