@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.48
+version: 1.50
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -546,13 +546,13 @@ when someone's safety is at risk.
   over it.
 - A member's number cannot be changed from this page yet; ask a developer.
 
-### Weekly quiz (Pick a Number)
+### Quizzes (Pick a Number)
 
-**Admin → Pick a Number** (`/admin/quiz`) runs the Quiz of the Week in
-RondConnect (members: ZEB-PLT-UM-003 §9; plan: ZEB-PLT-STR-002). Zebron
+**Admin → Pick a Number** (`/admin/quiz`) runs the Quiz of the Week and the
+other quizzes in RondConnect (members: ZEB-PLT-UM-003 §9; plan: ZEB-PLT-STR-002). Zebron
 closes, marks and finishes each quiz by itself, within about 10 minutes.
 
-1. **New quiz**: the questions in English and French, with an explanation, and
+1. **New Quiz of the Week** or **Another quiz** (below): the questions in English and French, with an explanation, and
    the name of the teacher under **Checked by**. A quiz that no teacher checked
    is not scheduled. A new quiz starts with five questions of four choices:
    - **Add a question** and **Remove question**: 3 to 20 questions.
@@ -561,7 +561,7 @@ closes, marks and finishes each quiz by itself, within about 10 minutes.
    - **Right answers needed for the badge**: from half of the questions to all.
    - **Take from past quizzes**: search the questions of finished quizzes and
      press **Take**. A question used before is marked with its date.
-   - **Import questions**, at the top right of a draft (staging only): press
+   - **Import questions**, at the top right of a draft: press
      **Model file**, write one question on each line, save it as CSV UTF-8 and
      press **Choose a file**. **Right answer** is the number of the choice. Read
      what is found and the lines to complete, choose **Add** or **Replace**, and
@@ -593,6 +593,26 @@ closes, marks and finishes each quiz by itself, within about 10 minutes.
 ![A scheduled quiz nobody has played: the Edit questions button](/images/guide/quiz/admin-edit.en.png)
 
 ![The page of one quiz: how many took part, the tabs and the winners](/images/guide/quiz/admin-quiz.en.png)
+
+**Another quiz, also with a sponsor (staging only).** It has its own title and
+opening hours (1 to 168), gives a badge but no streak and no prizes, and may be
+open at the same time as the Quiz of the Week. At most three quizzes are open at
+once (**Settings**). Members who have two or more to play see the page
+**Quizzes**.
+
+- **Title and sponsor**, at the top of the draft: the title in both languages,
+  the hours, and for a sponsor the name, site, logo and the **reference of the
+  signed agreement**. The sponsor signs and pays first: without the reference
+  and the tick under it the quiz is not scheduled.
+- Refused sponsors: alcohol, tobacco, betting, loans, political parties. A
+  sponsor may propose a subject; Zebron writes the questions, and a teacher
+  checks them.
+- **Edit title and sponsor** corrects them while the quiz is scheduled or open;
+  only the people who prepare the quiz see it.
+- After closing, **Copy the totals for the sponsor**: how many opened it, sent
+  answers and earned the badge. Send only that, never names or answers.
+
+![The sponsor of a quiz: name, site, logo and the reference of the signed agreement](/images/guide/quiz/admin-sponsor.en.png)
 
 - Until the quiz closes, only the people who prepare it (two at most) see the
   answers. **Show answers now** needs a reason, which is kept. Whoever has
@@ -915,3 +935,5 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.46 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Subscriptions, payments recorded by hand, invoices and receipts (staging only). Owner approval needed |
 | 1.47 | 2027-01-01 | Zebron platform team (written with Claude) | §11: **Import questions** for the weekly quiz, from a CSV file (staging only). Owner approval needed |
 | 1.48 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Subscriptions are on zebron.org since 1 January 2027; none for a real customer yet. Owner approval needed |
+| 1.49 | 2027-01-01 | Zebron platform team (written with Claude) | §11: several quizzes at the same time, and quizzes with a sponsor (staging only). Owner approval needed |
+| 1.50 | 2027-01-01 | Zebron platform team (written with Claude) | §11: **Import questions** is on zebron.org since 1 January 2027 (ZEB-PLT-RN-179). Owner approval needed |

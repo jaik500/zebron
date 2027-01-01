@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.114
+version: 1.115
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -742,8 +742,17 @@ week; the page says when the next one opens.
 - **Results**: about 10 minutes after closing you see your score, the right
   answers with an explanation, and how many people earned the badge.
   Nobody sees anything before.
+- **Several quizzes (staging only)**: when two or more are open, **Quiz** opens
+  the page **Quizzes**: **Quizzes open now**, **Quizzes coming soon** and **Finished quizzes: my
+  results**. Press **Play the quiz** beside the one you want; **Done** means you
+  have answered. **All quizzes**, under a quiz, opens this page at any time.
+- **Sponsored by** and a name: Zebron still writes the questions. The sponsor
+  receives totals only, never your name, answers or score.
+
+![The Quizzes page: two open quizzes, one sponsored and already done, and one coming](/images/guide/quiz/quizzes.en.png)
+
 - **Badges**: the page says how many right answers earn a badge, often all of
-  them; weeks in a row make a streak. Both are on **My points** (`/rewards/me`).
+  them; Quizzes of the Week in a row make a streak. Both are on **My points** (`/rewards/me`).
 - **A wrong question**: **Report this question**. If it is withdrawn, it
   counts as right for everyone.
 - **Prizes are not switched on yet.** When they are, the page says so before
@@ -1026,3 +1035,4 @@ a few seconds, then press **Try Again**. If it stays, ask your organization.
 | 1.112 | 2026-12-31 | Zebron platform team (written with Claude) | §7: picture of the **My jobs** button. Approved by the Zebron owner on 1 January 2027 |
 | 1.113 | 2026-12-31 | Zebron platform team (written with Claude) | §14: signed in but the sign-in page opens; Partner access unavailable. Approved by the Zebron owner on 1 January 2027 |
 | 1.114 | 2027-01-01 | Zebron platform team (written with Claude) | §7: the **⋮** menu of the job board (List, Cards, My jobs), with a picture. Owner approval needed |
+| 1.115 | 2027-01-01 | Zebron platform team (written with Claude) | §9: the page Quizzes, and quizzes with a sponsor (staging only). Owner approval needed |

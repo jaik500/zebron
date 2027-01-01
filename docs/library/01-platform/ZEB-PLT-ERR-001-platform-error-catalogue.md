@@ -3,13 +3,13 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.15
+version: 0.16
 status: Draft
 owner: Zebron platform team
 approved_by:
 approved_on:
 created: 2026-12-22
-last_reviewed: 2026-12-27
+last_reviewed: 2027-01-01
 next_review: 2027-06-22
 classification: Internal
 language: en
@@ -65,7 +65,7 @@ Rules: ZEB-GOV-STD-001 §11. Add platform errors here as they get IDs.
 | ZPLT-WRK-001 to 022 | My work: what cannot be done with a task or a team, and why | Low |
 | ZPLT-ABT-001 to 021 | About us / About our school: what cannot be done, and why | Low |
 | ZPLT-QUZ-001 to 025 | Quiz of the Week: what a member cannot do, and why | Low |
-| ZPLT-QUZ-030 to 052 | Admin → Pick a Number: what an administrator cannot do, and why | Low |
+| ZPLT-QUZ-030 to 058 | Admin → Pick a Number: what an administrator cannot do, and why | Low |
 | ZPLT-EMP-001 | An employee document's file did not finish uploading | Low |
 | ZPLT-EMP-002 | An employee document is not a PDF or picture, or is over 10 MB | Low |
 | ZPLT-EMP-003 | Employee documents or the onboarding checklist cannot be loaded | Medium |
@@ -868,7 +868,7 @@ ZEB-PLT-UM-002 §15.
 
 ---
 
-## ZPLT-QUZ-001 to 052: the weekly quiz
+## ZPLT-QUZ-001 to 058: the quizzes
 
 | Field | Value |
 | --- | --- |
@@ -912,7 +912,7 @@ ZEB-PLT-UM-002 §15.
 | ZPLT-QUZ-035 | "Only the people who prepare this quiz can change it." | Ask the person who prepares it |
 | ZPLT-QUZ-036 | "Choose an opening time that is not in the past." | Choose a later time |
 | ZPLT-QUZ-037 | "The quiz is not complete." | Complete the points listed |
-| ZPLT-QUZ-038 | "Another quiz is not finished at that time. Choose a later opening." | Open after the end of the other quiz |
+| ZPLT-QUZ-038 | "Another quiz is not finished at that time. Choose a later opening." | Two Quizzes of the Week never overlap: open after the end of the other one |
 | ZPLT-QUZ-039 | "Only a quiz that has not opened can go back to a draft." | Nothing: it has opened |
 | ZPLT-QUZ-040 | "Only a quiz that has not closed can be cancelled." | Nothing: it has closed |
 | ZPLT-QUZ-041 | "Add 1 to 48 hours." | Enter 1 to 48 |
@@ -931,6 +931,8 @@ ZEB-PLT-UM-002 §15.
 | ZPLT-QUZ-054 | "Only a finished or cancelled quiz can be used again." | Wait until the quiz has finished |
 | ZPLT-QUZ-055 | "Only a quiz that is scheduled or open can be corrected." | A draft is changed directly; a closed quiz cannot be changed |
 | ZPLT-QUZ-056 | "Someone has already sent answers, so the questions can no longer be changed. You can withdraw a wrong question." | **Withdraw this question**, or cancel the quiz |
+| ZPLT-QUZ-057 | "Too many quizzes are open at that time. Choose another time, or raise the number in Settings." | Choose another time, or **Settings** → **Quizzes open at the same time** (1 to 5) |
+| ZPLT-QUZ-058 | "The sponsor's site must be a full address that starts with https://.", "This logo cannot be used. Choose a PNG, JPEG or WebP picture." or the limits of the hours | The site must start with https://, the logo must be PNG, JPEG or WebP, and the hours 1 to 168 |
 
 **Diagnostic steps (support):** Cloud Logging for `weeklyQuizAction`, `weeklyQuizAdminAction` and `weeklyQuizTick`. A quiz that stays on **Being counted** for more than 20 minutes: press **Do what is due now** in Admin → Pick a Number, then read the log of `weeklyQuizTick`.
 
@@ -959,3 +961,4 @@ ZEB-PLT-UM-002 §15.
 | 0.13 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-OFR-005 to 007: offer letters by email (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
 | 0.14 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-BIL-001 to 020: subscriptions and payments (staging only) |
 | 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions are on zebron.org since 1 January 2027 |
+| 0.16 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-QUZ-057 and 058: several quizzes and sponsors (staging only) |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.92
+version: 1.94
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -503,7 +503,8 @@ correctly to a report.
 6. **Rewards**: what the page says when no campaign is open.
 7. **Quiz of the Week**: the **Quiz** button on the home page, after **Poll**
    (/community/quiz); one try, badges on **My points**. Prizes are not
-   switched on: do not promise them.
+   switched on: do not promise them. With two or more quizzes open, the button
+   opens the page **Quizzes** (staging only).
 
    ![The card on RondConnect's home page with Photo, Resource, Poll and Quiz](/images/guide/quiz/home-button.en.png)
 
@@ -1198,7 +1199,7 @@ step.
 
 | Step | Who | Page | What the others then see |
 | --- | --- | --- | --- |
-| 1. Write 3 to 20 questions, English and French, or take some from past quizzes, or bring them in with **Import questions** (staging only); choose how many right answers earn the badge | Zebron | Admin → Pick a Number → **New quiz** | Nothing |
+| 1. Write 3 to 20 questions, English and French, or take some from past quizzes, or bring them in with **Import questions**; choose how many right answers earn the badge | Zebron | Admin → Pick a Number → **New Quiz of the Week** | Nothing |
 | 2. Check them | A teacher; their name goes under **Checked by** | Outside Zebron | Nothing |
 | 3. **Save and schedule** | The person who prepares it | The page of the quiz | /community/quiz says when it opens |
 | 4. **Copy the RondConnect post**, publish it | Platform administrator | RondConnect | The post with the link |
@@ -1228,7 +1229,7 @@ The quiz is complete when its page says **Finished**.
    report. Look at your partner's score again.
 5. When the quiz has finished, press **Use again**. Look at the marks on the
    questions, then **Delete draft**.
-6. Press **New quiz**, then **Import questions** at the top right. Download the
+6. Press **New Quiz of the Week**, then **Import questions** at the top right. Download the
    **Model file** and write three questions under the examples; leave one right
    answer empty. Save it as CSV UTF-8 and choose it. Which line does Zebron name?
    Press **Import**, mark the missing answer on the page, press **Save draft**,
@@ -1268,7 +1269,71 @@ The quiz is complete when its page says **Finished**.
    longer be corrected.
 
 **Read more:** UM-002 §11, UM-003 §9. Articles: "Admin → Pick a Number: running
-the weekly quiz", "The Quiz of the Week in RondConnect".
+the quizzes", "The Quiz of the Week in RondConnect".
+
+### A quiz with a sponsor, from the agreement to the totals (20 minutes, exercise on staging)
+
+**Staging only for now.**
+
+**Who it is for:** platform administrators. **You need:** the role **Platform
+Administrator** on staging, a member account, an invented sponsor and a small
+invented logo.
+
+**Afterwards you can:** say which sponsors Zebron accepts, prepare the quiz, show
+members where it is, and give the sponsor the totals and nothing more.
+
+| Step | Who | Page | What the others then see |
+| --- | --- | --- | --- |
+| 1. Agree and pay | The sponsor and the Zebron owner | Outside Zebron | Nothing |
+| 2. Title, hours, sponsor, logo, **Reference of the signed agreement** | Zebron | Admin → Pick a Number → **Another quiz** | Nothing |
+| 3. Write the questions; the sponsor may only propose the subject | Zebron | The same draft | Nothing |
+| 4. Check them | A teacher | Outside Zebron | Nothing |
+| 5. **Save and schedule**, then **Copy the RondConnect post** | Zebron | The page of the quiz, RondConnect | The quiz under **Quizzes coming soon**, then **Quizzes open now**, with **Sponsored by** |
+| 6. Play | Members | **Quiz** button → **Quizzes**, or the link in the post | **Done** beside the quiz |
+| 7. The result | Automatic, within 10 minutes | The same address | Score, answers, badge |
+| 8. **Copy the totals for the sponsor** and send them | Zebron | The page of the quiz | The sponsor: three numbers |
+
+The process is complete when the page says **Finished** and the sponsor has the
+totals.
+
+![The sponsor of a quiz: name, site, logo and the reference of the signed agreement](/images/guide/quiz/admin-sponsor.en.png)
+
+![The Quizzes page: two open quizzes, one sponsored and already done, and one coming](/images/guide/quiz/quizzes.en.png)
+
+**Exercise (staging)**
+
+1. Press **Another quiz**. Give it a title and an invented sponsor with a logo, but
+   leave the reference empty. Write three questions and press **Save and
+   schedule**: what does Zebron ask for?
+2. Complete it and schedule it for now, while a Quiz of the Week is open. As the
+   member, press **Quiz** in RondConnect: what opens? Play the sponsor's quiz.
+3. Look for the reference of the agreement as the member. You must not find it.
+4. Press **Edit title and sponsor** and correct one letter of the title.
+5. After closing, copy the totals and read what the sponsor receives.
+
+**Common mistakes**
+
+- Scheduling before the sponsor has paid, with an invented reference.
+- Letting the sponsor write the questions, or naming a product in one.
+- Sending **Export CSV** to the sponsor. It holds names: send the totals only.
+- Promising prizes paid by the sponsor. That is not built.
+- Writing one post for two quizzes. Each quiz has its own address and its own post.
+
+**Check**
+
+1. A betting company offers to pay for a quiz. What do you answer?
+2. The sponsor asks who had all the answers right. What do you send?
+3. Does the sponsor's quiz count for **Weeks in a row**?
+4. Three quizzes are open, and you want to schedule a fourth for today. What happens?
+
+**Answers**
+
+1. No. Alcohol, tobacco, betting, loans and political parties are refused.
+2. The number of people, never their names.
+3. No. Only the Quiz of the Week does; the other quiz gives its own badge.
+4. Zebron refuses it. Choose another time, or raise the number in **Settings**.
+
+**Read more:** UM-002 §11. Article: "Admin → Pick a Number: running the quizzes".
 
 ---
 
@@ -1992,3 +2057,5 @@ switch to the class lists (whole process)".
 | 1.90 | 2027-01-01 | Zebron platform team (written with Claude) | Module 3: the **⋮** menu of the job board, with a picture. Owner approval needed |
 | 1.91 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: **Import questions** for the weekly quiz (staging only). Owner approval needed |
 | 1.92 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
+| 1.93 | 2027-01-01 | Zebron platform team (written with Claude) | Modules 9 and 15: several quizzes, and a quiz with a sponsor from the agreement to the totals (staging only). Owner approval needed |
+| 1.94 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: **Import questions** is on zebron.org since 1 January 2027 (ZEB-PLT-RN-179). Owner approval needed |

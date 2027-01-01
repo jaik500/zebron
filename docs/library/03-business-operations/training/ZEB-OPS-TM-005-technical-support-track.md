@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.45
+version: 1.46
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -445,6 +445,9 @@ contact to the Zebron owner.
 | A question is wrong | **Report this question**, under it, once the quiz has closed. Tell a platform administrator the same day |
 | "This quiz was corrected a moment ago" (ZPLT-QUZ-053) | Nothing was sent. The page now shows the corrected questions: read them again and answer |
 | How many right answers earn the badge? | The page of the quiz says it, before the questions. It can differ from quiz to quiz |
+| I press **Quiz** and see a list | Two or more quizzes are open. Press **Play the quiz** beside one; **Done** means it is already answered (staging only) |
+| Does the sponsor see my answers? | No. A sponsor receives totals only, never names, answers or scores (staging only) |
+| Why did my streak not grow? | Only the Quiz of the Week counts for it. Another quiz gives its own badge (staging only) |
 | Where is my prize? | Prizes are not switched on. Say so, and promise no date |
 | Why can I not pick a number (ZPLT-QUZ-017)? | It takes every answer right, 15 years or older, living in Cameroon, and not being Zebron staff. The badge stays |
 | My number is used by another account (ZPLT-QUZ-011) | One account per number. Escalate; never say whose account it is |
@@ -985,3 +988,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.43 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and portals (not on staging yet), in place of Coming soon. Approved by the Zebron owner on 1 January 2027 |
 | 1.44 | 2027-01-01 | Zebron platform team (written with Claude) | Subscription questions (staging only). Owner approval needed |
 | 1.45 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
+| 1.46 | 2027-01-01 | Zebron platform team (written with Claude) | Questions about several quizzes and sponsors (staging only). Owner approval needed |

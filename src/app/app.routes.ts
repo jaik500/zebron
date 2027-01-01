@@ -865,7 +865,7 @@ export const routes: Routes = [
     {
         path: 'admin/quiz/:weekId',
         canActivate: [adminGuard],
-        data: { title: 'Admin | Weekly quiz' },
+        data: { title: 'Admin | Quiz' },
         loadComponent: () => import('./features/admin/pages/quiz/quiz-admin-week.component').then((m) => m.QuizAdminWeekComponent),
     },
     {
@@ -1068,13 +1068,23 @@ export const routes: Routes = [
         loadComponent: () => import('./features/community/pages/community-people/community-people.component').then((m) => m.CommunityPeopleComponent),
     },
     { path: 'community/members', redirectTo: '/community/people', pathMatch: 'full' },
-    // The Quiz of the Week (ZEB-PLT-STR-002, phase 1)
+    // The quizzes (ZEB-PLT-STR-002, phase 1; ZEB-PLT-STR-003, 4.2): the one to play now, one by its address, or all of them
+    {
+        path: 'community/quiz/:weekId',
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
+        data: {
+            featureKey: 'community',
+            title: 'Zebron | Quizzes',
+            header: 'RondConnect',
+        },
+        loadComponent: () => import('./features/quiz/weekly-quiz.component').then((m) => m.WeeklyQuizComponent),
+    },
     {
         path: 'community/quiz',
         canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
         data: {
             featureKey: 'community',
-            title: 'Zebron | Quiz of the Week',
+            title: 'Zebron | Quizzes',
             header: 'RondConnect',
         },
         loadComponent: () => import('./features/quiz/weekly-quiz.component').then((m) => m.WeeklyQuizComponent),

@@ -3,7 +3,7 @@ id: ZEB-PLT-SEC-002
 title: "Record of processing: what Zebron stores, where, why and for how long"
 application: Platform
 type: Security
-version: 0.14
+version: 0.15
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -59,7 +59,7 @@ facts to confirm in the Google Cloud console before the record is approved.
 | Community (`communityPosts`, `comments`, `replies`, `reactions`, `communityConversations`, `messages`, `communityNotifications`, `communityReports`, `communityChatCalls`) | Posts, comments, private messages, reports | Let members talk; moderation | Members, as each post allows; the people in a conversation; moderators for reports | While the account exists. Post view records: 30 days (automatic) |
 | Jobs, saved jobs and alerts (`users/{uid}/savedJobs`, `users/{uid}/jobAlerts`) | Saved jobs, alert settings and the email they go to (people apply on the employer's own site) | Show jobs and send alerts | The person | While the account exists |
 | Courses and quizzes (`courses`, `assignments`, `attempts`, `quizAttempts`, `quizResults`, `certificates`, `enrollmentLog`) | Enrolments, progress, answers, scores, certificates | Teach and certify | The learner; the course's instructors and administrators | While the account exists. **To decide** for certificates |
-| Quiz of the Week (`pickWeekly` and its entries, `pickPlayers`, `pickNames`, `pickPrizePoints`, `pickReports`, `pickAudit`, `rewardPayoutNumbers`) | Answers, score, whether the person is 15 or older and lives in Cameroon, badges; for prizes only: nickname, date of birth, MTN or Orange number, prize points and payments | Mark the quiz, give badges, pay prizes, one account per number | The person; platform administrators; other members see only the nickname of winners | Answers 90 days after the quiz; nicknames in old winner lists 365 days; the rest while the account exists. Records of paid prizes **To decide** |
+| Quiz of the Week (`pickWeekly` and its entries, `pickPlayers`, `pickNames`, `pickPrizePoints`, `pickReports`, `pickAudit`, `rewardPayoutNumbers`) | Answers, score, whether the person is 15 or older and lives in Cameroon, badges; for a quiz with a sponsor, that the person opened it; for prizes only: nickname, date of birth, MTN or Orange number, prize points and payments | Mark the quiz, give badges, pay prizes, one account per number | The person; platform administrators; other members see only the nickname of winners; a sponsor receives totals, never people | Answers and who opened it 90 days after the quiz; nicknames in old winner lists 365 days; the rest while the account exists. Records of paid prizes **To decide** |
 | Reviews and feedback (`siteReviews`, `reviews`, `reviewStats`, `reviewPrivate`, `reviewReports`) | Stars, text, public name (first name and last initial; the name chosen on the home page), what the person did in the course; private notes; reports | Help people choose, improve courses, moderate | Public (published reviews of public courses and of Zebron) or the organization's members; private notes without the name for the course team; reports for administrators | Until the author deletes them or the account is deleted by an administrator (removed with it); closed reports **To decide** |
 | Resources and their reports (`resources`, `resourceReports`) | Mostly organization contact details; the name and email of whoever reports a problem | Keep the resource listings correct | Public (listings); administrators (reports) | Listings while current; reports **To decide** |
 | Contact and support (`contactMessages`, `supportTickets`, `inboundMessages`, `outboundMessages`, `sentMessages`, `platformMailboxes`) | Name, email, phone, message text, attachments | Answer questions and support requests | Platform administrators and support | **To decide** (suggested: 2 years after the last message) |
@@ -135,3 +135,4 @@ an authorization), and should more of the data move to europe-west9?
 | 0.12 | 2027-01-01 | Zebron platform team (written with Claude) | Offer letters, and the copies of those emailed (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
 | 0.13 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions: invoices and payments recorded by hand (staging only) |
 | 0.14 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions are on zebron.org since 1 January 2027 |
+| 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | Quizzes with a sponsor: who opened the quiz is kept to count people, and the sponsor receives totals only |

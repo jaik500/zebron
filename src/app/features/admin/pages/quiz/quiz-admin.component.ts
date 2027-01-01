@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -6,9 +6,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { HotToastService } from '@ngxpert/hot-toast';
 
-import { QuizPhase } from '../../../quiz/quiz.model';
+import { QuizKind, QuizPhase } from '../../../quiz/quiz.model';
 import { QuizService } from '../../../quiz/quiz.service';
-import { PHASE_LABEL } from './quiz-admin.model';
+import { PHASE_LABEL, QuizSponsorFilter, QuizStateFilter, matchesFilters } from './quiz-admin.model';
 
 interface Settings {
   openHours: number;
@@ -17,6 +17,7 @@ interface Settings {
   winners: number;
   prizePoints: number;
   minRedeem: number;
+  openAtOnce: number;
   unpicked: 'draw' | 'next' | 'none';
   prizesOn: boolean;
 }
@@ -27,7 +28,7 @@ interface Overview {
   carried: number;
   money: { won: number; paid: number; cancelled: number; owed: number; setAside: number };
   waiting: { payments: number; reports: number };
-  quizzes: { weekId: string; phase: QuizPhase; opensAt: number; prizes: boolean; took: number | null; perfect: number | null; winners: number }[];
+  quizzes: { weekId: string; kind: QuizKind; title: string; sponsor: string; sponsored: boolean; phase: QuizPhase; opensAt: number; prizes: boolean; took: number | null; perfect: number | null; winners: number }[];
 }
 interface PayRequest {
   id: string;
@@ -61,7 +62,7 @@ interface Member {
 type Tab = 'quizzes' | 'prizes' | 'reports' | 'settings';
 
 /**
- * Admin → Pick a Number (/admin/quiz, platform administrators): the weekly
+ * Admin → Pick a Number (/admin/quiz, platform administrators): the
  * quizzes, prize points to pay, reports and settings. Everything goes
  * through weeklyQuizAdminAction, which records who did what.
  */
@@ -75,7 +76,7 @@ type Tab = 'quizzes' | 'prizes' | 'reports' | 'settings';
         <div class="mx-auto flex min-h-8 max-w-7xl items-center justify-between gap-3 px-4 py-1 sm:px-6 lg:px-8">
           <div class="min-w-0">
             <h1 class="sr-only">Pick a Number</h1>
-            <p class="truncate text-[13px] font-medium text-white">Pick a Number: the weekly quiz in RondConnect, prizes and settings.</p>
+            <p class="truncate text-[13px] font-medium text-white">Pick a Number: the quizzes in RondConnect, prizes and settings.</p>
           </div>
           <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" routerLink="/admin"><mat-icon>arrow_back</mat-icon>Admin</a>
         </div>
@@ -98,27 +99,42 @@ type Tab = 'quizzes' | 'prizes' | 'reports' | 'settings';
             @case ('quizzes') {
               <section class="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h2 class="text-lg font-semibold text-[#032D42]">Weekly quizzes</h2>
+                  <h2 class="text-lg font-semibold text-[#032D42]">Quizzes</h2>
                   <div class="flex flex-wrap gap-2">
                     <button mat-stroked-button type="button" (click)="run()" [disabled]="busy()">Do what is due now</button>
-                    <button mat-flat-button type="button" (click)="create()" [disabled]="busy()"><mat-icon>add</mat-icon>New quiz</button>
+                    <button mat-flat-button type="button" (click)="create('weekly')" [disabled]="busy()"><mat-icon>add</mat-icon>New Quiz of the Week</button>
+                    <button mat-stroked-button type="button" (click)="create('other')" [disabled]="busy()" data-testid="quiz-new-other"><mat-icon>add</mat-icon>Another quiz</button>
                   </div>
                 </div>
-                <p class="mt-1 text-sm text-gray-500">Zebron closes, marks and finishes each quiz by itself, within 10 minutes of its times.</p>
+                <p class="mt-1 text-sm text-gray-500">Zebron closes, marks and finishes each quiz by itself, within 10 minutes of its times. Another quiz has its own title, a badge and no prizes, may have a sponsor, and can be open at the same time as the Quiz of the Week.</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <select [ngModel]="stateFilter()" (ngModelChange)="stateFilter.set($event)" aria-label="State" class="h-10 rounded-lg border border-gray-300 bg-white px-3 text-sm">
+                    <option value="all">All states</option>
+                    <option value="draft">Draft</option>
+                    <option value="soon">Scheduled</option>
+                    <option value="open">Open</option>
+                    <option value="finished">Closed, finished or cancelled</option>
+                  </select>
+                  <select [ngModel]="sponsorFilter()" (ngModelChange)="sponsorFilter.set($event)" aria-label="Sponsor" class="h-10 rounded-lg border border-gray-300 bg-white px-3 text-sm">
+                    <option value="all">With or without a sponsor</option>
+                    <option value="with">With a sponsor</option>
+                    <option value="without">Without a sponsor</option>
+                  </select>
+                </div>
                 <ul class="mt-3 divide-y divide-gray-100" data-testid="quiz-admin-list">
-                  @for (quiz of d.quizzes; track quiz.weekId) {
+                  @for (quiz of shown(); track quiz.weekId) {
                     <li>
                       <a [routerLink]="['/admin/quiz', quiz.weekId]" class="flex items-center gap-3 py-3 hover:bg-gray-50">
                         <span class="min-w-0 flex-1">
-                          <span class="block font-semibold text-[#032D42]">{{ quiz.opensAt ? 'Quiz of ' + (quiz.opensAt | date: 'd MMMM y, HH:mm') : 'Draft without a date' }}</span>
-                          <span class="block text-xs text-gray-500">{{ quiz.took === null ? 'Not counted yet' : quiz.took + ' took part, ' + quiz.perfect + ' earned the badge' }}{{ quiz.winners ? ', ' + quiz.winners + ' winners' : '' }}{{ quiz.prizes ? '' : ' · badges only' }}</span>
+                          <span class="block break-words font-semibold text-[#032D42]">{{ quiz.kind === 'weekly' ? 'Quiz of the Week' : quiz.title || 'Quiz without a title' }}{{ quiz.sponsored ? ' · sponsored by ' + (quiz.sponsor || '…') : '' }}</span>
+                          <span class="block text-xs text-gray-500">{{ quiz.opensAt ? (quiz.opensAt | date: 'd MMMM y, HH:mm') : 'No date yet' }} · {{ quiz.took === null ? 'Not counted yet' : quiz.took + ' took part, ' + quiz.perfect + ' earned the badge' }}{{ quiz.winners ? ', ' + quiz.winners + ' winners' : '' }}{{ quiz.prizes ? '' : ' · badges only' }}</span>
                         </span>
                         <span class="shrink-0 rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-700">{{ phaseLabel[quiz.phase] }}</span>
                         <mat-icon aria-hidden="true" class="shrink-0 text-gray-400">chevron_right</mat-icon>
                       </a>
                     </li>
                   } @empty {
-                    <li class="py-3 text-sm text-gray-500">No quiz yet. Press New quiz to prepare the first one.</li>
+                    <li class="py-3 text-sm text-gray-500">{{ d.quizzes.length ? 'No quiz matches these filters.' : 'No quiz yet. Press New Quiz of the Week to prepare the first one.' }}</li>
                   }
                 </ul>
               </section>
@@ -265,9 +281,12 @@ export class QuizAdminComponent {
 
   protected readonly phaseLabel = PHASE_LABEL;
   protected readonly tabs: { key: Tab; label: string }[] = [
-    { key: 'quizzes', label: 'Weekly quizzes' }, { key: 'prizes', label: 'Prizes' }, { key: 'reports', label: 'Reports' }, { key: 'settings', label: 'Settings' },
+    { key: 'quizzes', label: 'Quizzes' }, { key: 'prizes', label: 'Prizes' }, { key: 'reports', label: 'Reports' }, { key: 'settings', label: 'Settings' },
   ];
-  protected readonly numberKeys: NumberKey[] = ['openHours', 'checkHours', 'pickDays', 'winners', 'prizePoints', 'minRedeem'];
+  protected readonly numberKeys: NumberKey[] = ['openHours', 'checkHours', 'pickDays', 'winners', 'prizePoints', 'minRedeem', 'openAtOnce'];
+  protected readonly stateFilter = signal<QuizStateFilter>('all');
+  protected readonly sponsorFilter = signal<QuizSponsorFilter>('all');
+  protected readonly shown = computed(() => (this.data()?.quizzes ?? []).filter((quiz) => matchesFilters(quiz, this.stateFilter(), this.sponsorFilter())));
   protected readonly tab = signal<Tab>('quizzes');
   protected readonly data = signal<Overview | null>(null);
   protected readonly failure = signal('');
@@ -319,9 +338,9 @@ export class QuizAdminComponent {
     await this.act(async () => this.reports.set((await this.quiz.admin<{ reports: Report[] }>('reports')).reports));
   }
 
-  protected async create(): Promise<void> {
+  protected async create(kind: QuizKind): Promise<void> {
     await this.act(async () => {
-      const { weekId } = await this.quiz.admin<{ weekId: string }>('createQuiz');
+      const { weekId } = await this.quiz.admin<{ weekId: string }>('createQuiz', { kind });
       await this.router.navigate(['/admin/quiz', weekId]);
     });
   }

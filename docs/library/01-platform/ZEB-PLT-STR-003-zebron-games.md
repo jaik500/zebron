@@ -3,13 +3,13 @@ id: ZEB-PLT-STR-003
 title: "Zebron Games: question bank, riddles, Risk It or Keep It, and live games (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
 approved_on:
 created: 2026-12-31
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review:
 classification: Internal
 language: en
@@ -168,7 +168,7 @@ This replaces rule 3 of section 3 for the Quiz of the Week: a question may be us
 
 ### 4.2 Several quizzes, and quizzes with a sponsor
 
-Today only one quiz can run at a time, and the **Quiz** button in RondConnect opens it directly.
+**Built on 1 January 2027,** for staging first. What differs from the plan: the button opens the list only when two or more quizzes can be played, otherwise the quiz itself; Admin keeps its name **Pick a Number**; and a quiz that is not the Quiz of the Week has **no prizes yet**.
 
 **For members,** the button opens a **Quizzes** page:
 
@@ -214,7 +214,7 @@ Today only one quiz can run at a time, and the **Quiz** button in RondConnect op
 
 A sponsor cannot create a quiz alone. An organization that wants its own quiz for its members will use the live games of step 3.
 
-**When:** 4.1 is useful at once. We build 4.2 when a second quiz or a first sponsor is certain; until then the page would show a list of one.
+**When:** the owner asked for it on 1 January 2027, before a first sponsor is certain. Members see no list until two quizzes are open.
 
 ## 5. Step 2: Risk It or Keep It
 
@@ -373,8 +373,8 @@ Each phase is tested on staging in English and French on a phone, documented wit
 | 9 | May people play a live game without an account? | Yes, with a nickname only. Otherwise birthdays and classes will not work |
 | 10 | Is it free for organizations? | Yes, until at least five use it regularly. Then decide the package |
 | 11 | The flexible quiz (section 4.1, with corrections and past quizzes) now, before the rest? | **Accepted 31 December 2026** ("Build them"). Built, for staging first. It is small, and no quiz is planned yet, so nothing is disturbed |
-| 12 | When do we build several quizzes and sponsors (section 4.2)? | When a second quiz or a first sponsor is certain |
-| 13 | Do we agree on the sponsor rules: paid before, questions by Zebron, totals only, always marked? | Yes |
+| 12 | When do we build several quizzes and sponsors (section 4.2)? | **Accepted 1 January 2027** ("Build it now"). Built, for staging first; prizes in these quizzes are not built |
+| 13 | Do we agree on the sponsor rules: paid before, questions by Zebron, totals only, always marked? | **Built this way** with decision 12. The owner can still change them |
 | 14 | May a question from a past quiz be used again when prizes are on? | No: its answer is public. Without prizes, yes. Built this way with decision 11; the owner can still change it |
 
 ## 13. Related documents
@@ -392,3 +392,4 @@ Each phase is tested on staging in English and French on a phone, documented wit
 | 0.2 | 2026-12-31 | Zebron platform team (written with Claude) | The owner's remarks: the number of questions and answers is a setting (section 4.1); several quizzes and sponsors (section 4.2). Decisions 11 to 13 added |
 | 0.3 | 2026-12-31 | Zebron platform team (written with Claude) | The owner's remarks: a quiz nobody has played can be corrected, also when it is open, and past quizzes can be used again (section 4.1). Decision 14 added |
 | 0.4 | 2026-12-31 | Zebron platform team (written with Claude) | Decision 11 accepted by the owner and section 4.1 built. The other decisions are still open |
+| 0.5 | 2027-01-01 | Zebron platform team (written with Claude) | Decision 12 accepted by the owner and section 4.2 built, without prizes |
