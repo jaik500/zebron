@@ -3,7 +3,7 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.12
+version: 0.13
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -56,6 +56,9 @@ Rules: ZEB-GOV-STD-001 §11. Add platform errors here as they get IDs.
 | ZPLT-OFR-002 | Someone other than an owner or administrator tries to write a letter | Low |
 | ZPLT-OFR-003 | The application is not at Offer, or there is no letter yet | Low |
 | ZPLT-OFR-004 | An offer letter could not be loaded or saved | Medium |
+| ZPLT-OFR-005 | An offer letter may not be emailed now (limit, sender or address) | Low |
+| ZPLT-OFR-006 | The PDF cannot show a character of the letter | Low |
+| ZPLT-OFR-007 | The email was not sent, or the letter changed meanwhile | Medium |
 | ZPLT-REV-001 | Reviews could not be loaded | Low |
 | ZPLT-REV-002 | A review or private feedback could not be sent or deleted | Medium |
 | ZPLT-REV-003 | A report of a review could not be sent | Medium |
@@ -346,7 +349,7 @@ ZEB-PLT-UM-002 §15.
 **Resolution:**
 1. The person corrects the field.
 
-**Must never happen:** a candidate, a manager writing the letter, or another organization reading or changing an offer letter; Zebron emailing the letter.
+**Must never happen:** a candidate, a manager writing the letter, or another organization reading or changing an offer letter; Zebron emailing the letter without a person pressing **Send by email** and confirming.
 
 **Related:** articles `offer-letters`, `dev-offer-letters`; ZEB-PLT-ARC-004 §11.
 
@@ -376,7 +379,7 @@ ZEB-PLT-UM-002 §15.
 **Resolution:**
 1. Working as designed; change the person's role only if the owner wants them to see and set pay.
 
-**Must never happen:** a candidate, a manager writing the letter, or another organization reading or changing an offer letter; Zebron emailing the letter.
+**Must never happen:** a candidate, a manager writing the letter, or another organization reading or changing an offer letter; Zebron emailing the letter without a person pressing **Send by email** and confirming.
 
 **Related:** articles `offer-letters`, `dev-offer-letters`; ZEB-PLT-ARC-004 §11.
 
@@ -408,7 +411,7 @@ ZEB-PLT-UM-002 §15.
 **Resolution:**
 1. The person sets the status, or saves the letter first.
 
-**Must never happen:** a candidate, a manager writing the letter, or another organization reading or changing an offer letter; Zebron emailing the letter.
+**Must never happen:** a candidate, a manager writing the letter, or another organization reading or changing an offer letter; Zebron emailing the letter without a person pressing **Send by email** and confirming.
 
 **Related:** articles `offer-letters`, `dev-offer-letters`; ZEB-PLT-ARC-004 §11.
 
@@ -441,9 +444,110 @@ ZEB-PLT-UM-002 §15.
 **Resolution:**
 1. Redeploy `jobApplicationAction` if it is missing; otherwise fix the logged error.
 
-**Must never happen:** a candidate, a manager writing the letter, or another organization reading or changing an offer letter; Zebron emailing the letter.
+**Must never happen:** a candidate, a manager writing the letter, or another organization reading or changing an offer letter; Zebron emailing the letter without a person pressing **Send by email** and confirming.
 
 **Related:** articles `offer-letters`, `dev-offer-letters`; ZEB-PLT-ARC-004 §11.
+
+---
+
+## ZPLT-OFR-005: An offer letter may not be emailed now
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (Jobs, offer letters) |
+| Severity | Low |
+| Message shown | One of: "This letter was already emailed 3 times today...", "Your organization already emailed 20 offer letters today...", "Zebron's emails for today are used up...", "Too many offer letters were emailed today...", "The email address on the application is not valid...", "You can't send from this mailbox...", "The organization must be active to send email", "Zebron emailed this letter, so it stays marked as sent", each ending (ZPLT-OFR-005). |
+| Where | **Send by email** in the offer letter window |
+| Since | 2027-01-01 (staging only until released) |
+
+**What the person sees:** the message in the window. Nothing was sent.
+
+**What the person can do:**
+1. Send the letter another way (print, WhatsApp, own email), then **Mark as sent**.
+2. Or try again tomorrow: the limits start again at midnight UTC.
+3. For a mailbox: choose another sender, or ask an owner to add you to it.
+
+**Possible causes:**
+- A daily limit is reached.
+- The person is not assigned to that mailbox, or it is turned off.
+- The candidate typed a wrong address.
+
+**Diagnostic steps (support):**
+1. Admin → Usage and costs: emails used today.
+2. `organizations/{id}/mailboxUsage/{day}` (`offerLetters`), `jobOfferLetters/{applicationId}` (`emailDay`, `emailCount`).
+
+**Resolution:**
+1. None usually needed. If the allowance is often used up, the owner decides about a paid email plan.
+
+**Must never happen:** a letter sent without a person's confirmation, to another address than the one on the application, or twice for one confirmation.
+
+**Related:** articles `offer-letters`, `dev-offer-letters`; ZEB-PLT-ARC-004 §12.
+
+---
+
+## ZPLT-OFR-006: The PDF cannot show a character of the letter
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (Jobs, offer letters) |
+| Severity | Low |
+| Message shown | "The PDF can't show a character of this letter. Change it, or use Print or save as PDF and send the letter yourself (ZPLT-OFR-006)." followed by the character in brackets. |
+| Where | **Send by email** in the offer letter window |
+| Since | 2027-01-01 (staging only until released) |
+
+**What the person sees:** the message, with the character. Nothing was sent.
+
+**What the person can do:**
+1. Change that character in the letter and save.
+2. Or use **Print or save as PDF** (it shows every character) and send it yourself.
+
+**Possible causes:**
+- A letter outside English and French, for example ɛ or ŋ in a name, or an emoji.
+
+**Diagnostic steps (support):**
+1. Read the character in brackets at the end of the message.
+
+**Resolution:**
+1. None: a limit of the PDF's font (`functions/src/offer-letter-pdf.ts`).
+
+**Must never happen:** a letter sent without a person's confirmation, to another address than the one on the application, or twice for one confirmation.
+
+**Related:** articles `offer-letters`, `dev-offer-letters`; ZEB-PLT-ARC-004 §12.
+
+---
+
+## ZPLT-OFR-007: The email was not sent, or the letter changed meanwhile
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (Jobs, offer letters) |
+| Severity | Medium |
+| Message shown | "The email could not be sent. Press Send again, or send the letter yourself", "The letter or the address changed meanwhile. Close this window, open the letter again and check it" or "This letter is being sent. Wait a moment, then open it again", each ending (ZPLT-OFR-007). |
+| Where | **Send by email** in the offer letter window |
+| Since | 2027-01-01 (staging only until released) |
+
+**What the person sees:** the message in the window. The letter is not marked as sent.
+
+**What the person can do:**
+1. Press **Send the letter** again: it is never sent twice.
+2. If the letter changed, close the window, open the letter and check it.
+
+**Possible causes:**
+- Resend is down or refused the email.
+- Somebody saved a new revision while the window was open.
+- The connection was lost.
+
+**Diagnostic steps (support):**
+1. Cloud Logging for `offerLetterEmail`.
+2. The Resend dashboard.
+3. `jobOfferLetters/{applicationId}/emails` (`status`).
+
+**Resolution:**
+1. Fix the logged error; if Resend is down, wait and send the letter by hand.
+
+**Must never happen:** a letter sent without a person's confirmation, to another address than the one on the application, or twice for one confirmation.
+
+**Related:** articles `offer-letters`, `dev-offer-letters`; ZEB-PLT-ARC-004 §12.
 
 ---
 
@@ -791,3 +895,4 @@ ZEB-PLT-UM-002 §15.
 | 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | ZPLT-WRK-001 to 022: My work (staging only) |
 | 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | ZPLT-WRK-001 to 022: My work is released on zebron.org |
 | 0.12 | 2026-12-31 | Zebron platform team (written with Claude) | ZPLT-QUZ-053 to 056, and the words of 004 and 017: quizzes with other numbers of questions, corrections, past quizzes |
+| 0.13 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-OFR-005 to 007: offer letters by email (staging only until released). Owner approval needed |

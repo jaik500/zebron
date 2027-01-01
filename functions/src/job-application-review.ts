@@ -14,8 +14,8 @@
  *
  * Offer letters (ZEB-PLT-ARC-004 phase 3, offer-letters.ts): actions
  * offerLetter, saveOfferLetter (owners and administrators), markOfferSent and
- * clearOfferSent (managers too). No email about letters (owner, 23 December
- * 2026); the letter is in jobOfferLetters, a summary on jobApplicationReviews.
+ * clearOfferSent (managers too). None of these emails anybody; "Send by email"
+ * is its own function (offer-letter-email.ts; owner, 1 January 2027); the letter is in jobOfferLetters, a summary on jobApplicationReviews.
  *
  * Owner decisions (22 December 2026): no emails to candidates on status
  * changes; scheduling or changing an interview sends ONE email (with a
@@ -77,7 +77,7 @@ function toReviewed(id: string, data: DocumentData, notes: string, offerLetter: 
 }
 
 /** Who may act on this application: the posting organization's staff, or a platform administrator. */
-async function authorize(request: CallableRequest<unknown>, application: DocumentData): Promise<OrganizationCaller | null> {
+export async function authorizeApplication(request: CallableRequest<unknown>, application: DocumentData): Promise<OrganizationCaller | null> {
   const organizationId = typeof application.organizationId === "string" ? application.organizationId : "";
   if (organizationId) {
     return loadOrganizationCaller(request, organizationId, 3, REFUSAL);
@@ -154,7 +154,7 @@ export const jobApplicationAction = onCall({ region: "us-central1" }, async (req
   const snap = await ref.get();
   const application = snap.data();
   if (!application) throw new HttpsError("not-found", "This application no longer exists.");
-  const caller = await authorize(request, application);
+  const caller = await authorizeApplication(request, application);
   const organizationId = typeof application.organizationId === "string" ? application.organizationId : "";
   const label = `${application.name ?? ""} · ${application.jobTitle ?? ""}`;
 

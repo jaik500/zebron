@@ -5,6 +5,9 @@
  *
  * The letter is a plain template: it makes no claim about legal review. The
  * page tells the organization to check it against local labour law.
+ *
+ * functions/src/offer-letter-text.ts holds the same wording for the PDF Zebron
+ * emails: change both together (tests/unit/offer-letter-email.test.ts compares).
  */
 
 export type OfferLanguage = 'en' | 'fr';
@@ -29,7 +32,35 @@ export interface OfferLetter {
   revision: number;
   updatedAt: number | null;
   updatedByName: string;
-  sent: { at: number | null; byName: string; note: string } | null;
+  sent: { at: number | null; byName: string; note: string; emailId?: string; notDelivered?: boolean } | null;
+  /** Emails Zebron sent of this letter, newest first. */
+  emails?: OfferLetterEmail[];
+}
+
+/** One email of a letter (functions/src/offer-letter-email-core.ts). */
+export interface OfferLetterEmail {
+  id: string;
+  revision: number;
+  at: number;
+  byName: string;
+  to: string;
+  senderName: string;
+  replyTo: string;
+  status: 'sending' | 'sent' | 'test' | 'failed' | 'not_delivered';
+}
+
+/** What the "Send by email" step shows before anything is sent. */
+export interface OfferEmailOptions {
+  to: string;
+  senders: Array<{ id: string; name: string; replyTo: string }>;
+  defaultSender: string;
+  left: number;
+  /** Why no letter may go today, or "". */
+  reason: string;
+  subject: string;
+  message: string;
+  /** Staging: this address gets no email. */
+  testOnly: boolean;
 }
 
 /** The letter in blocks, ready to show or print. */

@@ -29,7 +29,8 @@
  *
  * Processing flow:
  *   1. Verify the Resend (Svix) webhook signature.
- *   2. Confirm the event is email.received.
+ *   2. Confirm the event is email.received (or a failed delivery: an
+ *      offer letter is then marked "Not delivered").
  *   3. Retrieve the complete received email and attachment metadata.
  *   4. Resolve the destination mailbox.
  *   5. Store the message (idempotent: document ID = Resend email ID).
@@ -46,6 +47,7 @@ import {FieldValue, getFirestore} from "firebase-admin/firestore";
 
 import {recordEmailUsage} from "./email-usage";
 import {mayEmail} from "./environment";
+import {FAILED_DELIVERY_EVENTS} from "./offer-letter-email-core";
  
 // ============================================================
 // CONFIGURATION
@@ -472,6 +474,15 @@ export const receiveInboundEmail = onRequest(
       // 2. Only process inbound email events.
       // --------------------------------------------------------
  
+      // An offer letter that did not reach the candidate (offer-letter-email.ts).
+      // Loaded here: that file uses this one's addresses.
+      if (FAILED_DELIVERY_EVENTS.includes(event.type ?? "") && event.data?.email_id) {
+        const {recordDeliveryProblem} = await import("./offer-letter-email.js");
+        const recorded = await recordDeliveryProblem(event.data.email_id);
+        response.status(200).json({success: true, recorded});
+        return;
+      }
+
       if (event.type !== "email.received") {
         response.status(200).json({success: true, ignored: true});
         return;

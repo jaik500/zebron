@@ -251,8 +251,10 @@ security.
   interview email), CVs in Storage `jobApplications/{uid}/{jobId}/`; staff
   notes in `jobApplicationReviews`, no browser access; offer letters in
   `jobOfferLetters/{applicationId}` (phase 3; server-only, written by owners and
-  admins through `jobApplicationAction`, mailed by the organization, never by
-  Zebron); a Hired application links
+  admins through `jobApplicationAction`; emailed as a PDF only when a person presses
+  **Send by email** and confirms, function `offerLetterEmail`, exact copies in its
+  `emails` subcollection, `offerLetterDeliveries` finds a letter from a returned
+  email; ZEB-PLT-ARC-004 §12); a Hired application links
   to its employee record), `organizations/{id}/employees` (employee records,
   ZEB-PLT-ARC-004; only through `employeeAction`, no browser access; pay for
   owners and admins only; phase 2: `documents` subcollection with files in

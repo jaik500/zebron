@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.85
+version: 1.86
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -205,7 +205,8 @@ jobs".
 **Goal:** follow a candidate from CV to offer, and know what each side sees.
 
 > **Offer letters** have been on zebron.org since 23 December 2026. Zebron never
-> sends the letter: the employer does.
+> sends the letter by itself. **Send by email** (staging only until released) sends it
+> when a person presses it and confirms.
 
 **Demonstrate**
 
@@ -215,7 +216,10 @@ jobs".
 3. **Schedule interview**: one email and one phone notification.
 4. Status **Offer** → **Offer letter** → **Save letter** → **Print or save as
    PDF** → **Mark as sent**.
-5. The candidate's page again: a simple status, no notes, no letter.
+5. **Send by email** (staging only): the address in large letters, **Send from**, where
+   replies go, **See the attached PDF**, **Send the letter**, then **Emails sent by
+   Zebron**.
+6. The candidate's page again: a simple status, no notes, no letter.
 
 **Exercise (staging)**
 
@@ -224,7 +228,10 @@ jobs".
    interview.
 3. Set **Offer**, write the letter in French, save it, change the start date and
    save again. Look at the revision number.
-4. Compare with what the candidate sees.
+4. Press **Send by email**, read every line of the check, open the PDF, then **Send the
+   letter**. On staging an invented address gets no email: the list says **Test, no email
+   left**.
+5. Compare with what the candidate sees.
 
 **Check**
 
@@ -232,16 +239,19 @@ jobs".
 2. Who sends the offer letter?
 3. What does "Set the application to Offer first (ZPLT-OFR-003)" mean?
 4. Can a manager write the letter?
+5. The letter shows **Not delivered**. What does the manager do?
 
 **Answers**
 
 1. No, except for an interview (one email, and one more if it changes).
    Cancelling an interview sends none: the employer tells the candidate.
-2. The employer. Zebron never emails the letter and never shows it to the
-   candidate.
+2. The employer: with **Send by email**, or by hand and then **Mark as sent**. Zebron
+   sends nothing by itself and never shows the letter on the candidate's page.
 3. The application is at another status. Set it to Offer, then save the letter.
-4. No. Owners and administrators write it. A manager can open, print and mark it
-   as sent.
+4. No. Owners and administrators write it. A manager can open, print, email and mark
+   it as sent.
+5. Calls the candidate to check the address, sends the letter another way (WhatsApp,
+   paper), then presses **Mark as sent**.
 
 **Read more:** UM-001 §7; UM-003 §7; UM-002 §9. Articles: "Applying for a job on
 Zebron (CV and cover letter)", "Offer letters".
@@ -1884,3 +1894,4 @@ switch to the class lists (whole process)".
 | 1.83 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Owner approval needed |
 | 1.84 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: picture of the **My jobs** button. Owner approval needed |
 | 1.85 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: assigning a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
+| 1.86 | 2027-01-01 | Zebron platform team (written with Claude) | Module 4: **Send by email** for offer letters (staging only until released). Owner approval needed |

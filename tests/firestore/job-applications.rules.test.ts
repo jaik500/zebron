@@ -104,6 +104,10 @@ describe('Zebron Firestore Security Rules - job applications', () => {
       await assertFails(getDoc(doc(db, `jobOfferLetters/${ID}`)));
       await assertFails(getDocs(query(collection(db, 'jobOfferLetters'), where('organizationId', '==', 'org-1'))));
       await assertFails(setDoc(doc(db, `jobOfferLetters/${ID}`), { revision: 2 }));
+      // The exact copies of emailed letters, and the way back from a returned email.
+      await assertFails(getDoc(doc(db, `jobOfferLetters/${ID}/emails/one`)));
+      await assertFails(getDocs(collection(db, `jobOfferLetters/${ID}/emails`)));
+      await assertFails(getDoc(doc(db, 'offerLetterDeliveries/re_1')));
     }
     await assertFails(deleteDoc(doc(owner, `jobOfferLetters/${ID}`)));
   });
