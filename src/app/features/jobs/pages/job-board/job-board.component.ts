@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
 
@@ -11,6 +11,7 @@ import { LIST_FILTER, ListFilter } from '../../../../shared/list-filter';
 import { PageViewOptionsService } from '../../../../shared/page-view/page-view-options.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { I18nService } from '../../../../core/i18n/i18n.service';
+import { CountryCode } from '../../../../core/country/country';
 import { CountryService } from '../../../../core/country/country.service';
 
 const PAGE_SIZE = 20;
@@ -178,10 +179,10 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
       </div>
 
       <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
-        @if (store.loading() && !store.jobs().length) {
+        @if (store.loading() && (!store.jobs().length || store.jobsCountry() !== country())) {
           <p class="py-16 text-center text-sm text-gray-500">{{ 'Loading jobs…' | t }}</p>
         } @else if (store.error()) {
-          <div class="rounded-xl border border-red-200 bg-white p-6 text-center text-sm text-red-700">
+          <div class="rounded-xl border border-red-200 bg-white p-6 text-center text-sm text-red-700" role="alert">
             {{ store.error() }}
             <button type="button" (click)="reload()" class="ml-2 font-semibold underline">{{ 'Try again' | t }}</button>
           </div>
@@ -352,6 +353,7 @@ export class JobBoardComponent implements OnInit {
   protected readonly store = inject(JobStore);
   private readonly countryService = inject(CountryService);
   private readonly i18n = inject(I18nService);
+  protected readonly country = this.countryService.country;
   protected readonly countryName = computed(() => {
     const country = this.countryService.current();
     return this.i18n.language() === 'fr' ? country.nameFr : country.name;
@@ -450,9 +452,21 @@ export class JobBoardComponent implements OnInit {
       this.store.setWorkArrangement(next.arrangement);
     });
 
-    if (!this.store.jobs().length) {
-      void this.store.loadActiveJobs();
-    }
+    this.loadFor(this.countryService.country());
+  }
+
+  /** The list holds one country's jobs: another country chosen in the header needs its own. */
+  private readonly followCountry = effect(() => {
+    const country = this.countryService.country();
+    untracked(() => this.loadFor(country));
+  });
+
+  private askedFor: CountryCode | null = null;
+
+  private loadFor(country: CountryCode): void {
+    if (this.askedFor === country) return;
+    this.askedFor = country;
+    if (this.store.jobsCountry() !== country) void this.store.loadActiveJobs();
   }
 
   /** A filter as a pill: tinted when it is set. */

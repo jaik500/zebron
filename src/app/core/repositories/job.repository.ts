@@ -1,4 +1,5 @@
 import { InjectionToken } from '@angular/core';
+import { CountryCode } from '../country/country';
 import { Job } from '../models/job.model';
 
 export interface JobRepository {
@@ -6,7 +7,11 @@ export interface JobRepository {
 
   getJobs(): Promise<Job[]>;
 
-  getActiveJobs(): Promise<Job[]>;
+  /** The open jobs of one country, without their descriptions. */
+  getActiveJobs(country: CountryCode): Promise<Job[]>;
+
+  /** The start of each description, by job id, for keyword search. */
+  getJobExcerpts(country: CountryCode): Promise<Record<string, string>>;
 
   createJob(
     job: Omit<Job, 'id' | 'createdAt' | 'updatedAt'>,

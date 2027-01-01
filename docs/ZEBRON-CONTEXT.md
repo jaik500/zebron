@@ -74,7 +74,7 @@ branch `master`).
 
 ```
 src/
-  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml (1 h cache), /api/jobs/open (compact job board list, 5 min cache), /api/directory (published resources, categories, places, resource types, bootcamps for /resources and /bootcamps, 5 min cache), /api/market (active Market items for /market, 5 min cache), /api/admin/jobs (compact admin job list, platform admins), /api/insights and /api/admin/insights (Management dashboard, src/server/insights-*.ts), /api/pricing (published prices, 1 min cache, src/server/pricing.ts), link previews for /blog, /courses and /market items
+  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml (1 h cache), /api/jobs/open (every compact open job, 5 min cache) and, made from it, /api/jobs/list/<country> and /api/jobs/excerpts/<country> (the job board, src/server/job-lists.ts), /api/directory (published resources, categories, places, resource types, bootcamps for /resources and /bootcamps, 5 min cache), /api/market (active Market items for /market, 5 min cache), /api/home and /api/home/cameroon (numbers and newest lines of the home page and of /cm, 5 min cache, src/server/home-feed.ts), ready copies of the public list pages (src/server/page-cache.ts), /api/admin/jobs (compact admin job list, platform admins), /api/insights and /api/admin/insights (Management dashboard, src/server/insights-*.ts), /api/pricing (published prices, 1 min cache, src/server/pricing.ts), link previews for /blog, /courses and /market items
   app/
     app.routes.ts           all routes (large, lazy-loaded)
     app.routes.server.ts    which routes render on the server
@@ -642,11 +642,23 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   loads behind it (`JobStore.loadPublicJob(id, preview)`; blog posts,
   courses, community posts and companies the same way). Public lists every
   visitor reads come from a server.ts endpoint with a 5-minute copy
-  (`/api/jobs/open`, `/api/directory` via `DirectoryService`, `/api/market`
-  via `MarketService`); the blog
+  (`/api/jobs/list/<country>`, `/api/directory` via `DirectoryService`, `/api/market`
+  via `MarketService`, `/api/home` for the home page); the blog
   feed and /companies are kept 5 minutes of a visit. A thin bar
   (`zb-nav-progress`, app.ts) shows when a navigation takes over 150 ms.
   Article `dev-detail-page-loading`.
+- The rendered HTML of `/`, `/cm`, `/resources`, `/jobs`, `/blog`, `/courses/catalog`, `/kids`,
+  `/cm/jeux`, `/stories`, `/cm/histoires` and `/tax-calculator` is kept in
+  each server's memory per visitor country (`src/server/page-cache.ts`: 1
+  minute, then once more while it is made again, never over 5 minutes).
+  Nothing on these pages may depend on a cookie or the language header
+  while the server renders. Never add a page for signed-in people.
+- `/resources` and `/jobs` are drawn by the server with their list
+  (`forServerPage`, core/performance/drawn-by-server.ts). Pages the browser
+  builds show the top bar and grey lines until the app starts (`#zb-start` in
+  index.html).
+- Endless CSS animations run only from 1024 px up: on phones they keep the
+  processor busy for as long as the page is open.
 - New user-facing text goes through the `t` pipe, with French added.
 - Logging through `LoggerService`; audit records through `AuditService`
   (browser) or audit triggers (server).
