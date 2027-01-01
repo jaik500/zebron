@@ -1,0 +1,12 @@
+{
+  "name": "re2js",
+  "version": "2.99.0",
+  "description": "Zebron's small stand-in for re2js (see README.md)",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  }
+}
