@@ -57,6 +57,7 @@ import { subscriptionOverview } from "./subscriptions";
 
 const REGION = "us-central1";
 import {resendFetch} from "./environment";
+import {DEMO_NOT_SENT, isDemoOrganization} from "./demo/demo-core";
 const RESEND_API_URL = "https://api.resend.com/emails";
 const FROM = "Zebron <noreply@zebron.org>";
 
@@ -396,6 +397,7 @@ export const submitOrganizationServiceRequest = onCall(
   async (request) => {
     const data = (request.data ?? {}) as Record<string, unknown>;
     const organizationId = requireId(data.organizationId, "organizationId");
+    if (isDemoOrganization(organizationId)) throw new HttpsError("failed-precondition", DEMO_NOT_SENT);
     const type = clean(data.type) as ServiceRequestType;
     const reason = clean(data.reason).slice(0, 2000);
     const applicationId = clean(data.applicationId) || null;

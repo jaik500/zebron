@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.47
+version: 1.48
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -427,6 +427,8 @@ contact to the Zebron owner.
 | Fees of the school year is not up to date | It is worked out once an hour at most; the time is under the numbers. **Who owes** is always up to date |
 | Where does the school write its mission and vision? | **About our school**, on the dashboard and in EduCore's tabs. Owner, administrators and the editors they name write it |
 | Staff do not see what was written on About our school | It is a draft: the editor presses **Publish**. Or the section is hidden or for the editors only, or the whole page is switched off (**Show this page to staff**) |
+| My stock is gone, or my sales are wrong, and there is a yellow band (staging only) | They are in the demo. **Go to my organization**. What they typed in the demo cannot be moved |
+| The demo says ZPLT-DEM-002, 003 or 004 (staging only) | 002: wait a minute. 003: **Switch on** again. 004: the demo space is off in the Control Center |
 | I cannot change About our school (ZPLT-ABT-001) | The owner or an administrator names the person under **Who may edit this page** |
 | I do not see the card **My work** | It needs the Staff role or higher in that organization |
 | A colleague is not in the list when I give a task | The person is a member, not staff. A manager gives them the Staff role, if they work there |
@@ -990,3 +992,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.45 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
 | 1.46 | 2027-01-01 | Zebron platform team (written with Claude) | Questions about several quizzes and sponsors (staging only). Owner approval needed |
 | 1.47 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
+| 1.48 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space (staging only). Owner approval needed |

@@ -12,6 +12,7 @@ import { quotaDay } from "./chat-translation-policy";
 import { EMAIL_FREE_DAILY_LIMIT, EMAIL_FREE_MONTHLY_LIMIT } from "./email-usage";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { PLATFORM_KEY, type UsageMetric, cleanText, keyOf, safeKey } from "./usage-record";
+import {isDemoOrganization} from "./demo/demo-core";
 
 export { recordUsage } from "./usage-record";
 
@@ -220,6 +221,7 @@ export const getUsageOverview = onCall({ region: REGION, timeoutSeconds: 300, me
   const trendStart = new Date(now.getTime() - 29 * 86400000).toISOString().slice(0, 10);
   for (const document of usage.docs) {
     const data = document.data();
+    if (isDemoOrganization(data.key)) continue;
     const entry = row(clean(data.key) || PLATFORM_KEY);
     const docMonth = clean(data.month);
     if (docMonth === month) {
@@ -241,6 +243,7 @@ export const getUsageOverview = onCall({ region: REGION, timeoutSeconds: 300, me
     }
   }
   for (const document of storage.docs) {
+    if (isDemoOrganization(document.id)) continue;
     const entry = row(document.id);
     entry.storageBytes = Number(document.get("bytes") ?? 0);
     entry.storageFiles = Number(document.get("files") ?? 0);

@@ -764,10 +764,14 @@ screenshot is fine).
 
 ## 12. Known issues and backlog
 
-- Demo space (plan ZEB-PLT-ARC-011, decisions accepted 1 January 2027, phase 1
-  being built): example data for customers in a separate demo organization, never
-  among real records. New code that lists, emails, charges or publishes every
-  active organization will need to leave demos out.
+- Demo space (ZEB-PLT-ARC-011, phase 1 built 1 January 2027, not released):
+  an organization's own demo with invented data. Its id is `demo_` + the real
+  id; `isDemoOrganization(id)` (`functions/src/demo/demo-core.ts`,
+  `src/app/core/demo/demo-page.ts`) needs no read. `demoSpaceAction` and
+  `demoSpaceDaily` (`functions/src/demo/`); state in `demoSpaces/{org}`,
+  switch in `platformConfig/demoSpace`. A new application adds its example set
+  to `DEMO_SETS`. **Any new feature that lists, counts, charges, emails or
+  publishes organizations must leave demos out.** Not in the till yet (phase 2).
 - Organization configuration (found 23 Dec 2026, not fixed): the page
   `/partner/dashboard/settings` (Country and business, Members, Notifications)
   has no link and its address opens the organization chooser; the onboarding

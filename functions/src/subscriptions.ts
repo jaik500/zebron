@@ -17,6 +17,7 @@ import {
   addDays, afterPayment, applicationsToPause, documentNumber, dueDay, includedTax, lastDayOn, nextStep, paidApplications, periodDays,
   readDay, referenceKey, shownStatus, stageWhenSent, todayFor,
 } from "./subscriptions-core";
+import {isDemoOrganization} from "./demo/demo-core";
 
 /**
  * Subscriptions paid by hand (ZEB-PLT-ARC-010). A platform administrator
@@ -420,7 +421,7 @@ async function list() {
       };
     }),
     settings: readSettings(settings.data()),
-    organizations: organizations.docs.filter((item) => isOpen(item.data()))
+    organizations: organizations.docs.filter((item) => isOpen(item.data()) && !isDemoOrganization(item.id))
       .map((item) => ({id: item.id, name: text(item.get("name")) || text(item.get("organizationName")) || item.id, currency: item.get("currency") === "XAF" ? "XAF" : "USD"}))
       .sort((a, b) => a.name.localeCompare(b.name)),
     items: items.map((item) => ({id: item.id, name: priceItemTitle(item, "en"), applications: item.applications, prices: item.prices})),

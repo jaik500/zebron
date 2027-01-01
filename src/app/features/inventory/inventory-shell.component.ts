@@ -11,6 +11,7 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { MatMenuModule } from '@angular/material/menu';
 
 import { PageBarComponent } from '../../shared/components/page-bar/page-bar.component';
+import { DemoOfferComponent } from '../partner/demo/demo-offer.component';
 import { ApprovalsService } from './approvals/approvals.service';
 import { BarItem, InventoryBar } from './inventory-bar.service';
 import { CURRENCIES, LOCATION_KINDS, LOCATION_LABELS } from './inventory-model';
@@ -30,11 +31,11 @@ const LAST_PAGES = 'zb-inventory-pages';
   selector: 'app-inventory-shell',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, MatIconModule, MatMenuModule, NgTemplateOutlet, RouterLink, RouterOutlet, TranslatePipe, PageBarComponent],
+  imports: [DemoOfferComponent, FormsModule, MatIconModule, MatMenuModule, NgTemplateOutlet, RouterLink, RouterOutlet, TranslatePipe, PageBarComponent],
   template: `
     <div class="mt-16 min-h-screen bg-gray-50 pb-24" [style.--inventory-head]="headHeight() + 'px'">
       <!-- Stays under the Zebron header while the page scrolls. Phones: without the page list, to leave room. -->
-      <div #head class="sticky top-14 z-30" data-testid="inventory-head">
+      <div #head class="sticky top-[calc(3.5rem+var(--zb-demo-band,0px))] z-30" data-testid="inventory-head">
       <app-page-bar icon="inventory_2" [title]="'Assets and inventory' | t" [text]="'Assets and inventory' | t">
         @if (inventory.state() === 'ready' && inventory.isStaff()) {
           @if (bar.search(); as search) {
@@ -127,6 +128,7 @@ const LAST_PAGES = 'zb-inventory-pages';
           }
           @case ('setup') {
             @if (inventory.isAdmin()) {
+              <app-demo-offer [organizationId]="organizationId()" />
               <form class="card mx-auto max-w-xl p-5" (ngSubmit)="setUp()" data-testid="inventory-setup">
                 <h2 class="m-0 text-lg font-semibold text-navy">{{ 'Set up Assets & Inventory' | t }}</h2>
                 <p class="mt-1 text-sm text-slate-600">{{ 'This adds common item types (laptop, phone, licence, internet line and others). You can change everything later under Rules.' | t }}</p>
@@ -201,7 +203,7 @@ export class InventoryShellComponent {
   protected locationName = '';
   protected locationKind = 'office';
 
-  private readonly organizationId = computed(() => this.params()?.get('organizationId') ?? '');
+  protected readonly organizationId = computed(() => this.params()?.get('organizationId') ?? '');
   protected readonly base = computed(() => `/partner/org/${this.organizationId()}/inventory`);
 
   protected readonly rules: MenuPage = RULES_PAGE;

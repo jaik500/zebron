@@ -17,6 +17,8 @@ export interface PartnerOrganizationFields {
   active?: boolean | null;
   ownerUserId?: string | null;
   approvedAt?: unknown;
+  /** An organization's demo space (ZEB-PLT-ARC-011). */
+  demo?: boolean;
 }
 
 const PARTNER_STATUSES = new Set(['onboarding', 'active']);
@@ -36,7 +38,12 @@ export function isPartnerOrganization(
 export function partnerOrganizations<T extends PartnerOrganizationFields>(
   organizations: readonly (T | null | undefined)[],
 ): T[] {
-  return organizations.filter((organization): organization is T =>
+  const partners = organizations.filter((organization): organization is T =>
     isPartnerOrganization(organization),
   );
+  // Demos last: the first organization is the one that opens by itself.
+  return [
+    ...partners.filter((organization) => !organization.demo),
+    ...partners.filter((organization) => organization.demo),
+  ];
 }

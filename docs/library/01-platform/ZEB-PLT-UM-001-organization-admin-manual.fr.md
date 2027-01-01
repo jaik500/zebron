@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.55
+version: 1.56
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -403,6 +403,39 @@ pouvez être plus strict pour **Zebron POS** et **Équipements et inventaire**.
 - Le changement s'applique tout de suite. Une caisse sans internet suit dès qu'elle est de nouveau en ligne.
 - Une vente déjà faite à la caisse est toujours acceptée : aucune vente n'est perdue.
 - Chaque changement figure dans le journal d'audit.
+
+### Essayer Zebron avec une démo (propriétaires et administrateurs)
+
+> Sur le site d’essai seulement depuis le 1er janvier 2027 ; pas encore sur zebron.org.
+
+La démo est une deuxième organisation avec des données inventées : un petit
+supermarché avec des produits, des fournisseurs, des commandes et du matériel dans
+**Équipements et inventaire**. Vous pouvez tout y essayer, modifier et supprimer.
+Vos propres données ne changent jamais, rien n’est envoyé à personne, et c’est
+gratuit.
+
+1. Ouvrez **Administration** et dépliez **Démo**.
+2. Choisissez **Activer**. La préparation peut prendre une minute.
+3. Choisissez **Ouvrir la démo**. Elle est aussi dans la liste de vos
+   organisations, sous le nom « Mon magasin (Démo) ».
+4. Une bande jaune sur chaque page dit **Démo : rien ici n’est réel.** Pour
+   revenir, choisissez **Aller à mon organisation** (sur un téléphone :
+   **Quitter la démo**).
+
+| Vous voulez | Faites ceci dans **Administration → Démo** de votre propre organisation |
+| --- | --- |
+| Remettre les exemples | **Recommencer**. Ce que vous avez fait dans la démo est supprimé ; Zebron demande d’abord |
+| Fermer la démo | **Désactiver**. Elle est gardée 30 jours, puis supprimée. **Activer** la fait revenir |
+| Laisser le personnel s’exercer | Cochez **Le personnel peut aussi utiliser la démo**. Sinon, seuls les gestionnaires, les administrateurs et les propriétaires la voient |
+
+- Chacun a dans la démo le même rôle que dans votre organisation.
+- Depuis la démo, vous ne pouvez pas envoyer d’e-mail, inviter quelqu’un ni
+  demander un service à Zebron.
+- Les papiers et fichiers faits dans la démo portent le mot DEMO.
+- N’y saisissez pas de vrais noms, prix ou clients. Rien ne peut passer de la
+  démo à votre propre organisation.
+- Une démo que personne n’ouvre pendant 60 jours est désactivée ; le propriétaire
+  reçoit un avis dans la cloche une semaine avant.
 
 ## 7. Personnalisation (propriétaires et administrateurs)
 
@@ -1008,3 +1041,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.53 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : **Envoyer par e-mail** pour les lettres d’offre, avec images (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.54 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la carte Abonnement, factures, reçus, rappels et pauses (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.55 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |
+| 1.56 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Essayer Zebron avec une démo (staging seulement). Approbation du propriétaire nécessaire |

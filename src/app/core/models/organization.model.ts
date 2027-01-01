@@ -33,6 +33,10 @@ export interface Organization {
   id: string;
   name: string;
 
+  /** The demo space of `demoOf` (functions/src/demo): only functions write it. */
+  demo?: boolean;
+  demoOf?: string;
+
   /**
    * Official business or registration number.
    */

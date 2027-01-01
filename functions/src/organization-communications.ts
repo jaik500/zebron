@@ -1,3 +1,4 @@
+import {DEMO_NOT_SENT, isDemoOrganization} from "./demo/demo-core";
 import { randomUUID } from "node:crypto";
  
 import { getAuth } from "firebase-admin/auth";
@@ -840,6 +841,7 @@ export const sendOrganizationCommunication = onCall(
     const data = request.data as CommunicationRequest;
  
     const organizationId = cleanString(data?.organizationId);
+    if (isDemoOrganization(organizationId)) throw new HttpsError("failed-precondition", DEMO_NOT_SENT);
  
     /**
      * The subject is sent exactly as the sender submitted it.

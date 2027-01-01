@@ -8,6 +8,7 @@ import {
   applicationDatabaseFor, dataRegionFor, isApplicationDatabase, savedDataRegion,
 } from "./organization-data-home";
 import {accessOf} from "./application-access-core";
+import {isDemoOrganization} from "./demo/demo-core";
 import {isPosTenantActive, tillStaffValue} from "./pos-tenant-policy";
 
 /**
@@ -77,6 +78,12 @@ export async function syncPosTenant(organizationId: string): Promise<void> {
     platform.doc(`organizations/${organizationId}/dataDeletions/assets-inventory`).get(),
   ]);
   const tenantRef = pos.doc(`tenants/${organizationId}`);
+
+  if (isDemoOrganization(organizationId) && !organization.exists) {
+    // A deleted demo leaves nothing behind (demo/demo-space.ts).
+    await tenantRef.delete();
+    return;
+  }
 
   if (!entitlement.exists && !inventoryEntitlement.exists &&
     !educoreEntitlement.exists) {

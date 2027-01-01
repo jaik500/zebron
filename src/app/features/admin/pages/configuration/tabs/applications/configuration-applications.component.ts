@@ -27,6 +27,7 @@ import { LoggerService } from '../../../../../../core/services/logger.service';
 
 import { NotificationService } from '../../../../../../core/services/notification.service';
 
+import { AdminDemoSpaceComponent } from '../../../../shared/admin-demo-space.component';
 import { ConfirmationService } from '../../../../../../core/services/confirmation.service';
 
 /*
@@ -58,6 +59,7 @@ import {
   standalone: true,
 
   imports: [
+    AdminDemoSpaceComponent,
     MatButtonModule,
     MatCardModule,
     MatChipsModule,
@@ -1191,6 +1193,8 @@ import {
           }
         </div>
       }
+
+      <app-admin-demo-space />
     </section>
   `,
 })

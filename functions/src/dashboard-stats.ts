@@ -6,6 +6,7 @@ import { onSchedule } from "firebase-functions/v2/scheduler";
 
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { assignedKey, readAssignedZebronProgress, zebronCourseDone } from "./zebron-assignment-progress";
+import {isDemoOrganization} from "./demo/demo-core";
 
 /**
  * Shared Dashboard Engine: org-wide summaries for dashboard widgets.
@@ -90,6 +91,7 @@ export const refreshDashboardStatsNightly = onSchedule(
     const organizations = await db.collection("organizations").limit(MAX_ORGANIZATIONS).get();
 
     const candidates = organizations.docs.filter((organization) => {
+      if (isDemoOrganization(organization.id)) return false;
       const status = organization.get("status") ?? (organization.get("active") === false ? "suspended" : "active");
       return status === "active";
     });

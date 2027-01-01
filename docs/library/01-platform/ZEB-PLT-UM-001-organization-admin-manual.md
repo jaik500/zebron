@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.55
+version: 1.56
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -373,6 +373,36 @@ stricter for **Zebron POS** and **Assets & Inventory**.
 - It applies at once. A till without internet follows when it is online again.
 - A sale already made on a till is always accepted, so no sale is lost.
 - Every change is in the audit log.
+
+### Trying Zebron with a demo (owners and administrators)
+
+> On the trial site only since 1 January 2027; not on zebron.org yet.
+
+The demo is a second organization with invented data: a small supermarket with
+products, suppliers, orders and equipment in **Assets & Inventory**. You can
+press, change and delete everything in it. Your own data never changes, nothing
+is sent to anyone, and it is free.
+
+1. Open **Administration** and expand **Demo**.
+2. Choose **Switch on**. Preparing it can take a minute.
+3. Choose **Open the demo**. It is also in your list of organizations, as
+   "My shop (Demo)".
+4. A yellow band on every page says **Demo: nothing here is real.** To go back,
+   choose **Go to my organization** (on a phone: **Leave the demo**).
+
+| You want to | Do this in **Administration → Demo** of your own organization |
+| --- | --- |
+| Put the examples back | **Start again**. What you did in the demo is deleted; it asks first |
+| Close the demo | **Switch off**. It is kept for 30 days, then deleted. **Switch on** brings it back |
+| Let staff practice | Tick **Staff may use the demo too**. Otherwise only managers, administrators and owners see it |
+
+- Everyone has the same role in the demo as in your organization.
+- From the demo you cannot send email, invite people or ask Zebron for a service.
+- Papers and files made in the demo say DEMO.
+- Do not type real names, prices or customers there. Nothing can be moved from
+  the demo to your own organization.
+- A demo nobody opens for 60 days is switched off; the owner gets a notice in
+  the bell a week before.
 
 ## 7. Branding (owners and administrators)
 
@@ -919,3 +949,4 @@ reason on that page; contact Zebron.
 | 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §7, §11: **Send by email** for offer letters, with pictures (released on 1 January 2027, ZEB-PLT-RN-172). Approved by the Zebron owner on 1 January 2027 |
 | 1.54 | 2027-01-01 | Zebron platform team (written with Claude) | §8: the Subscription card, invoices, receipts, reminders and pauses (staging only). Owner approval needed |
 | 1.55 | 2027-01-01 | Zebron platform team (written with Claude) | §8: Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
+| 1.56 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Trying Zebron with a demo (staging only). Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.95
+version: 1.96
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -752,6 +752,28 @@ Articles: "Partner roles: what each role can do", "Inviting people and changing
 roles", "Contract & Billing and requests to Zebron", "Organization admin FAQ".
 
 ---
+
+**Third part: the demo space (10 minutes, staging only)**
+
+A customer who sees only empty pages does not understand the application. The
+demo is their own second organization, filled with an invented supermarket.
+
+1. As a platform administrator: **Admin → Control Center → Applications**, at the
+   bottom **Demo space**: tick **Customers may use the demo space** and **Zebron
+   Assets & Inventory**.
+2. As owner: **Administration**, expand **Demo**, **Switch on**, then **Open the
+   demo**. Look for the yellow band.
+3. In the demo: **Assets and inventory**, approve the request for oil and milk
+   powder, and receive the rest of the order that arrived in part.
+4. Back in your own organization: show that its stock did not change. Then
+   **Start again**, and show that the request waits once more. **Switch off**.
+
+*Check:* Who sees the demo? (Owner, administrators, managers; staff only when the
+owner ticks it.) Can a customer move a product from the demo to the real shop?
+(No.) How long is it kept after **Switch off**? (30 days.)
+
+*Common mistake:* setting up the real shop inside the demo. Show the yellow band
+first, every time.
 
 ## Module 12. Appointments
 
@@ -2058,3 +2080,4 @@ switch to the class lists (whole process)".
 | 1.93 | 2027-01-01 | Zebron platform team (written with Claude) | Modules 9 and 15: several quizzes, and a quiz with a sponsor from the agreement to the totals (staging only). Owner approval needed |
 | 1.94 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: **Import questions** is on zebron.org since 1 January 2027 (ZEB-PLT-RN-179). Owner approval needed |
 | 1.95 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
+| 1.96 | 2027-01-01 | Zebron platform team (written with Claude) | Module 11: the demo space (staging only). Owner approval needed |

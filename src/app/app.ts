@@ -45,6 +45,8 @@ import { resetZoomWhenIdle } from './core/services/idle-zoom-reset';
 import { ChatCallPanelComponent } from './features/community/chat/components/chat-call-panel/chat-call-panel.component';
 
 import { AppointmentReminderComponent } from './features/appointments/reminder/appointment-reminder.component';
+import { isDemoOrganization } from './core/demo/demo-page';
+import { DemoBandComponent } from './features/partner/demo/demo-band.component';
 import { ClosedPageComponent } from './core/site-status/closed-page.component';
 import { blockedPage } from './core/site-status/site-status';
 import { SiteStatusService } from './core/site-status/site-status.service';
@@ -67,6 +69,7 @@ import { TranslatePipe } from './core/i18n/translate.pipe';
     ChatCallPanelComponent, TranslatePipe,
     ClosedPageComponent,
     AppointmentReminderComponent,
+    DemoBandComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -100,7 +103,7 @@ import { TranslatePipe } from './core/i18n/translate.pipe';
       <!-- The header is 56px (h-14); pages still leave 64px (mt-16 / pt-16),
            so pull them up by the 8px difference. -->
       <!-- min-h-dvh: the footer starts below the first screen, so it does not jump down while a page loads (layout shift). -->
-      <main class="min-h-dvh flex-1" [class.-mt-2]="showHeader() && !bookingPage()" [class.pt-14]="showHeader() && bookingPage() && signedIn()">
+      <main class="min-h-dvh flex-1" [style.--zb-demo-band]="demoOrganizationId() ? '2.25rem' : null" [class.-mt-2]="showHeader() && !bookingPage()" [class.pt-14]="showHeader() && bookingPage() && signedIn()">
         @if (siteStatus.status().maintenance && !closed()) {
           <!-- Platform administrators (and the pages that stay open) in maintenance mode. -->
           <p class="fixed inset-x-0 bottom-0 z-[900] bg-red-700 px-3 py-1.5 text-center text-xs font-semibold text-white" role="status">{{ 'Maintenance mode is on: only platform administrators can use Zebron.' | t }}</p>
@@ -109,7 +112,11 @@ import { TranslatePipe } from './core/i18n/translate.pipe';
           <app-closed-page [blocked]="blocked" [message]="siteStatus.status().message" />
         }
         <!-- Hidden, not removed: taking the outlet away leaves pages rendered by the server on screen. -->
-        <div [class.contents]="!closed()" [class.hidden]="!!closed()">
+        @if (demoOrganizationId(); as demoId) {
+          <app-demo-band [organizationId]="demoId" />
+        }
+        <!-- In a demo the page starts right under the band, which already leaves the room for the header. -->
+        <div [class.contents]="!closed() && !demoOrganizationId()" [class.-mt-16]="!!demoOrganizationId()" [class.hidden]="!!closed()">
           <router-outlet />
         </div>
       </main>
@@ -338,6 +345,12 @@ export class App {
   private isChatRoute(url: string): boolean {
     return /\/community\/chat(?:[/?#]|$)/.test(url) || isKidsRoute(url) || isStoriesRoute(url);
   }
+
+  /** The demo organization of the open page (ZEB-PLT-ARC-011). */
+  protected readonly demoOrganizationId = computed(() => {
+    const id = this.assistantOrganizationId();
+    return isDemoOrganization(id) ? id : null;
+  });
 
   private organizationIdFrom(url: string): string | null {
     const match = /^\/partner\/org\/([^/?#]+)/.exec(url);

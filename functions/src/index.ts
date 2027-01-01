@@ -2843,6 +2843,7 @@ export { offerLetterEmail } from "./offer-letter-email";
 export { employeeAction } from "./employees";
 export { employeeRetentionCleanup } from "./employees-retention";
 export { inventoryAction } from "./inventory/inventory-action";
+export { demoSpaceAction, demoSpaceDaily } from "./demo/demo-space";
 export { educoreAction } from "./educore/educore-action";
 export { educorePortal } from "./educore/educore-portal";
 export { refreshInventorySummaries } from "./inventory/inventory-daily";

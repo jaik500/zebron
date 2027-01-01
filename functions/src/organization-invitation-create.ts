@@ -15,6 +15,7 @@ import {
 import {
   isPlatformAdministrator,
 } from "./platform-admin-authorization";
+import {DEMO_NOT_SENT, isDemoOrganization} from "./demo/demo-core";
 
 const INVITATION_EXPIRATION_DAYS = 7;
 
@@ -103,6 +104,8 @@ export const createOrganizationInvitation = onCall(
         "organizationId is required.",
       );
     }
+
+    if (isDemoOrganization(organizationId)) throw new HttpsError("failed-precondition", DEMO_NOT_SENT);
 
     if (!email) {
       throw new HttpsError(

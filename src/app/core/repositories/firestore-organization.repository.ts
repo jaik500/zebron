@@ -1,3 +1,4 @@
+import { isDemoOrganization } from '../demo/demo-page';
 import { Injectable } from '@angular/core';
 
 import {
@@ -63,6 +64,9 @@ export class FirestoreOrganizationRepository
           id: document.id,
           ...document.data(),
         }) as Organization,
+    ).filter(
+      // The demo spaces of customers are not customers (ZEB-PLT-ARC-011).
+      (organization) => !isDemoOrganization(organization.id),
     );
   }
 

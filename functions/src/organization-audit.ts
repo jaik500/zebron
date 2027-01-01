@@ -14,6 +14,8 @@ import {
   onDocumentWrittenWithAuthContext,
 } from "firebase-functions/v2/firestore";
 
+import { isDemoOrganization } from "./demo/demo-core";
+
 /**
  * Organization audit log.
  *
@@ -262,7 +264,8 @@ async function record(
     collection.organizationId(event.params, current) ??
     (before ? collection.organizationId(event.params, before) : null);
 
-  if (!organizationId) {
+  // A demo keeps no history: its deletion would write new entries below it.
+  if (!organizationId || isDemoOrganization(organizationId)) {
     return;
   }
 

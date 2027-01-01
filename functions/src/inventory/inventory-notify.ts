@@ -2,6 +2,7 @@
 /** In-app notifications of Assets & Inventory (the bell). Never an email, SMS or phone notification. */
 import {FieldValue, getFirestore} from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
+import {isDemoLink} from "../demo/demo-core";
 
 /** The language of an organization's notifications: its default language. */
 export async function organizationLanguage(organizationId: string): Promise<"en" | "fr"> {
@@ -11,7 +12,8 @@ export async function organizationLanguage(organizationId: string): Promise<"en"
 
 /** Never throws: a notification must not undo the action that caused it. */
 export async function notifyPeople(uids: string[], id: string, message: {title: string; body: string; link: string}): Promise<void> {
-  if (!uids.length) return;
+  // A demo rings nobody's bell: it would stand among real news.
+  if (!uids.length || isDemoLink(message.link)) return;
   const db = getFirestore();
   const batch = db.batch();
   for (const uid of uids) {

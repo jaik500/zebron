@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.95
+version: 1.96
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -800,6 +800,29 @@ and changing roles », « Contract & Billing and requests to Zebron », « Organ
 admin FAQ ».
 
 ---
+
+**Troisième partie : la démo (10 minutes, staging seulement)**
+
+Un client qui ne voit que des pages vides ne comprend pas l’application. La démo est
+sa propre deuxième organisation, remplie avec un supermarché inventé.
+
+1. Comme administrateur de la plateforme : **Admin → Control Center →
+   Applications**, en bas **Espace de démo** : cochez **Les clients peuvent utiliser
+   la démo** et **Zebron Assets & Inventory**.
+2. Comme propriétaire : **Administration**, dépliez **Démo**, **Activer**, puis
+   **Ouvrir la démo**. Cherchez la bande jaune.
+3. Dans la démo : **Équipements et inventaire**, approuvez la demande d’huile et de
+   lait en poudre, et recevez le reste de la commande arrivée en partie.
+4. De retour dans votre organisation : montrez que son stock n’a pas changé. Puis
+   **Recommencer**, et montrez que la demande attend de nouveau. **Désactiver**.
+
+*Vérification :* Qui voit la démo ? (Le propriétaire, les administrateurs, les
+gestionnaires ; le personnel seulement si le propriétaire le coche.) Un client
+peut-il passer un produit de la démo à son vrai magasin ? (Non.) Combien de temps
+est-elle gardée après **Désactiver** ? (30 jours.)
+
+*Erreur fréquente :* configurer le vrai magasin dans la démo. Montrez d’abord la
+bande jaune, à chaque fois.
 
 ## Module 12. Rendez-vous
 
@@ -2174,3 +2197,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.93 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 9 et 15 : plusieurs quiz, et un quiz avec un sponsor, de l’accord aux totaux (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.94 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : **Import questions** est sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-179). Approbation du propriétaire nécessaire |
 | 1.95 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Plusieurs quiz et les quiz avec un sponsor sont sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-180). Approbation du propriétaire nécessaire |
+| 1.96 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : la démo (staging seulement). Approbation du propriétaire nécessaire |

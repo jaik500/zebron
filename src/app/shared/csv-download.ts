@@ -8,6 +8,8 @@
  * with a byte-order mark so Excel opens accents correctly.
  */
 
+import { isDemoPage } from '../core/demo/demo-page';
+
 export type CsvCell = string | number | boolean | Date | null | undefined;
 
 export function toCsv(rows: readonly (readonly CsvCell[])[]): string {
@@ -37,7 +39,7 @@ export function downloadCsv(name: string, rows: readonly (readonly CsvCell[])[])
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `${fileSlug(name)}-${new Date().toISOString().slice(0, 10)}.csv`;
+  link.download = `${isDemoPage() ? 'demo-' : ''}${fileSlug(name)}-${new Date().toISOString().slice(0, 10)}.csv`;
   link.click();
   URL.revokeObjectURL(url);
 }

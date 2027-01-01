@@ -12,6 +12,7 @@ import { FR_BLOG } from './blog';
 import { FR_COMMON } from './common';
 import { FR_COMMUNITIES } from './communities';
 import { FR_COURSES } from './courses';
+import { FR_DEMO } from './demo';
 import { FR_DOCUMENTS } from './documents';
 import { FR_EDUCORE } from './educore';
 import { FR_GROUPS } from './groups';
@@ -50,6 +51,7 @@ export const FRENCH: Readonly<Record<string, string>> = {
   ...FR_COMMON,
   ...FR_COMMUNITIES,
   ...FR_COURSES,
+  ...FR_DEMO,
   ...FR_DOCUMENTS,
   ...FR_GROUPS,
   ...FR_LEARNING,

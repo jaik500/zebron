@@ -46,6 +46,7 @@ import {
 
 const REGION = "us-central1";
 import {resendFetch} from "./environment";
+import {DEMO_NOT_SENT, isDemoOrganization} from "./demo/demo-core";
 const RESEND_API_URL = "https://api.resend.com/emails";
 const FROM_ADDRESS = "noreply@zebron.org";
 const PLATFORM_SENDER_NAME = "Zebron";
@@ -95,6 +96,7 @@ export const sendOrganizationMailboxEmail = onCall(
     const data = (request.data ?? {}) as MailboxSendRequest;
 
     const organizationId = clean(data.organizationId);
+    if (isDemoOrganization(organizationId)) throw new HttpsError("failed-precondition", DEMO_NOT_SENT);
     const subject = cleanSubject(data.subject);
     const message = clean(data.message);
     const to = cleanAddressList(data.to);

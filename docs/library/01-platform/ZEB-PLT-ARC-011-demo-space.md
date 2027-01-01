@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-011
 title: "Demo space: example data in every application, switched on and off (plan)"
 application: Platform
 type: Architecture
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Demo space: example data in every application, switched on and off (plan)
 
-**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is being built.
+**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is built and tested on the local test database; section 14 says where it differs from the plan. It is not on staging yet.
 
 ## 1. The goal
 
@@ -195,9 +195,30 @@ Read in the code on 1 January 2027: how an organization reaches the applications
 
 **Not checked yet:** every page that lists organizations; the cost of one demo; whether each application can be filled without its own functions; the rest of what the till keeps on the device (Firestore's own copy, the till's registration). Phase 1 starts with the first three, phase 2 with the last.
 
+## 14. Phase 1 as built (1 January 2027)
+
+| Subject | As built | Instead of |
+| --- | --- | --- |
+| The id | `demo_` and the real id. Real ids start with `org_`, so the id alone tells a demo from a real organization, without a read | A read of the organization |
+| State | `demoSpaces/{organizationId}` (functions only) and `platformConfig/demoSpace` (the Control Center) | |
+| Filling | In one call, through the application's own actions (`INVENTORY_ACTIONS`), so a record always has the form its pages expect. About 225 records in about 5 seconds on the test database | In the background, in parts |
+| Example | 26 products in a shop and a stock room, 3 suppliers, 2 orders, 1 request to approve, 1 count, 8 pieces of equipment. History starts on the day it is filled | About 40 products |
+| Email, invitations, requests to Zebron | Refused with ZPLT-DEM-001 | "Demo: not sent" |
+| Notifications | None from the stock application of a demo; only the notice to the owner before it is switched off | Inside the demo |
+| Empty pages | **See an example** where the stock application is not set up yet, and at the end of the first set-up | On every empty page |
+| The organization list | The word (Demo) in the name, always last | Another color |
+| Papers | DEMO across printed pages; "DEMO" in the title of an order's PDF; `demo-` in front of CSV files. Labels have no mark of their own; their numbers start with DEMO | DEMO across everything |
+| Audit log | None for a demo: deleting it would write new entries | Not mentioned |
+| Cost of demos in Usage | Left out of the figures | A line of its own |
+
+Support tickets are not blocked: a person in the demo may need help with it.
+
+**Not checked yet:** the pages in a browser and on a phone, the sign-in roles with a real account, the cost on staging.
+
 ## Revision history
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2027-01-01 | Zebron platform team (written with Claude) | First draft, from the owner's request of 1 January 2027 |
 | 0.2 | 2027-01-01 | Zebron platform team (written with Claude) | The owner accepted the eight recommendations; phase 1 begins |
+| 0.3 | 2027-01-01 | Zebron platform team (written with Claude) | Section 14: phase 1 as built, with its differences from the plan |

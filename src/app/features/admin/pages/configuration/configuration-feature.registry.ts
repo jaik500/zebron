@@ -20,7 +20,7 @@ const CARDS: Omit<ConfigurationFeature, 'applicationName'>[] = [
     icon: 'toggle_on',
     type: 'settings',
     route: '/admin/configuration/applications',
-    keywords: ['kill switch', 'enable', 'disable', 'availability', 'applications'],
+    keywords: ['kill switch', 'enable', 'disable', 'availability', 'applications', 'demo space'],
   },
   {
     key: 'policies',

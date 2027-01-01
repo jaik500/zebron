@@ -3,7 +3,7 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.17
+version: 0.18
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -942,6 +942,27 @@ ZEB-PLT-UM-002 §15.
 
 ---
 
+## ZPLT-DEM-001 to 007: the demo space
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (**Administration → Demo**, and every page of a demo) |
+| Severity | Low; ZPLT-DEM-003 is Medium |
+| Where | /partner/org/{id}/settings, /partner/org/demo_{id}/… |
+| Since | 2027-01-01 (staging only) |
+
+| Error ID | Message shown | What to do |
+| --- | --- | --- |
+| ZPLT-DEM-001 | "This is the demo: nothing is sent from here. Open your own organization to do this." | Correct: email, invitations and requests to Zebron do not leave a demo. **Go to my organization** |
+| ZPLT-DEM-002 | "The demo is being prepared. Wait a moment and try again." | Somebody else just switched it on or started it again. Wait a minute. After ten minutes it can be started anew |
+| ZPLT-DEM-003 | "The demo could not be prepared. Your own data is not affected. Try again in a few minutes." | Try **Switch on** again; it begins from the start. If it repeats, the log of `demoSpaceAction` ("Demo space: filling failed") names the step of the example |
+| ZPLT-DEM-004 | "The demo is not available yet." | Admin → Control Center → Applications → **Demo space** is off, or no application is ticked |
+| ZPLT-DEM-005 | "Only the owner and administrators can change the demo." | Correct for everyone else. Ask the owner |
+| ZPLT-DEM-006 | "Finish setting up your organization first." | The organization is not active yet: finish the set-up |
+| ZPLT-DEM-007 | "Open your own organization to change its demo." | The demo itself was open: go to the real organization, **Administration → Demo** |
+
+---
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -963,3 +984,4 @@ ZEB-PLT-UM-002 §15.
 | 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions are on zebron.org since 1 January 2027 |
 | 0.16 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-QUZ-057 and 058: several quizzes and sponsors (staging only) |
 | 0.17 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-QUZ-057 and 058 are on zebron.org (ZEB-PLT-RN-180) |
+| 0.18 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-DEM-001 to 007: the demo space (staging only) |

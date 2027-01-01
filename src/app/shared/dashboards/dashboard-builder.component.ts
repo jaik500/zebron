@@ -65,7 +65,7 @@ interface SettingsForm {
     <section class="flex min-w-0 flex-col gap-4">
       <!-- Toolbar -->
       <div
-        class="sticky top-14 z-20 flex min-w-0 flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white/95 px-3 py-2 shadow-sm backdrop-blur"
+        class="sticky top-[calc(3.5rem+var(--zb-demo-band,0px))] z-20 flex min-w-0 flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white/95 px-3 py-2 shadow-sm backdrop-blur"
       >
         <span class="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
           <mat-icon class="!h-5 !w-5 !text-xl !leading-none text-[#007979]" aria-hidden="true">edit</mat-icon>
