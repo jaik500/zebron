@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.88
+version: 1.89
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -173,8 +173,9 @@ comment une entreprise obtient sa page.
 
 **Démonstration**
 
-1. /jobs : recherche, filtres, **Enregistrer**, la page d’une offre.
-2. **Mes emplois**, le bouton à gauche de la barre verte sur la page d’une offre :
+1. /jobs : recherche, filtres, **Enregistrer**, la page d’une offre. Montrez **⋮** à
+   droite de la recherche : **Liste** ou **Cartes**, et **Mes emplois**.
+2. **Mes emplois**, aussi le bouton à gauche de la barre verte sur la page d’une offre :
    les offres enregistrées, puis **Nouvelle alerte** (5 au plus, un e-mail par jour).
 3. Une offre dont le bouton mène au site de l’employeur, et une offre avec
    **Postuler** sur Zebron.
@@ -2044,3 +2045,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.86 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 4 : **Envoyer par e-mail** pour les lettres d’offre, avec une image (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approbation du propriétaire nécessaire |
 | 1.87 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : vie de l’école et portails (pas encore en staging) ; cinquième partie sans « Bientôt disponible ». Approbation du propriétaire nécessaire |
 | 1.88 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : en staging, vérifiée avec chaque rôle. Approbation du propriétaire nécessaire |
+| 1.89 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : le menu **⋮** de la page des offres. Approbation du propriétaire nécessaire |
