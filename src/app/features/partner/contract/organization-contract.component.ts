@@ -22,6 +22,7 @@ import { firebaseFunctions } from '../../../core/services/firebase-config';
 import { PageTitleService } from '../../../core/services/page-title.service';
 import { SiteStatusService } from '../../../core/site-status/site-status.service';
 import { ContractPdfService } from './contract-pdf.service';
+import { SubscriptionPanelComponent } from './subscription-panel.component';
 import {
   ContractOverview,
   OrganizationContractService,
@@ -106,6 +107,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
     MatInputModule,
     MatMenuModule,
     MatSelectModule,
+    SubscriptionPanelComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -360,7 +362,11 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                   <div><dt class="text-xs text-gray-500">{{ 'Address' | t }}</dt><dd class="whitespace-pre-line break-words font-medium text-gray-900">{{ data.contract.billingContact.address || '—' }}</dd></div>
                 </dl>
                 <p class="mt-4 rounded-lg bg-gray-50 p-3 text-xs text-gray-600">
-                  {{ 'No fees are set up for your organization. Any pricing will be agreed with Zebron and shown here.' | t }}
+                  @if (data.subscription) {
+                    {{ 'Invoices and reminders are emailed to this contact and to the owners.' | t }}
+                  } @else {
+                    {{ 'No fees are set up for your organization. Any pricing will be agreed with Zebron and shown here.' | t }}
+                  }
                   @if (siteStatus.pricesPublished()) {
                     <a routerLink="/pricing" class="font-semibold text-brand hover:underline" data-testid="contract-prices">{{ 'See the prices of Zebron applications' | t }}</a>
                   }
@@ -372,6 +378,10 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               }
             </section>
           </div>
+
+          @if (data.subscription; as subscription) {
+            <app-subscription-panel [subscription]="subscription" />
+          }
 
           <!-- ============ APPLICATIONS ============ -->
           <section class="mt-6 rounded-xl border border-gray-200 bg-white shadow-sm">

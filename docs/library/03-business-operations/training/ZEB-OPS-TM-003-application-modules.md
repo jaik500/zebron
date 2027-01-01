@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.88
+version: 1.89
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1134,6 +1134,51 @@ start".
 
 ---
 
+### A subscription, from the agreement to the receipt (20 minutes, exercise on staging)
+
+**On staging only, not on zebron.org yet.**
+
+**Who it is for:** platform administrators. **You need:** the role **Platform
+Administrator** on staging, and a published test price.
+
+**Afterwards you can:** start a subscription, record a payment, correct a mistake,
+and say what happens when nobody pays.
+
+| Step | Who | Page | What the others then see |
+| --- | --- | --- | --- |
+| 1. Agree the package | Zebron and the organization's owner | Outside Zebron | Nothing |
+| 2. **New subscription** | Platform administrator | Admin → Subscriptions | The invoice by email, and the **Subscription** card in Contract & Billing |
+| 3. Pay, with the invoice number | The organization | Outside Zebron | Nothing yet |
+| 4. Check that the money arrived | Platform administrator | The bank or Mobile Money account | Nothing yet |
+| 5. **Record payment** | The same person | Admin → Subscriptions | The receipt by email, and the new **Paid until** |
+| 6. Next invoice, reminder, pause | Zebron, every morning | On its own | Emails; after 7 extra days, paused applications |
+
+It is complete when the organization shows **Active** with the right **Paid until**.
+
+**Exercise (staging)**
+
+1. Open **Seller and payment details**. Type names that say TEST.
+2. Start a monthly subscription for a demo organization, first day today. Say the
+   amount before you confirm.
+3. Record the payment with the reference TEST-1. Open both PDFs.
+4. Try the reference TEST-1 on another invoice. What does Zebron say?
+5. **Cancel payment** with a reason. What happened to the receipt and the invoice?
+6. End the subscription.
+
+**Common mistakes**
+
+- Recording a payment from a screenshot. Look at the account itself.
+- Typing an amount after the provider's fee. Zebron asks for the full invoice.
+- Cancelling the payment to change the package. End the subscription, then start another.
+- Expecting the applications to switch on. That is done in Partner Requests.
+
+**Check yourself**
+
+- The invoice was due on the 10th. Until when do the applications stay on? *The 17th. They are paused on the 18th.*
+- They pay on the 25th. When does the new period start? *On the 25th.*
+- Is their data deleted? *Never for a late payment.*
+- An organization has no subscription. Can it be paused for not paying? *No.*
+
 ### The weekly quiz, from the questions to the result (25 minutes, exercise on staging)
 
 **Who it is for:** platform administrators. **You need:** the role **Platform
@@ -1927,3 +1972,4 @@ switch to the class lists (whole process)".
 | 1.86 | 2027-01-01 | Zebron platform team (written with Claude) | Module 4: **Send by email** for offer letters, with a picture (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
 | 1.87 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: school life and the portals (not on staging yet); fifth part without Coming soon. Owner approval needed |
 | 1.88 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: on staging, checked with each role. Owner approval needed |
+| 1.89 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: a subscription, from the agreement to the receipt (staging only). Owner approval needed |

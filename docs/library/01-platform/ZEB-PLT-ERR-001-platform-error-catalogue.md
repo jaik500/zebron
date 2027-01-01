@@ -3,7 +3,7 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.13
+version: 0.14
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -34,6 +34,26 @@ Rules: ZEB-GOV-STD-001 §11. Add platform errors here as they get IDs.
 | ZPLT-ACC-006 | Kept for the owner by someone else | Low |
 | ZPLT-ACC-007 | The application is not switched on | Low |
 | ZPLT-ACC-008 | Changing what is kept for the owner | Low |
+| ZPLT-BIL-001 | Organization not found | Low |
+| ZPLT-BIL-002 | Organization not active | Low |
+| ZPLT-BIL-003 | Currency or period missing | Low |
+| ZPLT-BIL-004 | No published price | Low |
+| ZPLT-BIL-005 | First day out of range | Low |
+| ZPLT-BIL-006 | Already subscribed | Low |
+| ZPLT-BIL-007 | Seller details missing | Low |
+| ZPLT-BIL-008 | Method missing | Low |
+| ZPLT-BIL-009 | Reference missing | Low |
+| ZPLT-BIL-010 | Invoice not open | Medium |
+| ZPLT-BIL-011 | Reference already used | Medium |
+| ZPLT-BIL-012 | Payment day wrong | Low |
+| ZPLT-BIL-013 | Amount differs | Medium |
+| ZPLT-BIL-014 | Reason missing | Low |
+| ZPLT-BIL-015 | Payment cannot be cancelled | Low |
+| ZPLT-BIL-016 | No running subscription | Low |
+| ZPLT-BIL-017 | Seller name or address missing | Low |
+| ZPLT-BIL-018 | Billing email wrong | Low |
+| ZPLT-BIL-019 | How to pay in one language | Low |
+| ZPLT-BIL-020 | Tax rate wrong | Low |
 | ZPLT-DOC-001 | A PowerPoint file is over 30 MB | Low |
 | ZPLT-DOC-002 | The PDF of a presentation is over 50 MB | Low |
 | ZPLT-DOC-003 | A presentation has a password | Low |
@@ -708,6 +728,47 @@ ZEB-PLT-UM-002 §15.
 
 ---
 
+## ZPLT-BIL-001 to 020: Subscriptions and payments
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (Admin → Subscriptions). Staging only, not on zebron.org yet |
+| Severity | Low: nothing is written when a message is shown. Medium for 010, 011 and 013, where a payment may be recorded twice or wrongly |
+| Where | `subscriptionAction` |
+
+| Error ID | Message shown | Cause |
+| --- | --- | --- |
+| ZPLT-BIL-001 | "The organization could not be found." | The organization was deleted, or the address is wrong. |
+| ZPLT-BIL-002 | "This organization is suspended or archived. Reactivate it first." | A subscription needs an active organization. |
+| ZPLT-BIL-003 | "Choose the currency, and monthly or yearly." | A choice is missing. |
+| ZPLT-BIL-004 | "This package has no published price for that currency and period. Check Admin → Prices." | Hidden, not published, on request, free, or not available yet. |
+| ZPLT-BIL-005 | "Choose a start day from 27 days ago to one year ahead." | The first day is missing or too far. |
+| ZPLT-BIL-006 | "This organization already has a subscription. End it before you start another." | One subscription per organization. |
+| ZPLT-BIL-007 | "Fill in Seller and payment details first: they are printed on every invoice." | No legal name or address is saved. |
+| ZPLT-BIL-008 | "Choose how the money arrived." | The method is missing. |
+| ZPLT-BIL-009 | "Write the payment's reference: the transaction number, or the number of your cash receipt." | Fewer than 3 letters or digits. |
+| ZPLT-BIL-010 | "This invoice is not waiting for a payment. Reload the page: it may already be paid." | Paid or cancelled meanwhile, often by a colleague. |
+| ZPLT-BIL-011 | "This reference was already used for receipt ZB-REC-…. Nothing was recorded." | The same payment was recorded before, perhaps for another organization. |
+| ZPLT-BIL-012 | "Choose the day the money arrived: today or earlier." | A day ahead, or more than a year ago. |
+| ZPLT-BIL-013 | "The amount must be the full amount of the invoice. Nothing was recorded." | Part payments are not accepted. |
+| ZPLT-BIL-014 | "Write the reason. The organization will see it." | Fewer than 5 characters. |
+| ZPLT-BIL-015 | "Only the latest payment of a running subscription can be cancelled." | An older payment, or one cancelled already. |
+| ZPLT-BIL-016 | "This organization has no running subscription." | It ended already. |
+| ZPLT-BIL-017 | "Write the company's legal name and address." | Seller details incomplete. |
+| ZPLT-BIL-018 | "The billing email address is not complete." | Not an email address. |
+| ZPLT-BIL-019 | "Write how to pay in English and in French, or leave both empty." | One language is missing. |
+| ZPLT-BIL-020 | "A tax rate is a percentage above 0 and under 100, or empty when no tax is charged." | The rate is 0, negative or too high. |
+
+**What the person can do:** Correct the form and try again. For 010, reload and read the payments already there. For 011, open the receipt named in the message before typing anything else: the money was probably counted already.
+
+**Diagnostic steps (support):** Cloud Logging for `subscriptionAction` and `subscriptionDailyCheck` ("Subscription check failed."); `auditLogs` with `entityType: "subscription"`.
+
+**Must never happen:** one payment with two receipts, a receipt erased, data deleted because of a late payment, or an organization without a subscription paused.
+
+**Related:** articles `admin-subscriptions` and `dev-subscriptions`; ZEB-PLT-ARC-010.
+
+---
+
 ## ZPLT-DOC-001 to 007: A PowerPoint file could not be added to My documents
 
 | Field | Value |
@@ -896,3 +957,4 @@ ZEB-PLT-UM-002 §15.
 | 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | ZPLT-WRK-001 to 022: My work is released on zebron.org |
 | 0.12 | 2026-12-31 | Zebron platform team (written with Claude) | ZPLT-QUZ-053 to 056, and the words of 004 and 017: quizzes with other numbers of questions, corrections, past quizzes |
 | 0.13 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-OFR-005 to 007: offer letters by email (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
+| 0.14 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-BIL-001 to 020: subscriptions and payments (staging only) |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.88
+version: 1.89
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1203,6 +1203,51 @@ and how to start ».
 
 ---
 
+### Un abonnement, de l’accord au reçu (20 minutes, exercice en staging)
+
+**En staging seulement, pas encore sur zebron.org.**
+
+**Pour qui :** les administrateurs de la plateforme. **Il faut :** le rôle **Platform
+Administrator** en staging, et un tarif d’essai publié.
+
+**Ensuite, vous savez :** ouvrir un abonnement, enregistrer un paiement, corriger une
+erreur, et dire ce qui se passe quand personne ne paie.
+
+| Étape | Qui | Page | Ce que les autres voient ensuite |
+| --- | --- | --- | --- |
+| 1. Convenir de la formule | Zebron et le propriétaire de l’organisation | En dehors de Zebron | Rien |
+| 2. **New subscription** | Administrateur de la plateforme | Admin → Subscriptions | La facture par e-mail, et la carte **Abonnement** dans Contrat et facturation |
+| 3. Payer, avec le numéro de la facture | L’organisation | En dehors de Zebron | Rien encore |
+| 4. Vérifier que l’argent est arrivé | Administrateur de la plateforme | Le compte bancaire ou Mobile Money | Rien encore |
+| 5. **Record payment** | La même personne | Admin → Subscriptions | Le reçu par e-mail, et le nouveau **Payé jusqu’au** |
+| 6. Facture suivante, rappel, pause | Zebron, chaque matin | Tout seul | Des e-mails ; après 7 jours de plus, les applications en pause |
+
+C’est terminé quand l’organisation est **Active** avec le bon **Paid until**.
+
+**Exercice (staging)**
+
+1. Ouvrez **Seller and payment details**. Saisissez des noms qui disent TEST.
+2. Ouvrez un abonnement mensuel pour une organisation de démonstration, premier jour
+   aujourd’hui. Dites le montant avant de confirmer.
+3. Enregistrez le paiement avec la référence TEST-1. Ouvrez les deux PDF.
+4. Essayez la référence TEST-1 sur une autre facture. Que dit Zebron ?
+5. **Cancel payment** avec une raison. Que sont devenus le reçu et la facture ?
+6. Terminez l’abonnement.
+
+**Erreurs fréquentes**
+
+- Enregistrer un paiement d’après une capture d’écran. Regardez le compte lui-même.
+- Saisir le montant après les frais de l’opérateur. Zebron demande la facture entière.
+- Annuler le paiement pour changer de formule. Terminez l’abonnement, puis ouvrez-en un autre.
+- Attendre que les applications s’activent. Cela se fait dans Partner Requests.
+
+**Vérifiez-vous**
+
+- La facture était à payer le 10. Jusqu’à quand les applications restent-elles actives ? *Le 17. Elles sont en pause le 18.*
+- L’organisation paie le 25. Quand commence la nouvelle période ? *Le 25.*
+- Ses données sont-elles supprimées ? *Jamais pour un retard de paiement.*
+- Une organisation n’a pas d’abonnement. Peut-elle être mise en pause faute de paiement ? *Non.*
+
 ### Le quiz de la semaine, des questions au résultat (25 minutes, exercice en staging)
 
 **Pour qui :** les administrateurs de la plateforme. **Il vous faut :** le rôle
@@ -2044,3 +2089,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.86 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 4 : **Envoyer par e-mail** pour les lettres d’offre, avec une image (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approbation du propriétaire nécessaire |
 | 1.87 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : vie de l’école et portails (pas encore en staging) ; cinquième partie sans « Bientôt disponible ». Approbation du propriétaire nécessaire |
 | 1.88 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : en staging, vérifiée avec chaque rôle. Approbation du propriétaire nécessaire |
+| 1.89 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : un abonnement, de l’accord au reçu (en staging seulement). Approbation du propriétaire nécessaire |
