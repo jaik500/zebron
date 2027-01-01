@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.83
+version: 1.84
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -170,6 +170,8 @@ its page.
    Zebron).
 4. /companies: country menu, **Follow**, **Claim its page** on a job.
 5. As an administrator: Admin → Jobs → **Add job**, country and pay in FCFA.
+
+![A job page on a phone: the My jobs button at the left of the green bar](/images/guide/jobs/my-jobs-button.en.png)
 
 **Exercise (staging)**
 
@@ -1875,3 +1877,4 @@ switch to the class lists (whole process)".
 | 1.81 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: the ⋮ menu of the booking page on phones. Owner approval needed |
 | 1.82 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: the **My jobs** button on a job page. Owner approval needed |
 | 1.83 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Owner approval needed |
+| 1.84 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: picture of the **My jobs** button. Owner approval needed |

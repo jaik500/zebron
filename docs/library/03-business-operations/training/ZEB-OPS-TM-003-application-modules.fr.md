@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.83
+version: 1.84
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -181,6 +181,8 @@ comment une entreprise obtient sa page.
 4. /companies : le menu du pays, **Suivre**, et sur une offre le lien pour
    revendiquer la page de son entreprise.
 5. En tant qu’administrateur : Admin → Jobs → **Add job**, pays et salaire en FCFA.
+
+![La page d’une offre sur un téléphone : le bouton Mes emplois à gauche de la barre verte](/images/guide/jobs/my-jobs-button.fr.png)
 
 **Exercice (staging)**
 
@@ -1991,3 +1993,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.81 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : le menu ⋮ de la page de réservation sur téléphone. Approbation du propriétaire nécessaire |
 | 1.82 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : le bouton **Mes emplois** sur la page d’une offre. Approbation du propriétaire nécessaire |
 | 1.83 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Rendez-vous : le lien vers le site vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.84 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : image du bouton **Mes emplois**. Approbation du propriétaire nécessaire |
