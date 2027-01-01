@@ -8,7 +8,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { Timestamp, getFirestore } from '../../functions/node_modules/firebase-admin/lib/firestore';
-import { getAppointmentSetup, listAppointments, updateAppointmentStatus } from '../../functions/src/appointments/appointments';
+import { getAppointmentSetup, getBookingPage, listAppointments, saveAppointmentSetup, updateAppointmentStatus } from '../../functions/src/appointments/appointments';
 import { staffPeople } from '../../functions/src/appointments/staff-people';
 import { remindStaff } from '../../functions/src/appointments/staff-reminders';
 import { workAction } from '../../functions/src/work';
@@ -116,6 +116,37 @@ describe('the people to choose from in the Staff tab', () => {
   it('staff, members and other organizations are refused', async () => {
     for (const uid of ['awa', 'member', 'boss']) expect(await codeOf(run(getAppointmentSetup, uid, { organizationId: ORG, people: true }))).toBe('permission-denied');
     expect(await codeOf(run(getAppointmentSetup, null, { organizationId: ORG, people: true }))).toBe('unauthenticated');
+  });
+});
+
+describe('the website on the booking page', () => {
+  const slug = 'org-salon';
+  const shown = async () => (await run(getBookingPage, null, { slug })).business.website;
+  const save = async (website?: string) => {
+    const { settings } = await run(getAppointmentSetup, 'mgr', { organizationId: ORG });
+    const { website: _old, ...rest } = settings;
+    return run(saveAppointmentSetup, 'mgr', { organizationId: ORG, settings: website === undefined ? rest : { ...rest, website } });
+  };
+  beforeEach(() => db().doc(`appointmentSlugs/${slug}`).set({ organizationId: ORG }));
+
+  it('is not shown without one in the booking settings, even when the organization has one', async () => {
+    await org().update({ website: 'https://organization.example.com' });
+    expect(await shown()).toBeNull();
+  });
+
+  it('is the one in the booking settings, and goes away when it is emptied', async () => {
+    await save('www.salon.example.com');
+    expect(await shown()).toBe('https://www.salon.example.com/');
+    await save(); // a settings page opened before the field existed keeps it
+    expect(await shown()).toBe('https://www.salon.example.com/');
+    await save('');
+    expect(await shown()).toBeNull();
+  });
+
+  it('is refused when it is no web address', async () => {
+    expect(await codeOf(save('not a site'))).toBe('invalid-argument');
+    expect(await codeOf(save('javascript:alert(1)'))).toBe('invalid-argument');
+    expect(await shown()).toBeNull();
   });
 });
 

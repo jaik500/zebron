@@ -142,6 +142,11 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                   <input matInput maxlength="300" [ngModel]="settings().address" (ngModelChange)="patch({ address: $event })" />
                 </mat-form-field>
                 <mat-form-field appearance="outline" class="col-span-2">
+                  <mat-label>{{ 'Website (optional)' | t }}</mat-label>
+                  <input matInput type="text" inputmode="url" maxlength="500" placeholder="www.example.com" data-testid="booking-website-field" [ngModel]="settings().website" (ngModelChange)="patch({ website: $event })" />
+                  <mat-hint>{{ 'Customers see Visit our website on the booking page. Leave it empty for no link.' | t }}</mat-hint>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="col-span-2">
                   <mat-label>{{ 'About (shown at the top of the booking page)' | t }}</mat-label>
                   <textarea matInput rows="3" maxlength="1000" [ngModel]="settings().about" (ngModelChange)="patch({ about: $event })"></textarea>
                 </mat-form-field>
