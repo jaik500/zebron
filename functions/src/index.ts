@@ -2799,6 +2799,7 @@ export {
 export { askSupportAssistant } from "./support-assistant";
 export { updateCountryProfile } from "./country-profiles";
 export { pricingAction } from "./pricing";
+export { subscriptionAction, subscriptionDailyCheck } from "./subscriptions";
 export { registerForLiveSession } from "./live-sessions";
 export {
   manageTrainingGroupCourses,

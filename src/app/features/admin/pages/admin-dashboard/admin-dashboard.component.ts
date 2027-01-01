@@ -1058,6 +1058,17 @@ export class AdminDashboardComponent {
     },
 
     {
+      title: 'Subscriptions',
+      description: 'What organizations pay for and until when: start a subscription, record a payment with its reference, invoices and receipts.',
+      route: '/admin/subscriptions',
+      actionLabel: 'Manage subscriptions',
+      icon: 'sell',
+      links: [
+        { label: 'Subscriptions', route: '/admin/subscriptions', keywords: 'subscription billing invoice receipt payment paid vat abonnement facture reçu paiement' },
+      ],
+    },
+
+    {
       title: 'Management dashboard',
       description: 'How Zebron is doing: visitors, what they open, sign-ups and other outcomes, and speed against Google\'s benchmark.',
       route: '/admin/insights',

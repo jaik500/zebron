@@ -188,6 +188,9 @@ security.
   documentAnnotations)
 - `countryProfiles/{countryCode}`: a country's changes to its settings (ZEB-PLT-ARC-003): `settings`, `version`, `updatedAt`, `updatedBy`; public read, written only by updateCountryProfile. Defaults and the resolver: `core/configuration/settings-register.ts`
 - `pricing/draft`, `pricing/published`: the prices of /pricing; no rule, so only `pricingAction` and the web server touch them. Entered in Admin → Prices (/admin/pricing); nothing is shown or linked until published. Never put prices in code, seeds or articles
+- Subscriptions paid by hand (ZEB-PLT-ARC-010; staging only), all server-only: `subscriptions/{orgId}`, `subscriptionInvoices/{number}`,
+  `subscriptionPayments/{number}` (receipts), `subscriptionReferences/{hash}`, `platformBilling/{settings|counters}`. An organization
+  without a subscription is never invoiced or paused. Never write a payment outside `subscriptionAction`
 - `communityProfiles/{uid}`: public profile fields only
 - `connections/{uidA_uidB}` (sorted uids): two-way connections, status
   pending | accepted | ignored | withdrawn, requesterId, recipientId,
@@ -347,7 +350,8 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   closeResolvedSupportTickets (03:30 ET), summarizeEndedTrainingGroups,
   email outbox processing, publishScheduledBlogPosts,
   processBusinessComplianceStatuses, employeeRetentionCleanup (04:40 ET)
-- **Payments:** createDonationCheckout (Stripe)
+- **Payments:** createDonationCheckout (Stripe); subscriptionAction (platform administrators: start, record a payment, cancel, end) and
+  subscriptionDailyCheck (07:00 Douala: invoice 7 days before, reminder on the day, pause after 7 extra days), rules in `subscriptions-core.ts`
 - **Resources:** reportResourceProblem (anyone, 10 an hour per visitor),
   closeResourceReport (platform admins); weeklyContentChecks,
   runContentChecksNow (links, due for review, duplicates)

@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-004
 title: "Mobile Money in Zebron: receiving and sending with MTN and Orange in Cameroon (evaluation)"
 application: Platform
 type: Strategy
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -503,3 +503,4 @@ All read on 1 January 2027. Undated unless a date is given.
 | 0.1 | 2027-01-01 | Zebron platform team (written with Claude) | First draft, for the owner's decision |
 | 0.2 | 2027-01-01 | Zebron platform team (written with Claude) | Section 5.5: whether each route takes a US company, what else it would take, and how the money reaches the United States. dLocal is now asked at the same time as pawaPay |
 | 0.3 | 2027-01-01 | Zebron platform team (written with Claude) | Correction from the owner: the letter of 27 December 2026 was not sent |
+| 0.4 | 2027-01-01 | Zebron platform team (written with Claude) | The owner accepted step 1, subscriptions paid by hand, for staging ("Yes, start step 1"): ZEB-PLT-ARC-010. No provider is connected |

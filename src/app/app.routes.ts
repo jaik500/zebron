@@ -2417,6 +2417,17 @@ export const routes: Routes = [
         loadComponent: () => import('./features/admin/pages/pricing/pricing-admin.component').then((m) => m.PricingAdminComponent),
     },
     // -----------------------------------------------------
+    // ADMIN SUBSCRIPTIONS (paid by hand, ZEB-PLT-ARC-010)
+    // -----------------------------------------------------
+    {
+        path: 'admin/subscriptions',
+        canActivate: [adminGuard],
+        data: {
+            title: 'Admin | Subscriptions',
+        },
+        loadComponent: () => import('./features/admin/pages/subscriptions/subscriptions-admin.component').then((m) => m.SubscriptionsAdminComponent),
+    },
+    // -----------------------------------------------------
     // ADMIN HELP ASSISTANT SETTINGS
     // -----------------------------------------------------
     {
