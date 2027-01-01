@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-004
 title: "Platform: Employee management after hiring (design)"
 application: Platform
 type: Architecture
-version: 1.3
+version: 1.4
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -146,6 +146,9 @@ hire. One scheduled job: the retention clean-up, daily, one query on `deleteAfte
 4. **Offer letter (phase 3), decided 23 December 2026:** Zebron generates
    the letter; an owner, administrator or manager sends it to the candidate
    themselves. Zebron sends no email, notification or message about it.
+   **Changed 1 January 2027 (owner):** Zebron may email the letter when a
+   person presses **Send by email** and confirms (section 12). Nothing is sent
+   by itself, and a change of status still sends the candidate nothing.
 5. **Start:** phase 1 now.
 
 ## 10. Phase 2 as built (22 December 2026)
@@ -192,9 +195,9 @@ hire. One scheduled job: the retention clean-up, daily, one query on `deleteAfte
   browser) and **Download for Word (.doc)**. The letter shows the employer's
   name, logo and address, an acceptance block, and never claims legal review;
   the window says it is a template to check against local labour law.
-- **Sending is manual:** **Copy email address**, **Open my email** (a mailto
+- **Sending by hand** (section 12 adds Send by email): **Copy email address**, **Open my email** (a mailto
   with the subject only), **Mark as sent** (date, optional note; records who)
-  and **Not sent after all**. Zebron sends nothing.
+  and **Not sent after all**.
 - **Storage:** `jobOfferLetters/{applicationId}`, server-only (no Firestore
   rule, so every browser is refused; rules test in
   `tests/firestore/job-applications.rules.test.ts`). One current version:
@@ -215,6 +218,49 @@ hire. One scheduled job: the retention clean-up, daily, one query on `deleteAfte
   automatically (upload the signed copy as a Contract document); no
   electronic signature.
 
+## 12. Send by email as built (1 January 2027, staging only until released)
+
+- **What the person does:** **Send by email** in the offer letter window. Zebron
+  shows the candidate's address in large letters, the sender, where replies go,
+  the message and the PDF. **Send the letter** sends it and records it as sent.
+- **Senders:**
+
+| Sender | When | Replies go to |
+| --- | --- | --- |
+| A departmental mailbox (HR, RH, recruitment... chosen first) | The organization has the Mailbox and the person may use that mailbox | `{mailbox}.{slug}@zebron.org` |
+| The organization | It has the Mailbox | `{slug}@zebron.org` |
+| The organization, without the Mailbox | The person's own email address is confirmed | The person's sign-in address |
+| Zebron | Zebron's own jobs, platform administrators | `contact@zebron.org` |
+
+  Every email leaves from `noreply@zebron.org` with the sender's name.
+  Employees have no Zebron address, and an organization's own domain is not
+  supported.
+- **Recipient:** always the address on the application. The browser sends the
+  address it showed only so that a change is noticed.
+- **The email** is short, in the letter's language, and never mentions the pay.
+  The letter is attached as a PDF, made on the server from the saved revision
+  with jsPDF (no outside service). Characters Times cannot show are refused
+  (ZPLT-OFR-006). The logo is used when it is a PNG or JPEG in Zebron's storage.
+- **Limits a day:** 3 emails per letter, 20 letters per organization, and the
+  free email allowance less 10 kept for sign-in emails.
+- **Records:** `jobOfferLetters/{id}/emails/{requestId}` keeps each email exactly
+  as sent, PDF included, server-only. The letter lists the last 10. Saving a new
+  revision keeps them. It is not copied to the mailbox's **Sent**, whose staff may
+  not see pay. The audit log says who sent which revision from which sender.
+- **Never twice:** one request number per confirmation, kept by Zebron and given
+  to Resend as the Idempotency-Key with the same content.
+- **Returned emails:** Resend calls `receiveInboundEmail` for `email.bounced`,
+  `email.failed` and `email.suppressed`; the letter shows **Not delivered** and the
+  sender gets a notification. These three events must be switched on for the
+  webhook in the Resend dashboard, or nothing is shown.
+- **Staging:** an address that is not allowed gets no email; the window says so
+  and the record says **Test, no email left**.
+- **Cost:** sending is one function run, about 10 reads and 8 writes, and 1 email of
+  the allowance (a reply is another). Nothing runs in between.
+- **Retention:** kept as long as the letter; no automatic deletion yet (to decide,
+  ZEB-PLT-SEC-002). Resend keeps its copy for 30 days.
+- Error IDs ZPLT-OFR-005 to 007 (ZEB-PLT-ERR-001).
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -224,3 +270,4 @@ hire. One scheduled job: the retention clean-up, daily, one query on `deleteAfte
 | 1.1 | 2026-12-22 | Zebron platform team (written with Claude) | Phase 2 built (section 10): documents, onboarding checklists, My employment, daily retention clean-up; checklist kept on the record. Owner approval needed |
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Decision 4 recorded (letter generated, sent manually, no email); phase 3 built (section 11): offer letters. Owner approval needed |
 | 1.3 | 2026-12-31 | Zebron platform team (written with Claude) | Onboarding: the account and training steps tick themselves; Assign training? (asked by the owner on 31 December 2026). Owner approval needed |
+| 1.4 | 2027-01-01 | Zebron platform team (written with Claude) | Decision 4 changed by the owner: Send by email (section 12). Staging only until released. Owner approval needed |

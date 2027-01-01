@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.52
+version: 1.53
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -441,17 +441,28 @@ date, pay, place of work, manager, reply-by date, extra terms and who signs.
 It is filled in from the job and your organization (name, logo, address);
 the preview changes as you type. **Save letter** keeps it with the
 application; saving again makes a new revision (it is then no longer marked
-as sent). **Print or save as PDF** or **Download for Word (.doc)**, then send
-it to the candidate yourself: **Copy email address** or **Open my email**
-(an empty email; attach the letter). **Zebron does not send the letter and
-does not tell the candidate.** After sending, **Mark as sent** (date and an
-optional note); **Not sent after all** undoes it. Managers can open, print,
-download and mark a letter as sent, and see the pay only in the finished
+as sent). There are two ways to send it:
+
+- **Send by email** (staging only until released): check the candidate's
+  address, choose **Send from** (the HR mailbox when you have one, or your
+  organization), look at the message and **See the attached PDF**, then press
+  **Send the letter**. Zebron emails the PDF and marks the letter as sent.
+  Without the Mailbox (§11), replies go to your own email address. At most 3
+  emails per letter and 20 letters per organization a day. If the email comes
+  back, the letter shows **Not delivered** and you get a notification.
+- **Yourself:** **Print or save as PDF** or **Download for Word (.doc)**, then
+  **Copy email address** or **Open my email** (an empty email; attach the
+  letter), WhatsApp or by hand. Then **Mark as sent** (date and an optional
+  note); **Not sent after all** undoes it.
+
+**Zebron never sends the letter by itself**, and a change of status sends the
+candidate nothing. Managers can open, print, download, email and mark a letter
+as sent, and see the pay only in the finished
 letter; they cannot write or change it. Candidates never see the letter on
 Zebron. The letter is a template: check it against your country's labour
 law and your own contracts. On a Hired application, **Create employee**
 takes the start date, type, manager and pay from the letter. Error messages
-ZPLT-OFR-001 to 004 are explained in the help article "Offer letters".
+ZPLT-OFR-001 to 007 are explained in the help article "Offer letters".
 
 **Employees** (owners, administrators and managers): the **Employees** card
 under **Organization Management** on the Partner Dashboard, or **Manage jobs →
@@ -612,6 +623,9 @@ open it from the **Mailbox** card next to Administration.
   tick the staff who work in it.
 
 Limits: 10 recipients per email and 200 emails per organization per day.
+
+Offer letters can be sent from these mailboxes (§7). They are kept with the
+application, not in **Sent**, because they show pay.
 
 ## 12. Learning
 
@@ -878,3 +892,4 @@ reason on that page; contact Zebron.
 | 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the ⋮ menu of the booking page on phones. Owner approval needed |
 | 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the website link of the booking page comes from the booking settings (staging only until released). Owner approval needed |
 | 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | §7, §12: assigning a Zebron course to people (staging only until released). Owner approval needed |
+| 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §7, §11: **Send by email** for offer letters (staging only until released). Owner approval needed |

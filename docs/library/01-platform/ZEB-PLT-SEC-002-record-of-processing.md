@@ -3,7 +3,7 @@ id: ZEB-PLT-SEC-002
 title: "Record of processing: what Zebron stores, where, why and for how long"
 application: Platform
 type: Security
-version: 0.11
+version: 0.12
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -63,6 +63,7 @@ facts to confirm in the Google Cloud console before the record is approved.
 | Reviews and feedback (`siteReviews`, `reviews`, `reviewStats`, `reviewPrivate`, `reviewReports`) | Stars, text, public name (first name and last initial; the name chosen on the home page), what the person did in the course; private notes; reports | Help people choose, improve courses, moderate | Public (published reviews of public courses and of Zebron) or the organization's members; private notes without the name for the course team; reports for administrators | Until the author deletes them or the account is deleted by an administrator (removed with it); closed reports **To decide** |
 | Resources and their reports (`resources`, `resourceReports`) | Mostly organization contact details; the name and email of whoever reports a problem | Keep the resource listings correct | Public (listings); administrators (reports) | Listings while current; reports **To decide** |
 | Contact and support (`contactMessages`, `supportTickets`, `inboundMessages`, `outboundMessages`, `sentMessages`, `platformMailboxes`) | Name, email, phone, message text, attachments | Answer questions and support requests | Platform administrators and support | **To decide** (suggested: 2 years after the last message) |
+| Offer letters (`jobOfferLetters` with `emails`, `offerLetterDeliveries`) | Candidate's name and email, job, pay, start date, who sent the letter and when, an exact copy of each letter emailed | Make an offer of employment and prove what was offered | The organization's owners, administrators and managers (never in the browser directly); Zebron platform administrators for Zebron's jobs | **To decide** (no automatic deletion yet); Resend keeps its copy 30 days |
 | Donations (Stripe Checkout) | Name and email given to Stripe; Zebron keeps the amount, date and email | Accept donations and thank donors | Platform administrators | **To decide** (tax rules may set a minimum) |
 | Help assistant and AI tools (`aiUsage`, `aiUsageDaily`, `aiUsageLog`, `assistantUsage`) | User id, which tool, token counts and cost; **not the questions or answers** | Limit use and pay for the AI service | Platform administrators | **To decide** (suggested: 13 months) |
 | Abuse protection (`formSubmissionLimits`, reCAPTCHA) | Counters per form; reCAPTCHA signals sent to Google | Stop spam on public forms | Nobody (automatic) | 2 days (automatic) |
@@ -130,3 +131,4 @@ an authorization), and should more of the data move to europe-west9?
 | 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | Zebron POS: the devices approved as tills (staging only) |
 | 0.10 | 2026-12-28 | Zebron platform team (written with Claude) | My work: tasks and teams of staff (staging only) |
 | 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org |
+| 0.12 | 2027-01-01 | Zebron platform team (written with Claude) | Offer letters, and the copies of those emailed (staging only until released). Owner approval needed |

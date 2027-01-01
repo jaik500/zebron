@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.85
+version: 1.86
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -219,7 +219,8 @@ company's jobs ».
 **Objectif :** suivre un candidat du CV à l’offre, et savoir ce que chacun voit.
 
 > **Les lettres d’offre** sont sur zebron.org depuis le 23 décembre 2026. Zebron
-> n’envoie jamais la lettre : c’est l’employeur qui l’envoie.
+> n’envoie jamais la lettre de lui-même. **Envoyer par e-mail** (staging seulement jusqu’à
+> la mise en ligne) l’envoie quand une personne appuie et confirme.
 
 **Démonstration**
 
@@ -229,7 +230,10 @@ company's jobs ».
 3. **Planifier un entretien** : un e-mail et une notification sur le téléphone.
 4. Statut **Offre d’emploi** → **Lettre d’offre** → **Enregistrer la lettre** →
    **Imprimer ou enregistrer en PDF** → **Marquer comme envoyée**.
-5. De nouveau la page du candidat : un statut simple, pas de notes, pas de lettre.
+5. **Envoyer par e-mail** (staging seulement) : l’adresse en grand, **Envoyer depuis**, où
+   arrivent les réponses, **Voir le PDF joint**, **Envoyer la lettre**, puis **E-mails
+   envoyés par Zebron**.
+6. De nouveau la page du candidat : un statut simple, pas de notes, pas de lettre.
 
 **Exercice (staging)**
 
@@ -239,7 +243,10 @@ company's jobs ».
    entretien vidéo.
 3. Passez à **Offer**, rédigez la lettre en français, enregistrez, changez la date de
    début et enregistrez encore. Regardez le numéro de révision.
-4. Comparez avec ce que voit le candidat.
+4. Appuyez sur **Envoyer par e-mail**, lisez chaque ligne, ouvrez le PDF, puis **Envoyer
+   la lettre**. Sur staging, une adresse inventée ne reçoit rien : la liste indique **Test,
+   aucun e-mail envoyé**.
+5. Comparez avec ce que voit le candidat.
 
 **Contrôle**
 
@@ -247,16 +254,20 @@ company's jobs ».
 2. Qui envoie la lettre d’offre ?
 3. Que veut dire « Passez d’abord la candidature à Offre d’emploi (ZPLT-OFR-003) » ?
 4. Un gestionnaire peut-il rédiger la lettre ?
+5. La lettre indique **Non remise**. Que fait le gestionnaire ?
 
 **Réponses**
 
 1. Non, sauf pour un entretien (un e-mail, et un autre s’il change). Annuler un
    entretien n’en envoie aucun : l’employeur prévient le candidat.
-2. L’employeur. Zebron n’envoie jamais la lettre et ne la montre jamais au candidat.
+2. L’employeur : avec **Envoyer par e-mail**, ou lui-même puis **Marquer comme envoyée**.
+   Zebron n’envoie rien de lui-même et ne montre jamais la lettre sur la page du candidat.
 3. La candidature est à un autre statut. Passez-la à Offre d’emploi, puis enregistrez
    la lettre.
 4. Non. Les propriétaires et administrateurs la rédigent. Un gestionnaire peut
-   l’ouvrir, l’imprimer et la marquer comme envoyée.
+   l’ouvrir, l’imprimer, l’envoyer par e-mail et la marquer comme envoyée.
+5. Il appelle le candidat pour vérifier l’adresse, envoie la lettre autrement (WhatsApp,
+   papier), puis appuie sur **Marquer comme envoyée**.
 
 **En savoir plus :** UM-001 §7 ; UM-003 §7 ; UM-002 §9. Articles : « Applying for a
 job on Zebron (CV and cover letter) », « Offer letters ».
@@ -2000,3 +2011,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.83 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Rendez-vous : le lien vers le site vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
 | 1.84 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : image du bouton **Mes emplois**. Approbation du propriétaire nécessaire |
 | 1.85 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : assigner un cours Zebron (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.86 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 4 : **Envoyer par e-mail** pour les lettres d’offre (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |

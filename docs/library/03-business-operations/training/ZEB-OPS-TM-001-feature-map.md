@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.53
+version: 1.54
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -62,6 +62,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | My applications | Simple status and interviews | Candidates | /jobs/applications | ✔ | 4 | UM-003 §7 |
 | Applications and interviews | Review, notes, interview invitations | Managers and above | Manage jobs → Applications | ✔ | 4 | UM-001 §7 |
 | Offer letters | Letter from a template, sent by the employer | Owners, administrators write; managers read | Application at Offer or Hired | ✔ | 4 | UM-001 §7 |
+| Offer letters by email | **Send by email**: the PDF from the HR mailbox or the organization, after a check | Owners, administrators, managers | The offer letter window | **S** | 4 | UM-001 §7 |
 | Employees | Records, documents, onboarding checklist | Managers and above | Partner Dashboard → Employees | ✔ | 5 | UM-001 §7 |
 | My employment | Own contract and checklist | Employees | /jobs/employment | ✔ | 5 | UM-003 §7 |
 
@@ -230,3 +231,4 @@ For organizations:
 | 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Approved by the Zebron owner on 31 December 2026 |
 | 1.53 | 2026-12-31 | Zebron platform team (written with Claude) | Assign a Zebron course (staging only until released). Owner approval needed |
+| 1.54 | 2027-01-01 | Zebron platform team (written with Claude) | Offer letters by email (staging only until released). Owner approval needed |
