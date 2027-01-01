@@ -122,7 +122,7 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
                 @for (item of cut(dates()); track item.id) {
                   <li class="flex items-center gap-3 py-2 text-sm">
                     <span class="w-12 shrink-0 rounded-lg bg-brand-soft py-1 text-center font-bold leading-tight text-navy"><span class="block text-[11px] uppercase">{{ month(item.from) }}</span>{{ +item.from.slice(8) }}</span>
-                    <span class="min-w-0"><strong class="block" translate="no">{{ either(item) }}</strong><span class="block text-xs text-slate-600">{{ longDay(item.from) }}@if (item.start) { , {{ item.start }} }@if (item.place) { · <span translate="no">{{ item.place }}</span> }</span></span>
+                    <span class="min-w-0"><strong class="block" translate="no">{{ either(item) }}</strong><span class="block text-xs text-slate-600">{{ longDay(item.from) }}{{ item.start ? ', ' + item.start : '' }}@if (item.place) { · <span translate="no">{{ item.place }}</span> }</span></span>
                   </li>
                 }
               </ul>
