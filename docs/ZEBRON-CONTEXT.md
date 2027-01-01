@@ -779,7 +779,7 @@ products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
 **Zebron EduCore** (school management; steps 1 to 4, with fees, marks and report cards, in the code since 27 December 2026, **offered on
 staging only, invented pupils only**; on zebron.org since 27 December 2026 a preview that only platform administrators see and use):
 schools, years and terms, subjects with coefficients, classes, marking scale, five roles per
-school, pupils one by one or from CSV, fees and receipts, marks with averages, ranks and closing a term, report cards published in fixed versions and printed by class. The first page is a home that each school arranges from blocks (`home/`, field `home` of the school, sums in `summaries`; on staging since 31 December 2026, not on zebron.org). Pages `src/app/features/educore/`
+school, pupils one by one or from CSV, fees and receipts, marks with averages, ranks and closing a term, report cards published in fixed versions and printed by class. The first page is a home that each school arranges from blocks (`home/`, field `home` of the school, sums in `summaries`; on staging since 31 December 2026, not on zebron.org). Since 1 January 2027 in the code, not on staging yet: **School life** (calendar, announcements, clubs, library; `life/`) and the **parent and student portals** (`portal/`, route `/my-school`, any account; callable `educorePortal`, which is the only way a family reads anything; pupils from 16 years with a guardian's agreement). Pages `src/app/features/educore/`
 (`/partner/org/{org}/educore`); one callable `educoreAction` (`functions/src/educore/`)
 makes every write. Data in `tenants/{orgId}/schools/{school}` of the business data home,
 rules and indexes in the **zebron-pos repository**. Roles are in `staff/{uid}` of the school;
@@ -788,7 +788,7 @@ the organization role gives nothing, except to the owner. The displayed name is 
 production the web registry and the provisioning policy keep it switched off, `adminPreview` opens it
 to platform administrators, `educoreAction` refuses everyone else, and `stagingOnly` keeps its help
 articles out. Before the first real pupil: the lawyer's opinion on Law No. 2024/017, and export and
-deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001, school home and portals ZEB-EDU-ARC-002 (accepted; portals not built).
+deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001, school home and portals ZEB-EDU-ARC-002 (accepted; attendance, timetable, reporting a concern and payment not built).
 **My work** (phase 1, live since 31 December 2026): staff and above see what they have to do at `/partner/org/{org}/work`; managers and
 team leads give tasks at `/work/team`; `/work/me` is the person's job. Pages `src/app/features/work/`; one callable
 `workAction` reads and writes `organizations/{org}/workTasks` and `workTeams` (no access rule) and gathers courses,

@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import {
-  DocumentData, Firestore, QueryDocumentSnapshot, collection, doc, getDoc, getDocs, getFirestore, limit, orderBy, query, startAfter, where,
+  DocumentData, Firestore, QueryDocumentSnapshot, collection, doc, getCountFromServer, getDoc, getDocs, getFirestore, limit, orderBy, query, startAfter, where,
 } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
 import { getBlob, ref } from 'firebase/storage';
@@ -9,6 +9,8 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { firebaseApp, firebaseAuth, firebaseFunctions, firebaseStorage } from '../../core/services/firebase-config';
 import { CardState, ClosedResults, FeeLine, MAY, OFFICE, Payment, Pupil, PupilAccount, PupilDetails, ROLES, ReportCard, Right, Role, STARTING_PARTS, School, SchoolClass, StaffPerson, Subject, Teaching, TwoNames, Year, byName, inSchoolOrder, matches, searchTerm, startingYear } from './educore-model';
 import { PupilMarks } from './educore-results';
+import { Announcement, Book, Club, SchoolCalendar } from './life/life-model';
+import { PortalSettings, portalSettings } from './portal/portal-model';
 import type { ClassSummary, FeesSummary, HomeLayout } from './home/home-model';
 
 type Data = Record<string, unknown>;
@@ -25,7 +27,7 @@ export class EducoreFailure extends Error {}
 
 const toCards = (data: DocumentData | undefined): CardState => {
   const cards = (data?.['cards'] ?? {}) as Data;
-  return { closed: data?.['closed'] === true, pending: data?.['cardsPending'] === true || !number(cards['version']), version: number(cards['version']), on: text(cards['on']), byName: text(cards['byName']) };
+  return { closed: data?.['closed'] === true, pending: data?.['cardsPending'] === true || !number(cards['version']), version: number(cards['version']), shown: number(data?.['shownToParents']), on: text(cards['on']), byName: text(cards['byName']) };
 };
 const text = (value: unknown): string => (typeof value === 'string' ? value : '');
 const number = (value: unknown): number => (typeof value === 'number' ? value : 0);
@@ -39,6 +41,7 @@ const toSchool = (id: string, data: DocumentData): School => ({
   teacherCount: typeof data['teacherCount'] === 'number' ? data['teacherCount'] : null,
   home: list((data['home'] as Data | undefined)?.['widgets']).length ? (data['home'] as HomeLayout) : null,
   image: text(data['image']),
+  portals: portalSettings(data['portals']),
   about: { motto: { en: text(data['about']?.motto?.en), fr: text(data['about']?.motto?.fr) }, photo: text(data['about']?.photo) },
 });
 const toClass = (id: string, data: DocumentData): SchoolClass => ({
@@ -159,6 +162,7 @@ export class EducoreService {
     this.subjects.set([]);
     this.classes.set([]);
     this.subjectsLoaded = null;
+    this.forgetLife();
   }
 
   private async loadSchool(schoolId: string): Promise<EducoreState> {
@@ -377,6 +381,59 @@ export class EducoreService {
   }
   private readonly images = new Map<string, string>();
 
+  // ---------------------------------------------------------- calendar, announcements, clubs and library
+
+  /** Read once, then again after a change here: several blocks of the home use the same record. */
+  private readonly kept = new Map<string, Promise<unknown>>();
+  forgetLife(): void {
+    this.kept.clear();
+  }
+  private once<T>(key: string, read: () => Promise<T>): Promise<T> {
+    let found = this.kept.get(key) as Promise<T> | undefined;
+    if (!found) {
+      found = read();
+      this.kept.set(key, found);
+      found.catch(() => this.kept.delete(key));
+    }
+    return found;
+  }
+  calendar(yearId = this.year()?.id ?? ''): Promise<SchoolCalendar> {
+    return this.once(`calendar ${yearId}`, async () => {
+      const found = yearId ? (await getDoc(this.document('calendar', yearId))).data() : undefined;
+      return { week: list(found?.['week']).length === 7 ? found?.['week'] : null, daysOff: list(found?.['daysOff']), events: list(found?.['events']) };
+    });
+  }
+  /** Those this person may read. The office reads all of them; a teacher those of their role and their classes. */
+  announcements(): Promise<Announcement[]> {
+    return this.once('announcements', async () => {
+      const from = this.collection('announcements');
+      const keys = [...this.roles(), ...this.teaching().map((item) => item.classId)];
+      const parts = Array.from({ length: Math.ceil(keys.length / 30) }, (_, index) => keys.slice(index * 30, index * 30 + 30));
+      const found = await Promise.all(this.may('news') ? [getDocs(from)] : parts.map((part) => getDocs(query(from, where('audience', 'array-contains-any', part)))));
+      const items = new Map(found.flatMap((part) => part.docs).map((item) => [item.id, { id: item.id, ...item.data() } as Announcement]));
+      return [...items.values()].sort((a, b) => b.from.localeCompare(a.from) || Number(b.important) - Number(a.important));
+    });
+  }
+  clubs(): Promise<Club[]> {
+    return this.once('clubs', async () => byName((await getDocs(this.collection('clubs'))).docs.map((item) => ({ id: item.id, name: this.name(item.data() as TwoNames), ...item.data() }) as unknown as Club & { name: string })));
+  }
+  clubCount(): Promise<number> {
+    return this.once('clubCount', async () => (await getCountFromServer(query(this.collection('clubs'), where('active', '==', true)))).data().count);
+  }
+  library(): Promise<Book[]> {
+    return this.once('library', async () => byName((await getDocs(this.collection('library'))).docs.map((item) => ({ id: item.id, name: this.name(item.data() as TwoNames), ...item.data() }) as unknown as Book & { name: string })));
+  }
+  libraryCounts(shelves: readonly string[]): Promise<number[]> {
+    return this.once('libraryCounts', () => Promise.all(shelves.map(async (shelf) => (await getCountFromServer(query(this.collection('library'), where('shelf', '==', shelf)))).data().count)));
+  }
+  /** A PDF of the library, as an address to open. */
+  async libraryFile(file: string): Promise<string> {
+    return URL.createObjectURL(await getBlob(ref(firebaseStorage, `organizations/${this.organizationId()}/schools/${file}`)));
+  }
+  portals(): PortalSettings {
+    return this.school()?.portals ?? portalSettings(null);
+  }
+
   /** 12.5 as the person writes it; an average always with two decimals. */
   mark(value: number, language?: string): string {
     return value.toLocaleString(this.locale(language), { maximumFractionDigits: 2, useGrouping: false });
@@ -397,10 +454,13 @@ export class EducoreService {
 
   // ---------------------------------------------------------- changes
 
-  async call<T = Data>(op: string, data: Data = {}): Promise<T> {
+  call<T = Data>(op: string, data: Data = {}): Promise<T> {
+    return this.asked(() => httpsCallable<Data, T>(firebaseFunctions, 'educoreAction')({ organizationId: this.organizationId(), schoolId: this.schoolId(), op, ...data }));
+  }
+  /** A call of a function of the school, with its refusals in the person's language. */
+  async asked<T>(run: () => Promise<{ data: T }>): Promise<T> {
     try {
-      const run = httpsCallable<Data, T>(firebaseFunctions, 'educoreAction');
-      return (await run({ organizationId: this.organizationId(), schoolId: this.schoolId(), op, ...data })).data;
+      return (await run()).data;
     } catch (error) {
       const { code, details } = (error ?? {}) as { code?: string; details?: { id?: string; template?: string; params?: Record<string, string | number> } };
       if (details?.id && details.template) throw new EducoreFailure(this.message(details.id, details.template, details.params));

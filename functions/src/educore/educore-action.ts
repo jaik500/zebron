@@ -14,6 +14,12 @@
  *   saveComments, publishCards                                 owner, head      (educore-cards.ts)
  *   saveHome, saveImage, sumResults                            owner, head      (educore-home.ts)
  *   sumFees                                                    owner, head, bursar (educore-home.ts)
+ *   saveHours, saveDate, addDaysOff, saveAnnouncement, deleteAnnouncement,
+ *   saveClub, saveBook, deleteBook                             owner, head, registrar (educore-life.ts)
+ *   clubMembers, changeMember                                  the same, and the person in charge of the club
+ *   pupilLinks, waitingLinks, saveGuardian, inviteGuardian,
+ *   confirmLinks, limitLink, recordAgreement                   owner, head, registrar (educore-links.ts)
+ *   savePortals, showCards, previewPortal                      owner, head (educore-links.ts, educore-portal.ts)
  *
  * No email or SMS is ever sent.
  */
@@ -26,12 +32,15 @@ import {CARD_ACTIONS} from "./educore-cards";
 import {Data, EducoreError, refuseRole} from "./educore-core";
 import {FEE_ACTIONS} from "./educore-fees";
 import {HOME_ACTIONS} from "./educore-home";
+import {LIFE_ACTIONS} from "./educore-life";
+import {LINK_ACTIONS} from "./educore-links";
 import {MARK_ACTIONS} from "./educore-marks";
+import {PREVIEW_ACTIONS} from "./educore-portal";
 import {PUPIL_ACTIONS} from "./educore-pupils";
 import {SCHOOL_ACTIONS, createSchool} from "./educore-school";
 import {ID, educoreHome, gone, id, rolesOf} from "./educore-store";
 
-const ACTIONS = {...SCHOOL_ACTIONS, ...PUPIL_ACTIONS, ...FEE_ACTIONS, ...MARK_ACTIONS, ...CARD_ACTIONS, ...HOME_ACTIONS};
+const ACTIONS = {...SCHOOL_ACTIONS, ...PUPIL_ACTIONS, ...FEE_ACTIONS, ...MARK_ACTIONS, ...CARD_ACTIONS, ...HOME_ACTIONS, ...LIFE_ACTIONS, ...LINK_ACTIONS, ...PREVIEW_ACTIONS};
 
 export async function runEducoreAction(request: CallableRequest<unknown>): Promise<Data> {
   const data = (request.data ?? {}) as Data;

@@ -30,7 +30,7 @@ import { EducoreService } from '../educore.service';
           <thead><tr>
             <th class="left">{{ w('subject') }}</th>
             @for (part of card().parts; track part.id) { <th>{{ n(part) }}</th> }
-            <th>{{ w('average') }} /{{ card().scale.max }}</th><th>{{ w('coefficient') }}</th><th>{{ w('points') }}</th><th>{{ w('rank') }}</th><th>{{ w('classAverage') }}</th><th class="left">{{ w('remark') }}</th>
+            <th>{{ w('average') }} /{{ card().scale.max }}</th><th>{{ w('coefficient') }}</th><th>{{ w('points') }}</th>@if (ranks()) { <th>{{ w('rank') }}</th> }@if (averages()) { <th>{{ w('classAverage') }}</th> }<th class="left">{{ w('remark') }}</th>
           </tr></thead>
           <tbody>
             @for (item of card().subjects; track item.id; let index = $index) {
@@ -38,19 +38,21 @@ import { EducoreService } from '../educore.service';
                 <th scope="row" class="left">{{ n(item) }}</th>
                 @for (mark of item.marks; track $index) { <td>{{ shown(mark) }}</td> }
                 <td class="strong">{{ average(item.average) }}</td><td>{{ educore.mark(item.coefficient, language()) }}</td><td>{{ average(points().points[index]) }}</td>
-                <td>{{ item.rank || '–' }}</td><td>{{ average(item.classAverage) }}</td><td class="left remark">{{ item.remark || word(item.average) }}</td>
+                @if (ranks()) { <td>{{ item.rank || '–' }}</td> }@if (averages()) { <td>{{ average(item.classAverage) }}</td> }<td class="left remark">{{ item.remark || word(item.average) }}</td>
               </tr>
             }
           </tbody>
-          <tfoot><tr><th scope="row" class="left" [attr.colspan]="card().parts.length + 2">{{ w('total') }}</th><td>{{ educore.mark(points().coefficients, language()) }}</td><td>{{ average(points().total) }}</td><td colspan="3"></td></tr></tfoot>
+          <tfoot><tr><th scope="row" class="left" [attr.colspan]="card().parts.length + 2">{{ w('total') }}</th><td>{{ educore.mark(points().coefficients, language()) }}</td><td>{{ average(points().total) }}</td><td [attr.colspan]="1 + (ranks() ? 1 : 0) + (averages() ? 1 : 0)"></td></tr></tfoot>
         </table>
       </div>
       <dl class="result">
         <div class="main"><dt>{{ w('general') }}</dt><dd data-testid="card-average">{{ average(card().average) }} / {{ card().scale.max }}</dd><dd class="word">{{ word(card().average) }}</dd></div>
-        <div class="main"><dt>{{ w('rank') }}</dt><dd>{{ card().rank ? card().rank + ' ' + w('of') + ' ' + card().ranked : '–' }}</dd></div>
-        <div><dt>{{ w('classAverage') }}</dt><dd>{{ average(card().classAverage) }}</dd></div>
-        <div><dt>{{ w('highest') }}</dt><dd>{{ average(card().highest) }}</dd></div>
-        <div><dt>{{ w('lowest') }}</dt><dd>{{ average(card().lowest) }}</dd></div>
+        @if (ranks()) { <div class="main"><dt>{{ w('rank') }}</dt><dd>{{ card().rank ? card().rank + ' ' + w('of') + ' ' + card().ranked : '–' }}</dd></div> }
+        @if (averages()) { <div><dt>{{ w('classAverage') }}</dt><dd>{{ average(card().classAverage) }}</dd></div> }
+        @if (!family() || card().highest !== null) {
+          <div><dt>{{ w('highest') }}</dt><dd>{{ average(card().highest) }}</dd></div>
+          <div><dt>{{ w('lowest') }}</dt><dd>{{ average(card().lowest) }}</dd></div>
+        }
       </dl>
       <section class="comment"><h2>{{ w('comment') }}</h2><p data-testid="card-comment">{{ card().comment }}</p></section>
       <div class="signatures"><p>{{ w('teacher') }}</p><p>{{ w('parent') }}</p><p>{{ w('head') }}</p></div>
@@ -117,6 +119,10 @@ export class ReportCardComponent {
   readonly card = input.required<ReportCard>();
   readonly language = input.required<CardLanguage>();
   readonly preview = input(false);
+  /** In a portal: what the school does not show to families has no column at all. */
+  readonly family = input(false);
+  protected readonly ranks = computed(() => !this.family() || this.card().ranked > 0);
+  protected readonly averages = computed(() => !this.family() || this.card().classAverage !== null);
 
   protected readonly points = computed(() => cardPoints(this.card().subjects));
   protected readonly sex = computed(() => {

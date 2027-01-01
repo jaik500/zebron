@@ -10,29 +10,16 @@ import { AboutService } from '../../about/about.service';
 import { CardState, MAY, PAY_LABELS, Role, currentTerm, dayTotals, levelsOf, schoolDay } from '../educore-model';
 import { EDUCORE_STYLES } from '../educore-ui';
 import { EducoreService } from '../educore.service';
-import { ClassSummary, FeesSummary, HomeWidget, WIDGET_INFO, WidgetType, isSchoolDay, nextDates, nextSchoolDay, placeInYear, schoolResults } from './home-model';
+import { Announcement, CLUB_LOOKS, Club, EMPTY_CALENDAR, NEWS_LOOKS, SHELF_LOOKS, SHELVES, SchoolCalendar, clockInCameroon, datesFrom, todayAt } from '../life/life-model';
+import { ClassSummary, FeesSummary, HomeWidget, WIDGET_INFO, WidgetType, placeInYear, schoolResults } from './home-model';
 import { SchoolDrawingComponent } from './school-drawing.component';
 
 const HOUR = 3_600_000;
 
-/** Parts Zebron has not built yet: what they will be, shown as examples. */
 const PORTALS = [
-  { label: 'Parent portal', text: 'Marks, fees and news of your child', icon: 'family_restroom', color: '#0b57a4' },
-  { label: 'Student portal', text: 'Your classes, marks and books', icon: 'school', color: '#6b2fa8' },
-];
-const NEWS = [
-  { label: 'The examinations begin soon', tag: 'Important', icon: 'error_outline' },
-  { label: 'Meeting of parents and teachers', tag: 'Event', icon: 'event' },
-  { label: 'Registration for the next year is open', tag: 'Registration', icon: 'description' },
-];
-const CLUBS = [
-  { label: 'Sport', icon: 'fitness_center' }, { label: 'Science', icon: 'lightbulb' }, { label: 'Coding', icon: 'code' },
-  { label: 'Debate', icon: 'mic' }, { label: 'Music', icon: 'headphones' }, { label: 'Arts', icon: 'palette' },
-];
-const SHELVES = [
-  { label: 'Textbooks', icon: 'menu_book' }, { label: 'Past papers', icon: 'article' }, { label: 'Study guides', icon: 'library_books' },
-  { label: 'Videos', icon: 'play_circle' }, { label: 'Documents', icon: 'folder_open' },
-];
+  { key: 'parents', label: 'Parent portal', text: 'Report cards, fees and news of their child', icon: 'family_restroom', color: '#0b57a4' },
+  { key: 'pupils', label: 'Student portal', text: 'Their results, dates, clubs and books', icon: 'school', color: '#6b2fa8' },
+] as const;
 /** Until the school writes its own. */
 const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present every day' }, { label: 'Responsible behaviour' }, { label: 'Care for the property of the school' }];
 
@@ -67,17 +54,15 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
             <span class="min-w-0"><strong class="block text-xl leading-tight text-navy">{{ item.value }}</strong><span class="block text-xs text-slate-600">{{ item.label | t }}</span></span>
           </a>
         }
-        <div class="card flex items-center gap-3 p-3">
-          <mat-icon class="!h-8 !w-8 shrink-0 !text-[32px] text-slate-400" aria-hidden="true">diversity_3</mat-icon>
-          <span class="min-w-0"><span class="block text-xs text-slate-600">{{ 'Clubs' | t }}</span><span class="mt-0.5 block text-xs font-semibold leading-tight text-amber-800">{{ 'Coming soon' | t }}</span></span>
-        </div>
       </section>
     } @else if (widget().type === 'portals') {
       <section class="grid h-full gap-3 sm:grid-cols-2" [attr.aria-label]="title() || (info().label | t)" data-testid="block-portals">
         @for (item of portals; track item.label) {
-          <div class="flex items-center gap-2 rounded-2xl p-3 text-white" [style.background]="item.color">
+          <div class="flex items-center gap-2 rounded-2xl p-3 text-white" [style.background]="item.color" [attr.data-testid]="'portal-' + item.key">
             <mat-icon class="!h-8 !w-8 shrink-0 !text-[32px]" aria-hidden="true">{{ item.icon }}</mat-icon>
-            <span class="min-w-0"><strong class="block text-sm">{{ item.label | t }}</strong><span class="mb-1 block text-xs">{{ item.text | t }}</span><span class="pill shrink-0 bg-amber-100 text-amber-900">{{ 'Coming soon' | t }}</span></span>
+            <span class="min-w-0"><strong class="block text-sm">{{ item.label | t }}</strong><span class="mb-1 block text-xs">{{ item.text | t }}</span>
+              <span class="pill shrink-0" [class]="educore.portals()[item.key] ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-100 text-slate-700'">{{ (educore.portals()[item.key] ? 'Open' : 'Switched off') | t }}</span>
+              @if (portalLink(); as link) { <a class="ml-2 text-xs font-semibold text-white underline" [routerLink]="link.path">{{ link.label | t }}</a> }</span>
           </div>
         }
       </section>
@@ -86,8 +71,7 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
         <div class="mb-3 flex items-center gap-2">
           <mat-icon class="shrink-0 text-brand" aria-hidden="true">{{ info().icon }}</mat-icon>
           <h2 class="min-w-0 flex-1 text-navy">{{ title() || (info().label | t) }}</h2>
-          @if (info().soon) { <span class="pill shrink-0 bg-amber-100 text-amber-900">{{ 'Coming soon' | t }}</span> }
-          @else if (more(); as link) { <a class="inline-flex min-h-9 shrink-0 items-center gap-0.5 text-sm font-semibold text-brand hover:underline" [routerLink]="link.path" data-testid="block-link">{{ link.label | t }}<mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">arrow_forward</mat-icon></a> }
+          @if (more(); as link) { <a class="inline-flex min-h-9 shrink-0 items-center gap-0.5 text-sm font-semibold text-brand hover:underline" [routerLink]="link.path" data-testid="block-link">{{ link.label | t }}<mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">arrow_forward</mat-icon></a> }
         </div>
           @if (widget().type === 'results' && terms().length > 1 && !missing()) {
             <select class="mb-2 h-9 max-w-[12rem] self-start rounded-lg border border-slate-300 bg-white px-2 text-sm" [ngModel]="termId()" (ngModelChange)="showTerm($event)" [attr.aria-label]="'Term' | t" data-testid="block-term">
@@ -106,13 +90,13 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
         } @else {
           @switch (widget().type) {
             @case ('today') {
-              <p class="m-0 flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold" [class]="open() ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-700'" data-testid="today-state">
-                <span class="h-3 w-3 shrink-0 rounded-full" [class]="open() ? 'bg-emerald-600' : 'bg-slate-400'" aria-hidden="true"></span>{{ (open() ? 'School is open today' : 'No school today') | t }}
+              <p class="m-0 flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold" [class]="now().state === 'open' ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-700'" data-testid="today-state">
+                <span class="h-3 w-3 shrink-0 rounded-full" [class]="now().state === 'open' ? 'bg-emerald-600' : 'bg-slate-400'" aria-hidden="true"></span>{{ states_[now().state] | t }}@if (now().off; as off) { : <span translate="no">{{ either(off) }}</span> }
               </p>
               <dl class="m-0 my-3 grid gap-2 text-sm">
                 <div class="flex justify-between gap-3"><dt class="shrink-0 font-semibold">{{ 'Today' | t }}</dt><dd class="m-0 text-right">{{ longDay(today) }}</dd></div>
-                <div class="flex justify-between gap-3"><dt class="shrink-0 font-semibold">{{ 'Hours' | t }}</dt><dd class="m-0 text-right" data-testid="today-hours">@if (either(widget().text); as hours) { <span translate="no">{{ hours }}</span> } @else { <span class="text-slate-500">{{ 'Not given yet' | t }}</span> }</dd></div>
-                @if (nextDay()) { <div class="flex justify-between gap-3"><dt class="font-semibold">{{ 'Next school day' | t }}</dt><dd class="m-0 text-right">{{ longDay(nextDay()) }}</dd></div> }
+                <div class="flex justify-between gap-3"><dt class="shrink-0 font-semibold">{{ 'Hours' | t }}</dt><dd class="m-0 text-right" data-testid="today-hours">@if (now().hours; as at) { {{ at.open }}–{{ at.close }} } @else if (now().state === 'closed' && calendar().week) { – } @else if (either(widget().text); as hours) { <span translate="no">{{ hours }}</span> } @else { <span class="text-slate-500">{{ 'Not given yet' | t }}</span> }</dd></div>
+                @if (now().next) { <div class="flex justify-between gap-3"><dt class="font-semibold">{{ 'Next school day' | t }}</dt><dd class="m-0 text-right">{{ longDay(now().next) }}</dd></div> }
               </dl>
               @if (place(); as at) {
                 <p class="m-0 mb-3 text-xs text-slate-600" data-testid="year-place">
@@ -123,38 +107,36 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
                   }
                 </p>
               }
-              <p class="m-0 mt-auto flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-600"><mat-icon aria-hidden="true">calendar_month</mat-icon><span class="min-w-0 flex-1">{{ 'School calendar' | t }}</span><span class="pill shrink-0 bg-amber-100 text-amber-900">{{ 'Coming soon' | t }}</span></p>
             }
             @case ('announcements') {
-              <ul class="lines" data-testid="examples">
-                @for (item of news; track item.label) {
-                  <li class="flex items-center gap-2 py-2 text-sm text-slate-500"><mat-icon class="shrink-0" aria-hidden="true">{{ item.icon }}</mat-icon><span class="min-w-0 flex-1">{{ item.label | t }}</span><span class="pill bg-slate-100 text-slate-600">{{ item.tag | t }}</span></li>
+              <ul class="lines" data-testid="news-lines">
+                @for (item of cut(news()); track item.id) {
+                  <li><a class="flex items-center gap-2 py-2 text-sm hover:text-brand" [routerLink]="[educore.base(), 'life', 'announcements']" [fragment]="item.id"><mat-icon class="shrink-0" [class]="item.important ? 'text-red-700' : 'text-brand'" aria-hidden="true">{{ newsLooks[item.kind].icon }}</mat-icon>
+                    <span class="min-w-0 flex-1"><span class="block font-semibold" translate="no">{{ either(item.title) }}</span><span class="block text-xs text-slate-600">{{ longDay(item.from) }}</span></span>
+                    <span class="pill shrink-0" [class]="item.important ? 'bg-red-50 text-red-800' : 'bg-slate-100 text-slate-700'">{{ (item.important ? 'Important' : newsLooks[item.kind].label) | t }}</span></a></li>
                 }
               </ul>
-              <p class="hint m-0 mt-auto pt-2">{{ 'Examples only. The news of your school will be here.' | t }}</p>
             }
             @case ('events') {
               <ul class="lines">
-                @for (item of dates(); track $index) {
+                @for (item of cut(dates()); track item.id) {
                   <li class="flex items-center gap-3 py-2 text-sm">
-                    <span class="w-12 shrink-0 rounded-lg bg-brand-soft py-1 text-center font-bold leading-tight text-navy"><span class="block text-[11px] uppercase">{{ month(item.day) }}</span>{{ +item.day.slice(8) }}</span>
-                    <span class="min-w-0"><strong class="block">{{ (item.begins ? '{term} begins' : '{term} ends') | t: { term: educore.name(item.term) } }}</strong><span class="block text-xs text-slate-600">{{ longDay(item.day) }}</span></span>
+                    <span class="w-12 shrink-0 rounded-lg bg-brand-soft py-1 text-center font-bold leading-tight text-navy"><span class="block text-[11px] uppercase">{{ month(item.from) }}</span>{{ +item.from.slice(8) }}</span>
+                    <span class="min-w-0"><strong class="block" translate="no">{{ either(item) }}</strong><span class="block text-xs text-slate-600">{{ longDay(item.from) }}@if (item.start) { , {{ item.start }} }@if (item.place) { · <span translate="no">{{ item.place }}</span> }</span></span>
                   </li>
                 }
               </ul>
-              <p class="hint m-0 mt-auto flex items-center gap-2 pt-2"><span class="min-w-0 flex-1">{{ 'Your own events: exams, meetings, sports day.' | t }}</span><span class="pill shrink-0 bg-amber-100 text-amber-900">{{ 'Coming soon' | t }}</span></p>
             }
             @case ('clubs') {
-              <ul class="m-0 grid list-none grid-cols-3 gap-2 p-0" data-testid="examples">
-                @for (item of clubs; track item.label) { <li class="flex flex-col items-center gap-1 rounded-xl border border-slate-200 px-1 py-2 text-center text-xs text-slate-500"><mat-icon aria-hidden="true">{{ item.icon }}</mat-icon>{{ item.label | t }}</li> }
+              <ul class="m-0 grid list-none grid-cols-3 gap-2 p-0" data-testid="club-tiles">
+                @for (item of clubs().slice(0, 6); track item.id) { <li class="flex flex-col items-center gap-1 rounded-xl border border-slate-200 px-1 py-2 text-center text-xs"><mat-icon class="text-brand" aria-hidden="true">{{ clubLooks[item.kind].icon }}</mat-icon><span class="w-full truncate font-semibold" translate="no">{{ either(item) }}</span><span class="text-slate-600">{{ 'Pupils: {count}' | t: { count: item.memberCount } }}</span></li> }
               </ul>
-              <p class="hint m-0 mt-auto pt-2">{{ 'Examples only. The clubs of your school will be here.' | t }}</p>
+              @if (clubs().length > 6) { <p class="hint m-0 mt-2">{{ 'And {count} more.' | t: { count: clubs().length - 6 } }}</p> }
             }
             @case ('library') {
-              <ul class="m-0 grid list-none grid-cols-3 gap-2 p-0" data-testid="examples">
-                @for (item of shelves; track item.label) { <li class="flex flex-col items-center gap-1 rounded-xl border border-slate-200 px-1 py-2 text-center text-xs text-slate-500"><mat-icon aria-hidden="true">{{ item.icon }}</mat-icon>{{ item.label | t }}</li> }
+              <ul class="m-0 grid list-none grid-cols-3 gap-2 p-0" data-testid="shelf-tiles">
+                @for (item of shelves(); track item.label) { <li class="flex flex-col items-center gap-1 rounded-xl border border-slate-200 px-1 py-2 text-center text-xs"><mat-icon class="text-brand" aria-hidden="true">{{ item.icon }}</mat-icon>{{ item.label | t }}<strong>{{ item.count }}</strong></li> }
               </ul>
-              <p class="hint m-0 mt-auto pt-2">{{ 'Examples only. The books and documents of your school will be here.' | t }}</p>
             }
             @case ('myClasses') {
               <ul class="lines">
@@ -259,9 +241,15 @@ export class HomeBlockComponent {
   protected readonly error = signal('');
   protected readonly all = signal(false);
   protected readonly portals = PORTALS;
-  protected readonly news = NEWS;
-  protected readonly clubs = CLUBS;
-  protected readonly shelves = SHELVES;
+  protected readonly newsLooks = NEWS_LOOKS;
+  protected readonly clubLooks = CLUB_LOOKS;
+  protected readonly states_ = { open: 'School is open today', soon: 'The school opens later today', ended: 'The school day is over', closed: 'No school today' };
+  protected readonly calendar = signal<SchoolCalendar>(EMPTY_CALENDAR);
+  protected readonly news = signal<Announcement[]>([]);
+  protected readonly clubs = signal<Club[]>([]);
+  private readonly clubCount = signal<number | null>(null);
+  private readonly shelfCounts = signal<number[]>([]);
+  protected readonly shelves = computed(() => SHELVES.map((shelf, index) => ({ ...SHELF_LOOKS[shelf], count: this.shelfCounts()[index] ?? 0 })).filter((shelf) => shelf.count));
   protected readonly picture = signal('');
   /** The school has an image that is still on its way. */
   protected readonly waiting = signal(false);
@@ -277,9 +265,8 @@ export class HomeBlockComponent {
   protected readonly title = computed(() => this.either(this.widget().title));
   protected readonly motto = computed(() => this.either(this.educore.school()?.about.motto));
   protected readonly place = computed(() => placeInYear(this.educore.year(), this.today));
-  protected readonly open = computed(() => isSchoolDay(this.educore.year(), this.today));
-  protected readonly nextDay = computed(() => nextSchoolDay(this.educore.year(), this.today));
-  protected readonly dates = computed(() => nextDates(this.educore.year(), this.today));
+  protected readonly now = computed(() => todayAt(this.educore.year()?.terms ?? [], this.calendar(), this.today, clockInCameroon()));
+  protected readonly dates = computed(() => datesFrom(this.educore.year(), this.calendar(), this.today));
   protected readonly rules = computed(() => {
     const own = this.either(this.widget().text).split('\n').map((line) => line.trim()).filter(Boolean);
     return own.length ? own : RULES.map((rule) => this.i18n.t(rule.label));
@@ -293,6 +280,12 @@ export class HomeBlockComponent {
   protected readonly termName = computed(() => this.educore.name(this.terms().find((term) => term.id === this.termId())));
   private readonly image = computed(() => `${this.educore.school()?.id}/${this.educore.school()?.image}/${this.educore.school()?.about.photo}`);
   private readonly office = computed(() => this.roles().some((role) => role !== 'teacher'));
+  /** Who writes the calendar, announcements, clubs and library. */
+  private readonly writes = computed(() => this.roles().some((role) => (MAY.news as readonly Role[]).includes(role)));
+  protected readonly portalLink = computed(() => {
+    const base = this.educore.base();
+    return this.leads() ? { label: 'Settings', path: [base, 'settings', 'portals'] } : this.writes() ? { label: 'Links to confirm', path: [base, 'families'] } : null;
+  });
   private readonly leads = computed(() => this.roles().some((role) => (MAY.settings as readonly Role[]).includes(role)));
 
   protected readonly numbers = computed(() => {
@@ -308,10 +301,11 @@ export class HomeBlockComponent {
         { label: 'Classes', value: this.educore.classes().length, icon: 'meeting_room', color: '#0f7a4f', link: classes },
         { label: 'Levels', value: levelsOf(this.educore.classes()).length, icon: 'account_tree', color: '#c47a00', link: classes },
       ] : []),
+      ...(this.clubCount() === null ? [] : [{ label: 'Clubs', value: this.clubCount() ?? 0, icon: 'diversity_3', color: '#b0366b', link: [base, 'life', 'clubs'] }]),
     ];
   });
   protected readonly progress = computed(() => this.educore.classes().map((item) => {
-    const state = this.states().get(item.id) ?? { closed: false, pending: true, version: 0, on: '', byName: '' };
+    const state = this.states().get(item.id) ?? { closed: false, pending: true, version: 0, shown: 0, on: '', byName: '' };
     const text = !state.closed ? 'Term still open' : !state.version ? 'Closed, no report cards yet' : state.pending ? 'Report cards to publish again' : 'Report cards published';
     return { id: item.id, name: item.name, state, text, done: state.closed && !state.pending };
   }));
@@ -347,14 +341,18 @@ export class HomeBlockComponent {
       case 'results': return { label: 'View results', path: [base, 'marks', 'results'] };
       case 'progress': return { label: 'View report cards', path: [base, 'marks', 'cards'] };
       case 'levels': return { label: 'View classes', path: [base, 'classes'] };
-      case 'events': return this.leads() ? { label: 'View school year', path: [base, 'settings'] } : null;
+      case 'today':
+      case 'events': return { label: 'View calendar', path: [base, 'life', 'calendar'] };
+      case 'announcements': return { label: 'View all', path: [base, 'life', 'announcements'] };
+      case 'clubs': return { label: 'View clubs', path: [base, 'life', 'clubs'] };
+      case 'library': return { label: 'View library', path: [base, 'life', 'library'] };
       case 'rules': return this.organization()?.aboutPage === 'on' ? { label: 'View all rules', path: this.aboutLink() } : null;
       default: return null;
     }
   });
   /** How many lines there are when some are left out. */
   protected readonly hidden = computed(() => {
-    const lists: Partial<Record<WidgetType, () => unknown[]>> = { progress: this.progress, results: this.classResults, levels: this.levels };
+    const lists: Partial<Record<WidgetType, () => unknown[]>> = { progress: this.progress, results: this.classResults, levels: this.levels, announcements: this.news, events: this.dates };
     const lines = lists[this.widget().type]?.().length ?? 0;
     return !this.all() && this.widget().lines && lines > this.widget().lines ? lines : 0;
   });
@@ -376,6 +374,12 @@ export class HomeBlockComponent {
         return this.fees()?.pupils ? null : { text: 'No class with pupils has a fee list yet.', link: [base, 'fees', 'lists'] };
       case 'events':
         return this.dates().length ? null : { text: 'The last term of this school year is over.' };
+      case 'announcements':
+        return this.news().length ? null : { text: 'No announcement now.', link: this.writes() ? [base, 'life', 'announcements'] : undefined };
+      case 'clubs':
+        return this.clubs().length ? null : { text: 'No club yet.', link: this.writes() ? [base, 'life', 'clubs'] : undefined };
+      case 'library':
+        return this.shelves().length ? null : { text: 'The library is still empty.', link: this.writes() ? [base, 'life', 'library'] : undefined };
       default:
         return null;
     }
@@ -396,7 +400,7 @@ export class HomeBlockComponent {
       untracked(() => void this.loadPicture());
     });
     effect(() => {
-      const gone = !!this.missing() && !this.error() && !this.leads() && this.widget().type !== 'myClasses';
+      const gone = !!this.missing() && !this.error() && !this.leads() && !this.writes() && this.widget().type !== 'myClasses';
       untracked(() => this.empty.emit(gone));
     });
   }
@@ -430,9 +434,20 @@ export class HomeBlockComponent {
 
   protected async load(): Promise<void> {
     const type = this.widget().type;
-    if (!['progress', 'results', 'moneyToday', 'feesYear'].includes(type)) return;
+    if (!['today', 'events', 'announcements', 'clubs', 'library', 'numbers', 'progress', 'results', 'moneyToday', 'feesYear'].includes(type)) return;
     await this.run(async (current) => {
       const term = currentTerm(this.terms(), this.today);
+      const keep = <T>(target: { set: (value: T) => void }, value: T) => {
+        if (current()) target.set(value);
+      };
+      if (type === 'today' || type === 'events') keep(this.calendar, await this.educore.calendar());
+      if (type === 'announcements') {
+        const shown = (await this.educore.announcements()).filter((item) => item.from <= this.today && this.today <= item.until);
+        keep(this.news, [...shown.filter((item) => item.important), ...shown.filter((item) => !item.important)]);
+      }
+      if (type === 'clubs') keep(this.clubs, (await this.educore.clubs()).filter((club) => club.active));
+      if (type === 'numbers') keep(this.clubCount, await this.educore.clubCount());
+      if (type === 'library') keep(this.shelfCounts, await this.educore.libraryCounts(SHELVES));
       if (type === 'progress' && term) {
         const states = await this.educore.cardStates(term.id);
         if (!current()) return;

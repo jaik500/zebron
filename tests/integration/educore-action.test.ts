@@ -340,7 +340,7 @@ describe("educoreAction", () => {
       for (const uid of ["bursar", "registrar", "teacher", "admin", "zadmin"]) expect(await refusal(save(uid, [widget("numbers")])), uid).toBe("ZEDU-ACC-002");
       for (const uid of ["stranger", "gone"]) expect(await refusal(save(uid, [widget("numbers")])), uid).toBe("permission-denied");
       expect(await refusal(save("head", []))).toBe("ZEDU-HOM-001");
-      expect(await refusal(save("head", Array.from({ length: 13 }, (_, index) => widget("note", { id: `n${index}`, text: { en: "x" } }))))).toBe("ZEDU-SET-003");
+      expect(await refusal(save("head", Array.from({ length: 21 }, (_, index) => widget("note", { id: `n${index}`, text: { en: "x" } }))))).toBe("ZEDU-SET-003");
       expect(await field("home")).toBeUndefined();
       await save("head", [widget("results"), widget("note", { text: { fr: "Bonjour" } })]);
       await save("owner", [widget("results")]);

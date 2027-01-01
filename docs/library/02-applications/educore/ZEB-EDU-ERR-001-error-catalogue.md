@@ -3,7 +3,7 @@ id: ZEB-EDU-ERR-001
 title: "Zebron EduCore: Error catalogue"
 application: Zebron EduCore
 type: Error catalogue
-version: 0.7
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -63,6 +63,21 @@ number.
 | ZEDU-MRK-007 | The kinds of marks changed | Low |
 | ZEDU-CRD-001 | A comment cannot be saved | Low |
 | ZEDU-CRD-002 | Nothing new to publish | Low |
+| ZEDU-NEW-001 | Something is wrong in a form of School life | Low |
+| ZEDU-NEW-002 | No pupil has this number | Low |
+| ZEDU-NEW-003 | The club is full, or has more pupils than places | Low |
+| ZEDU-NEW-004 | The file of the library could not be saved | Low |
+| ZEDU-POR-001 | Something is wrong in a form of the portals | Low |
+| ZEDU-POR-002 | The code and the pupil number do not go together | Medium |
+| ZEDU-POR-003 | Too many wrong codes | Medium |
+| ZEDU-POR-004 | The link was stopped | Medium |
+| ZEDU-POR-005 | The link waits for the school | Low |
+| ZEDU-POR-006 | The portal is switched off | Low |
+| ZEDU-POR-007 | The pupil is under 16 | Low |
+| ZEDU-POR-008 | A guardian has not agreed | Low |
+| ZEDU-POR-009 | The report cards are not published | Low |
+| ZEDU-POR-010 | Linked already | Low |
+| ZEDU-POR-011 | The school does not show this | Low |
 
 ---
 
@@ -650,6 +665,246 @@ number.
 
 **Resolution:** None needed. The image before stays.
 
+## ZEDU-NEW-001: Something is wrong in a form of School life
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | Names what is missing, for example "Give the announcement a title.", "Give the day.", "The school must close after it opens.", "This day is not in the school year {year}." |
+| Where | School life: Announcements, Calendar, Clubs, Library |
+
+**Possible causes:** a field is empty or does not fit: no title, no last day, an hour not like 07:30, an address without https://, a day outside the year.
+
+**What the person can do:** Complete what the message names and save again.
+
+**Diagnostic steps (support):** For a day outside the year, look at **Settings → Years and terms**.
+
+**Resolution:** Nothing was saved.
+
+## ZEDU-NEW-002: No pupil has this number
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "No pupil of the school has this number." |
+| Where | School life → Clubs → Pupils of the club |
+
+**Possible causes:** a typing mistake, or the pupil has left the school.
+
+**What the person can do:** Look the number up under **Pupils**.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** None needed.
+
+## ZEDU-NEW-003: The club is full, or has more pupils than places
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "This club has no place left: {max} pupils." or "The club already has {count} pupils." |
+| Where | School life → Clubs |
+
+**Possible causes:** every place is taken; or the number of places was made smaller than the pupils already in the club.
+
+**What the person can do:** Give the club more places, or take a pupil out first.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** None needed.
+
+## ZEDU-NEW-004: The file of the library could not be saved
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "The file could not be saved. Use a PDF of at most 5 MB." |
+| Where | School life → Library |
+
+**Possible causes:** the file is not a PDF, or is larger than 5 MB.
+
+**What the person can do:** Make the PDF smaller, or give an internet address.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** The entry before stays.
+
+## ZEDU-POR-001: Something is wrong in a form of the portals
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "Write how families reach the school before you switch a portal on." or "Give the name of the parent or guardian." |
+| Where | Settings → Portals; a pupil's page, Family portal |
+
+**Possible causes:** a required text is missing.
+
+**What the person can do:** Complete it and save again.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** Nothing was saved.
+
+## ZEDU-POR-002: The code and the pupil number do not go together
+
+| Field | Value |
+| --- | --- |
+| Severity | Medium |
+| Message shown | "This code and this pupil number do not go together, or the code is used or too old. Ask the school for a new one." |
+| Where | /my-school |
+
+**Possible causes:** a typing mistake; the code was used; 14 days are over; the school made a newer invitation.
+
+**What the person can do:** Check both on the paper, then ask the school for a new invitation.
+
+**Diagnostic steps (support):** Never say which of the two is wrong, and never read a code for somebody. Send the person to the school.
+
+**Resolution:** The office presses **New invitation** on the pupil's page.
+
+## ZEDU-POR-003: Too many wrong codes
+
+| Field | Value |
+| --- | --- |
+| Severity | Medium |
+| Message shown | "Too many wrong codes. Try again in an hour." |
+| Where | /my-school |
+
+**Possible causes:** five wrong tries within an hour with one account.
+
+**What the person can do:** Wait an hour and type slowly.
+
+**Diagnostic steps (support):** Many accounts at once with this error: tell the platform administrators, somebody may be guessing.
+
+**Resolution:** Ends by itself after an hour.
+
+## ZEDU-POR-004: The link was stopped
+
+| Field | Value |
+| --- | --- |
+| Severity | Medium |
+| Message shown | "This link was stopped by the school. Ask its office." |
+| Where | /my-school |
+
+**Possible causes:** the owner or head stopped the access; the office refused the account; the pupil left more than 90 days ago.
+
+**What the person can do:** Ask the office of the school.
+
+**Diagnostic steps (support):** Do not say why. Only the school decides who sees a child.
+
+**Resolution:** The owner or head gives a new invitation.
+
+## ZEDU-POR-005: The link waits for the school
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "The school has not confirmed this link yet. Ask its office." |
+| Where | /my-school |
+
+**Possible causes:** the code was accepted and the office has not confirmed yet.
+
+**What the person can do:** Ask the office.
+
+**Diagnostic steps (support):** Support never confirms a link for a school.
+
+**Resolution:** The office confirms under **Pupils → Links to confirm**.
+
+## ZEDU-POR-006: The portal is switched off
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "The school has not opened this portal." |
+| Where | /my-school |
+
+**Possible causes:** the owner or head has not switched this portal on, or switched it off.
+
+**What the person can do:** Ask the office.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** **Settings → Portals**.
+
+## ZEDU-POR-007: The pupil is under 16
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "A pupil can open the student portal from 16 years." |
+| Where | A pupil's page; /my-school |
+
+**Possible causes:** the date of birth gives less than 16 years, or is missing.
+
+**What the person can do:** Check the date of birth on the pupil's page.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** None. The age is a rule, not a setting.
+
+## ZEDU-POR-008: A guardian has not agreed
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "A parent or guardian must agree first." |
+| Where | /my-school, as a pupil |
+
+**Possible causes:** nobody agreed yet, or the agreement was taken back.
+
+**What the person can do:** A parent presses **I agree** in the parent portal, or signs a paper at the school.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** The office ticks the signed paper on the pupil's page.
+
+## ZEDU-POR-009: The report cards are not published
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "Publish the report cards first." |
+| Where | Marks → Report cards, **Show to parents** |
+
+**Possible causes:** there is no published version for this class and term.
+
+**What the person can do:** Press **Publish**, then **Show to parents**.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** None needed.
+
+## ZEDU-POR-010: Linked already
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "Your account is linked to this pupil already." |
+| Where | /my-school |
+
+**Possible causes:** the same account used a second invitation for the same pupil.
+
+**What the person can do:** Nothing. Choose the child at the top of the page.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** The office can cancel the second invitation.
+
+## ZEDU-POR-011: The school does not show this
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "The school does not show this to you. Ask its office." |
+| Where | /my-school |
+
+**Possible causes:** the owner or head took the report cards or the fees away from this parent; or a pupil asks for the fees.
+
+**What the person can do:** Ask the office.
+
+**Diagnostic steps (support):** Do not say why.
+
+**Resolution:** The owner or head ticks it again on the pupil's page.
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -661,3 +916,4 @@ number.
 | 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | ZEDU-CRD-001 and 002 (report cards) |
 | 0.6 | 2026-12-31 | Zebron platform team (written with Claude) | ZEDU-HOM-001 (school home) |
 | 0.7 | 2026-12-31 | Zebron platform team (written with Claude) | ZEDU-HOM-002 (image of the school); ZEDU-HOM-001 without the shortcuts |
+| 0.8 | 2027-01-01 | Zebron platform team (written with Claude) | ZEDU-NEW-001 to 004 (school life) and ZEDU-POR-001 to 011 (portals) |

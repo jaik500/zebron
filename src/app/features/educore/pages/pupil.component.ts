@@ -9,6 +9,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { LEFT_LABELS, LEFT_REASONS, Pupil, PupilForm, ReportCard, emptyPupil, fullName } from '../educore-model';
 import { EDUCORE_STYLES } from '../educore-ui';
 import { EducoreService, requestId } from '../educore.service';
+import { FamilyLinksComponent } from '../portal/family-links.component';
 
 const localDay = (): string => {
   const now = new Date();
@@ -20,7 +21,7 @@ const localDay = (): string => {
   selector: 'app-educore-pupil',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, MatIconModule, RouterLink, TranslatePipe],
+  imports: [FormsModule, MatIconModule, RouterLink, TranslatePipe, FamilyLinksComponent],
   template: `
     <a [routerLink]="[educore.base(), 'pupils']" [queryParams]="backQuery()" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><mat-icon class="!h-4 !w-4 !text-[16px]">arrow_back</mat-icon>{{ 'Pupils' | t }}</a>
     @if (error()) { <p class="error mt-3" role="alert">{{ error() }}</p> }
@@ -83,6 +84,7 @@ const localDay = (): string => {
                 }
               </ul>
             </section>
+            @if (mayChange()) { <app-family-links [pupil]="item" [guardian]="{ name: form.guardianName, phone: form.guardianPhone }" /> }
             @if (cards().length) {
               <section class="card p-4 sm:p-5" data-testid="pupil-cards">
                 <h2 class="text-navy">{{ 'Report cards' | t }}</h2>

@@ -5,6 +5,7 @@
  */
 import { ABSENT, Mark, MarkPart, TermResults } from './educore-results';
 import type { HomeLayout } from './home/home-model';
+import type { PortalSettings } from './portal/portal-model';
 
 export const ROLES = ['owner', 'head', 'bursar', 'registrar', 'teacher'] as const;
 export type Role = (typeof ROLES)[number];
@@ -17,6 +18,7 @@ export const MAY = {
   seeFees: ['owner', 'head', 'bursar'],
   marks: ['owner', 'head', 'teacher'],
   results: ['owner', 'head'],
+  news: ['owner', 'head', 'registrar'],
 } as const satisfies Record<string, readonly Role[]>;
 export type Right = keyof typeof MAY;
 /** Who sees every pupil, with the parents' contacts. */
@@ -49,6 +51,8 @@ export interface School { id: string; name: string; town: string; language: stri
   home: HomeLayout | null;
   /** The file of the image the school uploaded, or ''. */
   image: string;
+  /** What parents and pupils may open, and read. */
+  portals: PortalSettings;
   /** Copied from the page About our school. */
   about: { motto: TwoNames; photo: string };
 }
@@ -96,7 +100,8 @@ export const currentTerm = (terms: readonly Term[], today: string, asked?: strin
 // ------------------------------------------------------------ report cards
 
 /** A class's report cards in a term: the version published last, and whether something changed since. */
-export interface CardState { closed: boolean; pending: boolean; version: number; on: string; byName: string }
+/** `shown`: the version parents and pupils see, or 0. */
+export interface CardState { closed: boolean; pending: boolean; version: number; shown: number; on: string; byName: string }
 export interface CardSubject extends TwoNames { id: string; coefficient: number; marks: (Mark | null)[]; average: number | null; rank: number; classAverage: number | null; remark: string }
 /** A report card holds all it prints; once published it never changes (functions/src/educore/educore-cards.ts). */
 export interface ReportCard {

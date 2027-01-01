@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.42
+version: 1.43
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -405,7 +405,11 @@ contact to the Zebron owner.
 | I cannot change a mark (ZEDU-MRK-002) | The term is closed. The head opens it again, with a reason. Support never changes a mark |
 | A mark on a printed report card is wrong | The head opens the term again with a reason, the mark is corrected, the term closed, and the class published again: version 2. Support never changes a card |
 | There is no button **Publish** | The term is open, or nothing changed since the last version |
-| A block on Home says **Coming soon** (staging only) | That part is not built yet; what it shows are examples. Do not promise a date. The owner or head can take it off under **Arrange this page** |
+| Announcements, clubs or the library are empty on Home (EduCore) | Nothing is entered yet. The owner, head or registrar does it under **School life** |
+| A parent's code does not work (ZEDU-POR-002, EduCore) | Check code and number on the paper, then a new invitation from the school. Never ask for the code, never say which of the two is wrong |
+| A parent waits after typing the code (ZEDU-POR-005, EduCore) | The office confirms under **Pupils → Links to confirm**. Support never confirms |
+| A parent asks why they no longer see their child (ZEDU-POR-004, -011, EduCore) | Only the school decides. Do not say why; send them to its office |
+| A parent does not see the new report card (EduCore) | The head presses **Show to parents** under **Marks → Report cards**, again after each new version |
 | A block is missing on Home (staging only) | The school arranged its page: the owner or head opens **Arrange this page** and looks at **Who sees it**. A block without anything to show is hidden from staff |
 | Fees of the school year is not up to date | It is worked out once an hour at most; the time is under the numbers. **Who owes** is always up to date |
 | Where does the school write its mission and vision? | **About our school**, on the dashboard and in EduCore's tabs. Owner, administrators and the editors they name write it |
@@ -965,3 +969,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Approved by the Zebron owner on 31 December 2026 |
 | 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | §6: sign-in page although signed in; Partner access unavailable. Approved by the Zebron owner on 1 January 2027 |
 | 1.42 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-OFR-005 to 007: offer letters by email (staging only until released). Owner approval needed |
+| 1.43 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and portals (not on staging yet), in place of Coming soon. Owner approval needed |

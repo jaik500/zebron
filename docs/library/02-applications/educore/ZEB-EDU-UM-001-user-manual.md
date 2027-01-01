@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.13
+version: 0.14
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -28,9 +28,10 @@ People who run a school in Zebron EduCore. French: `ZEB-EDU-UM-001-user-manual.f
 | --- | --- | --- |
 | **School owner** | Everything, and give every role | All |
 | **Head** | Settings, classes, pupils; give the roles registrar and teacher; marks, averages, closing a term and report cards; see the fees | All |
-| **Registrar** | Add, import, move and change pupils | Chapters 5, 6 and 11 |
-| **Bursar** | Set the fees, record payments, give receipts; see the pupils and their parents' contacts | Chapters 5, 8 and 11 |
-| **Teacher** | See the pupils of your own classes; enter the marks of your subjects | Chapters 5, 9 and 11 |
+| **Registrar** | Add, import, move and change pupils; invite and confirm parents; write announcements, calendar, clubs and library | Chapters 5, 6, 11, 12 and 13 |
+| **Bursar** | Set the fees, record payments, give receipts; see the pupils and their parents' contacts | Chapters 5, 8, 11 and 12 |
+| **Teacher** | See the pupils of your own classes; enter the marks of your subjects | Chapters 5, 9, 11 and 12 |
+| **Parent, pupil** | Read one child's page at /my-school. No role in the school | Chapter 13 |
 
 A role in EduCore is separate from the role in the organization. An
 administrator of the organization without a role in the school sees no pupil.
@@ -61,6 +62,7 @@ The band with the school's name, the school year and your role stays at the top 
 | **Subjects** | Names in French and English, usual coefficient, **Still taught** |
 | **Marking scale** | Numbers or letters, highest mark, pass mark, the letter and word of each range. Below it, **Marks of a term**: what teachers enter, and how much each counts (chapter 9) |
 | **People** | Roles, and the classes and subjects of each teacher (chapter 7) |
+| **Portals** | Whether parents and pupils may read their page, and what it shows (chapter 13) |
 
 **Mission, vision and rules of the school:** press **About our school**, in the
 row of tabs or under **Settings → School**. The page belongs to the
@@ -273,9 +275,7 @@ says which version it replaces. Print it and hand it out again. The comments are
 | Money of today, Fees of the school year | Owner, head, bursar |
 | Pupils by level | Owner, head, bursar, registrar |
 
-![Further down: the school in numbers, the two portals marked Coming soon, and Fees of the school year with a ring and View fees](/images/guide/educore/home-snapshots.en.png)
-
-**Coming soon.** Parents and pupils, Announcements, Clubs and activities, School library, the calendar and the number of clubs are not built yet. These blocks carry the mark **Coming soon** and show examples, not facts about your school. Take them off if you prefer to wait.
+**Announcements, next dates, clubs and library** show what is entered under **School life** (chapter 12). **Parents and pupils** says whether the two portals are open (chapter 13).
 
 **The image of the school** (owner, head): on **Arrange this page**, press **Choose a picture** under **Image of the school**. It is made smaller on your device and saved at once, for everyone. A wide photo of the building or the gate is best. **Do not use a photo that shows pupils.** Without an image, Zebron shows a drawn school with the name of yours. **Remove** brings the drawing back.
 
@@ -293,11 +293,9 @@ says which version it replaces. Print it and hand it out again. The comments are
 
 A block never shows anybody more than their role allows. You can show it to fewer roles, not to more.
 
-![Home as a teacher sees it: My classes with Enter marks, and Announcements marked Coming soon](/images/guide/educore/home-teacher.en.png)
-
 **Note of the school** is your own text, for example "Before closing the term: 1. all marks, 2. remarks, 3. tell the head". **Never write about a pupil in it.**
 
-**Your own words.** Open a block on the page Arrange to write the welcome, the hours of the school (Today at school) and the main rules, one on each line (Discipline and conduct). Until you do, Zebron shows a short welcome and four general rules, and says that the hours are not given yet.
+**Your own words.** Open a block on the page Arrange to write the welcome, a word about the hours (Today at school) and the main rules, one on each line (Discipline and conduct). Until you do, Zebron shows a short welcome and four general rules. The hours of each day are set in the calendar (chapter 12).
 
 **View …** at the top right of a block opens the page with all the details.
 
@@ -306,22 +304,57 @@ A block never shows anybody more than their role allows. You can show it to fewe
 - **Results of the term** counts only classes that have closed the term, and says how many. Each pupil counts once in the average of the school.
 - **Fees of the school year** gives the same sums as **Who owes**, for all classes. It is worked out at most once an hour and shows the time.
 - **Progress of the term** says for each class: term still open, closed, or report cards published. Press a class to open it.
-- **Today at school** counts Monday to Friday inside a term. It does not know public holidays yet.
-- **Next dates** shows when your terms begin and end.
+- **Today at school** follows the hours and days off of the calendar. Until they are entered, it counts Monday to Friday inside a term.
+- **Next dates** shows terms, days off and events.
 - **Fees of the school year**: the percentage is what is paid of all that is to be received.
 - The motto comes from **About our school**.
 
 When Zebron makes a new block, the owner and the head see **New blocks** beside the button. It is not on your page until you add it.
 
-## 12. When something goes wrong
+## 12. School life
+
+Four pages: **Announcements**, **Calendar**, **Clubs** and **Library**. Everyone with a role reads them; the owner, the head and the registrar write them.
+
+**Announcements.** Press **New announcement**. One language is enough. Give the days it is shown, who reads it (roles, parents, pupils) and, if it is not for the whole school, the classes. Press **Publish**. It disappears by itself after the last day. Zebron sends no message. **Never write the name of a pupil.**
+
+**Calendar.** Tick the days the school is open, give the hours and press **Save the hours**. **Add the public holidays** adds those of Cameroon with a date known in advance; add the Muslim feasts with **New day off** when their day is announced. **New event** takes a name, a day or several, an hour, a place and a kind. Untick **Parents and pupils see it too** for the staff only. An event on a day without school gives a warning, and can be saved.
+
+**Clubs.** Name, kind, when, place, places and the person in charge. Under **Pupils of the club**, type a pupil number to add a pupil. The person in charge can do it too. A pupil who leaves the school leaves the clubs.
+
+**Library.** A title, its shelf, author, where it stands, copies, an internet address or a PDF of at most 5 MB. Put only what your school may share. Lending is not recorded.
+
+## 13. Parents and pupils: the portals
+
+A parent reads the report cards, fees, receipts, announcements, dates, clubs and library of their own child at **/my-school**. A pupil from 16 years reads the same without the fees. They change nothing.
+
+**Open a portal** (owner, head): **Settings → Portals**. Write how families reach the school (required), how fees are paid, and whom to speak to when worried about a child. Choose whether the rank and the highest and lowest average are shown; both are off at first. Tick the portal and press **Save**. **See as a parent** shows the page with an invented child.
+
+**Invite a parent** (owner, head, registrar)
+
+1. On the pupil's page, under **Family portal**: **Add a parent or guardian**. Four at most.
+2. **Make the invitation**, then **Print**. The code is shown only once and works once, for 14 days.
+3. Give the paper **in person**, after checking who the parent is.
+4. The parent signs in at **/my-school** and types the code and the pupil number.
+5. **Pupils → Links to confirm**: compare the name and the email address, tick, and press **Confirm**. Before this the parent sees nothing.
+
+**Report cards** appear after **Show to parents** under **Marks → Report cards** (owner, head). After a new version, press it again. The average of the class appears only from 10 ranked pupils.
+
+**The account of a pupil:** switch the student portal on, then **Give the pupil an account** on the page of a pupil from 16 years. A parent or guardian agrees in the parent portal, or on a signed paper that the office ticks. When the agreement is taken back, the account closes at once.
+
+**Limit or end an access** (owner, head): untick **Report cards** or **Fees** for one parent, or press **Stop access**. Ask for the decision of a court before you limit a parent. After a pupil has left, the family can read for 90 days.
+
+**What the parent sees** (owner, head), on the pupil's page, is written in the audit log each time.
+
+## 14. When something goes wrong
 
 Every message ends with an error ID, for example (ZEDU-PUP-002). Do what the
 message says. If it does not help, write to support with the ID, the page and
 the time. Do not send names or pictures of pupils.
 
-## 13. Not there yet
+## 15. Not there yet
 
-Reminders to parents, absences and conduct on report cards, the average of the year, attendance, a page for parents, moving a whole class,
+Reminders to parents, signing in with Google, paying online, messages between parents and the school, a form to report
+harassment, absences and conduct on report cards, the average of the year, attendance, the timetable, lending of books, moving a whole class,
 working without a connection, and exporting or deleting the school's data
 yourself.
 
@@ -342,3 +375,4 @@ yourself.
 | 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: on staging, with pictures; the picture of the pupils' list taken again (the menu starts with Home) |
 | 0.12 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: snapshots with a link instead of shortcuts, image of the school, new blocks, Coming soon. New pictures to be taken on staging |
 | 0.13 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: the new page is on staging; four pictures |
+| 0.14 | 2027-01-01 | Zebron platform team (written with Claude) | Chapters 12 (school life) and 13 (parent and student portals); chapter 11 without "Coming soon". Not on staging yet; pictures follow |

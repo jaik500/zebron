@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.86
+version: 1.87
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1894,7 +1894,7 @@ d’établissement. (c) Non, l’école remet le papier.
 **Exercice (staging)**
 
 1. Ajoutez une **Note de l’école** avec trois étapes de fin de trimestre. Montrez-la aux enseignants seulement.
-2. Sous **Image de l’école**, choisissez une photo d’un bâtiment (jamais avec des élèves), regardez **Accueil**, puis **Retirer**. Quels blocs disent **Bientôt disponible** ?
+2. Sous **Image de l’école**, choisissez une photo d’un bâtiment (jamais avec des élèves), regardez **Accueil**, puis **Retirer**. Qu’est-ce qui prend sa place ?
 3. Comparez **Frais de l’année scolaire** avec les classes dans **Qui doit**.
 4. Choisissez **Équilibrée** et enregistrez, pour que le groupe suivant parte de la même page.
 
@@ -1903,11 +1903,38 @@ de la page n’est pas celle que le chef d’établissement attendait. Que regar
 (c) L’intendant a pris un paiement il y a une minute et **Frais de l’année scolaire** n’a pas
 changé. Une erreur ?
 
-**Réponses :** exercice 2 : l’école dessinée revient ; Parents et élèves, Annonces, Clubs et activités, Bibliothèque de l’école, le calendrier et le nombre de clubs ne sont pas encore construits et montrent des exemples. (a) Non. Une
+**Réponses :** exercice 2 : l’école dessinée revient. (a) Non. Une
 école peut montrer un bloc à moins de rôles, jamais à plus. (b) Combien de classes ont clôturé le
 trimestre : elles seules comptent, et chaque élève compte une fois. (c) Non. Le calcul se fait au
 plus une fois par heure ; l’heure est sous les chiffres. **Argent du jour** contient le paiement
 quand on rouvre la page.
+
+**Sixième partie : la vie de l’école et les portails** (35 minutes ; pas encore en staging)
+
+**Montrer**
+
+1. Comme secrétaire : **Vie de l’école → Calendrier**. Enregistrez les heures, appuyez sur **Ajouter les jours fériés**, ajoutez un événement.
+2. **Annonces** : une pour tout le monde avec **Parents** coché, une pour les enseignants d’une seule classe.
+3. **Clubs** : un club de deux places ; ajoutez des élèves par leur matricule jusqu’à ce qu’il soit plein. **Bibliothèque** : un titre.
+4. Comme chef d’établissement : **Accueil** montre tout cela. **Paramètres → Portails** : écrivez le contact, ouvrez le portail des parents, **Voir comme un parent**.
+5. Comme secrétaire : la page d’un élève → **Portail de la famille** : ajoutez un parent, **Faire l’invitation**. Lisez le papier à haute voix.
+6. Comme parent, dans un second navigateur : **/my-school**, le code, le matricule. La page dit que l’école doit confirmer.
+7. Comme secrétaire : **Élèves → Liens à confirmer → Confirmer**. Comme chef d’établissement : **Notes → Bulletins → Montrer aux parents**. Regardez à nouveau comme parent.
+
+**Exercice (staging, élèves inventés)**
+
+1. Faites vous-même les étapes 5 à 7 avec un autre élève.
+2. Retirez les frais à ce parent, puis appuyez sur **Mettre fin à l’accès**. Que voit le parent à chaque fois ?
+3. Essayez de donner un compte à un élève de 12 ans.
+
+**Vérifier :** (a) Un parent appelle l’assistance : « mon code ne marche pas ». Que dites-vous ? (b) Une mère demande à l’assistance de
+confirmer son compte, ou de bloquer le père. Que faites-vous ? (c) Un parent ne voit pas le nouveau bulletin. Où regardez-vous ?
+(d) Zebron prévient-il les parents quand il y a du nouveau ?
+
+**Réponses :** exercice 2 : d’abord la page Frais disparaît, puis « L’école a mis fin à ce lien ». Exercice 3 : refusé, ZEDU-POR-007.
+(a) Vérifier le code et le matricule sur le papier, puis demander une nouvelle invitation à l’école. Ne jamais demander le code. (b) Rien :
+seule l’école décide qui voit un enfant. Envoyez la personne à l’école. (c) Le chef d’établissement l’a publié sans appuyer sur **Montrer
+aux parents**. (d) Non.
 
 **En savoir plus :** [le manuel](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.fr.md),
 [catalogue des erreurs](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
@@ -2015,3 +2042,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.84 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : image du bouton **Mes emplois**. Approbation du propriétaire nécessaire |
 | 1.85 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : assigner un cours Zebron (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
 | 1.86 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 4 : **Envoyer par e-mail** pour les lettres d’offre, avec une image (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.87 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : vie de l’école et portails (pas encore en staging) ; cinquième partie sans « Bientôt disponible ». Approbation du propriétaire nécessaire |

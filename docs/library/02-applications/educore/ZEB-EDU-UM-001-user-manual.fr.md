@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.13
+version: 0.14
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -29,9 +29,10 @@ Aux personnes qui gèrent une école dans Zebron EduCore. Anglais : `ZEB-EDU-UM-
 | --- | --- | --- |
 | **Propriétaire de l’école** | Tout, et donner tous les rôles | Tout |
 | **Chef d’établissement** | Paramètres, classes, élèves ; donner les rôles secrétaire et enseignant ; notes, moyennes, clôture d’un trimestre et bulletins ; voir les frais | Tout |
-| **Secrétaire** | Ajouter, importer, changer de classe et modifier les élèves | Chapitres 5, 6 et 11 |
-| **Intendant** | Fixer les frais, enregistrer les paiements, donner les reçus ; voir les élèves et les contacts de leurs parents | Chapitres 5, 8 et 11 |
-| **Enseignant** | Voir les élèves de vos propres classes ; saisir les notes de vos matières | Chapitres 5, 9 et 11 |
+| **Secrétaire** | Ajouter, importer, changer de classe et modifier les élèves ; inviter et confirmer les parents ; écrire annonces, calendrier, clubs et bibliothèque | Chapitres 5, 6, 11, 12 et 13 |
+| **Intendant** | Fixer les frais, enregistrer les paiements, donner les reçus ; voir les élèves et les contacts de leurs parents | Chapitres 5, 8, 11 et 12 |
+| **Enseignant** | Voir les élèves de vos propres classes ; saisir les notes de vos matières | Chapitres 5, 9, 11 et 12 |
+| **Parent, élève** | Lire la page d’un enfant sur /my-school. Aucun rôle dans l’école | Chapitre 13 |
 
 Un rôle dans EduCore est séparé du rôle dans l’organisation. Un administrateur
 de l’organisation sans rôle dans l’école ne voit aucun élève. Seul le
@@ -62,6 +63,7 @@ La bande avec le nom de l’école, l’année scolaire et votre rôle reste en 
 | **Matières** | Noms en français et en anglais, coefficient habituel, **Encore enseignée** |
 | **Barème des notes** | Chiffres ou lettres, note maximale, note de passage, lettre et mention de chaque tranche. En dessous, **Notes d’un trimestre** : ce que les enseignants saisissent, et combien chaque note compte (chapitre 9) |
 | **Personnes** | Les rôles, et les classes et matières de chaque enseignant (chapitre 7) |
+| **Portails** | Si les parents et les élèves peuvent lire leur page, et ce qu’elle montre (chapitre 13) |
 
 **Mission, vision et règles de l’école :** appuyez sur **À propos de notre
 école**, dans la rangée d’onglets ou dans **Paramètres → École**. La page
@@ -287,9 +289,7 @@ précédentes, sous **Bulletins**. Appuyez sur l’un d’eux pour l’imprimer 
 | Argent du jour, Frais de l’année scolaire | Propriétaire, chef d’établissement, intendant |
 | Élèves par niveau | Propriétaire, chef d’établissement, intendant, secrétaire |
 
-![Plus bas : l’école en chiffres, les deux portails marqués Bientôt disponible, et Frais de l’année scolaire avec un anneau et Voir les frais](/images/guide/educore/home-snapshots.fr.png)
-
-**Bientôt disponible.** Parents et élèves, Annonces, Clubs et activités, Bibliothèque de l’école, le calendrier et le nombre de clubs ne sont pas encore construits. Ces blocs portent la marque **Bientôt disponible** et montrent des exemples, pas des faits sur votre école. Retirez-les si vous préférez attendre.
+**Annonces, prochaines dates, clubs et bibliothèque** montrent ce qui est saisi dans **Vie de l’école** (chapitre 12). **Parents et élèves** dit si les deux portails sont ouverts (chapitre 13).
 
 **L’image de l’école** (propriétaire, chef d’établissement) : sur **Organiser cette page**, appuyez sur **Choisir une image** sous **Image de l’école**. Elle est réduite sur votre appareil et enregistrée tout de suite, pour tout le monde. Une photo large du bâtiment ou du portail convient le mieux. **N’utilisez pas de photo qui montre des élèves.** Sans image, Zebron montre une école dessinée avec le nom de la vôtre. **Retirer** ramène le dessin.
 
@@ -307,11 +307,9 @@ précédentes, sous **Bulletins**. Appuyez sur l’un d’eux pour l’imprimer 
 
 Un bloc ne montre jamais à quelqu’un plus que son rôle ne permet. Vous pouvez le montrer à moins de rôles, pas à plus.
 
-![L’accueil vu par un enseignant : Mes classes avec Saisir les notes, et Annonces marquées Bientôt disponible](/images/guide/educore/home-teacher.fr.png)
-
 **Note de l’école** est votre propre texte, par exemple « Avant la clôture : 1. toutes les notes, 2. les appréciations, 3. prévenir le chef d’établissement ». **N’y écrivez jamais rien sur un élève.**
 
-**Vos propres mots.** Ouvrez un bloc sur la page Organiser pour écrire l’accueil, les heures de l’école (Aujourd’hui à l’école) et les règles principales, une par ligne (Discipline et conduite). En attendant, Zebron montre un court mot de bienvenue et quatre règles générales, et dit que les heures ne sont pas encore indiquées.
+**Vos propres mots.** Ouvrez un bloc sur la page Organiser pour écrire l’accueil, un mot sur les heures (Aujourd’hui à l’école) et les règles principales, une par ligne (Discipline et conduite). En attendant, Zebron montre un court mot de bienvenue et quatre règles générales. Les heures de chaque jour se règlent dans le calendrier (chapitre 12).
 
 **Voir …** en haut à droite d’un bloc ouvre la page avec tous les détails.
 
@@ -320,22 +318,57 @@ Un bloc ne montre jamais à quelqu’un plus que son rôle ne permet. Vous pouve
 - **Résultats du trimestre** ne compte que les classes qui ont clôturé le trimestre, et dit combien. Chaque élève compte une fois dans la moyenne de l’école.
 - **Frais de l’année scolaire** donne les mêmes sommes que **Qui doit**, pour toutes les classes. Le calcul se fait au plus une fois par heure et l’heure est affichée.
 - **Avancement du trimestre** dit pour chaque classe : trimestre encore ouvert, clôturé, ou bulletins publiés. Appuyez sur une classe pour l’ouvrir.
-- **Aujourd’hui à l’école** compte du lundi au vendredi pendant un trimestre. Les jours fériés ne sont pas encore connus.
-- **Prochaines dates** montre quand vos trimestres commencent et finissent.
+- **Aujourd’hui à l’école** suit les heures et les jours sans école du calendrier. Tant qu’ils ne sont pas saisis, il compte du lundi au vendredi pendant un trimestre.
+- **Prochaines dates** montre les trimestres, les jours sans école et les événements.
 - **Frais de l’année scolaire** : le pourcentage est ce qui est payé sur tout ce qui est à recevoir.
 - La devise vient de **À propos de notre école**.
 
 Quand Zebron crée un nouveau bloc, le propriétaire et le chef d’établissement voient **Nouveaux blocs** à côté du bouton. Il n’est sur votre page que si vous l’ajoutez.
 
-## 12. En cas de problème
+## 12. Vie de l’école
+
+Quatre pages : **Annonces**, **Calendrier**, **Clubs** et **Bibliothèque**. Toute personne ayant un rôle les lit ; le propriétaire, le chef d’établissement et le secrétaire les écrivent.
+
+**Annonces.** Appuyez sur **Nouvelle annonce**. Une seule langue suffit. Indiquez les jours d’affichage, qui la lit (rôles, parents, élèves) et, si elle n’est pas pour toute l’école, les classes. Appuyez sur **Publier**. Elle disparaît d’elle-même après le dernier jour. Zebron n’envoie aucun message. **N’écrivez jamais le nom d’un élève.**
+
+**Calendrier.** Cochez les jours d’ouverture, indiquez les heures et appuyez sur **Enregistrer les heures**. **Ajouter les jours fériés** ajoute ceux du Cameroun dont la date est connue d’avance ; ajoutez les fêtes musulmanes avec **Nouveau jour sans école** quand leur jour est annoncé. **Nouvel événement** demande un nom, un ou plusieurs jours, une heure, un lieu et un type. Décochez **Les parents et les élèves le voient aussi** pour le personnel seulement. Un événement un jour sans école donne un avertissement, et peut être enregistré.
+
+**Clubs.** Nom, type, moment, lieu, nombre de places et responsable. Dans **Élèves du club**, saisissez un matricule pour ajouter un élève. Le responsable peut le faire aussi. Un élève qui quitte l’école quitte les clubs.
+
+**Bibliothèque.** Un titre, son rayon, l’auteur, où il se trouve, les exemplaires, une adresse internet ou un PDF de 5 Mo au maximum. Mettez seulement ce que votre école a le droit de partager. Les prêts ne sont pas enregistrés.
+
+## 13. Parents et élèves : les portails
+
+Un parent lit les bulletins, frais, reçus, annonces, dates, clubs et la bibliothèque de son propre enfant sur **/my-school**. Un élève à partir de 16 ans lit la même chose sans les frais. Ils ne modifient rien.
+
+**Ouvrir un portail** (propriétaire, chef d’établissement) : **Paramètres → Portails**. Écrivez comment les familles joignent l’école (obligatoire), comment payer les frais, et à qui parler en cas d’inquiétude pour un enfant. Choisissez si le rang et les moyennes la plus forte et la plus faible sont affichés ; les deux sont désactivés au départ. Cochez le portail et appuyez sur **Enregistrer**. **Voir comme un parent** montre la page avec un enfant inventé.
+
+**Inviter un parent** (propriétaire, chef d’établissement, secrétaire)
+
+1. Sur la page de l’élève, dans **Portail de la famille** : **Ajouter un parent ou un tuteur**. Quatre au maximum.
+2. **Faire l’invitation**, puis **Imprimer**. Le code n’est affiché qu’une fois et sert une seule fois, pendant 14 jours.
+3. Remettez le papier **en main propre**, après avoir vérifié l’identité du parent.
+4. Le parent se connecte sur **/my-school** et saisit le code et le matricule de l’élève.
+5. **Élèves → Liens à confirmer** : comparez le nom et l’adresse e-mail, cochez, et appuyez sur **Confirmer**. Avant cela, le parent ne voit rien.
+
+**Les bulletins** apparaissent après **Montrer aux parents**, dans **Notes → Bulletins** (propriétaire, chef d’établissement). Après une nouvelle version, appuyez à nouveau. La moyenne de la classe apparaît seulement à partir de 10 élèves classés.
+
+**Le compte d’un élève :** activez le portail des élèves, puis **Donner un compte à l’élève** sur la page d’un élève de 16 ans ou plus. Un parent ou un tuteur donne son accord dans le portail des parents, ou sur un papier signé que le secrétariat coche. Si l’accord est retiré, le compte se ferme tout de suite.
+
+**Limiter ou arrêter un accès** (propriétaire, chef d’établissement) : décochez **Bulletins** ou **Frais** pour un parent, ou appuyez sur **Mettre fin à l’accès**. Demandez la décision d’un tribunal avant de limiter un parent. Après le départ d’un élève, la famille peut lire pendant 90 jours.
+
+**Ce que voit le parent** (propriétaire, chef d’établissement), sur la page de l’élève, est inscrit à chaque fois dans le journal d’audit.
+
+## 14. En cas de problème
 
 Chaque message se termine par un code d’erreur, par exemple (ZEDU-PUP-002).
 Faites ce que dit le message. Si cela n’aide pas, écrivez à l’assistance avec le
 code, la page et l’heure. N’envoyez ni noms ni images d’élèves.
 
-## 13. Pas encore disponible
+## 15. Pas encore disponible
 
-Les rappels aux parents, les absences et la conduite sur les bulletins, la moyenne de l’année, les présences, une page pour les parents,
+Les rappels aux parents, la connexion avec Google, le paiement en ligne, les messages entre parents et école, un formulaire pour signaler
+un harcèlement, les absences et la conduite sur les bulletins, la moyenne de l’année, les présences, l’emploi du temps, le prêt de livres,
 le déplacement d’une classe entière, le travail sans connexion, et l’export ou
 la suppression des données de l’école par vous-même.
 
@@ -356,3 +389,4 @@ la suppression des données de l’école par vous-même.
 | 0.11 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : en staging, avec des images ; image de la liste des élèves refaite (le menu commence par Accueil) |
 | 0.12 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : aperçus avec un lien à la place des raccourcis, image de l’école, nouveaux blocs, Bientôt. Nouvelles images à prendre en staging |
 | 0.13 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : la nouvelle page est en staging ; quatre images |
+| 0.14 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 12 (vie de l’école) et 13 (portails des parents et des élèves) ; chapitre 11 sans « Bientôt disponible ». Pas encore en staging ; les images suivent |

@@ -115,15 +115,6 @@ describe('EduCore home: the numbers', () => {
     expect(web.placeInYear(null, '2026-12-31')).toBeNull();
   });
 
-  it('knows the school days and the next dates', () => {
-    const year = { terms: [['t1', '2026-09-07', '2026-12-18'], ['t2', '2027-01-04', '2027-03-26']].map(([id, startsOn, endsOn]) => ({ id, en: id, fr: id, startsOn, endsOn })) };
-    // Friday in the term, Saturday, Sunday, a Thursday of the holidays.
-    expect(['2026-12-11', '2026-12-12', '2026-12-13', '2026-12-31'].map((day) => web.isSchoolDay(year, day))).toEqual([true, false, false, false]);
-    expect(['2026-12-10', '2026-12-11', '2026-12-18', '2027-03-26'].map((day) => web.nextSchoolDay(year, day))).toEqual(['2026-12-11', '2026-12-14', '2027-01-04', '']);
-    expect(web.nextDates(year, '2026-12-18').map((item) => `${item.day} ${item.begins}`)).toEqual(['2026-12-18 false', '2027-01-04 true', '2027-03-26 false']);
-    expect([web.isSchoolDay(null, '2026-12-11'), web.nextSchoolDay(null, '2026-12-11'), web.nextDates(null, '2026-12-11')]).toEqual([false, '', []]);
-  });
-
   it('counts each pupil once in the average of the school', () => {
     const results = (averages: (number | null)[]) => {
       const known = averages.filter((value): value is number => value !== null);

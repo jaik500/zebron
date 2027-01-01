@@ -32,9 +32,10 @@ const LEFT = 'left';
         </label>
         <label class="field min-w-0 flex-1">{{ 'Find a pupil' | t }}<input type="search" [ngModel]="search()" (ngModelChange)="find($event)" maxlength="60" [placeholder]="'Name or number' | t" data-testid="pupils-search" /></label>
         @if (educore.may('pupils') && educore.classes().length) {
-          <div class="flex w-full gap-2 sm:w-auto">
+          <div class="flex w-full flex-wrap gap-2 sm:w-auto">
             <a class="btn btn-main flex-1 whitespace-nowrap" [routerLink]="[educore.base(), 'pupil', 'new']" [queryParams]="classQuery()" data-testid="pupil-add"><mat-icon>person_add</mat-icon>{{ 'Add a pupil' | t }}</a>
             <a class="btn flex-1 whitespace-nowrap" [routerLink]="[educore.base(), 'import']" data-testid="pupils-import"><mat-icon>upload_file</mat-icon>{{ 'Import a list' | t }}</a>
+            @if (educore.portals().parents || educore.portals().pupils) { <a class="btn flex-1 whitespace-nowrap" [routerLink]="[educore.base(), 'families']" data-testid="families"><mat-icon>family_restroom</mat-icon>{{ 'Links to confirm' | t }}</a> }
           </div>
         }
       </div>

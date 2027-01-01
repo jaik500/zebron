@@ -1889,6 +1889,14 @@ export const routes: Routes = [
         data: { applicationId: 'educore', title: 'Partner | School', organizationHeader: true },
         loadChildren: () => import('./features/educore/educore.routes').then((m) => m.EDUCORE_ROUTES),
     },
+    // The parent and student portals of the schools (ZEB-EDU-ARC-002): any
+    // account; educorePortal checks each link at every call.
+    {
+        path: 'my-school',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | My school' },
+        loadComponent: () => import('./features/educore/portal/my-school.component').then((m) => m.MySchoolComponent),
+    },
     // -----------------------------------------------------
     // ABOUT OUR SCHOOL / ABOUT US (ZEB-PLT-ARC-008): staff read it;
     // aboutPageAction decides who edits.

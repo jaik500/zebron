@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-002
 title: "Zebron EduCore: school home, parent portal and student portal (plan)"
 application: Zebron EduCore
 type: Architecture
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -454,6 +454,16 @@ Notifications on the telephone are free. No SMS and no automatic WhatsApp. Email
 | 9 | Reporting harassment? | **A design of its own, no button until then.** Meanwhile a card with contacts |
 | 10 | Private messages between pupils and staff? | **No** |
 
+**Changed by the owner on 1 January 2027** ("finish the other functionalities of educore home", "complete parent portal and student portal"):
+
+- **Decision 3, the order:** B, C, E and, of F, clubs and library are built now, before awards and a pilot school.
+- **Decision 7, pupils' accounts:** the student portal is built now. The conditions stay: from 16 years, switched on by the school, with the agreement of a guardian.
+- **What does not change:** the gate of section 6. Until the lawyer has answered and a school can be exported and deleted, only invented pupils are used and no family gets in. Decisions 8, 9 and 10 hold.
+- **Still open of decision 5:** Google. It needs building and a setting by the owner in the Firebase console.
+- **Left out, because nothing holds the data:** attendance and timetable (phase D).
+
+How it is built: ZEB-EDU-ARC-001, sections 15 and 16.
+
 ## 15. Related documents
 
 - ZEB-EDU-STR-001: plan of EduCore (order of versions, awards and clubs)
@@ -473,3 +483,4 @@ Notifications on the telephone are free. No SMS and no automatic WhatsApp. Email
 | 1.0 | 2026-12-31 | Zebron platform team (written with Claude) | The owner accepted all ten decisions ("yes to all"). Phase A built in the code. Section 7 corrected: Zebron has no sign-in with Google yet |
 | 1.1 | 2026-12-31 | Zebron platform team (written with Claude) | Phase A is on staging, on the owner's word ("Yes, staging"). No decision changed |
 | 1.2 | 2026-12-31 | Zebron platform team (written with Claude) | Owner's change: snapshots with a link instead of shortcuts, image of the school, examples for what is not built |
+| 1.3 | 2027-01-01 | Zebron platform team (written with Claude) | Owner's change: phases B, C, E and clubs and library built before awards and the pilot; the gate before real families stays. Not on staging yet |

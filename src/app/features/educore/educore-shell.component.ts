@@ -123,14 +123,15 @@ export class EducoreShellComponent {
     { path: '', label: 'Home', icon: 'home' },
     { path: 'pupils', label: 'Pupils', icon: 'groups' },
     { path: 'classes', label: 'Classes', icon: 'meeting_room' },
+    { path: 'life', label: 'School life', icon: 'event' },
     ...(this.educore.may('marks') ? [{ path: 'marks', label: 'Marks', icon: 'grading' }] : []),
     ...(this.educore.may('seeFees') ? [{ path: 'fees', label: 'Fees', icon: 'payments' }] : []),
     ...(this.educore.may('settings') ? [{ path: 'settings', label: 'Settings', icon: 'settings' }] : []),
   ]);
   protected readonly open = computed(() => {
     const page = this.url().split('?')[0].split('/educore/')[1]?.split('/')[0] ?? '';
-    if (page === 'pupil' || page === 'import') return 'pupils';
-    return ['pupils', 'classes', 'marks', 'fees', 'settings'].includes(page) ? page : '';
+    if (page === 'pupil' || page === 'import' || page === 'families' || page === 'portal') return 'pupils';
+    return ['pupils', 'classes', 'life', 'marks', 'fees', 'settings'].includes(page) ? page : '';
   });
 
   constructor() {
