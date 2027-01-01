@@ -838,6 +838,9 @@ a pas de quiz chaque semaine ; la page indique quand le prochain ouvre.
   quiz, ouvre cette page à tout moment.
 - **Offert par** et un nom : Zebron écrit quand même les questions. Le sponsor
   reçoit seulement des totaux, jamais votre nom, vos réponses ni votre score.
+
+![La page Quiz : deux quiz ouverts, dont un avec un sponsor déjà terminé, et un à venir](/images/guide/quiz/quizzes.fr.png)
+
 - **Badges** : la page indique combien de bonnes réponses donnent un badge,
   souvent toutes ; des Quiz de la semaine à la suite forment une série. Les deux sont dans **Mes points** (`/rewards/me`).
 - **Une question fausse** : **Signaler cette question**. Si elle est retirée,

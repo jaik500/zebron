@@ -607,9 +607,12 @@ once (**Settings**). Members who have two or more to play see the page
 - Refused sponsors: alcohol, tobacco, betting, loans, political parties. A
   sponsor may propose a subject; Zebron writes the questions, and a teacher
   checks them.
-- **Edit title and sponsor** corrects them while the quiz is scheduled or open.
+- **Edit title and sponsor** corrects them while the quiz is scheduled or open;
+  only the people who prepare the quiz see it.
 - After closing, **Copy the totals for the sponsor**: how many opened it, sent
   answers and earned the badge. Send only that, never names or answers.
+
+![The sponsor of a quiz: name, site, logo and the reference of the signed agreement](/images/guide/quiz/admin-sponsor.en.png)
 
 - Until the quiz closes, only the people who prepare it (two at most) see the
   answers. **Show answers now** needs a reason, which is kept. Whoever has

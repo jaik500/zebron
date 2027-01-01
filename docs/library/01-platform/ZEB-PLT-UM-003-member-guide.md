@@ -748,6 +748,9 @@ week; the page says when the next one opens.
   have answered. **All quizzes**, under a quiz, opens this page at any time.
 - **Sponsored by** and a name: Zebron still writes the questions. The sponsor
   receives totals only, never your name, answers or score.
+
+![The Quizzes page: two open quizzes, one sponsored and already done, and one coming](/images/guide/quiz/quizzes.en.png)
+
 - **Badges**: the page says how many right answers earn a badge, often all of
   them; Quizzes of the Week in a row make a streak. Both are on **My points** (`/rewards/me`).
 - **A wrong question**: **Report this question**. If it is withdrawn, it
