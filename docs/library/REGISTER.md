@@ -23,7 +23,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-PLT-ARC-001 | Platform Architecture | 1.2 | Draft | Internal | en | 2027-12-05 | `01-platform/ZEB-PLT-ARC-001-platform-architecture.md` |
+| ZEB-PLT-ARC-001 | Platform Architecture | 1.2 | Approved | Internal | en | 2027-12-05 | `01-platform/ZEB-PLT-ARC-001-platform-architecture.md` |
 | ZEB-PLT-ARC-002 | Separate application databases (design, Community first) | 0.1 | Draft (for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-ARC-002-separate-application-databases.md` |
 | ZEB-PLT-ARC-003 | Configuration and automation foundation | 1.2 | Approved (1.2 awaiting approval) | Internal | en | 2027-06-22 | `01-platform/ZEB-PLT-ARC-003-configuration-and-automation-foundation.md` |
 | ZEB-PLT-ARC-004 | Employee management after hiring (design) | 1.4 | Approved (1.1 to 1.4 awaiting approval) | Internal | en | 2027-06-22 | `01-platform/ZEB-PLT-ARC-004-employee-management.md` |
