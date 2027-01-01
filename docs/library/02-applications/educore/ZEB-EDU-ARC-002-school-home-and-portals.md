@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-002
 title: "Zebron EduCore: school home, parent portal and student portal (plan)"
 application: Zebron EduCore
 type: Architecture
-version: 1.3
+version: 1.4
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -17,7 +17,7 @@ language: en
 
 # Zebron EduCore: school home, parent portal and student portal (plan)
 
-**Status:** accepted by the owner on 31 December 2026, all ten decisions of section 14. Phase A (school home) is on staging and, for platform administrators only, on zebron.org: ZEB-EDU-ARC-001, section 14. The other phases are not built.
+**Status:** accepted by the owner on 31 December 2026, all ten decisions of section 14. Phase A (school home) is on staging and, for platform administrators only, on zebron.org: ZEB-EDU-ARC-001, section 14. Phases B, C and E, with clubs and library, are built and in the same two places since 1 January 2027 (ZEB-EDU-ARC-001, sections 15 and 16). Attendance, timetable, reporting a concern and payment are not built.
 
 ## 1. Purpose
 
@@ -484,3 +484,4 @@ How it is built: ZEB-EDU-ARC-001, sections 15 and 16.
 | 1.1 | 2026-12-31 | Zebron platform team (written with Claude) | Phase A is on staging, on the owner's word ("Yes, staging"). No decision changed |
 | 1.2 | 2026-12-31 | Zebron platform team (written with Claude) | Owner's change: snapshots with a link instead of shortcuts, image of the school, examples for what is not built |
 | 1.3 | 2027-01-01 | Zebron platform team (written with Claude) | Owner's change: phases B, C, E and clubs and library built before awards and the pilot; the gate before real families stays. Not on staging yet |
+| 1.4 | 2027-01-01 | Zebron platform team (written with Claude) | The portals, announcements, calendar, clubs and library are on staging and, for platform administrators only, on zebron.org. No decision changed |

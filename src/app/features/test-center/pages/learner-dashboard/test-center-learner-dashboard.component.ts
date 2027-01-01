@@ -1,5 +1,5 @@
 import { CommonModule, DatePipe } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TestCenterLearnersService } from '../../services/test-center-learners.service';
 import {
@@ -37,7 +37,7 @@ import { downloadCsv } from '../../../../shared/csv-download';
 
         <!-- Loading -->
 
-        @if (loading) {
+        @if (loading()) {
           <section class="rounded-2xl border border-slate-200 bg-white p-12 text-center shadow-sm">
             <div
               class="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600"
@@ -49,7 +49,7 @@ import { downloadCsv } from '../../../../shared/csv-download';
 
         <!-- Error -->
 
-        @if (!loading && errorMessage) {
+        @if (!loading() && errorMessage()) {
           <section class="rounded-2xl border border-red-200 bg-white p-8 shadow-sm">
             <div
               class="flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-red-600"
@@ -62,7 +62,7 @@ import { downloadCsv } from '../../../../shared/csv-download';
             </h2>
 
             <p class="mt-2 text-sm text-slate-600">
-              {{ errorMessage | t }}
+              {{ errorMessage() | t }}
             </p>
 
             <button
@@ -84,7 +84,7 @@ import { downloadCsv } from '../../../../shared/csv-download';
 
         <!-- Dashboard -->
 
-        @if (!loading && !errorMessage && dashboard) {
+        @if (!loading() && !errorMessage() && dashboard(); as dashboard) {
           <ng-container>
             <!-- Header -->
             <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -459,7 +459,7 @@ import { downloadCsv } from '../../../../shared/csv-download';
                     <span
                       class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600"
                     >
-                      {{ course.status || ('In progress' | t) }}
+                      {{ 'In progress' | t }}
                     </span>
                   </div>
 
@@ -539,18 +539,19 @@ export class TestCenterLearnerDashboardComponent implements OnInit {
   readonly testCenterLink = ['/partner/org', this.getOrganizationIdFromRoute() ?? '', 'test-center'];
   readonly learnersLink = [...this.testCenterLink, 'learners'];
 
-  dashboard: LearnerDashboard | null = null;
+  // Signals: Zebron runs without zone.js, so plain fields would not redraw the page.
+  readonly dashboard = signal<LearnerDashboard | null>(null);
 
-  loading = true;
-  errorMessage = '';
+  readonly loading = signal(true);
+  readonly errorMessage = signal('');
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params) => {
       const userId = params.get('userId');
 
       if (!userId) {
-        this.loading = false;
-        this.errorMessage = 'A learner user ID was not provided.';
+        this.loading.set(false);
+        this.errorMessage.set('A learner user ID was not provided.');
         return;
       }
 
@@ -563,37 +564,35 @@ export class TestCenterLearnerDashboardComponent implements OnInit {
     const organizationId = this.getOrganizationIdFromRoute();
 
     if (!resolvedUserId) {
-      this.loading = false;
-      this.errorMessage = 'A learner user ID was not provided.';
+      this.loading.set(false);
+      this.errorMessage.set('A learner user ID was not provided.');
       return;
     }
 
     if (!organizationId) {
-      this.loading = false;
-      this.errorMessage =
-        'An organization ID was not provided by the current route. Ensure the Test Center route exposes organizationId or pass it as a query parameter.';
+      this.loading.set(false);
+      this.errorMessage.set('An organization ID was not provided by the current route. Ensure the Test Center route exposes organizationId or pass it as a query parameter.');
       return;
     }
 
-    this.loading = true;
-    this.errorMessage = '';
+    this.loading.set(true);
+    this.errorMessage.set('');
 
     this.learnersService.getLearnerDashboard(organizationId, resolvedUserId).subscribe({
       next: (dashboard) => {
-        this.dashboard = dashboard;
-        this.loading = false;
+        this.dashboard.set(dashboard);
+        this.loading.set(false);
 
         if (!dashboard) {
-          this.errorMessage = 'The learner could not be found in the current organization.';
+          this.errorMessage.set('The learner could not be found in the current organization.');
         }
       },
       error: (error: unknown) => {
         console.error('Failed to load learner dashboard:', error);
 
-        this.dashboard = null;
-        this.loading = false;
-        this.errorMessage =
-          'The dashboard could not be loaded. Check your organization access and Firestore permissions, then try again.';
+        this.dashboard.set(null);
+        this.loading.set(false);
+        this.errorMessage.set('The dashboard could not be loaded. Check your organization access and Firestore permissions, then try again.');
       },
     });
   }
