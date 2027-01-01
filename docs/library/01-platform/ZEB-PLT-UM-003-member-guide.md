@@ -7,7 +7,7 @@ version: 1.113
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-31
+approved_on: 2027-01-01
 created: 2026-12-05
 last_reviewed: 2026-12-31
 next_review: 2027-06-06
@@ -1018,4 +1018,4 @@ a few seconds, then press **Try Again**. If it stays, ask your organization.
 | 1.110 | 2026-12-31 | Zebron platform team (written with Claude) | §9: the Quiz of the Week has 3 to 20 questions, says how many right answers earn the badge, and can be corrected before anybody has played (staging). Approved by the Zebron owner on 31 December 2026 |
 | 1.111 | 2026-12-31 | Zebron platform team (written with Claude) | §7: the **My jobs** button on a job page. Owner approval needed |
 | 1.112 | 2026-12-31 | Zebron platform team (written with Claude) | §7: picture of the **My jobs** button. Owner approval needed |
-| 1.113 | 2026-12-31 | Zebron platform team (written with Claude) | §14: signed in but the sign-in page opens; Partner access unavailable. Owner approval needed |
+| 1.113 | 2026-12-31 | Zebron platform team (written with Claude) | §14: signed in but the sign-in page opens; Partner access unavailable. Approved by the Zebron owner on 1 January 2027 |
