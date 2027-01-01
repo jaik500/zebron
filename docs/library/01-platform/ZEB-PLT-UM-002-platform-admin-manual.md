@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.45
+version: 1.46
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -235,6 +235,34 @@ what will happen (**Approve & provision**, **Suspend app**, **Transfer
 ownership**…). Reject with a note. Terminations are acknowledged, not rejected.
 The **Partner agreement** tab edits the agreement: saving creates a new version
 that every owner is asked to accept.
+
+**Subscriptions** (**Admin → Subscriptions**; on staging only, not on zebron.org yet)
+
+What organizations pay for and until when. Payments are made outside Zebron and
+recorded here. An organization without a subscription is never invoiced or paused.
+
+1. **Once: Seller and payment details.** Type the company's legal name, address,
+   tax number, how to pay (English and French) and the tax included in the prices.
+   Leave a tax empty when the company does not charge it: ask the accountant.
+   Invoices already made do not change.
+2. **New subscription.** Choose the organization, currency, monthly or yearly, the
+   package (only published prices) and the first day. Tick or untick the setup
+   fee. **Start and send the invoice** emails it to the billing contact and the
+   owners. Applications are not switched on here: use Partner Requests.
+3. **Record payment.** Open the organization. Only when you have **seen the money
+   arrive**: how it arrived, the day, its reference and the amount. The amount must
+   be the full invoice. The same reference with the same way of paying is
+   accepted only once, for all organizations. The
+   receipt is emailed at once.
+4. **A mistake:** **Cancel payment** on the latest payment, with a reason. The
+   receipt stays, marked as cancelled, and the invoice is to be paid again. Nothing
+   is erased.
+5. **End subscription…** stops the invoices. The applications stay as they are.
+
+Every morning at 7 (Cameroon time) Zebron sends what is due: the invoice 7 days
+before the payment day, a reminder on the day, and after 7 extra days it pauses the
+applications of the package and tells you. Recording the payment brings them back.
+Errors: ZPLT-BIL-001 to 020 (ZEB-PLT-ERR-001).
 
 **Policies** (**Admin → Settings → Policies**)
 
@@ -870,3 +898,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §10: reviews of Market sellers and services, texts about sellers under 18. On staging. Approved by the Zebron owner on 31 December 2026 |
 | 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §11: the weekly quiz has 3 to 20 questions of 2 to 6 choices, True or false, a chosen badge, **Edit questions** until somebody has played, **Take from past quizzes** and **Use again** (staging). Approved by the Zebron owner on 31 December 2026 |
 | 1.45 | 2027-01-01 | Zebron platform team (written with Claude) | §9: **Send by email** for offer letters, and the Resend webhook events it needs (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
+| 1.46 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Subscriptions, payments recorded by hand, invoices and receipts (staging only). Owner approval needed |

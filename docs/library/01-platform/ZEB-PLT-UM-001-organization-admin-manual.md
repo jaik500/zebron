@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.53
+version: 1.54
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -560,6 +560,24 @@ A price on the Prices page (example amounts):
 Owner requests go straight to Zebron. The requester or the owner can
 **Withdraw** an open request.
 
+**Your subscription** (on staging only, not on zebron.org yet)
+
+When Zebron has started a subscription for your organization, Contract &
+Billing shows a **Subscription** card: the package, its price, **Paid until**,
+and **Invoices and receipts** to download as PDF.
+
+1. Zebron emails each invoice to the billing contact and the owners, 7 days
+   before the payment day, and reminds you on the day.
+2. Pay as written under **How to pay**, outside Zebron, and give the invoice
+   number. There is no payment button.
+3. Zebron records your payment and emails the receipt. **Paid until** moves to
+   the new date.
+
+Without payment, the applications of the package stay on for 7 more days, then
+they are paused. **Your data is never deleted because of a late payment.** The
+applications come back when Zebron records your payment, and the new period
+starts on the day your money arrived.
+
 **Terminating the contract** (owner)
 
 1. **Contract & Billing → More requests → Terminate contract**.
@@ -897,3 +915,4 @@ reason on that page; contact Zebron.
 | 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the website link of the booking page comes from the booking settings (staging only until released). Owner approval needed |
 | 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | §7, §12: assigning a Zebron course to people (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
 | 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §7, §11: **Send by email** for offer letters, with pictures (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
+| 1.54 | 2027-01-01 | Zebron platform team (written with Claude) | §8: the Subscription card, invoices, receipts, reminders and pauses (staging only). Owner approval needed |

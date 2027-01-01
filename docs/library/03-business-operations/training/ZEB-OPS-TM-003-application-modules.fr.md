@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.88
+version: 1.90
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -173,8 +173,9 @@ comment une entreprise obtient sa page.
 
 **Démonstration**
 
-1. /jobs : recherche, filtres, **Enregistrer**, la page d’une offre.
-2. **Mes emplois**, le bouton à gauche de la barre verte sur la page d’une offre :
+1. /jobs : recherche, filtres, **Enregistrer**, la page d’une offre. Montrez **⋮** à
+   droite de la recherche : **Liste** ou **Cartes**, et **Mes emplois**.
+2. **Mes emplois**, aussi le bouton à gauche de la barre verte sur la page d’une offre :
    les offres enregistrées, puis **Nouvelle alerte** (5 au plus, un e-mail par jour).
 3. Une offre dont le bouton mène au site de l’employeur, et une offre avec
    **Postuler** sur Zebron.
@@ -1203,6 +1204,51 @@ and how to start ».
 
 ---
 
+### Un abonnement, de l’accord au reçu (20 minutes, exercice en staging)
+
+**En staging seulement, pas encore sur zebron.org.**
+
+**Pour qui :** les administrateurs de la plateforme. **Il faut :** le rôle **Platform
+Administrator** en staging, et un tarif d’essai publié.
+
+**Ensuite, vous savez :** ouvrir un abonnement, enregistrer un paiement, corriger une
+erreur, et dire ce qui se passe quand personne ne paie.
+
+| Étape | Qui | Page | Ce que les autres voient ensuite |
+| --- | --- | --- | --- |
+| 1. Convenir de la formule | Zebron et le propriétaire de l’organisation | En dehors de Zebron | Rien |
+| 2. **New subscription** | Administrateur de la plateforme | Admin → Subscriptions | La facture par e-mail, et la carte **Abonnement** dans Contrat et facturation |
+| 3. Payer, avec le numéro de la facture | L’organisation | En dehors de Zebron | Rien encore |
+| 4. Vérifier que l’argent est arrivé | Administrateur de la plateforme | Le compte bancaire ou Mobile Money | Rien encore |
+| 5. **Record payment** | La même personne | Admin → Subscriptions | Le reçu par e-mail, et le nouveau **Payé jusqu’au** |
+| 6. Facture suivante, rappel, pause | Zebron, chaque matin | Tout seul | Des e-mails ; après 7 jours de plus, les applications en pause |
+
+C’est terminé quand l’organisation est **Active** avec le bon **Paid until**.
+
+**Exercice (staging)**
+
+1. Ouvrez **Seller and payment details**. Saisissez des noms qui disent TEST.
+2. Ouvrez un abonnement mensuel pour une organisation de démonstration, premier jour
+   aujourd’hui. Dites le montant avant de confirmer.
+3. Enregistrez le paiement avec la référence TEST-1. Ouvrez les deux PDF.
+4. Essayez la référence TEST-1 sur une autre facture. Que dit Zebron ?
+5. **Cancel payment** avec une raison. Que sont devenus le reçu et la facture ?
+6. Terminez l’abonnement.
+
+**Erreurs fréquentes**
+
+- Enregistrer un paiement d’après une capture d’écran. Regardez le compte lui-même.
+- Saisir le montant après les frais de l’opérateur. Zebron demande la facture entière.
+- Annuler le paiement pour changer de formule. Terminez l’abonnement, puis ouvrez-en un autre.
+- Attendre que les applications s’activent. Cela se fait dans Partner Requests.
+
+**Vérifiez-vous**
+
+- La facture était à payer le 10. Jusqu’à quand les applications restent-elles actives ? *Le 17. Elles sont en pause le 18.*
+- L’organisation paie le 25. Quand commence la nouvelle période ? *Le 25.*
+- Ses données sont-elles supprimées ? *Jamais pour un retard de paiement.*
+- Une organisation n’a pas d’abonnement. Peut-elle être mise en pause faute de paiement ? *Non.*
+
 ### Le quiz de la semaine, des questions au résultat (25 minutes, exercice en staging)
 
 **Pour qui :** les administrateurs de la plateforme. **Il vous faut :** le rôle
@@ -2016,31 +2062,33 @@ school, from the switch to the class lists (whole process) ».
 | 1.57 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.58 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : images de Mon travail et Mon équipe |
 | 1.58 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.29 à 1.58 (« approve the updated manual and staff training ») |
-| 1.59 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 14 : les liens dans l’assistant d’aide sont sur zebron.org, avec une image. Approbation du propriétaire nécessaire |
-| 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : Mon travail est publié. Approbation du propriétaire nécessaire |
-| 1.61 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : créer un compte et se connecter, avec une image et le nouvel article. Approbation du propriétaire nécessaire |
+| 1.59 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 14 : les liens dans l’assistant d’aide sont sur zebron.org, avec une image. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : Mon travail est publié. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.61 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : créer un compte et se connecter, avec une image et le nouvel article. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.62 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : les rendez-vous de chacun et le rappel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.63 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : **Mot de passe oublié ?** sur la page de connexion. Approbation du propriétaire nécessaire |
-| 1.64 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école dans EduCore (pas encore en staging). Approbation du propriétaire nécessaire |
+| 1.63 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : **Mot de passe oublié ?** sur la page de connexion. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.64 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école dans EduCore (pas encore en staging). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.65 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : avis sur les vendeurs et les services, sur staging seulement. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.66 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes que Zebron coche, Assigner une formation ? (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.66 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes que Zebron coche, Assigner une formation ? (staging seulement jusqu’à la mise en ligne). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.67 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : Mes rendez-vous et le rappel sont sur zebron.org. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.68 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : signaler un problème depuis la caisse (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.69 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : le quiz de la semaine avec le nombre de questions voulu, les corrections et les anciens quiz (staging). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.70 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : la barre de Zebron sur la page de réservation, **Aller sur Zebron**. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
-| 1.71 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école est en staging, avec une image. Approbation du propriétaire nécessaire |
+| 1.71 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école est en staging, avec une image. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.72 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : la liste Nom de l’onglet Personnel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.74 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : aperçus, image de l’école, Bientôt (cette version pas encore en staging). Approbation du propriétaire nécessaire |
-| 1.75 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : où se trouve **Assigner**, image des étapes cochées. Approbation du propriétaire nécessaire |
+| 1.74 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : aperçus, image de l’école, Bientôt (cette version pas encore en staging). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.75 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : où se trouve **Assigner**, image des étapes cochées. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.76 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.77 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.78 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes d’intégration sont en ligne (ZEB-PLT-RN-163). Approbation du propriétaire nécessaire |
-| 1.80 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : le nouvel accueil de l’école est en staging, avec son image. Approbation du propriétaire nécessaire |
+| 1.78 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes d’intégration sont en ligne (ZEB-PLT-RN-163). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.80 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : le nouvel accueil de l’école est en staging, avec son image. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.81 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : le menu ⋮ de la page de réservation sur téléphone. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.82 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : le bouton **Mes emplois** sur la page d’une offre. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
-| 1.83 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Rendez-vous : le lien vers le site vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.83 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Rendez-vous : le lien vers le site vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.84 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : image du bouton **Mes emplois**. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
-| 1.85 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : assigner un cours Zebron (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
-| 1.86 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 4 : **Envoyer par e-mail** pour les lettres d’offre, avec une image (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approbation du propriétaire nécessaire |
-| 1.87 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : vie de l’école et portails (pas encore en staging) ; cinquième partie sans « Bientôt disponible ». Approbation du propriétaire nécessaire |
-| 1.88 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : en staging, vérifiée avec chaque rôle. Approbation du propriétaire nécessaire |
+| 1.85 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : assigner un cours Zebron (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.86 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 4 : **Envoyer par e-mail** pour les lettres d’offre, avec une image (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.87 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : vie de l’école et portails (pas encore en staging) ; cinquième partie sans « Bientôt disponible ». Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.88 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : en staging, vérifiée avec chaque rôle. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.89 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : un abonnement, de l’accord au reçu (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.90 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : le menu **⋮** de la page des offres. Approbation du propriétaire nécessaire |

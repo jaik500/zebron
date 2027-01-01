@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.113
+version: 1.114
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-05
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -244,6 +244,9 @@ have open. Rules show the date since when they are in force.
   asks your organization to buy something. Write what, how many, the price or your
   best estimate, and why, then **Send for approval**. A notification tells you the
   decision.
+- **List or cards:** on the job board, press **⋮** at the right of the search box
+  and choose **List** or **Cards**; the current one has a check mark. Zebron
+  remembers it on that device. The same menu opens **My jobs**.
 - **Save** a job (signed in); saved jobs are on **My jobs** (`/jobs/my`).
   On a job page, the **My jobs** button at the left of the green bar opens it, on
   phones and computers. Not signed in? My jobs shows **Sign in** and brings you
@@ -1019,3 +1022,4 @@ a few seconds, then press **Try Again**. If it stays, ask your organization.
 | 1.111 | 2026-12-31 | Zebron platform team (written with Claude) | §7: the **My jobs** button on a job page. Approved by the Zebron owner on 1 January 2027 |
 | 1.112 | 2026-12-31 | Zebron platform team (written with Claude) | §7: picture of the **My jobs** button. Approved by the Zebron owner on 1 January 2027 |
 | 1.113 | 2026-12-31 | Zebron platform team (written with Claude) | §14: signed in but the sign-in page opens; Partner access unavailable. Approved by the Zebron owner on 1 January 2027 |
+| 1.114 | 2027-01-01 | Zebron platform team (written with Claude) | §7: the **⋮** menu of the job board (List, Cards, My jobs). Owner approval needed |

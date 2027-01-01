@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.88
+version: 1.90
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -163,8 +163,9 @@ its page.
 
 **Demonstrate**
 
-1. /jobs: search, filters, **Save**, a job page.
-2. **My jobs**, the button at the left of the green bar on the job page: saved
+1. /jobs: search, filters, **Save**, a job page. Show **⋮** at the right of the
+   search box: **List** or **Cards**, and **My jobs**.
+2. **My jobs**, also the button at the left of the green bar on the job page: saved
    jobs, then **New alert** (up to 5, one email a day).
 3. A job with **Apply** (employer's site) and one with **Apply Now** (on
    Zebron).
@@ -1134,6 +1135,51 @@ start".
 
 ---
 
+### A subscription, from the agreement to the receipt (20 minutes, exercise on staging)
+
+**On staging only, not on zebron.org yet.**
+
+**Who it is for:** platform administrators. **You need:** the role **Platform
+Administrator** on staging, and a published test price.
+
+**Afterwards you can:** start a subscription, record a payment, correct a mistake,
+and say what happens when nobody pays.
+
+| Step | Who | Page | What the others then see |
+| --- | --- | --- | --- |
+| 1. Agree the package | Zebron and the organization's owner | Outside Zebron | Nothing |
+| 2. **New subscription** | Platform administrator | Admin → Subscriptions | The invoice by email, and the **Subscription** card in Contract & Billing |
+| 3. Pay, with the invoice number | The organization | Outside Zebron | Nothing yet |
+| 4. Check that the money arrived | Platform administrator | The bank or Mobile Money account | Nothing yet |
+| 5. **Record payment** | The same person | Admin → Subscriptions | The receipt by email, and the new **Paid until** |
+| 6. Next invoice, reminder, pause | Zebron, every morning | On its own | Emails; after 7 extra days, paused applications |
+
+It is complete when the organization shows **Active** with the right **Paid until**.
+
+**Exercise (staging)**
+
+1. Open **Seller and payment details**. Type names that say TEST.
+2. Start a monthly subscription for a demo organization, first day today. Say the
+   amount before you confirm.
+3. Record the payment with the reference TEST-1. Open both PDFs.
+4. Try the reference TEST-1 on another invoice. What does Zebron say?
+5. **Cancel payment** with a reason. What happened to the receipt and the invoice?
+6. End the subscription.
+
+**Common mistakes**
+
+- Recording a payment from a screenshot. Look at the account itself.
+- Typing an amount after the provider's fee. Zebron asks for the full invoice.
+- Cancelling the payment to change the package. End the subscription, then start another.
+- Expecting the applications to switch on. That is done in Partner Requests.
+
+**Check yourself**
+
+- The invoice was due on the 10th. Until when do the applications stay on? *The 17th. They are paused on the 18th.*
+- They pay on the 25th. When does the new period start? *On the 25th.*
+- Is their data deleted? *Never for a late payment.*
+- An organization has no subscription. Can it be paused for not paying? *No.*
+
 ### The weekly quiz, from the questions to the result (25 minutes, exercise on staging)
 
 **Who it is for:** platform administrators. **You need:** the role **Platform
@@ -1899,31 +1945,33 @@ switch to the class lists (whole process)".
 | 1.57 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.58 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: pictures of My work and My team |
 | 1.58 | 2026-12-31 | Zebron owner | Approved 1.29 to 1.58 ("approve the updated manual and staff training") |
-| 1.59 | 2026-12-31 | Zebron platform team (written with Claude) | Module 14: links in the help assistant are on zebron.org, with a picture. Owner approval needed |
-| 1.60 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: My work is released. Owner approval needed |
-| 1.61 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: creating an account and signing in, with a picture and the new article. Owner approval needed |
+| 1.59 | 2026-12-31 | Zebron platform team (written with Claude) | Module 14: links in the help assistant are on zebron.org, with a picture. Approved by the Zebron owner on 1 January 2027 |
+| 1.60 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: My work is released. Approved by the Zebron owner on 1 January 2027 |
+| 1.61 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: creating an account and signing in, with a picture and the new article. Approved by the Zebron owner on 1 January 2027 |
 | 1.62 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: a staff member's own appointments and the reminder (staging only). Approved by the Zebron owner on 31 December 2026 |
-| 1.63 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: **Forgot your password?** on the sign-in page. Owner approval needed |
-| 1.64 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school in EduCore (not on staging yet). Owner approval needed |
+| 1.63 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: **Forgot your password?** on the sign-in page. Approved by the Zebron owner on 1 January 2027 |
+| 1.64 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school in EduCore (not on staging yet). Approved by the Zebron owner on 1 January 2027 |
 | 1.65 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: reviews of sellers and services, on staging only. Approved by the Zebron owner on 31 December 2026 |
-| 1.66 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Owner approval needed |
+| 1.66 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Approved by the Zebron owner on 1 January 2027 |
 | 1.67 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
 | 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.69 | 2026-12-31 | Zebron platform team (written with Claude) | Module 15: the weekly quiz with any number of questions, corrections and past quizzes (staging). Approved by the Zebron owner on 31 December 2026 |
 | 1.70 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: Zebron's bar on the booking page, **Go to Zebron**. Approved by the Zebron owner on 1 January 2027 |
-| 1.71 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school is on staging, with a picture. Owner approval needed |
+| 1.71 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school is on staging, with a picture. Approved by the Zebron owner on 1 January 2027 |
 | 1.72 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: the Name list of the Staff tab (staging only). Approved by the Zebron owner on 31 December 2026 |
-| 1.74 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: snapshots, image of the school, Coming soon (this version not on staging yet). Owner approval needed |
-| 1.75 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: where **Assign** is, picture of the ticked steps. Owner approval needed |
+| 1.74 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: snapshots, image of the school, Coming soon (this version not on staging yet). Approved by the Zebron owner on 1 January 2027 |
+| 1.75 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: where **Assign** is, picture of the ticked steps. Approved by the Zebron owner on 1 January 2027 |
 | 1.76 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.77 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Approved by the Zebron owner on 31 December 2026 |
-| 1.78 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the onboarding steps are released (ZEB-PLT-RN-163). Owner approval needed |
-| 1.80 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the new home of the school is on staging, with its picture. Owner approval needed |
+| 1.78 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the onboarding steps are released (ZEB-PLT-RN-163). Approved by the Zebron owner on 1 January 2027 |
+| 1.80 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the new home of the school is on staging, with its picture. Approved by the Zebron owner on 1 January 2027 |
 | 1.81 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: the ⋮ menu of the booking page on phones. Approved by the Zebron owner on 1 January 2027 |
 | 1.82 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: the **My jobs** button on a job page. Approved by the Zebron owner on 1 January 2027 |
-| 1.83 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Owner approval needed |
+| 1.83 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Approved by the Zebron owner on 1 January 2027 |
 | 1.84 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: picture of the **My jobs** button. Approved by the Zebron owner on 1 January 2027 |
-| 1.85 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: assigning a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
-| 1.86 | 2027-01-01 | Zebron platform team (written with Claude) | Module 4: **Send by email** for offer letters, with a picture (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
-| 1.87 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: school life and the portals (not on staging yet); fifth part without Coming soon. Owner approval needed |
-| 1.88 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: on staging, checked with each role. Owner approval needed |
+| 1.85 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: assigning a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Approved by the Zebron owner on 1 January 2027 |
+| 1.86 | 2027-01-01 | Zebron platform team (written with Claude) | Module 4: **Send by email** for offer letters, with a picture (released on 1 January 2027, ZEB-PLT-RN-172). Approved by the Zebron owner on 1 January 2027 |
+| 1.87 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: school life and the portals (not on staging yet); fifth part without Coming soon. Approved by the Zebron owner on 1 January 2027 |
+| 1.88 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: on staging, checked with each role. Approved by the Zebron owner on 1 January 2027 |
+| 1.89 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: a subscription, from the agreement to the receipt (staging only). Owner approval needed |
+| 1.90 | 2027-01-01 | Zebron platform team (written with Claude) | Module 3: the **⋮** menu of the job board. Owner approval needed |

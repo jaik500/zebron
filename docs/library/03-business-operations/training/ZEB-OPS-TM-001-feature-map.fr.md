@@ -3,11 +3,11 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.56
+version: 1.57
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-31
+approved_on: 2027-01-01
 created: 2026-12-23
 last_reviewed: 2026-12-31
 next_review: 2027-06-23
@@ -153,6 +153,7 @@ les organisations :
 | Utilisateurs, organisations, demandes | Comptes, approbations, suspensions | Administrateurs de la plateforme | /admin/users, /admin/organizations | ✔ | 15 | UM-002 §6 |
 | Modération | Signalements : publications, groupes, services, articles | Administrateurs de la plateforme | Cartes RondConnect, Groups, Services, Market | ✔ | 15 | UM-002 §11 |
 | Control Center, profils de pays | État, interrupteurs, sécurité, numéros d’urgence | Administrateurs de la plateforme | /admin/configuration | ✔ | 15 | UM-002 §4, §5 |
+| Subscriptions (abonnements) | Ouvrir un abonnement, enregistrer un paiement reçu en dehors de Zebron, factures et reçus, pause après 7 jours de plus | Administrateurs de la plateforme | /admin/subscriptions | S | 15 | UM-002 §6 |
 | Prices (tarifs) | Formules et tarifs de la page publique /pricing : brouillon, aperçu, publication | Administrateurs de la plateforme ; le propriétaire de Zebron décide des prix | /admin/pricing | ✔ | 15 | UM-002 §4 |
 | Ressources, emplois, contenu | Fiches, offres, blog, articles, page d’accueil | Administrateurs de la plateforme | Tableau de bord Admin | ✔ | 15 | UM-002 §8, §9, §12 |
 | Partenariats | Modèles d’accords et suivi | Administrateurs de la plateforme | /admin/business | ✔ | 15 | UM-002 §18 |
@@ -167,7 +168,7 @@ les organisations :
 | --- | --- |
 | Commande sans personne, envoi des bons aux fournisseurs, paiement des factures, rappels par e-mail ou SMS dans Équipements et inventaire | Pas construit. Une règle peut préparer un brouillon de demande ; une personne le vérifie. L’organisation envoie elle-même le bon. |
 | Montrer les délais de réponse aux personnes qui demandent, jours fériés dans les heures d’ouverture, réponse ou fermeture automatique des demandes | Pas construit. Les délais de réponse sont pour les gestionnaires. |
-| Abonnements ou paiement en ligne pour les organisations | Pas construit. Ne donnez qu’un prix affiché sur /pricing. Si la page dit « Les tarifs sont en préparation », transmettez la question au propriétaire de Zebron. |
+| Paiement en ligne pour les organisations (MTN, Orange, carte) | Pas construit. Les abonnements payés en dehors de Zebron et enregistrés à la main sont en staging seulement. Ne donnez qu’un prix affiché sur /pricing. Si la page dit « Les tarifs sont en préparation », transmettez la question au propriétaire de Zebron. |
 | Paiement, livraison ou protection de l’acheteur au Marché et dans Services | Les personnes se paient en dehors de Zebron. |
 | Retirer une fonctionnalité aux seuls gestionnaires | C’est le rôle qui décide de ce qu’une personne peut faire. |
 | Paie, signature électronique, appels de groupe | Non disponible. |
@@ -222,18 +223,19 @@ les organisations :
 | 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Ajuster la photo (Marché) est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.22 à 1.41 (« approve the updated manual and staff training ») |
-| 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail et Mon équipe : publiés. Approbation du propriétaire nécessaire |
+| 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail et Mon équipe : publiés. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.43 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mes rendez-vous et le rappel, en staging seulement. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.44 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Mot de passe oublié ?** est sur la page de connexion : retiré de la liste de ce qui n’existe pas. Approbation du propriétaire nécessaire |
-| 1.45 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école (pas encore en staging). Approbation du propriétaire nécessaire |
+| 1.44 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Mot de passe oublié ?** est sur la page de connexion : retiré de la liste de ce qui n’existe pas. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.45 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école (pas encore en staging). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.46 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Avis sur les vendeurs du Marché et les services, sur staging seulement. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.47 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mes rendez-vous et le rappel sont sur zebron.org. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.48 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Signaler un problème depuis la caisse, en staging seulement. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.49 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible, en staging seulement. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.50 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école est en staging. Approbation du propriétaire nécessaire |
+| 1.50 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école est en staging. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.51 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.52 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.53 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Assigner un cours Zebron (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
-| 1.54 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Lettres d’offre par e-mail (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approbation du propriétaire nécessaire |
-| 1.55 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : vie de l’école et portails des parents et des élèves (pas encore en staging). Approbation du propriétaire nécessaire |
-| 1.56 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : la vie de l’école et les portails sont en staging. Approbation du propriétaire nécessaire |
+| 1.53 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Assigner un cours Zebron (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.54 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Lettres d’offre par e-mail (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.55 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : vie de l’école et portails des parents et des élèves (pas encore en staging). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.56 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : la vie de l’école et les portails sont en staging. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.57 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Abonnements payés à la main (en staging seulement). Approbation du propriétaire nécessaire |
