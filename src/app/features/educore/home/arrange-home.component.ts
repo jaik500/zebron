@@ -97,7 +97,7 @@ import { SchoolDrawingComponent } from './school-drawing.component';
             @for (type of addable(); track type) {
               <li class="flex items-center gap-3 px-3 py-2">
                 <mat-icon class="shrink-0 text-brand" aria-hidden="true">{{ info[type].icon }}</mat-icon>
-                <span class="min-w-0 flex-1 text-sm"><strong class="block">{{ info[type].label | t }} @if (info[type].soon) { <span class="pill shrink-0 bg-amber-100 text-amber-900">{{ 'Coming soon' | t }}</span> } @if (fresh.includes(type)) { <span class="pill bg-brand-soft text-brand">{{ 'New' | t }}</span> }</strong><span class="text-xs text-slate-600">{{ info[type].text | t }}</span></span>
+                <span class="min-w-0 flex-1 text-sm"><strong class="block">{{ info[type].label | t }} @if (fresh.includes(type)) { <span class="pill bg-brand-soft text-brand">{{ 'New' | t }}</span> }</strong><span class="text-xs text-slate-600">{{ info[type].text | t }}</span></span>
                 <button type="button" class="btn btn-small shrink-0" (click)="add(type)" [disabled]="draft().length >= limits.widgets" [attr.data-testid]="'add-' + type">{{ 'Add' | t }}</button>
               </li>
             }

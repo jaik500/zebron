@@ -53,6 +53,13 @@ import { MarksNavComponent } from './marks-nav.component';
             }
             @if (now.version) { <a class="btn" [routerLink]="[educore.base(), 'marks', 'cards', 'print']" [queryParams]="{ class: classId(), term: termId() }" data-testid="cards-print-class"><mat-icon>print</mat-icon>{{ 'Print the class' | t }}</a> }
           </div>
+          @if (now.version) {
+            <div class="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-2" data-testid="cards-families">
+              <p class="m-0 min-w-0 flex-1 text-sm">{{ (!now.shown ? 'Parents and pupils do not see these report cards.' : now.shown === now.version ? 'Parents and pupils see these report cards in their portal.' : 'Parents and pupils still see version {version}.') | t: { version: now.shown } }}</p>
+              @if (now.shown !== now.version) { <button type="button" class="btn btn-line" (click)="show(true)" [disabled]="busy()" data-testid="cards-show">{{ 'Show to parents' | t }}</button> }
+              @if (now.shown) { <button type="button" class="btn" (click)="show(false)" [disabled]="busy()" data-testid="cards-hide">{{ 'Hide from parents' | t }}</button> }
+            </div>
+          }
           @if (failed()) { <p class="error" role="alert" data-testid="cards-failed">{{ failed() }}</p> }
         </section>
         @if (results(); as found) {
@@ -178,6 +185,9 @@ export class CardsComponent {
       this.state.update((state) => (state ? { ...state, pending: true } : state));
       this.saved.set(true);
     });
+  }
+  protected show(show: boolean): Promise<void> {
+    return this.run('showCards', { show }, async ([classId, termId]) => this.state.set(await this.educore.cardState(classId, termId)));
   }
   protected publish(): Promise<void> {
     return this.run('publishCards', {}, async ([classId, termId]) => this.state.set(await this.educore.cardState(classId, termId)));

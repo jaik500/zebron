@@ -3,7 +3,7 @@ id: ZEB-EDU-STR-001
 title: "Zebron EduCore: school management application (plan)"
 application: Zebron EduCore
 type: Strategy or roadmap
-version: 0.8
+version: 0.9
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -43,7 +43,7 @@ The owner's full idea has 16 modules. The first version has three. This order is
 | **3. Parents** | Access to report cards, balances and announcements (ZEB-EDU-ARC-002) | The lawyer has answered, and a pilot school works with EduCore. Sign-in with Google or email first |
 | **4. More** | Discipline and welfare, library, transport, boarding, online payment, group overview | Schools ask and pay for it |
 
-**Left out of version 1 on purpose:** health and discipline records, payroll, online payment, automatic SMS and WhatsApp messages, and the parent portal.
+**Left out of version 1 on purpose:** health and discipline records, payroll, online payment, and automatic SMS and WhatsApp messages. The parent and student portals were left out too, and built on 1 January 2027 on the owner's word (ZEB-EDU-ARC-002, section 14).
 
 ## 3. What Zebron already has
 
@@ -63,7 +63,7 @@ EduCore adds pupils, fees and marks. It must not copy what is in this table.
 | Question | Choice | Why |
 | --- | --- | --- |
 | One school or a group? | Both. One organization holds one or more schools, and every record names its school | Adding it later would mean moving every record |
-| Do pupils have Zebron accounts? | No. A pupil is a record; accounts come with the parent portal | Young children have no email address, and less personal data is safer |
+| Do pupils have Zebron accounts? | Only from 16 years, if the school switches it on and a guardian agrees. Otherwise a pupil is a record | Young children have no email address, and less personal data is safer |
 | Grades | Settings, never fixed in the code: marks out of 20 or letters, coefficients, weight of tests, pass mark, terms | Anglophone, Francophone and technical schools differ |
 | Payments | The bursar records money already received. A mistake is cancelled with a reason, never deleted | Zebron does not hold money, and the history must be trusted |
 | Published report cards | Fixed once published. A correction makes a new version | A parent and the school must hold the same document |
@@ -194,3 +194,4 @@ A scholarship says something about a family's situation, so it follows the right
 | 0.6 | 2026-12-27 | Zebron platform team (written with Claude) | Section 10: awards, scholarships, clubs and other achievements of a pupil, accepted by the owner |
 | 0.7 | 2026-12-31 | Zebron platform team (written with Claude) | Order accepted by the owner: school home, awards and scholarships, calendar and announcements, a pilot school, then parents (ZEB-EDU-ARC-002) |
 | 0.8 | 2026-12-31 | Zebron platform team (written with Claude) | The school home is on staging |
+| 0.9 | 2027-01-01 | Zebron platform team (written with Claude) | Parent and student portals built (ZEB-EDU-ARC-002, 1.3) |

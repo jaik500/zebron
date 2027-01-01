@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-001
 title: "Zebron EduCore (design)"
 application: Zebron EduCore
 type: Architecture
-version: 0.14
+version: 0.15
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -514,8 +514,8 @@ The page opened in about 3.5 seconds in a visible browser. In a hidden browser p
 
 - Each block is a snapshot with **View …** to the page behind it. The block Shortcuts is gone: `savedWidgets` drops it from pages saved before.
 - New: Today at school (`isSchoolDay`, `nextSchoolDay`: Monday to Friday inside a term, no public holidays), Next dates (`nextDates`: terms only), Parents and pupils, Announcements, Clubs and activities, School library.
-- What Zebron has not built has `soon` in `WIDGET_INFO`: the mark **Coming soon** and labelled examples. An example never looks like a fact: no date, no number, no name of a person.
-- **In the owner's pictures and not on the page:** attendance and programmes (Zebron holds neither; the page shows levels), and the menu entries Clubs, Discipline, Communication and Reports (nothing behind them yet).
+- What Zebron had not built carried the mark **Coming soon** with examples. Since 1 January 2027 these blocks show real content (sections 15 and 16) and `soon` is gone.
+- **In the owner's pictures and not on the page:** attendance and programmes (Zebron holds neither; the page shows levels), and the menu entries Discipline and Reports. Clubs and communication are under **School life**.
 - Size `l` is 8 of 12 columns. The first page fills whole rows for the owner and the head (a test checks it).
 
 **Second version on staging, 31 December 2026** (Collège Démo Kolaba, invented pupils):
@@ -529,6 +529,58 @@ The page opened in about 3.5 seconds in a visible browser. In a hidden browser p
 Not tried with this version: the head and the registrar (the same role table as before, covered by the server tests).
 
 Found and corrected, and seen on staging as teacher the same day: words broke in a narrow block **The school in numbers**, and a teacher saw a gap beside it on a wide screen. The tiles now fill the width and keep at least 8.5 rem each.
+
+## 15. School life (ZEB-EDU-ARC-002, phase B, and clubs and library of phase F)
+
+| Record | Content | Who reads | Who writes |
+| --- | --- | --- | --- |
+| `calendar/{year}` | `week` (seven days from Monday), `daysOff`, `events` | Everyone with a role | owner, head, registrar |
+| `announcements/{id}` | Title and text in two languages, days, `roles`, `classIds`, `parents`, `pupils`, `audience` | By `audience`; the office all | the same |
+| `clubs/{id}`, `clubMembers/{club}` | The club; its pupils by ID only | Club: everyone. Members: nobody (function) | the same; members also by the person in charge |
+| `library/{id}` | Title, shelf, place, copies, address or a PDF in Storage | Everyone with a role | the same |
+
+- **`audience`** holds role names, or the class IDs when an announcement is for the teachers of some classes. The rules compare it with the reader's own roles and classes, so that a teacher cannot list what is meant for others.
+- **One document for a year's calendar.** The home, the calendar and the portal read it once. Limits: 200 events, 80 days off.
+- **The public holidays** are worked out in the web (`publicHolidays`, Easter by calculation). The Muslim feasts are left to the school.
+- Nothing is sent: no email, SMS or push message.
+- The home reads each record once per visit (`once` in `EducoreService`), and counts clubs and books with count queries.
+
+## 16. The portals (ZEB-EDU-ARC-002, phases C and E)
+
+### 16.1 How a family gets in
+
+1. The office adds a record `guardians/{id}` for the pupil and makes an invitation. The code has 12 characters without look-alikes; only its hash is stored, in `portalInvitations`. 14 days, once.
+2. The person signs in with any Zebron account and types the code and the pupil number at `/my-school`. Five wrong tries in an hour stop the account for an hour. The link then **waits**.
+3. The office compares the account's name and address with the person and confirms. Only then does the link open.
+
+States: invited, waiting, active, stopped.
+
+### 16.2 Decisions
+
+- **A family never reads Firestore.** The callable `educorePortal` checks at every call: the account, the link, the switch of the portal, the pupil (90 days after leaving), and for a pupil the age (16) and the agreement. It answers only the fields a family may have.
+- **What is never in an answer:** a name of another pupil, the average of a class with fewer than 10 ranked pupils, and rank, highest and lowest unless the school shows them.
+- **Report cards are shown per class and term** (`classTerms.shownToParents` holds the version), apart from publishing.
+- **Pupils never get the fees.** They do get the agreement of a guardian, given in the portal or on paper.
+- **Limiting and stopping** is for the owner and the head; confirming is also for the registrar.
+- **Staff looking at a family's page** (`previewPortal`) is written in the audit log. "See as a parent" uses an invented child and reads no pupil.
+- The portal keeps nothing on the device and asks again at every page, so an old balance is never shown as new.
+
+### 16.3 Not done, and known limits
+
+- Sign-in with Google (decision 5): not in Zebron yet. Email and password only.
+- Attendance and timetable (phase D), reporting a concern (phase S), payment (phase G), messages to the office, notices of something new.
+- Harassment: only the card "Worried about a child?" with the school's contacts, no form.
+- On zebron.org the function refuses everyone but platform administrators, as the rest of EduCore.
+- Before the first real pupil: the lawyer's answers, and export and deletion of a school.
+- Not on staging yet.
+
+### 16.4 Release order
+
+Rules of zebron-pos (calendar, announcements, clubs, library), then the functions `educoreAction` and `educorePortal`, then the web app.
+
+### 16.5 Tests
+
+`tests/unit/educore-life.test.ts` (lists and school days equal on both sides, French, what a family sees), `tests/integration/educore-portal.test.ts` (the whole way of a parent and a pupil on the emulator), `tests/rules/educore-life.rules.test.ts` in zebron-pos.
 
 ## Revision history
 
@@ -548,3 +600,4 @@ Found and corrected, and seen on staging as teacher the same day: words broke in
 | 0.12 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14: the school home is on staging; what was checked as owner, head, bursar and teacher |
 | 0.13 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14.5: the page as snapshots, image of the school, labelled examples for what is not built (in the code, not on staging yet) |
 | 0.14 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14.5: the second version is on staging; what was checked as owner, teacher and bursar |
+| 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | Sections 15 (school life) and 16 (portals); the blocks marked Coming soon are built. Not on staging yet |

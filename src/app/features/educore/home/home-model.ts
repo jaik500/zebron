@@ -42,22 +42,22 @@ export interface HomeLayout { widgets: HomeWidget[]; known: WidgetType[] }
 
 export const SIZE_LABELS: Record<WidgetSize, string> = { s: 'Small', m: 'Medium', l: 'Large', f: 'Full width' };
 /** `soon`: Zebron has not built it yet; the block shows labelled examples. */
-export const WIDGET_INFO: Record<WidgetType, { label: string; text: string; icon: string; size: WidgetSize; lines?: true; soon?: true }> = {
+export const WIDGET_INFO: Record<WidgetType, { label: string; text: string; icon: string; size: WidgetSize; lines?: true }> = {
   welcome: { label: 'Welcome to the school', text: 'The image, name and motto of the school, with your own words of welcome.', icon: 'waving_hand', size: 'l' },
   today: { label: 'Today at school', text: 'Whether there is school today, the hours and the next school day.', icon: 'event_available', size: 's' },
   numbers: { label: 'The school in numbers', text: 'Pupils, teachers, classes and levels.', icon: 'tag', size: 'l' },
-  portals: { label: 'Parents and pupils', text: 'The way in for parents and for pupils.', icon: 'family_restroom', size: 's', soon: true },
+  portals: { label: 'Parents and pupils', text: 'Whether the parent and student portals are open.', icon: 'family_restroom', size: 's' },
   myClasses: { label: 'My classes', text: 'For teachers: their own classes, with a button to enter marks.', icon: 'meeting_room', size: 's' },
   feesYear: { label: 'Fees of the school year', text: 'What is received, left to pay and late, for the whole school.', icon: 'account_balance_wallet', size: 's' },
-  announcements: { label: 'Announcements', text: 'News for the whole school.', icon: 'campaign', size: 's', soon: true },
+  announcements: { label: 'Announcements', text: 'The news shown today, the important ones first. Each person sees what is meant for them.', icon: 'campaign', size: 's', lines: true },
   results: { label: 'Results of the term', text: 'Average of the school, pass rate and average of each class. Closed classes only.', icon: 'bar_chart', size: 's', lines: true },
-  events: { label: 'Next dates', text: 'When the terms begin and end. Your own events come later.', icon: 'event', size: 's' },
+  events: { label: 'Next dates', text: 'Terms, days off and the events of your calendar.', icon: 'event', size: 's', lines: true },
   progress: { label: 'Progress of the term', text: 'Which classes have closed the term and published their report cards.', icon: 'checklist', size: 's', lines: true },
   moneyToday: { label: 'Money of today', text: 'What was received today, by way of paying.', icon: 'payments', size: 's' },
   levels: { label: 'Pupils by level', text: 'How many pupils there are in each level.', icon: 'stacked_bar_chart', size: 's', lines: true },
-  clubs: { label: 'Clubs and activities', text: 'The clubs of the school.', icon: 'diversity_3', size: 's', soon: true },
+  clubs: { label: 'Clubs and activities', text: 'The clubs of the school and how many pupils they have.', icon: 'diversity_3', size: 's' },
   rules: { label: 'Discipline and conduct', text: 'The main rules in a few lines, with a link to all of them.', icon: 'verified_user', size: 's' },
-  library: { label: 'School library', text: 'Textbooks, past papers and documents of the school.', icon: 'local_library', size: 's', soon: true },
+  library: { label: 'School library', text: 'How many textbooks, past papers and documents the school has.', icon: 'local_library', size: 's' },
   note: { label: 'Note of the school', text: 'Your own text, for example your steps at the end of a term.', icon: 'sticky_note_2', size: 's' },
 };
 
@@ -93,23 +93,6 @@ export function placeInYear(year: Pick<Year, 'terms'> | null, day: string): Year
   if (now) return { state: 'term', term: now, until: now.endsOn };
   const next = year.terms.find((term) => term.startsOn > day);
   return next ? { state: 'break', term: next, from: next.startsOn } : { state: 'over' };
-}
-
-const later = (day: string, days: number): string => new Date(Date.parse(`${day}T12:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
-/** A day from Monday to Friday inside a term. Public holidays are not known yet. */
-export function isSchoolDay(year: Pick<Year, 'terms'> | null, day: string): boolean {
-  const weekday = new Date(`${day}T12:00:00Z`).getUTCDay();
-  return weekday > 0 && weekday < 6 && !!year?.terms.some((term) => term.startsOn <= day && day <= term.endsOn);
-}
-/** The next one after a day, or '' when the year has none left. */
-export function nextSchoolDay(year: Pick<Year, 'terms'> | null, day: string): string {
-  for (let days = 1; days <= 200; days++) if (isSchoolDay(year, later(day, days))) return later(day, days);
-  return '';
-}
-/** The next beginnings and ends of terms, today included. */
-export function nextDates(year: Pick<Year, 'terms'> | null, day: string): { day: string; term: TwoNames; begins: boolean }[] {
-  return (year?.terms ?? []).flatMap((term) => [{ day: term.startsOn, term, begins: true }, { day: term.endsOn, term, begins: false }])
-    .filter((item) => item.day >= day).sort((a, b) => a.day.localeCompare(b.day)).slice(0, 4);
 }
 
 export interface ClassSummary { average: number | null; highest: number | null; lowest: number | null; ranked: number; passed: number; points: number }
