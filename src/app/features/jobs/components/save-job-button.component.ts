@@ -40,7 +40,8 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
       }
     </button>
     @if (error()) {
-      <p class="mt-1 text-xs text-red-600" role="alert">{{ error() }}</p>
+      <!-- w-min: a long message wraps under the full button instead of widening it. -->
+      <p class="mt-1 text-xs text-red-600" [class.w-min]="full()" [class.min-w-full]="full()" role="alert">{{ error() }}</p>
     }
   `,
 })

@@ -157,7 +157,7 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
                 <button
                   type="button"
                   (click)="startNew()"
-                  class="inline-flex h-9 items-center gap-1 rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark"
+                  class="inline-flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark"
                 >
                   <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">add</mat-icon>
                   {{ 'New alert' | t }}

@@ -68,6 +68,7 @@ export const FR_COMMON: Readonly<Record<string, string>> = {
   "Select all": "Tout sélectionner",
   "Reset": "Réinitialiser",
   "Apply": "Appliquer",
+  "Apply##for": "Postuler",
   "Skip": "Passer",
   "Skip for now": "Passer pour le moment",
   "Learn more": "En savoir plus",
