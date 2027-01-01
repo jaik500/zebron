@@ -625,6 +625,14 @@ Limits: 10 recipients per email and 200 emails per organization per day.
 
 A **Zebron course** your organization offers: on **Manage courses** press
 **Assign a Zebron course**, then **Assign** beside it. The rest is the same.
+A course in English and French is one line: each person reads it in their own
+language, and finishing either one counts.
+
+![The card Zebron courses for your members, with the button Assign a Zebron course](/images/guide/courses/zebron-courses-card.en.png)
+
+When an owner or administrator stops offering a course that is assigned to
+someone, Zebron warns above the buttons. **Cancel** keeps it; **Save anyway**
+removes it.
 
 Learners see it under **Assigned to you** on My learning. Follow progress in
 **Learning administration → Team progress** (Assignments and People tabs,

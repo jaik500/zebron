@@ -7,7 +7,7 @@ version: 1.113
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-31
+approved_on: 2027-01-01
 created: 2026-12-05
 last_reviewed: 2026-12-31
 next_review: 2027-06-06
@@ -1113,4 +1113,4 @@ reste, demandez à votre organisation.
 | 1.110 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : le Quiz de la semaine a de 3 à 20 questions, indique combien de bonnes réponses donnent le badge et peut être corrigé avant que quelqu’un ait joué (staging). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.111 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : le bouton **Mes emplois** sur la page d’une offre. Approbation du propriétaire nécessaire |
 | 1.112 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : image du bouton **Mes emplois**. Approbation du propriétaire nécessaire |
-| 1.113 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : connecté mais la page de connexion s’ouvre ; Accès partenaire indisponible. Approbation du propriétaire nécessaire |
+| 1.113 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : connecté mais la page de connexion s’ouvre ; Accès partenaire indisponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |

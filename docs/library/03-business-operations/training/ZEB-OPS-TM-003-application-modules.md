@@ -261,7 +261,10 @@ sees nothing.
    ticks itself. **Assign** is in the three-dot
    menu of a published course; a draft does not have it. For a Zebron course:
    **Assign a Zebron course**, then **Assign** beside it (staging only). Show that
-   **Save** under **Choose Zebron courses** assigns nobody.
+   **Save** under **Choose Zebron courses** assigns nobody. A course in English
+   and French is one line, and finishing it in either language counts.
+
+   ![The list of offered Zebron courses, with Assign beside each one](/images/guide/courses/zebron-assign-list.en.png)
 
    ![The onboarding steps: account connected and training assigned are ticked](/images/guide/employees/steps-ticked.en.png)
 

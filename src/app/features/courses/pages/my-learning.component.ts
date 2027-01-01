@@ -14,7 +14,7 @@ import { CourseHeaderComponent } from '../components/course-header.component';
 import { ProgressRingComponent } from '../components/progress-ring.component';
 import {
   allLessons,
-  assignedProgressId,
+  assignedState,
   COURSE_COVERS,
   courseContextFromRoute,
   courseLink,
@@ -22,7 +22,6 @@ import {
   Course,
   CourseProgress,
   hasCertificate,
-  isCourseComplete,
   progressId,
 } from '../course.model';
 import { CourseAssignment, CourseAssignmentService, isOverdue } from '../course-assignment.service';
@@ -951,17 +950,13 @@ export class MyLearningComponent {
 
     return this.assignments()
       .map((assignment) => {
-        const id = assignedProgressId(assignment.organizationId, assignment.courseId, (key) => progress.has(key));
-        const record = progress.get(id) ?? null;
-        const done = assignment.lessonId
-          ? !!record?.completedLessonIds.includes(assignment.lessonId)
-          : isCourseComplete(record, exams[id]);
+        const { done, percent } = assignedState(assignment, (id) => progress.get(id), (id) => exams[id]);
         const base = `/partner/org/${encodeURIComponent(assignment.organizationId)}/courses/${encodeURIComponent(assignment.courseId)}`;
 
         return {
           assignment,
           done,
-          percent: record?.percent ?? 0,
+          percent,
           overdue: isOverdue(assignment.dueAt, done, now),
           due: assignment.dueAt ? assignment.dueAt.toLocaleDateString(locale, { month: 'short', day: 'numeric' }) : '',
           link: assignment.lessonId ? `${base}/lessons/${encodeURIComponent(assignment.lessonId)}` : base,

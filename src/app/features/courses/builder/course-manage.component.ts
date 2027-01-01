@@ -15,7 +15,7 @@ import { CourseHeaderComponent } from '../components/course-header.component';
 import { CertificationDefinition, CertificationService } from '../certification.service';
 import { ZbSelectComponent, ZbSelectOption } from '../../../shared/components/zb-select/zb-select.component';
 import { LIST_FILTER, ListFilter } from '../../../shared/list-filter';
-import { Course, COURSE_COVERS, courseContextFromRoute, courseDate, formatMinutes } from '../course.model';
+import { Course, COURSE_COVERS, courseContextFromRoute, courseCopies, courseDate, formatMinutes, inSiteLanguage, isOffered } from '../course.model';
 import { CourseService } from '../course.service';
 import { CourseAccessService } from '../course-access.service';
 import { CourseAssignment, CourseAssignmentService, dueDateFromInput } from '../course-assignment.service';
@@ -107,7 +107,7 @@ function normalize(value: string): string {
                 @if (enabledLoading()) {
                   {{ 'Loading…' | t }}
                 } @else if (enabledIds().size) {
-                  {{ (enabledIds().size === 1 ? '{0} Zebron course is shown to your members, next to your own courses.' : '{0} Zebron courses are shown to your members, next to your own courses.') | t: [enabledIds().size] }}
+                  {{ (offeredCount() === 1 ? '{0} Zebron course is shown to your members, next to your own courses.' : '{0} Zebron courses are shown to your members, next to your own courses.') | t: [offeredCount()] }}
                 } @else {
                   {{ 'Your members see only your own courses. Choose Zebron courses to offer them as well.' | t }}
                 }
@@ -505,7 +505,7 @@ function normalize(value: string): string {
           <div class="flex shrink-0 flex-wrap items-center gap-2 border-b border-slate-200 px-5 py-3">
             <input
               type="search"
-              class="h-9 min-w-0 flex-1 rounded-lg border border-slate-300 px-3 text-sm"
+              class="h-9 w-full min-w-0 rounded-lg border border-slate-300 px-3 text-sm sm:w-auto sm:flex-1"
               [placeholder]="'Search Zebron courses' | t"
               [value]="zebronQuery()"
               (input)="zebronQuery.set($any($event.target).value)"
@@ -537,13 +537,13 @@ function normalize(value: string): string {
                         <input
                           type="checkbox"
                           class="h-4 w-4 shrink-0 accent-brand"
-                          [checked]="zebronSelection().has(course.id)"
-                          (change)="toggleZebron(course.id)"
+                          [checked]="zebronSelection().has(originalId(course))"
+                          (change)="toggleZebron(originalId(course))"
                         />
                       }
                       <span class="h-8 w-8 shrink-0 rounded-lg" [style.background]="cover(course)" aria-hidden="true"></span>
                       <span class="min-w-0 flex-1">
-                        <span class="block truncate text-sm font-medium text-slate-900">{{ course.title }}</span>
+                        <span class="line-clamp-2 text-sm font-medium text-slate-900">{{ course.title }}</span>
                         <span class="block truncate text-xs text-slate-500">
                           @if (course.program) {
                             {{ course.program }}{{ course.programOrder ? ' · ' + ('Step {0}' | t: [course.programOrder]) : '' }} ·
@@ -552,7 +552,7 @@ function normalize(value: string): string {
                         </span>
                       </span>
                     </label>
-                    @if (canAssign() && enabledIds().has(course.id)) {
+                    @if (canAssign() && offered(course)) {
                       <button
                         type="button"
                         data-testid="assign-zebron-course"
@@ -567,17 +567,17 @@ function normalize(value: string): string {
                 }
               </ul>
             }
+          </div>
+
+          <footer class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-5 py-3">
             @if (zebronAssigned(); as count) {
-              <p class="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900" role="alert">
+              <p class="w-full rounded-lg bg-amber-50 p-3 text-sm text-amber-900" role="alert">
                 {{ 'You are removing courses that are assigned to people ({0}). They could no longer open them from your Courses pages. To go on, press Save anyway.' | t: [count] }}
               </p>
             }
             @if (zebronError()) {
-              <p class="mt-3 rounded-lg bg-rose-50 p-3 text-sm text-rose-700" role="alert">{{ zebronError()! | t }}</p>
+              <p class="w-full rounded-lg bg-rose-50 p-3 text-sm text-rose-700" role="alert">{{ zebronError()! | t }}</p>
             }
-          </div>
-
-          <footer class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-5 py-3">
             <span class="text-xs text-slate-500">{{ zebronMode() === 'choose' ? ('{0} selected' | t: [zebronSelection().size]) : '' }}</span>
             <div class="flex gap-2">
               <button type="button" (click)="closeZebronCourses()" class="h-10 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">
@@ -1037,6 +1037,10 @@ export class CourseManageComponent {
   /** Organization admins and owners (and platform administrators) choose them. */
   protected readonly canChooseZebronCourses = computed(() => !!this.context.organizationId && this.partnerAccess.isAdmin());
   protected readonly enabledIds = signal<Set<string>>(new Set());
+  /** Courses offered, a course and its French copy counted once. */
+  protected readonly offeredCount = computed(
+    () => [...this.enabledIds()].filter((id) => !id.endsWith('-fr') || !this.enabledIds().has(id.slice(0, -3))).length,
+  );
   protected readonly enabledLoading = signal(false);
   protected readonly zebronDialogOpen = signal(false);
   /** 'choose': admins tick what members see. 'assign': managers give an offered course to people. */
@@ -1054,8 +1058,8 @@ export class CourseManageComponent {
   protected readonly shownZebronCourses = computed(() => {
     const words = normalize(this.zebronQuery()).split(' ').filter(Boolean);
     const assigning = this.zebronMode() === 'assign';
-    return this.zebronCourses()
-      .filter((course) => !assigning || this.enabledIds().has(course.id))
+    return inSiteLanguage(this.zebronCourses(), this.i18n.language())
+      .filter((course) => !assigning || this.offered(course))
       .filter((course) => {
         if (!words.length) return true;
         const haystack = normalize([course.title, course.summary, course.program, course.topic, ...(course.skills ?? [])].filter(Boolean).join(' '));
@@ -1086,7 +1090,7 @@ export class CourseManageComponent {
   protected async openZebronCourses(mode: 'choose' | 'assign' = 'choose'): Promise<void> {
     this.zebronMode.set(mode);
     this.zebronAssigned.set(0);
-    this.zebronSelection.set(new Set(this.enabledIds()));
+    this.zebronSelection.set(this.offeredOriginals());
     this.zebronQuery.set('');
     this.zebronError.set(null);
     this.zebronDialogOpen.set(true);
@@ -1095,6 +1099,7 @@ export class CourseManageComponent {
     this.zebronLoading.set(true);
     try {
       this.zebronCourses.set(await this.service.listPublished(null));
+      this.zebronSelection.set(this.offeredOriginals());
     } catch (error) {
       this.logger.error('CourseManageComponent', 'Could not load Zebron courses.', error);
       this.zebronError.set('Zebron courses could not be loaded. Try again.');
@@ -1105,6 +1110,20 @@ export class CourseManageComponent {
 
   protected closeZebronCourses(): void {
     this.zebronDialogOpen.set(false);
+  }
+
+  /** A course and its French copy are one row: the original's id stands for both. */
+  protected originalId(course: Course): string {
+    return course.translationOf || course.id;
+  }
+
+  protected offered(course: Course): boolean {
+    return isOffered(course.id, this.enabledIds());
+  }
+
+  private offeredOriginals(): Set<string> {
+    const originals = new Map(this.zebronCourses().map((course) => [course.id, this.originalId(course)]));
+    return new Set([...this.enabledIds()].map((id) => originals.get(id) ?? id));
   }
 
   protected toggleZebron(courseId: string): void {
@@ -1122,9 +1141,9 @@ export class CourseManageComponent {
     const next = new Set(this.zebronSelection());
     for (const course of this.shownZebronCourses()) {
       if (selected) {
-        next.add(course.id);
+        next.add(this.originalId(course));
       } else {
-        next.delete(course.id);
+        next.delete(this.originalId(course));
       }
     }
     this.zebronSelection.set(next);
@@ -1144,7 +1163,8 @@ export class CourseManageComponent {
     this.zebronError.set(null);
     try {
       // Removing a course somebody was asked to take: say so once, then save on the second press.
-      const removed = [...this.enabledIds()].filter((id) => published.has(id) && !ids.includes(id));
+      const kept = new Set(ids);
+      const removed = [...this.offeredOriginals()].filter((id) => published.has(id) && !kept.has(id)).flatMap(courseCopies);
       if (removed.length && !this.zebronAssigned()) {
         const count = await this.assignments.countForCourses(organizationId, removed);
         if (count) {

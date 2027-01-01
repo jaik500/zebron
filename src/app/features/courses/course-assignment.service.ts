@@ -15,6 +15,7 @@ import {
 import { httpsCallable } from 'firebase/functions';
 
 import { firebaseFunctions, firestore } from '../../core/services/firebase-config';
+import { courseCopies } from './course.model';
 
 /**
  * Course assignments: a manager asks people to take a course, or one
@@ -130,7 +131,7 @@ export class CourseAssignmentService {
 
   /** Everyone assigned this course or one of its lessons (staff and above). */
   async listForCourse(organizationId: string, courseId: string): Promise<CourseAssignment[]> {
-    const snapshot = await getDocs(query(this.assignments(organizationId), where('courseId', '==', courseId), limit(1000)));
+    const snapshot = await getDocs(query(this.assignments(organizationId), where('courseId', 'in', courseCopies(courseId)), limit(1000)));
     return snapshot.docs.map((document) => toAssignment(document.id, organizationId, document.data())).sort(byName);
   }
 

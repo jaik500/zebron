@@ -32,6 +32,7 @@ import {
   CourseLevel,
   CourseModule,
   CourseProgress,
+  isOffered,
   Lesson,
   LessonBlock,
   LessonCheckQuestion,
@@ -361,7 +362,7 @@ export class CourseService {
 
     return [
       ...organizationCourses,
-      ...(enabled ? platformCourses.filter((course) => enabled.has(course.id)) : platformCourses),
+      ...(enabled ? platformCourses.filter((course) => isOffered(course.id, enabled)) : platformCourses),
     ];
   }
 
@@ -379,7 +380,7 @@ export class CourseService {
       if (organizationCourse) {
         return organizationCourse;
       }
-      if (!enabled.has(courseId)) {
+      if (!isOffered(courseId, enabled)) {
         return null;
       }
     }

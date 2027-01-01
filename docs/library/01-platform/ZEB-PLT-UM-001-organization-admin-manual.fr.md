@@ -692,7 +692,14 @@ jour.
 
 Un **cours Zebron** que votre organisation propose : dans **Gérer les cours**,
 appuyez sur **Assigner un cours Zebron**, puis sur **Assigner** à côté du cours.
-La suite est la même.
+La suite est la même. Un cours en anglais et en français est une seule ligne :
+chacun le lit dans sa langue, et le terminer dans l’une ou l’autre compte.
+
+![La carte Cours Zebron pour vos membres, avec le bouton Assigner un cours Zebron](/images/guide/courses/zebron-courses-card.fr.png)
+
+Quand un propriétaire ou un administrateur ne propose plus un cours assigné à
+quelqu’un, Zebron avertit au-dessus des boutons. **Annuler** le garde ;
+**Enregistrer quand même** le retire.
 
 Les apprenants le voient dans **Assigné à vous**. Suivez la progression dans
 **Administration de l’apprentissage → Progrès de l’équipe** (onglets

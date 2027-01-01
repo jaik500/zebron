@@ -5,7 +5,7 @@ import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { onSchedule } from "firebase-functions/v2/scheduler";
 
 import { isPlatformAdministrator } from "./platform-admin-authorization";
-import { assignedKey, readAssignedZebronProgress } from "./zebron-assignment-progress";
+import { assignedKey, readAssignedZebronProgress, zebronCourseDone } from "./zebron-assignment-progress";
 
 /**
  * Shared Dashboard Engine: org-wide summaries for dashboard widgets.
@@ -205,11 +205,8 @@ async function writeLearningStats(organizationId: string, source: "nightly" | "o
     const lessonId = clean(document.get("lessonId"));
     const record = progressByUser.get(userId)?.find((item) => item.courseId === courseId);
     const taken = record ? undefined : zebron.get(assignedKey({ userId, courseId }));
-    const lessons = taken?.progress.get("completedLessonIds");
     const done = taken ?
-      (lessonId ?
-        Array.isArray(lessons) && lessons.map(String).includes(lessonId) :
-        clean(taken.progress.get("status")) === "completed" && (taken.progress.get("finalExam") !== true || taken.exam.get("passed") === true)) :
+      (lessonId ? taken.lessonIds.includes(lessonId) : zebronCourseDone(taken.progress, taken.exam)) :
       (lessonId ? !!record?.completedLessonIds.includes(lessonId) : isDone(record));
     return { done, dueAt: millis(document.get("dueAt")) };
   });
