@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.115
+version: 1.116
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -831,7 +831,7 @@ a pas de quiz chaque semaine ; la page indique quand le prochain ouvre.
 - **Résultats** : environ 10 minutes après la fermeture, vous voyez votre
   score, les bonnes réponses expliquées et le nombre de badges gagnés.
   Personne ne voit rien avant.
-- **Plusieurs quiz (en staging seulement)** : quand deux quiz ou plus sont
+- **Plusieurs quiz** : quand deux quiz ou plus sont
   ouverts, **Quiz** ouvre la page **Quiz** : **Quiz ouverts maintenant**, **Quiz à venir**
   et **Quiz terminés : mes résultats**. Appuyez sur **Jouer** à côté du quiz
   voulu ; **Terminé** veut dire que vous avez répondu. **Tous les quiz**, sous un
@@ -1132,3 +1132,4 @@ reste, demandez à votre organisation.
 | 1.113 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : connecté mais la page de connexion s’ouvre ; Accès partenaire indisponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.114 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : le menu **⋮** de la page des offres (Liste, Cartes, Mes emplois), avec une image. Approbation du propriétaire nécessaire |
 | 1.115 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : la page Quiz et les quiz avec un sponsor (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.116 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Plusieurs quiz et les quiz avec un sponsor sont sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-180). Approbation du propriétaire nécessaire |

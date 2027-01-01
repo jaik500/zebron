@@ -3,7 +3,7 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.16
+version: 0.17
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -962,3 +962,4 @@ ZEB-PLT-UM-002 §15.
 | 0.14 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-BIL-001 to 020: subscriptions and payments (staging only) |
 | 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions are on zebron.org since 1 January 2027 |
 | 0.16 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-QUZ-057 and 058: several quizzes and sponsors (staging only) |
+| 0.17 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-QUZ-057 and 058 are on zebron.org (ZEB-PLT-RN-180) |

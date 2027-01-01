@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.50
+version: 1.51
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -594,7 +594,7 @@ closes, marks and finishes each quiz by itself, within about 10 minutes.
 
 ![The page of one quiz: how many took part, the tabs and the winners](/images/guide/quiz/admin-quiz.en.png)
 
-**Another quiz, also with a sponsor (staging only).** It has its own title and
+**Another quiz, also with a sponsor.** It has its own title and
 opening hours (1 to 168), gives a badge but no streak and no prizes, and may be
 open at the same time as the Quiz of the Week. At most three quizzes are open at
 once (**Settings**). Members who have two or more to play see the page
@@ -937,3 +937,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.48 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Subscriptions are on zebron.org since 1 January 2027; none for a real customer yet. Owner approval needed |
 | 1.49 | 2027-01-01 | Zebron platform team (written with Claude) | §11: several quizzes at the same time, and quizzes with a sponsor (staging only). Owner approval needed |
 | 1.50 | 2027-01-01 | Zebron platform team (written with Claude) | §11: **Import questions** is on zebron.org since 1 January 2027 (ZEB-PLT-RN-179). Owner approval needed |
+| 1.51 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |

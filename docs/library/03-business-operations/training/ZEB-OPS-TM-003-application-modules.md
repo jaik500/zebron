@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.94
+version: 1.95
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -504,7 +504,7 @@ correctly to a report.
 7. **Quiz of the Week**: the **Quiz** button on the home page, after **Poll**
    (/community/quiz); one try, badges on **My points**. Prizes are not
    switched on: do not promise them. With two or more quizzes open, the button
-   opens the page **Quizzes** (staging only).
+   opens the page **Quizzes**.
 
    ![The card on RondConnect's home page with Photo, Resource, Poll and Quiz](/images/guide/quiz/home-button.en.png)
 
@@ -1272,8 +1272,6 @@ The quiz is complete when its page says **Finished**.
 the quizzes", "The Quiz of the Week in RondConnect".
 
 ### A quiz with a sponsor, from the agreement to the totals (20 minutes, exercise on staging)
-
-**Staging only for now.**
 
 **Who it is for:** platform administrators. **You need:** the role **Platform
 Administrator** on staging, a member account, an invented sponsor and a small
@@ -2059,3 +2057,4 @@ switch to the class lists (whole process)".
 | 1.92 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
 | 1.93 | 2027-01-01 | Zebron platform team (written with Claude) | Modules 9 and 15: several quizzes, and a quiz with a sponsor from the agreement to the totals (staging only). Owner approval needed |
 | 1.94 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: **Import questions** is on zebron.org since 1 January 2027 (ZEB-PLT-RN-179). Owner approval needed |
+| 1.95 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
