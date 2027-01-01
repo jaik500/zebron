@@ -223,6 +223,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-169 | 2026-12-31: sign-in on a busy computer | `2e5f1d81` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-169-2026-12-31.md` |
 | ZEB-PLT-RN-167 | 2027-01-01: My jobs button on the job page | `bf4e2cd7` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-167-2027-01-01.md` |
 | ZEB-PLT-RN-170 | 2027-01-01: assign a Zebron course to people | `f02c4fb1` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-170-2027-01-01.md` |
+| ZEB-PLT-RN-171 | 2027-01-01: the organization's name in the top bar | see note | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-171-2027-01-01.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
