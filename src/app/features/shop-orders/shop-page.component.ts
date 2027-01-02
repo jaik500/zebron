@@ -69,17 +69,18 @@ const SEARCH_FROM = 12;
                     @if (good.h) {
                       <img [src]="picture(good)" alt="" loading="lazy" decoding="async" class="h-full w-full object-contain" />
                     } @else {
-                      <mat-icon aria-hidden="true" class="!h-9 !w-9 !text-[36px] text-brand">shopping_cart</mat-icon>
+                      <mat-icon aria-hidden="true" class="!h-9 !w-9 !text-[36px] !text-brand">shopping_cart</mat-icon>
                     }
                   </div>
                   <div class="flex flex-1 flex-col p-2.5">
                     <h2 class="break-words text-sm font-semibold text-navy">{{ label(good) }}</h2>
                     <p class="text-xs" [class]="good.a ? 'text-slate-600' : 'text-amber-900'">{{ (good.a ? 'Available' : 'Not available today') | t }}</p>
-                    <div class="mt-auto flex flex-wrap items-center justify-between gap-1 pt-2">
-                      <strong class="whitespace-nowrap text-sm text-navy">{{ price(good.p) }}</strong>
+                    <strong class="mt-1 whitespace-nowrap text-sm text-navy">{{ price(good.p) }}</strong>
+                    <!-- The same height with and without a quantity: nothing moves under the thumb. -->
+                    <div class="mt-auto flex min-h-12 items-end justify-end">
                       @if (good.a) {
                         @if (quantity(good.i); as qty) {
-                          <span class="flex items-center gap-1">
+                          <span class="flex flex-1 items-center justify-between gap-1">
                             <button type="button" class="round" (click)="change(good.i, qty - 1)" [attr.aria-label]="'One less: {name}' | t: { name: label(good) }"><mat-icon aria-hidden="true">remove</mat-icon></button>
                             <span class="min-w-5 text-center text-sm font-semibold text-navy" aria-live="polite">{{ qty }}</span>
                             <button type="button" class="round" (click)="change(good.i, qty + 1)" [attr.aria-label]="'One more: {name}' | t: { name: label(good) }"><mat-icon aria-hidden="true">add</mat-icon></button>
@@ -99,7 +100,7 @@ const SEARCH_FROM = 12;
           </div>
 
           @if (count()) {
-            <div class="basket-bar fixed inset-x-0 z-20 border-t border-slate-200 bg-white p-3">
+            <div class="basket-bar fixed inset-x-0 z-20 border-t border-slate-200 bg-white py-3 pl-3 pr-20">
               <div class="mx-auto max-w-xl">
                 <a [routerLink]="[]" [queryParams]="{ basket: 1 }" class="main" data-testid="see-basket">{{ (count() === 1 ? 'See my basket · 1 item · {total}' : 'See my basket · {n} items · {total}') | t: { n: count(), total: price(sum().goods) } }}</a>
               </div>

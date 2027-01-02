@@ -39,7 +39,7 @@ import { ShopOrdersService } from './shop-orders.service';
           <ol class="space-y-3" data-testid="order-steps">
             @for (step of steps(); track $index) {
               <li class="flex gap-3" [class.opacity-60]="!step.at">
-                <mat-icon aria-hidden="true" [class]="step.at ? 'text-brand' : 'text-slate-400'">{{ step.at ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
+                <mat-icon aria-hidden="true" [class]="step.at ? '!text-brand' : '!text-slate-400'">{{ step.at ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
                 <span class="text-sm"><span class="block font-semibold text-navy">{{ step.label }}</span>@if (step.at) { <span class="text-slate-600">{{ time(step.at) }}</span> }</span>
               </li>
             }
