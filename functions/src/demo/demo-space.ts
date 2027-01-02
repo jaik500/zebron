@@ -57,7 +57,7 @@ export const DEMO_SETS: Record<string, {version: number; everywhere?: true; fill
 };
 
 /** Example sets that wait for the owner's word on zebron.org: an id leaves this list with its own release. */
-export const STAGING_ONLY: readonly string[] = ["employees", "work", "educore"];
+export const STAGING_ONLY: readonly string[] = ["employees", "work"];
 
 /** The applications a demo can have here. The till opens at an address of its own (pos-address.ts, DEMO_POS_URLS). */
 export const offeredSets = (production = isProduction()): string[] => Object.keys(DEMO_SETS).filter((id) => !(production && STAGING_ONLY.includes(id)));

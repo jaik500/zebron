@@ -530,7 +530,8 @@ export const APPLICATION_DEFINITIONS: ApplicationDefinition[] = [
     features: [],
     version: 1,
     // Not offered on zebron.org until the owner releases it (ZEB-EDU-ARC-001
-    // section 7): there, only Zebron's platform administrators open it.
+    // section 7): there, only Zebron's platform administrators open it,
+    // and customers in their demo.
     enabled: !isProductionEnvironment(),
     adminPreview: true,
   },
@@ -670,9 +671,9 @@ export function getApplicationCapabilities(
   );
 }
 
-/** Enabled, or a preview and the person is a platform administrator. */
-export function isApplicationOpen(application: ApplicationDefinition, isPlatformAdmin: boolean): boolean {
-  return application.enabled || (application.adminPreview === true && isPlatformAdmin);
+/** Enabled, or a preview: for a platform administrator, and in a demo, which has only the applications it was filled with. */
+export function isApplicationOpen(application: ApplicationDefinition, isPlatformAdmin: boolean, inDemo = false): boolean {
+  return application.enabled || (application.adminPreview === true && (isPlatformAdmin || inDemo));
 }
 
 /**

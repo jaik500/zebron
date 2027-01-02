@@ -196,6 +196,9 @@ describe('EduCore on zebron.org is a preview for platform administrators', () =>
     expect(educore.adminPreview).toBe(true);
     expect(isApplicationOpen({ ...educore, enabled: false }, true)).toBe(true);
     expect(isApplicationOpen({ ...educore, enabled: false }, false)).toBe(false);
+    // And for anyone in a demo; an application that is simply off stays off there.
+    expect(isApplicationOpen({ ...educore, enabled: false }, false, true)).toBe(true);
+    expect(isApplicationOpen({ ...educore, enabled: false, adminPreview: undefined }, false, true)).toBe(false);
     expect(isApplicationOpen({ ...educore, enabled: false, adminPreview: undefined }, true)).toBe(false);
     expect(APPLICATION_DEFINITIONS.filter((item) => item.adminPreview).map((item) => item.id)).toEqual(['educore']);
   });
