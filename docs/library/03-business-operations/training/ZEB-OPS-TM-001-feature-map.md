@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.65
+version: 1.66
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -46,7 +46,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Tax & Pay Calculator | Estimates pay and tax | Everyone | /tax-calculator | ✔ | 2 | All apps page |
 | Zebron Kids | Learning games, no account | Children | /kids, /cm/jeux | ✔ | 2 | Article "Zebron Kids" |
 | Zebron Kids: jigsaw puzzle | Puzzles of 4 to 25 pieces, six pictures, and the map of the 10 regions of Cameroon | Children | /kids/puzzle, /cm/jeux/puzzle | ✔ | 2 | Articles "Zebron Kids" and "Training: help a child with the jigsaw puzzle" |
-| Zebron Kids: riddles | 60 riddles for two age groups, a hint, an explanation, a riddle of the day | Children | /kids/riddles, /cm/jeux/devinettes | **S** | 2 | Articles "Zebron Kids" and "Training: play riddles with a child" |
+| Zebron Kids: riddles | 60 riddles for two age groups, a hint, an explanation, a riddle of the day | Children | /kids/riddles, /cm/jeux/devinettes | ✔ | 2 | Articles "Zebron Kids" and "Training: play riddles with a child" |
 | Zebron Stories | Six stories to read, listen to or print, no account | Children, parents, teachers | /stories, /cm/histoires | ✔ | 2 | Article "Zebron Stories" |
 | Blog | News and guides, with comments | Everyone | /blog | ✔ | 2 | UM-003 §10 |
 | Home page reviews | People rate Zebron, staff approve | Signed-in people | Home page | ✔ | 2 | UM-002 §10 |
@@ -246,3 +246,4 @@ For organizations:
 | 1.63 | 2027-01-01 | Zebron platform team (written with Claude) | Demo space (staging only). Owner approval needed |
 | 1.64 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |
 | 1.65 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
+| 1.66 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |

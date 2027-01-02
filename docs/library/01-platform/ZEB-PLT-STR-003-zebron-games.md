@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-003
 title: "Zebron Games: question bank, riddles, Risk It or Keep It, and live games (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.7
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Zebron Games: question bank, riddles, Risk It or Keep It, and live games (plan)
 
-**Status:** a plan. Built so far: sections 4.1 and 4.2 (released), and the riddles of section 4 (staging first). The decisions are in section 12.
+**Status:** a plan. Built so far: sections 4.1 and 4.2 (released), and the riddles of section 4 (released). The decisions are in section 12.
 
 ## 1. Summary for the owner
 
@@ -110,7 +110,7 @@ A riddle built on a play on words often cannot be translated. The bank therefore
 
 ## 4. Step 1: riddles
 
-**Riddles in Zebron Kids: built on 1 January 2027, for staging first.** The owner chose them as the next game ("Riddles first"). What differs from the plan: the 60 riddles are written in the program (`features/kids/riddles.ts`) and not in a question bank, because the game does not need one to start; each age group has its own riddle of the day; and every riddle works in both languages. **They still need a check by a person, ideally a teacher, before zebron.org.** The question bank in Admin and choosing from it in the Quiz of the Week are not built.
+**Riddles in Zebron Kids: built on 1 January 2027, released on 2 January** (ZEB-PLT-RN-184). The owner chose them as the next game ("Riddles first"). What differs from the plan: the 60 riddles are written in the program (`features/kids/riddles.ts`) and not in a question bank, because the game does not need one to start; each age group has its own riddle of the day; and every riddle works in both languages. The owner confirmed on 1 January 2027 that the riddles were checked. The question bank in Admin and choosing from it in the Quiz of the Week are not built.
 
 **In Zebron Kids:** a card **Riddles / Devinettes**, for both age groups. Ten riddles, three choices, large buttons. A wrong answer says "Try again", then offers a **hint**. The explanation follows. Stars are kept on the device, as in the other games. A **riddle of the day** is the same for everyone.
 
@@ -398,3 +398,4 @@ Each phase is tested on staging in English and French on a phone, documented wit
 | 0.5 | 2027-01-01 | Zebron platform team (written with Claude) | Decision 12 accepted by the owner and section 4.2 built, without prizes |
 | 0.6 | 2027-01-01 | Zebron platform team (written with Claude) | Section 4.2 released on zebron.org (ZEB-PLT-RN-180) |
 | 0.7 | 2027-01-01 | Zebron platform team (written with Claude) | The owner chose the riddles as the next game; built in Zebron Kids for staging (section 4, decision 15) |
+| 0.8 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles are released (ZEB-PLT-RN-184) |
