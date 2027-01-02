@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.64
+version: 1.65
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -48,6 +48,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Calculateur d'impôts et de salaire | Estime le salaire et l’impôt | Tout le monde | /tax-calculator | ✔ | 2 | Page Toutes les applications |
 | Zebron Kids | Jeux éducatifs, sans compte | Enfants | /kids, /cm/jeux | ✔ | 2 | Article « Zebron Kids » |
 | Zebron Kids : puzzle | Puzzles de 4 à 25 pièces, six images, et la carte des 10 régions du Cameroun | Enfants | /kids/puzzle, /cm/jeux/puzzle | ✔ | 2 | Articles « Zebron Kids » et « Training: help a child with the jigsaw puzzle » |
+| Zebron Kids : devinettes | 60 devinettes pour deux âges, un indice, une explication, une devinette du jour | Enfants | /kids/riddles, /cm/jeux/devinettes | **S** | 2 | Articles « Zebron Kids » et « Training: play riddles with a child » |
 | Histoires Zebron | Six histoires à lire, à écouter ou à imprimer, sans compte | Enfants, parents, enseignants | /stories, /cm/histoires | ✔ | 2 | Article « Zebron Stories » |
 | Blog | Actualités et guides, avec commentaires | Tout le monde | /blog | ✔ | 2 | UM-003 §10 |
 | Avis de la page d’accueil | Les gens notent Zebron, l’équipe approuve | Personnes connectées | Page d’accueil | ✔ | 2 | UM-002 §10 |
@@ -247,3 +248,4 @@ les organisations :
 | 1.62 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Plusieurs quiz et les quiz avec un sponsor sont sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-180). Approbation du propriétaire nécessaire |
 | 1.63 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.64 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo est sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.65 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |

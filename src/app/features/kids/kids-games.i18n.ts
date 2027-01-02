@@ -22,6 +22,7 @@ const FR = {
     cameroon: { title: 'Tour du Cameroun', text: 'Les 10 régions et leurs capitales, le drapeau, les langues et le mont Cameroun.' },
     market: { title: 'Au marché', text: 'Plantains, tomates, beignets… Additionne les prix en FCFA et rends la monnaie.' },
     puzzle: { title: 'Puzzle', text: 'Le marché, le mont Cameroun, les animaux… Remets les pièces à leur place : 4, 9, 16 ou 25.' },
+    riddles: { title: 'Devinettes', text: 'Qui suis-je ? Lis, réfléchis et trouve. Avec une devinette du jour.' },
   } as Record<KidsGameKey, { title: string; text: string }>,
   play: 'Jouer',
   best: 'Meilleur score',
@@ -47,6 +48,14 @@ const FR = {
   otherGames: 'Autres jeux',
   backToGames: 'Tous les jeux',
   progressLabel: 'Progression',
+
+  riddles: {
+    chooseAge: 'Quel âge as-tu ?',
+    ten: '10 devinettes',
+    day: 'Devinette du jour',
+    hint: 'Un indice',
+    other: 'Autres devinettes',
+  },
 
   puzzle: {
     howMany: 'Combien de pièces ?',
@@ -97,6 +106,7 @@ const EN: KidsText = {
     cameroon: { title: 'Cameroon tour', text: 'The 10 regions and their capitals, the flag, the languages and Mount Cameroon.' },
     market: { title: 'Market sums', text: 'Plantains, tomatoes, beignets… Add up the prices in FCFA and work out the change.' },
     puzzle: { title: 'Jigsaw puzzle', text: 'The market, Mount Cameroon, the animals… Put the pieces back in place: 4, 9, 16 or 25.' },
+    riddles: { title: 'Riddles', text: 'What am I? Read, think and find out. With a riddle of the day.' },
   },
   play: 'Play',
   best: 'Best score',
@@ -122,6 +132,14 @@ const EN: KidsText = {
   otherGames: 'Other games',
   backToGames: 'All games',
   progressLabel: 'Progress',
+
+  riddles: {
+    chooseAge: 'How old are you?',
+    ten: '10 riddles',
+    day: 'Riddle of the day',
+    hint: 'A hint',
+    other: 'Other riddles',
+  },
 
   puzzle: {
     howMany: 'How many pieces?',

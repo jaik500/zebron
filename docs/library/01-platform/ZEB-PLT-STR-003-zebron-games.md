@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-003
 title: "Zebron Games: question bank, riddles, Risk It or Keep It, and live games (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.6
+version: 0.7
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Zebron Games: question bank, riddles, Risk It or Keep It, and live games (plan)
 
-**Status:** a plan. Nothing in it is built. The decisions are in section 12.
+**Status:** a plan. Built so far: sections 4.1 and 4.2 (released), and the riddles of section 4 (staging first). The decisions are in section 12.
 
 ## 1. Summary for the owner
 
@@ -109,6 +109,8 @@ A riddle built on a play on words often cannot be translated. The bank therefore
 | Live games, first collections | 120: six collections of 20 |
 
 ## 4. Step 1: riddles
+
+**Riddles in Zebron Kids: built on 1 January 2027, for staging first.** The owner chose them as the next game ("Riddles first"). What differs from the plan: the 60 riddles are written in the program (`features/kids/riddles.ts`) and not in a question bank, because the game does not need one to start; each age group has its own riddle of the day; and every riddle works in both languages. **They still need a check by a person, ideally a teacher, before zebron.org.** The question bank in Admin and choosing from it in the Quiz of the Week are not built.
 
 **In Zebron Kids:** a card **Riddles / Devinettes**, for both age groups. Ten riddles, three choices, large buttons. A wrong answer says "Try again", then offers a **hint**. The explanation follows. Stars are kept on the device, as in the other games. A **riddle of the day** is the same for everyone.
 
@@ -376,6 +378,7 @@ Each phase is tested on staging in English and French on a phone, documented wit
 | 12 | When do we build several quizzes and sponsors (section 4.2)? | **Accepted 1 January 2027** ("Build it now"). Built and released the same day; prizes in these quizzes are not built |
 | 13 | Do we agree on the sponsor rules: paid before, questions by Zebron, totals only, always marked? | **Built this way** with decision 12. The owner can still change them |
 | 14 | May a question from a past quiz be used again when prizes are on? | No: its answer is public. Without prizes, yes. Built this way with decision 11; the owner can still change it |
+| 15 | Which game comes first? | **Riddles, decided 1 January 2027** ("Riddles first"). Risk It or Keep It and the live games wait for a new decision |
 
 ## 13. Related documents
 
@@ -394,3 +397,4 @@ Each phase is tested on staging in English and French on a phone, documented wit
 | 0.4 | 2026-12-31 | Zebron platform team (written with Claude) | Decision 11 accepted by the owner and section 4.1 built. The other decisions are still open |
 | 0.5 | 2027-01-01 | Zebron platform team (written with Claude) | Decision 12 accepted by the owner and section 4.2 built, without prizes |
 | 0.6 | 2027-01-01 | Zebron platform team (written with Claude) | Section 4.2 released on zebron.org (ZEB-PLT-RN-180) |
+| 0.7 | 2027-01-01 | Zebron platform team (written with Claude) | The owner chose the riddles as the next game; built in Zebron Kids for staging (section 4, decision 15) |
