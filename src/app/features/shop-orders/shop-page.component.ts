@@ -332,6 +332,10 @@ export class ShopPageComponent {
 
   private keep(basket: Basket): void {
     this.basket.set(basket);
+    this.store(basket);
+  }
+
+  private store(basket: Basket): void {
     try {
       localStorage.setItem(basketKey(this.address), JSON.stringify(basket));
     } catch {
@@ -366,7 +370,8 @@ export class ShopPageComponent {
         total: this.sum().total, language: this.i18n.language() === 'fr' ? 'fr' : 'en',
       });
       if (again && first !== content) this.toast.info(this.i18n.t('Your first order had already arrived. This is what the shop received.'), { duration: 10_000 });
-      this.keep(emptyBasket());
+      // Only the saved basket: the page still says Sending until the order opens, never that the basket is empty.
+      this.store(emptyBasket());
       await this.router.navigate(['/orders', order.id], { replaceUrl: true });
     } catch (error) {
       const { id, message } = error as ShopFailure;
