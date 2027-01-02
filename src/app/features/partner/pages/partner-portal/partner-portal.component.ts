@@ -13,6 +13,7 @@ import { MatButtonModule } from '@angular/material/button';
 
 import { OrganizationContextStore  } from '../../../organizations/stores/organization-context.store';
 import { PartnerOrganizationContextService } from '../../../../core/services/partner-organization-context.service';
+import { isDemoOrganization } from '../../../../core/demo/demo-page';
 import { PageTitleService } from '../../../../core/services/page-title.service';
 
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
@@ -187,7 +188,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                       </h3>
 
                       <p class="mt-1 text-sm text-gray-500">
-                        {{ 'Partner organization' | t }}
+                        {{ (isDemo(organization.id) ? 'Demo: nothing here is real.' : 'Partner organization') | t }}
                       </p>
 
                     </div>
@@ -256,6 +257,8 @@ export class PartnerPortalComponent implements OnInit {
   protected readonly isPlatformAdmin =
     inject(PartnerOrganizationContextService).isPlatformAdmin;
 
+  protected readonly isDemo = isDemoOrganization;
+
   async ngOnInit(): Promise<void> {
     await this.initialize();
 
@@ -275,7 +278,7 @@ export class PartnerPortalComponent implements OnInit {
   protected organizationInitials(
     name: string | null | undefined,
   ): string {
-    const value = name?.trim() || 'Organization';
+    const value = name?.replace(/[()]/g, '').trim() || 'Organization';
 
     const words = value
       .split(/\s+/)

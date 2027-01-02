@@ -69,6 +69,8 @@ async function requireDemo(demoId: string): Promise<void> {
   }
 }
 
+const onboardingRef = (organizationId: string) => getFirestore().doc(`organizationOnboarding/${organizationId}`);
+
 async function writeOrganization(organizationId: string, demoId: string, language: DemoLanguage): Promise<string> {
   const real = (await organizationRef(organizationId).get()).data() ?? {};
   const currency = typeof real.currency === "string" && real.currency ? real.currency : "USD";
@@ -81,6 +83,12 @@ async function writeOrganization(organizationId: string, demoId: string, languag
     status: "active", active: true, ownerUserId: real.ownerUserId ?? null, approvedAt: FieldValue.serverTimestamp(),
     // Not `createdAt`: the figures count new organizations by it.
     demoMadeAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp(),
+  });
+  // Without a finished first set-up, the dashboard shows no application.
+  const steps = ["organization_profile", "owner_profile", "invite_members", "configuration"];
+  await onboardingRef(demoId).set({
+    id: demoId, organizationId: demoId, ownerUserId: real.ownerUserId ?? null, status: "completed", requiredSteps: steps, completedSteps: steps, currentStep: null,
+    startedAt: FieldValue.serverTimestamp(), completedAt: FieldValue.serverTimestamp(), createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp(),
   });
   return currency;
 }
@@ -121,6 +129,7 @@ async function empty(demoId: string, all: boolean): Promise<void> {
   if (!all) return;
   // The tenant document last but one: while the organization exists, a stopped deletion can go on.
   await home.tenant.delete();
+  await onboardingRef(demoId).delete();
   await organizationRef(demoId).delete();
   // Deleting the organization runs syncPosTenant, which may write the tenant again.
   await getFirestore("zebron-pos").doc(`tenants/${demoId}`).delete();

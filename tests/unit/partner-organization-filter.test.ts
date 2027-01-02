@@ -42,4 +42,9 @@ describe('Partner Portal organization filter', () => {
       partnerOrganizations([jobsEmployer, provisioned, null, archivedEmployer, onboarding]).map((o) => o.id),
     ).toEqual(['org_a', 'org_b']);
   });
+
+  it('puts demo spaces last, so the real organization opens by itself', () => {
+    const demo = { ...provisioned, id: 'demo_org_a' };
+    expect(partnerOrganizations([demo, provisioned, onboarding]).map((o) => o.id)).toEqual(['org_a', 'org_b', 'demo_org_a']);
+  });
 });

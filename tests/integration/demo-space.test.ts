@@ -72,6 +72,9 @@ describe("demo space", () => {
     expect(demo).toMatchObject({ demo: true, demoOf: ORG, name: "Real shop (Démo)", currency: "XAF", status: "active" });
     expect(JSON.stringify(demo)).not.toMatch(/699|real@shop|M1/);
     expect(demo.slug ?? demo.createdAt).toBeUndefined();
+    // The dashboard shows applications only after a finished first set-up; a demo keeps no history.
+    expect((await db().doc(`organizationOnboarding/${DEMO}`).get()).get("status")).toBe("completed");
+    expect((await db().collection(`organizations/${DEMO}/auditLogs`).get()).size).toBe(0);
 
     const documents = await everything(pos().doc(`tenants/${DEMO}`));
     const counts: Record<string, number> = {};
@@ -158,7 +161,7 @@ describe("demo space", () => {
     // A copy for the till that arrives after the deletion brings nothing back.
     await pos().doc(`tenants/${DEMO}`).set({ active: true, inventory: true });
     await syncPosTenant(DEMO);
-    for (const path of [pos().doc(`tenants/${DEMO}`), db().doc(`organizations/${DEMO}`)]) {
+    for (const path of [pos().doc(`tenants/${DEMO}`), db().doc(`organizations/${DEMO}`), db().doc(`organizationOnboarding/${DEMO}`)]) {
       expect((await path.get()).exists).toBe(false);
       expect(await everything(path)).toEqual([]);
     }

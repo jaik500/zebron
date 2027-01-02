@@ -12,13 +12,15 @@
  * suspended or deactivated organization. Platform administrators still reach
  * every organization from Admin → Organizations.
  */
+import { demosLast } from '../demo/demo-page';
+
 export interface PartnerOrganizationFields {
+  /** Tells a demo space (ZEB-PLT-ARC-011): the pages do not receive its `demo` field. */
+  id?: string;
   status?: string | null;
   active?: boolean | null;
   ownerUserId?: string | null;
   approvedAt?: unknown;
-  /** An organization's demo space (ZEB-PLT-ARC-011). */
-  demo?: boolean;
 }
 
 const PARTNER_STATUSES = new Set(['onboarding', 'active']);
@@ -42,8 +44,5 @@ export function partnerOrganizations<T extends PartnerOrganizationFields>(
     isPartnerOrganization(organization),
   );
   // Demos last: the first organization is the one that opens by itself.
-  return [
-    ...partners.filter((organization) => !organization.demo),
-    ...partners.filter((organization) => organization.demo),
-  ];
+  return demosLast(partners, (organization) => organization.id);
 }
