@@ -4,6 +4,7 @@
  */
 import { httpsCallable } from 'firebase/functions';
 
+import { EDUCORE_NAME } from '../config/educore-name';
 import { firebaseFunctions } from '../services/firebase-config';
 
 import { DEMO_PREFIX, isDemoOrganization } from './demo-page';
@@ -18,6 +19,7 @@ export const DEMO_APPLICATIONS: Readonly<Record<string, { name: string; path?: s
   'assets-inventory': { name: 'Assets & Inventory', path: 'inventory' },
   // Opens at an address of its own (pos-address.ts), from the demo's dashboard.
   pos: { name: 'Zebron POS' },
+  educore: { name: EDUCORE_NAME, path: 'educore' },
 };
 
 /** What demoSpaceAction answers to an administrator. */

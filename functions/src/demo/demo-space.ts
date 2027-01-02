@@ -34,6 +34,7 @@ import {OrganizationCaller, loadOrganizationCaller, recordOrganizationEvent} fro
 import {requirePlatformAdministrator} from "../platform-admin-authorization";
 import {syncPosTenant} from "../pos-tenants";
 import {DEMO_KEEP_DAYS, DEMO_UNUSED_DAYS, dailyStep, demoIdOf, isBusy, isDemoOrganization, realIdOf, statusOf} from "./demo-core";
+import {EDUCORE_SET_VERSION, fillEducore} from "./demo-educore";
 import {DemoLanguage, INVENTORY_SET_VERSION, fillInventory} from "./demo-inventory";
 import {POS_SET_VERSION, fillPos} from "./demo-pos";
 import {millis, recordOf, spaceRef, syncMembers} from "./demo-members";
@@ -46,10 +47,11 @@ const DAY = 86_400_000;
 export const DEMO_SETS: Record<string, {version: number; fill: (home: Home, language: DemoLanguage, currency: string, shopId: string) => Promise<void>}> = {
   "assets-inventory": {version: INVENTORY_SET_VERSION, fill: fillInventory},
   "pos": {version: POS_SET_VERSION, fill: fillPos},
+  "educore": {version: EDUCORE_SET_VERSION, fill: fillEducore},
 };
 
-/** The applications this environment offers. The demo till has no web address on zebron.org yet, so it is not offered there (pos-address.ts, DEMO_POS_URLS). */
-export const offeredSets = (production = isProduction()): string[] => Object.keys(DEMO_SETS).filter((id) => !(production && id === "pos"));
+/** The applications this environment offers. The demo till has no web address on zebron.org yet, so it is not offered there (pos-address.ts, DEMO_POS_URLS). EduCore is a preview for Zebron's administrators there (ZEB-EDU-ARC-001 section 7): no customer gets its demo before the owner releases it. */
+export const offeredSets = (production = isProduction()): string[] => Object.keys(DEMO_SETS).filter((id) => !(production && ["pos", "educore"].includes(id)));
 
 /** Documents outside the demo's own folders that carry its organizationId. */
 const LOOSE_COLLECTIONS = ["organizationMemberships", "organizationInvitations", "organizationServiceRequests", "supportTickets"];
