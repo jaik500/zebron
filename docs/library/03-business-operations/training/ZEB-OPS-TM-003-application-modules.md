@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.103
+version: 1.105
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -812,6 +812,30 @@ owner ticks it.) Can a customer move a product from the demo to the real shop?
 
 *Common mistake:* setting up the real shop inside the demo. Show the yellow band
 first, every time.
+
+**Fourth part: employees and tasks in the demo (staging only, 10 minutes)**
+
+*For:* trainers and support. At the end you can show a manager how Employees and My work
+help, without a real person's data.
+
+*Needs:* a demo organization whose demo is on, with **Employees** and **My work** ticked
+under **Admin → Control Center → Applications → Demo space**.
+
+1. As owner: **Administration → Demo → My work**. Under **Today**, show the late task, open
+   it and mark it as done.
+2. **My team**: Issa Exemple is blocked; read why. Give a task to Awa Exemple for tomorrow.
+3. **Administration → Demo → Employees**: open Mireille Exemple and tick **First-week
+   check-in**. Press **Onboarding** to see who starts soon.
+
+*Exercise:* move the blocked task from Issa to Bruno Exemple, then **Start again**. Who has it
+now? (Issa again.)
+
+*Check:* 1. Does Awa get a message? (No. She is invented, and a demo tells nobody.) 2. Why
+is there no pay? (Invented figures could be taken for advice.) 3. Who would see pay on a real
+record? (Owners and administrators only.) 4. Can the customer post a job from the demo? (No:
+ZPLT-DEM-001. The job board is public.)
+
+*Common mistake:* typing a real colleague as an employee of the demo. Use invented names.
 
 ## Module 12. Appointments
 
@@ -1840,8 +1864,8 @@ About 15 minutes. You need an owner and an administrator of a demo organization
 
 **Demonstrate** (staging)
 
-1. As administrator: **Administration → Your data → Export inventory data**. Open the
-   zip: the README, one CSV file for each kind of record, the photos.
+1. As administrator: **Administration → Your data** (press the card to open it) **→
+   Export inventory data**. Open the zip: the README, one CSV file for each kind of record, the photos.
 2. As owner: **Delete the inventory data…**, type a wrong name (the button stays grey),
    then the right one. Press **Delete in 30 days**.
 3. Open **Assets and inventory**: it is switched off. The card shows the date.
@@ -2190,3 +2214,5 @@ switch to the class lists (whole process)".
 | 1.101 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |
 | 1.102 | 2027-01-02 | Zebron platform team (written with Claude) | The demo till is on zebron.org. Owner approval needed |
 | 1.103 | 2027-01-02 | Zebron platform team (written with Claude) | Module 13: online orders (staging only). Owner approval needed |
+| 1.104 | 2027-01-02 | Zebron platform team (written with Claude) | Assets & Inventory, seventh part: press the card Your data to open it. Owner approval needed |
+| 1.105 | 2027-01-02 | Zebron platform team (written with Claude) | Module 11: employees and tasks in the demo (staging only). Owner approval needed |

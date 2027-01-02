@@ -45,7 +45,7 @@ import { resetZoomWhenIdle } from './core/services/idle-zoom-reset';
 import { ChatCallPanelComponent } from './features/community/chat/components/chat-call-panel/chat-call-panel.component';
 
 import { AppointmentReminderComponent } from './features/appointments/reminder/appointment-reminder.component';
-import { isDemoOrganization } from './core/demo/demo-page';
+import { demoInAddress } from './core/demo/demo-page';
 import { DemoBandComponent } from './features/partner/demo/demo-band.component';
 import { ClosedPageComponent } from './core/site-status/closed-page.component';
 import { blockedPage } from './core/site-status/site-status';
@@ -353,10 +353,7 @@ export class App {
   }
 
   /** The demo organization of the open page (ZEB-PLT-ARC-011). */
-  protected readonly demoOrganizationId = computed(() => {
-    const id = this.assistantOrganizationId();
-    return isDemoOrganization(id) ? id : null;
-  });
+  protected readonly demoOrganizationId = computed(() => demoInAddress(this.page().url));
 
   private organizationIdFrom(url: string): string | null {
     const match = /^\/partner\/org\/([^/?#]+)/.exec(url);

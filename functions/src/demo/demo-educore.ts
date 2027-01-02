@@ -41,10 +41,10 @@ const numberOf = (pupil: number): string => pupilNumber(PREFIX, pupil + 1);
 /** The subjects every new school starts with (STARTING_SUBJECTS) and their coefficients; start-1 is mathematics. */
 const SUBJECTS = ["start-1", "start-2", "start-3", "start-4", "start-5", "start-6"];
 const COEFFICIENTS = [4, 4, 3, 2, 2, 1];
-const HEAD = {uid: "demo-head", name: "Estelle Exemple"};
-const BURSAR = {uid: "demo-bursar", name: "Paul Exemple"};
-const SCIENCES = {uid: "demo-teacher-1", name: "Awa Exemple", subjects: ["start-1", "start-4", "start-6"]};
-const LETTERS = {uid: "demo-teacher-2", name: "Bruno Exemple", subjects: ["start-2", "start-3", "start-5"]};
+const HEAD = {uid: "demo-head", name: "Solange Exemple"};
+const BURSAR = {uid: "demo-bursar", name: "Armand Exemple"};
+const SCIENCES = {uid: "demo-teacher-1", name: "Nadine Exemple", subjects: ["start-1", "start-4", "start-6"]};
+const LETTERS = {uid: "demo-teacher-2", name: "Victor Exemple", subjects: ["start-2", "start-3", "start-5"]};
 
 /** The days of the example, counted in weeks from this Monday: the first term is over and the second has begun, whatever the date. */
 export function schoolDays(day: string): {at: (week: number, weekday?: number) => string; year: Data} {

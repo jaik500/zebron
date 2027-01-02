@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-011
 title: "Demo space: example data in every application, switched on and off (plan)"
 application: Platform
 type: Architecture
-version: 0.9
+version: 0.10
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Demo space: example data in every application, switched on and off (plan)
 
-**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is on zebron.org since 1 January 2027 (ZEB-PLT-RN-183), switched off until a platform administrator opens it; section 14 says where it differs from the plan and what was checked. Phase 2, the till, is built since 2 January 2027 (section 15); the owner tested it on a real tablet the same day, reported that it works, and approved its release on zebron.org (ZEB-PLT-RN-188).
+**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is on zebron.org since 1 January 2027 (ZEB-PLT-RN-183), switched off until a platform administrator opens it; section 14 says where it differs from the plan and what was checked. Phase 2, the till, is built since 2 January 2027 (section 15); the owner tested it on a real tablet the same day, reported that it works, and approved its release on zebron.org (ZEB-PLT-RN-188). Employees and My work, the first part of phase 3, are on staging only since 2 January 2027 (section 16).
 
 ## 1. The goal
 
@@ -309,6 +309,34 @@ Found and corrected: a demo that was switched off was called "not switched on �
 
 The owner approved it on 2 January 2027 ("yes", "Go ahead"; ZEB-PLT-RN-188). The address is in `DEMO_HOSTS` and `PRODUCTION_HOSTS` (without the second, the demo till would use staging), `rightAddress`, `DEMO_POS_URLS` and `storage.cors.json`. The real till gets the same build first: the one before does not know demos and would list them. Last, the tick for Zebron POS in the Control Center.
 
+## 16. Employees and My work as built (2 January 2027, staging only)
+
+The first part of phase 3, asked for by the owner on 2 January 2027. Appointments, knowledge, mailbox and support are not built.
+
+| Subject | As built | Instead of |
+| --- | --- | --- |
+| How they are switched on | They are not applications: every organization has both pages. Two sets, `employees` and `work`, marked `everywhere` in `DEMO_SETS`, so no application is switched on for them. Two ticks in the Control Center, two links in **Administration → Demo** | |
+| Code | `functions/src/demo/demo-work.ts`. Records are made with the checks of the two applications (`employees-core.ts`, `work-core.ts`); a test compares their form with what the applications write | |
+| Employees | Six invented people: Estelle (manager), Bruno and Awa Exemple, who are also in the stock and the till, and Issa, Mireille and Paul Exemple. One is in the first week, one starts in ten days | |
+| Pay, ID, documents, contact | None. The page shows "—" for pay, to owners and administrators only | No pay figures that look like advice |
+| Tasks | Seven of the invented people: one late, three today, one blocked, two later. Two teams | |
+| The person who opens the demo | Five tasks of their own, given by Estelle: one late, one today, one in three days with a comment, one later, one finished. For at most 20 people. Staff who are let in later get theirs at that moment; a manager who joins later gets them at the next **Start again** | |
+| People without an account in My work | Tasks are for members only, so `demoPeople` on the demo's organization document names the invented people. `work.ts` reads it in a demo only | Invented accounts |
+| The yellow band | Also on the pages below `/companies/demo_…` (Employees, Manage jobs, Applications), which are outside the organization's own address | |
+| zebron.org | Not offered: `offeredSets()` leaves both out until the owner's word | |
+
+### Section 6 for these two
+
+| Never | Why it holds | Test |
+| --- | --- | --- |
+| Show publicly | Neither has a public page. **Found and closed:** from the demo, an owner could have posted a real job on the public job board. It is now refused with ZPLT-DEM-001 | `demo-space.test.ts` |
+| Send email, invite | Neither does | |
+| Notify people | My work tells nobody in a demo: new task, comment, blocked. The 7:00 message about late tasks leaves demos out. So nothing reaches a phone either | `demo-space.test.ts` |
+| Reach somebody outside | **Found and closed:** an employee record is linked to the account with the same email address. A real address typed in the demo would have shown that person a job in **My employment**. Records of a demo now count only inside that demo | `demo-space.test.ts` |
+| Be charged, count in figures | The shared checks of phase 1; neither has a counter of its own | |
+| Daily jobs | The 7:00 message: left out. The deletion of old employee records finds none: nobody in the example has left | `demo-space.test.ts` |
+
+@@CHECKED@@
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -322,3 +350,4 @@ The owner approved it on 2 January 2027 ("yes", "Go ahead"; ZEB-PLT-RN-188). The
 | 0.7 | 2027-01-02 | Zebron platform team (written with Claude) | Section 14: the demo page names the applications (ZEB-PLT-RN-186) |
 | 0.8 | 2027-01-02 | Zebron platform team (written with Claude) | Section 15: the owner's test on a real tablet |
 | 0.9 | 2027-01-02 | Zebron platform team (written with Claude) | Phase 2 released on zebron.org: the demo till's address there |
+| 0.10 | 2027-01-02 | Zebron platform team (written with Claude) | Section 16: Employees and My work as built (staging only) |
