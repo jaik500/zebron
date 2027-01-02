@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.63
+version: 1.64
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -120,7 +120,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Help desk: services to ask for, response times, problems, planned changes | Ask for a laptop or an account; see what is answered late; group tickets with one cause; plan work and see first what it affects | Everyone asks; staff do services; managers run it; administrators set the times | **Assets and inventory → Help desk**, **Requests → Ask for a service**, **Rules → Help desk** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §17 |
 | Supplier invoices, saved pictures of the map, "Found this item?" | Compare an invoice with the order and delivery; see what changed; a public page for whoever finds an item | Managers; administrators accept and save pictures; the owner switches the page on | A purchase order; an item → **Map**; **Found items** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §13, §15, §16 |
 | Your data: export and delete the inventory (POS had it already) | A zip of everything with the photos; deletion after 30 days, cancelled at any time before | Owner and administrators export; only an owner deletes | **Administration → Your data** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §14 |
-| Demo space | A second organization with invented data to try Assets & Inventory; on, off, start again; free | Owner, administrators; managers may enter, staff if the owner allows it | **Administration → Demo** | **S** | 11 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
+| Demo space | A second organization with invented data to try Assets & Inventory; on, off, start again; free | Owner, administrators; managers may enter, staff if the owner allows it | **Administration → Demo** | ✔ | 11 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Application access | Choose the lowest role that may see, open, change and delete in Zebron POS and Assets & Inventory; stricter than the role rules, never wider | Owner, administrators | **Administration → Application access** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Approved tills and **Can use the till** | One approved device per till; a tick for each Staff person who sells; late sales are marked for review | Managers approve; owner and administrators switch the check on | Till: **Tills**; **Administration → Staff & Access Management** | ✔ | 13 | POS manual §10 |
 | Report a problem from the till | Printer, scanner, payment, price: a ticket to the shop's managers without losing the sale; waits on the till without internet | Everyone at the till; managers answer, or choose Zebron Support | Till: **⋮ → Report a problem**; **Administration → Support Tickets** | ✔ | 13 | POS manual §17 |
@@ -243,3 +243,4 @@ For organizations:
 | 1.61 | 2027-01-01 | Zebron platform team (written with Claude) | Weekly quiz: **Import questions** is on zebron.org since 1 January 2027 (ZEB-PLT-RN-179). Owner approval needed |
 | 1.62 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
 | 1.63 | 2027-01-01 | Zebron platform team (written with Claude) | Demo space (staging only). Owner approval needed |
+| 1.64 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |

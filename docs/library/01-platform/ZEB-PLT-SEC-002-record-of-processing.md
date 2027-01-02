@@ -3,7 +3,7 @@ id: ZEB-PLT-SEC-002
 title: "Record of processing: what Zebron stores, where, why and for how long"
 application: Platform
 type: Security
-version: 0.16
+version: 0.17
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -138,3 +138,4 @@ an authorization), and should more of the data move to europe-west9?
 | 0.14 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions are on zebron.org since 1 January 2027 |
 | 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | Quizzes with a sponsor: who opened the quiz is kept to count people, and the sponsor receives totals only |
 | 0.16 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space (staging only) |
+| 0.17 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org |

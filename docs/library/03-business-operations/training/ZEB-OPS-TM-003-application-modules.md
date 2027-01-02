@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.96
+version: 1.97
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -753,7 +753,7 @@ roles", "Contract & Billing and requests to Zebron", "Organization admin FAQ".
 
 ---
 
-**Third part: the demo space (10 minutes, staging only)**
+**Third part: the demo space (10 minutes)**
 
 A customer who sees only empty pages does not understand the application. The
 demo is their own second organization, filled with an invented supermarket.
@@ -2081,3 +2081,4 @@ switch to the class lists (whole process)".
 | 1.94 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: **Import questions** is on zebron.org since 1 January 2027 (ZEB-PLT-RN-179). Owner approval needed |
 | 1.95 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
 | 1.96 | 2027-01-01 | Zebron platform team (written with Claude) | Module 11: the demo space (staging only). Owner approval needed |
+| 1.97 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |

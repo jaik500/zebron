@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.96
+version: 1.97
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -801,7 +801,7 @@ admin FAQ ».
 
 ---
 
-**Troisième partie : la démo (10 minutes, staging seulement)**
+**Troisième partie : la démo (10 minutes)**
 
 Un client qui ne voit que des pages vides ne comprend pas l’application. La démo est
 sa propre deuxième organisation, remplie avec un supermarché inventé.
@@ -2198,3 +2198,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.94 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : **Import questions** est sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-179). Approbation du propriétaire nécessaire |
 | 1.95 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Plusieurs quiz et les quiz avec un sponsor sont sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-180). Approbation du propriétaire nécessaire |
 | 1.96 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : la démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.97 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo est sur zebron.org. Approbation du propriétaire nécessaire |

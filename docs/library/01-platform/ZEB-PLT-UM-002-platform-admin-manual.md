@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.52
+version: 1.53
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -99,7 +99,7 @@ address that you can bookmark.
   switched-on application needs it (Learning needs Courses, Virtual Classroom,
   Test Center and Training Groups off first; Test Center stays on while Courses
   is on). **Hide navigation** keeps it working but removes it from menus.
-  At the bottom, **Demo space** (staging only): **Customers may use the demo
+  At the bottom, **Demo space**: **Customers may use the demo
   space**, and the applications with examples. Both are off at the start, and
   both are needed. Then owners and administrators find **Administration →
   Demo**. Switched off here, nobody can start a demo; demos already on stay
@@ -945,3 +945,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.50 | 2027-01-01 | Zebron platform team (written with Claude) | §11: **Import questions** is on zebron.org since 1 January 2027 (ZEB-PLT-RN-179). Owner approval needed |
 | 1.51 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
 | 1.52 | 2027-01-01 | Zebron platform team (written with Claude) | §4: the switch of the demo space (staging only). Owner approval needed |
+| 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §4: the switch of the demo space is on zebron.org. Owner approval needed |

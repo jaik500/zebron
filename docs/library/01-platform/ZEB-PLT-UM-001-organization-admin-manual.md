@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.57
+version: 1.58
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -376,7 +376,7 @@ stricter for **Zebron POS** and **Assets & Inventory**.
 
 ### Trying Zebron with a demo (owners and administrators)
 
-> On the trial site only since 1 January 2027; not on zebron.org yet.
+> If **Demo** says "The demo is not available yet.", Zebron has not opened it yet.
 
 The demo is a second organization with invented data: a small supermarket with
 products, suppliers, orders and equipment in **Assets & Inventory**. You can
@@ -955,3 +955,4 @@ reason on that page; contact Zebron.
 | 1.55 | 2027-01-01 | Zebron platform team (written with Claude) | §8: Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
 | 1.56 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Trying Zebron with a demo (staging only). Owner approval needed |
 | 1.57 | 2027-01-01 | Zebron platform team (written with Claude) | §6: two pictures of the demo; its place in the list. Owner approval needed |
+| 1.58 | 2027-01-01 | Zebron platform team (written with Claude) | §6: the demo is on zebron.org, once Zebron has opened it. Owner approval needed |
