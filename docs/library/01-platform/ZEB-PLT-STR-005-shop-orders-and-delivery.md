@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-005
 title: "Shop orders and delivery (plan)"
 application: Zebron platform, Zebron POS
 type: Strategy
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Shop orders and delivery (plan)
 
-**Status:** for the owner's decision. The owner asked on 1 January 2027 whether Zebron can support a delivery app like DoorDash, whether it can have its own address like the till, and for this plan with drawings. Nothing is built.
+**Status:** the owner accepted the nine recommendations in §10 on 1 January 2027 ("Accept all"). Building waits for decision 9: two pilot shops that use the till and ask for it. The owner asked on 1 January 2027 whether Zebron can support a delivery app like DoorDash, whether it can have its own address like the till, and for this plan with drawings. Nothing is built.
 
 **Drawings of the screens:** `preview/shop-orders-preview.html` (invented shop and people).
 
@@ -131,7 +131,7 @@ They are built in this order, on staging, with an invented shop. C touches the t
 | The delivery person carries cash | The shop decides its largest order paid in cash |
 | Step 3 costs more than it earns | It is not started without the figures of step 1. It needs people for late orders, accidents and complaints, every day |
 
-## 10. Decisions for the owner
+## 10. Decisions of the owner (all accepted as recommended, 1 January 2027)
 
 | # | Question | Recommendation |
 | --- | --- | --- |
@@ -150,3 +150,4 @@ They are built in this order, on staging, with an invented shop. C touches the t
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2027-01-01 | Zebron platform team (written with Claude) | First version, with drawings of the screens. Nine decisions for the owner |
+| 0.2 | 2027-01-01 | Zebron platform team (written with Claude) | The owner accepted the nine recommendations ("Accept all"). Nothing is built |
