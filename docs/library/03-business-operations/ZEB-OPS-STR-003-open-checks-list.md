@@ -3,7 +3,7 @@ id: ZEB-OPS-STR-003
 title: "Open checks: what Zebron has skipped or postponed"
 application: Business operations
 type: Strategy
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -146,6 +146,7 @@ Technical work still open (security, speed, calls) is not repeated here: see `do
 
 ## 8. Keeping this list true
 
+- This is a rule of `CLAUDE.md` since 2 January 2027, for every person and AI assistant.
 - A new skipped check gets the next number, in the same change as the work that skipped it.
 - Before telling the owner that something waits, look at its source again and change **Last checked**.
 - When the owner says that an item is done, move it to section 7 with the date and what they said.
@@ -155,3 +156,4 @@ Technical work still open (security, speed, calls) is not repeated here: see `do
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2027-01-02 | Zebron platform team (written with Claude) | First list, asked for by the owner, from the documents, release notes, memory notes and unmerged branches |
+| 0.2 | 2027-01-02 | Zebron platform team (written with Claude) | The owner accepted the rule in `CLAUDE.md` ("Yes, add the rule") |

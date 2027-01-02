@@ -68,6 +68,24 @@ its version (an Approved document goes back to the owner for approval):
 | Release or deploy process | `ZEB-PLT-SOP-001` |
 | Every move of `production` | A new release note `ZEB-PLT-RN-NNN` |
 
+## Every skipped check goes on the open checks list
+
+The owner's rule (2 January 2027): a change that skips or postpones a check
+only a person can do (lawyer, accountant, teacher or specialist, French
+speaker, test on real equipment or by a real person, owner's approval) adds a
+line to `docs/library/03-business-operations/ZEB-OPS-STR-003-open-checks-list.md`
+in the same change. So does a feature postponed on purpose, with the condition
+that starts it again.
+
+1. Search the list first: update the existing line instead of adding a second.
+   A new line takes the next number; numbers are never used again. Correct the
+   count at the top.
+2. Never mark a check as done without the owner saying so or a record of it.
+   Then move it to the section **Done**, with the date and the source.
+3. The repository is public: no quiz questions or answers, personal data,
+   names of people outside, or secrets.
+4. Name the lines added or closed in the final message.
+
 ## Every change updates the knowledge articles
 
 The help assistant (Ask for help) answers from the Knowledge Center, and the
