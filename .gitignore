@@ -55,3 +55,6 @@ functions/.env.*
 
 # Staging demo sign-ins (scripts/seed-staging-demo.mjs)
 scripts/.staging-demo-accounts.local.json
+
+# Questions with their answers, never in this public repository
+/private/

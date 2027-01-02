@@ -25,6 +25,9 @@ import { PAGE_SIZE, detachedText, readInPages } from './server/firestore-pages';
 import { formatMoney } from './app/core/country/money';
 import { cleanVitalsRecord, VITALS_ENDPOINT } from './app/core/performance/web-vitals';
 import { registerInsightsRoutes } from './server/insights-routes';
+import { registerCameroonFeed, registerHomeFeed } from './server/home-feed';
+import { registerJobLists } from './server/job-lists';
+import { pageCache } from './server/page-cache';
 import { registerPricing } from './server/pricing';
 import { registerSiteStatus } from './server/site-status';
 import { refuseBadAddress } from './server/bad-address';
@@ -478,6 +481,11 @@ app.use(VITALS_ENDPOINT, (_error: unknown, _req: express.Request, res: express.R
  */
 const pricing = registerPricing(app, adminFirestore);
 registerSiteStatus(app, adminFirestore, () => pricing.published());
+/** The numbers and newest lines of the home page (src/server/home-feed.ts). */
+registerHomeFeed(app, adminFirestore);
+registerCameroonFeed(app, adminFirestore, { openJobs, directory });
+/** The job board's list for one country (src/server/job-lists.ts). */
+const jobList = registerJobLists(app, openJobs);
 
 app.get('/api/jobs/open', async (req, res) => {
   try {
@@ -1347,17 +1355,27 @@ async function withIpCountry(response: Response, country: CountryCode | null): P
 /** The home page for a visitor in Cameroon (src/server/cameroon-home.ts). */
 app.get('/', cameroonHome(join(browserDistFolder, 'index.csr.html'), requestIpCountry, addIpCountry));
 
+/** One page as the Angular application renders it, with the visitor's country. */
+async function renderPage(req: express.Request): Promise<Response | null> {
+  const ipCountry = requestIpCountry(req);
+  const context: ZebronRequestContext = { ipCountry, directoryJson: () => directory().then((payload) => payload.json), jobListJson: jobList, pricing: () => pricing.current() };
+  const response = await angularApp.handle(req, context);
+  if (response && context.unfinished) response.headers.set('Cache-Control', 'no-store');
+  return response && withIpCountry(response, ipCountry);
+}
+
+/** The pages most visitors open first are kept ready (src/server/page-cache.ts). */
+const keptPage = pageCache(renderPage);
+
 /**
  * Handle all other requests by rendering the Angular application.
  */
 app.use((req, res, next) => {
-  const ipCountry = requestIpCountry(req);
-  const context: ZebronRequestContext = { ipCountry, directoryJson: () => directory().then((payload) => payload.json), pricing: () => pricing.current() };
-  angularApp
-    .handle(req, context)
-    .then(async (response) =>
-      response ? writeResponseToNodeResponse(await withIpCountry(response, ipCountry), res) : next(),
-    )
+  keptPage(req, res, requestIpCountry(req))
+    .then((answer) => {
+      if (answer === true) return undefined;
+      return answer ? writeResponseToNodeResponse(answer, res) : next();
+    })
     .catch(next);
 });
 

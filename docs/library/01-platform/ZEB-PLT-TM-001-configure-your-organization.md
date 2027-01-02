@@ -3,11 +3,11 @@ id: ZEB-PLT-TM-001
 title: "Zebron training: Configure your organization from start to finish"
 application: Platform
 type: Training workbook
-version: 0.5
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by: —
-approved_on: —
+approved_by: Zebron owner
+approved_on: 2027-01-01
 created: 2026-12-23
 last_reviewed: 2026-12-25
 next_review: 2027-06-23
@@ -362,8 +362,9 @@ what you were doing, the exact message, and add a picture.
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
-| 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft, tried on a test organization. Owner approval needed |
-| 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Parts 5 and 6: sent invitations can be sent again and cancelled; booking starts with the country's time zone. Owner approval needed |
-| 0.3 | 2026-12-24 | Zebron platform team (written with Claude) | Part 4: link to the Prices page. Owner approval needed |
-| 0.4 | 2026-12-25 | Zebron platform team (written with Claude) | Part 1: choosing a package in the application form. Owner approval needed |
-| 0.5 | 2026-12-25 | Zebron platform team (written with Claude) | Part 6: the invitation form stays open, Close when finished. Owner approval needed |
+| 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft, tried on a test organization. Approved by the Zebron owner on 1 January 2027 |
+| 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Parts 5 and 6: sent invitations can be sent again and cancelled; booking starts with the country's time zone. Approved by the Zebron owner on 1 January 2027 |
+| 0.3 | 2026-12-24 | Zebron platform team (written with Claude) | Part 4: link to the Prices page. Approved by the Zebron owner on 1 January 2027 |
+| 0.4 | 2026-12-25 | Zebron platform team (written with Claude) | Part 1: choosing a package in the application form. Approved by the Zebron owner on 1 January 2027 |
+| 0.5 | 2026-12-25 | Zebron platform team (written with Claude) | Part 6: the invitation form stays open, Close when finished. Approved by the Zebron owner on 1 January 2027 |
+| 1.0 | 2027-01-01 | Zebron platform team (written with Claude) | Approved by the Zebron owner |

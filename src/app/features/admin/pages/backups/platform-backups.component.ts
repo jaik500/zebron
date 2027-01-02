@@ -11,7 +11,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
-import { firebaseApp, firebaseFunctions, firebaseStorage, firestore } from '../../../../core/services/firebase-config';
+import { firebaseApp, firebaseFunctions, firestore } from '../../../../core/services/firebase-config';
+import { firebaseStorage } from '../../../../core/services/firebase-storage';
 import { LoggerService } from '../../../../core/services/logger.service';
 import { ExportState, PlatformBackup, isStuckBackup, toBackup } from './platform-backup.model';
 

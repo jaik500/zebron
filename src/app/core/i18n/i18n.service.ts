@@ -1,6 +1,7 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 
 import { LocalizationService } from '../services/localization.service';
+import { englishText } from './english-text';
 import { interpolate, type TranslationParams } from './interpolate';
 
 export type { TranslationParams } from './interpolate';
@@ -10,6 +11,8 @@ export type { TranslationParams } from './interpolate';
  *
  * - The English text is the key: {{ 'Invite member' | t }}.
  * - Placeholders use {name} or {0}: {{ 'Hello {name}' | t: { name: user.name } }}.
+ * - One English word with two French words: add ##note to the key
+ *   ('Apply' is Appliquer, 'Apply##for' is Postuler). English never shows it.
  * - French text lives in core/i18n/fr/*.ts and is downloaded only when
  *   French is selected. Anything without a French entry shows in English.
  *
@@ -35,7 +38,7 @@ export class I18nService {
 
   /** Translates English text into the selected language. */
   t(text: string, params?: TranslationParams): string {
-    const translated = this.language() === 'fr' ? this.french()?.[text] ?? text : text;
+    const translated = this.language() === 'fr' ? this.french()?.[text] ?? englishText(text) : englishText(text);
     return params ? interpolate(translated, params) : translated;
   }
 

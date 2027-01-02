@@ -38,7 +38,7 @@ import { PORTAL_LIMITS } from '../portal/portal-model';
     </form>
     <section class="card mt-4 p-4 text-sm sm:p-5">
       <h2 class="text-navy">{{ 'How a parent gets in' | t }}</h2>
-      <ol class="mb-0 mt-2 pl-5"><li>{{ 'The office opens the pupil, adds the parent and prints the invitation.' | t }}</li><li>{{ 'The office gives the paper in person, after checking who the parent is.' | t }}</li><li>{{ 'The parent signs in and types the code and the pupil’s number.' | t }}</li><li>{{ 'The office confirms the account under Links to confirm.' | t }}</li></ol>
+      <ol class="mb-0 mt-2 list-decimal pl-5"><li>{{ 'The office opens the pupil, adds the parent and prints the invitation.' | t }}</li><li>{{ 'The office gives the paper in person, after checking who the parent is.' | t }}</li><li>{{ 'The parent signs in and types the code and the pupil’s number.' | t }}</li><li>{{ 'The office confirms the account under Links to confirm.' | t }}</li></ol>
       <p class="mb-0 mt-2">{{ 'A report card appears only after Show to parents, on the page Report cards.' | t }}</p>
     </section>
   `,

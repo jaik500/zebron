@@ -1,5 +1,6 @@
 import type { jsPDF } from 'jspdf';
 
+import { isDemoPage } from '../../../core/demo/demo-page';
 import type { LabelLogo } from '../labels/label-drawing';
 import { money } from '../inventory-model';
 import { quantity } from '../stock/stock-model';
@@ -65,7 +66,7 @@ export async function orderPdf(order: PurchaseOrder, language: OrderLanguage, br
   font(13, true);
   pdf.text(wrap(buyer, 105 - x).slice(0, 2), x, y + 6);
   font(17, true, brand.color);
-  pdf.text(words.title, RIGHT, y + 6, { align: 'right' });
+  pdf.text(isDemoPage() ? `DEMO - ${words.title}` : words.title, RIGHT, y + 6, { align: 'right' });
   font(11, true);
   pdf.text(plain(order.number), RIGHT, y + 13, { align: 'right' });
   font(9);

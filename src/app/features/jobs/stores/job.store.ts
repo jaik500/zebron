@@ -11,7 +11,7 @@ import {
 import { isJobOpen, Job } from '../../../core/models/job.model';
 import { JobService } from '../../../core/services/job.service';
 import { CountryService } from '../../../core/country/country.service';
-import { jobCountryCode } from '../../../core/country/country';
+import { CountryCode, jobCountryCode } from '../../../core/country/country';
 
 
 // ============================================================
@@ -20,6 +20,9 @@ import { jobCountryCode } from '../../../core/country/country';
 
 type JobState = {
   jobs: Job[];
+
+  /** The country whose open jobs are in the list (null: not loaded, or the admin's list of every job). */
+  jobsCountry: CountryCode | null;
 
   selectedJob: Job | null;
 
@@ -51,6 +54,8 @@ type JobState = {
 
 const initialState: JobState = {
   jobs: [],
+
+  jobsCountry: null,
 
   selectedJob: null,
 
@@ -533,7 +538,30 @@ export const JobStore = signalStore(
     (
       store,
       jobService = inject(JobService),
-    ) => ({
+      countryService = inject(CountryService),
+    ) => {
+
+      /** The country whose description excerpts are in the list, or on their way. */
+      let excerptsFor: CountryCode | null = null;
+
+      /** Keyword search also looks in the descriptions: read once, when somebody searches. */
+      const loadExcerpts = async (): Promise<void> => {
+        const country = store.jobsCountry();
+        if (!country || excerptsFor === country || typeof window === 'undefined') return;
+        excerptsFor = country;
+        try {
+          const excerpts = await jobService.getJobExcerpts(country);
+          if (store.jobsCountry() !== country) return;
+          patchState(store, {
+            jobs: store.jobs().map((job) => ({ ...job, description: job.description || excerpts[job.id ?? ''] || '' })),
+          });
+        } catch {
+          // No connection: titles, employers and places are still searched. Asked again at the next search.
+          excerptsFor = null;
+        }
+      };
+
+      return {
 
       // ========================================================
       // LOAD ACTIVE JOBS
@@ -553,20 +581,33 @@ export const JobStore = signalStore(
 
         try {
 
-          const jobs =
-            await jobService.getActiveJobs();
+          const country = countryService.country();
 
+          const jobs =
+            await jobService.getActiveJobs(country);
+
+          // Another country was chosen meanwhile: its own list is on its way, or still here.
+          if (countryService.country() !== country) {
+            if (store.jobsCountry() === countryService.country()) patchState(store, { loading: false });
+            return;
+          }
+
+          excerptsFor = null;
 
           patchState(
             store,
             {
               jobs,
 
+              jobsCountry: country,
+
               loading: false,
 
               error: null,
             },
           );
+
+          if (store.searchTerm().trim()) void loadExcerpts();
 
         } catch (error) {
 
@@ -619,6 +660,8 @@ export const JobStore = signalStore(
             store,
             {
               jobs,
+
+              jobsCountry: null,
 
               loading: false,
 
@@ -831,6 +874,8 @@ export const JobStore = signalStore(
             searchTerm: value,
           },
         );
+
+        if (value.trim()) void loadExcerpts();
 
       },
 
@@ -1072,6 +1117,7 @@ async getJob(
   }
 },
 
-    }),
+      };
+    },
   ),
 );

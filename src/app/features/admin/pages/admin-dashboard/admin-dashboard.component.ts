@@ -948,6 +948,14 @@ export class AdminDashboardComponent {
     },
 
     {
+      title: 'Risk It or Keep It',
+      description: 'The game in RondConnect with a ranking each week: open or close it, its questions, reports and figures.',
+      route: '/admin/risk-it',
+      actionLabel: 'Open the game',
+      icon: 'trending_up',
+    },
+
+    {
       title: 'Groups',
       description: 'Groups members made in RondConnect: reported groups, close or reopen them, and set a member\'s group limit.',
       route: '/admin/groups',
@@ -1054,6 +1062,17 @@ export class AdminDashboardComponent {
       icon: 'sell',
       links: [
         { label: 'Prices', route: '/admin/pricing', keywords: 'pricing price packages plans subscription fcfa cost fees tarifs' },
+      ],
+    },
+
+    {
+      title: 'Subscriptions',
+      description: 'What organizations pay for and until when: start a subscription, record a payment with its reference, invoices and receipts.',
+      route: '/admin/subscriptions',
+      actionLabel: 'Manage subscriptions',
+      icon: 'sell',
+      links: [
+        { label: 'Subscriptions', route: '/admin/subscriptions', keywords: 'subscription billing invoice receipt payment paid vat abonnement facture reçu paiement' },
       ],
     },
 

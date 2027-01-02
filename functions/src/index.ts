@@ -46,6 +46,7 @@ import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "./form-guard";
 import { platformMailboxSender } from "./inbound-email";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { deleteReviewsOf } from "./reviews";
+import { forgetLadderPlayer } from "./ladder-store";
 import { checkQuizPointsSettled, forgetQuizPlayer } from "./weekly-quiz";
 import { isPlatformAdminProfile } from "./user-claims";
 import { cleanWhatsAppNumber, whatsappNumberOf } from "./push-notifications";
@@ -725,6 +726,7 @@ export const deleteUser = onCall(
        */
       await deleteReviewsOf(userId);
       await forgetQuizPlayer(userId);
+      await forgetLadderPlayer(userId);
 
       /**
        * Delete the Firebase Authentication account.
@@ -2799,6 +2801,7 @@ export {
 export { askSupportAssistant } from "./support-assistant";
 export { updateCountryProfile } from "./country-profiles";
 export { pricingAction } from "./pricing";
+export { subscriptionAction, subscriptionDailyCheck } from "./subscriptions";
 export { registerForLiveSession } from "./live-sessions";
 export {
   manageTrainingGroupCourses,
@@ -2842,6 +2845,7 @@ export { offerLetterEmail } from "./offer-letter-email";
 export { employeeAction } from "./employees";
 export { employeeRetentionCleanup } from "./employees-retention";
 export { inventoryAction } from "./inventory/inventory-action";
+export { demoSpaceAction, demoSpaceDaily } from "./demo/demo-space";
 export { educoreAction } from "./educore/educore-action";
 export { educorePortal } from "./educore/educore-portal";
 export { refreshInventorySummaries } from "./inventory/inventory-daily";
@@ -2984,6 +2988,9 @@ export {computeRewardPoints, rewardsAction, rewardsAdminAction} from "./rewards"
 export {weeklyQuizAction} from "./weekly-quiz";
 export {weeklyQuizAdminAction} from "./weekly-quiz-admin";
 export {weeklyQuizTick} from "./weekly-quiz-job";
+// Risk It or Keep It (ZEB-PLT-STR-003, section 5).
+export {ladderAction} from "./ladder";
+export {ladderAdminAction} from "./ladder-admin";
 export {aboutPageAction} from "./about-page";
 // My work: tasks and teams (ZEB-PLT-ARC-009, phase 1).
 export {tellLateWork, workAction} from "./work";

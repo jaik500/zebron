@@ -3,22 +3,25 @@ import { httpsCallable } from 'firebase/functions';
 
 import { I18nService } from '../../core/i18n/i18n.service';
 import { firebaseFunctions } from '../../core/services/firebase-config';
-import { PastQuiz, QuizPoints, QuizState, QuizView, withoutStatus } from './quiz.model';
+import { PastQuiz, QuizHome, QuizLists, QuizPoints, QuizState, withoutStatus } from './quiz.model';
 
 /**
- * The weekly quiz: one callable function for members and one for platform
+ * The quizzes: one callable function for members and one for platform
  * administrators. Nothing is read from the database here.
  */
 @Injectable({ providedIn: 'root' })
 export class QuizService {
   private readonly i18n = inject(I18nService);
 
-  /** fresh: the quiz was corrected a moment ago, so the server reads it again. */
-  state(fresh = false): Promise<QuizState> {
-    return this.member('state', { fresh });
+  home(): Promise<QuizHome> {
+    return this.member('home');
   }
-  async past(weekId: string): Promise<QuizView> {
-    return (await this.member<{ quiz: QuizView }>('past', { weekId })).quiz;
+  list(): Promise<QuizLists> {
+    return this.member('list');
+  }
+  /** One quiz by its address. fresh: it was corrected a moment ago, so the server reads it again. */
+  one(weekId: string, fresh = false): Promise<QuizState> {
+    return this.member('one', { weekId, fresh });
   }
   async history(): Promise<PastQuiz[]> {
     return (await this.member<{ quizzes: PastQuiz[] }>('history')).quizzes;

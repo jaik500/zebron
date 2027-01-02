@@ -34,6 +34,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { SentInvitationsComponent } from '../../invitations/sent-invitations.component';
 import { inviteEmailErrors } from '../../invitations/invite-email-errors';
 import { ApplicationAccessComponent } from '../../application-access/application-access.component';
+import { DemoSpaceComponent } from '../../demo/demo-space.component';
+import { isDemoOrganization } from '../../../../core/demo/demo-space';
 import { WorkspaceNavComponent } from '../../workspace-nav/workspace-nav.component';
 import { AnnouncementManagerComponent } from '../../announcements/announcement-manager.component';
 import { OrganizationAuditLogComponent } from '../../audit/organization-audit-log.component';
@@ -88,7 +90,7 @@ interface PageSearchTarget {
   /** Element id to scroll to. */
   scroll?: string;
   /** Section to open first. */
-  expand?: 'appearance' | 'announcements' | 'access' | 'application-access' | 'members' | 'audit';
+  expand?: 'appearance' | 'announcements' | 'access' | 'application-access' | 'members' | 'audit' | 'demo';
   /** Open the invitation form. */
   invite?: boolean;
   /** Fill the staff filter, or the regular members filter. */
@@ -113,7 +115,7 @@ interface PageSearchItem {
   selector: 'app-organization-management',
   standalone: true,
   imports: [
-    TranslatePipe,RouterLink, FormsModule, MatButtonModule, MatCheckboxModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, AnnouncementManagerComponent, OrganizationAuditLogComponent, OrganizationDataExportComponent, SentInvitationsComponent, WorkspaceNavComponent, ApplicationAccessComponent],
+    TranslatePipe,RouterLink, FormsModule, MatButtonModule, MatCheckboxModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, AnnouncementManagerComponent, OrganizationAuditLogComponent, OrganizationDataExportComponent, SentInvitationsComponent, WorkspaceNavComponent, ApplicationAccessComponent, DemoSpaceComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="min-h-screen bg-gray-50 pt-16" [style]="accentStyle()">
@@ -792,6 +794,38 @@ interface PageSearchItem {
             </section>
           }
 
+          <!-- DEMO: an example organization with invented data, for administrators and owners -->
+          @if (canUseDemo()) {
+            <section id="organization-demo" class="mt-5 scroll-mt-24 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+              <button
+                type="button"
+                class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition hover:bg-gray-50 sm:px-6"
+                [attr.aria-expanded]="demoExpanded()"
+                aria-controls="organization-demo-panel"
+                (click)="demoExpanded.set(!demoExpanded())"
+                data-testid="demo-section"
+              >
+                <span class="flex min-w-0 items-center gap-3">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-800">
+                    <mat-icon>lightbulb</mat-icon>
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-[color:var(--zb-accent,#007979)]">{{ 'Learn by trying' | t }}</span>
+                    <span class="mt-1 block text-lg font-bold text-gray-900">{{ 'Demo' | t }}</span>
+                    <span class="mt-1 block text-sm text-gray-600">{{ 'An example with invented data, apart from your own.' | t }}</span>
+                  </span>
+                </span>
+                <span class="flex shrink-0 items-center gap-2 text-sm font-semibold text-[color:var(--zb-accent,#007979)]">
+                  <span class="hidden sm:inline">{{ demoExpanded() ? ('Collapse' | t) : ('Expand' | t) }}</span>
+                  <mat-icon>{{ demoExpanded() ? 'expand_less' : 'expand_more' }}</mat-icon>
+                </span>
+              </button>
+              @if (demoExpanded() && organizationStore.selectedOrganizationId(); as organizationId) {
+                <app-demo-space id="organization-demo-panel" [organizationId]="organizationId" />
+              }
+            </section>
+          }
+
           <!-- REGULAR ORGANIZATION MEMBERS: separate, collapsed by default -->
           <section id="organization-members-directory" class="mt-5 scroll-mt-24 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
             <button
@@ -1224,6 +1258,11 @@ export class OrganizationManagementComponent implements OnInit {
   /** Phones: the search bar is hidden until the search icon is pressed. */
   protected readonly mobileSearchOpen = signal(false);
 
+  /** ?section=demo opens it: the links "See an example" and the notice in the bell. */
+  protected readonly demoExpanded = signal(inject(ActivatedRoute).snapshot.queryParamMap.get('section') === 'demo');
+  /** A demo has no demo of its own. */
+  protected readonly canUseDemo = computed(() => this.canManageOrganization() && !isDemoOrganization(this.organizationStore.selectedOrganizationId()));
+
   /**
    * Everything this page offers the signed-in person (the same role checks
    * as the template), plus the members the page loaded.
@@ -1237,6 +1276,9 @@ export class OrganizationManagementComponent implements OnInit {
       section('configuration', 'Configuration', 'Organization settings.', 'settings', 'configuration settings preferences', { scroll: 'organization-configuration' });
       section('appearance', 'Appearance', 'Dashboard accent color.', 'palette', 'appearance color colour accent theme branding', { scroll: 'organization-appearance', expand: 'appearance' });
       section('application-access', 'Application access', 'Choose which roles see, open, change and delete in each application.', 'lock_person', 'application access roles permissions hide card open edit delete pos inventory', { scroll: 'organization-application-access', expand: 'application-access' });
+    }
+    if (this.canUseDemo()) {
+      section('demo', 'Demo', 'An example with invented data, apart from your own.', 'lightbulb', 'demo example try practice training invented data sample', { scroll: 'organization-demo', expand: 'demo' });
     }
     if (this.canManageBilling()) {
       section('contract', 'Contract & Billing', 'Your agreement, applications, billing contact and requests to Zebron.', 'handshake', 'contract billing invoice agreement partnership payment applications', { route: ['/partner/org', this.organizationStore.selectedOrganizationId(), 'contract'] });
@@ -1311,6 +1353,7 @@ export class OrganizationManagementComponent implements OnInit {
     if (target.expand === 'appearance') this.appearanceExpanded.set(true);
     if (target.expand === 'announcements') this.announcementsExpanded.set(true);
     if (target.expand === 'application-access') this.applicationAccessExpanded.set(true);
+    if (target.expand === 'demo') this.demoExpanded.set(true);
     if (target.expand === 'access') this.accessControlExpanded.set(true);
     if (target.expand === 'members') this.membersDirectoryExpanded.set(true);
     if (target.expand === 'audit') this.auditExpanded.set(true);
@@ -1600,6 +1643,7 @@ export class OrganizationManagementComponent implements OnInit {
       }
 
       await this.loadMembers();
+      if (this.demoExpanded()) setTimeout(() => document.getElementById('organization-demo')?.scrollIntoView({ block: 'start' }), 100);
     } catch {
       // The organization store and membership state expose user-facing errors.
     }

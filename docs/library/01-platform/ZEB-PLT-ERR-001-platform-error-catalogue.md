@@ -3,13 +3,13 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.13
+version: 0.20
 status: Draft
 owner: Zebron platform team
 approved_by:
 approved_on:
 created: 2026-12-22
-last_reviewed: 2026-12-27
+last_reviewed: 2027-01-01
 next_review: 2027-06-22
 classification: Internal
 language: en
@@ -34,6 +34,26 @@ Rules: ZEB-GOV-STD-001 §11. Add platform errors here as they get IDs.
 | ZPLT-ACC-006 | Kept for the owner by someone else | Low |
 | ZPLT-ACC-007 | The application is not switched on | Low |
 | ZPLT-ACC-008 | Changing what is kept for the owner | Low |
+| ZPLT-BIL-001 | Organization not found | Low |
+| ZPLT-BIL-002 | Organization not active | Low |
+| ZPLT-BIL-003 | Currency or period missing | Low |
+| ZPLT-BIL-004 | No published price | Low |
+| ZPLT-BIL-005 | First day out of range | Low |
+| ZPLT-BIL-006 | Already subscribed | Low |
+| ZPLT-BIL-007 | Seller details missing | Low |
+| ZPLT-BIL-008 | Method missing | Low |
+| ZPLT-BIL-009 | Reference missing | Low |
+| ZPLT-BIL-010 | Invoice not open | Medium |
+| ZPLT-BIL-011 | Reference already used | Medium |
+| ZPLT-BIL-012 | Payment day wrong | Low |
+| ZPLT-BIL-013 | Amount differs | Medium |
+| ZPLT-BIL-014 | Reason missing | Low |
+| ZPLT-BIL-015 | Payment cannot be cancelled | Low |
+| ZPLT-BIL-016 | No running subscription | Low |
+| ZPLT-BIL-017 | Seller name or address missing | Low |
+| ZPLT-BIL-018 | Billing email wrong | Low |
+| ZPLT-BIL-019 | How to pay in one language | Low |
+| ZPLT-BIL-020 | Tax rate wrong | Low |
 | ZPLT-DOC-001 | A PowerPoint file is over 30 MB | Low |
 | ZPLT-DOC-002 | The PDF of a presentation is over 50 MB | Low |
 | ZPLT-DOC-003 | A presentation has a password | Low |
@@ -45,7 +65,8 @@ Rules: ZEB-GOV-STD-001 §11. Add platform errors here as they get IDs.
 | ZPLT-WRK-001 to 022 | My work: what cannot be done with a task or a team, and why | Low |
 | ZPLT-ABT-001 to 021 | About us / About our school: what cannot be done, and why | Low |
 | ZPLT-QUZ-001 to 025 | Quiz of the Week: what a member cannot do, and why | Low |
-| ZPLT-QUZ-030 to 052 | Admin → Pick a Number: what an administrator cannot do, and why | Low |
+| ZPLT-QUZ-030 to 058 | Admin → Pick a Number: what an administrator cannot do, and why | Low |
+| ZPLT-RSK-001 to 024 | Risk It or Keep It: what a player or administrator cannot do, and why | Low |
 | ZPLT-EMP-001 | An employee document's file did not finish uploading | Low |
 | ZPLT-EMP-002 | An employee document is not a PDF or picture, or is over 10 MB | Low |
 | ZPLT-EMP-003 | Employee documents or the onboarding checklist cannot be loaded | Medium |
@@ -458,7 +479,7 @@ ZEB-PLT-UM-002 §15.
 | Severity | Low |
 | Message shown | One of: "This letter was already emailed 3 times today...", "Your organization already emailed 20 offer letters today...", "Zebron's emails for today are used up...", "Too many offer letters were emailed today...", "The email address on the application is not valid...", "You can't send from this mailbox...", "The organization must be active to send email", "Zebron emailed this letter, so it stays marked as sent", each ending (ZPLT-OFR-005). |
 | Where | **Send by email** in the offer letter window |
-| Since | 2027-01-01 (staging only until released) |
+| Since | 2027-01-01 |
 
 **What the person sees:** the message in the window. Nothing was sent.
 
@@ -493,7 +514,7 @@ ZEB-PLT-UM-002 §15.
 | Severity | Low |
 | Message shown | "The PDF can't show a character of this letter. Change it, or use Print or save as PDF and send the letter yourself (ZPLT-OFR-006)." followed by the character in brackets. |
 | Where | **Send by email** in the offer letter window |
-| Since | 2027-01-01 (staging only until released) |
+| Since | 2027-01-01 |
 
 **What the person sees:** the message, with the character. Nothing was sent.
 
@@ -524,7 +545,7 @@ ZEB-PLT-UM-002 §15.
 | Severity | Medium |
 | Message shown | "The email could not be sent. Press Send again, or send the letter yourself", "The letter or the address changed meanwhile. Close this window, open the letter again and check it" or "This letter is being sent. Wait a moment, then open it again", each ending (ZPLT-OFR-007). |
 | Where | **Send by email** in the offer letter window |
-| Since | 2027-01-01 (staging only until released) |
+| Since | 2027-01-01 |
 
 **What the person sees:** the message in the window. The letter is not marked as sent.
 
@@ -708,6 +729,47 @@ ZEB-PLT-UM-002 §15.
 
 ---
 
+## ZPLT-BIL-001 to 020: Subscriptions and payments
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (Admin → Subscriptions) |
+| Severity | Low: nothing is written when a message is shown. Medium for 010, 011 and 013, where a payment may be recorded twice or wrongly |
+| Where | `subscriptionAction` |
+
+| Error ID | Message shown | Cause |
+| --- | --- | --- |
+| ZPLT-BIL-001 | "The organization could not be found." | The organization was deleted, or the address is wrong. |
+| ZPLT-BIL-002 | "This organization is suspended or archived. Reactivate it first." | A subscription needs an active organization. |
+| ZPLT-BIL-003 | "Choose the currency, and monthly or yearly." | A choice is missing. |
+| ZPLT-BIL-004 | "This package has no published price for that currency and period. Check Admin → Prices." | Hidden, not published, on request, free, or not available yet. |
+| ZPLT-BIL-005 | "Choose a start day from 27 days ago to one year ahead." | The first day is missing or too far. |
+| ZPLT-BIL-006 | "This organization already has a subscription. End it before you start another." | One subscription per organization. |
+| ZPLT-BIL-007 | "Fill in Seller and payment details first: they are printed on every invoice." | No legal name or address is saved. |
+| ZPLT-BIL-008 | "Choose how the money arrived." | The method is missing. |
+| ZPLT-BIL-009 | "Write the payment's reference: the transaction number, or the number of your cash receipt." | Fewer than 3 letters or digits. |
+| ZPLT-BIL-010 | "This invoice is not waiting for a payment. Reload the page: it may already be paid." | Paid or cancelled meanwhile, often by a colleague. |
+| ZPLT-BIL-011 | "This reference was already used for receipt ZB-REC-…. Nothing was recorded." | The same payment was recorded before, perhaps for another organization. |
+| ZPLT-BIL-012 | "Choose the day the money arrived: today or earlier." | A day ahead, or more than a year ago. |
+| ZPLT-BIL-013 | "The amount must be the full amount of the invoice. Nothing was recorded." | Part payments are not accepted. |
+| ZPLT-BIL-014 | "Write the reason. The organization will see it." | Fewer than 5 characters. |
+| ZPLT-BIL-015 | "Only the latest payment of a running subscription can be cancelled." | An older payment, or one cancelled already. |
+| ZPLT-BIL-016 | "This organization has no running subscription." | It ended already. |
+| ZPLT-BIL-017 | "Write the company's legal name and address." | Seller details incomplete. |
+| ZPLT-BIL-018 | "The billing email address is not complete." | Not an email address. |
+| ZPLT-BIL-019 | "Write how to pay in English and in French, or leave both empty." | One language is missing. |
+| ZPLT-BIL-020 | "A tax rate is a percentage above 0 and under 100, or empty when no tax is charged." | The rate is 0, negative or too high. |
+
+**What the person can do:** Correct the form and try again. For 010, reload and read the payments already there. For 011, open the receipt named in the message before typing anything else: the money was probably counted already.
+
+**Diagnostic steps (support):** Cloud Logging for `subscriptionAction` and `subscriptionDailyCheck` ("Subscription check failed."); `auditLogs` with `entityType: "subscription"`.
+
+**Must never happen:** one payment with two receipts, a receipt erased, data deleted because of a late payment, or an organization without a subscription paused.
+
+**Related:** articles `admin-subscriptions` and `dev-subscriptions`; ZEB-PLT-ARC-010.
+
+---
+
 ## ZPLT-DOC-001 to 007: A PowerPoint file could not be added to My documents
 
 | Field | Value |
@@ -807,7 +869,42 @@ ZEB-PLT-UM-002 §15.
 
 ---
 
-## ZPLT-QUZ-001 to 052: the weekly quiz
+## ZPLT-RSK-001 to 024: Risk It or Keep It
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (RondConnect → Quizzes → Risk It or Keep It; Admin → Risk It or Keep It) |
+| Severity | Low |
+| Where | /community/risk-it, /admin/risk-it |
+| Since | 2027-01-02 (staging only) |
+
+| Error ID | Message shown | What to do |
+| --- | --- | --- |
+| ZPLT-RSK-001 | "Sign in to play." | Sign in |
+| ZPLT-RSK-002 | "Unknown action." | Reload: an old page is open |
+| ZPLT-RSK-003 | "The game is not open at the moment." | Correct while the game is closed in Admin |
+| ZPLT-RSK-004 | "This game is for people of 15 and over." | Correct. Support does not change an age |
+| ZPLT-RSK-005 | "Say whether you are 15 or older." | Choose one of the two lines |
+| ZPLT-RSK-006 | "You have played your 3 games of today. Come back tomorrow." | The new day begins at midnight, Cameroon time |
+| ZPLT-RSK-007 | "This game has moved on. Reload the page to see where it stands." | The game is open on another page or phone, or the time was over. The page reloads by itself |
+| ZPLT-RSK-008 | "Choose one of the answers." | Choose an answer |
+| ZPLT-RSK-009 | "This was not found." | Reload, then report again |
+| ZPLT-RSK-010 | "Say in a few words what is wrong." | Write at least 5 letters |
+| ZPLT-RSK-020 | "Write the name of the person who checked the questions." | At least 3 letters |
+| ZPLT-RSK-021 | "This question was not found." | The list has changed: reload |
+| ZPLT-RSK-022 | "This report was not found." | Somebody has already closed it: reload |
+| ZPLT-RSK-023 | "Each round needs at least 10 questions in use." | Load more questions, or use withdrawn ones again after a correction |
+| ZPLT-RSK-024 | The questions cannot be loaded; the page lists each problem | Correct the lines named in the spreadsheet and load it again. Nothing was changed |
+
+**Diagnostic steps (support):** Cloud Logging for `ladderAction` and `ladderAdminAction`.
+
+**Must never happen:** a right answer sent to the phone before the question is over; points from a question answered after its time; a real name in the ranking; the questions in the code, which is public.
+
+**Related:** articles `rondconnect-risk-it`, `admin-risk-it` and `dev-risk-it`.
+
+---
+
+## ZPLT-QUZ-001 to 058: the quizzes
 
 | Field | Value |
 | --- | --- |
@@ -851,7 +948,7 @@ ZEB-PLT-UM-002 §15.
 | ZPLT-QUZ-035 | "Only the people who prepare this quiz can change it." | Ask the person who prepares it |
 | ZPLT-QUZ-036 | "Choose an opening time that is not in the past." | Choose a later time |
 | ZPLT-QUZ-037 | "The quiz is not complete." | Complete the points listed |
-| ZPLT-QUZ-038 | "Another quiz is not finished at that time. Choose a later opening." | Open after the end of the other quiz |
+| ZPLT-QUZ-038 | "Another quiz is not finished at that time. Choose a later opening." | Two Quizzes of the Week never overlap: open after the end of the other one |
 | ZPLT-QUZ-039 | "Only a quiz that has not opened can go back to a draft." | Nothing: it has opened |
 | ZPLT-QUZ-040 | "Only a quiz that has not closed can be cancelled." | Nothing: it has closed |
 | ZPLT-QUZ-041 | "Add 1 to 48 hours." | Enter 1 to 48 |
@@ -870,12 +967,35 @@ ZEB-PLT-UM-002 §15.
 | ZPLT-QUZ-054 | "Only a finished or cancelled quiz can be used again." | Wait until the quiz has finished |
 | ZPLT-QUZ-055 | "Only a quiz that is scheduled or open can be corrected." | A draft is changed directly; a closed quiz cannot be changed |
 | ZPLT-QUZ-056 | "Someone has already sent answers, so the questions can no longer be changed. You can withdraw a wrong question." | **Withdraw this question**, or cancel the quiz |
+| ZPLT-QUZ-057 | "Too many quizzes are open at that time. Choose another time, or raise the number in Settings." | Choose another time, or **Settings** → **Quizzes open at the same time** (1 to 5) |
+| ZPLT-QUZ-058 | "The sponsor's site must be a full address that starts with https://.", "This logo cannot be used. Choose a PNG, JPEG or WebP picture." or the limits of the hours | The site must start with https://, the logo must be PNG, JPEG or WebP, and the hours 1 to 168 |
 
 **Diagnostic steps (support):** Cloud Logging for `weeklyQuizAction`, `weeklyQuizAdminAction` and `weeklyQuizTick`. A quiz that stays on **Being counted** for more than 20 minutes: press **Do what is due now** in Admin → Pick a Number, then read the log of `weeklyQuizTick`.
 
 **Must never happen:** a right answer, a score or a total shown before the quiz closes; two people with the same number; a real name in the list of winners.
 
 **Related:** articles `rondconnect-weekly-quiz`, `admin-weekly-quiz` and `dev-weekly-quiz`.
+
+---
+
+## ZPLT-DEM-001 to 007: the demo space
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (**Administration → Demo**, and every page of a demo) |
+| Severity | Low; ZPLT-DEM-003 is Medium |
+| Where | /partner/org/{id}/settings, /partner/org/demo_{id}/… |
+| Since | 2027-01-01 (staging only) |
+
+| Error ID | Message shown | What to do |
+| --- | --- | --- |
+| ZPLT-DEM-001 | "This is the demo: nothing is sent from here. Open your own organization to do this." | Correct: email, invitations and requests to Zebron do not leave a demo. **Go to my organization** |
+| ZPLT-DEM-002 | "The demo is being prepared. Wait a moment and try again." | Somebody else just switched it on or started it again. Wait a minute. After ten minutes it can be started anew |
+| ZPLT-DEM-003 | "The demo could not be prepared. Your own data is not affected. Try again in a few minutes." | Try **Switch on** again; it begins from the start. If it repeats, the log of `demoSpaceAction` ("Demo space: filling failed") names the step of the example |
+| ZPLT-DEM-004 | "The demo is not available yet." | Admin → Control Center → Applications → **Demo space** is off, or no application is ticked |
+| ZPLT-DEM-005 | "Only the owner and administrators can change the demo." | Correct for everyone else. Ask the owner |
+| ZPLT-DEM-006 | "Finish setting up your organization first." | The organization is not active yet: finish the set-up |
+| ZPLT-DEM-007 | "Open your own organization to change its demo." | The demo itself was open: go to the real organization, **Administration → Demo** |
 
 ---
 
@@ -895,4 +1015,11 @@ ZEB-PLT-UM-002 §15.
 | 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | ZPLT-WRK-001 to 022: My work (staging only) |
 | 0.11 | 2026-12-31 | Zebron platform team (written with Claude) | ZPLT-WRK-001 to 022: My work is released on zebron.org |
 | 0.12 | 2026-12-31 | Zebron platform team (written with Claude) | ZPLT-QUZ-053 to 056, and the words of 004 and 017: quizzes with other numbers of questions, corrections, past quizzes |
-| 0.13 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-OFR-005 to 007: offer letters by email (staging only until released). Owner approval needed |
+| 0.13 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-OFR-005 to 007: offer letters by email (released on 1 January 2027, ZEB-PLT-RN-172). Owner approval needed |
+| 0.14 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-BIL-001 to 020: subscriptions and payments (staging only) |
+| 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions are on zebron.org since 1 January 2027 |
+| 0.16 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-QUZ-057 and 058: several quizzes and sponsors (staging only) |
+| 0.17 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-QUZ-057 and 058 are on zebron.org (ZEB-PLT-RN-180) |
+| 0.18 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-DEM-001 to 007: the demo space (staging only) |
+| 0.19 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-DEM-001 to 007 are on zebron.org |
+| 0.20 | 2027-01-02 | Zebron platform team (written with Claude) | ZPLT-RSK-001 to 024: Risk It or Keep It (staging only) |

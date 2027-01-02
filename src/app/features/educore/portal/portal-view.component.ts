@@ -59,7 +59,7 @@ type Page = 'home' | 'cards' | 'fees' | 'news' | 'dates' | 'clubs' | 'library' |
             }
             <section class="card p-4">
               <h2 class="text-navy">{{ 'Today' | t }}</h2>
-              <p class="m-0 mt-1 text-sm" data-testid="portal-today">{{ (at.today.open ? 'School is open today' : 'No school today') | t }}@if (at.today.hours; as hours) { , {{ hours.open }}–{{ hours.close }} }.
+              <p class="m-0 mt-1 text-sm" data-testid="portal-today">{{ (at.today.open ? 'School is open today' : 'No school today') | t }}{{ at.today.hours ? ', ' + at.today.hours.open + '–' + at.today.hours.close : '' }}.
                 @if (at.today.next) { {{ 'Next school day: {day}.' | t: { day: long(at.today.next) } }} }</p>
             </section>
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -86,14 +86,14 @@ type Page = 'home' | 'cards' | 'fees' | 'news' | 'dates' | 'clubs' | 'library' |
             <section class="card p-4">
               <div class="flex items-center gap-2"><h2 class="flex-1 text-navy">{{ 'Messages from the school' | t }}</h2>@if (at.newsCount) { <button type="button" class="min-h-9 text-sm font-semibold text-brand hover:underline" (click)="show('news')">{{ 'Show all ({count})' | t: { count: at.newsCount } }}</button> }</div>
               <ul class="lines text-sm" data-testid="portal-news">
-                @for (item of at.news; track item.id) { <li class="py-2"><strong class="block" translate="no">@if (item.important) { <span class="text-red-700">{{ 'Important' | t }}: </span> }{{ either(item.title) }}</strong><span translate="no">{{ either(item.body) }}</span></li> }
+                @for (item of at.news; track item.id) { <li class="py-2"><strong class="block" translate="no">@if (item.important) { <span class="text-red-700">{{ 'Important:' | t }} </span> }{{ either(item.title) }}</strong><span translate="no">{{ either(item.body) }}</span></li> }
                 @empty { <li class="py-2 text-slate-600">{{ 'No message now.' | t }}</li> }
               </ul>
             </section>
             <section class="card p-4">
               <div class="flex items-center gap-2"><h2 class="flex-1 text-navy">{{ 'Next dates' | t }}</h2><button type="button" class="min-h-9 text-sm font-semibold text-brand hover:underline" (click)="show('dates')">{{ 'View calendar' | t }}</button></div>
               <ul class="lines text-sm">
-                @for (item of at.dates; track $index) { <li class="py-2"><strong class="block" translate="no">{{ either(item) }}</strong>{{ days(item) }}@if (item.start) { , {{ item.start }} }</li> } @empty { <li class="py-2 text-slate-600">{{ 'No date for now.' | t }}</li> }
+                @for (item of at.dates; track $index) { <li class="py-2"><strong class="block" translate="no">{{ either(item) }}</strong>{{ days(item) }}{{ item.start ? ', ' + item.start : '' }}</li> } @empty { <li class="py-2 text-slate-600">{{ 'No date for now.' | t }}</li> }
               </ul>
             </section>
           }
@@ -139,7 +139,7 @@ type Page = 'home' | 'cards' | 'fees' | 'news' | 'dates' | 'clubs' | 'library' |
           @case ('dates') {
             @if (dates(); as all) {
               <section class="card p-4"><h2 class="text-navy">{{ 'School calendar' | t }} <span class="font-normal" translate="no">{{ all.year }}</span></h2>
-                <ul class="lines text-sm">@for (item of all.dates; track $index) { <li class="flex gap-3 py-2"><mat-icon class="shrink-0 text-brand" aria-hidden="true">{{ eventLooks[item.kind].icon }}</mat-icon><span><strong class="block" translate="no">{{ either(item) }}</strong>{{ days(item) }}@if (item.start) { , {{ item.start }}@if (item.end) { –{{ item.end }} } }@if (item.place) { · <span translate="no">{{ item.place }}</span> }</span></li> } @empty { <li class="py-2">{{ 'No date for now.' | t }}</li> }</ul></section>
+                <ul class="lines text-sm">@for (item of all.dates; track $index) { <li class="flex gap-3 py-2"><mat-icon class="shrink-0 text-brand" aria-hidden="true">{{ eventLooks[item.kind].icon }}</mat-icon><span><strong class="block" translate="no">{{ either(item) }}</strong>{{ days(item) }}{{ item.start ? ', ' + item.start + (item.end ? '–' + item.end : '') : '' }}@if (item.place) { · <span translate="no">{{ item.place }}</span> }</span></li> } @empty { <li class="py-2">{{ 'No date for now.' | t }}</li> }</ul></section>
               @if (all.week; as week) { <section class="card p-4"><h2 class="text-navy">{{ 'Hours' | t }}</h2><dl class="m-0 mt-1 grid gap-1 text-sm">@for (hours of week; track $index) { <div class="flex justify-between"><dt>{{ weekdays[$index] | t }}</dt><dd class="m-0">@if (hours) { {{ hours.open }}–{{ hours.close }} } @else { {{ 'Closed' | t }} }</dd></div> }</dl></section> }
             }
           }
@@ -173,7 +173,7 @@ type Page = 'home' | 'cards' | 'fees' | 'news' | 'dates' | 'clubs' | 'library' |
           }
         }
       </div>
-      <nav class="sticky bottom-[calc(var(--zb-app-nav-offset,0px)+0.5rem)] z-10 mt-4 flex rounded-2xl border border-slate-200 bg-white p-1 shadow-lg print:hidden" [attr.aria-label]="'School' | t" data-testid="portal-nav">
+      <nav class="sticky bottom-[calc(var(--zb-app-nav-offset,0px)+0.5rem)] z-10 mr-20 mt-4 flex rounded-2xl border border-slate-200 bg-white p-1 shadow-lg print:hidden sm:mr-60 lg:mr-20 xl:mr-0" [attr.aria-label]="'School' | t" data-testid="portal-nav">
         @for (item of bar(); track item.page) {
           <button type="button" class="flex min-h-12 flex-1 flex-col items-center justify-center rounded-xl text-xs font-semibold" [class]="inBar() === item.page ? 'bg-brand-soft text-brand' : 'text-slate-600'" [attr.aria-current]="inBar() === item.page ? 'page' : null" (click)="show(item.page)"><mat-icon aria-hidden="true">{{ item.icon }}</mat-icon>{{ item.label | t }}</button>
         }

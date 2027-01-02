@@ -61,7 +61,7 @@ const empty = (off = false): Form => ({ off, en: '', fr: '', kind: 'event', from
                 <li class="flex items-center gap-3 py-2 text-sm">
                   <mat-icon class="shrink-0" [class]="item.kind === 'off' ? 'text-slate-400' : 'text-brand'" aria-hidden="true">{{ looks[item.kind].icon }}</mat-icon>
                   <span class="min-w-0 flex-1"><strong class="block" translate="no">{{ either(item) }}</strong>
-                    <span class="block text-xs text-slate-600">{{ days(item) }}@if (item.start) { , {{ item.start }}@if (item.end) { –{{ item.end }} } }@if (item.place) { · <span translate="no">{{ item.place }}</span> }</span>
+                    <span class="block text-xs text-slate-600">{{ days(item) }}{{ item.start ? ', ' + item.start + (item.end ? '–' + item.end : '') : '' }}@if (item.place) { · <span translate="no">{{ item.place }}</span> }</span>
                     <span class="block text-xs text-slate-500">{{ looks[item.kind].label | t }}@if (!item.families) { · {{ 'Staff only' | t }} }</span></span>
                   @if (changes() && item.kind !== 'term') {
                     <button type="button" class="rounded-md p-1 text-slate-500 hover:bg-slate-100" (click)="edit(item)" [attr.aria-label]="'Change {name}' | t: { name: either(item) }"><mat-icon>edit</mat-icon></button>
@@ -84,8 +84,10 @@ const empty = (off = false): Form => ({ off, en: '', fr: '', kind: 'event', from
                   @if (changes()) {
                     <label class="flex w-28 items-center gap-2"><input type="checkbox" [name]="'on' + index" [ngModel]="!!week()[index]" (ngModelChange)="day(index, $event)" />{{ name | t }}</label>
                     @if (week()[index]; as hours) {
+                      <span class="flex items-center gap-1">
                       <input class="h-9 rounded-lg border border-slate-300 bg-white px-1" type="time" [name]="'open' + index" [(ngModel)]="hours.open" [attr.aria-label]="('Opens' | t) + ', ' + (name | t)" required />–
                       <input class="h-9 rounded-lg border border-slate-300 bg-white px-1" type="time" [name]="'close' + index" [(ngModel)]="hours.close" [attr.aria-label]="('Closes' | t) + ', ' + (name | t)" required />
+                      </span>
                     } @else { <span class="text-slate-500">{{ 'Closed' | t }}</span> }
                   } @else if (calendar().week) {
                     <span class="w-28">{{ name | t }}</span><span>@if (week()[index]; as hours) { {{ hours.open }}–{{ hours.close }} } @else { {{ 'Closed' | t }} }</span>

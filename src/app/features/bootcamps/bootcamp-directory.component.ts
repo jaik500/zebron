@@ -50,6 +50,9 @@ interface Result {
   lowestCost: number;
 }
 
+// The route loads it from here (resolveWithPage), so it is not in the startup code.
+export { bootcampDirectoryResolver } from './bootcamp-directory.resolver';
+
 /**
  * /bootcamps: tech bootcamps for career changers and newcomers. Each is a
  * resource in the Bootcamps category; its programs (field, cost, schedule,

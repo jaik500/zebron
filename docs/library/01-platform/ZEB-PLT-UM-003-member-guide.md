@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.113
+version: 1.119
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-05
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -244,6 +244,12 @@ have open. Rules show the date since when they are in force.
   asks your organization to buy something. Write what, how many, the price or your
   best estimate, and why, then **Send for approval**. A notification tells you the
   decision.
+- **List or cards:** on the job board, press **⋮** at the right of the search box
+  and choose **List** or **Cards**; the current one has a check mark. Zebron
+  remembers it on that device. The same menu opens **My jobs**.
+
+![The job board on a phone: the ⋮ menu is open, with List (chosen), Cards and My jobs](/images/guide/jobs/board-menu.en.png)
+
 - **Save** a job (signed in); saved jobs are on **My jobs** (`/jobs/my`).
   On a job page, the **My jobs** button at the left of the green bar opens it, on
   phones and computers. Not signed in? My jobs shows **Sign in** and brings you
@@ -493,9 +499,10 @@ each, 100 documents, 500 MB in all).
 
 ### Learning games for children
 
-Five small free games for children of 4 to 12, at **/kids** (or **/cm/jeux**,
+Six small free games for children of 4 to 12, at **/kids** (or **/cm/jeux**,
 French first): counting, first letters, a tour of Cameroon, market sums in
-FCFA and a jigsaw puzzle. No account is needed, there are no ads and nothing is sent.
+FCFA, a jigsaw puzzle and riddles. No account is needed, there are no
+ads and nothing is sent.
 
 - **Search the games**, at the top, finds a game by its name or a word on its
   card, in English or French. On a phone, tap the magnifier first.
@@ -506,6 +513,9 @@ FCFA and a jigsaw puzzle. No account is needed, there are no ads and nothing is 
   place, or tap the piece and then its place. **Show the picture** helps. On a
   phone, a new piece comes each time one is placed. **The map of Cameroon** is a
   puzzle of the 10 regions; it tells the capital of each one.
+- **Riddles**: choose the age, then **10 riddles** or **Riddle of the
+  day**. After a wrong answer, **A hint** helps. The explanation comes with the
+  answer. For ages 4 to 7 each answer has a picture.
 - The stars won stay on this device;
   **Clear my stars**, at the bottom, removes them.
 
@@ -516,6 +526,8 @@ FCFA and a jigsaw puzzle. No account is needed, there are no ads and nothing is 
 ![A puzzle of 9 pieces on a phone, with some pieces in place](/images/guide/kids/puzzle.en.png)
 
 ![The map puzzle on a phone, with five regions in place](/images/guide/kids/map.en.png)
+
+![A riddle on a phone: a picture on each answer, and the hint after a wrong one](/images/guide/kids/riddles.en.png)
 
 ### Stories for children
 
@@ -736,8 +748,17 @@ week; the page says when the next one opens.
 - **Results**: about 10 minutes after closing you see your score, the right
   answers with an explanation, and how many people earned the badge.
   Nobody sees anything before.
+- **Several quizzes**: when two or more are open, **Quiz** opens
+  the page **Quizzes**: **Quizzes open now**, **Quizzes coming soon** and **Finished quizzes: my
+  results**. Press **Play the quiz** beside the one you want; **Done** means you
+  have answered. **All quizzes**, under a quiz, opens this page at any time.
+- **Sponsored by** and a name: Zebron still writes the questions. The sponsor
+  receives totals only, never your name, answers or score.
+
+![The Quizzes page: two open quizzes, one sponsored and already done, and one coming](/images/guide/quiz/quizzes.en.png)
+
 - **Badges**: the page says how many right answers earn a badge, often all of
-  them; weeks in a row make a streak. Both are on **My points** (`/rewards/me`).
+  them; Quizzes of the Week in a row make a streak. Both are on **My points** (`/rewards/me`).
 - **A wrong question**: **Report this question**. If it is withdrawn, it
   counts as right for everyone.
 - **Prizes are not switched on yet.** When they are, the page says so before
@@ -751,6 +772,33 @@ week; the page says when the next one opens.
 ![Pick your number: numbers already taken are struck out, the chosen one is green](/images/guide/quiz/pick.en.png)
 
 ![The winners, shown by nickname, with their numbers](/images/guide/quiz/winners.en.png)
+
+### Risk It or Keep It (staging only)
+
+A game of eight questions, each harder than the one before, for people of 15 and
+over. Open the **Quizzes** page (`/community/quiz/all`) and press **Risk It or
+Keep It**, or go to `/community/risk-it`. When the game is closed, the card is not
+there.
+
+1. Say your age once, then press **Start the game**. The clock starts at once.
+2. You have 30 seconds for each question. Choose, then press **This is my answer**.
+3. You begin with 100 points, and each right answer doubles them: 200, 400, up
+   to 25,600.
+4. After a right answer, choose: **Keep my points** ends the game and the points
+   count; **Risk it** asks the next question. You see its subject before you
+   choose. There is no clock here, and if you leave now your points are kept.
+5. A wrong answer, or none in time, and the points of this game are lost.
+
+![After a right answer: 400 points, the subject of the next question, and the two buttons to keep or to risk](/images/guide/risk-it/choice.en.png)
+
+- **Three games a day.** The best game of the day counts, and your four best days
+  make your points of the week. The week goes from Monday to Sunday, Cameroon time.
+- **Ranking**: the first 50 of this week and last week, by nickname or by player
+  number, never by real name. Equal points share a place. The list can be half a minute behind.
+- **If the connection fails** the clock goes on. Open the page again: the
+  question is still there if its time is not over.
+- **A wrong question**: **Report this question**, under the answer.
+- It is free, and the points are worth no money.
 
 ## 10. The blog
 
@@ -1008,14 +1056,20 @@ a few seconds, then press **Try Again**. If it stays, ask your organization.
 | 1.101 | 2026-12-31 | Zebron platform team (written with Claude) | §7: adjusting Market photos is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |
 | 1.102 | 2026-12-31 | Zebron platform team (written with Claude) | §6: pictures of My work |
 | 1.102 | 2026-12-31 | Zebron owner | Approved 1.89 to 1.102 ("approve the updated manual and staff training") |
-| 1.103 | 2026-12-31 | Zebron platform team (written with Claude) | §13: links of the sources in the help assistant are on zebron.org (ZEB-PLT-RN-155), with a picture. Owner approval needed |
-| 1.104 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |
-| 1.105 | 2026-12-31 | Zebron platform team (written with Claude) | §3: creating an account, signing in and a forgotten password, with a picture; corrected: there is no sign-in with Google. Owner approval needed |
+| 1.103 | 2026-12-31 | Zebron platform team (written with Claude) | §13: links of the sources in the help assistant are on zebron.org (ZEB-PLT-RN-155), with a picture. Approved by the Zebron owner on 1 January 2027 |
+| 1.104 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Approved by the Zebron owner on 1 January 2027 |
+| 1.105 | 2026-12-31 | Zebron platform team (written with Claude) | §3: creating an account, signing in and a forgotten password, with a picture; corrected: there is no sign-in with Google. Approved by the Zebron owner on 1 January 2027 |
 | 1.106 | 2026-12-31 | Zebron platform team (written with Claude) | §6: Your appointments and the small reminder; §12 (staging only). Approved by the Zebron owner on 31 December 2026 |
-| 1.107 | 2026-12-31 | Zebron platform team (written with Claude) | §3: **Forgot your password?** on the sign-in page, with a picture. Owner approval needed |
+| 1.107 | 2026-12-31 | Zebron platform team (written with Claude) | §3: **Forgot your password?** on the sign-in page, with a picture. Approved by the Zebron owner on 1 January 2027 |
 | 1.108 | 2026-12-31 | Zebron platform team (written with Claude) | §7: reviews of Market sellers and services, Who bought it? On staging. Approved by the Zebron owner on 31 December 2026 |
-| 1.109 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron also ticks onboarding steps (staging only until released). Owner approval needed |
+| 1.109 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron also ticks onboarding steps (staging only until released). Approved by the Zebron owner on 1 January 2027 |
 | 1.110 | 2026-12-31 | Zebron platform team (written with Claude) | §9: the Quiz of the Week has 3 to 20 questions, says how many right answers earn the badge, and can be corrected before anybody has played (staging). Approved by the Zebron owner on 31 December 2026 |
 | 1.111 | 2026-12-31 | Zebron platform team (written with Claude) | §7: the **My jobs** button on a job page. Approved by the Zebron owner on 1 January 2027 |
 | 1.112 | 2026-12-31 | Zebron platform team (written with Claude) | §7: picture of the **My jobs** button. Approved by the Zebron owner on 1 January 2027 |
 | 1.113 | 2026-12-31 | Zebron platform team (written with Claude) | §14: signed in but the sign-in page opens; Partner access unavailable. Approved by the Zebron owner on 1 January 2027 |
+| 1.114 | 2027-01-01 | Zebron platform team (written with Claude) | §7: the **⋮** menu of the job board (List, Cards, My jobs), with a picture. Owner approval needed |
+| 1.115 | 2027-01-01 | Zebron platform team (written with Claude) | §9: the page Quizzes, and quizzes with a sponsor (staging only). Owner approval needed |
+| 1.116 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
+| 1.117 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
+| 1.118 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
+| 1.119 | 2027-01-02 | Zebron platform team (written with Claude) | §9: Risk It or Keep It (staging only). Owner approval needed |

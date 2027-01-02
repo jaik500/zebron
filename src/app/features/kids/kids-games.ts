@@ -13,9 +13,9 @@
 import { formatMoney } from '../../core/country/money';
 
 export type KidsLanguage = 'fr' | 'en';
-export type KidsGameKey = 'count' | 'letters' | 'cameroon' | 'market' | 'puzzle';
-/** The games made of 10 questions; the puzzle has its own rules (puzzle.ts). */
-export type KidsQuizKey = Exclude<KidsGameKey, 'puzzle'>;
+export type KidsGameKey = 'count' | 'letters' | 'cameroon' | 'market' | 'puzzle' | 'riddles';
+/** The games made of 10 questions from here; the puzzle (puzzle.ts) and the riddles (riddles.ts) have their own file. */
+export type KidsQuizKey = Exclude<KidsGameKey, 'puzzle' | 'riddles'>;
 export type KidsAges = '4-7' | '8-12';
 /** Where the games are opened: /kids (site language) or /cm/jeux (French first). */
 export type KidsArea = 'kids' | 'cm';
@@ -41,6 +41,7 @@ export const KIDS_GAMES: readonly KidsGame[] = [
   { key: 'cameroon', slugEn: 'cameroon', slugFr: 'cameroun', ages: '8-12', emoji: '🗺️' },
   { key: 'market', slugEn: 'market', slugFr: 'marche', ages: '8-12', emoji: '🧺' },
   { key: 'puzzle', slugEn: 'puzzle', slugFr: 'puzzle', ages: '4-7', alsoAges: '8-12', emoji: '🧩' },
+  { key: 'riddles', slugEn: 'riddles', slugFr: 'devinettes', ages: '4-7', alsoAges: '8-12', emoji: '🤔' },
 ];
 
 /** Questions in one game. */
@@ -64,6 +65,13 @@ export interface KidsRound {
   /** The answer buttons, in the order shown; one of them is `answer`. */
   choices: string[];
   answer: string;
+  /** Riddles: the picture once the answer is found. */
+  foundPicture?: string;
+  /** Riddles for 4-7: a picture on each answer, for children who do not read yet. */
+  choicePictures?: Record<string, string>;
+  /** Riddles: help after a wrong answer, and the explanation once found. */
+  hint?: string;
+  why?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -89,14 +97,6 @@ export function kidsHomePath(area: KidsArea): string {
 /** A game's address in an area: /kids/count, /cm/jeux/compter. */
 export function gamePath(game: KidsGame, area: KidsArea): string {
   return `${kidsHomePath(area)}/${area === 'cm' ? game.slugFr : game.slugEn}`;
-}
-
-/**
- * Kids pages (/kids, /cm/jeux and their games): the site hides the help
- * assistant there (no chat for children).
- */
-export function isKidsRoute(url: string): boolean {
-  return /^\/(kids|cm\/jeux)(?:[/?#]|$)/.test(url);
 }
 
 // ---------------------------------------------------------------------------

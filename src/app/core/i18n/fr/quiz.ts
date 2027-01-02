@@ -154,6 +154,27 @@ export const FR_QUIZ: Readonly<Record<string, string>> = {
   'Request refused: the points came back': 'Demande refusée : les points sont revenus',
   'Redeem request, waiting for payment': 'Demande d’échange, en attente de paiement',
 
+  // Several quizzes, and quizzes with a sponsor.
+  Quizzes: 'Quiz',
+  'All quizzes': 'Tous les quiz',
+  'Quizzes open now': 'Quiz ouverts maintenant',
+  'Quizzes coming soon': 'Quiz à venir',
+  'Finished quizzes: my results': 'Quiz terminés : mes résultats',
+  'No quiz is open at the moment.': 'Aucun quiz n’est ouvert en ce moment.',
+  'Play the quiz': 'Jouer',
+  'See the answers': 'Voir les réponses',
+  'Opens on {date}': 'Ouvre le {date}',
+  '{n} questions, closes on {date}': '{n} questions, ferme le {date}',
+  'Picking is open until {date}': 'Choix des numéros jusqu’au {date}',
+  'The answers are being counted.': 'Les réponses sont en train d’être comptées.',
+  'Closed on {date}': 'Fermé le {date}',
+  'This quiz opens on {date}.': 'Ce quiz ouvre le {date}.',
+  'This quiz was cancelled.': 'Ce quiz a été annulé.',
+  'All {n} answers right earn a badge.': 'Les {n} réponses justes donnent un badge.',
+  '{pass} right answers out of {n} earn a badge.': '{pass} bonnes réponses sur {n} donnent un badge.',
+  'Sponsored by {name}': 'Offert par {name}',
+  'Visit the sponsor’s site': 'Voir le site du sponsor',
+
   // Messages of the server (error catalogue: ZPLT-QUZ).
   'Could not reach Zebron. Check your connection and try again.': 'Zebron est injoignable. Vérifiez votre connexion et réessayez.',
   'This quiz was not found.': 'Ce quiz est introuvable.',

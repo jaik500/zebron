@@ -8,19 +8,14 @@ import { partnerAdminGuard } from './core/guards/partner-admin.guard';
 import { partnerOrganizationGuard } from './core/guards/partner-organization.guard';
 import { partnerRoleGuard } from './core/guards/partner-role.guard';
 import { applicationAccessGuard } from './core/guards/application-access.guard';
-import { resourceResolver } from './features/resources/resolvers/resource.resolver';
-import { bootcampDirectoryResolver } from './features/bootcamps/bootcamp-directory.resolver';
-import { pricingResolver } from './features/pricing/pricing.service';
 import { testCenterOrganizationGuard } from './core/guards/test-center-organization.guard';
 import { leaveCourseBuilderGuard } from './features/courses/builder/leave-course-builder.guard';
 import { leaveDashboardsGuard } from './features/dashboards/leave-dashboards.guard';
 import { leaveDocumentReaderGuard } from './features/documents/leave-document-reader.guard';
 import { legacyJobSearch } from './features/jobs/job-search-params';
-import { jobResolver } from './features/jobs/resolvers/job.resolver';
-import { publicBlogFeedResolver, publicBlogPostResolver } from './features/blog/blog-public.resolvers';
-import { publicCourseCatalogResolver, publicCourseResolver } from './features/courses/course-public.resolvers';
 import { storiesOpen } from './features/stories/stories';
 import { storyExists } from './features/stories/story-exists.guard';
+import { resolveWithPage } from './core/performance/resolve-with-page';
 import { cameroonFrontDoorGuard } from './core/country/cameroon-front-door.guard';
 export const routes: Routes = [
     // =====================================================
@@ -152,7 +147,7 @@ export const routes: Routes = [
             title: 'Zebron prices',
         },
         resolve: {
-            pricing: pricingResolver,
+            pricing: resolveWithPage(() => import('./features/pricing/pricing-page.component').then((m) => m.pricingResolver)),
         },
         loadComponent: () => import('./features/pricing/pricing-page.component').then((m) => m.PricingPageComponent),
     },
@@ -173,7 +168,7 @@ export const routes: Routes = [
                 path: '',
                 pathMatch: 'full',
                 data: { blogPreloaded: true },
-                resolve: { blogFeed: publicBlogFeedResolver },
+                resolve: { blogFeed: resolveWithPage(() => import('./features/blog/pages/blog-feed.component').then((m) => m.publicBlogFeedResolver)) },
                 loadComponent: () => import('./features/blog/pages/blog-feed.component').then((m) => m.BlogFeedComponent),
             },
             {
@@ -194,7 +189,7 @@ export const routes: Routes = [
             {
                 path: ':postId',
                 data: { blogPreloaded: true },
-                resolve: { blogPost: publicBlogPostResolver },
+                resolve: { blogPost: resolveWithPage(() => import('./features/blog/pages/blog-post.component').then((m) => m.publicBlogPostResolver)) },
                 loadComponent: () => import('./features/blog/pages/blog-post.component').then((m) => m.BlogPostComponent),
             },
         ],
@@ -239,7 +234,7 @@ export const routes: Routes = [
             {
                 path: 'catalog',
                 data: { title: 'Zebron | Course catalog' },
-                resolve: { catalog: publicCourseCatalogResolver },
+                resolve: { catalog: resolveWithPage(() => import('./features/courses/pages/course-catalog.component').then((m) => m.publicCourseCatalogResolver)) },
                 loadComponent: () => import('./features/courses/pages/course-catalog.component').then((m) => m.CourseCatalogComponent),
             },
             {
@@ -293,7 +288,7 @@ export const routes: Routes = [
             },
             {
                 path: ':courseId',
-                resolve: { course: publicCourseResolver },
+                resolve: { course: resolveWithPage(() => import('./features/courses/pages/course-page.component').then((m) => m.publicCourseResolver)) },
                 loadComponent: () => import('./features/courses/pages/course-page.component').then((m) => m.CoursePageComponent),
             },
             {
@@ -367,6 +362,9 @@ export const routes: Routes = [
             title: 'Find the help you need',
             header: 'Resources',
         },
+        resolve: {
+            firstView: resolveWithPage(() => import('./features/resources/pages/resource-list/resource-list.component').then((m) => m.directoryFirstViewResolver)),
+        },
         loadComponent: () => import('./features/resources/pages/resource-list/resource-list.component').then((m) => m.ResourceListComponent),
     },
     {
@@ -378,7 +376,7 @@ export const routes: Routes = [
             header: 'Bootcamps',
         },
         resolve: {
-            bootcamps: bootcampDirectoryResolver,
+            bootcamps: resolveWithPage(() => import('./features/bootcamps/bootcamp-directory.component').then((m) => m.bootcampDirectoryResolver)),
         },
         loadComponent: () => import('./features/bootcamps/bootcamp-directory.component').then((m) => m.BootcampDirectoryComponent),
     },
@@ -390,7 +388,7 @@ export const routes: Routes = [
             title: 'Zebron | Resources',
         },
         resolve: {
-            resource: resourceResolver,
+            resource: resolveWithPage(() => import('./features/resources/pages/resource-detail/resource-detail.component').then((m) => m.resourceResolver)),
         },
         loadComponent: () => import('./features/resources/pages/resource-detail/resource-detail.component').then((m) => m.ResourceDetailComponent),
     },
@@ -438,6 +436,9 @@ export const routes: Routes = [
             title: 'Zebron | Job board',
             header: 'Job board',
         },
+        resolve: {
+            firstView: resolveWithPage(() => import('./features/jobs/pages/job-board/job-board.component').then((m) => m.jobBoardFirstViewResolver)),
+        },
         loadComponent: () => import('./features/jobs/pages/job-board/job-board.component').then((m) => m.JobBoardComponent),
     },
     {
@@ -476,7 +477,7 @@ export const routes: Routes = [
         },
         // Loaded before rendering, so the server-rendered page has the job (Google job listings).
         resolve: {
-            job: jobResolver,
+            job: resolveWithPage(() => import('./features/jobs/pages/job-detail/job-detail.component').then((m) => m.jobResolver)),
         },
         loadComponent: () => import('./features/jobs/pages/job-detail/job-detail.component').then((m) => m.JobDetailComponent),
     },
@@ -862,9 +863,15 @@ export const routes: Routes = [
         loadComponent: () => import('./features/admin/pages/quiz/quiz-admin.component').then((m) => m.QuizAdminComponent),
     },
     {
+        path: 'admin/risk-it',
+        canActivate: [adminGuard],
+        data: { title: 'Admin | Risk It or Keep It' },
+        loadComponent: () => import('./features/admin/pages/ladder/ladder-admin.component').then((m) => m.LadderAdminComponent),
+    },
+    {
         path: 'admin/quiz/:weekId',
         canActivate: [adminGuard],
-        data: { title: 'Admin | Weekly quiz' },
+        data: { title: 'Admin | Quiz' },
         loadComponent: () => import('./features/admin/pages/quiz/quiz-admin-week.component').then((m) => m.QuizAdminWeekComponent),
     },
     {
@@ -1067,13 +1074,34 @@ export const routes: Routes = [
         loadComponent: () => import('./features/community/pages/community-people/community-people.component').then((m) => m.CommunityPeopleComponent),
     },
     { path: 'community/members', redirectTo: '/community/people', pathMatch: 'full' },
-    // The Quiz of the Week (ZEB-PLT-STR-002, phase 1)
+    // Risk It or Keep It (ZEB-PLT-STR-003, section 5)
+    {
+        path: 'community/risk-it',
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
+        data: {
+            featureKey: 'community',
+            title: 'Zebron | Risk It or Keep It',
+            header: 'RondConnect',
+        },
+        loadComponent: () => import('./features/ladder/ladder.component').then((m) => m.LadderComponent),
+    },
+    // The quizzes (ZEB-PLT-STR-002, phase 1; ZEB-PLT-STR-003, 4.2): the one to play now, one by its address, or all of them
+    {
+        path: 'community/quiz/:weekId',
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
+        data: {
+            featureKey: 'community',
+            title: 'Zebron | Quizzes',
+            header: 'RondConnect',
+        },
+        loadComponent: () => import('./features/quiz/weekly-quiz.component').then((m) => m.WeeklyQuizComponent),
+    },
     {
         path: 'community/quiz',
         canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
         data: {
             featureKey: 'community',
-            title: 'Zebron | Quiz of the Week',
+            title: 'Zebron | Quizzes',
             header: 'RondConnect',
         },
         loadComponent: () => import('./features/quiz/weekly-quiz.component').then((m) => m.WeeklyQuizComponent),
@@ -2415,6 +2443,17 @@ export const routes: Routes = [
             title: 'Admin | Prices',
         },
         loadComponent: () => import('./features/admin/pages/pricing/pricing-admin.component').then((m) => m.PricingAdminComponent),
+    },
+    // -----------------------------------------------------
+    // ADMIN SUBSCRIPTIONS (paid by hand, ZEB-PLT-ARC-010)
+    // -----------------------------------------------------
+    {
+        path: 'admin/subscriptions',
+        canActivate: [adminGuard],
+        data: {
+            title: 'Admin | Subscriptions',
+        },
+        loadComponent: () => import('./features/admin/pages/subscriptions/subscriptions-admin.component').then((m) => m.SubscriptionsAdminComponent),
     },
     // -----------------------------------------------------
     // ADMIN HELP ASSISTANT SETTINGS

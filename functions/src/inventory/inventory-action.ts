@@ -726,7 +726,8 @@ async function tickets(context: Context, data: Data): Promise<Data> {
 
 // ------------------------------------------------------------ the callable
 
-const ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> = {
+/** Also called by the demo space (demo/demo-inventory.ts), which fills its example through them. */
+export const INVENTORY_ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> = {
   setup, saveSettings, saveFoundPage, saveType, saveRelationshipTypes, saveLocation, saveItem, createCi, updateCi, importCis,
   move, relocate, setStatus, confirm, link, print, people, tickets,
   unlink: (context, data) => changeLink(context, data, "unlink"),
@@ -738,7 +739,7 @@ const ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> =
 export async function runInventoryAction(request: CallableRequest<unknown>): Promise<Data> {
   const data = (request.data ?? {}) as Data;
   const organizationId = typeof data.organizationId === "string" && ID.test(data.organizationId) ? data.organizationId : "";
-  const action = Object.prototype.hasOwnProperty.call(ACTIONS, String(data.op)) ? ACTIONS[String(data.op)] : null;
+  const action = Object.prototype.hasOwnProperty.call(INVENTORY_ACTIONS, String(data.op)) ? INVENTORY_ACTIONS[String(data.op)] : null;
   if (!organizationId || !action) throw new HttpsError("invalid-argument", "Unknown action.");
   if (!request.auth) throw new HttpsError("unauthenticated", "You must be signed in.");
   let limited = false;

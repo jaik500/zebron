@@ -13,6 +13,9 @@ import { BlogCardComponent } from '../components/blog-card.component';
 import { BlogHeaderComponent } from '../components/blog-header.component';
 import { ChipScrollerComponent } from '../../../shared/components/chip-scroller/chip-scroller.component';
 
+// The route loads it from here (resolveWithPage), so it is not in the startup code.
+export { publicBlogFeedResolver } from '../blog-public.resolvers';
+
 /** The blog feed for one section: Public, an organization, or Internal. */
 @Component({
   selector: 'app-blog-feed',
@@ -89,7 +92,8 @@ import { ChipScrollerComponent } from '../../../shared/components/chip-scroller/
               }
 
               @if (store.otherPosts().length) {
-                <div class="grid gap-4 sm:grid-cols-2">
+                <!-- grid-cols-1: without it one long author line makes every card wider than the phone. -->
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   @for (post of store.otherPosts(); track post.id) {
                     <app-blog-card [post]="post" [basePath]="context.basePath" />
                   }

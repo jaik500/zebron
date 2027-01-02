@@ -3,11 +3,11 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.53
+version: 1.60
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-31
+approved_on: 2027-01-01
 created: 2026-12-05
 last_reviewed: 2026-12-31
 next_review: 2027-06-06
@@ -404,6 +404,54 @@ pouvez être plus strict pour **Zebron POS** et **Équipements et inventaire**.
 - Une vente déjà faite à la caisse est toujours acceptée : aucune vente n'est perdue.
 - Chaque changement figure dans le journal d'audit.
 
+### Essayer Zebron avec une démo (propriétaires et administrateurs)
+
+> Si **Démo** affiche « La démo n’est pas encore disponible. », Zebron ne l’a pas encore ouverte.
+
+La démo est une deuxième organisation avec des données inventées : un petit
+supermarché avec des produits, des fournisseurs, des commandes et du matériel dans
+**Équipements et inventaire**. Vous pouvez tout y essayer, modifier et supprimer.
+Vos propres données ne changent jamais, rien n’est envoyé à personne, et c’est
+gratuit.
+
+1. Ouvrez **Administration** et dépliez **Démo**.
+2. La page nomme les applications avec des exemples ; les autres n’en ont pas
+   encore. Choisissez **Activer**. La préparation peut prendre une minute.
+3. Choisissez **Ouvrir la démo**, ou le nom d’une application pour y aller
+   directement. Elle est aussi dans la liste de vos
+   organisations, après la vôtre, sous le nom « Mon magasin (Démo) ».
+4. Une bande jaune sur chaque page dit **Démo : rien ici n’est réel.** Pour
+   revenir, choisissez **Aller à mon organisation** (sur un téléphone :
+   **Quitter la démo**).
+
+![Administration → Démo : la démo est activée](/images/guide/demo/demo-switch.fr.png)
+
+![Le stock dans la démo, sous la bande jaune](/images/guide/demo/demo-band.fr.png)
+
+| Vous voulez | Faites ceci dans **Administration → Démo** de votre propre organisation |
+| --- | --- |
+| Remettre les exemples | **Recommencer**. Ce que vous avez fait dans la démo est supprimé ; Zebron demande d’abord |
+| Fermer la démo | **Désactiver**. Elle est gardée 30 jours, puis supprimée. **Activer** la fait revenir |
+| Laisser le personnel s’exercer | Cochez **Le personnel peut aussi utiliser la démo**. Sinon, seuls les gestionnaires, les administrateurs et les propriétaires la voient |
+
+- **Nouveaux exemples : ...** sur la page veut dire qu’une application a été ajoutée
+  après la préparation de votre démo. **Recommencer** la fait entrer.
+- Chacun a dans la démo le même rôle que dans votre organisation.
+- Depuis la démo, vous ne pouvez pas envoyer d’e-mail, inviter quelqu’un ni
+  demander un service à Zebron.
+- Les papiers et fichiers faits dans la démo portent le mot DEMO.
+- N’y saisissez pas de vrais noms, prix ou clients. Rien ne peut passer de la
+  démo à votre propre organisation.
+- Une démo que personne n’ouvre pendant 60 jours est désactivée ; le propriétaire
+  reçoit un avis dans la cloche une semaine avant.
+
+**La caisse dans la démo** (en test sur le site d’essai de Zebron, pas encore sur
+zebron.org) : le magasin inventé a aussi une caisse, avec des prix et 30 jours de ventes.
+Ouvrez **Zebron POS** dans la démo. Elle s’ouvre à sa propre adresse web et demande une
+connexion de plus. **Recommencer** et **Désactiver** suppriment aussi ce que chaque
+tablette gardait de la démo, quand elle est en ligne. Pour que les caissiers s’exercent,
+cochez **Le personnel peut aussi utiliser la démo**. Plus : le manuel Zebron POS, §4.
+
 ## 7. Personnalisation (propriétaires et administrateurs)
 
 1. Ouvrez **Administration**, puis **Apparence → Afficher**.
@@ -487,7 +535,7 @@ change pendant la saisie. **Enregistrer la lettre** la garde avec la
 candidature ; un nouvel enregistrement crée une nouvelle révision (elle n’est
 alors plus marquée comme envoyée). Il y a deux façons de l’envoyer :
 
-- **Envoyer par e-mail** (staging seulement jusqu’à la mise en ligne) :
+- **Envoyer par e-mail** :
   vérifiez l’adresse du candidat, choisissez **Envoyer depuis** (la messagerie
   RH si vous en avez une, ou votre organisation), lisez le message et ouvrez
   **Voir le PDF joint**, puis appuyez sur **Envoyer la lettre**. Zebron envoie le
@@ -618,6 +666,27 @@ Un tarif sur la page Tarifs (montants d’exemple) :
 
 Les demandes du propriétaire vont directement à Zebron. Le demandeur ou le
 propriétaire peut **Retirer la demande** tant qu’elle est ouverte.
+
+**Votre abonnement** (seulement quand Zebron en a commencé un pour votre organisation)
+
+Quand Zebron a ouvert un abonnement pour votre organisation, Contrat et
+facturation montre une carte **Abonnement** : la formule, son prix, **Payé
+jusqu’au**, et **Factures et reçus** à télécharger en PDF.
+
+1. Zebron envoie chaque facture par e-mail au contact de facturation et aux
+   propriétaires, 7 jours avant le jour du paiement, et vous le rappelle le jour
+   même.
+2. Payez comme indiqué sous **Comment payer**, en dehors de Zebron, et donnez le
+   numéro de la facture. Il n’y a pas de bouton de paiement.
+3. Zebron enregistre votre paiement et envoie le reçu par e-mail. **Payé
+   jusqu’au** passe à la nouvelle date.
+
+![La carte Abonnement sur un téléphone : une facture attend, avec le dernier jour avant la pause et comment payer](/images/guide/subscriptions/card.fr.png)
+
+Sans paiement, les applications de la formule restent actives 7 jours de plus,
+puis elles sont mises en pause. **Vos données ne sont jamais supprimées pour un
+retard de paiement.** Les applications reviennent quand Zebron enregistre votre
+paiement, et la nouvelle période commence le jour où l’argent est arrivé.
 
 **Résilier le contrat** (propriétaire)
 
@@ -971,17 +1040,24 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.38 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.39 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : images de Mon équipe et de Donner une tâche |
 | 1.39 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.33 à 1.39 (« approve the updated manual and staff training ») |
-| 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : Les rendez-vous de votre personnel, Mes rendez-vous et le rappel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis sur la boutique de l’organisation sur le Marché. Sur staging. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.43 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche lui-même les étapes du compte et de la formation ; Assigner une formation ? sur la fiche (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.43 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche lui-même les étapes du compte et de la formation ; Assigner une formation ? sur la fiche (staging seulement jusqu’à la mise en ligne). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.44 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : signalements d’un problème depuis une caisse (en test) ; un gestionnaire peut transmettre sa propre demande. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.45 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : la page de réservation montre la barre de Zebron aux personnes connectées, **Aller sur Zebron** aux clients, et **Visiter notre site**. Approbation du propriétaire nécessaire |
-| 1.46 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Assigner une formation ? indique à une organisation sans les cours comment les demander (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.45 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : la page de réservation montre la barre de Zebron aux personnes connectées, **Aller sur Zebron** aux clients, et **Visiter notre site**. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.46 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Assigner une formation ? indique à une organisation sans les cours comment les demander (staging seulement jusqu’à la mise en ligne). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.47 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : choisir le personnel des rendez-vous dans la liste Nom (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.48 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : où se trouve **Assigner** (trois points d’un cours publié) ; deux images. Approbation du propriétaire nécessaire |
+| 1.48 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : où se trouve **Assigner** (trois points d’un cours publié) ; deux images. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.49 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.50 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le menu ⋮ de la page de réservation sur téléphone. Approbation du propriétaire nécessaire |
-| 1.51 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le lien vers le site sur la page de réservation vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
-| 1.52 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7, §12 : assigner un cours Zebron à des personnes (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
-| 1.53 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : **Envoyer par e-mail** pour les lettres d’offre, avec images (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.50 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le menu ⋮ de la page de réservation sur téléphone. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.51 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le lien vers le site sur la page de réservation vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.52 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7, §12 : assigner un cours Zebron à des personnes (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.53 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : **Envoyer par e-mail** pour les lettres d’offre, avec images (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.54 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la carte Abonnement, factures, reçus, rappels et pauses (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.55 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |
+| 1.56 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Essayer Zebron avec une démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.57 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : deux images de la démo ; sa place dans la liste. Approbation du propriétaire nécessaire |
+| 1.58 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la démo est sur zebron.org, une fois ouverte par Zebron. Approbation du propriétaire nécessaire |
+| 1.59 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la page de la démo nomme ses applications. Approbation du propriétaire nécessaire |
+| 1.60 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la caisse dans la démo (en test). Approbation du propriétaire nécessaire |

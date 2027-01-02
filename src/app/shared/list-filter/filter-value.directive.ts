@@ -9,6 +9,8 @@ import { ListFilterMenuService } from './list-filter-menu';
 const FUNNEL_SVG =
   '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1v-7.5z"/></svg>';
 
+const BUTTON_CLASS = 'zb-filter-value__button';
+
 /**
  * Marks a value in a list as filterable:
  *
@@ -43,14 +45,17 @@ export class FilterValueDirective implements OnInit, OnDestroy {
     const target = this.zbFilterValue();
     const label = this.i18n.t('Filter by {0}: {1}', [target.fieldLabel, target.valueLabel || String(target.value ?? '')]);
 
-    const button = this.renderer.createElement('button') as HTMLButtonElement;
+    // On a page drawn by the server the button is already there: a second one would leave a gap.
+    const host = this.host.nativeElement;
+    const drawn = Array.from(host.children).find((child) => child.classList.contains(BUTTON_CLASS)) as HTMLButtonElement | undefined;
+    const button = drawn ?? (this.renderer.createElement('button') as HTMLButtonElement);
     this.renderer.setAttribute(button, 'type', 'button');
-    this.renderer.setAttribute(button, 'class', 'zb-filter-value__button');
+    this.renderer.setAttribute(button, 'class', BUTTON_CLASS);
     this.renderer.setAttribute(button, 'aria-label', label);
     this.renderer.setAttribute(button, 'aria-haspopup', 'menu');
     this.renderer.setAttribute(button, 'title', label);
     this.renderer.setProperty(button, 'innerHTML', FUNNEL_SVG);
-    this.renderer.appendChild(this.host.nativeElement, button);
+    if (!drawn) this.renderer.appendChild(host, button);
     this.button = button;
 
     this.stopListening = this.renderer.listen(button, 'click', (event: MouseEvent) => {

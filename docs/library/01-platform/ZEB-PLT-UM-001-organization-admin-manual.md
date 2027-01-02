@@ -3,11 +3,11 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.53
+version: 1.60
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-31
+approved_on: 2027-01-01
 created: 2026-12-05
 last_reviewed: 2026-12-31
 next_review: 2027-06-06
@@ -374,6 +374,51 @@ stricter for **Zebron POS** and **Assets & Inventory**.
 - A sale already made on a till is always accepted, so no sale is lost.
 - Every change is in the audit log.
 
+### Trying Zebron with a demo (owners and administrators)
+
+> If **Demo** says "The demo is not available yet.", Zebron has not opened it yet.
+
+The demo is a second organization with invented data: a small supermarket with
+products, suppliers, orders and equipment in **Assets & Inventory**. You can
+press, change and delete everything in it. Your own data never changes, nothing
+is sent to anyone, and it is free.
+
+1. Open **Administration** and expand **Demo**.
+2. The page names the applications with examples; the others have none yet.
+   Choose **Switch on**. Preparing it can take a minute.
+3. Choose **Open the demo**, or the name of an application to go straight to it.
+   It is also in your list of organizations, after
+   your own, as "My shop (Demo)".
+4. A yellow band on every page says **Demo: nothing here is real.** To go back,
+   choose **Go to my organization** (on a phone: **Leave the demo**).
+
+![Administration → Demo: the demo is on](/images/guide/demo/demo-switch.en.png)
+
+![The stock in the demo, under the yellow band](/images/guide/demo/demo-band.en.png)
+
+| You want to | Do this in **Administration → Demo** of your own organization |
+| --- | --- |
+| Put the examples back | **Start again**. What you did in the demo is deleted; it asks first |
+| Close the demo | **Switch off**. It is kept for 30 days, then deleted. **Switch on** brings it back |
+| Let staff practice | Tick **Staff may use the demo too**. Otherwise only managers, administrators and owners see it |
+
+- **New examples: ...** on the page means that an application was added after your
+  demo was prepared. **Start again** brings it in.
+- Everyone has the same role in the demo as in your organization.
+- From the demo you cannot send email, invite people or ask Zebron for a service.
+- Papers and files made in the demo say DEMO.
+- Do not type real names, prices or customers there. Nothing can be moved from
+  the demo to your own organization.
+- A demo nobody opens for 60 days is switched off; the owner gets a notice in
+  the bell a week before.
+
+**The till in the demo** (being tested on Zebron's test site, not on zebron.org yet):
+the invented shop also has a till with prices and 30 days of sales. Open **Zebron POS**
+in the demo. It opens at its own web address and asks you to sign in once more. **Start
+again** and **Switch off** also remove what each tablet kept of the demo, when it is
+online. To let cashiers practise, tick **Staff may use the demo too**. More: the Zebron
+POS manual, §4.
+
 ## 7. Branding (owners and administrators)
 
 1. Open **Administration**, then **Appearance → Show**.
@@ -443,7 +488,7 @@ the preview changes as you type. **Save letter** keeps it with the
 application; saving again makes a new revision (it is then no longer marked
 as sent). There are two ways to send it:
 
-- **Send by email** (staging only until released): check the candidate's
+- **Send by email**: check the candidate's
   address, choose **Send from** (the HR mailbox when you have one, or your
   organization), look at the message and **See the attached PDF**, then press
   **Send the letter**. Zebron emails the PDF and marks the letter as sent.
@@ -559,6 +604,26 @@ A price on the Prices page (example amounts):
 
 Owner requests go straight to Zebron. The requester or the owner can
 **Withdraw** an open request.
+
+**Your subscription** (only when Zebron has started one for your organization)
+
+When Zebron has started a subscription for your organization, Contract &
+Billing shows a **Subscription** card: the package, its price, **Paid until**,
+and **Invoices and receipts** to download as PDF.
+
+1. Zebron emails each invoice to the billing contact and the owners, 7 days
+   before the payment day, and reminds you on the day.
+2. Pay as written under **How to pay**, outside Zebron, and give the invoice
+   number. There is no payment button.
+3. Zebron records your payment and emails the receipt. **Paid until** moves to
+   the new date.
+
+![The Subscription card on a phone: an invoice is waiting, with the last day before a pause and how to pay](/images/guide/subscriptions/card.en.png)
+
+Without payment, the applications of the package stay on for 7 more days, then
+they are paused. **Your data is never deleted because of a late payment.** The
+applications come back when Zebron records your payment, and the new period
+starts on the day your money arrived.
 
 **Terminating the contract** (owner)
 
@@ -883,17 +948,24 @@ reason on that page; contact Zebron.
 | 1.38 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.39 | 2026-12-31 | Zebron platform team (written with Claude) | §5: pictures of My team and Give a task |
 | 1.39 | 2026-12-31 | Zebron owner | Approved 1.33 to 1.39 ("approve the updated manual and staff training") |
-| 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Owner approval needed |
+| 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | My work is released on zebron.org. Approved by the Zebron owner on 1 January 2027 |
 | 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | §5: Appointments of your staff, My appointments and the reminder (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | §12: reviews of the organization's shop on Market. On staging. Approved by the Zebron owner on 31 December 2026 |
-| 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron ticks the account and training steps itself; Assign training? on the record (staging only until released). Owner approval needed |
+| 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Zebron ticks the account and training steps itself; Assign training? on the record (staging only until released). Approved by the Zebron owner on 1 January 2027 |
 | 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §8: reports of a problem from a till (being tested); a manager can pass on their own request. Approved by the Zebron owner on 31 December 2026 |
-| 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the booking page shows Zebron's bar to people signed in, **Go to Zebron** to customers, and **Visit our website**. Owner approval needed |
-| 1.46 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Assign training? tells an organization without Courses how to request it (staging only until released). Owner approval needed |
+| 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the booking page shows Zebron's bar to people signed in, **Go to Zebron** to customers, and **Visit our website**. Approved by the Zebron owner on 1 January 2027 |
+| 1.46 | 2026-12-31 | Zebron platform team (written with Claude) | §7: Assign training? tells an organization without Courses how to request it (staging only until released). Approved by the Zebron owner on 1 January 2027 |
 | 1.47 | 2026-12-31 | Zebron platform team (written with Claude) | §5: choose staff for online booking in the Name list (staging only). Approved by the Zebron owner on 31 December 2026 |
-| 1.48 | 2026-12-31 | Zebron platform team (written with Claude) | §7: where **Assign** is (three dots of a published course); two pictures. Owner approval needed |
+| 1.48 | 2026-12-31 | Zebron platform team (written with Claude) | §7: where **Assign** is (three dots of a published course); two pictures. Approved by the Zebron owner on 1 January 2027 |
 | 1.49 | 2026-12-31 | Zebron platform team (written with Claude) | §8: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
-| 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the ⋮ menu of the booking page on phones. Owner approval needed |
-| 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the website link of the booking page comes from the booking settings (staging only until released). Owner approval needed |
-| 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | §7, §12: assigning a Zebron course to people (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
-| 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §7, §11: **Send by email** for offer letters, with pictures (staging only until released). Owner approval needed |
+| 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the ⋮ menu of the booking page on phones. Approved by the Zebron owner on 1 January 2027 |
+| 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | §5: the website link of the booking page comes from the booking settings (staging only until released). Approved by the Zebron owner on 1 January 2027 |
+| 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | §7, §12: assigning a Zebron course to people (released on 1 January 2027, ZEB-PLT-RN-170). Approved by the Zebron owner on 1 January 2027 |
+| 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §7, §11: **Send by email** for offer letters, with pictures (released on 1 January 2027, ZEB-PLT-RN-172). Approved by the Zebron owner on 1 January 2027 |
+| 1.54 | 2027-01-01 | Zebron platform team (written with Claude) | §8: the Subscription card, invoices, receipts, reminders and pauses (staging only). Owner approval needed |
+| 1.55 | 2027-01-01 | Zebron platform team (written with Claude) | §8: Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
+| 1.56 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Trying Zebron with a demo (staging only). Owner approval needed |
+| 1.57 | 2027-01-01 | Zebron platform team (written with Claude) | §6: two pictures of the demo; its place in the list. Owner approval needed |
+| 1.58 | 2027-01-01 | Zebron platform team (written with Claude) | §6: the demo is on zebron.org, once Zebron has opened it. Owner approval needed |
+| 1.59 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the demo page names its applications. Owner approval needed |
+| 1.60 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the till in the demo (being tested). Owner approval needed |

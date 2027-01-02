@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.7
+version: 1.9
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -96,6 +96,15 @@ l'application, ou les modifications et retraits, à des rôles plus élevés
 boutons, ou « Les administrateurs de votre organisation ont limité cela pour votre rôle.
 (ZINV-ACC-005) ». **Mes équipements** et vos propres demandes d'achat restent toujours
 disponibles. Demandez à un administrateur s'il vous en faut plus.
+
+### Voir d’abord un exemple
+
+Avant **Configurer**, Zebron peut demander à un administrateur **Voulez-vous
+d’abord voir un exemple ?** **Voir un exemple** ouvre **Administration → Démo** :
+une deuxième organisation avec un magasin déjà rempli (des produits à deux
+endroits, des fournisseurs, une commande arrivée en partie, une demande à
+approuver, un comptage à faire, et du matériel à entretenir). Rien de ce que vous
+y faites ne touche votre propre stock.
 
 ## 3. Le registre (Équipements)
 
@@ -890,3 +899,5 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 1.6 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 18 : exporter et supprimer les données. Approbation du propriétaire nécessaire |
 | 1.7 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : scanner de nouveau un article, et quantités mal affichées en décembre 2026. Approbation du propriétaire nécessaire |
 | 1.7 | 2026-12-26 | Zebron owner | Approuvé 1.7, avec les changements de 1.4 à 1.6 ("approve") |
+| 1.8 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §2 : Voir d’abord un exemple, la démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.9 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §2 : la démo est sur zebron.org, une fois ouverte par Zebron. Approbation du propriétaire nécessaire |

@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.55
+version: 1.68
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-31
+approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -48,6 +48,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Calculateur d'impôts et de salaire | Estime le salaire et l’impôt | Tout le monde | /tax-calculator | ✔ | 2 | Page Toutes les applications |
 | Zebron Kids | Jeux éducatifs, sans compte | Enfants | /kids, /cm/jeux | ✔ | 2 | Article « Zebron Kids » |
 | Zebron Kids : puzzle | Puzzles de 4 à 25 pièces, six images, et la carte des 10 régions du Cameroun | Enfants | /kids/puzzle, /cm/jeux/puzzle | ✔ | 2 | Articles « Zebron Kids » et « Training: help a child with the jigsaw puzzle » |
+| Zebron Kids : devinettes | 60 devinettes pour deux âges, un indice, une explication, une devinette du jour | Enfants | /kids/riddles, /cm/jeux/devinettes | ✔ | 2 | Articles « Zebron Kids » et « Training: play riddles with a child » |
 | Histoires Zebron | Six histoires à lire, à écouter ou à imprimer, sans compte | Enfants, parents, enseignants | /stories, /cm/histoires | ✔ | 2 | Article « Zebron Stories » |
 | Blog | Actualités et guides, avec commentaires | Tout le monde | /blog | ✔ | 2 | UM-003 §10 |
 | Avis de la page d’accueil | Les gens notent Zebron, l’équipe approuve | Personnes connectées | Page d’accueil | ✔ | 2 | UM-002 §10 |
@@ -64,7 +65,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Mes candidatures | Statut simple et entretiens | Candidats | /jobs/applications | ✔ | 4 | UM-003 §7 |
 | Candidatures et entretiens | Examen, notes, invitations | Gestionnaires et au-dessus | Gérer les offres → Candidatures | ✔ | 4 | UM-001 §7 |
 | Lettres d’offre | Lettre d’après un modèle, envoyée par l’employeur | Propriétaires et administrateurs rédigent ; gestionnaires lisent | Candidature au statut Offre d’emploi ou Embauché | ✔ | 4 | UM-001 §7 |
-| Lettres d’offre par e-mail | **Envoyer par e-mail** : le PDF depuis la messagerie RH ou l’organisation, après vérification | Propriétaires, administrateurs, gestionnaires | La fenêtre de la lettre d’offre | **S** | 4 | UM-001 §7 |
+| Lettres d’offre par e-mail | **Envoyer par e-mail** : le PDF depuis la messagerie RH ou l’organisation, après vérification | Propriétaires, administrateurs, gestionnaires | La fenêtre de la lettre d’offre | ✔ | 4 | UM-001 §7 |
 | Employés | Fiches, documents, liste d’intégration | Gestionnaires et au-dessus | Tableau de bord partenaire → Employés | ✔ | 5 | UM-001 §7 |
 | Mon emploi | Son contrat et sa liste | Employés | /jobs/employment | ✔ | 5 | UM-003 §7 |
 
@@ -92,7 +93,8 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Personnes et relations | Profils professionnels, réseau, recommandations | Personnes connectées | /community/people, /community/network | ✔ | 9 | UM-003 §9 |
 | Communautés et groupes | Espaces officiels, et cercles créés par les membres | Personnes connectées | /community/groups | ✔ | 9 | UM-003 §9 |
 | Récompenses | Campagne de points au Cameroun, seulement quand elle est ouverte | Membres au Cameroun | /rewards | ✔ | 9 | UM-003 §9 |
-| Quiz de la semaine | Quelques questions, un seul essai, des badges ; les prix ne sont pas activés. 3 à 20 questions, vrai ou faux | Personnes connectées | /community/quiz | ✔ | 9 | UM-003 §9 |
+| Quiz de la semaine | Quelques questions, un seul essai, des badges ; les prix ne sont pas activés. 3 à 20 questions, vrai ou faux ; plusieurs quiz, parfois avec un sponsor | Personnes connectées | /community/quiz | ✔ | 9 | UM-003 §9 |
+| Tu gardes ou tu risques ? | Huit questions, de plus en plus difficiles ; garder ses points ou les risquer ; un classement chaque semaine. 15 ans et plus | Personnes connectées | /community/risk-it | S | 9 | UM-003 §9 |
 | Marché | Des membres vendent des biens ; aucun paiement sur Zebron | Vendeurs de 18 ans et plus | /market | ✔ | 10 | UM-003 §7 |
 | Ajuster la photo (Marché) | Recadrer, zoomer, tourner ou montrer toute la photo d’un article, avant ou après la publication | Vendeurs de 18 ans et plus | /market/sell, Mes articles → Modifier | ✔ | 10 | UM-003 §7 |
 | Services | Des membres proposent des services ; aucun paiement sur Zebron | Vendeurs de 15 ans et plus au Cameroun, 18 ailleurs | /services | ✔ | 10 | UM-003 §7 |
@@ -122,13 +124,15 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Service d’aide : services à demander, délais de réponse, problèmes, changements prévus | Demander un ordinateur ou un compte ; voir les réponses en retard ; regrouper les demandes de même cause ; prévoir des travaux et voir d’abord ce qu’ils touchent | Tout le monde demande ; le personnel rend les services ; les gestionnaires gèrent ; les administrateurs règlent les délais | **Équipements et inventaire → Service d’aide**, **Demandes → Demander un service**, **Règles → Service d’aide** | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §17 |
 | Factures du fournisseur, images enregistrées de la carte, « Vous avez trouvé cet objet ? » | Comparer une facture avec la commande et la livraison ; voir ce qui a changé ; page publique pour qui trouve un objet | Gestionnaires ; administrateurs pour accepter et enregistrer une image ; le propriétaire active la page | Un bon de commande ; un élément → **Carte** ; **Objets trouvés** | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §13, §15, §16 |
 | Vos données : exporter et supprimer l’inventaire (le POS l’avait déjà) | Un zip avec tout et les photos ; suppression après 30 jours, annulable jusque-là | Propriétaire et administrateurs exportent ; seul un propriétaire supprime | **Administration → Vos données** | ✔ | 17 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §14 |
+| Démo | Une deuxième organisation avec des données inventées pour essayer Équipements et inventaire ; activer, désactiver, recommencer ; gratuit | Propriétaire, administrateurs ; les gestionnaires peuvent y entrer, le personnel si le propriétaire le permet | **Administration → Démo** | ✔ | 11 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §6 |
+| Caisse de démo | La caisse de la démo, à sa propre adresse web : des prix, 30 jours de ventes ; marche hors ligne ; ne touche jamais le vrai magasin | Les mêmes personnes que la démo ; le personnel si le propriétaire le permet | Dans la démo : **Zebron POS → Ouvrir Zebron POS** | **S** | 13 | Manuel POS §4 |
 | Accès aux applications | Choisir le rôle le plus bas qui peut voir, ouvrir, modifier et supprimer dans Zebron POS et Équipements et inventaire ; plus strict que les rôles, jamais plus large | Propriétaire, administrateurs | **Administration → Accès aux applications** | ✔ | 17 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §6 |
 | Caisses approuvées et **Peut utiliser la caisse** | Un appareil approuvé par caisse ; une coche pour chaque membre du personnel qui vend ; les ventes tardives sont à vérifier | Les gestionnaires approuvent ; propriétaire et administrateurs activent le contrôle | Caisse : **Caisses** ; **Administration → Personnel et accès** | ✔ | 13 | Manuel POS §10 |
 | Signaler un problème depuis la caisse | Imprimante, lecteur, paiement, prix : un ticket aux gestionnaires du magasin sans perdre la vente ; il attend sur la caisse sans internet | Tout le monde à la caisse ; les gestionnaires répondent, ou choisissent Zebron Support | Caisse : **⋮ → Signaler un problème** ; **Administration → Demandes d’assistance** | ✔ | 13 | Manuel POS §17 |
 | Remboursements et Ajuster le stock à la caisse | Rembourser la marchandise d’un reçu ; corriger le stock avec une raison | Gestionnaires | Caisse : **Journal**, **Produits** | ✔ | 13 | Manuel POS §11, §13 |
 | Performance des ventes : les ventes dans le temps, comparées à avant et à l’an dernier | Par magasin, caisse et caissier, avec un fichier pour Excel. Pas encore de bénéfice ni de meilleurs produits | Gestionnaires | Caisse : **Performance** | ✔ | 13 | Manuel POS §13.1 |
 | Photos des produits, **Trouver un article**, noms en français et en anglais | Des photos à la caisse pour les caissiers qui ne connaissent pas la marchandise ; chaque caisse montre le nom dans sa langue | Le personnel voit ; les gestionnaires ajoutent | Caisse : **Trouver un article**, **Produits** ; **Équipements et inventaire → Stock** | ✔ | 13, 17 | Manuel POS §6, §11 |
-| Zebron EduCore : écoles, classes, rôles et élèves | Une école avec ses années, matières et coefficients ; les élèves un par un ou depuis un tableur ; un enseignant ne voit que ses classes. Frais par classe, paiements avec reçu imprimé, qui doit, argent du jour. Notes, moyennes, rangs, clôture d’un trimestre. Bulletins par classe, en versions fixes, en français ou en anglais. Une page d’accueil que chaque école organise elle-même. Annonces, calendrier, clubs et bibliothèque. Un portail pour les parents, et un pour les élèves à partir de 16 ans, sur /my-school (ces deux derniers points pas encore en staging) | Propriétaire de l’école, chef d’établissement, secrétaire, intendant, enseignant (rôles donnés dans l’école) | Carte du tableau de bord en staging ; sur zebron.org, un aperçu que seuls les administrateurs de Zebron voient | **S** | 18 | [Manuel](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.fr.md) |
+| Zebron EduCore : écoles, classes, rôles et élèves | Une école avec ses années, matières et coefficients ; les élèves un par un ou depuis un tableur ; un enseignant ne voit que ses classes. Frais par classe, paiements avec reçu imprimé, qui doit, argent du jour. Notes, moyennes, rangs, clôture d’un trimestre. Bulletins par classe, en versions fixes, en français ou en anglais. Une page d’accueil que chaque école organise elle-même. Annonces, calendrier, clubs et bibliothèque. Un portail pour les parents, et un pour les élèves à partir de 16 ans, sur /my-school | Propriétaire de l’école, chef d’établissement, secrétaire, intendant, enseignant (rôles donnés dans l’école) | Carte du tableau de bord en staging ; sur zebron.org, un aperçu que seuls les administrateurs de Zebron voient | **S** | 18 | [Manuel](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.fr.md) |
 
 > **Zebron POS :** son site réel a ouvert le 5 décembre 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)) ; aucune
@@ -153,12 +157,14 @@ les organisations :
 | Utilisateurs, organisations, demandes | Comptes, approbations, suspensions | Administrateurs de la plateforme | /admin/users, /admin/organizations | ✔ | 15 | UM-002 §6 |
 | Modération | Signalements : publications, groupes, services, articles | Administrateurs de la plateforme | Cartes RondConnect, Groups, Services, Market | ✔ | 15 | UM-002 §11 |
 | Control Center, profils de pays | État, interrupteurs, sécurité, numéros d’urgence | Administrateurs de la plateforme | /admin/configuration | ✔ | 15 | UM-002 §4, §5 |
+| Subscriptions (abonnements) | Ouvrir un abonnement, enregistrer un paiement reçu en dehors de Zebron, factures et reçus, pause après 7 jours de plus | Administrateurs de la plateforme | /admin/subscriptions | S | 15 | UM-002 §6 |
 | Prices (tarifs) | Formules et tarifs de la page publique /pricing : brouillon, aperçu, publication | Administrateurs de la plateforme ; le propriétaire de Zebron décide des prix | /admin/pricing | ✔ | 15 | UM-002 §4 |
 | Ressources, emplois, contenu | Fiches, offres, blog, articles, page d’accueil | Administrateurs de la plateforme | Tableau de bord Admin | ✔ | 15 | UM-002 §8, §9, §12 |
 | Partenariats | Modèles d’accords et suivi | Administrateurs de la plateforme | /admin/business | ✔ | 15 | UM-002 §18 |
 | Activité d’apprentissage | Données des apprenants en direct | Administrateurs de la plateforme | /admin/learning-activity | ✔ | 15 | UM-002 §16 |
 | Usage, coûts, sauvegardes | E-mails, IA, stockage ; sauvegarde hebdomadaire | Administrateurs de la plateforme | /admin/usage, /admin/backups | ✔ | 15 | UM-002 §14, §15 |
-| Pick a Number (quiz de la semaine) | Préparer les quiz, voir qui est qualifié, traiter les signalements ; nombre de questions et de choix, corrections, anciens quiz | Administrateurs de la plateforme | /admin/quiz | ✔ | 15 | UM-002 §11 |
+| Pick a Number (quiz de la semaine) | Préparer les quiz, voir qui est qualifié, traiter les signalements ; nombre de questions et de choix, corrections, anciens quiz ; import depuis un tableur ; autres quiz et sponsors | Administrateurs de la plateforme | /admin/quiz | ✔ | 15 | UM-002 §11 |
+| Risk It or Keep It (Tu gardes ou tu risques ?) | Charger les questions, dire qui les a vérifiées, ouvrir ou fermer le jeu, traiter les signalements, lire les chiffres | Administrateurs de la plateforme | /admin/risk-it | S | 15 | UM-002 §11 |
 | Management dashboard (tableau de bord de direction) | Visites, résultats, vitesse ; dates au choix, Comparer des périodes, Voir les enregistrements | Administrateurs de la plateforme | /admin/insights | ✔ | 16 | UM-002 §15 |
 
 ## Pas construit ✖ : ne jamais le promettre
@@ -167,7 +173,7 @@ les organisations :
 | --- | --- |
 | Commande sans personne, envoi des bons aux fournisseurs, paiement des factures, rappels par e-mail ou SMS dans Équipements et inventaire | Pas construit. Une règle peut préparer un brouillon de demande ; une personne le vérifie. L’organisation envoie elle-même le bon. |
 | Montrer les délais de réponse aux personnes qui demandent, jours fériés dans les heures d’ouverture, réponse ou fermeture automatique des demandes | Pas construit. Les délais de réponse sont pour les gestionnaires. |
-| Abonnements ou paiement en ligne pour les organisations | Pas construit. Ne donnez qu’un prix affiché sur /pricing. Si la page dit « Les tarifs sont en préparation », transmettez la question au propriétaire de Zebron. |
+| Paiement en ligne pour les organisations (MTN, Orange, carte) | Pas construit. Les abonnements payés en dehors de Zebron et enregistrés à la main sont sur zebron.org, mais aucun vrai client n’en a encore. Ne donnez qu’un prix affiché sur /pricing. Si la page dit « Les tarifs sont en préparation », transmettez la question au propriétaire de Zebron. |
 | Paiement, livraison ou protection de l’acheteur au Marché et dans Services | Les personnes se paient en dehors de Zebron. |
 | Retirer une fonctionnalité aux seuls gestionnaires | C’est le rôle qui décide de ce qu’une personne peut faire. |
 | Paie, signature électronique, appels de groupe | Non disponible. |
@@ -222,17 +228,30 @@ les organisations :
 | 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Ajuster la photo (Marché) est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.22 à 1.41 (« approve the updated manual and staff training ») |
-| 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail et Mon équipe : publiés. Approbation du propriétaire nécessaire |
+| 1.42 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail et Mon équipe : publiés. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.43 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mes rendez-vous et le rappel, en staging seulement. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.44 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Mot de passe oublié ?** est sur la page de connexion : retiré de la liste de ce qui n’existe pas. Approbation du propriétaire nécessaire |
-| 1.45 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école (pas encore en staging). Approbation du propriétaire nécessaire |
+| 1.44 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Mot de passe oublié ?** est sur la page de connexion : retiré de la liste de ce qui n’existe pas. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.45 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école (pas encore en staging). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.46 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Avis sur les vendeurs du Marché et les services, sur staging seulement. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.47 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mes rendez-vous et le rappel sont sur zebron.org. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.48 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Signaler un problème depuis la caisse, en staging seulement. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.49 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible, en staging seulement. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.50 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école est en staging. Approbation du propriétaire nécessaire |
+| 1.50 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école est en staging. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.51 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.52 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.53 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Assigner un cours Zebron (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
-| 1.54 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Lettres d’offre par e-mail (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
-| 1.55 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : vie de l’école et portails des parents et des élèves (pas encore en staging). Approbation du propriétaire nécessaire |
+| 1.53 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Assigner un cours Zebron (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.54 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Lettres d’offre par e-mail (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.55 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : vie de l’école et portails des parents et des élèves (pas encore en staging). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.56 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : la vie de l’école et les portails sont en staging. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.57 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Abonnements payés à la main (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.58 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Quiz de la semaine : import des questions (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.59 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |
+| 1.60 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Plusieurs quiz et quiz avec un sponsor, en staging seulement. Approbation du propriétaire nécessaire |
+| 1.61 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Quiz de la semaine : **Import questions** est sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-179). Approbation du propriétaire nécessaire |
+| 1.62 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Plusieurs quiz et les quiz avec un sponsor sont sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-180). Approbation du propriétaire nécessaire |
+| 1.63 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.64 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo est sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.65 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.66 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
+| 1.67 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.68 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |

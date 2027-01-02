@@ -11,6 +11,7 @@ import {
   where,
 } from 'firebase/firestore';
 
+import { demosLast } from '../../demo/demo-page';
 import { OrganizationMembership } from '../../models/organization-membership.model';
 import { OrganizationMembershipRepository } from './organization-membership.repository';
 import { firestore } from '../../services/firebase-config';
@@ -85,13 +86,14 @@ export class FirestoreMembershipRepository
 
     const snapshot = await getDocs(membershipsQuery);
 
-    return snapshot.docs.map(
+    // The first one is the organization that opens by itself: never a demo.
+    return demosLast(snapshot.docs.map(
       (membershipDoc) =>
         ({
           id: membershipDoc.id,
           ...membershipDoc.data(),
         }) as OrganizationMembership,
-    );
+    ), (membership) => membership.organizationId);
   }
 
   /**

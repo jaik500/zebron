@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.113
+version: 1.119
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-05
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -266,6 +266,12 @@ ouvert. Les règles indiquent depuis quand elles sont en vigueur.
   demande** demande un achat à votre organisation. Écrivez quoi, combien, le prix ou
   votre meilleure estimation, et pourquoi, puis **Envoyer pour validation**. Une
   notification vous donne la décision.
+- **Liste ou cartes :** sur la page des offres, appuyez sur **⋮** à droite de la
+  recherche et choisissez **Liste** ou **Cartes** ; le choix actuel est coché. Zebron
+  le garde sur cet appareil. Le même menu ouvre **Mes emplois**.
+
+![La page des offres sur un téléphone : le menu ⋮ est ouvert, avec Liste (choisi), Cartes et Mes emplois](/images/guide/jobs/board-menu.fr.png)
+
 - **Save** enregistre une offre (connecté) ; vos offres sont dans **Mes emplois**
   (`/jobs/my`). Sur la page d’une offre, le bouton **Mes emplois**, à gauche de la
   barre verte, l’ouvre, sur téléphone et sur ordinateur. Pas connecté ? Mes emplois
@@ -546,10 +552,9 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
 
 ### Jeux éducatifs pour les enfants
 
-Cinq petits jeux gratuits pour les enfants de 4 à 12 ans, sur **/cm/jeux** (ou
+Six petits jeux gratuits pour les enfants de 4 à 12 ans, sur **/cm/jeux** (ou
 **/kids**, dans la langue du site) : compter, la première lettre, le tour du
-Cameroun, les comptes au marché en FCFA et un puzzle. Aucun compte n’est nécessaire, il n’y
-a pas de publicité et rien n’est envoyé.
+Cameroun, les comptes au marché en FCFA, un puzzle et des devinettes. Aucun compte n’est nécessaire, il n’y a pas de publicité et rien n’est envoyé.
 
 - **Chercher un jeu**, en haut, trouve un jeu par son nom ou un mot de sa carte,
   en français ou en anglais. Sur un téléphone, touchez d’abord la loupe.
@@ -560,6 +565,9 @@ a pas de publicité et rien n’est envoyé.
   place, ou touchez la pièce, puis sa place. **Voir l’image** aide. Sur un
   téléphone, une nouvelle pièce arrive chaque fois qu’une pièce est placée. **La
   carte du Cameroun** est un puzzle des 10 régions ; il dit la capitale de chacune.
+- **Devinettes** : choisissez l’âge, puis **10 devinettes** ou
+  **Devinette du jour**. Après une erreur, **Un indice** aide. L’explication vient avec
+  la réponse. Pour les 4 à 7 ans, chaque réponse a une image.
 - Les étoiles gagnées
   restent sur cet appareil ; **Effacer mes étoiles**, en bas, les enlève.
 
@@ -570,6 +578,8 @@ a pas de publicité et rien n’est envoyé.
 ![Un puzzle de 9 pièces sur un téléphone, avec des pièces en place](/images/guide/kids/puzzle.fr.png)
 
 ![Le puzzle de la carte sur un téléphone, avec cinq régions en place](/images/guide/kids/map.fr.png)
+
+![Une devinette sur un téléphone : une image sur chaque réponse, et l’indice après une erreur](/images/guide/kids/riddles.fr.png)
 
 ### Histoires pour les enfants
 
@@ -825,8 +835,18 @@ a pas de quiz chaque semaine ; la page indique quand le prochain ouvre.
 - **Résultats** : environ 10 minutes après la fermeture, vous voyez votre
   score, les bonnes réponses expliquées et le nombre de badges gagnés.
   Personne ne voit rien avant.
+- **Plusieurs quiz** : quand deux quiz ou plus sont
+  ouverts, **Quiz** ouvre la page **Quiz** : **Quiz ouverts maintenant**, **Quiz à venir**
+  et **Quiz terminés : mes résultats**. Appuyez sur **Jouer** à côté du quiz
+  voulu ; **Terminé** veut dire que vous avez répondu. **Tous les quiz**, sous un
+  quiz, ouvre cette page à tout moment.
+- **Offert par** et un nom : Zebron écrit quand même les questions. Le sponsor
+  reçoit seulement des totaux, jamais votre nom, vos réponses ni votre score.
+
+![La page Quiz : deux quiz ouverts, dont un avec un sponsor déjà terminé, et un à venir](/images/guide/quiz/quizzes.fr.png)
+
 - **Badges** : la page indique combien de bonnes réponses donnent un badge,
-  souvent toutes ; des semaines à la suite forment une série. Les deux sont dans **Mes points** (`/rewards/me`).
+  souvent toutes ; des Quiz de la semaine à la suite forment une série. Les deux sont dans **Mes points** (`/rewards/me`).
 - **Une question fausse** : **Signaler cette question**. Si elle est retirée,
   elle compte comme juste pour tout le monde.
 - **Les prix ne sont pas encore activés.** Quand ils le seront, la page le dira
@@ -842,6 +862,39 @@ a pas de quiz chaque semaine ; la page indique quand le prochain ouvre.
 ![Choisissez votre numéro : les numéros déjà pris sont barrés, le numéro choisi est en vert](/images/guide/quiz/pick.fr.png)
 
 ![Les gagnants, affichés par leur pseudo, avec leur numéro](/images/guide/quiz/winners.fr.png)
+
+### Tu gardes ou tu risques ? (en staging seulement)
+
+Un jeu de huit questions, de plus en plus difficiles, pour les personnes de
+15 ans et plus. Ouvrez la page **Quiz** (`/community/quiz/all`) et appuyez sur
+**Tu gardes ou tu risques ?**, ou allez à `/community/risk-it`. Quand le jeu est
+fermé, la carte n’y est pas.
+
+1. Dites votre âge une seule fois, puis appuyez sur **Commencer la partie**. Le
+   chronomètre démarre tout de suite.
+2. Vous avez 30 secondes par question. Choisissez, puis appuyez sur **C’est ma
+   réponse**.
+3. Vous commencez avec 100 points et chaque bonne réponse les double : 200, 400,
+   jusqu’à 25 600.
+4. Après une bonne réponse, choisissez : **Garder mes points** termine la partie et
+   les points comptent ; **Risquer** pose la question suivante. Vous voyez sa
+   matière avant de choisir. Ici, pas de chronomètre ; si vous partez, vos points
+   sont gardés.
+5. Une mauvaise réponse, ou aucune réponse à temps, et les points de cette partie
+   sont perdus.
+
+![Après une bonne réponse : 400 points, la matière de la question suivante, et les deux boutons pour garder ou risquer](/images/guide/risk-it/choice.fr.png)
+
+- **Trois parties par jour.** La meilleure partie du jour compte, et vos quatre
+  meilleurs jours font vos points de la semaine, du lundi au dimanche, heure du
+  Cameroun.
+- **Classement** : les 50 premiers de cette semaine et de la semaine dernière, par
+  pseudo ou numéro de joueur, jamais par vrai nom. À égalité, même place. La
+  liste peut avoir une demi-minute de retard.
+- **Si la connexion coupe**, le chronomètre continue. Rouvrez la page : la
+  question est encore là si le temps n’est pas écoulé.
+- **Une question fausse** : **Signaler cette question**, sous la réponse.
+- C’est gratuit, et les points ne valent pas d’argent.
 
 ## 10. Le blog
 
@@ -1103,14 +1156,20 @@ reste, demandez à votre organisation.
 | 1.101 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : l’ajustement des photos du Marché est sur zebron.org (ZEB-PLT-RN-150). Approbation du propriétaire nécessaire |
 | 1.102 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : images de Mon travail |
 | 1.102 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.89 à 1.102 (« approve the updated manual and staff training ») |
-| 1.103 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : les liens des sources dans l’assistant d’aide sont sur zebron.org (ZEB-PLT-RN-155), avec une image. Approbation du propriétaire nécessaire |
-| 1.104 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approbation du propriétaire nécessaire |
-| 1.105 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : créer un compte, se connecter et le mot de passe oublié, avec une image ; corrigé : il n’y a pas de connexion avec Google. Approbation du propriétaire nécessaire |
+| 1.103 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : les liens des sources dans l’assistant d’aide sont sur zebron.org (ZEB-PLT-RN-155), avec une image. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.104 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié sur zebron.org. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.105 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : créer un compte, se connecter et le mot de passe oublié, avec une image ; corrigé : il n’y a pas de connexion avec Google. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.106 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Vos rendez-vous et le petit rappel ; §12 (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.107 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : **Mot de passe oublié ?** sur la page de connexion, avec une image. Approbation du propriétaire nécessaire |
+| 1.107 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : **Mot de passe oublié ?** sur la page de connexion, avec une image. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.108 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : avis sur les vendeurs du Marché et sur les services, Qui l’a acheté ? Sur staging. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.109 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche aussi des étapes d’intégration (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.109 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Zebron coche aussi des étapes d’intégration (staging seulement jusqu’à la mise en ligne). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.110 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : le Quiz de la semaine a de 3 à 20 questions, indique combien de bonnes réponses donnent le badge et peut être corrigé avant que quelqu’un ait joué (staging). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.111 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : le bouton **Mes emplois** sur la page d’une offre. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.112 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : image du bouton **Mes emplois**. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.113 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : connecté mais la page de connexion s’ouvre ; Accès partenaire indisponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.114 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : le menu **⋮** de la page des offres (Liste, Cartes, Mes emplois), avec une image. Approbation du propriétaire nécessaire |
+| 1.115 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : la page Quiz et les quiz avec un sponsor (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.116 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Plusieurs quiz et les quiz avec un sponsor sont sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-180). Approbation du propriétaire nécessaire |
+| 1.117 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.118 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
+| 1.119 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : Tu gardes ou tu risques ? (en staging seulement). Approbation du propriétaire nécessaire |

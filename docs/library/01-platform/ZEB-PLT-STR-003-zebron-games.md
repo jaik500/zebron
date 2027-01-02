@@ -3,13 +3,13 @@ id: ZEB-PLT-STR-003
 title: "Zebron Games: question bank, riddles, Risk It or Keep It, and live games (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.4
+version: 0.9
 status: Draft
 owner: Zebron platform team
 approved_by:
 approved_on:
 created: 2026-12-31
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review:
 classification: Internal
 language: en
@@ -17,7 +17,7 @@ language: en
 
 # Zebron Games: question bank, riddles, Risk It or Keep It, and live games (plan)
 
-**Status:** a plan. Nothing in it is built. The decisions are in section 12.
+**Status:** a plan. Built so far: sections 4.1 and 4.2 (released), the riddles of section 4 (released), and Risk It or Keep It (section 5, staging only). The decisions are in section 12.
 
 ## 1. Summary for the owner
 
@@ -110,6 +110,8 @@ A riddle built on a play on words often cannot be translated. The bank therefore
 
 ## 4. Step 1: riddles
 
+**Riddles in Zebron Kids: built on 1 January 2027, released on 2 January** (ZEB-PLT-RN-184). The owner chose them as the next game ("Riddles first"). What differs from the plan: the 60 riddles are written in the program (`features/kids/riddles.ts`) and not in a question bank, because the game does not need one to start; each age group has its own riddle of the day; and every riddle works in both languages. The owner confirmed on 1 January 2027 that the riddles were checked. The question bank in Admin and choosing from it in the Quiz of the Week are not built.
+
 **In Zebron Kids:** a card **Riddles / Devinettes**, for both age groups. Ten riddles, three choices, large buttons. A wrong answer says "Try again", then offers a **hint**. The explanation follows. Stars are kept on the device, as in the other games. A **riddle of the day** is the same for everyone.
 
 **How it keeps the promise to parents.** The riddles are published as a file that is part of the site, not read from a database. Zebron still learns nothing about the child, and the game works offline. A new batch of riddles goes out with a release.
@@ -168,7 +170,7 @@ This replaces rule 3 of section 3 for the Quiz of the Week: a question may be us
 
 ### 4.2 Several quizzes, and quizzes with a sponsor
 
-Today only one quiz can run at a time, and the **Quiz** button in RondConnect opens it directly.
+**Built and released on 1 January 2027** (ZEB-PLT-RN-180). What differs from the plan: the button opens the list only when two or more quizzes can be played, otherwise the quiz itself; Admin keeps its name **Pick a Number**; and a quiz that is not the Quiz of the Week has **no prizes yet**.
 
 **For members,** the button opens a **Quizzes** page:
 
@@ -214,7 +216,7 @@ Today only one quiz can run at a time, and the **Quiz** button in RondConnect op
 
 A sponsor cannot create a quiz alone. An organization that wants its own quiz for its members will use the live games of step 3.
 
-**When:** 4.1 is useful at once. We build 4.2 when a second quiz or a first sponsor is certain; until then the page would show a list of one.
+**When:** the owner asked for it on 1 January 2027, before a first sponsor is certain. Members see no list until two quizzes are open.
 
 ## 5. Step 2: Risk It or Keep It
 
@@ -262,6 +264,16 @@ After each right answer you choose:
 **The look:** a ladder and Zebron's colors. No coins, no wheel, no slot-machine sounds, no "almost!". The two buttons have the same size, so that the page does not push people to risk.
 
 **What it is not:** a copy of a television show. The name, the drawings, the music and the questions are our own. We do not use the word "Millionaire".
+
+**As built (2 January 2027, for staging first).** What differs from, or completes, the text above:
+
+- **The questions are not in the code**, because the code can be read by anyone. They are in the database, loaded from a spreadsheet in Admin. 240 are written, 30 for each round, in English and French; no teacher has checked them yet.
+- **The game is closed until an administrator writes the name of the person who checked the questions.** Loading a new list closes it again. It has its own switch, in Admin → Risk It or Keep It, not in the Control Center.
+- **No practice games** beyond the three of the day: they would use up the questions.
+- **Repeats.** A question does not come back within 90 days as long as there are enough. Three games a day use up the 30 questions of round 1 in about 10 days; then the one seen longest ago comes back. A larger bank (section 3) is the remedy.
+- **The player's place counts while they choose**, so leaving keeps the points.
+- **No badge and no prize.**
+- People who have seen the questions in Admin play without a place in the ranking.
 
 ## 6. Steps 3 and 4: live games
 
@@ -373,9 +385,10 @@ Each phase is tested on staging in English and French on a phone, documented wit
 | 9 | May people play a live game without an account? | Yes, with a nickname only. Otherwise birthdays and classes will not work |
 | 10 | Is it free for organizations? | Yes, until at least five use it regularly. Then decide the package |
 | 11 | The flexible quiz (section 4.1, with corrections and past quizzes) now, before the rest? | **Accepted 31 December 2026** ("Build them"). Built, for staging first. It is small, and no quiz is planned yet, so nothing is disturbed |
-| 12 | When do we build several quizzes and sponsors (section 4.2)? | When a second quiz or a first sponsor is certain |
-| 13 | Do we agree on the sponsor rules: paid before, questions by Zebron, totals only, always marked? | Yes |
+| 12 | When do we build several quizzes and sponsors (section 4.2)? | **Accepted 1 January 2027** ("Build it now"). Built and released the same day; prizes in these quizzes are not built |
+| 13 | Do we agree on the sponsor rules: paid before, questions by Zebron, totals only, always marked? | **Built this way** with decision 12. The owner can still change them |
 | 14 | May a question from a past quiz be used again when prizes are on? | No: its answer is public. Without prizes, yes. Built this way with decision 11; the owner can still change it |
+| 15 | Which game comes first? | **Riddles, decided 1 January 2027** ("Riddles first"). **Risk It or Keep It second, decided 2 January 2027** ("Yes, start it"); built, for staging first. The live games wait for a new decision |
 
 ## 13. Related documents
 
@@ -392,3 +405,8 @@ Each phase is tested on staging in English and French on a phone, documented wit
 | 0.2 | 2026-12-31 | Zebron platform team (written with Claude) | The owner's remarks: the number of questions and answers is a setting (section 4.1); several quizzes and sponsors (section 4.2). Decisions 11 to 13 added |
 | 0.3 | 2026-12-31 | Zebron platform team (written with Claude) | The owner's remarks: a quiz nobody has played can be corrected, also when it is open, and past quizzes can be used again (section 4.1). Decision 14 added |
 | 0.4 | 2026-12-31 | Zebron platform team (written with Claude) | Decision 11 accepted by the owner and section 4.1 built. The other decisions are still open |
+| 0.5 | 2027-01-01 | Zebron platform team (written with Claude) | Decision 12 accepted by the owner and section 4.2 built, without prizes |
+| 0.6 | 2027-01-01 | Zebron platform team (written with Claude) | Section 4.2 released on zebron.org (ZEB-PLT-RN-180) |
+| 0.7 | 2027-01-01 | Zebron platform team (written with Claude) | The owner chose the riddles as the next game; built in Zebron Kids for staging (section 4, decision 15) |
+| 0.8 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles are released (ZEB-PLT-RN-184) |
+| 0.9 | 2027-01-02 | Zebron platform team (written with Claude) | The owner chose Risk It or Keep It as the next game; built for staging (section 5, decision 15) |

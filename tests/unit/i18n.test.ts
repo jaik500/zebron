@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { englishText } from '../../src/app/core/i18n/english-text';
 import { interpolate } from '../../src/app/core/i18n/interpolate';
 import { FRENCH } from '../../src/app/core/i18n/fr';
 
@@ -17,6 +18,14 @@ describe('French translations', () => {
       return placeholders(english) !== placeholders(french);
     });
     expect(problems).toEqual([]);
+  });
+
+  it('tells apart one English word with two French words', () => {
+    expect(FRENCH['Apply']).toBe('Appliquer');
+    expect(FRENCH['Apply##for']).toBe('Postuler');
+    expect(englishText('Apply##for')).toBe('Apply');
+    expect(englishText('Apply')).toBe('Apply');
+    expect(englishText('## A heading')).toBe('## A heading');
   });
 
   it('has no empty translations', () => {

@@ -17,7 +17,7 @@ const written = (sizes: number[]) => sizes.map((size, i) => ({
 
 describe('settings of the weekly quiz', () => {
   it('starts with prizes off and the values of the plan', () => {
-    expect(settingsFrom(undefined)).toEqual({ openHours: 24, checkHours: 24, pickDays: 3, winners: 5, prizePoints: 500, minRedeem: 500, unpicked: 'draw', prizesOn: false });
+    expect(settingsFrom(undefined)).toEqual({ openHours: 24, checkHours: 24, pickDays: 3, winners: 5, prizePoints: 500, minRedeem: 500, unpicked: 'draw', prizesOn: false, openAtOnce: 3 });
   });
 
   it('refuses a value outside its limits and says which are allowed', () => {

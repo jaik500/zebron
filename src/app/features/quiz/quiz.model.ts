@@ -1,5 +1,5 @@
 /**
- * The weekly quiz as the browser receives it (functions/src/weekly-quiz.ts).
+ * The quizzes as the browser receives them (functions/src/weekly-quiz.ts).
  * Right answers are only in a quiz that has closed.
  */
 export interface Text2 { en: string; fr: string }
@@ -15,8 +15,39 @@ export interface QuizWinner {
   cancelled?: boolean;
 }
 
+/** "weekly": the Quiz of the Week, with a streak. "other": a quiz with its own title, sometimes with a sponsor. */
+export type QuizKind = 'weekly' | 'other';
+export interface QuizSponsor { name: string; url: string; logo: string }
+
+/** One line of the Quizzes page. */
+export interface QuizCard {
+  weekId: string;
+  kind: QuizKind;
+  title: Text2;
+  sponsor: QuizSponsor | null;
+  phase: QuizPhase;
+  opensAt: number;
+  closesAt: number;
+  endsAt: number;
+  total: number;
+  pass: number;
+  answered: boolean;
+  /** Only when the answers are counted and this person took part. */
+  score: number | null;
+  mayPick: boolean;
+}
+/** ladder: Risk It or Keep It is open too. */
+export interface QuizLists { now: number; open: QuizCard[]; soon: QuizCard[]; finished: QuizCard[]; ladder?: boolean }
+
+/** The title in the reader's language; empty for the Quiz of the Week. */
+export const quizTitle = (quiz: { kind: QuizKind; title: Text2 }, language: string): string =>
+  quiz.kind === 'weekly' ? '' : language === 'fr' ? quiz.title.fr : quiz.title.en;
+
 export interface QuizView {
   weekId: string;
+  kind: QuizKind;
+  title: Text2;
+  sponsor: QuizSponsor | null;
   phase: QuizPhase;
   opensAt: number;
   closesAt: number;
@@ -70,7 +101,9 @@ export interface QuizMe {
   asked: number;
 }
 
-export interface QuizState { now: number; quiz: QuizView | null; next: { opensAt: number } | null; me: QuizMe }
+export interface QuizState { now: number; quiz: QuizView | null; next: { opensAt: number } | null; me: QuizMe; ladder?: boolean }
+/** What the Quiz button opens: one quiz, or the list when there are several to play. */
+export type QuizHome = QuizState | { quizzes: QuizLists; ladder?: boolean };
 
 export interface PastQuiz {
   weekId: string;

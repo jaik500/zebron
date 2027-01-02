@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.55
+version: 1.68
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-31
+approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -46,6 +46,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Tax & Pay Calculator | Estimates pay and tax | Everyone | /tax-calculator | ✔ | 2 | All apps page |
 | Zebron Kids | Learning games, no account | Children | /kids, /cm/jeux | ✔ | 2 | Article "Zebron Kids" |
 | Zebron Kids: jigsaw puzzle | Puzzles of 4 to 25 pieces, six pictures, and the map of the 10 regions of Cameroon | Children | /kids/puzzle, /cm/jeux/puzzle | ✔ | 2 | Articles "Zebron Kids" and "Training: help a child with the jigsaw puzzle" |
+| Zebron Kids: riddles | 60 riddles for two age groups, a hint, an explanation, a riddle of the day | Children | /kids/riddles, /cm/jeux/devinettes | ✔ | 2 | Articles "Zebron Kids" and "Training: play riddles with a child" |
 | Zebron Stories | Six stories to read, listen to or print, no account | Children, parents, teachers | /stories, /cm/histoires | ✔ | 2 | Article "Zebron Stories" |
 | Blog | News and guides, with comments | Everyone | /blog | ✔ | 2 | UM-003 §10 |
 | Home page reviews | People rate Zebron, staff approve | Signed-in people | Home page | ✔ | 2 | UM-002 §10 |
@@ -62,7 +63,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | My applications | Simple status and interviews | Candidates | /jobs/applications | ✔ | 4 | UM-003 §7 |
 | Applications and interviews | Review, notes, interview invitations | Managers and above | Manage jobs → Applications | ✔ | 4 | UM-001 §7 |
 | Offer letters | Letter from a template, sent by the employer | Owners, administrators write; managers read | Application at Offer or Hired | ✔ | 4 | UM-001 §7 |
-| Offer letters by email | **Send by email**: the PDF from the HR mailbox or the organization, after a check | Owners, administrators, managers | The offer letter window | **S** | 4 | UM-001 §7 |
+| Offer letters by email | **Send by email**: the PDF from the HR mailbox or the organization, after a check | Owners, administrators, managers | The offer letter window | ✔ | 4 | UM-001 §7 |
 | Employees | Records, documents, onboarding checklist | Managers and above | Partner Dashboard → Employees | ✔ | 5 | UM-001 §7 |
 | My employment | Own contract and checklist | Employees | /jobs/employment | ✔ | 5 | UM-003 §7 |
 
@@ -90,7 +91,8 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | People and connections | Professional profiles, network, recommendations | Signed-in people | /community/people, /community/network | ✔ | 9 | UM-003 §9 |
 | Communities and groups | Official hubs, and circles made by members | Signed-in people | /community/groups | ✔ | 9 | UM-003 §9 |
 | Rewards | Points campaign for Cameroon, only while one is open | Members in Cameroon | /rewards | ✔ | 9 | UM-003 §9 |
-| Quiz of the Week | A few questions, one try, badges; prizes are not switched on. 3 to 20 questions, True or false | Signed-in people | /community/quiz | ✔ | 9 | UM-003 §9 |
+| Quiz of the Week | A few questions, one try, badges; prizes are not switched on. 3 to 20 questions, True or false; several quizzes, some with a sponsor | Signed-in people | /community/quiz | ✔ | 9 | UM-003 §9 |
+| Risk It or Keep It | Eight questions, each harder; keep the points or risk them; a ranking each week. 15 and over | Signed-in people | /community/risk-it | S | 9 | UM-003 §9 |
 | Market | Members sell goods; no payment on Zebron | Sellers 18+ | /market | ✔ | 10 | UM-003 §7 |
 | Adjust photo (Market) | Crop, zoom, turn or show the whole photo of an item, before or after publishing | Sellers 18+ | /market/sell, My items → Edit | ✔ | 10 | UM-003 §7 |
 | Services | Members offer services; no payment on Zebron | Sellers 15+ in Cameroon, 18+ elsewhere | /services | ✔ | 10 | UM-003 §7 |
@@ -120,13 +122,15 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Help desk: services to ask for, response times, problems, planned changes | Ask for a laptop or an account; see what is answered late; group tickets with one cause; plan work and see first what it affects | Everyone asks; staff do services; managers run it; administrators set the times | **Assets and inventory → Help desk**, **Requests → Ask for a service**, **Rules → Help desk** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §17 |
 | Supplier invoices, saved pictures of the map, "Found this item?" | Compare an invoice with the order and delivery; see what changed; a public page for whoever finds an item | Managers; administrators accept and save pictures; the owner switches the page on | A purchase order; an item → **Map**; **Found items** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §13, §15, §16 |
 | Your data: export and delete the inventory (POS had it already) | A zip of everything with the photos; deletion after 30 days, cancelled at any time before | Owner and administrators export; only an owner deletes | **Administration → Your data** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §14 |
+| Demo space | A second organization with invented data to try Assets & Inventory; on, off, start again; free | Owner, administrators; managers may enter, staff if the owner allows it | **Administration → Demo** | ✔ | 11 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
+| Demo till | The demo's own till at its own web address: prices, 30 days of sales; works offline; never touches the real shop | The same people as the demo space; staff when the owner allows it | In the demo: **Zebron POS → Open Zebron POS** | **S** | 13 | POS manual §4 |
 | Application access | Choose the lowest role that may see, open, change and delete in Zebron POS and Assets & Inventory; stricter than the role rules, never wider | Owner, administrators | **Administration → Application access** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Approved tills and **Can use the till** | One approved device per till; a tick for each Staff person who sells; late sales are marked for review | Managers approve; owner and administrators switch the check on | Till: **Tills**; **Administration → Staff & Access Management** | ✔ | 13 | POS manual §10 |
 | Report a problem from the till | Printer, scanner, payment, price: a ticket to the shop's managers without losing the sale; waits on the till without internet | Everyone at the till; managers answer, or choose Zebron Support | Till: **⋮ → Report a problem**; **Administration → Support Tickets** | ✔ | 13 | POS manual §17 |
 | Refunds and Adjust stock at the till | Refund goods of a receipt; correct stock with a reason | Managers | Till: **Journal**, **Products** | ✔ | 13 | POS manual §11, §13 |
 | Sales performance: sales over time, compared with before and last year | By store, till and cashier, with a file for Excel. No profit and no best products yet | Managers | Till: **Performance** | ✔ | 13 | POS manual §13.1 |
 | Product pictures, **Find an item**, names in French and English | Pictures at the till for cashiers who do not know the goods; each till shows the name in its language | Staff see; managers add | Till: **Find an item**, **Products**; **Assets and inventory → Stock** | ✔ | 13, 17 | POS manual §6, §11 |
-| Zebron EduCore: schools, classes, roles and pupils | A school with its years, subjects and coefficients; pupils one by one or from a spreadsheet; a teacher sees only their classes. Fees by class, payments with a printed receipt, who owes, the money of a day. Marks, averages, ranks, closing a term. Report cards by class, with fixed versions, in French or English. A home page each school arranges itself. Announcements, calendar, clubs and library. A portal for parents, and one for pupils from 16 years, at /my-school (the last two lines not on staging yet) | School owner, head, registrar, bursar, teacher (roles given in the school) | Dashboard card on staging; on zebron.org a preview that only Zebron's platform administrators see | **S** | 18 | [Manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md) |
+| Zebron EduCore: schools, classes, roles and pupils | A school with its years, subjects and coefficients; pupils one by one or from a spreadsheet; a teacher sees only their classes. Fees by class, payments with a printed receipt, who owes, the money of a day. Marks, averages, ranks, closing a term. Report cards by class, with fixed versions, in French or English. A home page each school arranges itself. Announcements, calendar, clubs and library. A portal for parents, and one for pupils from 16 years, at /my-school | School owner, head, registrar, bursar, teacher (roles given in the school) | Dashboard card on staging; on zebron.org a preview that only Zebron's platform administrators see | **S** | 18 | [Manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md) |
 
 > **Zebron POS:** its live website opened on 5 December 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)); no
@@ -150,7 +154,9 @@ For organizations:
 | Users, organizations, requests | Accounts, approvals, suspensions | Platform administrators | /admin/users, /admin/organizations | ✔ | 15 | UM-002 §6 |
 | Moderation | Reports on posts, groups, services, items | Platform administrators | RondConnect, Groups, Services, Market cards | ✔ | 15 | UM-002 §11 |
 | Control Center, country profiles | Status, switches, security, emergency numbers | Platform administrators | /admin/configuration | ✔ | 15 | UM-002 §4, §5 |
-| Pick a Number (weekly quiz) | Prepare quizzes, see who qualified, answer reports; number of questions and choices, corrections, past quizzes | Platform administrators | /admin/quiz | ✔ | 15 | UM-002 §11 |
+| Pick a Number (weekly quiz) | Prepare quizzes, see who qualified, answer reports; number of questions and choices, corrections, past quizzes; import from a spreadsheet; other quizzes and sponsors | Platform administrators | /admin/quiz | ✔ | 15 | UM-002 §11 |
+| Risk It or Keep It | Load the questions, say who checked them, open or close the game, answer reports, read the figures | Platform administrators | /admin/risk-it | S | 15 | UM-002 §11 |
+| Subscriptions | Start a subscription, record a payment received outside Zebron, invoices and receipts, pause after 7 extra days | Platform administrators | /admin/subscriptions | S | 15 | UM-002 §6 |
 | Prices | Packages and prices on the public page /pricing: draft, preview, publish | Platform administrators; the Zebron owner decides the prices | /admin/pricing | ✔ | 15 | UM-002 §4 |
 | Resources, jobs, content | Listings, jobs, blog, articles, home page look | Platform administrators | Admin dashboard | ✔ | 15 | UM-002 §8, §9, §12 |
 | Partnerships | Agreement templates and records | Platform administrators | /admin/business | ✔ | 15 | UM-002 §18 |
@@ -164,7 +170,7 @@ For organizations:
 | --- | --- |
 | Ordering without a person, sending orders to suppliers, paying invoices, reminders by email or SMS in Assets & Inventory | Not built. A rule can prepare a draft request; a person checks it. The organization sends the order itself. |
 | Showing response times to the people who ask, public holidays in the opening hours, tickets answered or closed automatically | Not built. Response times are for the managers. |
-| Subscriptions or online payment for organizations | Not built. Quote only a price shown on /pricing. If it says "Prices are being prepared", pass the question to the Zebron owner. |
+| Online payment for organizations (MTN, Orange, card) | Not built. Subscriptions paid outside Zebron and recorded by hand are on zebron.org, but no real customer has one yet. Quote only a price shown on /pricing. If it says "Prices are being prepared", pass the question to the Zebron owner. |
 | Payment, delivery or buyer protection in Market and Services | People pay each other outside Zebron. |
 | Turning a feature off for managers only | The role decides what a person can do. |
 | Payroll, electronic signatures, group calls | Not available. |
@@ -219,17 +225,30 @@ For organizations:
 | 1.40 | 2026-12-31 | Zebron platform team (written with Claude) | Adjust photo in Market is on zebron.org (ZEB-PLT-RN-150). Owner approval needed |
 | 1.41 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.41 | 2026-12-31 | Zebron owner | Approved 1.22 to 1.41 ("approve the updated manual and staff training") |
-| 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | My work and My team: released. Owner approval needed |
+| 1.42 | 2026-12-31 | Zebron platform team (written with Claude) | My work and My team: released. Approved by the Zebron owner on 1 January 2027 |
 | 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | My appointments and the reminder, on staging only. Approved by the Zebron owner on 31 December 2026 |
-| 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | **Forgot your password?** is on the sign-in page: no longer in the list of what is not available. Owner approval needed |
-| 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school (not on staging yet). Owner approval needed |
+| 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | **Forgot your password?** is on the sign-in page: no longer in the list of what is not available. Approved by the Zebron owner on 1 January 2027 |
+| 1.45 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school (not on staging yet). Approved by the Zebron owner on 1 January 2027 |
 | 1.46 | 2026-12-31 | Zebron platform team (written with Claude) | Reviews of Market sellers and services, on staging only. Approved by the Zebron owner on 31 December 2026 |
 | 1.47 | 2026-12-31 | Zebron platform team (written with Claude) | My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
 | 1.48 | 2026-12-31 | Zebron platform team (written with Claude) | Report a problem from the till, on staging only. Approved by the Zebron owner on 31 December 2026 |
 | 1.49 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz, on staging only. Approved by the Zebron owner on 31 December 2026 |
-| 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school is on staging. Owner approval needed |
+| 1.50 | 2026-12-31 | Zebron platform team (written with Claude) | EduCore: the home of the school is on staging. Approved by the Zebron owner on 1 January 2027 |
 | 1.51 | 2026-12-31 | Zebron platform team (written with Claude) | **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.52 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Approved by the Zebron owner on 31 December 2026 |
-| 1.53 | 2026-12-31 | Zebron platform team (written with Claude) | Assign a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
-| 1.54 | 2027-01-01 | Zebron platform team (written with Claude) | Offer letters by email (staging only until released). Owner approval needed |
-| 1.55 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the parent and student portals (not on staging yet). Owner approval needed |
+| 1.53 | 2026-12-31 | Zebron platform team (written with Claude) | Assign a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Approved by the Zebron owner on 1 January 2027 |
+| 1.54 | 2027-01-01 | Zebron platform team (written with Claude) | Offer letters by email (released on 1 January 2027, ZEB-PLT-RN-172). Approved by the Zebron owner on 1 January 2027 |
+| 1.55 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the parent and student portals (not on staging yet). Approved by the Zebron owner on 1 January 2027 |
+| 1.56 | 2027-01-01 | Zebron platform team (written with Claude) | EduCore: school life and the portals are on staging. Approved by the Zebron owner on 1 January 2027 |
+| 1.57 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions paid by hand (staging only). Owner approval needed |
+| 1.58 | 2027-01-01 | Zebron platform team (written with Claude) | Weekly quiz: import of questions (staging only). Owner approval needed |
+| 1.59 | 2027-01-01 | Zebron platform team (written with Claude) | Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
+| 1.60 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor, on staging only. Owner approval needed |
+| 1.61 | 2027-01-01 | Zebron platform team (written with Claude) | Weekly quiz: **Import questions** is on zebron.org since 1 January 2027 (ZEB-PLT-RN-179). Owner approval needed |
+| 1.62 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
+| 1.63 | 2027-01-01 | Zebron platform team (written with Claude) | Demo space (staging only). Owner approval needed |
+| 1.64 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |
+| 1.65 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
+| 1.66 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
+| 1.67 | 2027-01-02 | Zebron platform team (written with Claude) | Demo till (staging only). Owner approval needed |
+| 1.68 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |

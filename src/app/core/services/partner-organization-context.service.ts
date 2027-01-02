@@ -11,7 +11,7 @@ import { OrganizationMembership } from '../models/organization-membership.model'
 import { ORGANIZATION_REPOSITORY } from '../repositories/organization.repository';
 import { OrganizationMembershipRepository } from '../repositories/firestore/organization-membership.repository';
 import { AuthService } from './auth.service';
-import { isPartnerOrganization, partnerOrganizations } from '../organizations/partner-organization-filter';
+import { partnerOrganizations } from '../organizations/partner-organization-filter';
 
 export type PartnerOrganizationRole =
   | 'org_owner'
@@ -278,14 +278,9 @@ console.info(
   }),
 );
 
-      const organizations = organizationResults.filter(
-        (
-          organization,
-        ): organization is Organization =>
-          // Only organizations that applied, were approved and provisioned
-          // (core/organizations/partner-organization-filter.ts).
-          isPartnerOrganization(organization),
-      );
+      // Only organizations that applied, were approved and provisioned,
+      // demos last (core/organizations/partner-organization-filter.ts).
+      const organizations = partnerOrganizations(organizationResults);
 
       this.organizationsState.set(organizations);
 

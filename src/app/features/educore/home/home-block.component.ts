@@ -17,8 +17,8 @@ import { SchoolDrawingComponent } from './school-drawing.component';
 const HOUR = 3_600_000;
 
 const PORTALS = [
-  { key: 'parents', label: 'Parent portal', text: 'Report cards, fees and news of their child', icon: 'family_restroom', color: '#0b57a4' },
-  { key: 'pupils', label: 'Student portal', text: 'Their results, dates, clubs and books', icon: 'school', color: '#6b2fa8' },
+  { key: 'parents', kind: 'parent', label: 'Parent portal', text: 'Report cards, fees and news of their child', icon: 'family_restroom', color: '#0b57a4' },
+  { key: 'pupils', kind: 'pupil', label: 'Student portal', text: 'Their results, dates, clubs and books', icon: 'school', color: '#6b2fa8' },
 ] as const;
 /** Until the school writes its own. */
 const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present every day' }, { label: 'Responsible behaviour' }, { label: 'Care for the property of the school' }];
@@ -58,11 +58,16 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
     } @else if (widget().type === 'portals') {
       <section class="grid h-full gap-3 sm:grid-cols-2" [attr.aria-label]="title() || (info().label | t)" data-testid="block-portals">
         @for (item of portals; track item.label) {
-          <div class="flex items-center gap-2 rounded-2xl p-3 text-white" [style.background]="item.color" [attr.data-testid]="'portal-' + item.key">
+          <div class="@container relative flex h-full items-center gap-2 rounded-2xl p-3 text-white" [class.hover:brightness-110]="portalPage(item.key)" [style.background]="item.color" [attr.data-testid]="'portal-' + item.key">
             <mat-icon class="!h-8 !w-8 shrink-0 !text-[32px]" aria-hidden="true">{{ item.icon }}</mat-icon>
-            <span class="min-w-0"><strong class="block text-sm">{{ item.label | t }}</strong><span class="mb-1 block text-xs">{{ item.text | t }}</span>
-              <span class="pill shrink-0" [class]="educore.portals()[item.key] ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-100 text-slate-700'">{{ (educore.portals()[item.key] ? 'Open' : 'Switched off') | t }}</span>
-              @if (portalLink(); as link) { <a class="ml-2 text-xs font-semibold text-white underline" [routerLink]="link.path">{{ link.label | t }}</a> }</span>
+            <span class="min-w-0 flex-1">
+              @if (portalPage(item.key); as page) {
+                <a class="block text-sm font-bold text-white after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-4 focus-visible:after:ring-amber-300" [routerLink]="page" [queryParams]="leads() ? { kind: item.kind } : null" [attr.data-testid]="'portal-open-' + item.key">{{ item.label | t }}</a>
+              } @else { <strong class="block text-sm">{{ item.label | t }}</strong> }
+              <span class="block text-xs @max-[13rem]:sr-only">{{ item.text | t }}</span>
+              <span class="mt-1 flex flex-wrap items-center gap-x-2"><span class="pill shrink-0" [class]="educore.portals()[item.key] ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-100 text-slate-700'">{{ (educore.portals()[item.key] ? 'Now open' : 'Switched off') | t }}</span>
+              @if (portalLink(); as link) { <a class="relative z-10 py-1 text-xs font-semibold text-white underline" [routerLink]="link.path">{{ link.label | t }}</a> }</span></span>
+            @if (portalPage(item.key)) { <mat-icon class="shrink-0 @max-[13rem]:!hidden" aria-hidden="true">chevron_right</mat-icon> }
           </div>
         }
       </section>
@@ -91,7 +96,7 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
           @switch (widget().type) {
             @case ('today') {
               <p class="m-0 flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold" [class]="now().state === 'open' ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-700'" data-testid="today-state">
-                <span class="h-3 w-3 shrink-0 rounded-full" [class]="now().state === 'open' ? 'bg-emerald-600' : 'bg-slate-400'" aria-hidden="true"></span>{{ states_[now().state] | t }}@if (now().off; as off) { : <span translate="no">{{ either(off) }}</span> }
+                <span class="h-3 w-3 shrink-0 rounded-full" [class]="now().state === 'open' ? 'bg-emerald-600' : 'bg-slate-400'" aria-hidden="true"></span><span>@if (now().off; as off) { {{ '{label}: {text}' | t: { label: (states_[now().state] | t), text: either(off) } }} } @else { {{ states_[now().state] | t }} }</span>
               </p>
               <dl class="m-0 my-3 grid gap-2 text-sm">
                 <div class="flex justify-between gap-3"><dt class="shrink-0 font-semibold">{{ 'Today' | t }}</dt><dd class="m-0 text-right">{{ longDay(today) }}</dd></div>
@@ -122,7 +127,7 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
                 @for (item of cut(dates()); track item.id) {
                   <li class="flex items-center gap-3 py-2 text-sm">
                     <span class="w-12 shrink-0 rounded-lg bg-brand-soft py-1 text-center font-bold leading-tight text-navy"><span class="block text-[11px] uppercase">{{ month(item.from) }}</span>{{ +item.from.slice(8) }}</span>
-                    <span class="min-w-0"><strong class="block" translate="no">{{ either(item) }}</strong><span class="block text-xs text-slate-600">{{ longDay(item.from) }}@if (item.start) { , {{ item.start }} }@if (item.place) { · <span translate="no">{{ item.place }}</span> }</span></span>
+                    <span class="min-w-0"><strong class="block" translate="no">{{ either(item) }}</strong><span class="block text-xs text-slate-600">{{ longDay(item.from) }}{{ item.start ? ', ' + item.start : '' }}@if (item.place) { · <span translate="no">{{ item.place }}</span> }</span></span>
                   </li>
                 }
               </ul>
@@ -286,7 +291,12 @@ export class HomeBlockComponent {
     const base = this.educore.base();
     return this.leads() ? { label: 'Settings', path: [base, 'settings', 'portals'] } : this.writes() ? { label: 'Links to confirm', path: [base, 'families'] } : null;
   });
-  private readonly leads = computed(() => this.roles().some((role) => (MAY.settings as readonly Role[]).includes(role)));
+  /** Where the whole card of an open portal leads: the owner and the head see what a family sees, the office the links to confirm. */
+  protected portalPage(key: (typeof PORTALS)[number]['key']): string[] | null {
+    if (!this.educore.portals()[key]) return null;
+    return this.leads() ? [this.educore.base(), 'portal'] : this.writes() ? [this.educore.base(), 'families'] : null;
+  }
+  protected readonly leads = computed(() => this.roles().some((role) => (MAY.settings as readonly Role[]).includes(role)));
 
   protected readonly numbers = computed(() => {
     const school = this.educore.school();

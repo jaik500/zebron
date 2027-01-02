@@ -6,6 +6,8 @@ import {HttpsError, onCall} from "firebase-functions/v2/https";
 
 import {tillStaffValue} from "./pos-tenant-policy";
 import {syncTillPerson} from "./pos-tenants";
+import {isDemoOrganization} from "./demo/demo-core";
+import {syncDemoMember} from "./demo/demo-members";
 
 /**
  * Roles on the sign-in token (Firebase Auth custom claims).
@@ -125,6 +127,8 @@ export function reducesAccess(
   if (!after.zorg) return false; // Falls back to documents: always current.
 
   return Object.entries(oldRoles).some(([organizationId, role]) => {
+    // Switching a demo off signs nobody out: it holds only invented data.
+    if (isDemoOrganization(organizationId)) return false;
     const newRole = after.zorg?.[organizationId];
     return !newRole || (ROLE_RANK[newRole] ?? 0) < (ROLE_RANK[role] ?? 0);
   });
@@ -223,6 +227,9 @@ export const syncClaimsOnMembershipWrite = onDocumentWritten(
     if (!uid) return;
 
     if (!unchanged) await syncZebronClaims(uid, "membership");
+
+    const real = (after ?? before)?.["organizationId"];
+    if (!unchanged && typeof real === "string" && real) await syncDemoMember(uid, real);
 
     // "Can use the till" of Zebron POS (pos-tenants.ts).
     const organizationId = (after ?? before)?.["organizationId"];

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { jsPDF } from 'jspdf';
+import type { jsPDF } from 'jspdf';
 
 import { KnowledgeArticle } from '../models/knowledge-article.model';
 
@@ -49,6 +49,8 @@ export class KnowledgePdfService {
       );
     }
 
+    // Downloaded with the first PDF: reading an article does not need it (about 125 KB).
+    const { jsPDF } = await import('jspdf');
     const pdf = new jsPDF({
       orientation: 'portrait',
       unit: 'mm',

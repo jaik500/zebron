@@ -28,9 +28,9 @@ interface Invitation { code: string; until: string; number: string; name: string
         <div class="invitation my-3 rounded-xl border-2 border-dashed border-slate-400 bg-always-white p-4 text-sm text-always-navy" data-testid="invitation">
           <p class="m-0 text-base font-bold" translate="no">{{ educore.school()?.name }}</p>
           <p class="m-0 mt-1">{{ (at.pupil ? 'Invitation to the student portal' : 'Invitation to the parent portal') | t }} @if (at.name) { · <span translate="no">{{ at.name }}</span> }</p>
-          <ol class="my-2 pl-5"><li>{{ 'Open {address} and sign in, or create an account.' | t: { address: address } }}</li><li>{{ 'Type this code and the pupil’s number.' | t }}</li><li>{{ 'The school confirms your account. Then the page opens.' | t }}</li></ol>
-          <p class="m-0">{{ 'Code' | t }}: <strong class="text-lg tracking-wider" translate="no" data-testid="invitation-code">{{ at.code }}</strong></p>
-          <p class="m-0">{{ 'Pupil number' | t }}: <strong translate="no">{{ at.number }}</strong></p>
+          <ol class="my-2 list-decimal pl-5"><li>{{ 'Open {address} and sign in, or create an account.' | t: { address: address } }}</li><li>{{ 'Type this code and the pupil’s number.' | t }}</li><li>{{ 'The school confirms your account. Then the page opens.' | t }}</li></ol>
+          <p class="m-0">{{ 'Code:' | t }} <strong class="text-lg tracking-wider" translate="no" data-testid="invitation-code">{{ at.code }}</strong></p>
+          <p class="m-0">{{ 'Pupil number:' | t }} <strong translate="no">{{ at.number }}</strong></p>
           <p class="m-0 mt-1 text-xs">{{ 'Works once, until {day}. Give it in person and keep it to yourself.' | t: { day: educore.day(at.until) } }}</p>
         </div>
         <div class="mb-3 flex flex-wrap gap-2"><button type="button" class="btn btn-main" (click)="print()"><mat-icon>print</mat-icon>{{ 'Print' | t }}</button><button type="button" class="btn" (click)="paper.set(null)">{{ 'Close' | t }}</button></div>

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { deleteObject, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 
-import { firebaseStorage } from '../../../../core/services/firebase-config';
+import { firebaseStorage } from '../../../../core/services/firebase-storage';
 import { CommunityPostImage } from '../../models/community-post.model';
 import { POST_IMAGE_MAX_SIDE, POST_IMAGE_MAX_STORED_BYTES, fitWithin, imageFileProblem } from './post-attachments';
 import { CropBox, PhotoEdits, Size, encodeWithin, isUnedited, levelsTable, placeWhole, resultSize, sourceBox, viewSize } from './photo-edit';

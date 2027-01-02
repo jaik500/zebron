@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.87
+version: 1.101
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -129,6 +129,13 @@ responsable.
 
    ![Le puzzle de la carte sur un téléphone, avec cinq régions en place](/images/guide/kids/map.fr.png)
 
+   Devinettes : ouvrez /cm/jeux/devinettes, touchez
+   **10 devinettes** sous **4 à 7 ans**, donnez exprès une mauvaise réponse, touchez
+   **Un indice**, puis trouvez la réponse et lisez l’explication. Revenez et ouvrez la
+   **Devinette du jour** : elle est la même pour tous et ne donne pas d’étoiles.
+
+   ![Une devinette sur un téléphone : une image sur chaque réponse, et l’indice après une erreur](/images/guide/kids/riddles.fr.png)
+
    ![Une histoire lue à voix haute : la barre Écouter et la phrase marquée en vert](/images/guide/stories/listen.fr.png)
 
    ![La fin d’une histoire : les questions, qui l’a écrite, et l’histoire suivante](/images/guide/stories/end-of-story.fr.png)
@@ -173,14 +180,17 @@ comment une entreprise obtient sa page.
 
 **Démonstration**
 
-1. /jobs : recherche, filtres, **Enregistrer**, la page d’une offre.
-2. **Mes emplois**, le bouton à gauche de la barre verte sur la page d’une offre :
+1. /jobs : recherche, filtres, **Enregistrer**, la page d’une offre. Montrez **⋮** à
+   droite de la recherche : **Liste** ou **Cartes**, et **Mes emplois**.
+2. **Mes emplois**, aussi le bouton à gauche de la barre verte sur la page d’une offre :
    les offres enregistrées, puis **Nouvelle alerte** (5 au plus, un e-mail par jour).
 3. Une offre dont le bouton mène au site de l’employeur, et une offre avec
    **Postuler** sur Zebron.
 4. /companies : le menu du pays, **Suivre**, et sur une offre le lien pour
    revendiquer la page de son entreprise.
 5. En tant qu’administrateur : Admin → Jobs → **Add job**, pays et salaire en FCFA.
+
+![La page des offres sur un téléphone : le menu ⋮ est ouvert, avec Liste (choisi), Cartes et Mes emplois](/images/guide/jobs/board-menu.fr.png)
 
 ![La page d’une offre sur un téléphone : le bouton Mes emplois à gauche de la barre verte](/images/guide/jobs/my-jobs-button.fr.png)
 
@@ -219,8 +229,8 @@ company's jobs ».
 **Objectif :** suivre un candidat du CV à l’offre, et savoir ce que chacun voit.
 
 > **Les lettres d’offre** sont sur zebron.org depuis le 23 décembre 2026. Zebron
-> n’envoie jamais la lettre de lui-même. **Envoyer par e-mail** (staging seulement jusqu’à
-> la mise en ligne) l’envoie quand une personne appuie et confirme.
+> n’envoie jamais la lettre de lui-même. **Envoyer par e-mail**
+> l’envoie quand une personne appuie et confirme.
 
 **Démonstration**
 
@@ -230,7 +240,7 @@ company's jobs ».
 3. **Planifier un entretien** : un e-mail et une notification sur le téléphone.
 4. Statut **Offre d’emploi** → **Lettre d’offre** → **Enregistrer la lettre** →
    **Imprimer ou enregistrer en PDF** → **Marquer comme envoyée**.
-5. **Envoyer par e-mail** (staging seulement) : l’adresse en grand, **Envoyer depuis**, où
+5. **Envoyer par e-mail** : l’adresse en grand, **Envoyer depuis**, où
    arrivent les réponses, **Voir le PDF joint**, **Envoyer la lettre**, puis **E-mails
    envoyés par Zebron**.
 
@@ -537,6 +547,38 @@ bien réagir à un signalement.
 
    ![Une question du quiz avec quatre choix ; le choix fait est en vert](/images/guide/quiz/play.fr.png)
 
+**Formation : Tu gardes ou tu risques ? (staging seulement, 15 minutes)**
+
+**Pour :** l’assistance et les administrateurs de la plateforme. **Ensuite, vous
+saurez** expliquer le jeu, charger ses questions, l’ouvrir, le fermer et traiter un
+signalement. **Il faut :** le site de staging et le fichier privé des questions.
+
+1. Admin → **Risk It or Keep It** → **Load a file**. La page indique **The game is closed**.
+2. Sous **Who checked the questions?**, écrivez le nom de la personne qui les a
+   vraiment vérifiées, puis **Open the game**.
+3. Comme membre : page **Quiz** → **Tu gardes ou tu risques ?** → votre âge →
+   **Commencer la partie**. 30 secondes par question, puis **Garder mes points** ou
+   **Risquer**.
+
+   ![Après une bonne réponse : 400 points, la matière de la question suivante, et les deux boutons pour garder ou risquer](/images/guide/risk-it/choice.fr.png)
+
+4. Sous la réponse, appuyez sur **Signaler cette question**. Dans Admin → **Reports** →
+   **Withdraw the question** → **Close the report**.
+5. **Close the game**. La carte disparaît de la page **Quiz** en une demi-minute environ.
+
+**Exercice (staging), à deux :** votre binôme joue trois parties : une gardée, une
+perdue, une quittée pendant le choix. Dites avant de regarder quels points montre le
+classement. Fermez ensuite le jeu et regardez ce que voit votre binôme.
+
+**Erreurs fréquentes :** ouvrir le jeu avec des questions que personne n’a
+vérifiées ; envoyer le fichier des questions par email ou messagerie ; attendre sa
+place dans le classement après avoir vu les réponses.
+
+**Vérifiez-vous :** 1. Que se passe-t-il si l’on part pendant le choix ? *Les points
+sont gardés.* 2. Quelle partie du jour compte ? *La meilleure.* 3. Pourquoi le jeu se
+ferme-t-il quand on charge un fichier ? *Quelqu’un doit d’abord vérifier les nouvelles
+questions.* 4. Les points s’échangent-ils contre de l’argent ? *Non, jamais.*
+
 **Exercice (staging)**, à deux
 
 1. Publiez, commentez, connectez-vous et écrivez un message à votre binôme.
@@ -798,6 +840,29 @@ admin FAQ ».
 
 ---
 
+**Troisième partie : la démo (10 minutes)**
+
+Un client qui ne voit que des pages vides ne comprend pas l’application. La démo est
+sa propre deuxième organisation, remplie avec un supermarché inventé.
+
+1. Comme administrateur de la plateforme : **Admin → Control Center →
+   Applications**, en bas **Espace de démo** : cochez **Les clients peuvent utiliser
+   la démo** et **Zebron Assets & Inventory**.
+2. Comme propriétaire : **Administration**, dépliez **Démo**, **Activer**, puis
+   **Ouvrir la démo**. Cherchez la bande jaune.
+3. Dans la démo : **Équipements et inventaire**, approuvez la demande d’huile et de
+   lait en poudre, et recevez le reste de la commande arrivée en partie.
+4. De retour dans votre organisation : montrez que son stock n’a pas changé. Puis
+   **Recommencer**, et montrez que la demande attend de nouveau. **Désactiver**.
+
+*Vérification :* Qui voit la démo ? (Le propriétaire, les administrateurs, les
+gestionnaires ; le personnel seulement si le propriétaire le coche.) Un client
+peut-il passer un produit de la démo à son vrai magasin ? (Non.) Combien de temps
+est-elle gardée après **Désactiver** ? (30 jours.)
+
+*Erreur fréquente :* configurer le vrai magasin dans la démo. Montrez d’abord la
+bande jaune, à chaque fois.
+
 ## Module 12. Rendez-vous
 
 **Objectif :** installer la réservation en ligne et aider un client qui a réservé sans
@@ -927,8 +992,39 @@ caissiers ? Il ne le faut pas : les ventes sont enregistrées au nom de la perso
 connectée. 2. Internet est coupé et l'équipe change. Que conseillez-vous ? Ne pas se
 déconnecter : chaque connexion demande internet. 3. Un magasin vous demande de créer le
 mot de passe d'un caissier. Que répondez-vous ? Non : le caissier le choisit, et Zebron
-ne le demande jamais. 4. Y a-t-il un mode d'entraînement ? Non. Sur zebron.org, chaque
-vente est réelle.
+ne le demande jamais. 4. Y a-t-il un mode d'entraînement ? Pas sur la vraie
+caisse : chaque vente est réelle. La caisse de démo sert à s’exercer (staging seulement,
+ci-dessous).
+
+**La caisse de démo (staging seulement, 20 minutes)**
+
+*Pour :* les formateurs et l’assistance. À la fin, vous pouvez montrer la caisse de démo à
+un client, et dire quelle caisse il a devant lui.
+
+*Il faut :* une organisation de démonstration dont la démo est activée, avec Zebron POS
+coché sous **Admin → Control Center → Applications → Espace de démo**.
+
+*Démonstration :* dans la démo, **Zebron POS → Ouvrir Zebron POS** ; connectez-vous encore
+une fois. Montrez la bande jaune et la barre brune. Vendez du riz en espèces : le reçu
+porte le mot DEMO. Coupez le Wi-Fi, vendez, rallumez-le. Comme gérant : **Mobile money**
+(deux jours attendent), **Clôturer la journée** avec 20000 comme fonds de caisse,
+**Performance**. Ouvrez ensuite la vraie caisse à côté : aucune de ces ventes n’y est.
+
+![Une vente dans la caisse de démo, sous la bande jaune](/images/guide/demo/till-sale.fr.png)
+
+*Exercice :* laissez la caisse de démo ouverte et faites une vente sans connexion. Dans
+une autre fenêtre, **Administration → Démo → Recommencer**. Reconnectez la caisse. Que
+devient la vente ? Ouvrez ensuite l’adresse du vrai magasin avec la démo, et l’adresse de
+la démo avec le vrai magasin : lisez les deux messages.
+
+*Vérification :* 1. La démo utilise-t-elle un nom de caisse ou un numéro de reçu du
+magasin ? Non. 2. Où est passée la vente de démo non envoyée ? Elle a été refusée et
+supprimée de la tablette. 3. Pourquoi une deuxième connexion ? La caisse de démo a sa
+propre adresse web, qui sépare les deux sur la même tablette. 4. Un caissier a vendu à un
+vrai client dans la démo. Que conseillez-vous ? Refaire la vente sur la vraie caisse avec
+le gérant, et donner au client le vrai reçu.
+
+*Erreur fréquente :* dire qu’elle est sur zebron.org. Elle n’y est pas encore.
 
 **Remboursements et corrections de stock**
 
@@ -1203,6 +1299,53 @@ and how to start ».
 
 ---
 
+### Un abonnement, de l’accord au reçu (20 minutes, exercice en staging)
+
+**Faites l’exercice en staging seulement.** N’en commencez pas pour un vrai client avant que le propriétaire ait les réponses du comptable et de l’avocat et que les coordonnées du vendeur soient remplies.
+
+**Pour qui :** les administrateurs de la plateforme. **Il faut :** le rôle **Platform
+Administrator** en staging, et un tarif d’essai publié.
+
+**Ensuite, vous savez :** ouvrir un abonnement, enregistrer un paiement, corriger une
+erreur, et dire ce qui se passe quand personne ne paie.
+
+| Étape | Qui | Page | Ce que les autres voient ensuite |
+| --- | --- | --- | --- |
+| 1. Convenir de la formule | Zebron et le propriétaire de l’organisation | En dehors de Zebron | Rien |
+| 2. **New subscription** | Administrateur de la plateforme | Admin → Subscriptions | La facture par e-mail, et la carte **Abonnement** dans Contrat et facturation |
+| 3. Payer, avec le numéro de la facture | L’organisation | En dehors de Zebron | Rien encore |
+| 4. Vérifier que l’argent est arrivé | Administrateur de la plateforme | Le compte bancaire ou Mobile Money | Rien encore |
+| 5. **Record payment** | La même personne | Admin → Subscriptions | Le reçu par e-mail, et le nouveau **Payé jusqu’au** |
+| 6. Facture suivante, rappel, pause | Zebron, chaque matin | Tout seul | Des e-mails ; après 7 jours de plus, les applications en pause |
+
+C’est terminé quand l’organisation est **Active** avec le bon **Paid until**.
+
+**Exercice (staging)**
+
+![La carte Abonnement sur un téléphone : une facture attend, avec le dernier jour avant la pause et comment payer](/images/guide/subscriptions/card.fr.png)
+
+1. Ouvrez **Seller and payment details**. Saisissez des noms qui disent TEST.
+2. Ouvrez un abonnement mensuel pour une organisation de démonstration, premier jour
+   aujourd’hui. Dites le montant avant de confirmer.
+3. Enregistrez le paiement avec la référence TEST-1. Ouvrez les deux PDF.
+4. Essayez la référence TEST-1 sur une autre facture. Que dit Zebron ?
+5. **Cancel payment** avec une raison. Que sont devenus le reçu et la facture ?
+6. Terminez l’abonnement.
+
+**Erreurs fréquentes**
+
+- Enregistrer un paiement d’après une capture d’écran. Regardez le compte lui-même.
+- Saisir le montant après les frais de l’opérateur. Zebron demande la facture entière.
+- Annuler le paiement pour changer de formule. Terminez l’abonnement, puis ouvrez-en un autre.
+- Attendre que les applications s’activent. Cela se fait dans Partner Requests.
+
+**Vérifiez-vous**
+
+- La facture était à payer le 10. Jusqu’à quand les applications restent-elles actives ? *Le 17. Elles sont en pause le 18.*
+- L’organisation paie le 25. Quand commence la nouvelle période ? *Le 25.*
+- Ses données sont-elles supprimées ? *Jamais pour un retard de paiement.*
+- Une organisation n’a pas d’abonnement. Peut-elle être mise en pause faute de paiement ? *Non.*
+
 ### Le quiz de la semaine, des questions au résultat (25 minutes, exercice en staging)
 
 **Pour qui :** les administrateurs de la plateforme. **Il vous faut :** le rôle
@@ -1215,7 +1358,7 @@ signalement et dire qui fait chaque étape.
 
 | Étape | Qui | Page | Ce que les autres voient ensuite |
 | --- | --- | --- | --- |
-| 1. Écrire 3 à 20 questions, en anglais et en français, ou en reprendre d’anciens quiz ; choisir combien de bonnes réponses donnent le badge | Zebron | Admin → Pick a Number → **New quiz** | Rien |
+| 1. Écrire 3 à 20 questions, en anglais et en français, ou en reprendre d’anciens quiz, ou les importer avec **Import questions** ; choisir combien de bonnes réponses donnent le badge | Zebron | Admin → Pick a Number → **New Quiz of the Week** | Rien |
 | 2. Les vérifier | Un enseignant ; son nom va sous **Checked by** | Hors de Zebron | Rien |
 | 3. **Save and schedule** | La personne qui le prépare | La page du quiz | /community/quiz dit quand il ouvre |
 | 4. **Copy the RondConnect post**, puis publier | Administrateur de la plateforme | RondConnect | La publication avec le lien |
@@ -1242,6 +1385,11 @@ Le quiz est terminé quand sa page indique **Finished**.
    signalement. Regardez de nouveau le score de votre binôme.
 5. Quand le quiz est terminé, appuyez sur **Use again**. Regardez les marques sur les
    questions, puis **Delete draft**.
+6. Appuyez sur **New Quiz of the Week**, puis sur **Import questions** en haut à droite.
+   Téléchargez le modèle (**Model file**) et écrivez trois questions sous les
+   exemples ; laissez une bonne réponse vide. Enregistrez en CSV UTF-8 et choisissez
+   le fichier. Quelle ligne Zebron indique-t-il ? Appuyez sur **Import**, marquez la
+   réponse manquante sur la page, appuyez sur **Save draft**, puis **Delete draft**.
 
 **Erreurs fréquentes**
 
@@ -1251,6 +1399,8 @@ Le quiz est terminé quand sa page indique **Finished**.
 - Lire les signalements après la fin de la vérification : une question ne peut plus être
   retirée.
 - Corriger un quiz sans redemander à l’enseignant.
+- Importer des questions et faire confiance au fichier. Zebron voit une bonne réponse
+  manquante, pas une réponse fausse : l’enseignant vérifie la liste après l’import.
 - Remettre un quiz en brouillon (**Back to draft**) pour corriger un mot : l’heure
   d’ouverture est perdue. Utilisez **Edit questions**.
 - Promettre des prix. Ils sont désactivés tant que le propriétaire ne les active pas.
@@ -1276,7 +1426,73 @@ Le quiz est terminé quand sa page indique **Finished**.
    peut plus être corrigée.
 
 **En savoir plus :** UM-002 §11, UM-003 §9. Articles : « Admin → Pick a Number: running
-the weekly quiz », « The Quiz of the Week in RondConnect ».
+the quizzes », « The Quiz of the Week in RondConnect ».
+
+### Un quiz avec un sponsor, de l’accord aux totaux (20 minutes, exercice en staging)
+
+**Pour qui :** les administrateurs de la plateforme. **Il vous faut :** le rôle
+**Platform Administrator** en staging, un compte membre, un sponsor inventé et un
+petit logo inventé. Les pages Admin sont en anglais.
+
+**Ensuite, vous savez :** dire quels sponsors Zebron accepte, préparer le quiz,
+montrer aux membres où il est, et donner au sponsor les totaux et rien d’autre.
+
+| Étape | Qui | Page | Ce que les autres voient ensuite |
+| --- | --- | --- | --- |
+| 1. Se mettre d’accord et payer | Le sponsor et le propriétaire de Zebron | Hors de Zebron | Rien |
+| 2. Titre, heures, sponsor, logo, référence de l’accord signé (**Reference of the signed agreement**) | Zebron | Admin → Pick a Number → **Another quiz** | Rien |
+| 3. Écrire les questions ; le sponsor peut seulement proposer le sujet | Zebron | Le même brouillon | Rien |
+| 4. Les vérifier | Un enseignant | Hors de Zebron | Rien |
+| 5. **Save and schedule**, puis **Copy the RondConnect post** | Zebron | La page du quiz, RondConnect | Le quiz sous **Quiz à venir**, puis **Quiz ouverts maintenant**, avec **Offert par** |
+| 6. Jouer | Les membres | Bouton **Quiz** → page **Quiz**, ou le lien de la publication | **Terminé** à côté du quiz |
+| 7. Le résultat | Automatique, en 10 minutes | La même adresse | Score, réponses, badge |
+| 8. **Copy the totals for the sponsor**, puis les envoyer | Zebron | La page du quiz | Le sponsor : trois nombres |
+
+Le processus est terminé quand la page indique **Finished** et que le sponsor a reçu
+les totaux.
+
+![La page Quiz : deux quiz ouverts, dont un avec un sponsor déjà terminé, et un à venir](/images/guide/quiz/quizzes.fr.png)
+
+**Exercice (staging)**
+
+1. Appuyez sur **Another quiz**. Donnez un titre et un sponsor inventé avec un logo,
+   mais laissez la référence vide. Écrivez trois questions et appuyez sur **Save and
+   schedule** : que demande Zebron ?
+2. Complétez et programmez-le pour maintenant, pendant qu’un Quiz de la semaine est
+   ouvert. Avec le compte membre, appuyez sur **Quiz** dans RondConnect : qu’est-ce
+   qui s’ouvre ? Jouez au quiz du sponsor.
+3. Cherchez la référence de l’accord avec le compte membre. Vous ne devez pas la
+   trouver.
+4. Appuyez sur **Edit title and sponsor** et corrigez une lettre du titre.
+5. Après la fermeture, copiez les totaux et lisez ce que le sponsor reçoit.
+
+**Erreurs fréquentes**
+
+- Programmer avant que le sponsor ait payé, avec une référence inventée.
+- Laisser le sponsor écrire les questions, ou citer un produit dans une question.
+- Envoyer **Export CSV** au sponsor. Ce fichier contient des noms : envoyez seulement
+  les totaux.
+- Promettre des prix payés par le sponsor. Ce n’est pas construit.
+- Écrire une seule publication pour deux quiz. Chaque quiz a son adresse et sa
+  publication.
+
+**Contrôle**
+
+1. Une société de paris propose de payer un quiz. Que répondez-vous ?
+2. Le sponsor demande qui a eu toutes les bonnes réponses. Qu’envoyez-vous ?
+3. Le quiz du sponsor compte-t-il pour les semaines à la suite ?
+4. Trois quiz sont ouverts et vous voulez en programmer un quatrième pour
+   aujourd’hui. Que se passe-t-il ?
+
+**Réponses**
+
+1. Non. L’alcool, le tabac, les paris, les prêts et les partis politiques sont refusés.
+2. Le nombre de personnes, jamais leurs noms.
+3. Non. Seul le Quiz de la semaine compte ; l’autre quiz donne son propre badge.
+4. Zebron refuse. Choisissez une autre heure, ou augmentez le nombre dans **Settings**.
+
+**En savoir plus :** UM-002 §11. Article : « Admin → Pick a Number: running the
+quizzes ».
 
 ---
 
@@ -1909,7 +2125,7 @@ trimestre : elles seules comptent, et chaque élève compte une fois. (c) Non. L
 plus une fois par heure ; l’heure est sous les chiffres. **Argent du jour** contient le paiement
 quand on rouvre la page.
 
-**Sixième partie : la vie de l’école et les portails** (35 minutes ; pas encore en staging)
+**Sixième partie : la vie de l’école et les portails** (35 minutes)
 
 **Montrer**
 
@@ -2016,30 +2232,44 @@ school, from the switch to the class lists (whole process) ».
 | 1.57 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.58 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : images de Mon travail et Mon équipe |
 | 1.58 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.29 à 1.58 (« approve the updated manual and staff training ») |
-| 1.59 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 14 : les liens dans l’assistant d’aide sont sur zebron.org, avec une image. Approbation du propriétaire nécessaire |
-| 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : Mon travail est publié. Approbation du propriétaire nécessaire |
-| 1.61 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : créer un compte et se connecter, avec une image et le nouvel article. Approbation du propriétaire nécessaire |
+| 1.59 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 14 : les liens dans l’assistant d’aide sont sur zebron.org, avec une image. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.60 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : Mon travail est publié. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.61 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : créer un compte et se connecter, avec une image et le nouvel article. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.62 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : les rendez-vous de chacun et le rappel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.63 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : **Mot de passe oublié ?** sur la page de connexion. Approbation du propriétaire nécessaire |
-| 1.64 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école dans EduCore (pas encore en staging). Approbation du propriétaire nécessaire |
+| 1.63 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 1 : **Mot de passe oublié ?** sur la page de connexion. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.64 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école dans EduCore (pas encore en staging). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.65 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : avis sur les vendeurs et les services, sur staging seulement. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.66 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes que Zebron coche, Assigner une formation ? (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.66 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes que Zebron coche, Assigner une formation ? (staging seulement jusqu’à la mise en ligne). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.67 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : Mes rendez-vous et le rappel sont sur zebron.org. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.68 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : signaler un problème depuis la caisse (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.69 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : le quiz de la semaine avec le nombre de questions voulu, les corrections et les anciens quiz (staging). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.70 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : la barre de Zebron sur la page de réservation, **Aller sur Zebron**. Approbation du propriétaire nécessaire |
-| 1.71 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école est en staging, avec une image. Approbation du propriétaire nécessaire |
+| 1.70 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : la barre de Zebron sur la page de réservation, **Aller sur Zebron**. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.71 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : l’accueil de l’école est en staging, avec une image. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.72 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 12 : la liste Nom de l’onglet Personnel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.74 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : aperçus, image de l’école, Bientôt (cette version pas encore en staging). Approbation du propriétaire nécessaire |
-| 1.75 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : où se trouve **Assigner**, image des étapes cochées. Approbation du propriétaire nécessaire |
+| 1.74 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : aperçus, image de l’école, Bientôt (cette version pas encore en staging). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.75 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : où se trouve **Assigner**, image des étapes cochées. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.76 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.77 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.78 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes d’intégration sont en ligne (ZEB-PLT-RN-163). Approbation du propriétaire nécessaire |
-| 1.80 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : le nouvel accueil de l’école est en staging, avec son image. Approbation du propriétaire nécessaire |
-| 1.81 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : le menu ⋮ de la page de réservation sur téléphone. Approbation du propriétaire nécessaire |
+| 1.78 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : les étapes d’intégration sont en ligne (ZEB-PLT-RN-163). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.80 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : le nouvel accueil de l’école est en staging, avec son image. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.81 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module Rendez-vous : le menu ⋮ de la page de réservation sur téléphone. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.82 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : le bouton **Mes emplois** sur la page d’une offre. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
-| 1.83 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Rendez-vous : le lien vers le site vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
+| 1.83 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Rendez-vous : le lien vers le site vient des réglages de réservation (staging seulement jusqu’à la mise en ligne). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.84 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : image du bouton **Mes emplois**. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
-| 1.85 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : assigner un cours Zebron (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approbation du propriétaire nécessaire |
-| 1.86 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 4 : **Envoyer par e-mail** pour les lettres d’offre, avec une image (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
-| 1.87 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : vie de l’école et portails (pas encore en staging) ; cinquième partie sans « Bientôt disponible ». Approbation du propriétaire nécessaire |
+| 1.85 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Module 5 : assigner un cours Zebron (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-170). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.86 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 4 : **Envoyer par e-mail** pour les lettres d’offre, avec une image (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.87 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : vie de l’école et portails (pas encore en staging) ; cinquième partie sans « Bientôt disponible ». Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.88 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, sixième partie : en staging, vérifiée avec chaque rôle. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.89 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : un abonnement, de l’accord au reçu (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.90 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 3 : le menu **⋮** de la page des offres, avec une image. Approbation du propriétaire nécessaire |
+| 1.91 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : **Import questions** pour le quiz de la semaine (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.92 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |
+| 1.93 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 9 et 15 : plusieurs quiz, et un quiz avec un sponsor, de l’accord aux totaux (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.94 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : **Import questions** est sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-179). Approbation du propriétaire nécessaire |
+| 1.95 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Plusieurs quiz et les quiz avec un sponsor sont sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-180). Approbation du propriétaire nécessaire |
+| 1.96 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : la démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.97 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo est sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.98 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.99 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
+| 1.100 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : la caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.101 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |

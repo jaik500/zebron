@@ -158,6 +158,29 @@
   </script>
   <style>html.zb-home-wait app-root { visibility: hidden; }</style>
 
+  <!-- Pages the browser builds itself (signed-in pages, RondConnect...) were
+       white until the app had started: 7 to 9 seconds on a slow phone. Until
+       then app-root holds the top bar and grey lines (#zb-start, below); the
+       app removes them when it starts. Pages drawn by the server never have
+       them. Not on pages with their own look (home, bookings, children).
+       Test: tests/unit/start-view.test.ts. -->
+  <script id="zb-start-view">
+    (function () {
+      try {
+        if (!/^\/(?:$|(?:book|kids|games|jeux|stories|cm|cameroun|cameroon|t)(?:\/|$))/.test(location.pathname)) document.documentElement.classList.add('zb-start');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    #zb-start { display: none; }
+    html.zb-start #zb-start { display: block; min-height: 100vh; background: #f9fafb; }
+    #zb-start b { display: block; height: 56px; padding: 0 16px; background: #032D42; color: #fff; font: 700 18px/56px Inter, system-ui, sans-serif; }
+    #zb-start i { display: block; height: 16px; margin: 24px 16px 0; border-radius: 8px; background: #e5e7eb; }
+    #zb-start i + i { height: 88px; margin-top: 16px; }
+    html.zb-dark #zb-start { background: #0f171c; }
+    html.zb-dark #zb-start i { background: #1f2a31; }
+  </style>
+
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1"
@@ -255,6 +278,6 @@
 </head>
 
 <body>
-  <app-root></app-root>
+  <app-root><div id="zb-start" aria-hidden="true"><b>Zebron</b><i style="width:50%"></i><i></i><i></i><i></i></div></app-root>
 </body>
 </html>

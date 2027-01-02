@@ -79,7 +79,7 @@ interface Draft {
           </section>
         }
         <section class="card grid grid-cols-1 gap-3 p-3 sm:grid-cols-2">
-          <label class="field">{{ 'Arrived on' | t }}<input name="arrived" type="date" [min]="o.issuedOn" [max]="day" [ngModel]="draft().arrivedOn" (ngModelChange)="set({ arrivedOn: $event })" /></label>
+          <label class="field">{{ 'Arrived on' | t }}<input name="arrived" type="date" [min]="o.issuedOn" [max]="o.issuedOn > day ? o.issuedOn : day" [ngModel]="draft().arrivedOn" (ngModelChange)="set({ arrivedOn: $event })" /></label>
           <label class="field">{{ 'Note (optional)' | t }}<input name="note" maxlength="500" [ngModel]="draft().note" (ngModelChange)="set({ note: $event })" /></label>
           <div class="sm:col-span-2">
             <label class="btn cursor-pointer"><mat-icon>photo_camera</mat-icon>{{ (photo() ? 'Take another photo' : 'Photo of the delivery note (optional)') | t }}<input type="file" accept="image/*" capture="environment" class="sr-only" (change)="take($event)" /></label>
@@ -139,6 +139,8 @@ export class ReceiveOrderComponent {
         const waiting = order.lines.flatMap((line, index) => (stillToCome(line) > 0 ? [this.rowOf(index, String(stillToCome(line)))] : []));
         this.draft.update((draft) => ({ ...draft, rows: waiting }));
       }
+      // Where the shop is, it can already be tomorrow: never suggest a day before the order.
+      this.draft.update((draft) => ({ ...draft, arrivedOn: draft.arrivedOn < order.issuedOn ? order.issuedOn : draft.arrivedOn }));
       this.order.set(order);
     } catch (error) {
       this.error.set(this.inventory.explain(error));

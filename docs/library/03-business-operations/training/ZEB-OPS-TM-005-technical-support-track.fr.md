@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.43
+version: 1.51
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -306,6 +306,20 @@ On peut vous demander des chiffres. Suivez d’abord le module 16.
 **Voir les enregistrements** montre des noms : ne les copiez ni dans un message ni dans
 une présentation.
 
+### Questions sur les abonnements
+
+Aucun vrai client n’en a encore. L’assistance n’enregistre jamais un
+paiement : transmettez-le à un administrateur de la plateforme, avec le numéro de la
+facture et la référence.
+
+| Question | Réponse |
+| --- | --- |
+| J’ai payé et je vois encore À payer | Zebron enregistre les paiements à la main. Demandez le numéro de la facture, le jour et la référence |
+| Nos applications sont en pause | La facture n’est pas payée plus de 7 jours après le jour du paiement. Rien n’est supprimé ; elles reviennent quand le paiement est enregistré |
+| Où est mon reçu ? | **Administration → Contrat et facturation → Factures et reçus** |
+| Puis-je payer dans Zebron ? | Non. Payez comme indiqué sous **Comment payer** |
+| On me demande de payer à un autre numéro | Ne payez pas. Seul compte ce qui est écrit dans Contrat et facturation. Prévenez Zebron |
+
 ### Questions sur Équipements et inventaire
 
 Pour les organisations où Zebron l’a activé :
@@ -424,6 +438,10 @@ transmettez le contact au propriétaire de Zebron.
 | Frais de l’année scolaire n’est pas à jour | Le calcul se fait au plus une fois par heure ; l’heure est sous les chiffres. **Qui doit** est toujours à jour |
 | Où l’école écrit-elle sa mission et sa vision ? | **À propos de notre école**, sur le tableau de bord et dans les onglets d’EduCore. Le propriétaire, les administrateurs et les rédacteurs désignés l’écrivent |
 | Le personnel ne voit pas ce qui est écrit dans À propos de notre école | C’est un brouillon : le rédacteur appuie sur **Publier**. Ou la section est masquée ou réservée aux rédacteurs, ou toute la page est désactivée (**Montrer cette page au personnel**) |
+| Mon stock a disparu, ou mes chiffres sont faux, et il y a une bande jaune | La personne est dans la démo. **Aller à mon organisation**. Ce qui a été saisi dans la démo ne peut pas être déplacé |
+| La caisse de démo affiche ZPOS-DEM-001, 002 ou 003 (staging seulement) | 001 : mauvaise adresse ; utiliser le bouton sous le message. 002 : la démo est désactivée, ou le personnel n’y a pas accès. 003 : attendre une minute, puis recharger |
+| Mes ventes d’exercice ont disparu de la caisse de démo (staging seulement) | Quelqu’un a choisi **Recommencer** ou **Désactiver**. Demander si l’écran avait la bande jaune. Sans la bande, c’est la vraie caisse : à traiter en urgence |
+| La démo affiche ZPLT-DEM-002, 003 ou 004 | 002 : attendre une minute. 003 : **Activer** de nouveau. 004 : la démo est désactivée dans le Control Center |
 | Je ne peux pas modifier À propos de notre école (ZPLT-ABT-001) | Le propriétaire ou un administrateur désigne la personne dans **Qui peut modifier cette page** |
 | Je ne vois pas la carte **Mon travail** | Il faut le rôle Personnel ou un rôle supérieur dans cette organisation |
 | Un collègue n’est pas dans la liste quand je donne une tâche | La personne est membre, pas personnel. Un gestionnaire lui donne le rôle Personnel, si elle y travaille |
@@ -433,6 +451,19 @@ transmettez le contact au propriétaire de Zebron.
 | Il n’y a pas de bouton **Publier** | Le trimestre est ouvert, ou rien n’a changé depuis la dernière version |
 | Supprimer un élève | Impossible à l’écran. **Marquer comme parti**, raison **Ajouté par erreur** |
 | Un enseignant voit une autre classe | Transmettez en urgence (sécurité), avec l’école et la classe, sans noms d’élèves |
+
+### Questions sur Tu gardes ou tu risques ? (staging seulement)
+
+| Question | Réponse |
+| --- | --- |
+| Ma connexion a coupé et j’ai perdu | Le chronomètre est sur le serveur et continue. L’assistance ne peut rendre ni partie ni points |
+| J’ai fermé la page pendant le choix. Mes points sont perdus ? | Non. Ils sont gardés et comptent dans le classement |
+| Je ne peux pas commencer une quatrième partie (ZPLT-RSK-006) | Trois parties par jour. Le nouveau jour commence à minuit, heure du Cameroun |
+| « Ce jeu est réservé aux personnes de 15 ans et plus » (ZPLT-RSK-004) | L’âge donné une fois reste. L’assistance ne le change pas |
+| J’ai des points à chaque partie, pourquoi mon total est-il plus bas ? | Seule la meilleure partie de chaque jour compte, et les quatre meilleurs jours de la semaine |
+| J’ai déjà vu cette question | Après environ dix jours de jeu quotidien, les questions faciles commencent à revenir |
+| Que puis-je gagner ? | Une place dans le classement. Les points ne valent pas d’argent |
+| Une question est fausse | **Signaler cette question**, sous la réponse. Prévenez un administrateur de la plateforme le jour même |
 
 ### Questions sur le Quiz de la semaine
 
@@ -448,6 +479,9 @@ transmettez le contact au propriétaire de Zebron.
 | Mon numéro est utilisé par un autre compte (ZPLT-QUZ-011) | Un compte par numéro. Transmettez ; ne dites jamais à qui est le compte |
 | Qui se cache derrière ce pseudo ? | Ne le dites jamais. Un pseudo se signale avec le drapeau à côté |
 | Mon compte est en cours de vérification (ZPLT-QUZ-018) | Transmettez à un administrateur de la plateforme, sans deviner la raison |
+| J’appuie sur **Quiz** et je vois une liste | Deux quiz ou plus sont ouverts. Appuyez sur **Jouer** à côté d’un quiz ; **Terminé** veut dire qu’il y a déjà répondu |
+| Le sponsor voit-il mes réponses ? | Non. Un sponsor reçoit seulement des totaux, jamais de noms, de réponses ni de scores |
+| Pourquoi ma série n’a-t-elle pas augmenté ? | Seul le Quiz de la semaine compte. Un autre quiz donne son propre badge |
 
 ## 12. Mises en situation
 
@@ -682,7 +716,7 @@ la candidature à Offre d’emploi (ZPLT-OFR-003)*. »
 
 **Réponse modèle :** « Bonjour Marc, la candidature est à un autre statut. Passez-la à
 **Offre d’emploi**, puis appuyez encore sur **Enregistrer la lettre**. Ensuite,
-appuyez sur **Envoyer par e-mail** (staging seulement jusqu’à la mise en ligne), ou
+appuyez sur **Envoyer par e-mail**, ou
 imprimez-la, envoyez-la vous-même, puis **Marquer comme envoyée**. »
 
 **Vous faites :** passez en résolue. Si la personne est gestionnaire, le code est plutôt
@@ -985,19 +1019,27 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.26 | 2026-12-28 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur Mon travail (staging seulement). Approbation du propriétaire nécessaire |
 | 1.27 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Les caisses approuvées et **Peut utiliser la caisse** sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.27 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.19 à 1.27 (« approve the updated manual and staff training ») |
-| 1.28 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié. Approbation du propriétaire nécessaire |
-| 1.29 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : corrigé, il n’y a pas de connexion avec Google ; le nouvel article sur les comptes. Approbation du propriétaire nécessaire |
+| 1.28 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Mon travail est publié. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.29 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : corrigé, il n’y a pas de connexion avec Google ; le nouvel article sur les comptes. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.30 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les rendez-vous du personnel et le rappel (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.31 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 et exercice 1 : la personne utilise d’abord **Mot de passe oublié ?** ; les messages de connexion sont en français. Approbation du propriétaire nécessaire |
-| 1.32 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : deux questions sur l’accueil de l’école (pas encore en staging). Approbation du propriétaire nécessaire |
+| 1.31 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 et exercice 1 : la personne utilise d’abord **Mot de passe oublié ?** ; les messages de connexion sont en français. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.32 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : deux questions sur l’accueil de l’école (pas encore en staging). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.33 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Avis sur les vendeurs et les services : le message qui demande d’écrire d’abord. Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.34 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Tickets envoyés depuis une caisse (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.35 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Quiz de la semaine : ZPLT-QUZ-053 et le badge (staging). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.36 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école est en staging. Approbation du propriétaire nécessaire |
+| 1.36 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : l’accueil de l’école est en staging. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.37 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Personnel sans rendez-vous : le choisir dans la liste Nom (staging seulement). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
-| 1.38 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : blocs qui disent Bientôt. Approbation du propriétaire nécessaire |
+| 1.38 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : blocs qui disent Bientôt. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.39 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.40 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine flexible et les avis sur les vendeurs et les services sont en ligne (ZEB-PLT-RN-162). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.41 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : page de connexion alors que la personne était connectée ; Accès partenaire indisponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
-| 1.42 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | ZPLT-OFR-005 à 007 : lettres d’offre par e-mail (staging seulement jusqu’à la mise en ligne). Approbation du propriétaire nécessaire |
-| 1.43 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : vie de l’école et portails (pas encore en staging), à la place de Bientôt disponible. Approbation du propriétaire nécessaire |
+| 1.42 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | ZPLT-OFR-005 à 007 : lettres d’offre par e-mail (en ligne depuis le 1er janvier 2027, ZEB-PLT-RN-172). Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.43 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : vie de l’école et portails (pas encore en staging), à la place de Bientôt disponible. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
+| 1.44 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les abonnements (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.45 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |
+| 1.46 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur plusieurs quiz et les sponsors (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.47 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Plusieurs quiz et les quiz avec un sponsor sont sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-180). Approbation du propriétaire nécessaire |
+| 1.48 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.49 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo est sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.50 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | La caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.51 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |

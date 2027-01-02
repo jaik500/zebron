@@ -53,11 +53,13 @@ interface OnboardingStep {
 }
 
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { DemoOfferComponent } from '../../demo/demo-offer.component';
 
 @Component({
   selector: 'app-partner-onboarding',
   standalone: true,
   imports: [
+    DemoOfferComponent,
     TranslatePipe,
     CommonModule,
     ReactiveFormsModule,
@@ -234,6 +236,10 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                   <span>{{ 'Secondary: {0}' | t: [configuration.secondaryColor] }}</span>
                 </div>
               </div>
+
+              @if (organization()?.id; as organizationId) {
+                <app-demo-offer [organizationId]="organizationId" />
+              }
 
               <div class="form-actions review-actions">
                 <button

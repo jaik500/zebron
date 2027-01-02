@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.7
+version: 1.9
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -93,6 +93,14 @@ or changing and retiring in it, for higher roles (**Administration → Applicati
 access**). You then see fewer pages and buttons, or "Your organization's administrators
 have limited this for your role. (ZINV-ACC-005)". **My equipment** and your own purchase
 requests always stay. Ask an administrator if you need more.
+
+### See an example first
+
+Before **Set up**, an administrator can be asked **Would you like to see an
+example first?** **See an example** opens **Administration → Demo**: a second
+organization with a filled shop (products in two places, suppliers, an order
+that arrived in part, a request to approve, a count to do, and equipment with a
+service due). Nothing you do there touches your own stock.
 
 ## 3. The register (Assets)
 
@@ -823,3 +831,5 @@ help**.
 | 1.6 | 2026-12-25 | Zebron platform team (written with Claude) | Chapter 18: exporting and deleting the data. Owner approval needed |
 | 1.7 | 2026-12-26 | Zebron platform team (written with Claude) | §8: scanning an item again, and quantities shown wrongly in December 2026. Owner approval needed |
 | 1.7 | 2026-12-26 | Zebron owner | Approved 1.7, with the changes of 1.4 to 1.6 ("approve") |
+| 1.8 | 2027-01-01 | Zebron platform team (written with Claude) | §2: See an example first, the demo (staging only). Owner approval needed |
+| 1.9 | 2027-01-01 | Zebron platform team (written with Claude) | §2: the demo is on zebron.org, once Zebron has opened it. Owner approval needed |

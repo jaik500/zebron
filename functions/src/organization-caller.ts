@@ -1,6 +1,7 @@
 /* eslint-disable max-len */
 import {FieldValue, Timestamp, getFirestore} from "firebase-admin/firestore";
 import {CallableRequest, HttpsError} from "firebase-functions/v2/https";
+import {isDemoOrganization} from "./demo/demo-core";
 import {isPlatformAdministrator} from "./platform-admin-authorization";
 
 /** Organization roles, lowest to highest (as in storage.rules). */
@@ -92,6 +93,8 @@ export async function recordOrganizationEvent(
   caller: OrganizationCaller | null,
   event: OrganizationEvent,
 ): Promise<void> {
+  // A demo keeps no history (organization-audit.ts).
+  if (isDemoOrganization(organizationId)) return;
   const now = Date.now();
   await getFirestore().collection("organizations").doc(organizationId)
     .collection("auditLogs").doc(event.id).set({

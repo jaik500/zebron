@@ -1,25 +1,16 @@
 import { Component, DOCUMENT, DestroyRef, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { BlogPost, inReaderLanguage, orderForFrontDoor } from '../blog/blog.model';
 import { I18nService } from '../../core/i18n/i18n.service';
 
 import { AuthService } from '../../core/services/auth.service';
 import { LocalizationService } from '../../core/services/localization.service';
 import { CountryService } from '../../core/country/country.service';
 import { SeoService } from '../../core/services/seo.service';
-import { JobService } from '../../core/services/job.service';
-import { ResourceService } from '../../core/services/resource.service';
-import { LocationService } from '../../core/services/location.service';
-import { jobCountryCode, resourceCountry } from '../../core/country/country';
-import { BlogService } from '../blog/blog.service';
+import { CAMEROON_FEED_URL, CameroonFeed } from '../home/home-feed';
 import { SiteStatusService } from '../../core/site-status/site-status.service';
 import { CameroonHomeText, cameroonHomeText } from './cameroon-home.i18n';
 
-/** Employers shown under "Companies hiring". */
-const EMPLOYERS_SHOWN = 8;
-/** Blog posts listed under "Read". */
-const POSTS_SHOWN = 3;
 
 type TextKey = keyof CameroonHomeText;
 
@@ -435,10 +426,6 @@ export class CameroonHomeComponent {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly document = inject(DOCUMENT);
-  private readonly jobService = inject(JobService);
-  private readonly resourceService = inject(ResourceService);
-  private readonly locationService = inject(LocationService);
-  private readonly blogService = inject(BlogService);
   protected readonly siteStatus = inject(SiteStatusService);
 
   // Live numbers and lists (loaded in the browser)
@@ -446,17 +433,17 @@ export class CameroonHomeComponent {
   protected readonly jobCount = signal(0);
   protected readonly resourceCount = signal(0);
   protected readonly employers = signal<{ name: string; count: number; organizationId?: string }[]>([]);
-  /** Public posts as loaded, every language. */
-  private readonly allPosts = signal<BlogPost[]>([]);
+  /** The articles for readers of each language (src/server/home-feed.ts). */
+  private readonly allPosts = signal<CameroonFeed['posts']>({ en: [], fr: [] });
   private readonly i18n = inject(I18nService);
   /**
    * Posts shown in Cameroon, each once in the reader's language: those set
    * for Cameroon first, then the latest for everyone (orderForFrontDoor).
    */
-  private readonly chosenPosts = computed(() => orderForFrontDoor(inReaderLanguage(this.allPosts(), this.i18n.language()), 'cm'));
-  protected readonly posts = computed(() => this.chosenPosts().slice(0, POSTS_SHOWN).map((post) => ({ id: post.id, title: post.title })));
+  private readonly chosenPosts = computed(() => this.allPosts()[this.i18n.language() === 'fr' ? 'fr' : 'en']);
+  protected readonly posts = this.chosenPosts;
   /** The first post is set for Cameroon (otherwise there are none, and these are the latest for everyone). */
-  protected readonly postsForCameroon = computed(() => !!this.chosenPosts()[0]?.countries?.includes('CM'));
+  protected readonly postsForCameroon = computed(() => !!this.chosenPosts()[0]?.forCameroon);
 
   /** The section in view, underlined in the section bar. */
   protected readonly active = signal('explorer');
@@ -574,44 +561,16 @@ export class CameroonHomeComponent {
    * its own (the card says so) and never blocks the page.
    */
   private async loadDiscover(): Promise<void> {
-    const [jobs, resources, places, posts] = await Promise.allSettled([
-      this.jobService.getActiveJobs(),
-      this.resourceService.getPublishedResources(),
-      this.locationService.getAllLocations(),
-      this.blogService.listPublished({ section: 'public', organizationId: null, basePath: '/blog' }),
-    ]);
-
-    if (jobs.status === 'fulfilled') {
-      const inCameroon = jobs.value.filter((job) => jobCountryCode(job.location) === 'CM');
-      this.jobCount.set(inCameroon.length);
-      const byEmployer = new Map<string, { count: number; organizationId?: string }>();
-      for (const job of inCameroon) {
-        const name = job.organizationName?.trim();
-        if (!name) continue;
-        const entry = byEmployer.get(name) ?? { count: 0 };
-        entry.count++;
-        entry.organizationId ??= job.organizationId || undefined;
-        byEmployer.set(name, entry);
-      }
-      this.employers.set(
-        [...byEmployer.entries()]
-          .map(([name, entry]) => ({ name, ...entry }))
-          .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-          .slice(0, EMPLOYERS_SHOWN),
-      );
-    }
-
-    if (resources.status === 'fulfilled') {
-      const placeById = new Map((places.status === 'fulfilled' ? places.value : []).map((place) => [place.id ?? '', place]));
-      this.resourceCount.set(
-        resources.value.filter(
-          (resource) => resourceCountry(resource, resource.locationId ? placeById.get(resource.locationId) : null) === 'CM',
-        ).length,
-      );
-    }
-
-    if (posts.status === 'fulfilled') {
-      this.allPosts.set(posts.value);
+    try {
+      const response = await fetch(CAMEROON_FEED_URL);
+      if (!response.ok) throw new Error(`Status ${response.status}`);
+      const feed = (await response.json()) as CameroonFeed;
+      if (feed.jobs !== null) this.jobCount.set(feed.jobs);
+      if (feed.resources !== null) this.resourceCount.set(feed.resources);
+      this.employers.set(feed.employers);
+      this.allPosts.set(feed.posts);
+    } catch {
+      // The page stays readable without the numbers and the lists.
     }
 
     this.discoverLoading.set(false);

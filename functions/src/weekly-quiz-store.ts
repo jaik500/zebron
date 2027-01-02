@@ -9,6 +9,7 @@
  *   private/content               the questions with their answers, the secret code and the winning numbers
  *   private/board                 the numbers already taken
  *   entries/{uid}                 one person's answers (created once: one try)
+ *   opens/{uid}                   who opened a quiz with a sponsor, only to count them (deleted with the answers)
  *   numbers/{n}                   who picked a number (created once: nobody else can take it)
  * pickPlayers/{uid}               nickname, details for a prize, badges, streak, prize points
  * pickNames/{key}                 keeps nicknames unique
@@ -23,7 +24,7 @@ import "./firebase-admin";
 import {DocumentReference, FieldValue, Transaction, getFirestore} from "firebase-admin/firestore";
 import {FunctionsErrorCode, HttpsError} from "firebase-functions/v2/https";
 
-import {BadgeState, Question, QuizSettings, QuizTimes, StoredStatus, Text2, passFrom, settingsFrom} from "./weekly-quiz-core";
+import {About, BadgeState, Question, QuizKind, QuizSettings, QuizTimes, StoredStatus, Text2, aboutFrom, passFrom, settingsFrom} from "./weekly-quiz-core";
 
 export type Data = Record<string, unknown>;
 export const db = () => getFirestore();
@@ -35,6 +36,7 @@ export const weekRef = (weekId: string) => db().doc(`pickWeekly/${weekId}`);
 export const contentRef = (weekId: string) => db().doc(`pickWeekly/${weekId}/private/content`);
 export const boardRef = (weekId: string) => db().doc(`pickWeekly/${weekId}/private/board`);
 export const entryRef = (weekId: string, uid: string) => db().doc(`pickWeekly/${weekId}/entries/${uid}`);
+export const openRef = (weekId: string, uid: string) => db().doc(`pickWeekly/${weekId}/opens/${uid}`);
 export const numberRef = (weekId: string, number: number) => db().doc(`pickWeekly/${weekId}/numbers/${number}`);
 export const playerRef = (uid: string) => db().doc(`pickPlayers/${uid}`);
 export const pointsRef = (id: string) => db().doc(`pickPrizePoints/${id}`);
@@ -56,7 +58,14 @@ const list = <T>(value: unknown): T[] => Array.isArray(value) ? value as T[] : [
 
 // ---------------------------------------------------------------------------
 
-export interface ScheduleItem extends QuizTimes { weekId: string; /** When the job has something to do. */ dueAt: number }
+export interface ScheduleItem extends QuizTimes {
+  weekId: string;
+  /** When the job has something to do. */
+  dueAt: number;
+  /** Missing in items stored before there were other quizzes: weekly. */
+  kind?: QuizKind;
+}
+export const isWeekly = (item: {kind?: QuizKind}): boolean => item.kind !== "other";
 
 export interface Current {
   settings: QuizSettings;
@@ -90,7 +99,7 @@ export interface Winner {
   former?: boolean;
 }
 
-export interface Week extends QuizTimes {
+export interface Week extends QuizTimes, About {
   weekId: string;
   status: StoredStatus;
   settings: QuizSettings;
@@ -128,7 +137,7 @@ export interface Week extends QuizTimes {
 export function weekFrom(weekId: string, data: Data | undefined): Week {
   if (!data) throw refuse("001", "This quiz was not found.", "not-found");
   return {
-    weekId,
+    weekId, ...aboutFrom(data),
     status: (str(data.status) || "draft") as StoredStatus,
     settings: settingsFrom(data.settings as Data | undefined),
     seq: num(data.seq),
@@ -173,6 +182,8 @@ export function entryFrom(data: Data | undefined): Entry | null {
 }
 
 export interface Player extends BadgeState {
+  /** Badges of quizzes that are not the Quiz of the Week: no streak. */
+  otherBadges: string[];
   nickname: string;
   nicknameAt: number;
   neutral: number;
@@ -200,7 +211,7 @@ export function playerFrom(data: Data | undefined): Player {
     ageOk: typeof data?.ageOk === "boolean" ? data.ageOk : undefined,
     inCameroon: typeof data?.inCameroon === "boolean" ? data.inCameroon : undefined,
     language: data?.language === "fr" ? "fr" : "en",
-    badges: list(data?.badges), streak: num(data?.streak), bestStreak: num(data?.bestStreak), lastPerfectSeq: num(data?.lastPerfectSeq),
+    otherBadges: list(data?.otherBadges), badges: list(data?.badges), streak: num(data?.streak), bestStreak: num(data?.bestStreak), lastPerfectSeq: num(data?.lastPerfectSeq),
     balance: num(data?.balance), asked: num(data?.asked), paid: num(data?.paid),
     frozen: data?.frozen === true, frozenNote: str(data?.frozenNote), wonWeeks: list(data?.wonWeeks),
   };

@@ -12,6 +12,7 @@ import { FR_BLOG } from './blog';
 import { FR_COMMON } from './common';
 import { FR_COMMUNITIES } from './communities';
 import { FR_COURSES } from './courses';
+import { FR_DEMO } from './demo';
 import { FR_DOCUMENTS } from './documents';
 import { FR_EDUCORE } from './educore';
 import { FR_GROUPS } from './groups';
@@ -28,6 +29,7 @@ import { FR_PARTNER } from './partner';
 import { FR_ORGANIZATION } from './organization';
 import { FR_PAGES } from './pages';
 import { FR_PARTNERSHIPS } from './partnerships';
+import { FR_LADDER } from './ladder';
 import { FR_QUIZ } from './quiz';
 import { FR_RESOURCES } from './resources';
 import { FR_REVIEWS } from './reviews';
@@ -50,6 +52,7 @@ export const FRENCH: Readonly<Record<string, string>> = {
   ...FR_COMMON,
   ...FR_COMMUNITIES,
   ...FR_COURSES,
+  ...FR_DEMO,
   ...FR_DOCUMENTS,
   ...FR_GROUPS,
   ...FR_LEARNING,
@@ -63,6 +66,7 @@ export const FRENCH: Readonly<Record<string, string>> = {
   ...FR_PAGES,
   ...FR_PARTNERSHIPS,
   ...FR_QUIZ,
+  ...FR_LADDER,
   ...FR_RESOURCES,
   ...FR_REVIEWS,
   ...FR_REWARDS,

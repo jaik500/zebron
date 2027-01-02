@@ -74,7 +74,7 @@ branch `master`).
 
 ```
 src/
-  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml (1 h cache), /api/jobs/open (compact job board list, 5 min cache), /api/directory (published resources, categories, places, resource types, bootcamps for /resources and /bootcamps, 5 min cache), /api/market (active Market items for /market, 5 min cache), /api/admin/jobs (compact admin job list, platform admins), /api/insights and /api/admin/insights (Management dashboard, src/server/insights-*.ts), /api/pricing (published prices, 1 min cache, src/server/pricing.ts), link previews for /blog, /courses and /market items
+  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml (1 h cache), /api/jobs/open (every compact open job, 5 min cache) and, made from it, /api/jobs/list/<country> and /api/jobs/excerpts/<country> (the job board, src/server/job-lists.ts), /api/directory (published resources, categories, places, resource types, bootcamps for /resources and /bootcamps, 5 min cache), /api/market (active Market items for /market, 5 min cache), /api/home and /api/home/cameroon (numbers and newest lines of the home page and of /cm, 5 min cache, src/server/home-feed.ts), ready copies of the public list pages (src/server/page-cache.ts), /api/admin/jobs (compact admin job list, platform admins), /api/insights and /api/admin/insights (Management dashboard, src/server/insights-*.ts), /api/pricing (published prices, 1 min cache, src/server/pricing.ts), link previews for /blog, /courses and /market items
   app/
     app.routes.ts           all routes (large, lazy-loaded)
     app.routes.server.ts    which routes render on the server
@@ -188,6 +188,9 @@ security.
   documentAnnotations)
 - `countryProfiles/{countryCode}`: a country's changes to its settings (ZEB-PLT-ARC-003): `settings`, `version`, `updatedAt`, `updatedBy`; public read, written only by updateCountryProfile. Defaults and the resolver: `core/configuration/settings-register.ts`
 - `pricing/draft`, `pricing/published`: the prices of /pricing; no rule, so only `pricingAction` and the web server touch them. Entered in Admin → Prices (/admin/pricing); nothing is shown or linked until published. Never put prices in code, seeds or articles
+- Subscriptions paid by hand (ZEB-PLT-ARC-010; no real customer yet), all server-only: `subscriptions/{orgId}`, `subscriptionInvoices/{number}`,
+  `subscriptionPayments/{number}` (receipts), `subscriptionReferences/{hash}`, `platformBilling/{settings|counters}`. An organization
+  without a subscription is never invoiced or paused. Never write a payment outside `subscriptionAction`
 - `communityProfiles/{uid}`: public profile fields only
 - `connections/{uidA_uidB}` (sorted uids): two-way connections, status
   pending | accepted | ignored | withdrawn, requesterId, recipientId,
@@ -220,8 +223,12 @@ security.
   admins read; functions write), server-only `rewardPayoutNumbers`,
   `rewardInviteCodes`, `rewardEvents`
 - Weekly quiz (`functions/src/weekly-quiz*.ts`), all server-only: `pickSettings`,
-  `pickWeekly/{id}` (+ private, entries, numbers), `pickPlayers`, `pickNames`,
+  `pickWeekly/{id}` (+ private, entries, numbers, opens), `pickPlayers`, `pickNames`,
   `pickPrizePoints`, `pickTotals`, `pickReports`, `pickAudit`
+- Risk It or Keep It (`functions/src/ladder*.ts`, staging only), all server-only:
+  `ladderSettings`, `ladderBank` (the questions; **never in the code, which is
+  public**), `ladderPlayers`, `ladderWeeks/{week}/ladderPlaces` (90 days),
+  `ladderStats`, `ladderReports`; nickname and age in `pickPlayers`
 - `organizations/{id}` (+ applications, announcements, auditLogs,
   knowledgeArticles, inboundMessages, sentMessages, mailboxes, mailboxUsage,
   contract, stats, groups, trainingGroups)
@@ -333,10 +340,13 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   attachInvite, activeDay), rewardsAdminAction (Admin → Rewards) and the
   nightly computeRewardPoints (01:30 Douala), rules in `rewards-policy.ts`;
   `recordCommunityPostView` keeps `authorId` on view records for it
+- **Risk It or Keep It:** ladderAction (members, /community/risk-it),
+  ladderAdminAction (/admin/risk-it); closed until the checker's name is given
 - **Weekly quiz:** weeklyQuizAction (members), weeklyQuizAdminAction (Admin →
   Pick a Number), weeklyQuizTick (every 10 minutes, one read when idle);
   3 to 20 questions of 2 to 6 choices, corrected (`editQuiz`, `version`) until
-  the first answers, past questions used again;
+  the first answers, past questions used again; several quizzes at once, some
+  with a sponsor who receives totals only (`/community/quiz/all`);
   prizes are a setting that starts off (ZEB-PLT-STR-002)
 - **AI tools:** aiAssist, draftTopicContent (platform admins; monthly and
   daily limits in settings)
@@ -347,7 +357,8 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   closeResolvedSupportTickets (03:30 ET), summarizeEndedTrainingGroups,
   email outbox processing, publishScheduledBlogPosts,
   processBusinessComplianceStatuses, employeeRetentionCleanup (04:40 ET)
-- **Payments:** createDonationCheckout (Stripe)
+- **Payments:** createDonationCheckout (Stripe); subscriptionAction (platform administrators: start, record a payment, cancel, end) and
+  subscriptionDailyCheck (07:00 Douala: invoice 7 days before, reminder on the day, pause after 7 extra days), rules in `subscriptions-core.ts`
 - **Resources:** reportResourceProblem (anyone, 10 an hour per visitor),
   closeResourceReport (platform admins); weeklyContentChecks,
   runContentChecksNow (links, due for review, duplicates)
@@ -386,7 +397,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   letter (ages 4–7), Cameroon tour and Market sums in FCFA (8–12), and a
   jigsaw puzzle with a map of the 10 regions for both (`puzzle.ts`,
   `cameroon-map.ts`, `kids-puzzle.component.ts`,
-  drawings in `public/images/puzzle`). Children's privacy rule: no
+  drawings in `public/images/puzzle`) and riddles for both (`riddles.ts`). Children's privacy rule: no
   accounts, no typing in the games, no server calls (the search box of the
   landing page filters in the browser; `HeaderSearchComponent`, shared with
   Zebron Stories), no ads or trackers, the help
@@ -540,6 +551,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   limits.
 - **French:** English text is the translation key (`{{ 'Text' | t }}`);
   French lives in `core/i18n/fr`. Missing French falls back to English.
+  One English word with two French words: a `##note` on the key (`'Apply##for'` is Postuler; never shown).
   Every page but Platform admin (/admin) is translated. `node
   scripts/i18n-untranslated.mjs` lists untranslated text;
   `tests/unit/i18n-coverage.test.ts` stops new gaps. Seeded programs
@@ -591,7 +603,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 - Menus: every `mat-menu` styled in `_zebron-material.scss` (rounded panel, icon tiles; items with `!text-rose-700` get a red tile). Delete goes last, after a divider.
 - Facebook and sharing: Page link in `core/config/social-links.ts` (footer); `app-share-menu` on public pages; default preview picture `public/og-image.png`; `server.ts` serves link previews for `/blog/:postId` and `/courses/:courseId` to link-preview robots; `postToFacebookPage` (secret `FACEBOOK_PAGE_TOKEN`) posts from Blog → Manage. Article `sharing-on-facebook`.
 - Show matching / Filter out: `shared/list-filter/` (`ListFilter` per page via `providers`, `[zbFilterValue]` adds a filter button after a value and leaves right-click alone, `<zb-filter-chips>`). On in Admin → Resources, Manage courses, /resources, /jobs. Article `list-filters-show-matching`.
-- Page view choices on phones: `shared/page-view/page-view-options.service.ts` (`PageViewOptionsService.offer()` in a page constructor) puts the page's views (e.g. Cards / List) in a View dropdown at the top of the bottom bar's ⋯ menu. Used by the public Knowledge Center (`zebron:knowledge-view`) and the Job board (its own buttons show on computers only). Article `knowledge-center-views`.
+- Page view choices on phones: `shared/page-view/page-view-options.service.ts` (`PageViewOptionsService.offer()` in a page constructor) puts the page's views (e.g. Cards / List) in a View dropdown at the top of the bottom bar's ⋯ menu. Used by the public Knowledge Center (`zebron:knowledge-view`) and the Job board (which also has List / Cards in its own ⋮ menu beside the search box, at every width, with My jobs). Article `knowledge-center-views`.
 - Global header height: 64px (`h-16`) on phones and tablets, 56px (`lg:h-14`) on large screens. Pages still offset by 64px (`mt-16`), so `app.ts` pulls `<main>` up 8px on large screens (`lg:-mt-2`). New full-height pages: use `h-[calc(100dvh-4rem)]` below lg and `lg:h-[calc(100dvh-3.5rem)]`.
 - Installable organization apps: `shared/app-install/` (`installable-apps.ts` shared with `server.ts`, which serves `/apps/{orgId}/{appKey}/manifest.webmanifest`; `AppInstallService.use()/install()`; help dialog). Partner Dashboard first (⋮ → Install app). App icon `appIconUrl/appIconPath` on the branding doc, made from the logo. Article `installing-organization-apps`.
 - Admin → Learning activity (`/admin/learning-activity`, platform admins): live `onSnapshot` on the `courseProgress` collection group, `quizResults` and `certificates` (newest 1000/500/300); summary numbers, period/organization filters, list-filter, CSV. Rules: `{path=**}/courseProgress` list and `certificates` list for platform admins; index override `courseProgress.updatedAt`. Article `admin-learning-activity`.
@@ -641,11 +653,27 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   loads behind it (`JobStore.loadPublicJob(id, preview)`; blog posts,
   courses, community posts and companies the same way). Public lists every
   visitor reads come from a server.ts endpoint with a 5-minute copy
-  (`/api/jobs/open`, `/api/directory` via `DirectoryService`, `/api/market`
-  via `MarketService`); the blog
+  (`/api/jobs/list/<country>`, `/api/directory` via `DirectoryService`, `/api/market`
+  via `MarketService`, `/api/home` for the home page); the blog
   feed and /companies are kept 5 minutes of a visit. A thin bar
   (`zb-nav-progress`, app.ts) shows when a navigation takes over 150 ms.
   Article `dev-detail-page-loading`.
+- The rendered HTML of `/`, `/cm`, `/resources`, `/jobs`, `/blog`, `/courses/catalog`, `/kids`,
+  `/cm/jeux`, `/stories`, `/cm/histoires` and `/tax-calculator` is kept in
+  each server's memory per visitor country (`src/server/page-cache.ts`: 1
+  minute, then once more while it is made again, never over 5 minutes).
+  Nothing on these pages may depend on a cookie or the language header
+  while the server renders. Never add a page for signed-in people.
+- `/resources` and `/jobs` are drawn by the server with their list
+  (`forServerPage`, core/performance/drawn-by-server.ts). Pages the browser
+  builds show the top bar and grey lines until the app starts (`#zb-start` in
+  index.html).
+- Keep the startup code small (`tests/unit/startup-code.test.ts`): route data
+  loaders go through `resolveWithPage()`, `firebaseStorage` comes from
+  `core/services/firebase-storage.ts`, large libraries through `await import()`
+  (developer article `dev-installable-app`, Startup code).
+- Endless CSS animations run only from 1024 px up: on phones they keep the
+  processor busy for as long as the page is open.
 - New user-facing text goes through the `t` pipe, with French added.
 - Logging through `LoggerService`; audit records through `AuditService`
   (browser) or audit triggers (server).
@@ -742,6 +770,17 @@ screenshot is fine).
 
 ## 12. Known issues and backlog
 
+- Demo space (ZEB-PLT-ARC-011, phase 1 on zebron.org since 1 January 2027, off until opened in the Control Center):
+  an organization's own demo with invented data. Its id is `demo_` + the real
+  id; `isDemoOrganization(id)` (`functions/src/demo/demo-core.ts`,
+  `src/app/core/demo/demo-page.ts`) needs no read. `demoSpaceAction` and
+  `demoSpaceDaily` (`functions/src/demo/`); state in `demoSpaces/{org}`,
+  switch in `platformConfig/demoSpace`. A new application adds its example set
+  to `DEMO_SETS`. **Any new feature that lists, counts, charges, emails or
+  publishes organizations must leave demos out.** The till (phase 2)
+  is on staging only: the demo till has its own web address
+  (`zebron-pos-demo-staging.web.app`), refuses real organizations, and the real
+  till refuses demos. `DEMO_POS_URL` is null for zebron.org.
 - Organization configuration (found 23 Dec 2026, not fixed): the page
   `/partner/dashboard/settings` (Country and business, Members, Notifications)
   has no link and its address opens the organization chooser; the onboarding
@@ -779,7 +818,7 @@ products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
 **Zebron EduCore** (school management; steps 1 to 4, with fees, marks and report cards, in the code since 27 December 2026, **offered on
 staging only, invented pupils only**; on zebron.org since 27 December 2026 a preview that only platform administrators see and use):
 schools, years and terms, subjects with coefficients, classes, marking scale, five roles per
-school, pupils one by one or from CSV, fees and receipts, marks with averages, ranks and closing a term, report cards published in fixed versions and printed by class. The first page is a home that each school arranges from blocks (`home/`, field `home` of the school, sums in `summaries`; on staging since 31 December 2026, not on zebron.org). Since 1 January 2027 in the code, not on staging yet: **School life** (calendar, announcements, clubs, library; `life/`) and the **parent and student portals** (`portal/`, route `/my-school`, any account; callable `educorePortal`, which is the only way a family reads anything; pupils from 16 years with a guardian's agreement). Pages `src/app/features/educore/`
+school, pupils one by one or from CSV, fees and receipts, marks with averages, ranks and closing a term, report cards published in fixed versions and printed by class. The first page is a home that each school arranges from blocks (`home/`, field `home` of the school, sums in `summaries`; on staging and, for platform administrators only, on zebron.org since 31 December 2026). In the same two places since 1 January 2027: **School life** (calendar, announcements, clubs, library; `life/`) and the **parent and student portals** (`portal/`, route `/my-school`, any account; callable `educorePortal`, which is the only way a family reads anything; pupils from 16 years with a guardian's agreement). Pages `src/app/features/educore/`
 (`/partner/org/{org}/educore`); one callable `educoreAction` (`functions/src/educore/`)
 makes every write. Data in `tenants/{orgId}/schools/{school}` of the business data home,
 rules and indexes in the **zebron-pos repository**. Roles are in `staff/{uid}` of the school;
@@ -788,7 +827,7 @@ the organization role gives nothing, except to the owner. The displayed name is 
 production the web registry and the provisioning policy keep it switched off, `adminPreview` opens it
 to platform administrators, `educoreAction` refuses everyone else, and `stagingOnly` keeps its help
 articles out. Before the first real pupil: the lawyer's opinion on Law No. 2024/017, and export and
-deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001, school home and portals ZEB-EDU-ARC-002 (accepted; attendance, timetable, reporting a concern and payment not built).
+deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001, school home and portals ZEB-EDU-ARC-002 (accepted; attendance, timetable, reporting a concern and payment not built), discipline records ZEB-EDU-ARC-003 (accepted plan, not built).
 **My work** (phase 1, live since 31 December 2026): staff and above see what they have to do at `/partner/org/{org}/work`; managers and
 team leads give tasks at `/work/team`; `/work/me` is the person's job. Pages `src/app/features/work/`; one callable
 `workAction` reads and writes `organizations/{org}/workTasks` and `workTeams` (no access rule) and gathers courses,
@@ -885,7 +924,7 @@ status badge. Still open:
 | High | Firestore rules are close to Firebase's compiled-size limit (256,000 bytes; on 23 November 2026 a deploy went 918 bytes over and the rules were trimmed back under it). New rules must be small or go through a function; see CLAUDE.md | firestore.rules |
 | Medium | App Check is initialized but not enforced on public callables (support tickets, contact form). They have a honeypot, a minimum fill time and per-email and per-network limits, and guest confirmations repeat none of the guest's text (fixed 22 Dec 2026) | `createSupportTicket`, `submitContactMessage` |
 | Medium | Messages calls use STUN only, no TURN relay: calls fail between some networks (strict firewalls, some mobile networks). Needs a TURN provider and a callable issuing short-lived credentials | chat-call.service.ts |
-| Medium | Startup code is about 2.03 MB (over the 1.8 MB budget): about 570 KB is Firestore (with `re2js`), needed by AuthService and the home page; About and the help assistant already load later. `minInstances: 0` gives cold starts (`minInstances: 1` costs a steady monthly amount) | angular.json, apphosting.yaml |
+| Medium | Startup code is about 2.0 MB, 466 KB compressed (warning at 2.05 MB, error at 2.4 MB): about 435 KB is Firestore, needed by AuthService and the home page (its `re2js` is replaced by our stand-in `tools/re2js`, see the README there; `tests/unit/re2js-stand-in.test.ts` warns when a Firebase update uses more of it); About and the help assistant already load later. `minInstances: 0` gives cold starts (`minInstances: 1` costs a steady monthly amount) | angular.json, apphosting.yaml |
 | Low | `xlsx@0.18.5` has known vulnerabilities in reading files; Zebron only writes business report exports with it (loaded on demand), so they don't apply, but a maintained library would be better | business-report-export.service.ts, package.json |
 | Low | CSP is report-only and allows inline scripts | src/server.ts |
 | Low | functions lint: TypeScript 6 with @typescript-eslint 5 and ESLint 8 | functions/package.json |

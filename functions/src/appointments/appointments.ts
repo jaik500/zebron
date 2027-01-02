@@ -5,6 +5,7 @@ import { logger } from "firebase-functions";
 import { CallableRequest, HttpsError, onCall } from "firebase-functions/v2/https";
 import { onSchedule } from "firebase-functions/v2/scheduler";
 
+import { isDemoOrganization } from "../demo/demo-core";
 import { EMAIL_FREE_DAILY_LIMIT } from "../email-usage";
 import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "../form-guard";
 import { isPlatformAdministrator } from "../platform-admin-authorization";
@@ -980,9 +981,9 @@ export const getAppointmentsOverview = onCall({ region: REGION }, async (request
   }));
 
   businesses.sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
-  // Organizations without Appointments, for "Add online booking".
+  // Organizations without Appointments, for "Add online booking" (a demo gets no public page).
   const otherOrganizations = organizations.docs
-    .filter((_, index) => !entitlements[index].exists)
+    .filter((organization, index) => !entitlements[index].exists && !isDemoOrganization(organization.id))
     .map((organization) => ({
       organizationId: organization.id,
       organizationName: clean(organization.get("name"), 200) || clean(organization.get("organizationName"), 200) || organization.id,

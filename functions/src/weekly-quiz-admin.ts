@@ -10,15 +10,16 @@
 import {FieldPath, FieldValue} from "firebase-admin/firestore";
 import {onCall} from "firebase-functions/v2/https";
 
+import {renameInLadder} from "./ladder-store";
 import {requirePlatformAdministrator} from "./platform-admin-authorization";
 import {forgetCache, askPayment, publicWinner, renameInLists} from "./weekly-quiz";
 import {
-  CHOICES, HOUR_MS, LIMITS, QUESTIONS, Question, QuizSettings, checkSettings, nicknameKey, overlaps, passFrom, phaseOf, prizeProblems, questionKey, questionProblems,
+  About, CHOICES, HOUR_MS, LIMITS, LOGO_MAX, QUESTIONS, Question, QuizSettings, QuizTimes, aboutFrom, aboutProblems, checkAbout, checkSettings, mostOpen, nicknameKey, overlaps, passFrom, phaseOf, prizeProblems, questionKey, questionProblems,
   questionsFrom, seedFingerprint, timesFor,
 } from "./weekly-quiz-core";
 import {mark, newSeed, rescheduled, runDue} from "./weekly-quiz-job";
 import {
-  Data, Player, Week, audit, boardRef, contentFrom, contentRef, currentFrom, db, detailsComplete, entryFrom, entryRef, isId, now, playerFrom,
+  Current, Data, Player, Week, audit, boardRef, contentFrom, contentRef, currentFrom, db, detailsComplete, entryFrom, entryRef, isId, isWeekly, now, playerFrom,
   playerRef, pointsRef, refuse, settingsRef, textOf, timesOf, totalsRef, weekFrom, weekIdOf, weekRef,
 } from "./weekly-quiz-store";
 
@@ -40,6 +41,7 @@ export const weeklyQuizAdminAction = onCall({region: "us-central1", timeoutSecon
     case "saveSettings": return await saveSettings(by, data);
     case "createQuiz": return await createQuiz(by, data);
     case "saveDraft": return await saveDraft(by, data);
+    case "saveAbout": return await saveAbout(by, data);
     case "editQuiz": return await editQuiz(by, data);
     case "pastQuestions": return await pastQuestions();
     case "deleteDraft": return await deleteDraft(by, data);
@@ -104,6 +106,7 @@ async function overview() {
     waiting: {payments: asked.data().count, reports: reported.data().count},
     quizzes: quizzes.map((week) => ({
       weekId: week.weekId, phase: phase(week), ...timesOf(week), prizes: week.settings.prizesOn,
+      kind: week.kind, title: week.title.en, sponsor: week.sponsor?.name ?? "", sponsored: !!week.sponsor,
       // Counted when the quiz closes.
       took: week.results.length ? week.took : null, perfect: week.results.length ? week.perfect : null,
       winners: week.winners.length, checkedBy: week.checkedBy,
@@ -134,6 +137,7 @@ async function createQuiz(by: Admin, data: Data) {
   const weekId = db().collection("pickWeekly").doc().id;
   let questions = questionsFrom([]);
   let pass = 0;
+  let about: About = aboutFrom({kind: data.kind});
   const from = data.from === undefined ? "" : weekIdOf(data.from);
   if (from) {
     const [weekSnap, contentSnap] = await Promise.all([weekRef(from).get(), contentRef(from).get()]);
@@ -141,9 +145,11 @@ async function createQuiz(by: Admin, data: Data) {
     if (!["done", "cancelled"].includes(week.status)) throw refuse("054", "Only a finished or cancelled quiz can be used again.");
     questions = questionsFrom(contentFrom(contentSnap.data()).questions);
     pass = weekSnap.get("pass") ?? 0;
+    // Each quiz with a sponsor needs its own agreement.
+    about = aboutFrom({...week, sponsor: week.sponsor && {...week.sponsor, agreement: "", allowed: false}});
   }
   const batch = db().batch();
-  batch.create(weekRef(weekId), {status: "draft", createdAt: now(), preparers: [by], pass});
+  batch.create(weekRef(weekId), {status: "draft", createdAt: now(), preparers: [by], pass, ...about});
   batch.create(contentRef(weekId), {questions});
   await batch.commit();
   await audit(by, "create", weekId, from ? {from} : {});
@@ -184,9 +190,21 @@ async function pastQuestions() {
   return {questions};
 }
 
+/** The settings a quiz is played with. Only the Quiz of the Week can have prizes. */
+const settingsOf = (week: Week, settings: QuizSettings): QuizSettings => week.kind === "weekly" ? settings : {...settings, openHours: week.openHours, prizesOn: false};
+
+/** Two Quizzes of the Week never overlap; and not too many quizzes of any kind are open at once. */
+function checkCalendar(current: Current, week: Week, times: QuizTimes): void {
+  const others = current.schedule.filter((item) => item.weekId !== week.weekId);
+  if (week.kind === "weekly" && others.some((item) => isWeekly(item) && overlaps(item, times))) throw refuse("038", "Another quiz is not finished at that time. Choose a later opening.");
+  if (mostOpen(others, times) > current.settings.openAtOnce) {
+    throw refuse("057", "Too many quizzes are open at that time. Choose another time, or raise the number in Settings.");
+  }
+}
+
 /** Everything still missing before members may play these questions. */
-function allProblems(questions: Question[], pass: number, checkedBy: string, settings: QuizSettings, usedAt: number[]): string[] {
-  const problems = questionProblems(questions);
+function allProblems(questions: Question[], pass: number, checkedBy: string, settings: QuizSettings, usedAt: number[], about: About): string[] {
+  const problems = [...aboutProblems(about), ...questionProblems(questions)];
   if (!checkedBy) problems.push("Write the name of the person who checked the questions.");
   if (settings.prizesOn && settings.winners > 0) problems.push(...prizeProblems(questions, pass, usedAt));
   return problems;
@@ -203,14 +221,40 @@ async function saveDraft(by: Admin, data: Data) {
   const weekId = weekIdOf(data.weekId);
   const questions = questionsFrom(data.questions);
   const pass = passFrom(data.pass, questions.length);
-  await db().runTransaction(async (transaction) => {
+  const about = await db().runTransaction(async (transaction): Promise<About> => {
     const week = weekFrom(weekId, (await transaction.get(weekRef(weekId))).data());
     if (week.status !== "draft") throw refuse("034", "This quiz is no longer a draft. Take it back to a draft first.");
     if (!isPreparer(week, by)) throw refuse("035", "Only the people who prepare this quiz can change it.", "permission-denied");
     transaction.update(contentRef(weekId), {questions});
     transaction.update(weekRef(weekId), {checkedBy: textOf(data.checkedBy, 120), pass, updatedAt: now()});
+    return week;
   });
-  return {saved: true, problems: questionProblems(questions), usedAt: await usedAtOf(questions, weekId)};
+  return {saved: true, problems: [...aboutProblems(about), ...questionProblems(questions)], usedAt: await usedAtOf(questions, weekId)};
+}
+
+/**
+ * The kind, title, hours and sponsor. Kind and hours are fixed once the quiz is
+ * scheduled; a spelling mistake in the title or the sponsor can be corrected
+ * until it closes.
+ */
+async function saveAbout(by: Admin, data: Data) {
+  const weekId = weekIdOf(data.weekId);
+  const checked = checkAbout(data);
+  if (!checked.ok) throw refuse("058", checked.message, "invalid-argument");
+  await db().runTransaction(async (transaction) => {
+    const week = weekFrom(weekId, (await transaction.get(weekRef(weekId))).data());
+    if (!["draft", "soon", "open"].includes(phase(week))) throw refuse("055", "Only a quiz that is scheduled or open can be corrected.");
+    if (!isPreparer(week, by)) throw refuse("035", "Only the people who prepare this quiz can change it.", "permission-denied");
+    const draft = week.status === "draft";
+    const about: About = draft ? checked.value : aboutFrom({...checked.value, kind: week.kind, openHours: week.openHours});
+    if (!draft) {
+      const problems = aboutProblems(about);
+      if (problems.length) throw refuse("037", "The quiz is not complete.", "failed-precondition", {problems});
+      audit(by, "about", weekId, {title: about.title, sponsor: about.sponsor?.name ?? "", agreement: about.sponsor?.agreement ?? ""}, transaction);
+    }
+    transaction.update(weekRef(weekId), {...about, updatedAt: now()});
+  });
+  return {saved: true};
 }
 
 /**
@@ -233,7 +277,7 @@ async function editQuiz(by: Admin, data: Data) {
     if (!["soon", "open"].includes(phase(week))) throw refuse("055", "Only a quiz that is scheduled or open can be corrected.");
     if (!mayEdit(week, by)) throw refuse("035", "Only the people who prepare this quiz can change it.", "permission-denied");
     if (!played.empty) throw refuse("056", "Someone has already sent answers, so the questions can no longer be changed. You can withdraw a wrong question.");
-    const problems = allProblems(questions, pass, checkedBy, week.settings, usedAt);
+    const problems = allProblems(questions, pass, checkedBy, week.settings, usedAt, week);
     if (problems.length) throw refuse("037", "The quiz is not complete.", "failed-precondition", {problems});
     const before = contentFrom(contentSnap.data()).questions;
     const changed = questions.map((question, index) => JSON.stringify(question) === JSON.stringify(questionsFrom(before)[index]) ? 0 : index + 1).filter(Boolean);
@@ -274,19 +318,20 @@ async function schedule(by: Admin, data: Data) {
     const {questions} = contentFrom(contentSnap.data());
     const current = currentFrom(settingsSnap.data());
     const pass = passFrom(weekSnap.get("pass"), questions.length);
-    const problems = allProblems(questions, pass, week.checkedBy, current.settings, usedAt);
+    const settings = settingsOf(week, current.settings);
+    const problems = allProblems(questions, pass, week.checkedBy, settings, usedAt, week);
     if (problems.length) throw refuse("037", "The quiz is not complete.", "failed-precondition", {problems});
-    const times = timesFor(opensAt, current.settings);
-    if (current.schedule.some((item) => overlaps(item, times))) throw refuse("038", "Another quiz is not finished at that time. Choose a later opening.");
+    const times = timesFor(opensAt, settings);
+    checkCalendar(current, week, times);
     const seed = newSeed();
-    const next: Week = {...week, ...times, status: "scheduled", settings: current.settings};
+    const next: Week = {...week, ...times, status: "scheduled", settings};
     transaction.update(contentRef(weekId), {seed});
     transaction.update(weekRef(weekId), {
-      status: "scheduled", ...times, settings: {...current.settings}, fingerprint: seedFingerprint(seed), withdrawn: [], pass,
+      status: "scheduled", ...times, settings: {...settings}, fingerprint: seedFingerprint(seed), withdrawn: [], pass,
       questions: withoutAnswers(questions),
     });
     transaction.set(settingsRef(), {schedule: rescheduled(current, next)}, {merge: true});
-    audit(by, "schedule", weekId, {opensAt}, transaction);
+    audit(by, "schedule", weekId, {opensAt, kind: week.kind, ...(week.sponsor ? {sponsor: week.sponsor.name, agreement: week.sponsor.agreement} : {})}, transaction);
     return {scheduled: true, ...times};
   });
 }
@@ -332,7 +377,7 @@ async function extend(by: Admin, data: Data) {
     const more = hours * HOUR_MS;
     const times = {opensAt: week.opensAt, closesAt: week.closesAt + more, picksOpenAt: week.picksOpenAt + more, endsAt: week.endsAt + more};
     const current = currentFrom(settingsSnap.data());
-    if (current.schedule.some((item) => item.weekId !== weekId && overlaps(item, times))) throw refuse("038", "Another quiz is not finished at that time. Choose a later opening.");
+    checkCalendar(current, week, times);
     transaction.update(weekRef(weekId), times);
     transaction.set(settingsRef(), {schedule: rescheduled(current, {...week, ...times})}, {merge: true});
     audit(by, "extend", weekId, {hours, reason}, transaction);
@@ -356,23 +401,26 @@ async function quizPage(by: Admin, data: Data) {
   const content = maySee ? contentFrom((await contentRef(weekId).get()).data()) : null;
   // While the quiz is open the database counts the entries; afterwards the total is stored.
   const took = closed ? week.took : week.status === "draft" ? 0 : (await weekRef(weekId).collection("entries").count().get()).data().count;
+  const opened = week.sponsor && week.status !== "draft" ? (await weekRef(weekId).collection("opens").count().get()).data().count : null;
   const taken = week.status === "picking" ? (await boardRef(weekId).get()).get("taken") : null;
   const draft = week.status === "draft" && content;
   await audit(by, "open", weekId);
   return {
-    now: now(), weekId, phase: now_, ...timesOf(week), settings: week.settings, checkedBy: week.checkedBy, preparers: week.preparers, revealed: week.revealed,
+    now: now(), weekId, phase: now_, ...timesOf(week), kind: week.kind, title: week.title, openHours: week.openHours, sponsor: week.sponsor, logoMax: LOGO_MAX,
+    // The title and the sponsor, until the quiz closes.
+    aboutEditable: ["draft", "soon", "open"].includes(now_) && isPreparer(week, by), settings: week.settings, checkedBy: week.checkedBy, preparers: week.preparers, revealed: week.revealed,
     pass: draft ? passFrom(rawPass, content.questions.length) : week.pass, total: draft ? content.questions.length : week.questions.length, limits: {questions: QUESTIONS, choices: CHOICES},
     usedAt: draft ? await usedAtOf(content.questions, weekId) : [],
     // Until the first answers arrive the questions can be corrected.
     editable: ["soon", "open"].includes(now_) && !took && mayEdit(week, by),
     preparer: isPreparer(week, by), fingerprint: week.fingerprint, cancelReason: week.cancelReason, withdrawn: week.withdrawn,
     steps: {
-      took, perfect: closed ? week.perfect : null, mayPick: closed && week.settings.prizesOn ? week.mayPick : null,
+      opened, took, perfect: closed ? week.perfect : null, mayPick: closed && week.settings.prizesOn ? week.mayPick : null,
       picked: week.status === "picking" ? (Array.isArray(taken) ? taken.length : 0) : week.status === "done" && week.numbers ? week.picked : null,
       won: week.status === "done" && week.numbers ? week.winners.filter((winner) => !winner.cancelled).length : null,
     },
     questions: content ? content.questions.map((question, index) => ({...question, counts: closed ? week.results[index]?.counts ?? [] : null})) : null,
-    problems: week.status === "draft" && content ? questionProblems(content.questions) : [],
+    problems: week.status === "draft" && content ? [...aboutProblems(week), ...questionProblems(content.questions)] : [],
     outcome: week.status === "done" && week.numbers ?
       {numbers: week.numbers, winning: week.winning, toNext: week.toNext, seed: week.seed, winners: week.winners.map((winner) => ({...publicWinner(winner), uid: winner.uid}))} : null,
     numbers: week.numbers, winningCount: week.winningCount,
@@ -556,7 +604,7 @@ async function member(data: Data) {
   const player = playerFrom(snap.data());
   const records = await db().collection("pickPrizePoints").where("uid", "==", uid).limit(200).get();
   return {
-    uid, name: shownName(player), nickname: player.nickname, balance: player.balance, asked: player.asked, paid: player.paid, badges: player.badges.length,
+    uid, name: shownName(player), nickname: player.nickname, balance: player.balance, asked: player.asked, paid: player.paid, badges: player.badges.length + player.otherBadges.length,
     frozen: player.frozen, frozenNote: player.frozenNote, details: detailsComplete(player), birthDateGiven: !!player.birthDate,
     records: records.docs.map((doc) => ({
       id: doc.id, type: doc.get("type"), points: doc.get("points"), at: doc.get("at"), state: doc.get("state") ?? "", reason: doc.get("reason") ?? "",
@@ -622,6 +670,7 @@ async function replaceNickname(by: Admin, data: Data) {
     playerRef(uid).set({nickname: "", nicknameAt: 0}, {merge: true}),
   ]);
   await renameInLists(uid, player.wonWeeks, "");
+  await renameInLadder(uid, "");
   await audit(by, "replaceNickname", "", {member: uid, nickname: player.nickname, reason});
   return {saved: true};
 }

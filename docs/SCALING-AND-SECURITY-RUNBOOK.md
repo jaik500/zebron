@@ -95,7 +95,7 @@ TTL policies can take up to 24 hours to become active. Deletion then runs in the
    - Domains: `zebron.org`, `www.zebron.org`, your App Hosting domain (`*.hosted.app`), `localhost`
    - Uncheck "Use checkbox challenge" (invisible scoring).
 2. **Register it.** Firebase console → **App Check** → **Apps** → your web app → **reCAPTCHA Enterprise** → paste the **site key** → Save.
-3. **Add it to the code.** Put the site key in `APP_CHECK_SITE_KEY` in `src/app/core/services/firebase-config.ts`. The site key is public, so this is safe to commit.
+3. **Add it to the code.** Put the site key in `APP_CHECK_SITE_KEY` in `src/app/core/services/firebase-config.ts`. The site key is public, so this is safe to commit. Also add the two lines described in the comment above it (the import of `./app-check` and the call to `startAppCheck`): App Check's code is left out of the website while it is off. `tests/unit/startup-code.test.ts` fails if they are missing.
 4. **Local development.** Run the app on localhost and look in the browser console for "App Check debug token: …". Firebase console → App Check → **Manage debug tokens** → add it. (One per browser or machine.)
 5. **Deploy the website**, then **wait about a week** and watch Firebase console → App Check → **Metrics** for each service. Most requests should be "verified".
 6. **Enforce.** App Check → APIs → **Cloud Firestore → Enforce**, then **Cloud Storage → Enforce**.

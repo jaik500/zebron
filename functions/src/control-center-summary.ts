@@ -29,7 +29,8 @@ export const getControlCenterSummary = onCall({ region: REGION }, async (request
   const events = db.collection("operationalEvents");
 
   const [
-    activeOrganizations,
+    allActive,
+    demos,
     suspendedOrganizations,
     onboardingOrganizations,
     partnerRequests,
@@ -40,6 +41,8 @@ export const getControlCenterSummary = onCall({ region: REGION }, async (request
     criticalEvents,
   ] = await Promise.all([
     count(organizations.where("status", "==", "active")),
+    // Demo spaces are not customers (ZEB-PLT-ARC-011).
+    count(organizations.where("demo", "==", true).where("status", "==", "active")),
     count(organizations.where("status", "==", "suspended")),
     count(organizations.where("status", "in", ["pending", "provisioning", "onboarding"])),
     count(db.collection("organizationServiceRequests").where("status", "==", "submitted")),
@@ -52,7 +55,7 @@ export const getControlCenterSummary = onCall({ region: REGION }, async (request
 
   return {
     organizations: {
-      active: activeOrganizations,
+      active: allActive === null ? null : Math.max(0, allActive - (demos ?? 0)),
       suspended: suspendedOrganizations,
       onboarding: onboardingOrganizations,
     },

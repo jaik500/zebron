@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.14
+version: 0.16
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -275,7 +275,7 @@ says which version it replaces. Print it and hand it out again. The comments are
 | Money of today, Fees of the school year | Owner, head, bursar |
 | Pupils by level | Owner, head, bursar, registrar |
 
-**Announcements, next dates, clubs and library** show what is entered under **School life** (chapter 12). **Parents and pupils** says whether the two portals are open (chapter 13).
+**Announcements, next dates, clubs and library** show what is entered under **School life** (chapter 12). **Parents and pupils** says whether the two portals are open (chapter 13). When a portal is open, its card can be pressed: the owner and the head see what a family sees, with an invented child; the registrar gets to the links to confirm. When it is switched off, **Settings** on the card opens its settings (owner, head).
 
 **The image of the school** (owner, head): on **Arrange this page**, press **Choose a picture** under **Image of the school**. It is made smaller on your device and saved at once, for everyone. A wide photo of the building or the gate is best. **Do not use a photo that shows pupils.** Without an image, Zebron shows a drawn school with the name of yours. **Remove** brings the drawing back.
 
@@ -299,6 +299,10 @@ A block never shows anybody more than their role allows. You can show it to fewe
 
 **View …** at the top right of a block opens the page with all the details.
 
+![The home of a demo school on a phone: No school today: New Year’s Day with the next school day, the school in numbers, and the two portals marked Now open](/images/guide/educore/home-snapshots.en.png)
+
+![The home of a teacher on a phone: My classes with Enter marks, the announcements and the next dates](/images/guide/educore/home-teacher.en.png)
+
 **What the numbers mean**
 
 - **Results of the term** counts only classes that have closed the term, and says how many. Each pupil counts once in the average of the school.
@@ -319,6 +323,8 @@ Four pages: **Announcements**, **Calendar**, **Clubs** and **Library**. Everyone
 
 **Calendar.** Tick the days the school is open, give the hours and press **Save the hours**. **Add the public holidays** adds those of Cameroon with a date known in advance; add the Muslim feasts with **New day off** when their day is announced. **New event** takes a name, a day or several, an hour, a place and a kind. Untick **Parents and pupils see it too** for the staff only. An event on a day without school gives a warning, and can be saved.
 
+![School life, Calendar: New event, New day off and Add the public holidays, then the dates of the school year in order](/images/guide/educore/life-calendar.en.png)
+
 **Clubs.** Name, kind, when, place, places and the person in charge. Under **Pupils of the club**, type a pupil number to add a pupil. The person in charge can do it too. A pupil who leaves the school leaves the clubs.
 
 **Library.** A title, its shelf, author, where it stands, copies, an internet address or a PDF of at most 5 MB. Put only what your school may share. Lending is not recorded.
@@ -337,11 +343,15 @@ A parent reads the report cards, fees, receipts, announcements, dates, clubs and
 4. The parent signs in at **/my-school** and types the code and the pupil number.
 5. **Pupils → Links to confirm**: compare the name and the email address, tick, and press **Confirm**. Before this the parent sees nothing.
 
+![The paper invitation: three numbered steps, the code, the pupil number, and the day until which it works](/images/guide/educore/portal-invitation.en.png)
+
 **Report cards** appear after **Show to parents** under **Marks → Report cards** (owner, head). After a new version, press it again. The average of the class appears only from 10 ranked pupils.
 
 **The account of a pupil:** switch the student portal on, then **Give the pupil an account** on the page of a pupil from 16 years. A parent or guardian agrees in the parent portal, or on a signed paper that the office ticks. When the agreement is taken back, the account closes at once.
 
 **Limit or end an access** (owner, head): untick **Report cards** or **Fees** for one parent, or press **Stop access**. Ask for the decision of a court before you limit a parent. After a pupil has left, the family can read for 90 days.
+
+![My school on a phone: the child, a late payment and a new report card, whether there is school today, the last average and what is left to pay](/images/guide/educore/portal-home.en.png)
 
 **What the parent sees** (owner, head), on the pupil's page, is written in the audit log each time.
 
@@ -376,3 +386,5 @@ yourself.
 | 0.12 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: snapshots with a link instead of shortcuts, image of the school, new blocks, Coming soon. New pictures to be taken on staging |
 | 0.13 | 2026-12-31 | Zebron platform team (written with Claude) | Chapter 11: the new page is on staging; four pictures |
 | 0.14 | 2027-01-01 | Zebron platform team (written with Claude) | Chapters 12 (school life) and 13 (parent and student portals); chapter 11 without "Coming soon". Not on staging yet; pictures follow |
+| 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | Chapters 11 to 13: checked on staging with each role; pictures of the home, the teacher’s home, the calendar, the invitation and My school |
+| 0.16 | 2027-01-01 | Zebron platform team (written with Claude) | Chapter 11: the card of an open portal on the home can be pressed |

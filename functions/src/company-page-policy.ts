@@ -66,7 +66,8 @@ export function companyPageFrom(
   organization: Record<string, unknown> | undefined,
   branding: Record<string, unknown> | undefined,
 ): CompanyPage | null {
-  if (!organization) return null;
+  // A demo space never has a public page (ZEB-PLT-ARC-011).
+  if (!organization || organization.demo === true) return null;
   const name = text(organization.name, 160);
   const slug = text(organization.slug, 120).toLowerCase();
   if (!name || !/^[a-z0-9][a-z0-9-]*$/.test(slug)) return null;

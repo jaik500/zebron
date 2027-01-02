@@ -77,7 +77,7 @@ function stateOf(data: Data | undefined, timeZone: string): State {
 }
 
 /** The organization's time zone, saved with its country; read once, when it is first needed. */
-function timeZoneOf(organizationId: string): () => Promise<string> {
+export function timeZoneOf(organizationId: string): () => Promise<string> {
   let zone: Promise<string> | null = null;
   const read = async () => {
     const saved = (await getFirestore().doc(`organizations/${organizationId}`).get()).get("timeZone");
@@ -315,7 +315,7 @@ export async function checkStore(home: Home, store: DocumentReference, today: st
 }
 
 /** The moment a day starts on the shop's clock (ISO). */
-function dayStart(day: string, timeZone: string): string {
+export function dayStart(day: string, timeZone: string): string {
   const midnight = Date.parse(`${day}T00:00:00Z`);
   for (let quarter = -14 * 4; quarter <= 14 * 4; quarter++) {
     const at = midnight + quarter * 900_000;

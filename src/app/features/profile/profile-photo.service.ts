@@ -2,7 +2,8 @@ import { Injectable, inject } from '@angular/core';
 import { deleteObject, getDownloadURL, listAll, ref, uploadBytes } from 'firebase/storage';
 
 import { AuthService } from '../../core/services/auth.service';
-import { firebaseAuth, firebaseStorage } from '../../core/services/firebase-config';
+import { firebaseAuth } from '../../core/services/firebase-config';
+import { firebaseStorage } from '../../core/services/firebase-storage';
 import { User } from '../../core/models/user.model';
 
 /** Photo files accepted for upload (SVG is refused: it can carry scripts). */

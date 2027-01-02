@@ -86,10 +86,14 @@
     "@types/node": "^20.17.19",
     "firebase": "^13.5.1",
     "firebase-functions-test": "^3.4.1",
+    "re2js": "file:tools/re2js",
     "typescript": "~5.9.2",
     "vitest": "^4.1.11"
   },
   "allowScripts": {
     "esbuild@0.28.1": true
+  },
+  "overrides": {
+    "re2js": "$re2js"
   }
 }

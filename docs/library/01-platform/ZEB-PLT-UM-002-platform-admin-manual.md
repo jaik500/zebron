@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.45
+version: 1.56
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-31
+approved_on: 2027-01-01
 created: 2026-12-05
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-06
 classification: Internal
 language: en
@@ -99,6 +99,15 @@ address that you can bookmark.
   switched-on application needs it (Learning needs Courses, Virtual Classroom,
   Test Center and Training Groups off first; Test Center stays on while Courses
   is on). **Hide navigation** keeps it working but removes it from menus.
+  At the bottom, **Demo space**: **Customers may use the demo
+  space**, and the applications with examples. Both are off at the start, and
+  both are needed: with no application ticked, the card says "The demo is still
+  closed: tick at least one application with examples." Then owners and administrators find **Administration →
+  Demo**. Switched off here, nobody can start a demo; demos already on stay
+  open. The card also counts the demos. Demos are not in Admin → Organizations,
+  nor in the numbers of organizations and use. **Zebron POS** is in the list on
+  staging only: on zebron.org it appears once the demo till has its own address
+  there, unticked. A demo already on gets a new application at its next **Start again**.
 - **Settings**: one card for every admin page, grouped by application. Search
   or filter.
 - **Operational Monitoring**: system health, operational events (acknowledge
@@ -236,6 +245,40 @@ ownership**…). Reject with a note. Terminations are acknowledged, not rejected
 The **Partner agreement** tab edits the agreement: saving creates a new version
 that every owner is asked to accept.
 
+**Subscriptions** (**Admin → Subscriptions**)
+
+> Do not start one for a real customer before the owner has the accountant's and the lawyer's answers and the seller details are filled in.
+
+What organizations pay for and until when. Payments are made outside Zebron and
+recorded here. An organization without a subscription is never invoiced or paused.
+
+1. **Once: Seller and payment details.** Type the company's legal name, address,
+   tax number, how to pay (English and French) and the tax included in the prices.
+   Leave a tax empty when the company does not charge it: ask the accountant.
+   Invoices already made do not change.
+2. **New subscription.** Choose the organization, currency, monthly or yearly, the
+   package (only published prices) and the first day. Tick or untick the setup
+   fee. **Start and send the invoice** emails it to the billing contact and the
+   owners. Applications are not switched on here: use Partner Requests.
+3. **Record payment.** Open the organization. Only when you have **seen the money
+   arrive**: how it arrived, the day, its reference and the amount. The amount must
+   be the full invoice. The same reference with the same way of paying is
+   accepted only once, for all organizations. The
+   receipt is emailed at once.
+4. **A mistake:** **Cancel payment** on the latest payment, with a reason. The
+   receipt stays, marked as cancelled, and the invoice is to be paid again. Nothing
+   is erased.
+5. **End subscription…** stops the invoices. The applications stay as they are.
+
+![The list of subscriptions: what needs a person comes first](/images/guide/subscriptions/admin-list.en.png)
+
+![Record the payment: how it arrived, the day, its reference and the full amount](/images/guide/subscriptions/record-payment.en.png)
+
+Every morning at 7 (Cameroon time) Zebron sends what is due: the invoice 7 days
+before the payment day, a reminder on the day, and after 7 extra days it pauses the
+applications of the package and tells you. Recording the payment brings them back.
+Errors: ZPLT-BIL-001 to 020 (ZEB-PLT-ERR-001).
+
 **Policies** (**Admin → Settings → Policies**)
 
 Terms of Use, Privacy Policy and RondConnect Community Standards. First put the
@@ -323,7 +366,7 @@ applications** (simple status, no email when it changes, except interviews).
 (organizations' owners and administrators write theirs). Fill in or correct
 the form (English or French), **Save letter**, then **Print or save as PDF**
 or **Download for Word (.doc)** and send it yourself; **Mark as sent** records
-the date. Or press **Send by email** (staging only until released): for Zebron's
+the date. Or press **Send by email**: for Zebron's
 own jobs it comes from "Zebron" and replies arrive in **Contact Mailbox →
 General**. Zebron never sends a letter by itself. Letters are stored
 server-only in `jobOfferLetters`. For **Not delivered** to work, the webhook in
@@ -512,13 +555,13 @@ when someone's safety is at risk.
   over it.
 - A member's number cannot be changed from this page yet; ask a developer.
 
-### Weekly quiz (Pick a Number)
+### Quizzes (Pick a Number)
 
-**Admin → Pick a Number** (`/admin/quiz`) runs the Quiz of the Week in
-RondConnect (members: ZEB-PLT-UM-003 §9; plan: ZEB-PLT-STR-002). Zebron
+**Admin → Pick a Number** (`/admin/quiz`) runs the Quiz of the Week and the
+other quizzes in RondConnect (members: ZEB-PLT-UM-003 §9; plan: ZEB-PLT-STR-002). Zebron
 closes, marks and finishes each quiz by itself, within about 10 minutes.
 
-1. **New quiz**: the questions in English and French, with an explanation, and
+1. **New Quiz of the Week** or **Another quiz** (below): the questions in English and French, with an explanation, and
    the name of the teacher under **Checked by**. A quiz that no teacher checked
    is not scheduled. A new quiz starts with five questions of four choices:
    - **Add a question** and **Remove question**: 3 to 20 questions.
@@ -527,6 +570,12 @@ closes, marks and finishes each quiz by itself, within about 10 minutes.
    - **Right answers needed for the badge**: from half of the questions to all.
    - **Take from past quizzes**: search the questions of finished quizzes and
      press **Take**. A question used before is marked with its date.
+   - **Import questions**, at the top right of a draft: press
+     **Model file**, write one question on each line, save it as CSV UTF-8 and
+     press **Choose a file**. **Right answer** is the number of the choice. Read
+     what is found and the lines to complete, choose **Add** or **Replace**, and
+     press **Import**. Nothing is saved until **Save draft**, and **Checked by**
+     is emptied, because a teacher must check the new questions.
 2. Choose when it **Opens**, then **Save and schedule**.
 3. **Copy the RondConnect post** and publish it as a post.
 4. A mistake? **Edit questions** works before it opens, and also while it is
@@ -544,6 +593,8 @@ closes, marks and finishes each quiz by itself, within about 10 minutes.
 6. **Use again**, on a finished or cancelled quiz, makes a new draft with the
    same questions. The old quiz, its results and its badges do not change.
 
+![The import window: the questions found, the line to complete, and Add or Replace](/images/guide/quiz/admin-import.en.png)
+
 ![A true or false question in a draft, with the mark of a question used before](/images/guide/quiz/admin-question.en.png)
 
 ![Take from past quizzes: the date, how many had it right, and the Take button](/images/guide/quiz/admin-past-questions.en.png)
@@ -551,6 +602,26 @@ closes, marks and finishes each quiz by itself, within about 10 minutes.
 ![A scheduled quiz nobody has played: the Edit questions button](/images/guide/quiz/admin-edit.en.png)
 
 ![The page of one quiz: how many took part, the tabs and the winners](/images/guide/quiz/admin-quiz.en.png)
+
+**Another quiz, also with a sponsor.** It has its own title and
+opening hours (1 to 168), gives a badge but no streak and no prizes, and may be
+open at the same time as the Quiz of the Week. At most three quizzes are open at
+once (**Settings**). Members who have two or more to play see the page
+**Quizzes**.
+
+- **Title and sponsor**, at the top of the draft: the title in both languages,
+  the hours, and for a sponsor the name, site, logo and the **reference of the
+  signed agreement**. The sponsor signs and pays first: without the reference
+  and the tick under it the quiz is not scheduled.
+- Refused sponsors: alcohol, tobacco, betting, loans, political parties. A
+  sponsor may propose a subject; Zebron writes the questions, and a teacher
+  checks them.
+- **Edit title and sponsor** corrects them while the quiz is scheduled or open;
+  only the people who prepare the quiz see it.
+- After closing, **Copy the totals for the sponsor**: how many opened it, sent
+  answers and earned the badge. Send only that, never names or answers.
+
+![The sponsor of a quiz: name, site, logo and the reference of the signed agreement](/images/guide/quiz/admin-sponsor.en.png)
 
 - Until the quiz closes, only the people who prepare it (two at most) see the
   answers. **Show answers now** needs a reason, which is kept. Whoever has
@@ -567,6 +638,28 @@ closes, marks and finishes each quiz by itself, within about 10 minutes.
 - An account with prize points cannot be deleted (ZPLT-QUZ-025). Find the
   member under **Prizes** → **One member**, then **Pay everything** or
   **Points given up**, and delete the account afterwards.
+
+### Risk It or Keep It (staging only)
+
+**Admin → Risk It or Keep It** (`/admin/risk-it`) runs the game of ZEB-PLT-UM-003 §9.
+
+1. **Load a file**: the questions are in a spreadsheet saved as **CSV UTF-8**, in
+   English and French, with a number (`R1-01`), a round from 1 to 8 and a subject.
+   The new list takes the place of the old one, and the game closes.
+2. A person other than the writer, ideally a teacher, checks every question in
+   both languages.
+3. Write that person's name under **Who checked the questions?** and press
+   **Open the game**. Each round needs at least 10 questions in use.
+4. Read **Reports** the same day. **Withdraw the question** stops it at once.
+   After a correction, load the file again with the same number, then **Use again**.
+5. **Close the game** stops new games; a game already begun can be finished.
+
+![Admin: the game is closed until the name of the person who checked the questions is written](/images/guide/risk-it/admin.en.png)
+
+Whoever shows, downloads or loads the questions, or opens the game, can still play but has no place in
+the ranking. **Keep the file private**: it holds the answers. Never put it in the
+code, a post or a shared folder. **Figures** shows each week's people, games, and
+where players kept or lost.
 
 ## 12. Resource listings
 
@@ -869,4 +962,15 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.42 | 2026-12-31 | Zebron owner | Approved 1.41 to 1.42 ("approve the updated manual and staff training") |
 | 1.43 | 2026-12-31 | Zebron platform team (written with Claude) | §10: reviews of Market sellers and services, texts about sellers under 18. On staging. Approved by the Zebron owner on 31 December 2026 |
 | 1.44 | 2026-12-31 | Zebron platform team (written with Claude) | §11: the weekly quiz has 3 to 20 questions of 2 to 6 choices, True or false, a chosen badge, **Edit questions** until somebody has played, **Take from past quizzes** and **Use again** (staging). Approved by the Zebron owner on 31 December 2026 |
-| 1.45 | 2027-01-01 | Zebron platform team (written with Claude) | §9: **Send by email** for offer letters, and the Resend webhook events it needs (staging only until released). Owner approval needed |
+| 1.45 | 2027-01-01 | Zebron platform team (written with Claude) | §9: **Send by email** for offer letters, and the Resend webhook events it needs (released on 1 January 2027, ZEB-PLT-RN-172). Approved by the Zebron owner on 1 January 2027 |
+| 1.46 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Subscriptions, payments recorded by hand, invoices and receipts (staging only). Owner approval needed |
+| 1.47 | 2027-01-01 | Zebron platform team (written with Claude) | §11: **Import questions** for the weekly quiz, from a CSV file (staging only). Owner approval needed |
+| 1.48 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Subscriptions are on zebron.org since 1 January 2027; none for a real customer yet. Owner approval needed |
+| 1.49 | 2027-01-01 | Zebron platform team (written with Claude) | §11: several quizzes at the same time, and quizzes with a sponsor (staging only). Owner approval needed |
+| 1.50 | 2027-01-01 | Zebron platform team (written with Claude) | §11: **Import questions** is on zebron.org since 1 January 2027 (ZEB-PLT-RN-179). Owner approval needed |
+| 1.51 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
+| 1.52 | 2027-01-01 | Zebron platform team (written with Claude) | §4: the switch of the demo space (staging only). Owner approval needed |
+| 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §4: the switch of the demo space is on zebron.org. Owner approval needed |
+| 1.54 | 2027-01-02 | Zebron platform team (written with Claude) | §4: the demo space card warns when no application is ticked. Owner approval needed |
+| 1.55 | 2027-01-02 | Zebron platform team (written with Claude) | §4: Zebron POS in the demo space (staging only). Owner approval needed |
+| 1.56 | 2027-01-02 | Zebron platform team (written with Claude) | §11: Admin → Risk It or Keep It (staging only). Owner approval needed |

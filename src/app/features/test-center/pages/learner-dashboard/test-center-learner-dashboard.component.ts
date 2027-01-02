@@ -1,5 +1,5 @@
 import { CommonModule, DatePipe } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TestCenterLearnersService } from '../../services/test-center-learners.service';
 import {
@@ -22,11 +22,11 @@ import { downloadCsv } from '../../../../shared/csv-download';
       <div class="mx-auto max-w-7xl space-y-6">
         <!-- Breadcrumb -->
         <nav class="flex items-center gap-2 text-sm text-slate-500">
-          <a routerLink="/test-center" class="transition hover:text-blue-600"> {{ 'Test Center' | t }} </a>
+          <a [routerLink]="testCenterLink" class="transition hover:text-blue-600"> {{ 'Test Center' | t }} </a>
 
           <span>/</span>
 
-          <a routerLink="/test-center/learners" class="transition hover:text-blue-600">
+          <a [routerLink]="learnersLink" class="transition hover:text-blue-600">
             {{ 'Learners' | t }}
           </a>
 
@@ -37,7 +37,7 @@ import { downloadCsv } from '../../../../shared/csv-download';
 
         <!-- Loading -->
 
-        @if (loading) {
+        @if (loading()) {
           <section class="rounded-2xl border border-slate-200 bg-white p-12 text-center shadow-sm">
             <div
               class="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600"
@@ -49,7 +49,7 @@ import { downloadCsv } from '../../../../shared/csv-download';
 
         <!-- Error -->
 
-        @if (!loading && errorMessage) {
+        @if (!loading() && errorMessage()) {
           <section class="rounded-2xl border border-red-200 bg-white p-8 shadow-sm">
             <div
               class="flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-red-600"
@@ -62,7 +62,7 @@ import { downloadCsv } from '../../../../shared/csv-download';
             </h2>
 
             <p class="mt-2 text-sm text-slate-600">
-              {{ errorMessage | t }}
+              {{ errorMessage() | t }}
             </p>
 
             <button
@@ -74,7 +74,7 @@ import { downloadCsv } from '../../../../shared/csv-download';
             </button>
 
             <a
-              routerLink="/test-center/learners"
+              [routerLink]="learnersLink"
               class="ml-3 inline-flex rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
             >
               {{ 'Back to learners' | t }}
@@ -84,17 +84,17 @@ import { downloadCsv } from '../../../../shared/csv-download';
 
         <!-- Dashboard -->
 
-        @if (!loading && !errorMessage && dashboard) {
+        @if (!loading() && !errorMessage() && dashboard(); as dashboard) {
           <ng-container>
             <!-- Header -->
             <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <div class="h-2 bg-gradient-to-r from-blue-600 via-indigo-500 to-violet-500"></div>
+              <div class="h-1 sm:h-2 bg-gradient-to-r from-blue-600 via-indigo-500 to-violet-500"></div>
 
-              <div class="p-6 sm:p-8">
-                <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                  <div class="flex items-center gap-4">
+              <div class="p-4 sm:p-8">
+                <div class="flex items-start justify-between gap-3 sm:items-center sm:gap-6">
+                  <div class="flex min-w-0 flex-1 items-start gap-3 sm:items-center sm:gap-4">
                     <div
-                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-xl font-bold text-blue-700"
+                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-base font-bold text-blue-700 sm:h-16 sm:w-16 sm:rounded-2xl sm:text-xl"
                     >
                       {{ getInitials(dashboard.learner.name) }}
                     </div>
@@ -105,25 +105,25 @@ import { downloadCsv } from '../../../../shared/csv-download';
                       </p>
 
                       <h1
-                        class="mt-1 break-words text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+                        class="break-words text-lg font-bold leading-snug tracking-tight text-slate-900 sm:mt-1 sm:text-3xl"
                       >
                         {{ dashboard.learner.name }}
                       </h1>
 
-                      <p class="mt-1 break-all text-sm text-slate-500">
+                      <p class="break-all text-sm text-slate-500 sm:mt-1">
                         {{ dashboard.learner.email || ('No email available' | t) }}
                       </p>
 
-                      <div class="mt-3 flex flex-wrap items-center gap-2">
+                      <div class="mt-2 flex flex-wrap items-center gap-2 sm:mt-3">
                         <span
-                          class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold"
+                          class="inline-flex items-center rounded-full px-2.5 py-0.5 sm:px-3 sm:py-1 text-xs font-semibold"
                           [ngClass]="getStatusClasses(dashboard.learner.status)"
                         >
                           {{ getStatusLabel(dashboard.learner.status) | t }}
                         </span>
 
                         <span
-                          class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600"
+                          class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 sm:px-3 sm:py-1"
                         >
                           {{ 'Organization Member' | t }}
                         </span>
@@ -132,11 +132,13 @@ import { downloadCsv } from '../../../../shared/csv-download';
                   </div>
 
                   <a
-                    routerLink="/test-center/learners"
-                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                    [routerLink]="learnersLink"
+                    [attr.aria-label]="'Back to learners' | t"
+                    [title]="'Back to learners' | t"
+                    class="inline-flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:h-auto sm:w-auto sm:px-4 sm:py-2.5"
                   >
                     <span aria-hidden="true">←</span>
-                    {{ 'Back to learners' | t }}
+                    <span class="hidden sm:inline">{{ 'Back to learners' | t }}</span>
                   </a>
                 </div>
               </div>
@@ -459,7 +461,7 @@ import { downloadCsv } from '../../../../shared/csv-download';
                     <span
                       class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600"
                     >
-                      {{ course.status || ('In progress' | t) }}
+                      {{ 'In progress' | t }}
                     </span>
                   </div>
 
@@ -498,7 +500,7 @@ import { downloadCsv } from '../../../../shared/csv-download';
               <p>{{ 'Zebron Test Center · Learner Performance' | t }}</p>
 
               <a
-                routerLink="/test-center/learners"
+                [routerLink]="learnersLink"
                 class="font-semibold text-blue-600 hover:text-blue-800"
               >
                 {{ 'Return to learner directory →' | t }}
@@ -535,18 +537,23 @@ export class TestCenterLearnerDashboardComponent implements OnInit {
     ]);
   }
 
-  dashboard: LearnerDashboard | null = null;
+  /** The organization's own Test Center: these pages exist only under /partner/org. */
+  readonly testCenterLink = ['/partner/org', this.getOrganizationIdFromRoute() ?? '', 'test-center'];
+  readonly learnersLink = [...this.testCenterLink, 'learners'];
 
-  loading = true;
-  errorMessage = '';
+  // Signals: Zebron runs without zone.js, so plain fields would not redraw the page.
+  readonly dashboard = signal<LearnerDashboard | null>(null);
+
+  readonly loading = signal(true);
+  readonly errorMessage = signal('');
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params) => {
       const userId = params.get('userId');
 
       if (!userId) {
-        this.loading = false;
-        this.errorMessage = 'A learner user ID was not provided.';
+        this.loading.set(false);
+        this.errorMessage.set('A learner user ID was not provided.');
         return;
       }
 
@@ -559,37 +566,35 @@ export class TestCenterLearnerDashboardComponent implements OnInit {
     const organizationId = this.getOrganizationIdFromRoute();
 
     if (!resolvedUserId) {
-      this.loading = false;
-      this.errorMessage = 'A learner user ID was not provided.';
+      this.loading.set(false);
+      this.errorMessage.set('A learner user ID was not provided.');
       return;
     }
 
     if (!organizationId) {
-      this.loading = false;
-      this.errorMessage =
-        'An organization ID was not provided by the current route. Ensure the Test Center route exposes organizationId or pass it as a query parameter.';
+      this.loading.set(false);
+      this.errorMessage.set('An organization ID was not provided by the current route. Ensure the Test Center route exposes organizationId or pass it as a query parameter.');
       return;
     }
 
-    this.loading = true;
-    this.errorMessage = '';
+    this.loading.set(true);
+    this.errorMessage.set('');
 
     this.learnersService.getLearnerDashboard(organizationId, resolvedUserId).subscribe({
       next: (dashboard) => {
-        this.dashboard = dashboard;
-        this.loading = false;
+        this.dashboard.set(dashboard);
+        this.loading.set(false);
 
         if (!dashboard) {
-          this.errorMessage = 'The learner could not be found in the current organization.';
+          this.errorMessage.set('The learner could not be found in the current organization.');
         }
       },
       error: (error: unknown) => {
         console.error('Failed to load learner dashboard:', error);
 
-        this.dashboard = null;
-        this.loading = false;
-        this.errorMessage =
-          'The dashboard could not be loaded. Check your organization access and Firestore permissions, then try again.';
+        this.dashboard.set(null);
+        this.loading.set(false);
+        this.errorMessage.set('The dashboard could not be loaded. Check your organization access and Firestore permissions, then try again.');
       },
     });
   }

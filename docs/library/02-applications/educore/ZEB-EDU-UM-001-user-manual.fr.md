@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.14
+version: 0.16
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -289,7 +289,7 @@ précédentes, sous **Bulletins**. Appuyez sur l’un d’eux pour l’imprimer 
 | Argent du jour, Frais de l’année scolaire | Propriétaire, chef d’établissement, intendant |
 | Élèves par niveau | Propriétaire, chef d’établissement, intendant, secrétaire |
 
-**Annonces, prochaines dates, clubs et bibliothèque** montrent ce qui est saisi dans **Vie de l’école** (chapitre 12). **Parents et élèves** dit si les deux portails sont ouverts (chapitre 13).
+**Annonces, prochaines dates, clubs et bibliothèque** montrent ce qui est saisi dans **Vie de l’école** (chapitre 12). **Parents et élèves** dit si les deux portails sont ouverts (chapitre 13). Quand un portail est ouvert, sa carte est cliquable : le propriétaire et le chef d’établissement voient ce que voit une famille, avec un enfant inventé ; le secrétaire arrive aux liens à confirmer. Quand il est désactivé, **Paramètres** sur la carte ouvre ses réglages (propriétaire, chef d’établissement).
 
 **L’image de l’école** (propriétaire, chef d’établissement) : sur **Organiser cette page**, appuyez sur **Choisir une image** sous **Image de l’école**. Elle est réduite sur votre appareil et enregistrée tout de suite, pour tout le monde. Une photo large du bâtiment ou du portail convient le mieux. **N’utilisez pas de photo qui montre des élèves.** Sans image, Zebron montre une école dessinée avec le nom de la vôtre. **Retirer** ramène le dessin.
 
@@ -313,6 +313,10 @@ Un bloc ne montre jamais à quelqu’un plus que son rôle ne permet. Vous pouve
 
 **Voir …** en haut à droite d’un bloc ouvre la page avec tous les détails.
 
+![L’accueil d’une école de démonstration sur un téléphone : pas d’école aujourd’hui, Jour de l’An, avec le prochain jour de classe, l’école en chiffres, et les deux portails marqués Ouvert](/images/guide/educore/home-snapshots.fr.png)
+
+![L’accueil d’un enseignant sur un téléphone : Mes classes avec Saisir les notes, les annonces et les prochaines dates](/images/guide/educore/home-teacher.fr.png)
+
 **Ce que veulent dire les chiffres**
 
 - **Résultats du trimestre** ne compte que les classes qui ont clôturé le trimestre, et dit combien. Chaque élève compte une fois dans la moyenne de l’école.
@@ -333,6 +337,8 @@ Quatre pages : **Annonces**, **Calendrier**, **Clubs** et **Bibliothèque**. Tou
 
 **Calendrier.** Cochez les jours d’ouverture, indiquez les heures et appuyez sur **Enregistrer les heures**. **Ajouter les jours fériés** ajoute ceux du Cameroun dont la date est connue d’avance ; ajoutez les fêtes musulmanes avec **Nouveau jour sans école** quand leur jour est annoncé. **Nouvel événement** demande un nom, un ou plusieurs jours, une heure, un lieu et un type. Décochez **Les parents et les élèves le voient aussi** pour le personnel seulement. Un événement un jour sans école donne un avertissement, et peut être enregistré.
 
+![Vie de l’école, Calendrier : Nouvel événement, Nouveau jour sans école et Ajouter les jours fériés, puis les dates de l’année scolaire dans l’ordre](/images/guide/educore/life-calendar.fr.png)
+
 **Clubs.** Nom, type, moment, lieu, nombre de places et responsable. Dans **Élèves du club**, saisissez un matricule pour ajouter un élève. Le responsable peut le faire aussi. Un élève qui quitte l’école quitte les clubs.
 
 **Bibliothèque.** Un titre, son rayon, l’auteur, où il se trouve, les exemplaires, une adresse internet ou un PDF de 5 Mo au maximum. Mettez seulement ce que votre école a le droit de partager. Les prêts ne sont pas enregistrés.
@@ -351,11 +357,15 @@ Un parent lit les bulletins, frais, reçus, annonces, dates, clubs et la bibliot
 4. Le parent se connecte sur **/my-school** et saisit le code et le matricule de l’élève.
 5. **Élèves → Liens à confirmer** : comparez le nom et l’adresse e-mail, cochez, et appuyez sur **Confirmer**. Avant cela, le parent ne voit rien.
 
+![L’invitation sur papier : trois étapes numérotées, le code, le matricule et le dernier jour de validité](/images/guide/educore/portal-invitation.fr.png)
+
 **Les bulletins** apparaissent après **Montrer aux parents**, dans **Notes → Bulletins** (propriétaire, chef d’établissement). Après une nouvelle version, appuyez à nouveau. La moyenne de la classe apparaît seulement à partir de 10 élèves classés.
 
 **Le compte d’un élève :** activez le portail des élèves, puis **Donner un compte à l’élève** sur la page d’un élève de 16 ans ou plus. Un parent ou un tuteur donne son accord dans le portail des parents, ou sur un papier signé que le secrétariat coche. Si l’accord est retiré, le compte se ferme tout de suite.
 
 **Limiter ou arrêter un accès** (propriétaire, chef d’établissement) : décochez **Bulletins** ou **Frais** pour un parent, ou appuyez sur **Mettre fin à l’accès**. Demandez la décision d’un tribunal avant de limiter un parent. Après le départ d’un élève, la famille peut lire pendant 90 jours.
+
+![Mon école sur un téléphone : l’enfant, un paiement en retard et un nouveau bulletin, s’il y a école aujourd’hui, la dernière moyenne et le reste à payer](/images/guide/educore/portal-home.fr.png)
 
 **Ce que voit le parent** (propriétaire, chef d’établissement), sur la page de l’élève, est inscrit à chaque fois dans le journal d’audit.
 
@@ -390,3 +400,5 @@ la suppression des données de l’école par vous-même.
 | 0.12 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : aperçus avec un lien à la place des raccourcis, image de l’école, nouveaux blocs, Bientôt. Nouvelles images à prendre en staging |
 | 0.13 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : la nouvelle page est en staging ; quatre images |
 | 0.14 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 12 (vie de l’école) et 13 (portails des parents et des élèves) ; chapitre 11 sans « Bientôt disponible ». Pas encore en staging ; les images suivent |
+| 0.15 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 11 à 13 : vérifiés en staging avec chaque rôle ; images de l’accueil, de l’accueil de l’enseignant, du calendrier, de l’invitation et de Mon école |
+| 0.16 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : la carte d’un portail ouvert est cliquable sur l’accueil |

@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.87
+version: 1.101
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -114,6 +114,13 @@ notifications and your WhatsApp number".
 
    ![The map puzzle on a phone, with five regions in place](/images/guide/kids/map.en.png)
 
+   Riddles: open /kids/riddles, tap **10 riddles** under **Ages 4 to 7**,
+   give a wrong answer on purpose, tap **A hint**, then find the answer and read the
+   explanation. Go back and open the **Riddle of the day**: it is the same for
+   everyone and gives no stars.
+
+   ![A riddle on a phone: a picture on each answer, and the hint after a wrong one](/images/guide/kids/riddles.en.png)
+
    Zebron Stories: open /stories, find a story with **Search the stories**
    (on a phone, the magnifier), read it, tap **Listen** (it needs a
    voice in that language on the device), change the
@@ -163,13 +170,16 @@ its page.
 
 **Demonstrate**
 
-1. /jobs: search, filters, **Save**, a job page.
-2. **My jobs**, the button at the left of the green bar on the job page: saved
+1. /jobs: search, filters, **Save**, a job page. Show **⋮** at the right of the
+   search box: **List** or **Cards**, and **My jobs**.
+2. **My jobs**, also the button at the left of the green bar on the job page: saved
    jobs, then **New alert** (up to 5, one email a day).
 3. A job with **Apply** (employer's site) and one with **Apply Now** (on
    Zebron).
 4. /companies: country menu, **Follow**, **Claim its page** on a job.
 5. As an administrator: Admin → Jobs → **Add job**, country and pay in FCFA.
+
+![The job board on a phone: the ⋮ menu is open, with List (chosen), Cards and My jobs](/images/guide/jobs/board-menu.en.png)
 
 ![A job page on a phone: the My jobs button at the left of the green bar](/images/guide/jobs/my-jobs-button.en.png)
 
@@ -205,7 +215,7 @@ jobs".
 **Goal:** follow a candidate from CV to offer, and know what each side sees.
 
 > **Offer letters** have been on zebron.org since 23 December 2026. Zebron never
-> sends the letter by itself. **Send by email** (staging only until released) sends it
+> sends the letter by itself. **Send by email** sends it
 > when a person presses it and confirms.
 
 **Demonstrate**
@@ -216,7 +226,7 @@ jobs".
 3. **Schedule interview**: one email and one phone notification.
 4. Status **Offer** → **Offer letter** → **Save letter** → **Print or save as
    PDF** → **Mark as sent**.
-5. **Send by email** (staging only): the address in large letters, **Send from**, where
+5. **Send by email**: the address in large letters, **Send from**, where
    replies go, **See the attached PDF**, **Send the letter**, then **Emails sent by
    Zebron**.
 
@@ -500,11 +510,43 @@ correctly to a report.
 6. **Rewards**: what the page says when no campaign is open.
 7. **Quiz of the Week**: the **Quiz** button on the home page, after **Poll**
    (/community/quiz); one try, badges on **My points**. Prizes are not
-   switched on: do not promise them.
+   switched on: do not promise them. With two or more quizzes open, the button
+   opens the page **Quizzes**.
 
    ![The card on RondConnect's home page with Photo, Resource, Poll and Quiz](/images/guide/quiz/home-button.en.png)
 
    ![A quiz question with four choices; the chosen one is green](/images/guide/quiz/play.en.png)
+
+**Training: Risk It or Keep It (staging only, 15 minutes)**
+
+**For:** support and platform administrators. **Afterwards you can** explain the game,
+load its questions, open and close it, and answer a report. **You need:** the staging
+site and the private file of questions.
+
+1. Admin → **Risk It or Keep It** → **Load a file**. The game says **The game is closed**.
+2. Under **Who checked the questions?** write the name of the person who really
+   checked them, then **Open the game**.
+3. As a member: **Quizzes** → **Risk It or Keep It** → your age → **Start the game**.
+   30 seconds for a question; then **Keep my points** or **Risk it**.
+
+   ![After a right answer: 400 points, the subject of the next question, and the two buttons to keep or to risk](/images/guide/risk-it/choice.en.png)
+
+4. Under the answer press **Report this question**. Back in Admin → **Reports** →
+   **Withdraw the question** → **Close the report**.
+5. **Close the game**. The card disappears from the **Quizzes** page within about half a minute.
+
+**Exercise (staging), in pairs:** the partner plays three games: one kept, one lost,
+one left during the choice. Say before looking which points the ranking shows. Then
+close the game and check what the partner sees.
+
+**Common mistakes:** opening the game with questions nobody has checked; sending the
+file of questions by email or chat; expecting your own place in the ranking after
+seeing the answers.
+
+**Check yourself:** 1. What happens when somebody leaves during the choice? *The
+points are kept.* 2. Which game of the day counts? *The best one.* 3. Why does the
+game close when a file is loaded? *Somebody must check the new questions first.*
+4. Can points be exchanged for money? *No, never.*
 
 **Exercise (staging)**, in pairs
 
@@ -749,6 +791,28 @@ roles", "Contract & Billing and requests to Zebron", "Organization admin FAQ".
 
 ---
 
+**Third part: the demo space (10 minutes)**
+
+A customer who sees only empty pages does not understand the application. The
+demo is their own second organization, filled with an invented supermarket.
+
+1. As a platform administrator: **Admin → Control Center → Applications**, at the
+   bottom **Demo space**: tick **Customers may use the demo space** and **Zebron
+   Assets & Inventory**.
+2. As owner: **Administration**, expand **Demo**, **Switch on**, then **Open the
+   demo**. Look for the yellow band.
+3. In the demo: **Assets and inventory**, approve the request for oil and milk
+   powder, and receive the rest of the order that arrived in part.
+4. Back in your own organization: show that its stock did not change. Then
+   **Start again**, and show that the request waits once more. **Switch off**.
+
+*Check:* Who sees the demo? (Owner, administrators, managers; staff only when the
+owner ticks it.) Can a customer move a product from the demo to the real shop?
+(No.) How long is it kept after **Switch off**? (30 days.)
+
+*Common mistake:* setting up the real shop inside the demo. Show the yellow band
+first, every time.
+
 ## Module 12. Appointments
 
 **Goal:** set up online booking and help a customer who booked without an
@@ -869,8 +933,37 @@ show the name in the top bar (on a phone, under the page's name). Then
 recorded under the person signed in. 2. The internet is down and the shift changes.
 What do you advise? Do not sign out: every sign-in needs internet. 3. A shop asks you
 to create a cashier's password. What do you say? No: the cashier chooses it, and
-Zebron never asks for it. 4. Is there a practice mode? No. On zebron.org every sale is
-real.
+Zebron never asks for it. 4. Is there a practice mode? Not on the real till: every sale is
+real. The demo till is for practising (staging only, below).
+
+**The demo till (staging only, 20 minutes)**
+
+*For:* trainers and support. At the end you can show a customer the demo till, and say
+which till they are looking at.
+
+*Needs:* a demo organization whose demo is on, with Zebron POS ticked under **Admin →
+Control Center → Applications → Demo space**.
+
+*Demonstrate:* in the demo, **Zebron POS → Open Zebron POS**; sign in once more. Show the
+yellow band and the brown bar. Sell rice for cash: the receipt says DEMO. Switch the
+Wi-Fi off, sell, switch it on. As manager: **Mobile money** (two days wait), **Close the
+day** with 20000 as the opening float, **Performance**. Then open the real till beside
+it: none of these sales is there.
+
+![A sale in the demo till, under the yellow band](/images/guide/demo/till-sale.en.png)
+
+*Exercise:* leave the demo till open and make one sale without connection. In another
+window, **Administration → Demo → Start again**. Connect the till. What happens to the
+sale? Then open the real shop's address with the demo, and the demo's address with the
+real shop: read both messages.
+
+*Check:* 1. Does the demo use a till name or receipt number of the shop? No. 2. Where did
+the unsent demo sale go? It was refused and removed from the tablet. 3. Why a second
+sign-in? The demo till has its own web address, which keeps both apart on the same tablet.
+4. A cashier sold to a real customer in the demo. What do you advise? Make the sale again
+on the real till with the manager, and give the customer the real receipt.
+
+*Common mistake:* saying that it is on zebron.org. It is not yet.
 
 **Refunds and stock corrections**
 
@@ -1134,6 +1227,55 @@ start".
 
 ---
 
+### A subscription, from the agreement to the receipt (20 minutes, exercise on staging)
+
+**Do the exercise on staging only.** Do not start one for a real customer before the owner has the accountant's and the lawyer's answers and the seller details are filled in.
+
+**Who it is for:** platform administrators. **You need:** the role **Platform
+Administrator** on staging, and a published test price.
+
+**Afterwards you can:** start a subscription, record a payment, correct a mistake,
+and say what happens when nobody pays.
+
+| Step | Who | Page | What the others then see |
+| --- | --- | --- | --- |
+| 1. Agree the package | Zebron and the organization's owner | Outside Zebron | Nothing |
+| 2. **New subscription** | Platform administrator | Admin → Subscriptions | The invoice by email, and the **Subscription** card in Contract & Billing |
+| 3. Pay, with the invoice number | The organization | Outside Zebron | Nothing yet |
+| 4. Check that the money arrived | Platform administrator | The bank or Mobile Money account | Nothing yet |
+| 5. **Record payment** | The same person | Admin → Subscriptions | The receipt by email, and the new **Paid until** |
+| 6. Next invoice, reminder, pause | Zebron, every morning | On its own | Emails; after 7 extra days, paused applications |
+
+It is complete when the organization shows **Active** with the right **Paid until**.
+
+**Exercise (staging)**
+
+![Record the payment: how it arrived, the day, its reference and the full amount](/images/guide/subscriptions/record-payment.en.png)
+
+![The Subscription card on a phone: an invoice is waiting, with the last day before a pause and how to pay](/images/guide/subscriptions/card.en.png)
+
+1. Open **Seller and payment details**. Type names that say TEST.
+2. Start a monthly subscription for a demo organization, first day today. Say the
+   amount before you confirm.
+3. Record the payment with the reference TEST-1. Open both PDFs.
+4. Try the reference TEST-1 on another invoice. What does Zebron say?
+5. **Cancel payment** with a reason. What happened to the receipt and the invoice?
+6. End the subscription.
+
+**Common mistakes**
+
+- Recording a payment from a screenshot. Look at the account itself.
+- Typing an amount after the provider's fee. Zebron asks for the full invoice.
+- Cancelling the payment to change the package. End the subscription, then start another.
+- Expecting the applications to switch on. That is done in Partner Requests.
+
+**Check yourself**
+
+- The invoice was due on the 10th. Until when do the applications stay on? *The 17th. They are paused on the 18th.*
+- They pay on the 25th. When does the new period start? *On the 25th.*
+- Is their data deleted? *Never for a late payment.*
+- An organization has no subscription. Can it be paused for not paying? *No.*
+
 ### The weekly quiz, from the questions to the result (25 minutes, exercise on staging)
 
 **Who it is for:** platform administrators. **You need:** the role **Platform
@@ -1146,7 +1288,7 @@ step.
 
 | Step | Who | Page | What the others then see |
 | --- | --- | --- | --- |
-| 1. Write 3 to 20 questions, English and French, or take some from past quizzes; choose how many right answers earn the badge | Zebron | Admin → Pick a Number → **New quiz** | Nothing |
+| 1. Write 3 to 20 questions, English and French, or take some from past quizzes, or bring them in with **Import questions**; choose how many right answers earn the badge | Zebron | Admin → Pick a Number → **New Quiz of the Week** | Nothing |
 | 2. Check them | A teacher; their name goes under **Checked by** | Outside Zebron | Nothing |
 | 3. **Save and schedule** | The person who prepares it | The page of the quiz | /community/quiz says when it opens |
 | 4. **Copy the RondConnect post**, publish it | Platform administrator | RondConnect | The post with the link |
@@ -1158,6 +1300,8 @@ step.
 The quiz is complete when its page says **Finished**.
 
 ![A scheduled quiz nobody has played: the Edit questions button](/images/guide/quiz/admin-edit.en.png)
+
+![The import window: the questions found, the line to complete, and Add or Replace](/images/guide/quiz/admin-import.en.png)
 
 **Exercise (staging)**
 
@@ -1174,6 +1318,11 @@ The quiz is complete when its page says **Finished**.
    report. Look at your partner's score again.
 5. When the quiz has finished, press **Use again**. Look at the marks on the
    questions, then **Delete draft**.
+6. Press **New Quiz of the Week**, then **Import questions** at the top right. Download the
+   **Model file** and write three questions under the examples; leave one right
+   answer empty. Save it as CSV UTF-8 and choose it. Which line does Zebron name?
+   Press **Import**, mark the missing answer on the page, press **Save draft**,
+   then **Delete draft**.
 
 **Common mistakes**
 
@@ -1183,6 +1332,8 @@ The quiz is complete when its page says **Finished**.
 - Reading the reports after the check is over: a question can no longer be
   withdrawn.
 - Correcting a quiz without asking the teacher again.
+- Importing questions and trusting the file. Zebron finds a missing right answer,
+  not a wrong one: the teacher checks the list after the import.
 - Taking a quiz **Back to draft** to correct one word: the opening time is lost.
   Use **Edit questions**.
 - Promising prizes. They are off until the owner turns them on.
@@ -1207,7 +1358,69 @@ The quiz is complete when its page says **Finished**.
    longer be corrected.
 
 **Read more:** UM-002 §11, UM-003 §9. Articles: "Admin → Pick a Number: running
-the weekly quiz", "The Quiz of the Week in RondConnect".
+the quizzes", "The Quiz of the Week in RondConnect".
+
+### A quiz with a sponsor, from the agreement to the totals (20 minutes, exercise on staging)
+
+**Who it is for:** platform administrators. **You need:** the role **Platform
+Administrator** on staging, a member account, an invented sponsor and a small
+invented logo.
+
+**Afterwards you can:** say which sponsors Zebron accepts, prepare the quiz, show
+members where it is, and give the sponsor the totals and nothing more.
+
+| Step | Who | Page | What the others then see |
+| --- | --- | --- | --- |
+| 1. Agree and pay | The sponsor and the Zebron owner | Outside Zebron | Nothing |
+| 2. Title, hours, sponsor, logo, **Reference of the signed agreement** | Zebron | Admin → Pick a Number → **Another quiz** | Nothing |
+| 3. Write the questions; the sponsor may only propose the subject | Zebron | The same draft | Nothing |
+| 4. Check them | A teacher | Outside Zebron | Nothing |
+| 5. **Save and schedule**, then **Copy the RondConnect post** | Zebron | The page of the quiz, RondConnect | The quiz under **Quizzes coming soon**, then **Quizzes open now**, with **Sponsored by** |
+| 6. Play | Members | **Quiz** button → **Quizzes**, or the link in the post | **Done** beside the quiz |
+| 7. The result | Automatic, within 10 minutes | The same address | Score, answers, badge |
+| 8. **Copy the totals for the sponsor** and send them | Zebron | The page of the quiz | The sponsor: three numbers |
+
+The process is complete when the page says **Finished** and the sponsor has the
+totals.
+
+![The sponsor of a quiz: name, site, logo and the reference of the signed agreement](/images/guide/quiz/admin-sponsor.en.png)
+
+![The Quizzes page: two open quizzes, one sponsored and already done, and one coming](/images/guide/quiz/quizzes.en.png)
+
+**Exercise (staging)**
+
+1. Press **Another quiz**. Give it a title and an invented sponsor with a logo, but
+   leave the reference empty. Write three questions and press **Save and
+   schedule**: what does Zebron ask for?
+2. Complete it and schedule it for now, while a Quiz of the Week is open. As the
+   member, press **Quiz** in RondConnect: what opens? Play the sponsor's quiz.
+3. Look for the reference of the agreement as the member. You must not find it.
+4. Press **Edit title and sponsor** and correct one letter of the title.
+5. After closing, copy the totals and read what the sponsor receives.
+
+**Common mistakes**
+
+- Scheduling before the sponsor has paid, with an invented reference.
+- Letting the sponsor write the questions, or naming a product in one.
+- Sending **Export CSV** to the sponsor. It holds names: send the totals only.
+- Promising prizes paid by the sponsor. That is not built.
+- Writing one post for two quizzes. Each quiz has its own address and its own post.
+
+**Check**
+
+1. A betting company offers to pay for a quiz. What do you answer?
+2. The sponsor asks who had all the answers right. What do you send?
+3. Does the sponsor's quiz count for **Weeks in a row**?
+4. Three quizzes are open, and you want to schedule a fourth for today. What happens?
+
+**Answers**
+
+1. No. Alcohol, tobacco, betting, loans and political parties are refused.
+2. The number of people, never their names.
+3. No. Only the Quiz of the Week does; the other quiz gives its own badge.
+4. Zebron refuses it. Choose another time, or raise the number in **Settings**.
+
+**Read more:** UM-002 §11. Article: "Admin → Pick a Number: running the quizzes".
 
 ---
 
@@ -1792,7 +2005,7 @@ show a block to fewer roles, never to more. (b) How many classes have closed the
 count, and each pupil counts once. (c) No. It is worked out once an hour at most; the time is
 under the numbers. **Money of today** has the payment when the page is opened again.
 
-**Sixth part: school life and the portals** (35 minutes; not on staging yet)
+**Sixth part: school life and the portals** (35 minutes)
 
 **Demonstrate**
 
@@ -1899,30 +2112,44 @@ switch to the class lists (whole process)".
 | 1.57 | 2026-12-31 | Zebron platform team (written with Claude) | Approved tills and **Can use the till** are on zebron.org. Owner approval needed |
 | 1.58 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: pictures of My work and My team |
 | 1.58 | 2026-12-31 | Zebron owner | Approved 1.29 to 1.58 ("approve the updated manual and staff training") |
-| 1.59 | 2026-12-31 | Zebron platform team (written with Claude) | Module 14: links in the help assistant are on zebron.org, with a picture. Owner approval needed |
-| 1.60 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: My work is released. Owner approval needed |
-| 1.61 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: creating an account and signing in, with a picture and the new article. Owner approval needed |
+| 1.59 | 2026-12-31 | Zebron platform team (written with Claude) | Module 14: links in the help assistant are on zebron.org, with a picture. Approved by the Zebron owner on 1 January 2027 |
+| 1.60 | 2026-12-31 | Zebron platform team (written with Claude) | Module 11: My work is released. Approved by the Zebron owner on 1 January 2027 |
+| 1.61 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: creating an account and signing in, with a picture and the new article. Approved by the Zebron owner on 1 January 2027 |
 | 1.62 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: a staff member's own appointments and the reminder (staging only). Approved by the Zebron owner on 31 December 2026 |
-| 1.63 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: **Forgot your password?** on the sign-in page. Owner approval needed |
-| 1.64 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school in EduCore (not on staging yet). Owner approval needed |
+| 1.63 | 2026-12-31 | Zebron platform team (written with Claude) | Module 1: **Forgot your password?** on the sign-in page. Approved by the Zebron owner on 1 January 2027 |
+| 1.64 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school in EduCore (not on staging yet). Approved by the Zebron owner on 1 January 2027 |
 | 1.65 | 2026-12-31 | Zebron platform team (written with Claude) | Module 10: reviews of sellers and services, on staging only. Approved by the Zebron owner on 31 December 2026 |
-| 1.66 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Owner approval needed |
+| 1.66 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the steps Zebron ticks, Assign training? (staging only until released). Approved by the Zebron owner on 1 January 2027 |
 | 1.67 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: My appointments and the reminder are on zebron.org. Approved by the Zebron owner on 31 December 2026 |
 | 1.68 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: Report a problem from the till (staging only). Approved by the Zebron owner on 31 December 2026 |
 | 1.69 | 2026-12-31 | Zebron platform team (written with Claude) | Module 15: the weekly quiz with any number of questions, corrections and past quizzes (staging). Approved by the Zebron owner on 31 December 2026 |
-| 1.70 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: Zebron's bar on the booking page, **Go to Zebron**. Owner approval needed |
-| 1.71 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school is on staging, with a picture. Owner approval needed |
+| 1.70 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: Zebron's bar on the booking page, **Go to Zebron**. Approved by the Zebron owner on 1 January 2027 |
+| 1.71 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the home of the school is on staging, with a picture. Approved by the Zebron owner on 1 January 2027 |
 | 1.72 | 2026-12-31 | Zebron platform team (written with Claude) | Module 12: the Name list of the Staff tab (staging only). Approved by the Zebron owner on 31 December 2026 |
-| 1.74 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: snapshots, image of the school, Coming soon (this version not on staging yet). Owner approval needed |
-| 1.75 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: where **Assign** is, picture of the ticked steps. Owner approval needed |
+| 1.74 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: snapshots, image of the school, Coming soon (this version not on staging yet). Approved by the Zebron owner on 1 January 2027 |
+| 1.75 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: where **Assign** is, picture of the ticked steps. Approved by the Zebron owner on 1 January 2027 |
 | 1.76 | 2026-12-31 | Zebron platform team (written with Claude) | Module 13: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.77 | 2026-12-31 | Zebron platform team (written with Claude) | The flexible weekly quiz and the reviews of sellers and services are released (ZEB-PLT-RN-162). Approved by the Zebron owner on 31 December 2026 |
-| 1.78 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the onboarding steps are released (ZEB-PLT-RN-163). Owner approval needed |
-| 1.80 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the new home of the school is on staging, with its picture. Owner approval needed |
-| 1.81 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: the ⋮ menu of the booking page on phones. Owner approval needed |
+| 1.78 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: the onboarding steps are released (ZEB-PLT-RN-163). Approved by the Zebron owner on 1 January 2027 |
+| 1.80 | 2026-12-31 | Zebron platform team (written with Claude) | Module 18, fifth part: the new home of the school is on staging, with its picture. Approved by the Zebron owner on 1 January 2027 |
+| 1.81 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments module: the ⋮ menu of the booking page on phones. Approved by the Zebron owner on 1 January 2027 |
 | 1.82 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: the **My jobs** button on a job page. Approved by the Zebron owner on 1 January 2027 |
-| 1.83 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Owner approval needed |
+| 1.83 | 2026-12-31 | Zebron platform team (written with Claude) | Appointments: the website link comes from the booking settings (staging only until released). Approved by the Zebron owner on 1 January 2027 |
 | 1.84 | 2026-12-31 | Zebron platform team (written with Claude) | Module 3: picture of the **My jobs** button. Approved by the Zebron owner on 1 January 2027 |
-| 1.85 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: assigning a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Owner approval needed |
-| 1.86 | 2027-01-01 | Zebron platform team (written with Claude) | Module 4: **Send by email** for offer letters, with a picture (staging only until released). Owner approval needed |
-| 1.87 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: school life and the portals (not on staging yet); fifth part without Coming soon. Owner approval needed |
+| 1.85 | 2026-12-31 | Zebron platform team (written with Claude) | Module 5: assigning a Zebron course (released on 1 January 2027, ZEB-PLT-RN-170). Approved by the Zebron owner on 1 January 2027 |
+| 1.86 | 2027-01-01 | Zebron platform team (written with Claude) | Module 4: **Send by email** for offer letters, with a picture (released on 1 January 2027, ZEB-PLT-RN-172). Approved by the Zebron owner on 1 January 2027 |
+| 1.87 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: school life and the portals (not on staging yet); fifth part without Coming soon. Approved by the Zebron owner on 1 January 2027 |
+| 1.88 | 2027-01-01 | Zebron platform team (written with Claude) | Module 18, sixth part: on staging, checked with each role. Approved by the Zebron owner on 1 January 2027 |
+| 1.89 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: a subscription, from the agreement to the receipt (staging only). Owner approval needed |
+| 1.90 | 2027-01-01 | Zebron platform team (written with Claude) | Module 3: the **⋮** menu of the job board, with a picture. Owner approval needed |
+| 1.91 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: **Import questions** for the weekly quiz (staging only). Owner approval needed |
+| 1.92 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
+| 1.93 | 2027-01-01 | Zebron platform team (written with Claude) | Modules 9 and 15: several quizzes, and a quiz with a sponsor from the agreement to the totals (staging only). Owner approval needed |
+| 1.94 | 2027-01-01 | Zebron platform team (written with Claude) | Module 15: **Import questions** is on zebron.org since 1 January 2027 (ZEB-PLT-RN-179). Owner approval needed |
+| 1.95 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
+| 1.96 | 2027-01-01 | Zebron platform team (written with Claude) | Module 11: the demo space (staging only). Owner approval needed |
+| 1.97 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |
+| 1.98 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
+| 1.99 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
+| 1.100 | 2027-01-02 | Zebron platform team (written with Claude) | Module 13: the demo till (staging only). Owner approval needed |
+| 1.101 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |

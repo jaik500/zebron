@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { httpsCallable } from 'firebase/functions';
 
+import { SubscriptionOverview } from '../../../core/billing/subscription.model';
 import { firebaseFunctions } from '../../../core/services/firebase-config';
 
 export type ServiceRequestType =
@@ -103,6 +104,8 @@ export interface ContractOverview {
   terms: ContractTerms;
   applications: ContractApplication[];
   requests: ServiceRequest[];
+  /** null: the organization pays nothing. */
+  subscription?: SubscriptionOverview | null;
 }
 
 export interface SubmitServiceRequestInput {

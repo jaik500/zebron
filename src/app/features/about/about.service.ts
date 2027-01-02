@@ -4,7 +4,8 @@ import { httpsCallable } from 'firebase/functions';
 import { getBlob, ref } from 'firebase/storage';
 
 import { I18nService } from '../../core/i18n/i18n.service';
-import { firebaseAuth, firebaseFunctions, firebaseStorage, firestore } from '../../core/services/firebase-config';
+import { firebaseAuth, firebaseFunctions, firestore } from '../../core/services/firebase-config';
+import { firebaseStorage } from '../../core/services/firebase-storage';
 import { View } from './about-model';
 
 type Data = Record<string, unknown>;

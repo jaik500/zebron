@@ -20,7 +20,7 @@ const CARDS: Omit<ConfigurationFeature, 'applicationName'>[] = [
     icon: 'toggle_on',
     type: 'settings',
     route: '/admin/configuration/applications',
-    keywords: ['kill switch', 'enable', 'disable', 'availability', 'applications'],
+    keywords: ['kill switch', 'enable', 'disable', 'availability', 'applications', 'demo space'],
   },
   {
     key: 'policies',
@@ -131,6 +131,16 @@ const CARDS: Omit<ConfigurationFeature, 'applicationName'>[] = [
     type: 'settings',
     route: '/admin/quiz',
     keywords: ['quiz', 'pick a number', 'numero', 'questions', 'winners', 'gagnants', 'prize points', 'badges', 'airtime', 'rondconnect'],
+  },
+  {
+    key: 'risk-it',
+    applicationKey: 'core',
+    name: 'Risk It or Keep It',
+    description: 'The game in RondConnect with a ranking each week: open or close it, its questions, reports and figures.',
+    icon: 'trending_up',
+    type: 'settings',
+    route: '/admin/risk-it',
+    keywords: ['game', 'jeu', 'risk it', 'risques', 'questions', 'ranking', 'classement', 'rondconnect'],
   },
   {
     key: 'groups-moderation',

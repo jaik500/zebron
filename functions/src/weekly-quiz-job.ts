@@ -35,7 +35,7 @@ export function dueAt(week: Week): number {
 
 /** The schedule with one quiz's times brought up to date. */
 export function rescheduled(current: Current, week: Week): Current["schedule"] {
-  const item = {weekId: week.weekId, opensAt: week.opensAt, closesAt: week.closesAt, picksOpenAt: week.picksOpenAt, endsAt: week.endsAt, dueAt: dueAt(week)};
+  const item = {weekId: week.weekId, opensAt: week.opensAt, closesAt: week.closesAt, picksOpenAt: week.picksOpenAt, endsAt: week.endsAt, dueAt: dueAt(week), kind: week.kind};
   return [...current.schedule.filter((entry) => entry.weekId !== week.weekId), item].sort((a, b) => a.opensAt - b.opensAt);
 }
 
@@ -105,7 +105,7 @@ async function advance(weekId: string): Promise<string> {
   return "";
 }
 
-/** Gives the quiz its place in the row of quizzes (streaks) and stops answers. */
+/** Stops answers, and gives a Quiz of the Week its place in the row (streaks). */
 async function startMarking(weekId: string): Promise<void> {
   await db().runTransaction(async (transaction) => {
     const [weekSnap, settingsSnap] = await Promise.all([transaction.get(weekRef(weekId)), transaction.get(settingsRef())]);
@@ -113,8 +113,9 @@ async function startMarking(weekId: string): Promise<void> {
     if (week.status !== "scheduled") return;
     const current = currentFrom(settingsSnap.data());
     const next: Week = {...week, status: "marking"};
-    transaction.update(weekRef(weekId), {status: "marking", seq: current.lastSeq + 1});
-    transaction.set(settingsRef(), {lastSeq: current.lastSeq + 1, schedule: rescheduled(current, next)}, {merge: true});
+    const lastSeq = current.lastSeq + (week.kind === "weekly" ? 1 : 0);
+    transaction.update(weekRef(weekId), {status: "marking", seq: week.kind === "weekly" ? lastSeq : 0});
+    transaction.set(settingsRef(), {lastSeq, schedule: rescheduled(current, next)}, {merge: true});
   });
 }
 
@@ -167,6 +168,13 @@ export async function mark(weekId: string): Promise<void> {
 }
 
 async function giveBadge(week: Week, uid: string): Promise<void> {
+  if (week.kind === "other") {
+    const batch = db().batch();
+    batch.set(playerRef(uid), {otherBadges: FieldValue.arrayUnion(week.weekId)}, {merge: true});
+    batch.update(weekRef(week.weekId).collection("entries").doc(uid), {perfect: true});
+    await batch.commit();
+    return;
+  }
   await db().runTransaction(async (transaction) => {
     const player = playerFrom((await transaction.get(playerRef(uid))).data());
     const after = addBadge(player, week.weekId, week.seq);
@@ -191,7 +199,7 @@ async function openPicks(weekId: string): Promise<string> {
     if (!prizes || !people.length) {
       transaction.update(weekRef(weekId), {status: "done", toNext: prizes});
       transaction.set(settingsRef(), {
-        schedule: without(current, weekId), lastDoneId: weekId, retire: retireLater(current, weekId), carried: current.carried + prizes,
+        schedule: without(current, weekId), ...(week.kind === "weekly" ? {lastDoneId: weekId} : {}), retire: retireLater(current, weekId), carried: current.carried + prizes,
       }, {merge: true});
       return {step: "finished", people: []};
     }
@@ -269,6 +277,7 @@ async function retire(weekId: string, what: "entries" | "names"): Promise<void> 
   if (what === "entries") {
     await db().recursiveDelete(weekRef(weekId).collection("entries"));
     await db().recursiveDelete(weekRef(weekId).collection("numbers"));
+    await db().recursiveDelete(weekRef(weekId).collection("opens"));
     await boardRef(weekId).delete();
   }
   await db().runTransaction(async (transaction) => {
@@ -284,7 +293,7 @@ async function retire(weekId: string, what: "entries" | "names"): Promise<void> 
 /** A notification for each person, in the language they play in. Never stops the job. */
 async function tell(
   uids: string[], weekId: string, step: string,
-  words: (language: "en" | "fr", missing: boolean) => {title: string; body: string}, url = "/community/quiz",
+  words: (language: "en" | "fr", missing: boolean) => {title: string; body: string}, url = `/community/quiz/${weekId}`,
 ): Promise<void> {
   try {
     for (let i = 0; i < uids.length; i += 100) {
