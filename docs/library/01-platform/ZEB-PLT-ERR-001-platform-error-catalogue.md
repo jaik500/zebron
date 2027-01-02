@@ -3,7 +3,7 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.21
+version: 0.22
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -990,7 +990,7 @@ ZEB-PLT-UM-002 §15.
 
 | Error ID | Message shown | What to do |
 | --- | --- | --- |
-| ZPLT-DEM-001 | "This is the demo: nothing is sent from here. Open your own organization to do this." | Correct: email, invitations and requests to Zebron do not leave a demo. **Go to my organization** |
+| ZPLT-DEM-001 | "This is the demo: nothing is sent from here. Open your own organization to do this." | Correct: email, invitations, jobs for the public job board and requests to Zebron do not leave a demo. **Go to my organization** |
 | ZPLT-DEM-002 | "The demo is being prepared. Wait a moment and try again." | Somebody else just switched it on or started it again. Wait a minute. After ten minutes it can be started anew |
 | ZPLT-DEM-003 | "The demo could not be prepared. Your own data is not affected. Try again in a few minutes." | Try **Switch on** again; it begins from the start. If it repeats, the log of `demoSpaceAction` ("Demo space: filling failed") names the step of the example |
 | ZPLT-DEM-004 | "The demo is not available yet." | Admin → Control Center → Applications → **Demo space** is off, or no application is ticked |
@@ -1083,3 +1083,4 @@ same number inside, so it never becomes two orders.
 | 0.19 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-DEM-001 to 007 are on zebron.org |
 | 0.20 | 2027-01-02 | Zebron platform team (written with Claude) | ZPLT-RSK-001 to 024: Risk It or Keep It (staging only) |
 | 0.21 | 2027-01-02 | Zebron platform team (written with Claude) | ZORD-ACC, ZORD-SET and ZORD-ORD: shop orders (staging only) |
+| 0.22 | 2027-01-02 | Zebron platform team (written with Claude) | ZPLT-DEM-001: also when posting a job from a demo |

@@ -1,6 +1,7 @@
 /* eslint-disable max-len */
 import {FieldValue, Timestamp, getFirestore} from "firebase-admin/firestore";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
+import {DEMO_NOT_SENT, isDemoOrganization} from "./demo/demo-core";
 import {loadOrganizationCaller, recordOrganizationEvent} from "./organization-caller";
 import {
   MAX_LISTED_COMPANY_JOBS,
@@ -105,6 +106,8 @@ export const companyJobAction = onCall({region: REGION}, async (request) => {
   }
 
   if (action === "save") {
+    // The job board is public.
+    if (isDemoOrganization(organizationId)) throw new HttpsError("failed-precondition", DEMO_NOT_SENT);
     const check = readCompanyJob(data.job);
     if (!check.ok) throw new HttpsError("invalid-argument", check.error);
     const job = check.job;

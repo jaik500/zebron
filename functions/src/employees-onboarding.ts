@@ -27,6 +27,7 @@ import { getStorage } from "firebase-admin/storage";
 import { logger } from "firebase-functions";
 import { CallableRequest, HttpsError } from "firebase-functions/v2/https";
 import { ORGANIZATION_ROLE_RANK, OrganizationCaller, recordOrganizationEvent } from "./organization-caller";
+import { isDemoOrganization } from "./demo/demo-core";
 import { linkEquipmentAccount } from "./inventory/inventory-employees";
 import {
   ChecklistItem,
@@ -282,7 +283,10 @@ export async function removeDocument(organizationId: string, caller: Organizatio
 
 // ---------------------------------------------------------------- own view
 
-/** The caller's own employee records ("My employment"): no pay, checklist and contract only. */
+/**
+ * The caller's own employee records ("My employment"): no pay, checklist and contract only. A record in a
+ * demo counts only inside that demo (My work): somebody may have typed a real person's address there.
+ */
 export async function myEmployment(request: CallableRequest<unknown>): Promise<Data> {
   const uid = request.auth?.uid;
   if (!uid) throw new HttpsError("unauthenticated", "You must be signed in.");
@@ -294,9 +298,14 @@ export async function myEmployment(request: CallableRequest<unknown>): Promise<D
     employees.where("userId", "==", uid).limit(20).get(),
     email ? employees.where("email", "==", email).limit(20).get() : Promise.resolve(null),
   ]);
+  const asked = (request.data as Data | null)?.organizationId;
+  const counts = (doc: DocumentSnapshot): boolean => {
+    const id = doc.ref.parent.parent?.id ?? "";
+    return !isDemoOrganization(id) || id === asked;
+  };
   const records = new Map<string, DocumentSnapshot>();
-  for (const doc of linked.docs) records.set(doc.ref.path, doc);
-  for (const doc of byEmail?.docs ?? []) {
+  for (const doc of linked.docs.filter(counts)) records.set(doc.ref.path, doc);
+  for (const doc of byEmail?.docs.filter(counts) ?? []) {
     if (records.has(doc.ref.path) || doc.get("userId")) continue;
     // A record made by hand with this person's verified email: link it to their account.
     await linkRecord(doc.ref, uid);
