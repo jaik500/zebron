@@ -95,7 +95,26 @@ Demo organizations cannot use orders. Cashiers and delivery people answer orders
 
 ## 7. Measured on staging
 
-Not measured yet.
+Checked on 2 January 2027 with the invented shop Kolaba Market (13 products), by `scripts/staging-shop-orders-test.mjs`.
+
+| Action | Reads | Writes | Time from the United States |
+| --- | --- | --- | --- |
+| Open the shop's page | 4, at most once a minute for each web server, however many visitors | 0 | |
+| The same, when the copy is older than its time | 5, and the products changed since (1 when none) | 1 | |
+| Send an order of 3 products | 8 (5 and one for each product) | 4 | 974 ms |
+| Accept | 4 | 3 | 964 ms |
+| Ready, or On the way | 4 | 2 | 797 ms |
+| Delivered, picked up, refused or cancelled | 4 (3 when the customer cancels, and 1 to find the order) | 4 | 774 ms |
+| Customer opens an order | 2 | 0 | 954 ms |
+| My orders, whatever their number | 1 | 0 | 419 ms |
+| The shop opens its list | 1, and one for each order to handle | 0 | 377 ms |
+| The timer, every 5 minutes, for all shops together | 1, and 5 for each order it cancels | 4 for each | |
+
+A whole delivery costs about 24 reads and 15 writes in `zebron-pos`, before anybody looks at a page again. Sending and answering also read the person, the shop's managers and their notification choices, and write the notifications, in the main database: not in this table.
+
+The numbers are counted in the code. Cloud Monitoring confirmed the one for Accept (4 and 3); in the other minutes other tests were using the same database, so their counts say nothing about one action. The times are one call each, not an average, and not from Cameroon.
+
+An order without an answer was cancelled 66 seconds after its 15 minutes: the timer runs every 5 minutes, so up to 5 minutes late is normal.
 
 ## 8. Not built
 

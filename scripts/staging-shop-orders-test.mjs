@@ -234,13 +234,14 @@ async function measure() {
 }
 
 async function reads() {
-  const end = new Date();
+  // Whole minutes, so that a count belongs to the action of that minute.
+  const end = new Date(Math.floor(Date.now() / 60_000) * 60_000);
   const start = new Date(end - 30 * 60_000);
   for (const kind of ['read_ops_count', 'write_ops_count']) {
     const filter = `metric.type="firestore.googleapis.com/document/${kind}" AND resource.labels.database_id="zebron-pos"`;
     const query = new URLSearchParams({ filter, 'interval.startTime': start.toISOString(), 'interval.endTime': end.toISOString(), 'aggregation.alignmentPeriod': '60s', 'aggregation.perSeriesAligner': 'ALIGN_DELTA', 'aggregation.crossSeriesReducer': 'REDUCE_SUM' });
     const found = await json(`https://monitoring.googleapis.com/v3/projects/${PROJECT}/timeSeries?${query}`, undefined, google);
-    console.log(kind, (found.timeSeries?.[0]?.points ?? []).filter((point) => point.value.int64Value !== '0').map((point) => `${point.interval.endTime.slice(11, 16)}=${point.value.int64Value}`).reverse().join(' ') || 'none');
+    console.log(kind, (found.timeSeries?.[0]?.points ?? []).filter((point) => point.value.int64Value !== '0').map((point) => `${point.interval.endTime.slice(11, 19)}=${point.value.int64Value}`).reverse().join(' ') || 'none');
   }
 }
 
