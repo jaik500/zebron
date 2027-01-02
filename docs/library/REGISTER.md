@@ -36,7 +36,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-ARC-010 | Subscriptions paid by hand: invoices, receipts, reminders and pauses | 0.3 | Draft (on zebron.org, no real customer yet) | Internal | en | — | `01-platform/ZEB-PLT-ARC-010-subscriptions.md` |
 | ZEB-PLT-ARC-011 | Demo space: example data in every application, switched on and off (plan) | 0.6 | Draft (decisions accepted 1 January 2027; phase 1 on zebron.org, switched off; phase 2, the till, on staging) | Internal | en | — | `01-platform/ZEB-PLT-ARC-011-demo-space.md` |
 | ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.59 | Approved (1.54 to 1.59 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
-| ZEB-PLT-UM-002 | Platform administrator manual | 1.54 | Approved (1.46 to 1.54 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
+| ZEB-PLT-UM-002 | Platform administrator manual | 1.55 | Approved (1.46 to 1.55 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
 | ZEB-PLT-UM-003 | Member guide | 1.118 | Approved (1.114, 1.115, 1.116, 1.117 and 1.118 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-TM-001 | Training: Configure your organization from start to finish | 1.0 | Approved | Public | en, fr | 2027-06-23 | `01-platform/ZEB-PLT-TM-001-configure-your-organization.md`, `.fr.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |

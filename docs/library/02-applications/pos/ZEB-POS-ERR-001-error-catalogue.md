@@ -150,7 +150,7 @@ On staging only (ZEB-PLT-ARC-011, phase 2). The demo till has its own web addres
 | ID | Message | Cause | What to do |
 | --- | --- | --- | --- |
 | ZPOS-DEM-001 | "This address is for demos only. Your real till has its own address." At the real till: "This is a demo. It opens at its own address, never on the real till." | A link or bookmark opened an organization at the wrong address. Nothing was read or written | Use the button under the message |
-| ZPOS-DEM-002 | "There is no demo for you here. An administrator switches it on in Zebron: Administration → Demo." | The demo is off, its 30 days are over, or a staff member may not use it | The owner or an administrator chooses **Switch on**, or ticks **Staff may use the demo too**. Then sign in again |
+| ZPOS-DEM-002 | "There is no demo for you here. An administrator switches it on in Zebron: Administration → Demo. If that was just done, wait a minute: it opens by itself." | The demo is off, its 30 days are over, or a staff member may not use it | The owner or an administrator chooses **Switch on**, or ticks **Staff may use the demo too**. Then sign in again |
 | ZPOS-DEM-003 | "The demo is being prepared. Wait a minute, then reload this page." | Someone chose **Switch on** or **Start again** a moment ago | Wait, reload. After 10 minutes: **Switch on** again, and look for ZPLT-DEM-003 |
 
 **Not an error:** the demo till goes back to choosing a shop and its earlier sales are gone. The demo was started again or switched off; the tablet removed what it kept.
