@@ -878,8 +878,6 @@ quoi servent Employés et Mon travail, sans les données d’une vraie personne.
 3. **Administration → Démo → Employés** : ouvrez Mireille Exemple et cochez **Point de fin de
    première semaine**. Appuyez sur **Intégration** pour voir qui commence bientôt.
 
-![Mon équipe dans la démo : une personne est bloquée, une autre est en retard](/images/guide/demo/work-team.fr.png)
-
 *Exercice :* passez la tâche bloquée d’Issa à Bruno Exemple, puis **Recommencer**. Qui l’a
 maintenant ? (De nouveau Issa.)
 

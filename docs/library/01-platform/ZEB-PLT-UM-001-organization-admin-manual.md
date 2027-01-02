@@ -456,8 +456,6 @@ POS manual, §4.
 zebron.org yet): the invented shop has six employees and their tasks. In
 **Administration → Demo**, press **Employees** or **My work**.
 
-![My work in the demo: one task is late, one is for today](/images/guide/demo/work-today.en.png)
-
 - **Employees:** one person is in their first week and one starts soon, so you can tick
   onboarding steps. They have no pay, no ID, no address and no account: invented figures
   could be taken for advice.
@@ -465,8 +463,6 @@ zebron.org yet): the invented shop has six employees and their tasks. In
 - **My work → My team:** who has what, what is late and what is blocked. You can give
   tasks to the invented people.
 - Nobody is told anything: in the demo, tasks ring no bell.
-
-![My team in the demo: one person is blocked, one is late](/images/guide/demo/work-team.en.png)
 
 ## 7. Branding (owners and administrators)
 

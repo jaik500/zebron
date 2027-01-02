@@ -827,8 +827,6 @@ under **Admin → Control Center → Applications → Demo space**.
 3. **Administration → Demo → Employees**: open Mireille Exemple and tick **First-week
    check-in**. Press **Onboarding** to see who starts soon.
 
-![My team in the demo: one person is blocked, one is late](/images/guide/demo/work-team.en.png)
-
 *Exercise:* move the blocked task from Issa to Bruno Exemple, then **Start again**. Who has it
 now? (Issa again.)
 

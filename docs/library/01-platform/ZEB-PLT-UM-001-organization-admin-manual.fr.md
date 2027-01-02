@@ -491,8 +491,6 @@ cochez **Le personnel peut aussi utiliser la démo**. Plus : le manuel Zebron PO
 encore sur zebron.org) : le magasin inventé a six employés et leurs tâches. Dans
 **Administration → Démo**, appuyez sur **Employés** ou **Mon travail**.
 
-![Mon travail dans la démo : une tâche est en retard, une est pour aujourd’hui](/images/guide/demo/work-today.fr.png)
-
 - **Employés :** une personne est dans sa première semaine et une autre commence bientôt ;
   vous pouvez donc cocher des étapes d’intégration. Elles n’ont ni salaire, ni pièce
   d’identité, ni adresse, ni compte : des chiffres inventés pourraient passer pour un conseil.
@@ -500,8 +498,6 @@ encore sur zebron.org) : le magasin inventé a six employés et leurs tâches. D
 - **Mon travail → Mon équipe :** qui a quoi, ce qui est en retard et ce qui est bloqué. Vous
   pouvez donner des tâches aux personnes inventées.
 - Personne n’est prévenu : dans la démo, les tâches ne font sonner aucune cloche.
-
-![Mon équipe dans la démo : une personne est bloquée, une autre est en retard](/images/guide/demo/work-team.fr.png)
 
 ## 7. Personnalisation (propriétaires et administrateurs)
 
