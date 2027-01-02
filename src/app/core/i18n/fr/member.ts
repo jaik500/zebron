@@ -283,7 +283,7 @@ export const FR_MEMBER: Readonly<Record<string, string>> = {
   "Any arrangement": "Tous modes",
   "Any job type": "Tous types de poste",
   "Any category": "Toutes catégories",
-  "Saved jobs and alerts": "Offres enregistrées et alertes",
+  "Saved jobs and alerts": "Offres et alertes",
   "Loading jobs…": "Chargement des offres…",
   " match your search": " correspondent à votre recherche",
   "match your search": "correspondent à votre recherche",

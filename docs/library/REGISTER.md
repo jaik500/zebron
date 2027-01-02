@@ -43,7 +43,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-STR-002 | Pick a Number / Choisis ton numéro: educational quiz game, and a weekly quiz in RondConnect (plan) | 0.21 | Draft (weekly quiz built, prizes off; the game is for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-STR-002-pick-a-number-quiz-game.md` |
 | ZEB-PLT-STR-003 | Zebron Games: question bank, riddles, Risk It or Keep It, and live games (plan) | 0.9 | Draft (sections 4, 4.1, 4.2 and 5 accepted and built; the rest is for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-STR-003-zebron-games.md` |
 | ZEB-PLT-STR-004 | Mobile Money in Zebron: receiving and sending with MTN and Orange in Cameroon (evaluation) | 0.4 | Draft (subscriptions paid by hand built for staging, ZEB-PLT-ARC-010; no provider chosen) | Internal | en | — | `01-platform/ZEB-PLT-STR-004-mobile-money.md` |
-| ZEB-PLT-STR-005 | Shop orders and delivery (plan) | 0.2 | Draft (nine decisions accepted 1 January 2027; waits for two pilot shops; nothing built) | Internal | en | — | `01-platform/ZEB-PLT-STR-005-shop-orders-and-delivery.md` (drawings: `preview/shop-orders-preview.html`) |
+| ZEB-PLT-STR-005 | Shop orders and delivery (plan) | 0.4 | Draft (ten decisions accepted, 1 and 2 January 2027; waits for two pilot shops; nothing built) | Internal | en | — | `01-platform/ZEB-PLT-STR-005-shop-orders-and-delivery.md` (drawings: `preview/shop-orders-preview.html`) |
 | ZEB-PLT-ENV-001 | Environments (development, staging, production) | — | Existing, not yet in the standard format | Internal | en | — | `docs/ENVIRONMENTS.md` |
 | ZEB-PLT-SEC-001 | Scaling and security runbook | — | Existing, not yet in the standard format | Internal | en | — | `docs/SCALING-AND-SECURITY-RUNBOOK.md` |
 | ZEB-PLT-SEC-002 | Record of processing: what Zebron stores, where, why and for how long | 0.18 | Draft (for the lawyer's review) | Internal | en | — | `01-platform/ZEB-PLT-SEC-002-record-of-processing.md` |
@@ -241,6 +241,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-182 | 2027-01-01: smaller first download | `556a7756` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-182-2027-01-01.md` |
 | ZEB-PLT-RN-183 | 2027-01-01: demo space, phase 1 | `0b2754f0` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-183-2027-01-01.md` |
 | ZEB-PLT-RN-184 | 2027-01-02: Zebron Kids, riddles | `167243d0` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-184-2027-01-02.md` |
+| ZEB-PLT-RN-185 | 2027-01-02: two display fixes, blog and Knowledge Center | `a09f19e9` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-185-2027-01-02.md` |
 | ZEB-PLT-RN-186 | 2027-01-02: demo space, names of the applications | `dc748dca` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-186-2027-01-02.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
