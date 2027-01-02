@@ -450,7 +450,7 @@ interface PageSearchItem {
                       [attr.aria-checked]="design() === option.key"
                       [attr.data-testid]="'home-design-' + option.key"
                       (click)="design.set(option.key)"
-                      class="rounded-xl border p-2.5 text-left text-sm transition"
+                      class="flex flex-col items-stretch rounded-xl border p-2.5 text-left text-sm transition"
                       [class]="design() === option.key ? 'border-gray-900 ring-2 ring-gray-900/20' : 'border-gray-200 hover:border-gray-400'"
                     >
                       <app-home-design-drawing [design]="option.key" />
