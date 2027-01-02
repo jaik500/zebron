@@ -8,6 +8,7 @@ import { LocalizationService } from '../../core/services/localization.service';
 import { CountryService } from '../../core/country/country.service';
 import { SeoService } from '../../core/services/seo.service';
 import {
+  KidsAges,
   KidsArea,
   KidsRound,
   ROUNDS_PER_GAME,
@@ -23,13 +24,15 @@ import {
 import { fill, kidsText } from './kids-games.i18n';
 import { deviceStorage } from './kids-home.component';
 import { KidsPuzzleComponent } from './kids-puzzle.component';
+import { makeRiddleRounds, riddleOfTheDay, riddleRound } from './riddles';
 
 /**
  * One Zebron Kids game (/kids/:game, /cm/jeux/:game): 10 questions, three
  * big answer buttons. A wrong answer only says "Try again"; the score counts
  * answers right on the first try. No timer, no sound, nothing sent: the best
  * score is kept on this device (kids-games.ts). The jigsaw puzzle has its
- * own component (kids-puzzle.component.ts). Rendered in the browser
+ * own component (kids-puzzle.component.ts). The riddles (riddles.ts) first
+ * ask for the age group, offer a hint after a wrong answer, and explain. Rendered in the browser
  * (each game is random).
  */
 @Component({
@@ -49,7 +52,7 @@ import { KidsPuzzleComponent } from './kids-puzzle.component';
               <mat-icon aria-hidden="true">arrow_back</mat-icon>
               {{ t().backToGames }}
             </a>
-            @if (!finished() && g.key !== 'puzzle') {
+            @if (!finished() && g.key !== 'puzzle' && !choosing() && !ofTheDay()) {
               <p class="text-sm font-bold text-slate-600">{{ questionLabel() }}</p>
             }
           </div>
@@ -60,6 +63,29 @@ import { KidsPuzzleComponent } from './kids-puzzle.component';
 
           @if (g.key === 'puzzle') {
             <app-kids-puzzle [language]="language()" [homePath]="homePath" (playing)="playing.set($event)" />
+          } @else if (choosing()) {
+            <!-- Riddles: which age, ten of them or the one of the day -->
+            <h2 class="mt-4 text-xl font-black text-navy">{{ t().riddles.chooseAge }}</h2>
+            <div class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              @for (ages of ageBands; track ages) {
+                <section class="rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-sm" [attr.aria-label]="t().ages[ages]" data-testid="riddles-age">
+                  <h3 class="text-center text-2xl font-black text-navy">{{ t().ages[ages] }}</h3>
+                  <div class="mt-3 grid gap-3">
+                    <button type="button" (click)="startRiddles(ages)" class="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-brand px-5 text-lg font-bold text-white transition hover:bg-navy">
+                      <mat-icon aria-hidden="true">play_arrow</mat-icon>
+                      {{ t().riddles.ten }}
+                    </button>
+                    <button type="button" (click)="startRiddles(ages, true)" class="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border-2 border-brand px-5 text-lg font-bold text-brand transition hover:bg-brand-soft">
+                      <mat-icon aria-hidden="true">today</mat-icon>
+                      {{ t().riddles.day }}
+                    </button>
+                  </div>
+                </section>
+              }
+            </div>
+          } @else {
+          @if (ofTheDay()) {
+            <p class="mt-2 text-lg font-bold text-brand">{{ t().riddles.day }}</p>
           } @else {
           <!-- Progress: one dot per question (green right first try, yellow right later) -->
           <ol class="mt-3 flex gap-1.5" [attr.aria-label]="t().progressLabel">
@@ -73,17 +99,18 @@ import { KidsPuzzleComponent } from './kids-puzzle.component';
               ></li>
             }
           </ol>
+          }
 
           @if (!finished()) {
             @if (round(); as r) {
               <section class="mt-5 rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-                <h2 class="text-center text-xl font-black leading-snug text-navy sm:text-2xl">{{ r.prompt }}</h2>
+                <h2 class="text-balance text-center text-xl font-black leading-snug text-navy sm:text-2xl">{{ r.prompt }}</h2>
 
                 <!-- The picture: repeated for counting, once otherwise -->
                 <div
                   class="mx-auto mt-4 flex max-w-md flex-wrap items-center justify-center gap-2 sm:gap-3"
-                  role="img"
-                  [attr.aria-label]="r.pictureLabel"
+                  [attr.role]="r.pictureLabel ? 'img' : null"
+                  [attr.aria-label]="r.pictureLabel || null"
                 >
                   @if (r.pictures) {
                     @for (p of r.pictures; track $index) {
@@ -91,7 +118,7 @@ import { KidsPuzzleComponent } from './kids-puzzle.component';
                     }
                   } @else {
                     @for (i of pictureSlots(); track i) {
-                      <span aria-hidden="true" class="leading-none" [class.text-5xl]="r.pictureCount > 1" [class.text-7xl]="r.pictureCount === 1">{{ r.picture }}</span>
+                      <span aria-hidden="true" class="leading-none" [class.text-5xl]="r.pictureCount > 1" [class.text-7xl]="r.pictureCount === 1">{{ solved() && r.foundPicture ? r.foundPicture : r.picture }}</span>
                     }
                   }
                 </div>
@@ -125,6 +152,9 @@ import { KidsPuzzleComponent } from './kids-puzzle.component';
                       } @else if (isWrong(choice)) {
                         <mat-icon aria-hidden="true">close</mat-icon>
                       }
+                      @if (r.choicePictures?.[choice]; as picture) {
+                        <span aria-hidden="true" class="text-4xl leading-none">{{ picture }}</span>
+                      }
                       <span class="min-w-0">{{ choice }}</span>
                     </button>
                   }
@@ -132,17 +162,28 @@ import { KidsPuzzleComponent } from './kids-puzzle.component';
 
                 <!-- Feedback (read by screen readers) and Next -->
                 <div class="mt-5 flex min-h-14 flex-wrap items-center justify-center gap-4">
-                  <p class="text-xl font-black" [class.text-emerald-700]="solved()" [class.text-amber-700]="!solved()" aria-live="polite">
+                  <p class="text-center text-xl font-black" [class.text-emerald-700]="solved()" [class.text-amber-700]="!solved()" aria-live="polite">
                     {{ feedback() }}
+                    @if (solved() && r.why) {
+                      <span class="mt-1 block text-lg font-semibold leading-snug text-slate-700">{{ r.why }}</span>
+                    } @else if (hintShown() && r.hint) {
+                      <span class="mt-1 block text-lg font-semibold leading-snug text-slate-700">{{ r.hint }}</span>
+                    }
                   </p>
+                  @if (r.hint && !solved() && wrong().length && !hintShown()) {
+                    <button type="button" (click)="hintShown.set(true)" class="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-amber-500 bg-white px-5 text-lg font-bold text-amber-800 transition hover:bg-amber-50">
+                      <mat-icon aria-hidden="true">lightbulb</mat-icon>
+                      {{ t().riddles.hint }}
+                    </button>
+                  }
                   @if (solved()) {
                     <button
                       #nextButton
                       type="button"
                       (click)="next()"
-                      class="inline-flex min-h-14 items-center gap-2 rounded-full bg-navy px-6 text-lg font-bold text-white transition hover:bg-brand"
+                      class="inline-flex min-h-14 scroll-mb-28 items-center gap-2 rounded-full bg-navy px-6 text-lg font-bold text-white transition hover:bg-brand"
                     >
-                      {{ index() + 1 < rounds().length ? t().next : t().seeScore }}
+                      {{ ofTheDay() ? t().riddles.other : index() + 1 < rounds().length ? t().next : t().seeScore }}
                       <mat-icon aria-hidden="true">arrow_forward</mat-icon>
                     </button>
                   }
@@ -166,7 +207,7 @@ import { KidsPuzzleComponent } from './kids-puzzle.component';
               <div class="mt-6 flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
-                  (click)="start()"
+                  (click)="again()"
                   class="inline-flex min-h-14 items-center gap-2 rounded-full bg-brand px-6 text-lg font-bold text-white transition hover:bg-navy"
                 >
                   <mat-icon aria-hidden="true">replay</mat-icon>
@@ -215,6 +256,12 @@ export class KidsGameComponent {
   /** A jigsaw puzzle is open: on a phone it needs the whole screen. */
   protected readonly playing = signal(false);
   protected readonly newBest = signal(false);
+  /** Riddles: the age group is still to be chosen. */
+  protected readonly choosing = signal(false);
+  protected readonly ofTheDay = signal(false);
+  protected readonly hintShown = signal(false);
+  protected readonly ageBands: readonly KidsAges[] = ['4-7', '8-12'];
+  private riddleAges: KidsAges = '4-7';
 
   protected readonly round = computed(() => this.rounds()[this.index()]);
   protected readonly score = computed(() => this.firstTry().filter(Boolean).length);
@@ -232,7 +279,7 @@ export class KidsGameComponent {
   );
   protected readonly feedback = computed(() => {
     const r = this.round();
-    if (this.solved() && r) return r.pictureCount > 1 || r.word ? this.t().right : fill(this.t().rightAnswerIs, { answer: r.answer });
+    if (this.solved() && r) return r.pictureCount > 1 || r.word || r.why ? this.t().right : fill(this.t().rightAnswerIs, { answer: r.answer });
     return this.wrong().length ? this.t().tryAgain : '';
   });
   protected readonly doneText = computed(() => fill(this.t().doneText, { score: this.score(), total: ROUNDS_PER_GAME }));
@@ -277,10 +324,32 @@ export class KidsGameComponent {
   protected start(): void {
     const game = this.game();
     if (!game || game.key === 'puzzle') return;
-    this.rounds.set(makeRounds(game.key, this.language()));
+    this.choosing.set(game.key === 'riddles');
+    this.ofTheDay.set(false);
+    this.play(game.key === 'riddles' ? [] : makeRounds(game.key, this.language()));
+  }
+
+  /** "Play again": riddles go on with the same age group. */
+  protected again(): void {
+    if (this.game()?.key === 'riddles') this.startRiddles(this.riddleAges);
+    else this.start();
+  }
+
+  protected startRiddles(ages: KidsAges, ofTheDay = false): void {
+    this.riddleAges = ages;
+    this.choosing.set(false);
+    this.ofTheDay.set(ofTheDay);
+    this.play(
+      ofTheDay ? [riddleRound(riddleOfTheDay(ages, new Date()), this.language(), Math.random)] : makeRiddleRounds(ages, this.language()),
+    );
+  }
+
+  private play(rounds: KidsRound[]): void {
+    this.rounds.set(rounds);
     this.index.set(0);
     this.wrong.set([]);
     this.solved.set(false);
+    this.hintShown.set(false);
     this.firstTry.set([]);
     this.finished.set(false);
     this.newBest.set(false);
@@ -306,10 +375,15 @@ export class KidsGameComponent {
   }
 
   protected next(): void {
+    if (this.ofTheDay()) {
+      this.start();
+      return;
+    }
     if (this.index() + 1 < this.rounds().length) {
       this.index.update((i) => i + 1);
       this.wrong.set([]);
       this.solved.set(false);
+      this.hintShown.set(false);
       return;
     }
     const game = this.game();
