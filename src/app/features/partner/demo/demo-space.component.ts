@@ -15,7 +15,7 @@ const PLAIN = 'rounded-lg border border-gray-300 px-4 py-2 font-semibold text-gr
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="border-t border-gray-100 p-5 text-sm text-gray-700 sm:p-6">
-      <p class="m-0">{{ 'A second organization with invented products, suppliers and equipment. You can try everything in it: your own data never changes, nothing is sent to anyone, and it is free.' | t }}</p>
+      <p class="m-0">{{ 'A second organization with invented data. You can try everything in it: your own data never changes, nothing is sent to anyone, and it is free.' | t }}</p>
 
       @if (demo(); as now) {
         @if (!now.available && now.status !== 'on') {

@@ -17,7 +17,7 @@ import {OrganizationCaller} from "../organization-caller";
 export type DemoLanguage = "en" | "fr";
 
 /** Bump when the examples change: a demo says which one filled it. */
-export const INVENTORY_SET_VERSION = 1;
+export const INVENTORY_SET_VERSION = 2;
 
 const CATEGORIES = {
   grocery: {fr: "Épicerie", en: "Groceries"},
@@ -61,7 +61,6 @@ export const PRODUCTS: Product[] = [
   product("candles", "Bougies, paquet de 6", "Candles, pack of 6", "home", 350, 3, 8),
 ];
 
-const SHOP = "demo-shop";
 const DEPOT = "demo-depot";
 const BISCUITS_DAMAGED = 4;
 
@@ -79,9 +78,10 @@ const invented = (uid: string, name: string, role: string): OrganizationCaller =
 
 /**
  * Writes the example. The demo must be empty, with its tenant document
- * written (syncPosTenant).
+ * written (syncPosTenant). `shopId`: a new one at every filling, so that a
+ * sale a till made before "Start again" finds no product and is refused.
  */
-export async function fillInventory(home: Home, language: DemoLanguage, currency: string, now = Date.now()): Promise<void> {
+export async function fillInventory(home: Home, language: DemoLanguage, currency: string, shopId: string, now = Date.now()): Promise<void> {
   const say = (fr: string, en: string) => (language === "fr" ? fr : en);
   // The list is in CFA francs; another currency gets small round amounts.
   const money = (xaf: number) => (currency === "XAF" ? xaf : Math.max(0.5, Math.round(xaf / 300) / 2));
@@ -101,7 +101,7 @@ export async function fillInventory(home: Home, language: DemoLanguage, currency
   // Fixed ids, so the rest of the example can name the places.
   const stores = home.tenant.collection("stores");
   for (const place of [
-    {id: SHOP, name: say("Magasin du centre", "Town shop"), kind: "store", address: say("Rue de l’Exemple 1", "1 Example Street")},
+    {id: shopId, name: say("Magasin du centre", "Town shop"), kind: "store", address: say("Rue de l’Exemple 1", "1 Example Street")},
     {id: DEPOT, name: say("Réserve", "Stock room"), kind: "warehouse", address: say("Rue de l’Exemple 3", "3 Example Street")},
   ]) {
     const {storeId} = await manager("saveLocation", {name: place.name, kind: place.kind, address: place.address});
@@ -136,9 +136,9 @@ export async function fillInventory(home: Home, language: DemoLanguage, currency
   }));
 
   // What arrived, then what happened to it: every line has its history.
-  const opening = say("Stock de départ", "Opening stock");
+  const opening = say("Livraison", "Delivery");
   await manager("stockMove", {
-    kind: "received", storeId: SHOP, requestId: "demo-opening-shop", note: opening,
+    kind: "received", storeId: shopId, requestId: "demo-opening-shop", note: opening,
     lines: PRODUCTS.map((item) => ({itemId: item.id, qty: item.shop + (item.id === "biscuits" ? BISCUITS_DAMAGED : 0), unitCost: money(item.cost)})),
   });
   await manager("stockMove", {
@@ -147,15 +147,15 @@ export async function fillInventory(home: Home, language: DemoLanguage, currency
   });
   // A product made by an arrival has the id of its item.
   await manager("stockMove", {
-    kind: "damaged", storeId: SHOP, requestId: "demo-damaged", note: say("Carton mouillé", "Wet carton"),
+    kind: "damaged", storeId: shopId, requestId: "demo-damaged", note: say("Carton mouillé", "Wet carton"),
     lines: [{productId: "biscuits", qty: BISCUITS_DAMAGED}],
   });
-  await each(PRODUCTS, (item) => manager("saveLevels", {storeId: SHOP, productId: item.id, min: item.min, max: item.min * 5}));
+  await each(PRODUCTS, (item) => manager("saveLevels", {storeId: shopId, productId: item.id, min: item.min, max: item.min * 5}));
 
   // One order that arrived in part, one on its way, and one request that waits for an answer.
   const cost = (itemId: string) => money(PRODUCTS.find((item) => item.id === itemId)?.cost ?? 0);
   const ask = (requestId: string, reason: string, lines: {itemId: string; qty: number}[]) => storekeeper("saveRequest", {
-    requestId, submit: true, request: {storeId: SHOP, reason, currency, lines: lines.map((line) => ({...line, unitPrice: cost(line.itemId)}))},
+    requestId, submit: true, request: {storeId: shopId, reason, currency, lines: lines.map((line) => ({...line, unitPrice: cost(line.itemId)}))},
   });
   const buy = async (requestId: string, reason: string, lines: {itemId: string; qty: number}[], supplierId: string): Promise<string> => {
     await ask(requestId, reason, lines);
@@ -170,17 +170,17 @@ export async function fillInventory(home: Home, language: DemoLanguage, currency
   await ask("demo-request-3", say("Stock bas", "Low stock"), [{itemId: "oil", qty: 48}, {itemId: "milk-powder", qty: 24}]);
 
   // A count that waits for somebody to start it.
-  await manager("createCount", {requestId: "demo-count", type: "cycle", category: CATEGORIES.fresh[language], storeId: SHOP, note: say("Comptage du vendredi", "Friday count")});
+  await manager("createCount", {requestId: "demo-count", type: "cycle", category: CATEGORIES.fresh[language], storeId: shopId, note: say("Comptage du vendredi", "Friday count")});
 
   const equipment: {id: string; type: string; name: string; place: string; cost: number; team?: string; more: Data}[] = [
-    {id: "demo-tablet", type: "tablet", name: say("Tablette de la caisse 1", "Tablet of till 1"), place: SHOP, cost: 120_000, team: "demo-till", more: {purchasedAt: day(-345, now), warrantyEnd: day(20, now)}},
-    {id: "demo-printer", type: "printer", name: say("Imprimante à tickets", "Receipt printer"), place: SHOP, cost: 65_000, more: {purchasedAt: day(-200, now), warrantyEnd: day(165, now)}},
-    {id: "demo-laptop", type: "laptop", name: say("Ordinateur du bureau", "Office laptop"), place: SHOP, cost: 350_000, team: "demo-office", more: {purchasedAt: day(-400, now), warrantyEnd: day(330, now)}},
+    {id: "demo-tablet", type: "tablet", name: say("Tablette de la caisse 1", "Tablet of till 1"), place: shopId, cost: 120_000, team: "demo-till", more: {purchasedAt: day(-345, now), warrantyEnd: day(20, now)}},
+    {id: "demo-printer", type: "printer", name: say("Imprimante à tickets", "Receipt printer"), place: shopId, cost: 65_000, more: {purchasedAt: day(-200, now), warrantyEnd: day(165, now)}},
+    {id: "demo-laptop", type: "laptop", name: say("Ordinateur du bureau", "Office laptop"), place: shopId, cost: 350_000, team: "demo-office", more: {purchasedAt: day(-400, now), warrantyEnd: day(330, now)}},
     {id: "demo-generator", type: "other-equipment", name: say("Groupe électrogène", "Generator"), place: DEPOT, cost: 900_000, more: {purchasedAt: day(-700, now), serviceEveryMonths: 6, nextServiceAt: day(5, now)}},
-    {id: "demo-fridge", type: "other-equipment", name: say("Vitrine réfrigérée", "Display fridge"), place: SHOP, cost: 650_000, more: {purchasedAt: day(-500, now), serviceEveryMonths: 12, nextServiceAt: day(90, now)}},
+    {id: "demo-fridge", type: "other-equipment", name: say("Vitrine réfrigérée", "Display fridge"), place: shopId, cost: 650_000, more: {purchasedAt: day(-500, now), serviceEveryMonths: 12, nextServiceAt: day(90, now)}},
     {id: "demo-van", type: "vehicle", name: say("Camionnette de livraison", "Delivery van"), place: DEPOT, cost: 6_500_000, more: {purchasedAt: day(-900, now), insuranceEnd: day(25, now), serviceEveryMonths: 6, nextServiceAt: day(40, now)}},
-    {id: "demo-internet", type: "network", name: say("Ligne internet", "Internet line"), place: SHOP, cost: 25_000, more: {}},
-    {id: "demo-broken", type: "printer", name: say("Imprimante du bureau", "Office printer"), place: SHOP, cost: 80_000, more: {purchasedAt: day(-600, now)}},
+    {id: "demo-internet", type: "network", name: say("Ligne internet", "Internet line"), place: shopId, cost: 25_000, more: {}},
+    {id: "demo-broken", type: "printer", name: say("Imprimante du bureau", "Office printer"), place: shopId, cost: 80_000, more: {purchasedAt: day(-600, now)}},
   ];
   // One after the other: each takes the next number of its kind.
   for (const item of equipment) {

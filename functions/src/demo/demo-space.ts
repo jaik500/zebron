@@ -34,15 +34,17 @@ import {requirePlatformAdministrator} from "../platform-admin-authorization";
 import {syncPosTenant} from "../pos-tenants";
 import {DEMO_KEEP_DAYS, DEMO_UNUSED_DAYS, dailyStep, demoIdOf, isBusy, isDemoOrganization, realIdOf, statusOf} from "./demo-core";
 import {DemoLanguage, INVENTORY_SET_VERSION, fillInventory} from "./demo-inventory";
+import {POS_SET_VERSION, fillPos} from "./demo-pos";
 import {millis, recordOf, spaceRef, syncMembers} from "./demo-members";
 
 const ADMIN_RANK = 4;
 const ID = /^[A-Za-z0-9_-]{1,120}$/;
 const DAY = 86_400_000;
 
-/** One example set for each application: the only place a new one is added. */
-export const DEMO_SETS: Record<string, {version: number; fill: (home: Home, language: DemoLanguage, currency: string) => Promise<void>}> = {
+/** One example set for each application, in the order they are filled: the only place a new one is added. */
+export const DEMO_SETS: Record<string, {version: number; fill: (home: Home, language: DemoLanguage, currency: string, shopId: string) => Promise<void>}> = {
   "assets-inventory": {version: INVENTORY_SET_VERSION, fill: fillInventory},
+  "pos": {version: POS_SET_VERSION, fill: fillPos},
 };
 
 /** Documents outside the demo's own folders that carry its organizationId. */
@@ -55,7 +57,8 @@ const iso = (value: unknown): string | null => (value instanceof Timestamp ? val
 /** The platform's switch: off until a platform administrator turns it on. */
 async function released(): Promise<{on: boolean; applications: string[]}> {
   const data = (await platformRef().get()).data() ?? {};
-  const applications = (Array.isArray(data.applications) ? data.applications : []).filter((id): id is string => typeof id === "string" && id in DEMO_SETS);
+  const applications = (Array.isArray(data.applications) ? data.applications : []).filter((id): id is string => typeof id === "string" && id in DEMO_SETS)
+    .sort((a, b) => Object.keys(DEMO_SETS).indexOf(a) - Object.keys(DEMO_SETS).indexOf(b));
   return {on: data.on === true, applications};
 }
 
@@ -156,7 +159,8 @@ async function fill(organizationId: string, applications: string[], allowStaff: 
   // First the people: purchase requests are refused where nobody can approve them.
   await syncMembers(organizationId, allowStaff, true);
   const {home} = await dataHome(demoId);
-  for (const applicationId of applications) await DEMO_SETS[applicationId].fill(home, language, currency);
+  const shopId = `demo-shop-${Date.now().toString(36)}`;
+  for (const applicationId of applications) await DEMO_SETS[applicationId].fill(home, language, currency, shopId);
   await spaceRef(organizationId).set({
     status: "on", busySince: null, filledAt: FieldValue.serverTimestamp(), lastUsedAt: FieldValue.serverTimestamp(), offAt: null, language,
     sets: Object.fromEntries(applications.map((id) => [id, DEMO_SETS[id].version])),

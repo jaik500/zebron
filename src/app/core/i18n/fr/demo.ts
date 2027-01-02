@@ -6,8 +6,8 @@ export const FR_DEMO: Readonly<Record<string, string>> = {
   'Leave the demo': 'Quitter la démo',
   'Learn by trying': 'Apprendre en essayant',
   'An example with invented data, apart from your own.': 'Un exemple avec des données inventées, séparé des vôtres.',
-  'A second organization with invented products, suppliers and equipment. You can try everything in it: your own data never changes, nothing is sent to anyone, and it is free.':
-    'Une deuxième organisation avec des produits, des fournisseurs et du matériel inventés. Vous pouvez tout y essayer : vos propres données ne changent jamais, rien n’est envoyé à personne, et c’est gratuit.',
+  'A second organization with invented data. You can try everything in it: your own data never changes, nothing is sent to anyone, and it is free.':
+    'Une deuxième organisation avec des données inventées. Vous pouvez tout y essayer : vos propres données ne changent jamais, rien n’est envoyé à personne, et c’est gratuit.',
   'The demo is not available yet.': 'La démo n’est pas encore disponible.',
   'The demo is not available yet (ZPLT-DEM-004).':
     'La démo n’est pas encore disponible (ZPLT-DEM-004).',
