@@ -173,6 +173,9 @@ export { jobBoardFirstViewResolver } from '../../resolvers/job-board-first-view.
       <!-- Filters -->
       <div class="border-b border-gray-200 bg-white">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-0.5 sm:px-6 lg:px-8">
+          <!-- Phones: always two lines, in every language. The server sends the page in English; a longer
+               French line of filters would push the jobs down when the app starts (layout shift). -->
+          <div class="flex w-full min-w-0 items-center gap-2 sm:contents">
           <label class="sr-only" for="job-arrangement">{{ 'Work arrangement' | t }}</label>
           <select
             id="job-arrangement"
@@ -195,6 +198,8 @@ export { jobBoardFirstViewResolver } from '../../resolvers/job-board-first-view.
               <option [value]="option.value" [selected]="filters().type === option.value">{{ option.label | t }}</option>
             }
           </select>
+          </div>
+          <div class="flex w-full min-w-0 items-center gap-2 sm:contents">
           <label class="sr-only" for="job-category">{{ 'Category' | t }}</label>
           <select
             id="job-category"
@@ -206,6 +211,14 @@ export { jobBoardFirstViewResolver } from '../../resolvers/job-board-first-view.
               <option [value]="category" [selected]="filters().category === category">{{ category }}</option>
             }
           </select>
+          <a
+            routerLink="/jobs/my"
+            class="ml-auto inline-flex h-8 shrink-0 items-center gap-1 rounded-full text-sm font-medium text-brand hover:bg-brand/10 sm:order-last sm:px-2.5"
+          >
+            <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">bookmark_border</mat-icon>
+            {{ 'Saved jobs and alerts' | t }}
+          </a>
+          </div>
           @if (anyFilter()) {
             <button
               type="button"
@@ -216,13 +229,6 @@ export { jobBoardFirstViewResolver } from '../../resolvers/job-board-first-view.
               {{ 'Clear all' | t }}
             </button>
           }
-          <a
-            routerLink="/jobs/my"
-            class="ml-auto inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-sm font-medium text-brand hover:bg-brand/10"
-          >
-            <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">bookmark_border</mat-icon>
-            {{ 'Saved jobs and alerts' | t }}
-          </a>
         </div>
       </div>
       </div>
@@ -499,7 +505,7 @@ export class JobBoardComponent implements OnInit {
   /** A filter as a pill: tinted when it is set. */
   protected chip(value: string): string {
     return (
-      'h-8 cursor-pointer rounded-full border py-0 pl-3 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40 ' +
+      'h-8 min-w-0 cursor-pointer truncate rounded-full border py-0 pl-3 pr-8 text-sm max-sm:supports-[appearance:base-select]:px-2.5 focus:outline-none focus:ring-2 focus:ring-brand/40 ' +
       (value ? 'border-brand bg-brand/10 font-medium text-brand' : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400')
     );
   }
