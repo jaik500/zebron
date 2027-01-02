@@ -3,13 +3,13 @@ id: ZEB-EDU-ARC-003
 title: "Zebron EduCore: discipline records (plan)"
 application: Zebron EduCore
 type: Architecture
-version: 0.1
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2027-01-01
 created: 2027-01-01
-last_reviewed:
+last_reviewed: 2027-01-01
 next_review:
 classification: Internal
 language: en
@@ -17,13 +17,13 @@ language: en
 
 # Zebron EduCore: discipline records (plan)
 
-**Status:** a plan for the owner to decide on. **Nothing is built.** EduCore keeps no discipline record today, and its pages tell staff not to write about discipline.
+**Status:** the owner accepted all nine decisions as recommended (section 12). **Nothing is built**, and nothing will be before the lawyer has answered and a school asks for it. EduCore keeps no discipline record today, and its pages tell staff not to write about discipline.
 
 ## 1. Summary
 
 A school can note what happened, what it decided and whether the parents were told. Few people see it, every record has an end date, and nothing is decided by the computer.
 
-**Recommended:** accept the plan now, add its questions to those for the lawyer, and build only when the lawyer has answered **and** a school asks for it. Section 12 has the decisions.
+**Accepted:** its questions are added to those for the lawyer, and it is built only when the lawyer has answered **and** a school asks for it. Section 12 has the decisions.
 
 ## 2. What it is for, and what it is not
 
@@ -201,9 +201,11 @@ As for every part of EduCore, putting a step on staging and on zebron.org is ask
 | A school uses it to threaten families over fees | The bursar sees nothing of it, and fees are not on the page |
 | Work nobody asked for | Step 1 only when a school asks |
 
-## 12. Decisions for the owner
+## 12. Decisions of the owner
 
-| # | Question | Recommended |
+**All nine accepted as recommended ("Yes to all").**
+
+| # | Question | Accepted |
 | --- | --- | --- |
 | 1 | Should EduCore have discipline records at all? | **Yes, later.** Schools already keep them on paper, and the example report card shows them |
 | 2 | When do we build? | **After the lawyer's answers, and when a school asks.** Until then the school keeps paper |
@@ -219,7 +221,7 @@ As for every part of EduCore, putting a step on staging and on zebron.org is ask
 
 - ZEB-EDU-STR-001: plan of EduCore
 - ZEB-EDU-ARC-001: design of what is built
-- ZEB-EDU-ARC-002: school home and portals; reporting a concern (section 9). Its line "records about a pupil's conduct are not planned" changes if decision 1 is accepted
+- ZEB-EDU-ARC-002: school home and portals; reporting a concern (section 9). Its line "records about a pupil's conduct are not planned" was changed with decision 1
 - ZEB-EDU-COM-001: questions for the lawyer
 
 **Documentation:** no knowledge article, manual or training guide changes with this plan, because nothing changes for users.
@@ -229,3 +231,4 @@ As for every part of EduCore, putting a step on staging and on zebron.org is ask
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2027-01-01 | Zebron platform team (written with Claude) | First draft, on the owner's word ("write a plan") |
+| 1.0 | 2027-01-01 | Zebron platform team (written with Claude) | The owner accepted all nine decisions ("Yes to all"). Nothing built |

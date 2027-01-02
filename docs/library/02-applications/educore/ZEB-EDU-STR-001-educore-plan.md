@@ -41,7 +41,7 @@ The owner's full idea has 16 modules. The first version has three. This order is
 | **Then: achievements and activities** | Awards, scholarships, clubs, responsibilities, competitions (section 10) | Report cards and phase 1 of the About page (ZEB-PLT-ARC-008) are finished |
 | **2. School life** | Attendance, timetables, admissions, promotion to the next class | Pilot schools have finished one full term with version 1 |
 | **3. Parents** | Access to report cards, balances and announcements (ZEB-EDU-ARC-002) | The lawyer has answered, and a pilot school works with EduCore. Sign-in with Google or email first |
-| **4. More** | Discipline (draft plan ZEB-EDU-ARC-003) and welfare, library, transport, boarding, online payment, group overview | Schools ask and pay for it |
+| **4. More** | Discipline (accepted plan ZEB-EDU-ARC-003, not built) and welfare, library, transport, boarding, online payment, group overview | Schools ask and pay for it |
 
 **Left out of version 1 on purpose:** health and discipline records, payroll, online payment, and automatic SMS and WhatsApp messages. The parent and student portals were left out too, and built on 1 January 2027 on the owner's word (ZEB-EDU-ARC-002, section 14).
 
@@ -195,4 +195,4 @@ A scholarship says something about a family's situation, so it follows the right
 | 0.7 | 2026-12-31 | Zebron platform team (written with Claude) | Order accepted by the owner: school home, awards and scholarships, calendar and announcements, a pilot school, then parents (ZEB-EDU-ARC-002) |
 | 0.8 | 2026-12-31 | Zebron platform team (written with Claude) | The school home is on staging |
 | 0.9 | 2027-01-01 | Zebron platform team (written with Claude) | Parent and student portals built (ZEB-EDU-ARC-002, 1.3) |
-| 0.10 | 2027-01-01 | Zebron platform team (written with Claude) | Discipline has a draft plan, ZEB-EDU-ARC-003. Nothing decided or built |
+| 0.10 | 2027-01-01 | Zebron platform team (written with Claude) | Discipline has its own plan, ZEB-EDU-ARC-003, accepted by the owner. Nothing built |
