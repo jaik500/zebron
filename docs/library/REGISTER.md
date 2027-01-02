@@ -241,6 +241,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-182 | 2027-01-01: smaller first download | `556a7756` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-182-2027-01-01.md` |
 | ZEB-PLT-RN-183 | 2027-01-01: demo space, phase 1 | `0b2754f0` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-183-2027-01-01.md` |
 | ZEB-PLT-RN-184 | 2027-01-02: Zebron Kids, riddles | `167243d0` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-184-2027-01-02.md` |
+| ZEB-PLT-RN-185 | 2027-01-02: two display fixes, blog and Knowledge Center | `a09f19e9` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-185-2027-01-02.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
