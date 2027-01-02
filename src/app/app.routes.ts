@@ -863,6 +863,12 @@ export const routes: Routes = [
         loadComponent: () => import('./features/admin/pages/quiz/quiz-admin.component').then((m) => m.QuizAdminComponent),
     },
     {
+        path: 'admin/risk-it',
+        canActivate: [adminGuard],
+        data: { title: 'Admin | Risk It or Keep It' },
+        loadComponent: () => import('./features/admin/pages/ladder/ladder-admin.component').then((m) => m.LadderAdminComponent),
+    },
+    {
         path: 'admin/quiz/:weekId',
         canActivate: [adminGuard],
         data: { title: 'Admin | Quiz' },
@@ -1068,6 +1074,17 @@ export const routes: Routes = [
         loadComponent: () => import('./features/community/pages/community-people/community-people.component').then((m) => m.CommunityPeopleComponent),
     },
     { path: 'community/members', redirectTo: '/community/people', pathMatch: 'full' },
+    // Risk It or Keep It (ZEB-PLT-STR-003, section 5)
+    {
+        path: 'community/risk-it',
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
+        data: {
+            featureKey: 'community',
+            title: 'Zebron | Risk It or Keep It',
+            header: 'RondConnect',
+        },
+        loadComponent: () => import('./features/ladder/ladder.component').then((m) => m.LadderComponent),
+    },
     // The quizzes (ZEB-PLT-STR-002, phase 1; ZEB-PLT-STR-003, 4.2): the one to play now, one by its address, or all of them
     {
         path: 'community/quiz/:weekId',
