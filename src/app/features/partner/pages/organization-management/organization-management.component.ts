@@ -90,7 +90,7 @@ interface PageSearchTarget {
   /** Element id to scroll to. */
   scroll?: string;
   /** Section to open first. */
-  expand?: 'appearance' | 'announcements' | 'access' | 'application-access' | 'members' | 'audit' | 'demo';
+  expand?: 'appearance' | 'announcements' | 'access' | 'application-access' | 'members' | 'audit' | 'data' | 'demo';
   /** Open the invitation form. */
   invite?: boolean;
   /** Fill the staff filter, or the regular members filter. */
@@ -1089,19 +1089,35 @@ interface PageSearchItem {
           <!-- YOUR DATA: admins and owners (functions/src/organization-data-export.ts) -->
           @if (canViewAudit() && dataApplications().length && organizationStore.selectedOrganizationId(); as organizationId) {
             <section id="organization-data" class="mt-8 scroll-mt-24 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-              <div class="flex items-center gap-3 px-5 py-5 sm:px-6">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
-                  <mat-icon>download</mat-icon>
+              <button
+                type="button"
+                class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition hover:bg-gray-50 sm:px-6"
+                [attr.aria-expanded]="dataExpanded()"
+                aria-controls="organization-data-panel"
+                (click)="dataExpanded.set(!dataExpanded())"
+              >
+                <span class="flex min-w-0 items-center gap-3">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
+                    <mat-icon>download</mat-icon>
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-[color:var(--zb-accent,#007979)]">{{ 'Security & compliance' | t }}</span>
+                    <span class="mt-1 block text-lg font-bold text-gray-900">{{ 'Your data' | t }}</span>
+                    <span class="mt-1 block text-sm text-gray-600">{{ 'Download a copy of the data your organization keeps in Zebron.' | t }}</span>
+                  </span>
                 </span>
-                <span class="min-w-0">
-                  <span class="block text-xs font-semibold uppercase tracking-wider text-[color:var(--zb-accent,#007979)]">{{ 'Security & compliance' | t }}</span>
-                  <span class="mt-1 block text-lg font-bold text-gray-900">{{ 'Your data' | t }}</span>
-                  <span class="mt-1 block text-sm text-gray-600">{{ 'Download a copy of the data your organization keeps in Zebron.' | t }}</span>
+                <span class="flex shrink-0 items-center gap-2 text-sm font-semibold text-[color:var(--zb-accent,#007979)]">
+                  <span class="hidden sm:inline">{{ dataExpanded() ? ('Collapse' | t) : ('Expand' | t) }}</span>
+                  <mat-icon>{{ dataExpanded() ? 'expand_less' : 'expand_more' }}</mat-icon>
                 </span>
+              </button>
+
+              <!-- Hidden, not removed: a running export and its "Download again" survive closing the card -->
+              <div id="organization-data-panel" [hidden]="!dataExpanded()">
+                @for (application of dataApplications(); track application; let first = $first) {
+                  <app-organization-data-export class="block" [class]="first ? '' : 'border-t-4 border-gray-100 pt-5'" [application]="application" [organizationId]="organizationId" [organizationName]="organizationStore.selectedOrganization()?.name ?? ''" [canDelete]="canDeleteData()" (deletionPending)="dataExpanded.set(true)"></app-organization-data-export>
+                }
               </div>
-              @for (application of dataApplications(); track application; let first = $first) {
-                <app-organization-data-export class="block" [class]="first ? '' : 'border-t-4 border-gray-100 pt-5'" [application]="application" [organizationId]="organizationId" [organizationName]="organizationStore.selectedOrganization()?.name ?? ''" [canDelete]="canDeleteData()"></app-organization-data-export>
-              }
             </section>
           }
         }
@@ -1140,6 +1156,8 @@ export class OrganizationManagementComponent implements OnInit {
   protected readonly canDeleteData = computed(() =>
     this.organizationStore.organizationRole() === 'org_owner' || this.auth.isAdmin);
   protected readonly auditExpanded = signal(false);
+  /** Your data: closed at first; opens by itself when a deletion is planned, running or failed. */
+  protected readonly dataExpanded = signal(false);
 
   /** Contract & Billing: managers and above. */
   protected readonly canManageBilling = computed(() => this.access.can('billing.manage'));
@@ -1300,7 +1318,7 @@ export class OrganizationManagementComponent implements OnInit {
     section('members', 'Organization Members', 'Browse regular members and open their learning dashboard.', 'groups', 'members learners students directory learning', { scroll: 'organization-members-directory', expand: 'members' });
     if (this.canViewAudit()) {
       section('audit', 'Audit Log', 'Every change made by your organization, by Zebron, and by the system.', 'history', 'audit log history changes security compliance', { scroll: 'organization-audit', expand: 'audit' });
-      if (this.dataApplications().length) section('data', 'Your data', 'Download a copy of the data your organization keeps in Zebron.', 'download', 'data export download copy backup csv json privacy delete leave pos inventory assets equipment', { scroll: 'organization-data' });
+      if (this.dataApplications().length) section('data', 'Your data', 'Download a copy of the data your organization keeps in Zebron.', 'download', 'data export download copy backup csv json privacy delete leave pos inventory assets equipment', { scroll: 'organization-data', expand: 'data' });
     }
     for (const member of this.members()) {
       const name = this.memberName(member);
@@ -1357,6 +1375,7 @@ export class OrganizationManagementComponent implements OnInit {
     if (target.expand === 'access') this.accessControlExpanded.set(true);
     if (target.expand === 'members') this.membersDirectoryExpanded.set(true);
     if (target.expand === 'audit') this.auditExpanded.set(true);
+    if (target.expand === 'data') this.dataExpanded.set(true);
     if (target.invite && !this.inviteFormVisible()) this.toggleInviteForm();
     if (target.member !== undefined) {
       this.summaryFilter.set('all');
