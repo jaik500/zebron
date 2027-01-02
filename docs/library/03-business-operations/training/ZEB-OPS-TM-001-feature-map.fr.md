@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.68
+version: 1.69
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -106,6 +106,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | --- | --- | --- | --- | --- | --- | --- |
 | Demande et intégration | Une organisation rejoint Zebron et indique la formule ou les applications voulues | Demandeur, puis propriétaire | /organizations/apply | ✔ | 11 | [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md) |
 | Portail partenaire, Administration | Tableau de bord, personnes, rôles, apparence | Membres ; gestionnaires et au-dessus | /partner | ✔ | 11 | UM-001 §5 à §7 |
+| Présentation de la page d’accueil | Six dispositions au choix, avec un aperçu (Administration → Apparence) | Propriétaires et administrateurs | /partner | **S** | 11 | UM-001 §7 |
 | Contrat et facturation | Applications, demandes, contrat | Gestionnaires et au-dessus | Administration | ✔ | 11 | UM-001 §8 |
 | Bannières, tableaux de bord, messagerie | Outils pour faire vivre l’organisation | Gestionnaires et au-dessus | Cartes du tableau de bord | ✔ | 11 | UM-001 §9 à §11 |
 | Mon travail, Mon équipe | Ce qu’une personne a à faire, toutes applications confondues, dans une liste ; tâches, tâches répétées, commentaires ; équipes avec un chef | Personnel et au-dessus ; Mon équipe : gestionnaires et au-dessus, et chefs d’équipe | Première carte du tableau de bord ; menu Espace de travail | ✔ | 11 | UM-001 §5, UM-003 §6 |
@@ -255,3 +256,4 @@ les organisations :
 | 1.66 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
 | 1.67 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.68 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |
+| 1.69 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Présentation de la page d’accueil (test seulement). Approbation du propriétaire nécessaire |

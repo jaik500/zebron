@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.60
+version: 1.61
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -31,7 +31,7 @@ ZEB-PLT-UM-003 (Member guide). The French version of this manual is
 
 - Apply, complete onboarding and invite your team
 - Give each person the right role, change it or remove access
-- Brand your organization (color, background, logo)
+- Brand your organization (color, background, logo, home page design)
 - Request, suspend and retire applications; handle requests and the contract
 - Publish dashboard banners and build dashboards
 - Use the organization mailbox
@@ -429,6 +429,21 @@ POS manual, §4.
    accepted). **Replace logo** or **Remove** later. The logo saves at once.
 
 Only these colors are offered because each keeps text readable.
+
+**Home page design (being tested).** In the same card, choose how your
+organization's home page is arranged, for everyone:
+
+- **Cards**: big cards, what you have until you choose.
+- **List**: one line per application.
+- **App icons**: large icons, like a phone. The small **i** opens the description.
+- **Side menu**: quick links on the left on a computer.
+- **Welcome banner**: your logo, name and color first.
+- **Top menu**: a bar with a menu for each category. The applications are under
+  **Workspace**.
+
+Every design shows the same information and buttons. Press a design, then
+**Preview**: only you see it. Press **Use this design** to show it to everyone, or
+**Back to Appearance**. To go back, choose **Cards** and press **Save**.
 
 > **If something goes wrong:** "The appearance could not be saved" or "The
 > logo could not be uploaded" usually means you are not an owner or
@@ -969,3 +984,4 @@ reason on that page; contact Zebron.
 | 1.58 | 2027-01-01 | Zebron platform team (written with Claude) | §6: the demo is on zebron.org, once Zebron has opened it. Owner approval needed |
 | 1.59 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the demo page names its applications. Owner approval needed |
 | 1.60 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the till in the demo (being tested). Owner approval needed |
+| 1.61 | 2027-01-02 | Zebron platform team (written with Claude) | §7: home page design (being tested). Owner approval needed |

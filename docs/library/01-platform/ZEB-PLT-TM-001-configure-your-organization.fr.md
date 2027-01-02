@@ -3,7 +3,7 @@ id: ZEB-PLT-TM-001
 title: "Formation Zebron : Configurer votre organisation du début à la fin"
 application: Platform
 type: Training workbook
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -143,12 +143,15 @@ Afficher**.
    foncé). Regardez l’aperçu.
 2. Appuyez sur **Enregistrer**.
 3. **Téléverser un logo**. Il s’enregistre aussitôt.
+4. **Présentation de la page d’accueil** (en test) : appuyez sur une présentation, puis
+   sur **Aperçu**. Vous seul la voyez. **Utiliser cette présentation** la montre à tout le
+   monde ; **Retour à Apparence** ne change rien.
 
 - **Qui le voit :** toute votre organisation, sur toutes ses pages. Votre logo est
   aussi sur votre page d’entreprise.
 - **Vérifier :** revenez au tableau de bord : la couleur a changé.
 - **Annuler :** choisissez **Bleu-vert Zebron** et le fond uni, **Enregistrer** ;
-  **Retirer** le logo.
+  **Retirer** le logo ; choisissez la présentation **Cartes**, **Enregistrer**.
 
 > Si l’apparence ne s’enregistre pas, c’est en général que vous n’êtes ni propriétaire
 > ni administrateur de cette organisation.
@@ -382,3 +385,4 @@ assistance**. Dites ce que vous faisiez, le message exact, et ajoutez une image.
 | 0.4 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 1 : choisir une formule dans le formulaire. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 0.5 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 6 : le formulaire d’invitation reste ouvert, Fermer à la fin. Approuvé par le propriétaire de Zebron le 1er janvier 2027 |
 | 1.0 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Approuvé par le propriétaire de Zebron |
+| 1.1 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 3 : présentation de la page d’accueil (en test). Approbation du propriétaire nécessaire |

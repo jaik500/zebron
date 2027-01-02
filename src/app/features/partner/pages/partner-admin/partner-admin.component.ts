@@ -31,10 +31,22 @@ import {
   PartnerAdminSearchResult,
   PartnerAdminSearchService,
 } from '../../services/partner-admin-search.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+/** An application or an administration page, as the rows and icons of the home page designs show it. */
+interface HomeItem {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  route: string | (string | null)[];
+  /** Where the gear goes; null: an arrow (or nothing) instead. */
+  manageRoute: string | (string | null)[] | null;
+}
+
 interface DashboardCard {
   id: string;
   title: string;
@@ -53,6 +65,7 @@ import { injectDashboardContext } from '../../../dashboards/dashboard-context';
 import { setUpDashboards } from '../../../dashboards/dashboard-setup';
 import { MyTrainingGroupsPanelComponent } from '../../../training-groups/my-training-groups-panel.component';
 import { OrganizationBrandingService, accentPreset, accentStyle } from '../../branding/organization-branding';
+import { HomeDesignKey, homeDesign, isHomeDesign } from '../../branding/home-designs';
 import { AppInstallService } from '../../../../shared/app-install/app-install.service';
 import { appManifestUrl } from '../../../../shared/app-install/installable-apps';
 
@@ -62,6 +75,8 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
   imports: [NgTemplateOutlet,
     TranslatePipe,RouterLink, MatButtonModule, MatIconModule, MatMenuModule, MatFormFieldModule, MatInputModule, AnnouncementBannerComponent, DashboardGridComponent, MyTrainingGroupsPanelComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrl: './partner-admin.component.scss',
+  host: { '(document:click)': 'closeMenuOutside($event)' },
   template: `
     <div class="min-h-screen bg-gray-50 pt-15" [style]="accentStyle()">
       <!-- =========================================================
@@ -154,6 +169,62 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
         </div>
       </header>
 
+      <!-- TOP MENU design: the categories in a bar, each with its own menu -->
+      @if (design() === 'top' && contentShown()) {
+        <nav class="hd-tabs" [attr.aria-label]="'Organization menu' | t" (keydown.escape)="openMenu.set(null)">
+          <div class="mx-auto flex max-w-7xl px-4 sm:px-6 md:gap-2 lg:px-8">
+            @for (menu of topMenus(); track menu.id) {
+              <button
+                type="button"
+                class="hd-tab"
+                [class.hd-tab--wide]="menu.id === 'account'"
+                [attr.aria-expanded]="openMenu() === menu.id"
+                aria-controls="home-top-menu"
+                [attr.data-testid]="'home-menu-' + menu.id"
+                (click)="openMenu.set(openMenu() === menu.id ? null : menu.id)"
+              >
+                <mat-icon aria-hidden="true">{{ menu.icon }}</mat-icon>
+                <span class="hd-tab-text">{{ menu.label | t }}</span>
+                @if (menu.id === 'workspace' && coursesInReview() > 0) {
+                  <span class="hd-badge" [title]="'{0} courses waiting for review' | t: [coursesInReview()]">{{ coursesInReview() }}</span>
+                }
+                <mat-icon class="hd-tab-arrow" aria-hidden="true">{{ openMenu() === menu.id ? 'expand_less' : 'expand_more' }}</mat-icon>
+              </button>
+            }
+          </div>
+          @if (openMenu(); as open) {
+            <div id="home-top-menu" class="hd-drop">
+              <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                @switch (open) {
+                  @case ('workspace') { <ng-container [ngTemplateOutlet]="workspace" /> }
+                  @case ('management') { <ng-container [ngTemplateOutlet]="management" /> }
+                  @case ('quick') { <ng-container [ngTemplateOutlet]="quickAccess" /> }
+                  @case ('account') { <ng-container [ngTemplateOutlet]="accountCard" /> }
+                }
+              </div>
+            </div>
+          }
+        </nav>
+      }
+
+      <!-- PREVIEW: an owner or administrator looks at another design before choosing it -->
+      @if (previewDesign(); as preview) {
+        <section class="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8" role="status" data-testid="home-design-preview">
+          <div class="flex flex-col gap-3 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-950 sm:flex-row sm:items-center sm:justify-between">
+            <p><strong>{{ 'Preview: {0}' | t: [(homeDesign(preview).label | t)] }}</strong> {{ 'Only you see this. Press Use this design to show it to everyone in your organization.' | t }}</p>
+            <div class="flex shrink-0 flex-wrap gap-2">
+              <a mat-stroked-button [routerLink]="administrationRoute()" [queryParams]="{ section: 'appearance' }">{{ 'Back to Appearance' | t }}</a>
+              <button mat-flat-button type="button" class="!bg-[color:var(--zb-accent,#007979)] !text-white" [disabled]="savingDesign()" (click)="usePreviewDesign(preview)">
+                {{ (savingDesign() ? 'Saving...' : 'Use this design') | t }}
+              </button>
+            </div>
+          </div>
+          @if (designError()) {
+            <p class="mt-2 text-sm text-rose-700" role="alert">{{ designError() | t }}</p>
+          }
+        </section>
+      }
+
       <!-- =========================================================
            MAIN
            ========================================================= -->
@@ -203,7 +274,7 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
              LOADING
              ======================================================= -->
 
-        @if (organizationStore.contextLoading()) {
+        @if (organizationStore.contextLoading() || !designReady()) {
           <section class="rounded-xl border border-gray-200 bg-white p-10 text-center shadow-sm">
             <mat-icon class="!h-9 !w-9 !text-4xl text-[color:var(--zb-accent,#007979)]"> sync </mat-icon>
 
@@ -253,21 +324,71 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
              ======================================================= -->
 
         @else {
+          @switch (design()) {
+            @case ('list') {
+              <section class="hd-head"><ng-container [ngTemplateOutlet]="organizationCard" /><ng-container [ngTemplateOutlet]="accountCard" /></section>
+              <div class="hd-two" [class.hd-two--dashboard]="workspaceDashboard()">
+                <div><ng-container [ngTemplateOutlet]="workspace" /><ng-container [ngTemplateOutlet]="trainingGroups" /></div>
+                <div><ng-container [ngTemplateOutlet]="management" /><ng-container [ngTemplateOutlet]="quickAccess" /></div>
+              </div>
+            }
+            @case ('icons') {
+              <section class="hd-head"><ng-container [ngTemplateOutlet]="organizationCard" /><ng-container [ngTemplateOutlet]="accountCard" /></section>
+              <div class="hd-stack"><ng-container [ngTemplateOutlet]="workspace" /><ng-container [ngTemplateOutlet]="management" /><ng-container [ngTemplateOutlet]="trainingGroups" /><ng-container [ngTemplateOutlet]="quickAccess" /></div>
+            }
+            @case ('side') {
+              <div class="hd-side">
+                <div class="hd-sidebar"><ng-container [ngTemplateOutlet]="organizationCard" /><ng-container [ngTemplateOutlet]="quickAccess" /><ng-container [ngTemplateOutlet]="accountCard" /></div>
+                <div class="hd-stack"><ng-container [ngTemplateOutlet]="workspace" /><ng-container [ngTemplateOutlet]="management" /><ng-container [ngTemplateOutlet]="trainingGroups" /></div>
+              </div>
+            }
+            @case ('banner') {
+              <section class="hd-hero"><ng-container [ngTemplateOutlet]="organizationCard" /><ng-container [ngTemplateOutlet]="accountCard" /></section>
+              <div class="hd-two" [class.hd-two--dashboard]="workspaceDashboard()">
+                <div><ng-container [ngTemplateOutlet]="workspace" /><ng-container [ngTemplateOutlet]="management" /></div>
+                <div class="hd-first"><ng-container [ngTemplateOutlet]="liveSession" /><ng-container [ngTemplateOutlet]="trainingGroups" /><ng-container [ngTemplateOutlet]="quickAccess" /></div>
+              </div>
+            }
+            @case ('top') {
+              <div class="hd-calm">
+                <ng-container [ngTemplateOutlet]="organizationCard" />
+                <div><ng-container [ngTemplateOutlet]="liveSession" /><ng-container [ngTemplateOutlet]="trainingGroups" /></div>
+              </div>
+              @if (workspaceDashboard()) {
+                <div class="mt-6"><ng-container [ngTemplateOutlet]="workspace" /></div>
+              }
+            }
+            @default {
+              <section class="mb-8 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_auto]"><ng-container [ngTemplateOutlet]="organizationCard" /><ng-container [ngTemplateOutlet]="accountCard" /></section>
+              <ng-container [ngTemplateOutlet]="trainingGroups" />
+              <ng-container [ngTemplateOutlet]="workspace" />
+              <div class="mt-10 empty:hidden"><ng-container [ngTemplateOutlet]="management" /></div>
+              <div class="mt-10 empty:hidden"><ng-container [ngTemplateOutlet]="quickAccess" /></div>
+            }
+          }
+        }
+      </main>
+
           <!-- =====================================================
-               ORGANIZATION SUMMARY
+               THE PARTS OF THE PAGE
+
+               Every home page design (branding/home-designs.ts) is made
+               from these parts and nothing else, so all designs show the
+               same information and buttons. Add new things here, then place
+               them in every design above. tests/unit/home-designs.test.ts checks it.
                ===================================================== -->
 
-          <section class="mb-8 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_auto]">
+          <ng-template #organizationCard>
             <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
               <div class="flex items-start gap-4">
                 @if (branding.logoUrl(); as logo) {
                   <!-- The organization's logo (Settings > Appearance) -->
-                  <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-white">
+                  <div class="hd-logo flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-white">
                     <img [src]="logo" [alt]="organizationName() + ' logo'" class="h-full w-full object-contain p-1" />
                   </div>
                 } @else {
                   <div
-                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#5DB996]"
+                    class="hd-logo flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#5DB996]"
                   >
                     <mat-icon class="!text-2xl !leading-none text-white"> business </mat-icon>
                   </div>
@@ -278,7 +399,7 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
                     {{ 'Organization' | t }}
                   </p>
 
-                  <h2 class="mt-1 text-xl font-bold text-gray-900">
+                  <h2 class="hd-name mt-1 text-xl font-bold text-gray-900">
                     {{ organizationName() }}
                   </h2>
                   @if (organizationStore.selectedOrganization()?.status === 'onboarding') {
@@ -288,7 +409,7 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
                         organizationStore.selectedOrganizationId(),
                         'onboarding',
                       ]"
-                      class="mt-3 inline-flex items-center gap-2 rounded-lg bg-[color:var(--zb-accent,#007979)]/10 px-3 py-2 text-sm font-semibold text-[color:var(--zb-accent,#007979)] transition-colors hover:bg-[color:var(--zb-accent,#007979)]/20"
+                      class="hd-onboarding mt-3 inline-flex items-center gap-2 rounded-lg bg-[color:var(--zb-accent,#007979)]/10 px-3 py-2 text-sm font-semibold text-[color:var(--zb-accent,#007979)] transition-colors hover:bg-[color:var(--zb-accent,#007979)]/20"
                     >
                       <mat-icon class="!h-5 !w-5 !text-xl !leading-none">checklist</mat-icon>
                       <span>{{ 'Complete onboarding steps' | t }}</span>
@@ -332,7 +453,7 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
 
 
                 @if (searchQuery().trim()) {
-                  <div class="mt-4">
+                  <div class="hd-results mt-4">
                     @if (searching()) {
                       <div
                         class="flex items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 px-5 py-4"
@@ -427,7 +548,9 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
                 }
               }
             </div>
+          </ng-template>
 
+          <ng-template #accountCard>
             <!-- =========================================================
             PROFILE CARD
             ========================================================= -->
@@ -453,14 +576,14 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
                       <a
                         routerLink="/profile"
                         [attr.aria-label]="'View and manage your profile' | t"
-                        class="font-semibold text-gray-900 after:absolute after:inset-0 after:rounded-xl after:content-[''] group-hover:text-[color:var(--zb-accent,#007979)] focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[color:var(--zb-accent,#007979)]"
+                        class="hd-profile font-semibold text-gray-900 after:absolute after:inset-0 after:rounded-xl after:content-[''] group-hover:text-[color:var(--zb-accent,#007979)] focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[color:var(--zb-accent,#007979)]"
                       >{{ 'Profile' | t }}</a>
                       <p class="text-sm text-gray-500">{{ 'View and manage your personal profile' | t }}</p>
                     </div>
                   </div>
                   <div class="mt-3 flex flex-wrap items-center gap-2">
                     <div
-                      class="inline-flex items-center gap-2 rounded-lg bg-[color:var(--zb-accent,#007979)]/10 px-3 py-2 text-sm font-semibold text-[color:var(--zb-accent,#007979)]"
+                      class="hd-role inline-flex items-center gap-2 rounded-lg bg-[color:var(--zb-accent,#007979)]/10 px-3 py-2 text-sm font-semibold text-[color:var(--zb-accent,#007979)]"
                     >
                       {{ 'Role:' | t }}
                       <span class="font-medium text-gray-700">
@@ -484,20 +607,15 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
                 </mat-icon>
               </div>
             </div>
-          </section>
+          </ng-template>
 
-          <!-- =====================================================
-               YOUR TRAINING GROUPS (only for people in a group)
-               ===================================================== -->
-
+          <ng-template #trainingGroups>
           @if (canShowOperationalWorkspace() && organizationStore.hasActiveApplication('training-groups') && organizationStore.selectedOrganizationId(); as organizationId) {
-            <app-my-training-groups-panel [organizationId]="organizationId" />
+            <app-my-training-groups-panel [organizationId]="organizationId" [spaced]="design() === 'cards'" />
           }
+          </ng-template>
 
-          <!-- =====================================================
-               MEMBER FEATURES
-               ===================================================== -->
-
+          <ng-template #workspace>
           @if (canShowOperationalWorkspace() && visibleDashboardCards().length > 0) {
             <section>
               <div class="mb-5 flex min-w-0 flex-wrap items-end justify-between gap-3">
@@ -528,7 +646,15 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
               @if (workspaceDashboard(); as dashboard) {
                 <app-dashboard-grid [widgets]="dashboard.widgets" [context]="dashboardContext()" />
               } @else {
-              <div class="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              @switch (design()) {
+                @case ('list') { <ng-container [ngTemplateOutlet]="rows" [ngTemplateOutletContext]="{ items: appItems(), live: true }" /> }
+                @case ('top') { <ng-container [ngTemplateOutlet]="rows" [ngTemplateOutletContext]="{ items: appItems(), live: false }" /> }
+                @case ('icons') {
+                  <ng-container [ngTemplateOutlet]="tiles" [ngTemplateOutletContext]="{ items: appItems() }" />
+                  <div class="mt-3 empty:hidden"><ng-container [ngTemplateOutlet]="liveSession" /></div>
+                }
+                @default {
+              <div class="hd-cards grid grid-cols-1 items-start gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 @for (card of visibleDashboardCards(); track card.id) {
                   <div
                     class="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm
@@ -595,54 +721,25 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
 
                     <ng-container [ngTemplateOutlet]="learnMore" [ngTemplateOutletContext]="{ id: card.id, title: card.title, description: card.description }" />
 
-                    @if (card.id === 'learning' && card.enabled && nextLiveSession(); as next) {
-                      <a
-                        [routerLink]="['/partner/org', organizationStore.selectedOrganizationId(), 'live']"
-                        class="mt-3 flex min-w-0 items-start gap-2 rounded-lg px-3 py-2 text-sm leading-5"
-                        [class]="next.live ? 'bg-red-50 text-red-800 hover:bg-red-100' : 'bg-teal-50 text-teal-900 hover:bg-teal-100'"
-                      >
-                        <mat-icon class="mt-px !h-[18px] !w-[18px] shrink-0 !text-[18px]" aria-hidden="true">{{ next.live ? 'sensors' : 'live_tv' }}</mat-icon>
-                        <span class="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">
-                          <span class="font-semibold">{{ (next.live ? 'Live now' : 'Next live session') | t }}:</span>
-                          {{ next.title }} · {{ next.when }}
-                        </span>
-                      </a>
+                    @if (card.id === 'learning' && design() === 'cards') {
+                      <div class="mt-3 empty:hidden"><ng-container [ngTemplateOutlet]="liveSession" /></div>
                     }
                   </div>
                 }
               </div>
+                  @if (design() === 'side') {
+                    <div class="mt-3 empty:hidden"><ng-container [ngTemplateOutlet]="liveSession" /></div>
+                  }
+                }
+              }
               }
             </section>
           }
-
-          <!-- The description of a card is hidden until asked for, so the cards stay short.
-               Above the link that covers a management card, so pressing it does not open the card. -->
-          <ng-template #learnMore let-id="id" let-title="title" let-description="description">
-            @if (description) {
-              <button
-                  type="button"
-                  (click)="toggleDescription(id)"
-                  [attr.aria-expanded]="openDescriptions().has(id)"
-                  [attr.aria-controls]="'card-description-' + id"
-                  [attr.aria-label]="((openDescriptions().has(id) ? 'Show less' : 'Learn more') | t) + ': ' + (title | t)"
-                  [attr.data-testid]="'card-learn-more-' + id"
-                  class="relative z-10 -ml-2 mt-2 inline-flex min-h-9 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-[color:var(--zb-accent,#007979)] hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--zb-accent,#007979)]"
-                >
-                  {{ (openDescriptions().has(id) ? 'Show less' : 'Learn more') | t }}
-                  <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ openDescriptions().has(id) ? 'expand_less' : 'expand_more' }}</mat-icon>
-                </button>
-                <p [id]="'card-description-' + id" [hidden]="!openDescriptions().has(id)" class="mt-1 text-sm leading-6 text-gray-500">
-                  {{ description | t }}
-                </p>
-            }
           </ng-template>
 
-          <!-- =====================================================
-               ADMINISTRATION
-               ===================================================== -->
-
-          @if (!isOrganizationOnboarding() && (access.canAccessAdministration() || access.isManagerOrAbove() || mailboxCard())) {
-            <section class="mt-10">
+          <ng-template #management>
+          @if (managementShown()) {
+            <section>
               <div class="mb-5">
                 <div class="flex items-center gap-2">
                   <mat-icon class="text-[color:var(--zb-accent,#007979)]"> admin_panel_settings </mat-icon>
@@ -659,7 +756,12 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
                 </p>
               </div>
 
-              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              @switch (design()) {
+                @case ('list') { <ng-container [ngTemplateOutlet]="rows" [ngTemplateOutletContext]="{ items: managementItems(), live: false }" /> }
+                @case ('top') { <ng-container [ngTemplateOutlet]="rows" [ngTemplateOutletContext]="{ items: managementItems(), live: false }" /> }
+                @case ('icons') { <ng-container [ngTemplateOutlet]="tiles" [ngTemplateOutletContext]="{ items: managementItems() }" /> }
+                @default {
+              <div class="hd-cards grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 @if (access.canAccessAdministration()) {
                 <div class="group relative rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[color:var(--zb-accent,#007979)]/40 hover:shadow-md">
                   <!-- The link covers the whole card -->
@@ -716,15 +818,15 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
                   </div>
                 }
               </div>
+                }
+              }
             </section>
           }
+          </ng-template>
 
-          <!-- =====================================================
-               QUICK ACCESS
-               ===================================================== -->
-
+          <ng-template #quickAccess>
           @if (canShowOperationalWorkspace()) {
-            <section class="mt-10 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+            <section class="hd-quick rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
               <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p class="text-xs font-semibold uppercase tracking-wider text-[color:var(--zb-accent,#007979)]">
@@ -738,7 +840,7 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
                   </p>
                 </div>
 
-                <div class="flex flex-wrap gap-3">
+                <div class="hd-chips flex flex-wrap gap-3">
                   @for (card of visibleDashboardCards(); track card.id) {
                     <a mat-stroked-button [routerLink]="dashboardCardRoute(card)">
                       <mat-icon>{{ card.icon }}</mat-icon>
@@ -761,8 +863,117 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
               </div>
             </section>
           }
-        }
-      </main>
+          </ng-template>
+
+          <ng-template #liveSession>
+                    @if (liveSessionShown(); as next) {
+                      <a
+                        [routerLink]="['/partner/org', organizationStore.selectedOrganizationId(), 'live']"
+                        class="flex min-w-0 items-start gap-2 rounded-lg px-3 py-2 text-sm leading-5"
+                        [class]="next.live ? 'bg-red-50 text-red-800 hover:bg-red-100' : 'bg-teal-50 text-teal-900 hover:bg-teal-100'"
+                      >
+                        <mat-icon class="mt-px !h-[18px] !w-[18px] shrink-0 !text-[18px]" aria-hidden="true">{{ next.live ? 'sensors' : 'live_tv' }}</mat-icon>
+                        <span class="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">
+                          <span class="font-semibold">{{ (next.live ? 'Live now' : 'Next live session') | t }}:</span>
+                          {{ next.title }} · {{ next.when }}
+                        </span>
+                      </a>
+                    }
+          </ng-template>
+
+          <!-- One line per application (List, Top menu) -->
+          <ng-template #rows let-items="items" let-live="live">
+            <div class="hd-rows">
+              @for (item of asItems(items); track item.id) {
+                <div class="hd-row" [attr.data-testid]="'home-item-' + item.id">
+                  <div class="hd-line">
+                    <a [routerLink]="item.route" class="hd-link">
+                      <span class="hd-icon"><mat-icon aria-hidden="true">{{ item.icon }}</mat-icon></span>
+                      <h3>{{ item.title | t }}</h3>
+                    </a>
+                    <ng-container [ngTemplateOutlet]="moreButton" [ngTemplateOutletContext]="{ id: item.id, title: item.title }" />
+                    @if (item.manageRoute) {
+                      <ng-container [ngTemplateOutlet]="gear" [ngTemplateOutletContext]="{ item }" />
+                    } @else {
+                      <mat-icon class="hd-go" aria-hidden="true">arrow_forward</mat-icon>
+                    }
+                  </div>
+                  <ng-container [ngTemplateOutlet]="moreText" [ngTemplateOutletContext]="{ id: item.id, description: item.description }" />
+                  @if (live && item.id === 'learning') {
+                    <div class="hd-row-live empty:hidden"><ng-container [ngTemplateOutlet]="liveSession" /></div>
+                  }
+                </div>
+              }
+            </div>
+          </ng-template>
+
+          <!-- Large icons (App icons) -->
+          <ng-template #tiles let-items="items">
+            <div class="hd-tiles">
+              @for (item of asItems(items); track item.id) {
+                <div class="hd-tile" [attr.data-testid]="'home-item-' + item.id">
+                  <a [routerLink]="item.route">
+                    <span class="hd-icon"><mat-icon aria-hidden="true">{{ item.icon }}</mat-icon></span>
+                    <h3>{{ item.title | t }}</h3>
+                  </a>
+                  <div class="hd-tile-buttons">
+                    <ng-container [ngTemplateOutlet]="moreButton" [ngTemplateOutletContext]="{ id: item.id, title: item.title }" />
+                    @if (item.manageRoute) {
+                      <ng-container [ngTemplateOutlet]="gear" [ngTemplateOutletContext]="{ item }" />
+                    }
+                  </div>
+                </div>
+                <ng-container [ngTemplateOutlet]="moreText" [ngTemplateOutletContext]="{ id: item.id, description: item.description }" />
+              }
+            </div>
+          </ng-template>
+
+          <ng-template #gear let-item="item">
+            <a
+              [routerLink]="item.manageRoute"
+              [attr.aria-label]="'Manage {0}' | t: [(item.title | t)]"
+              [title]="'Manage {0}' | t: [(item.title | t)]"
+              class="hd-gear"
+            >
+              <mat-icon aria-hidden="true">settings</mat-icon>
+              @if (item.id === 'learning' && coursesInReview() > 0) {
+                <span class="hd-badge" [title]="'{0} courses waiting for review' | t: [coursesInReview()]">{{ coursesInReview() }}</span>
+              }
+            </a>
+          </ng-template>
+
+
+          <!-- The description of a card is hidden until asked for, so the cards stay short.
+               Above the link that covers a management card, so pressing it does not open the card. -->
+          <ng-template #learnMore let-id="id" let-title="title" let-description="description">
+            @if (description) {
+              <ng-container [ngTemplateOutlet]="moreButton" [ngTemplateOutletContext]="{ id, title }" />
+              <ng-container [ngTemplateOutlet]="moreText" [ngTemplateOutletContext]="{ id, description }" />
+            }
+          </ng-template>
+
+          <ng-template #moreButton let-id="id" let-title="title">
+              <button
+                  type="button"
+                  (click)="toggleDescription(id)"
+                  [attr.aria-expanded]="openDescriptions().has(id)"
+                  [attr.aria-controls]="'card-description-' + id"
+                  [attr.aria-label]="((openDescriptions().has(id) ? 'Show less' : 'Learn more') | t) + ': ' + (title | t)"
+                  [attr.data-testid]="'card-learn-more-' + id"
+                  class="hd-more relative z-10 -ml-2 mt-2 inline-flex min-h-9 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-[color:var(--zb-accent,#007979)] hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--zb-accent,#007979)]"
+                >
+                  <span class="hd-more-text">{{ (openDescriptions().has(id) ? 'Show less' : 'Learn more') | t }}</span>
+                  <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ design() === 'icons' ? 'info' : openDescriptions().has(id) ? 'expand_less' : 'expand_more' }}</mat-icon>
+                </button>
+          </ng-template>
+
+          <ng-template #moreText let-id="id" let-description="description">
+
+                <p [id]="'card-description-' + id" [hidden]="!openDescriptions().has(id)" class="hd-description mt-1 text-sm leading-6 text-gray-500">
+                  {{ description | t }}
+                </p>
+          </ng-template>
+
     </div>
   `,
 })
@@ -778,6 +989,111 @@ export class PartnerAdminComponent implements OnInit {
       untracked(() => void this.branding.load(organizationId));
     }
   });
+
+  // ---------- Home page design (Settings > Appearance, branding/home-designs.ts) ----------
+  private readonly router = inject(Router);
+  private readonly queryParams = toSignal(inject(ActivatedRoute).queryParamMap);
+  protected readonly homeDesign = homeDesign;
+
+  /** ?design=icons: an owner or administrator tries a design; nobody else's page changes. */
+  protected readonly previewDesign = computed<HomeDesignKey | null>(() => {
+    const key = this.queryParams()?.get('design');
+    return isHomeDesign(key) && this.access.can('organization.configure') ? key : null;
+  });
+
+  protected readonly design = computed<HomeDesignKey>(() => this.previewDesign() ?? this.branding.homeDesign());
+
+  /** The page waits for the saved design, so it never jumps from one design to another. */
+  protected readonly designReady = computed(() => {
+    const organizationId = this.organizationStore.selectedOrganizationId();
+    return !organizationId || this.branding.loadedFor() === organizationId;
+  });
+
+  protected readonly contentShown = computed(
+    () => !this.organizationStore.contextLoading() && !this.organizationStore.contextError() && this.designReady(),
+  );
+
+  protected readonly savingDesign = signal(false);
+  protected readonly designError = signal('');
+
+  protected async usePreviewDesign(key: HomeDesignKey): Promise<void> {
+    const organizationId = this.organizationStore.selectedOrganizationId();
+    if (!organizationId) return;
+    this.savingDesign.set(true);
+    this.designError.set('');
+    try {
+      await this.branding.saveHomeDesign(organizationId, key);
+      await this.router.navigate([], { queryParams: { design: null }, queryParamsHandling: 'merge', replaceUrl: true });
+    } catch {
+      this.designError.set('The home page design could not be saved. Try again.');
+    } finally {
+      this.savingDesign.set(false);
+    }
+  }
+
+  /** Top menu: the category whose menu is open. */
+  protected readonly openMenu = signal<string | null>(null);
+
+  protected closeMenuOutside(event: Event): void {
+    if (this.openMenu() && event.target instanceof Element && event.target.isConnected && !event.target.closest('.hd-tabs')) {
+      this.openMenu.set(null);
+    }
+  }
+
+  protected readonly topMenus = computed(() => {
+    const open = this.canShowOperationalWorkspace();
+    return [
+      // With a default dashboard the widgets stand on the page itself.
+      ...(open && this.visibleDashboardCards().length && !this.workspaceDashboard() ? [{ id: 'workspace', icon: 'apps', label: 'Workspace' }] : []),
+      ...(this.managementShown() ? [{ id: 'management', icon: 'admin_panel_settings', label: 'Administration' }] : []),
+      ...(open ? [{ id: 'quick', icon: 'bolt', label: 'Quick Access' }] : []),
+      { id: 'account', icon: 'person', label: 'My Account' },
+    ];
+  });
+
+  protected readonly managementShown = computed(
+    () => !this.isOrganizationOnboarding() && (this.access.canAccessAdministration() || this.access.isManagerOrAbove() || !!this.mailboxCard()),
+  );
+
+  /** The live session line, where the application cards are shown and Learning is one of them. */
+  protected readonly liveSessionShown = computed(() =>
+    this.canShowOperationalWorkspace() && !this.workspaceDashboard() && this.visibleDashboardCards().some((card) => card.id === 'learning')
+      ? this.nextLiveSession()
+      : null,
+  );
+
+  protected readonly appItems = computed<HomeItem[]>(() =>
+    this.visibleDashboardCards().map((card) => ({
+      id: card.id,
+      title: card.title,
+      description: card.description,
+      icon: card.icon,
+      route: this.dashboardCardRoute(card),
+      manageRoute: this.settingsRoute(card),
+    })),
+  );
+
+  /** The same pages and texts as the cards of Organization Management. */
+  protected readonly managementItems = computed<HomeItem[]>(() => {
+    const organizationId = this.organizationStore.selectedOrganizationId();
+    const mailbox = this.mailboxCard();
+    const items: HomeItem[] = [];
+    if (this.access.canAccessAdministration()) {
+      items.push({ id: 'manage-administration', title: 'Administration', description: 'Manage organization courses, members, programs, settings, notifications, and administrative operations.', icon: 'admin_panel_settings', route: this.administrationRoute(), manageRoute: null });
+    }
+    if (this.access.isManagerOrAbove() && organizationId) {
+      items.push({ id: 'manage-employees', title: 'Employees', description: 'Employee records, documents and onboarding.', icon: 'badge', route: ['/companies', organizationId, 'employees'], manageRoute: null });
+    }
+    if (mailbox) {
+      items.push({ id: 'manage-mailbox', title: mailbox.title, description: mailbox.description, icon: mailbox.icon, route: mailbox.route, manageRoute: null });
+    }
+    return items;
+  });
+
+  /** Gives the items of a template their type back. */
+  protected asItems(items: unknown): HomeItem[] {
+    return items as HomeItem[];
+  }
 
   // ---------- Installable app: "Acme Partner Dashboard" (shared/app-install) ----------
   protected readonly installer = inject(AppInstallService);

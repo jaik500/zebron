@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.68
+version: 1.69
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -104,6 +104,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | --- | --- | --- | --- | --- | --- | --- |
 | Application and onboarding | An organization joins Zebron and says which package or applications it wants | Applicant, then owner | /organizations/apply | ✔ | 11 | [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md) |
 | Partner Portal, Administration | Dashboard, people, roles, branding | Members; managers and above | /partner | ✔ | 11 | UM-001 §5 to §7 |
+| Home page designs | Six arrangements to choose from, with a preview (Administration → Appearance) | Owners and administrators | /partner | **S** | 11 | UM-001 §7 |
 | Contract & Billing | Applications, requests, agreement | Managers and above | Administration | ✔ | 11 | UM-001 §8 |
 | Banners, dashboards, mailbox | Tools to run the organization | Managers and above | Dashboard cards | ✔ | 11 | UM-001 §9 to §11 |
 | My work, My team | What a person has to do from every application in one list; tasks, repeating tasks, comments; teams with a lead | Staff and above; My team: managers and above, and team leads | First dashboard card; Workspace menu | ✔ | 11 | UM-001 §5, UM-003 §6 |
@@ -252,3 +253,4 @@ For organizations:
 | 1.66 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
 | 1.67 | 2027-01-02 | Zebron platform team (written with Claude) | Demo till (staging only). Owner approval needed |
 | 1.68 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |
+| 1.69 | 2027-01-02 | Zebron platform team (written with Claude) | Home page designs (staging only). Owner approval needed |
