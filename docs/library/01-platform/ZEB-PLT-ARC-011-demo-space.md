@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-011
 title: "Demo space: example data in every application, switched on and off (plan)"
 application: Platform
 type: Architecture
-version: 0.10
+version: 0.12
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Demo space: example data in every application, switched on and off (plan)
 
-**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is on zebron.org since 1 January 2027 (ZEB-PLT-RN-183), switched off until a platform administrator opens it; section 14 says where it differs from the plan and what was checked. Phase 2, the till, is built since 2 January 2027 (section 15); the owner tested it on a real tablet the same day, reported that it works, and approved its release on zebron.org (ZEB-PLT-RN-188). Employees and My work, the first part of phase 3, are on staging only since 2 January 2027 (section 16).
+**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is on zebron.org since 1 January 2027 (ZEB-PLT-RN-183), switched off until a platform administrator opens it; section 14 says where it differs from the plan and what was checked. Phase 2, the till, is built since 2 January 2027 (section 15); the owner tested it on a real tablet the same day, reported that it works, and approved its release on zebron.org (ZEB-PLT-RN-188). Employees and My work, the first part of phase 3, are on staging only since 2 January 2027 (section 16). EduCore's examples are on staging only since 2 January 2027 (section 17).
 
 ## 1. The goal
 
@@ -93,7 +93,7 @@ Every name, address and number is invented. Phone numbers and email addresses ca
 | Assets & Inventory | One store, a stock room, about 40 products, suppliers, two purchase orders, a count, a few machines with a service due | The list of Supermarché Démo Akwa (ZEB-OPS-ENV-001) | First: its data is already deleted and exported as one piece |
 | Zebron POS | The same store: 30 days of sales, a refund, a closed day, a cashier | The same products | Section 7 |
 | Employees, My work | Six invented employees without an account, tasks late and today | New | No pay figures that look like advice |
-| EduCore | One school, two classes, 20 pupils, fees, marks, one closed term | `tests/fixtures/educore-demo-pupils.csv` | Only when EduCore opens to schools |
+| EduCore | One school, two classes, 20 pupils, fees, marks, one closed term | New | On zebron.org only when EduCore opens to schools. Section 17 |
 | Test Center, Courses, Training groups | One short course, one quiz with results, one group | New | Results belong to invented learners |
 | Knowledge, mailbox, support | Three articles, four received messages, two requests | New | Answers stay in the demo and are never sent |
 | Appointments | One service with opening hours, a few bookings this week | New | Its public booking page stays closed; no reminder leaves |
@@ -149,7 +149,7 @@ Zebron POS needs more care than the others, because it also works without a conn
 | **2** | **Zebron POS** | On a real tablet, with and without a connection, demo sales never reach the real shop, and the other way round. Before the till is offered to customers |
 | **3** | Employees, My work, appointments, knowledge, mailbox, support | The same test |
 | **4** | Test Center, Courses, Training groups | The same test |
-| **5** | **EduCore** | With the first school, after the lawyer's answer |
+| **5** | **EduCore** | On staging since 2 January 2027, on the owner's word (section 17). On zebron.org with the first school, after the lawyer's answer |
 
 Each phase is useful alone, and brings its articles, manuals and training guides. The demo also becomes the place where the training exercises of customers are done, so the guides can say exactly what to press.
 
@@ -336,7 +336,51 @@ The first part of phase 3, asked for by the owner on 2 January 2027. Appointment
 | Be charged, count in figures | The shared checks of phase 1; neither has a counter of its own | |
 | Daily jobs | The 7:00 message: left out. The deletion of old employee records finds none: nobody in the example has left | `demo-space.test.ts` |
 
-@@CHECKED@@
+### What was checked, and what was not
+
+On staging, 2 January 2027, signed in as the owner of three test organizations (Douala Supermarket, Boutique Essai Départ, Training Test Boutique):
+
+| Checked | Result |
+| --- | --- |
+| Switch on, with the four examples; both links in **Administration → Demo** | Right. Under a minute and a half each time |
+| Today, My team and Employees at 375 pixels; the same pages at 1280 pixels | Right, nothing wider than the screen. Today was seen at 1280 in English, My team and Employees in French |
+| Examples in English and in French | Right. They follow the organization's default language, not the page's |
+| Steps of the lesson: finish the late task, give Awa a task, move the blocked task to Bruno, tick a step for Mireille | Right. The lesson named a wrong button (**Onboarding** instead of **Starting soon**): corrected |
+| Post a job from the demo | Not possible. The page said that only owners may do it, also to the owner: it now says ZPLT-DEM-001 (the new text was not seen on staging when this was written) |
+| **Start again** | The examples came back; the task given to Awa was gone |
+| **Switch off** | Off in two organizations; kept for 30 days |
+| The real organization | No invented person in its My team or Employees |
+| The bell of the person who did all this | The same number before and after |
+
+Automatic: 28 integration tests (demo and My work) with the emulator, and the unit tests.
+
+Not checked by a person: an account that is only a manager or staff, and a demo that is off seen by an owner who is not a platform administrator (the account used is one, and still sees it); the 7:00 message on a real morning; the deletion after 30 days; a real phone; dark mode; 320 pixels. Integration tests cover the message, the deletion and the members.
+
+## 17. EduCore as built (2 January 2027, staging only)
+
+The owner asked for the school's examples now, before the rest of phases 3 and 4. `functions/src/demo/demo-educore.ts`.
+
+| Subject | As built | Instead of, or why |
+| --- | --- | --- |
+| The school | "Example College (Demo)" or "Collège de l’Exemple (Démo)", in the demo's language: Form 1 A and Form 5 A (6e A and 2nde A), 20 pupils whose family names are plants, numbers DEMO-0001 and following. No telephone number, no email address | The file of pupils of the tests: plants are seen at once to be invented |
+| The dates | Counted from today: the first term is over and the second has begun, in every month | Fixed dates would be wrong after a few weeks |
+| Fees | 70,000 and 90,000 FCFA in three parts, about 30 payments by all four ways of paying, one cancelled, two today, one discount, several families late, one that paid nothing | |
+| Marks | The first term of both classes, closed, with remarks and comments. Form 1 A has its report cards, shown to parents; Form 5 A waits for somebody to publish them. Three subjects of the second term have begun | |
+| School life and portals | Hours, a day off, four events, three announcements, two clubs, three library entries, an arranged home. Both portals are open to **See as a parent**. One parent is linked, one waits to be confirmed, one is not invited | |
+| How it is made | Through EduCore's own actions. Payments are written directly, in one batch: the action dates them today, and 30 one after the other are slow. A test compares their form with a payment made by the action | |
+| Roles | EduCore gives a role by itself to the organization's owner only. In the demo, managers and administrators become head, bursar and registrar, and staff become the teacher of the younger class | Otherwise everyone but the owner would read "You have no role" |
+| zebron.org | `offeredSets()` leaves it out on production, with a test. EduCore itself stays for platform administrators there | |
+
+**Section 6 for the school:** the invitation of a parent or a pupil is refused on the server (ZPLT-DEM-001), so nobody from outside comes in and nothing is written outside the demo's own records. EduCore sends no email and no notice. The audit log leaves demos out (phase 1). Everything of the school lies below the demo's own tenant, so **Start again** and **Switch off** delete it with the rest. No access rule was changed.
+
+| Measured (test database, 2 January 2027) | Result |
+| --- | --- |
+| Records of the school | 176 |
+| All five example sets in one demo | 1,332, below the limit of 1,500 (checked by a test) |
+| Access rules | Unchanged, so the compiled size too |
+
+**Checked automatically:** filling, with fees, receipts, marks and ranks that agree; nothing changed outside the demo, in both databases; a payment, publishing and the parent's page work in it; the invitation is refused; the role of each person; start again, switch off and deletion leave nothing of the school.
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -351,3 +395,5 @@ The first part of phase 3, asked for by the owner on 2 January 2027. Appointment
 | 0.8 | 2027-01-02 | Zebron platform team (written with Claude) | Section 15: the owner's test on a real tablet |
 | 0.9 | 2027-01-02 | Zebron platform team (written with Claude) | Phase 2 released on zebron.org: the demo till's address there |
 | 0.10 | 2027-01-02 | Zebron platform team (written with Claude) | Section 16: Employees and My work as built (staging only) |
+| 0.11 | 2027-01-02 | Zebron platform team (written with Claude) | Section 17: the school, built on staging on the owner's word, before phases 3 and 4 |
+| 0.12 | 2027-01-02 | Zebron platform team (written with Claude) | Section 16: what was checked on staging, and what was not |

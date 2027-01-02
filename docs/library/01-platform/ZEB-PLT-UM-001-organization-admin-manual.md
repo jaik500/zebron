@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.64
+version: 1.66
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -456,6 +456,8 @@ POS manual, §4.
 zebron.org yet): the invented shop has six employees and their tasks. In
 **Administration → Demo**, press **Employees** or **My work**.
 
+![My work in the demo: one task is late, one is for today](/images/guide/demo/work-today.en.png)
+
 - **Employees:** one person is in their first week and one starts soon, so you can tick
   onboarding steps. Press **Starting soon** for the second one. They have no pay,
   no ID document, no phone, no email and no account: invented figures could be taken for
@@ -464,6 +466,16 @@ zebron.org yet): the invented shop has six employees and their tasks. In
 - **My work → My team:** who has what, what is late and what is blocked. You can give
   tasks to the invented people.
 - Nobody is told anything: in the demo, tasks ring no bell.
+- The examples are in the language of your organization, not in the language of the page.
+
+![My team in the demo: one person is blocked, one is late](/images/guide/demo/work-team.en.png)
+
+**The school in the demo** (being tested on Zebron's test site, not on zebron.org yet):
+an invented school with two classes, 20 pupils, fees, payments with receipts, the marks
+and report cards of a closed term, a calendar, announcements, clubs and a library. Open
+**Zebron EduCore** in the demo. Managers and administrators are head, bursar and registrar
+there; staff, when **Staff may use the demo too** is ticked, are the teacher of the younger
+class. No parent can be invited from it. More: the Zebron EduCore manual, chapter 2.
 
 ## 7. Branding (owners and administrators)
 
@@ -1025,3 +1037,5 @@ reason on that page; contact Zebron.
 | 1.62 | 2027-01-02 | Zebron platform team (written with Claude) | §5: online orders of a shop (staging only). Owner approval needed |
 | 1.63 | 2027-01-02 | Zebron platform team (written with Claude) | §14: the card Your data opens and closes. Owner approval needed |
 | 1.64 | 2027-01-02 | Zebron platform team (written with Claude) | §6: Employees and My work in the demo (being tested). Owner approval needed |
+| 1.65 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the school in the demo (being tested). Owner approval needed |
+| 1.66 | 2027-01-02 | Zebron platform team (written with Claude) | §6: pictures of My work in the demo; the language of the examples. Owner approval needed |

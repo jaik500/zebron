@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 
+import { EDUCORE_NAME } from '../../../core/config/educore-name';
 import { demoAction } from '../../../core/demo/demo-space';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 
@@ -12,7 +13,7 @@ interface PlatformDemo {
   demosOff: number;
 }
 
-const NAMES: Record<string, string> = { 'assets-inventory': 'Zebron Assets & Inventory', pos: 'Zebron POS', employees: 'Employees', work: 'My work' };
+const NAMES: Record<string, string> = { 'assets-inventory': 'Zebron Assets & Inventory', pos: 'Zebron POS', employees: 'Employees', work: 'My work', educore: EDUCORE_NAME };
 
 /** Control Center → Applications: may customers use the demo space, and with which applications (platformConfig/demoSpace). */
 @Component({

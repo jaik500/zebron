@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.105
+version: 1.107
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -826,6 +826,8 @@ under **Admin → Control Center → Applications → Demo space**.
 2. **My team**: Issa Exemple is blocked; read why. Give a task to Awa Exemple for tomorrow.
 3. **Administration → Demo → Employees**: open Mireille Exemple and tick **First-week
    check-in**. Close it and press **Starting soon**: Paul Exemple.
+
+![My team in the demo: one person is blocked, one is late](/images/guide/demo/work-team.en.png)
 
 *Exercise:* move the blocked task from Issa to Bruno Exemple, then **Start again**. Who has it
 now? (Issa again.)
@@ -2091,6 +2093,33 @@ look? (d) Does Zebron tell parents when something is new?
 only the school decides who sees a child. Send the person to the school. (c) The head published it but did not press **Show to
 parents**. (d) No.
 
+**Seventh part: the demo school** (20 minutes)
+
+**Who:** support and trainers. At the end you can show EduCore with the demo school, and put it back for the
+next person. It needs an organization on staging with Zebron EduCore ticked under **Admin → Control Center →
+Applications → Demo space**.
+
+**Demonstrate**
+
+1. As owner: **Administration → Demo → Switch on**, or **Start again** when the demo is older than the school. Then **Zebron EduCore**.
+2. **Home**: the numbers, today, the announcements. Point at the yellow band first.
+3. **Fees → Who owes → Late**: open a pupil, record a payment, show the receipt number DEMO-….
+4. **Marks → Report cards**: Form 1 A is published, Form 5 A waits. **Preview**, then **Publish**.
+5. **Settings → Portals → See as a parent**. Then a pupil's page → **Make the invitation**: read the refusal (ZPLT-DEM-001).
+
+**Exercise (staging)**
+
+1. Find the pupil who has paid nothing, and the payment that was cancelled. What was the reason?
+2. Enter the marks of one subject in the second term for Form 1 A.
+3. Publish the report cards of Form 5 A. Then **Administration → Demo → Start again**. What happened to your cards?
+
+**Check:** (a) A manager opens the demo school. Which roles do they have, and who gave them? (b) Can a teacher of a
+customer invite a real parent to look at it? (c) A head wants to keep the school they set up in the demo. What do you say?
+
+**Answers:** exercise 1: GARDENIA Franck; "Entered for the wrong pupil". Exercise 3: they are deleted, and Form 5 A
+waits again. (a) Head, bursar and registrar; the demo gives them by itself. (b) No, nobody from outside comes in. (c)
+Nothing can be moved out of a demo. Set up the real school in the real organization, once EduCore is offered.
+
 **Read more:** [the manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md),
 [error catalogue](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
 Articles (staging): "EduCore: announcements, calendar, clubs and library", "EduCore: open the parent and student portals", "My school: read the page of your child, or your own", "Training: the parent portal, from the switch to the first report card (whole process)", "EduCore: the home of your school, and how to arrange it", "Training: arrange the home of your school in EduCore (owner, head)", "EduCore: report cards, comments, publishing and printing", "Training: report cards in EduCore,
@@ -2216,3 +2245,5 @@ switch to the class lists (whole process)".
 | 1.103 | 2027-01-02 | Zebron platform team (written with Claude) | Module 13: online orders (staging only). Owner approval needed |
 | 1.104 | 2027-01-02 | Zebron platform team (written with Claude) | Assets & Inventory, seventh part: press the card Your data to open it. Owner approval needed |
 | 1.105 | 2027-01-02 | Zebron platform team (written with Claude) | Module 11: employees and tasks in the demo (staging only). Owner approval needed |
+| 1.106 | 2027-01-02 | Zebron platform team (written with Claude) | Module 18, seventh part: the demo school (staging only). Owner approval needed |
+| 1.107 | 2027-01-02 | Zebron platform team (written with Claude) | Module 11: picture of My team in the demo; the right button for who starts soon. Owner approval needed |

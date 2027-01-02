@@ -12,6 +12,8 @@ import { Timestamp, getFirestore } from "../../functions/node_modules/firebase-a
 import { companyJobAction } from "../../functions/src/company-jobs";
 import { syncDemoMember } from "../../functions/src/demo/demo-members";
 import { demoFiles, demoSpaceAction, runDemoSpaceDaily } from "../../functions/src/demo/demo-space";
+import { educoreAction } from "../../functions/src/educore/educore-action";
+import { educorePortal } from "../../functions/src/educore/educore-portal";
 import { employeeAction } from "../../functions/src/employees";
 import { inventoryAction } from "../../functions/src/inventory/inventory-action";
 import { syncPosTenant } from "../../functions/src/pos-tenants";
@@ -29,6 +31,8 @@ const call = (uid: string, op: string, data: Record<string, unknown> = {}) =>
   (demoSpaceAction as any).run({ auth: { uid, token: { name: uid } }, data: { organizationId: ORG, op, ...data }, rawRequest: {} }) as Promise<Result>;
 const stock = (uid: string, op: string, data: Record<string, unknown> = {}) =>
   (inventoryAction as any).run({ auth: { uid, token: { name: uid } }, data: { organizationId: DEMO, op, ...data }, rawRequest: {} }) as Promise<Result>;
+const school = (uid: string, op: string, data: Record<string, unknown> = {}) =>
+  (educoreAction as any).run({ auth: { uid, token: { name: uid } }, data: { organizationId: DEMO, schoolId: "demo-school", op, ...data }, rawRequest: {} }) as Promise<Result>;
 const code = (promise: Promise<unknown>) => promise.then(() => "allowed", (error) => String(error?.code ?? error));
 
 const db = () => getFirestore();
@@ -253,6 +257,163 @@ describe("demo space", () => {
       await db().doc("platformConfig/demoSpace").set({ on: true, applications: ["assets-inventory", "pos"] });
       await call("owner", "on");
       expect((await pos().collection(`tenants/${DEMO}/stores/${await shopId()}/sales`).limit(1).get()).empty).toBe(false);
+    }, 90_000);
+  });
+
+  describe("with the school", () => {
+    const at = () => pos().doc(`tenants/${DEMO}/schools/demo-school`);
+    const all = async (name: string) => (await at().collection(name).get()).docs;
+    /** What both databases hold outside the demo, with its content. */
+    const outside = async () => {
+      const found: Record<string, string> = {};
+      const walk = async (collection: any): Promise<void> => {
+        for (const item of (await collection.get()).docs) {
+          if (!item.ref.path.includes(DEMO) && !item.ref.path.startsWith("demoSpaces/")) found[item.ref.path] = JSON.stringify(item.data());
+          for (const below of await item.ref.listCollections()) await walk(below);
+        }
+      };
+      for (const database of [db(), pos()]) for (const collection of await database.listCollections()) await walk(collection);
+      return found;
+    };
+    beforeEach(async () => {
+      await Promise.all([
+        db().doc("platformConfig/demoSpace").set({ on: true, applications: ["educore"] }),
+        db().doc(`organizations/${ORG}/applications/educore`).set({ applicationId: "educore", status: "active" }),
+        pos().doc(`tenants/${ORG}`).set({ educore: true }),
+        pos().doc(`tenants/${ORG}/schools/real`).set({ name: "Real school", pupilCount: 1 }),
+        pos().doc(`tenants/${ORG}/schools/real/pupils/real`).set({ lastName: "Real pupil" }),
+        db().doc("users/manager").set({ displayName: "The manager" }),
+      ]);
+    });
+    /** The real organization's audit log gets one line for each switch: the only thing written outside. */
+    const quiet = (records: Record<string, string>) => Object.fromEntries(Object.entries(records).filter(([path]) => !path.startsWith(`organizations/${ORG}/auditLogs/`)));
+
+    it("fills a school whose figures agree, and changes nothing outside the demo", async () => {
+      const before = await outside();
+      const started = Date.now();
+      expect(await call("owner", "on")).toMatchObject({ status: "on", included: ["educore"] });
+      console.log("with the school, filled in ms:", Date.now() - started);
+      const documents = await everything(pos().doc(`tenants/${DEMO}`));
+      console.log("with the school, documents:", documents.length);
+      expect(documents.length).toBeGreaterThan(120);
+      expect(documents.length).toBeLessThan(260);
+      expect(quiet(await outside())).toEqual(before);
+      expect(await bells()).toBe(0);
+      expect((await db().collection(`organizations/${DEMO}/auditLogs`).get()).size).toBe(0);
+
+      const now = (await at().get()).data() as Result;
+      expect(now).toMatchObject({ name: "Collège de l’Exemple (Démo)", pupilCount: 20, nextNumber: 21, numberPrefix: "DEMO", portals: { parents: true, pupils: true } });
+      expect((await pos().doc(`tenants/${DEMO}`).get()).get("educore")).toBe(true);
+      expect((await all("classes")).map((item) => item.get("pupilCount"))).toEqual([10, 10]);
+      expect((await all("pupils")).map((item) => item.get("number")).sort()).toEqual(Array.from({ length: 20 }, (_, index) => `DEMO-${String(index + 1).padStart(4, "0")}`));
+      // No telephone number, no address. Times and document ids hold digits too, so only the texts count.
+      const people = (await Promise.all(["pupils", "pupilDetails", "guardians", "staff", "payments"].map(all))).flat().map((item) => item.data());
+      const texts: string[] = [];
+      JSON.stringify(people, (_, value) => (typeof value === "string" ? (texts.push(value), value) : value));
+      expect(texts.length).toBeGreaterThan(300);
+      expect(texts.filter((text) => /@|\+\d|\d[\d .]{7,}/.test(text))).toEqual([]);
+      expect((await all("pupilDetails")).every((item) => item.get("guardianPhone") === "")).toBe(true);
+
+      // What each pupil paid is the sum of the receipts that stand.
+      const payments = await all("payments");
+      expect(now["nextReceipt"]).toBe(payments.length + 1);
+      for (const account of await all("pupilAccounts")) {
+        const own = payments.filter((item) => item.get("pupilId") === account.get("pupilId") && !item.get("cancelledOn"));
+        expect(account.get("paid"), account.id).toBe(own.reduce((sum, item) => sum + item.get("amount"), 0));
+        const fees = (await at().collection("classFees").doc(account.get("classId")).get()).get("lines") as Result[];
+        const last = own.sort((a, b) => a.get("receipt").localeCompare(b.get("receipt"))).at(-1);
+        expect(last?.get("left"), account.id).toBe(fees.reduce((sum, line) => sum + line["amount"], 0) - (account.get("discount") ?? 0) - account.get("paid"));
+      }
+
+      // One closed term in both classes; the cards of one, shown to families.
+      const states = await all("classTerms");
+      expect(states.map((item) => item.get("closed"))).toEqual([true, true]);
+      expect(states.filter((item) => item.get("shownToParents") === 1)).toHaveLength(1);
+      expect(await all("reportCards")).toHaveLength(10);
+      for (const result of await all("classResults")) expect(result.data()).toMatchObject({ ranked: 10, missing: 0 });
+      expect((await all("clubs")).map((item) => item.get("memberCount"))).toEqual([4, 3]);
+    }, 90_000);
+
+    it("can be used: a payment in the same form, the other cards, the portal, and no invitation", async () => {
+      await call("owner", "on");
+      const before = await outside();
+      const yearId = (await at().get()).get("currentYearId");
+      const example = (await all("payments")).find((item) => item.id === "demo-payment-1")?.data() as Result;
+      const next = (await at().get()).get("nextReceipt");
+      const { paymentId, receipt } = await school("owner", "recordPayment", { requestId: "mine", pupilId: "demo-8", yearId, payment: { amount: 10_000, method: "cash" } });
+      expect(receipt).toBe(`DEMO-R${String(next).padStart(5, "0")}`);
+      const made = (await at().collection("payments").doc(paymentId).get()).data() as Result;
+      expect(Object.keys(example).sort()).toEqual(Object.keys(made).sort());
+      for (const key of Object.keys(made)) expect(typeof example[key], key).toBe(typeof made[key]);
+
+      const waiting = (await all("classTerms")).find((item) => !item.get("cards"));
+      expect(await school("manager", "publishCards", { classId: waiting?.get("classId"), termId: waiting?.get("termId") })).toEqual({ version: 1 });
+
+      const home = await school("manager", "previewPortal", { page: "home", kind: "parent", pupilId: "demo-1" });
+      expect(home).toMatchObject({ name: "ACACIA Rose", fees: { left: 0 } });
+      expect(home["card"].average).toBeGreaterThan(0);
+      expect(home["news"]).toHaveLength(2);
+
+      const refused = await school("owner", "inviteGuardian", { guardianId: "demo-family-3" }).catch((error) => error);
+      expect(refused).toMatchObject({ code: "failed-precondition", details: { id: "ZPLT-DEM-001" } });
+      expect(await school("owner", "confirmLinks", { guardianIds: ["demo-family-2"] })).toEqual({ confirmed: 1 });
+      await school("owner", "limitLink", { guardianId: "demo-family-1", stop: true });
+      expect(await (educorePortal as any).run({ auth: { uid: "stranger", token: {} }, data: { op: "people" }, rawRequest: {} })).toEqual({ people: [] });
+      expect(await outside()).toEqual(before);
+      expect(await bells()).toBe(0);
+    }, 90_000);
+
+    it("gives everybody who may enter a role in the school", async () => {
+      await call("owner", "on");
+      const person = async (uid: string) => (await at().collection("staff").doc(uid).get()).data() as Result | undefined;
+      expect(await person("manager")).toMatchObject({ name: "The manager", roles: ["head", "bursar", "registrar"] });
+      expect((await at().get()).get("memberUids")).toEqual(expect.arrayContaining(["admin", "manager"]));
+      expect(await person("owner")).toBeUndefined();
+      expect(await person("staff")).toBeUndefined();
+      expect(await code(school("staff", "people"))).toBe("permission-denied");
+
+      await call("owner", "allowStaff", { allow: true });
+      const teacher = (await person("staff")) as Result;
+      expect(teacher["roles"]).toEqual(["teacher"]);
+      expect(teacher["markKeys"]).toHaveLength(6);
+      expect((await at().get()).get("teacherCount")).toBe(3);
+      await school("staff", "saveMarks", { classId: teacher["classIds"][0], termId: "demo-term-2", subjectId: "start-3", marks: { "demo-1": { tests: 12 } } });
+
+      await db().doc(`organizationMemberships/staff_${ORG}`).update({ role: "org_manager" });
+      await syncDemoMember("staff", ORG);
+      expect((await person("staff"))?.["roles"]).toEqual(["head", "bursar", "registrar"]);
+      expect((await at().get()).get("teacherCount")).toBe(2);
+    }, 90_000);
+
+    it("starts again, switches off and is deleted without leaving anything", async () => {
+      await db().doc(`organizations/${ORG}`).update({ defaultLanguage: "en" });
+      const before = await outside();
+      await call("owner", "on");
+      expect((await at().get()).get("name")).toBe("Example College (Demo)");
+      await school("owner", "savePupil", { requestId: "mine", classId: (await all("classes"))[0].id, pupil: { lastName: "Mine" } });
+      await call("owner", "restart");
+      expect((await at().collection("pupils").doc("mine").get()).exists).toBe(false);
+      expect(await all("pupils")).toHaveLength(20);
+      expect((await at().collection("staff").doc("manager").get()).exists).toBe(true);
+
+      await call("owner", "off");
+      expect((await pos().doc(`tenants/${DEMO}`).get()).get("educore")).toBe(false);
+      expect(await code(school("owner", "people"))).toBe("permission-denied");
+      expect(await runDemoSpaceDaily(Date.now() + 31 * DAY)).toMatchObject({ deleted: 1 });
+      expect(await everything(pos().doc(`tenants/${DEMO}`))).toEqual([]);
+      expect((await pos().doc(`tenants/${DEMO}`).get()).exists).toBe(false);
+      expect(quiet(await outside())).toEqual(before);
+    }, 90_000);
+
+    it("fits in one demo together with every other example", async () => {
+      await db().doc("platformConfig/demoSpace").set({ on: true, applications: ["educore", "employees", "work", "pos", "assets-inventory"] });
+      const started = Date.now();
+      await call("owner", "on");
+      const documents = await everything(pos().doc(`tenants/${DEMO}`));
+      const others = await everything(db().doc(`organizations/${DEMO}`));
+      console.log("everything, filled in ms:", Date.now() - started, "documents:", documents.length, "+", others.length);
+      expect(others.some((path) => path.includes("/employees/"))).toBe(true);
+      expect(documents.length + others.length).toBeLessThan(1500);
     }, 90_000);
   });
 
