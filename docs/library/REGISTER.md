@@ -34,9 +34,9 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-ARC-009 | My work: tasks, customer service, objectives and performance (plan) | 0.6 | Draft (phase 1 live) | Internal | en | — | `01-platform/ZEB-PLT-ARC-009-my-work.md` (drawings: `preview/my-work-preview.html`) |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.2 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
 | ZEB-PLT-ARC-010 | Subscriptions paid by hand: invoices, receipts, reminders and pauses | 0.3 | Draft (on zebron.org, no real customer yet) | Internal | en | — | `01-platform/ZEB-PLT-ARC-010-subscriptions.md` |
-| ZEB-PLT-ARC-011 | Demo space: example data in every application, switched on and off (plan) | 0.5 | Draft (decisions accepted 1 January 2027; phase 1 on zebron.org, switched off) | Internal | en | — | `01-platform/ZEB-PLT-ARC-011-demo-space.md` |
-| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.59 | Approved (1.54 to 1.59 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
-| ZEB-PLT-UM-002 | Platform administrator manual | 1.54 | Approved (1.46 to 1.54 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
+| ZEB-PLT-ARC-011 | Demo space: example data in every application, switched on and off (plan) | 0.7 | Draft (decisions accepted 1 January 2027; phase 1 on zebron.org; phase 2, the till, on staging) | Internal | en | — | `01-platform/ZEB-PLT-ARC-011-demo-space.md` |
+| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.60 | Approved (1.54 to 1.60 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
+| ZEB-PLT-UM-002 | Platform administrator manual | 1.55 | Approved (1.46 to 1.55 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
 | ZEB-PLT-UM-003 | Member guide | 1.118 | Approved (1.114, 1.115, 1.116, 1.117 and 1.118 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-TM-001 | Training: Configure your organization from start to finish | 1.0 | Approved | Public | en, fr | 2027-06-23 | `01-platform/ZEB-PLT-TM-001-configure-your-organization.md`, `.fr.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |
@@ -46,7 +46,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-STR-005 | Shop orders and delivery (plan) | 0.4 | Draft (ten decisions accepted, 1 and 2 January 2027; waits for two pilot shops; nothing built) | Internal | en | — | `01-platform/ZEB-PLT-STR-005-shop-orders-and-delivery.md` (drawings: `preview/shop-orders-preview.html`) |
 | ZEB-PLT-ENV-001 | Environments (development, staging, production) | — | Existing, not yet in the standard format | Internal | en | — | `docs/ENVIRONMENTS.md` |
 | ZEB-PLT-SEC-001 | Scaling and security runbook | — | Existing, not yet in the standard format | Internal | en | — | `docs/SCALING-AND-SECURITY-RUNBOOK.md` |
-| ZEB-PLT-SEC-002 | Record of processing: what Zebron stores, where, why and for how long | 0.17 | Draft (for the lawyer's review) | Internal | en | — | `01-platform/ZEB-PLT-SEC-002-record-of-processing.md` |
+| ZEB-PLT-SEC-002 | Record of processing: what Zebron stores, where, why and for how long | 0.18 | Draft (for the lawyer's review) | Internal | en | — | `01-platform/ZEB-PLT-SEC-002-record-of-processing.md` |
 | ZEB-PLT-SEC-003 | Data processing agreement (organizations) | 0.2 | Draft (for the lawyer's review; French after approval) | Public | en | — | `01-platform/ZEB-PLT-SEC-003-data-processing-agreement.md` |
 | ZEB-PLT-SEC-004 | Privacy policy (proposed new text for zebron.org/privacy) | 0.5 | Draft (for the lawyer's review; French after approval) | Public | en | — | `01-platform/ZEB-PLT-SEC-004-privacy-policy.md` |
 | ZEB-PLT-POL-001 | Terms of Use (proposed new text for zebron.org/terms) | 0.1 | Draft (for the lawyer's review; French after approval) | Public | en | — | `01-platform/ZEB-PLT-POL-001-terms-of-use.md` |
@@ -241,6 +241,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-182 | 2027-01-01: smaller first download | `556a7756` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-182-2027-01-01.md` |
 | ZEB-PLT-RN-183 | 2027-01-01: demo space, phase 1 | `0b2754f0` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-183-2027-01-01.md` |
 | ZEB-PLT-RN-184 | 2027-01-02: Zebron Kids, riddles | `167243d0` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-184-2027-01-02.md` |
+| ZEB-PLT-RN-186 | 2027-01-02: demo space, names of the applications | `dc748dca` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-186-2027-01-02.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
@@ -251,11 +252,11 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-POS-UM-001 | Cashier and manager manual | 1.19 | Approved | Public | en, fr | 2027-06-05 | `02-applications/pos/ZEB-POS-UM-001-user-manual.md`, `.fr.md` |
+| ZEB-POS-UM-001 | Cashier and manager manual | 1.20 | Approved (1.20 awaiting approval) | Public | en, fr | 2027-06-05 | `02-applications/pos/ZEB-POS-UM-001-user-manual.md`, `.fr.md` |
 | ZEB-POS-ARC-001 | Securing the tills: approved devices and people (plan) | 0.7 | Draft (decisions accepted 25 and 26 December 2026; phase 1 released) | Internal | en | — | `02-applications/pos/ZEB-POS-ARC-001-till-security.md` |
 | ZEB-POS-ARC-003 | Sales performance: the shop's key figures over time (design) | 0.2 | Approved (phase 1 released) | Internal | en | — | `02-applications/pos/ZEB-POS-ARC-003-sales-performance.md` |
 | ZEB-POS-ARC-004 | Report a problem from the till (plan) | 0.4 | Draft (decisions accepted 26 December 2026; phase 1 live) | Internal | en | — | `02-applications/pos/ZEB-POS-ARC-004-report-a-problem.md` |
-| ZEB-POS-ERR-001 | Error catalogue (approved tills, sales sync, printer, connection) | 0.3 | Draft | Internal | en | — | `02-applications/pos/ZEB-POS-ERR-001-error-catalogue.md` |
+| ZEB-POS-ERR-001 | Error catalogue (approved tills, demo till, sales sync, printer, connection) | 0.4 | Draft | Internal | en | — | `02-applications/pos/ZEB-POS-ERR-001-error-catalogue.md` |
 | ZEB-POS-SOP-001 | Opening a store for the day | — | Planned | Public | fr, en | — | — |
 
 ### RondConnect
@@ -306,11 +307,11 @@ For Zebron employees. Start with the training plan (TM-002).
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-OPS-TM-001 | Zebron staff training: Feature map | 1.66 | Approved (1.57 to 1.66 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-001-feature-map.md`, `.fr.md` |
+| ZEB-OPS-TM-001 | Zebron staff training: Feature map | 1.67 | Approved (1.57 to 1.67 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-001-feature-map.md`, `.fr.md` |
 | ZEB-OPS-TM-002 | Zebron staff training: Training plan by role | 1.2 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-002-training-plan.md`, `.fr.md` |
-| ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.99 | Approved (1.89 to 1.99 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
+| ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.100 | Approved (1.89 to 1.100 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
 | ZEB-OPS-TM-004 | Zebron staff training: Trainer guide and sign-off checklist | 1.0 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-004-trainer-guide.md`, `.fr.md` |
-| ZEB-OPS-TM-005 | Zebron staff training: Technical support track | 1.49 | Approved (1.44 to 1.49 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-005-technical-support-track.md`, `.fr.md` |
+| ZEB-OPS-TM-005 | Zebron staff training: Technical support track | 1.50 | Approved (1.44 to 1.50 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-005-technical-support-track.md`, `.fr.md` |
 | ZEB-OPS-TM-006 | Zebron staff training: Configure the platform from start to finish | 1.0 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-006-configure-the-platform.md`, `.fr.md` |
 
 ### Partnerships: agreement and outreach templates

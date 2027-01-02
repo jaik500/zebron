@@ -35,7 +35,9 @@ export async function syncMembers(organizationId: string, allowStaff: boolean, o
 }
 
 const membership = (uid: string, demoId: string, role: string) => ({
-  id: `${uid}_${demoId}`, userId: uid, organizationId: demoId, role, active: true, demo: true, createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp(),
+  id: `${uid}_${demoId}`, userId: uid, organizationId: demoId, role, active: true, demo: true,
+  // Staff are let in to practise: the till too.
+  ...(role === "org_staff" ? {canUseTill: true} : {}), createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp(),
 });
 
 /** One person's role in the real organization changed (user-claims.ts): the demo follows. */
