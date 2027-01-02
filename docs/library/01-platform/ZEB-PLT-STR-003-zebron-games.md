@@ -110,7 +110,7 @@ A riddle built on a play on words often cannot be translated. The bank therefore
 
 ## 4. Step 1: riddles
 
-**Riddles in Zebron Kids: built and released on 1 January 2027** (ZEB-PLT-RN-184). The owner chose them as the next game ("Riddles first"). What differs from the plan: the 60 riddles are written in the program (`features/kids/riddles.ts`) and not in a question bank, because the game does not need one to start; each age group has its own riddle of the day; and every riddle works in both languages. The owner confirmed on 1 January 2027 that the riddles were checked. The question bank in Admin and choosing from it in the Quiz of the Week are not built.
+**Riddles in Zebron Kids: built on 1 January 2027, released on 2 January** (ZEB-PLT-RN-184). The owner chose them as the next game ("Riddles first"). What differs from the plan: the 60 riddles are written in the program (`features/kids/riddles.ts`) and not in a question bank, because the game does not need one to start; each age group has its own riddle of the day; and every riddle works in both languages. The owner confirmed on 1 January 2027 that the riddles were checked. The question bank in Admin and choosing from it in the Quiz of the Week are not built.
 
 **In Zebron Kids:** a card **Riddles / Devinettes**, for both age groups. Ten riddles, three choices, large buttons. A wrong answer says "Try again", then offers a **hint**. The explanation follows. Stars are kept on the device, as in the other games. A **riddle of the day** is the same for everyone.
 
