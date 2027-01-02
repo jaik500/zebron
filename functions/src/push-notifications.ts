@@ -24,7 +24,7 @@ import { ListedKind, listedUpdate } from "./notification-list-core";
  * it reads `notification` from the push payload and opens
  * notification.data.onActionClick.default.url when it is tapped.
  *
- * Jobs, support and bookings are also kept in the list under the bell
+ * Jobs, support, bookings and shop orders are also kept in the list under the bell
  * (users/{uid}/notifications), whether or not the person wants them on the phone.
  *
  * Categories (each person turns them on or off on /notifications):
@@ -34,6 +34,7 @@ import { ListedKind, listedUpdate } from "./notification-list-core";
  *   learning   courses assigned, assignments, reviews, due dates, group invitations
  *   community  comments, replies and mentions in Community
  *   jobs       the daily job alert
+ *   orders     shop orders: new ones for the shop, each step for the customer (shop-orders)
  *   admin      Zebron administrators: new support tickets, partner requests, contact messages
  *
  *   registerPushDevice({ token, platform })   unregisterPushDevice({ token })
@@ -53,8 +54,8 @@ const ICON = "/icons/icon-192.png";
 const BADGE = "/icons/icon-192.png";
 const MANAGER_ROLES = ["org_owner", "org_admin", "org_manager"];
 
-export type PushCategory = "messages" | "support" | "bookings" | "learning" | "community" | "jobs" | "admin";
-export const PUSH_CATEGORIES: readonly PushCategory[] = ["messages", "support", "bookings", "learning", "community", "jobs", "admin"];
+export type PushCategory = "messages" | "support" | "bookings" | "learning" | "community" | "jobs" | "orders" | "admin";
+export const PUSH_CATEGORIES: readonly PushCategory[] = ["messages", "support", "bookings", "learning", "community", "jobs", "orders", "admin"];
 
 export interface PushMessage {
   category: PushCategory;

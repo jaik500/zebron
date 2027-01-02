@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.9
+version: 1.10
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -788,7 +788,7 @@ before the times were switched on.
 order again from the request.
 
 **We stop using Assets & Inventory. How do we get our data, and have it deleted?**
-**Administration → Your data**. Owners and administrators press **Export inventory
+**Administration → Your data** (press the card to open it). Owners and administrators press **Export inventory
 data** (a zip file with everything and the photos). An owner can press **Delete the
 inventory data…**: the application is switched off at once and the data is deleted
 after 30 days, unless an owner cancels. A till that uses Zebron POS keeps its
@@ -833,3 +833,4 @@ help**.
 | 1.7 | 2026-12-26 | Zebron owner | Approved 1.7, with the changes of 1.4 to 1.6 ("approve") |
 | 1.8 | 2027-01-01 | Zebron platform team (written with Claude) | §2: See an example first, the demo (staging only). Owner approval needed |
 | 1.9 | 2027-01-01 | Zebron platform team (written with Claude) | §2: the demo is on zebron.org, once Zebron has opened it. Owner approval needed |
+| 1.10 | 2027-01-02 | Zebron platform team (written with Claude) | Questions: press the card Your data to open it. Owner approval needed |
