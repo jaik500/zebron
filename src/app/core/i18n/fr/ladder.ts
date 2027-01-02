@@ -51,6 +51,7 @@ export const FR_LADDER: Readonly<Record<string, string>> = {
   'Last week': 'Semaine dernière',
   'It ended on {date}.': 'Terminé le {date}.',
   'It ends on {date}.': 'Il se termine le {date}.',
+  'The list can be half a minute behind.': 'La liste peut avoir une demi-minute de retard.',
   'you': 'vous',
   'Report this nickname': 'Signaler ce pseudo',
   'Nobody had points in that week.': 'Personne n’a eu de points cette semaine-là.',
