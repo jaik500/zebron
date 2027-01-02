@@ -77,8 +77,8 @@ import { ShopOrdersService } from './shop-orders.service';
     </main>
   `,
   styles: `
-    .button { display: inline-flex; min-height: 2.75rem; flex: 1 1 9rem; align-items: center; justify-content: center; border: 1px solid var(--color-slate-300); border-radius: 999px; background: var(--color-white); padding: 0 1rem; font-size: 0.875rem; font-weight: 600; }
-    .button:not(.main):not(.text-red-800) { color: var(--color-navy); }
+    .button { display: inline-flex; min-height: 2.75rem; flex: 1 1 9rem; align-items: center; justify-content: center; border: 1px solid var(--border-color-slate-300, var(--color-slate-300)); border-radius: 999px; background: var(--background-color-white, var(--color-white)); padding: 0 1rem; font-size: 0.875rem; font-weight: 600; }
+    .button:not(.main):not(.text-red-800) { color: var(--text-color-navy, var(--color-navy)); }
     .button.main { border-color: var(--color-brand); background: var(--color-brand); color: #fff; }
     .button:disabled { opacity: 0.55; }
   `,

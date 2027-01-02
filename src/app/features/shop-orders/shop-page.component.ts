@@ -217,17 +217,17 @@ const SEARCH_FROM = 12;
   styles: `
     /* Above the bottom bar of phones while it shows. */
     .basket-bar { bottom: var(--zb-app-nav-offset, 0px); transition: bottom 0.3s ease-out; }
-    .chip { min-height: 2.5rem; white-space: nowrap; border: 1px solid var(--color-slate-300); border-radius: 999px; background: var(--color-white); padding: 0 1rem; font-size: 0.875rem; font-weight: 600; color: var(--color-navy); }
+    .chip { min-height: 2.5rem; white-space: nowrap; border: 1px solid var(--border-color-slate-300, var(--color-slate-300)); border-radius: 999px; background: var(--background-color-white, var(--color-white)); padding: 0 1rem; font-size: 0.875rem; font-weight: 600; color: var(--text-color-navy, var(--color-navy)); }
     .chip.on { border-color: var(--color-brand); background: var(--color-brand); color: #fff; }
-    .round { display: inline-flex; height: 2.5rem; width: 2.5rem; align-items: center; justify-content: center; border: 1px solid var(--color-slate-300); border-radius: 999px; color: var(--color-navy); }
+    .round { display: inline-flex; height: 2.5rem; width: 2.5rem; align-items: center; justify-content: center; border: 1px solid var(--border-color-slate-300, var(--color-slate-300)); border-radius: 999px; color: var(--text-color-navy, var(--color-navy)); }
     .round.full { border-color: var(--color-brand); background: var(--color-brand); color: #fff; }
-    .pick { min-height: 2.75rem; border: 1px solid var(--color-slate-300); border-radius: 0.75rem; background: var(--color-white); font-weight: 600; color: var(--color-navy); }
+    .pick { min-height: 2.75rem; border: 1px solid var(--border-color-slate-300, var(--color-slate-300)); border-radius: 0.75rem; background: var(--background-color-white, var(--color-white)); font-weight: 600; color: var(--text-color-navy, var(--color-navy)); }
     .pick.on { border-color: var(--color-brand); background: var(--color-brand-soft); box-shadow: inset 0 0 0 1px var(--color-brand); }
     .main { display: flex; min-height: 3rem; width: 100%; align-items: center; justify-content: center; border-radius: 999px; background: var(--color-brand); padding: 0 1rem; text-align: center; font-weight: 600; color: #fff; }
     .main:disabled { opacity: 0.55; }
     .field { display: block; }
-    .field > span { display: block; margin-bottom: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--color-navy); }
-    .field > input, .field > select { min-height: 2.75rem; width: 100%; border: 1px solid var(--color-slate-300); border-radius: 0.75rem; background: var(--color-white); padding: 0 0.75rem; color: var(--color-navy); }
+    .field > span { display: block; margin-bottom: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--text-color-navy, var(--color-navy)); }
+    .field > input, .field > select { min-height: 2.75rem; width: 100%; border: 1px solid var(--border-color-slate-300, var(--color-slate-300)); border-radius: 0.75rem; background: var(--background-color-white, var(--color-white)); padding: 0 0.75rem; color: var(--text-color-navy, var(--color-navy)); }
   `,
 })
 export class ShopPageComponent {

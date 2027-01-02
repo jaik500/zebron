@@ -110,10 +110,10 @@ const nothing = () => ({ minutes: 20, reason: '', words: '', courier: '', code: 
     }
   `,
   styles: `
-    .button { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; border: 1px solid var(--color-slate-300); border-radius: 999px; background: var(--color-white); padding: 0 1rem; font-size: 0.875rem; font-weight: 600; color: var(--color-navy); }
+    .button { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; border: 1px solid var(--border-color-slate-300, var(--color-slate-300)); border-radius: 999px; background: var(--background-color-white, var(--color-white)); padding: 0 1rem; font-size: 0.875rem; font-weight: 600; color: var(--text-color-navy, var(--color-navy)); }
     .button.on { border-color: var(--color-brand); background: var(--color-brand); color: #fff; }
     .button:disabled { opacity: 0.55; }
-    .box { display: block; min-height: 2.75rem; width: 100%; margin-top: 0.25rem; border: 1px solid var(--color-slate-300); border-radius: 0.75rem; background: var(--color-white); padding: 0 0.75rem; font-weight: 400; color: var(--color-navy); }
+    .box { display: block; min-height: 2.75rem; width: 100%; margin-top: 0.25rem; border: 1px solid var(--border-color-slate-300, var(--color-slate-300)); border-radius: 0.75rem; background: var(--background-color-white, var(--color-white)); padding: 0 0.75rem; font-weight: 400; color: var(--text-color-navy, var(--color-navy)); }
   `,
 })
 export class ShopAnswerComponent {

@@ -99,8 +99,8 @@ Checked on 2 January 2027 with the invented shop Kolaba Market (13 products), by
 
 | Action | Reads | Writes | Time from the United States |
 | --- | --- | --- | --- |
-| Open the shop's page | 4, at most once a minute for each web server, however many visitors | 0 | |
-| The same, when the copy is older than its time | 5, and the products changed since (1 when none) | 1 | |
+| Open the shop's page | 3, at most once a minute for each web server, however many visitors | 0 | |
+| The same, when the copy is older than its time: the function makes a new one | 5 in the function, and the products changed since (1 when none) | 1 | |
 | Send an order of 3 products | 8 (5 and one for each product) | 4 | 974 ms |
 | Accept | 4 | 3 | 964 ms |
 | Ready, or On the way | 4 | 2 | 797 ms |

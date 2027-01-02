@@ -110,3 +110,16 @@ describe('/api/shop', () => {
     expect(await ask(false, documents())).toMatchObject({ status: 404, reads: 0 });
   });
 });
+
+describe('dark mode', () => {
+  it('no page style uses a color that stays the same in dark mode', () => {
+    // Dark mode changes --text-color-*, --background-color-* and --border-color-*; the plain --color-* is only the value for light.
+    const folder = 'src/app/features/shop-orders';
+    const pages = readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((name) => name.endsWith('.component.ts'));
+    expect(pages.length).toBeGreaterThan(5);
+    for (const page of pages) {
+      const source = readFileSync(`${folder}/${page}`, 'utf8');
+      expect(source.match(/[:\w] var\(--color-(?:navy|white|slate-\d+)\)/g), page).toBeNull();
+    }
+  });
+});
