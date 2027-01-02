@@ -1,3 +1,4 @@
+/* eslint-disable max-len */
 /**
  * Opening hours and statuses of shop orders (ZEB-PLT-ARC-012). Pure functions.
  *
