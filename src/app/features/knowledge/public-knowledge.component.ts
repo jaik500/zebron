@@ -99,6 +99,9 @@ const VIEW_KEY = 'zebron:knowledge-view';
               </button>
             }
           </div>
+        } @else if (loading()) {
+          <!-- Keeps the place of the categories, so the page does not move down when they come. -->
+          <div class="mt-1 h-[26px] sm:mt-2" aria-hidden="true"></div>
         }
       </div>
     </section>
@@ -106,7 +109,19 @@ const VIEW_KEY = 'zebron:knowledge-view';
     <div class="bg-slate-50">
       <div class="mx-auto max-w-7xl px-2 pb-8 pt-2 sm:px-6 sm:pt-3 lg:px-8">
         @if (loading()) {
-          <p class="py-16 text-center text-sm text-slate-500">{{ 'Loading articles…' | t }}</p>
+          <!-- Grey cards fill the screen until the articles come, so nothing below jumps (layout shift). -->
+          <p class="mb-2 text-sm text-slate-500 sm:mb-3" role="status">{{ 'Loading articles…' | t }}</p>
+          <div [class]="view() === 'list' ? 'grid gap-2' : 'grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3'" aria-hidden="true">
+            @for (card of placeholders; track card) {
+              <div class="rounded-2xl border border-slate-200 bg-white" [class]="view() === 'list' ? 'h-[4.5rem]' : 'h-44'">
+                <div class="m-4 h-4 w-1/3 rounded bg-slate-200"></div>
+                @if (view() === 'cards') {
+                  <div class="mx-4 mt-5 h-5 w-3/4 rounded bg-slate-200"></div>
+                  <div class="mx-4 mt-4 h-12 rounded bg-slate-100"></div>
+                }
+              </div>
+            }
+          </div>
         } @else if (filtered().length === 0) {
           <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
             <mat-icon class="!text-slate-400" aria-hidden="true">search_off</mat-icon>
@@ -193,7 +208,7 @@ const VIEW_KEY = 'zebron:knowledge-view';
           }
         }
 
-        @if (!signedIn()) {
+        @if (!loading() && !signedIn()) {
           <p class="mt-8 text-center text-sm text-slate-500">
             {{ 'Members of an organization on Zebron also have their organization\\u0027s own Knowledge Center in the Partner Portal.' | t }}
           </p>
@@ -209,6 +224,8 @@ export class PublicKnowledgeComponent {
 
   protected readonly articles = signal<KnowledgeArticle[]>([]);
   protected readonly loading = signal(true);
+  /** Grey cards while loading: enough to fill a phone and a computer screen. */
+  protected readonly placeholders = Array.from({ length: 12 }, (_, index) => index);
   protected readonly search = signal('');
 
   // ---------- Search box on phones and tablets ----------
