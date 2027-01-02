@@ -3,7 +3,7 @@ id: ZEB-OPS-STR-003
 title: "Open checks: what Zebron has skipped or postponed"
 application: Business operations
 type: Strategy
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -102,7 +102,7 @@ These five are **suggestions**. The facts behind them are in the items named.
 | C28 | **Legal.** What a shop must show when it sells online, and removing customers' details after 90 days. For the accountant: VAT on the delivery fee, and how long an order is kept | Shop orders and delivery | Lawyer, accountant | Real customers' orders | After the pilot shops | Open. Question 9 of the letter in C10 covers the 90 days | 2 Jan 2027 | [STR-005 §8](../01-platform/ZEB-PLT-STR-005-shop-orders-and-delivery.md) |
 | C29 | **Legal.** Rules for company devices, and what employees must be told | Zebron's own staff | Lawyer in Cameroon | Handing over the first device | Before the first device | Open | 2 Jan 2027 | [SOP-004](ZEB-OPS-SOP-004-set-up-company-device.md), [SOP-005](ZEB-OPS-SOP-005-employee-leaves.md) |
 | C30 | **Accountant.** Are 10 years right for stock, purchase and equipment records? | Assets & Inventory | Accountant | The yearly clean-up | Low | Open | 2 Jan 2027 | [INV-ARC-001 §16](../02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md) |
-| C31 | **Owner.** Approve the newest versions of eight documents: UM-001 (1.54 to 1.60), UM-002 (1.46 to 1.56), UM-003 (1.114 to 1.119), POS-UM-001 (1.20), INV-UM-001 (1.8, 1.9), TM-001 (1.57 to 1.68), TM-003 (1.89 to 1.101), TM-005 (1.44 to 1.51) | Manuals and staff training | Owner | Using the newest versions for training | This month | Open | 2 Jan 2027 | [Register](../REGISTER.md) |
+| C31 | **Owner.** Approve the newest versions of eight documents: UM-001 (1.54 to 1.63), UM-002 (1.46 to 1.58), UM-003 (1.114 to 1.120), POS-UM-001 (1.20 to 1.22), INV-UM-001 (1.8 to 1.10), TM-001 (1.57 to 1.69), TM-003 (1.89 to 1.104), TM-005 (1.44 to 1.53) | Manuals and staff training | Owner | Using the newest versions for training | This month | Open | 2 Jan 2027 | [Register](../REGISTER.md) |
 | C32 | **Owner.** Read and approve the drafts: policy framework (GOV-POL-001), moderation (PLT-SOP-002), onboarding (OPS-SOP-001), company devices (SOP-004, SOP-005), first pilot shop (SOP-006), and the video documents (COM-005 to 007, SOP-003, ENV-001, STR-001, STR-002) | Procedures and videos | Owner | Using them as rules; recording the videos | SOP-006 first, with C13 | Open | 2 Jan 2027 | [Register](../REGISTER.md) |
 | C33 | **Owner.** Decisions never taken: separate databases (ARC-002), switches and delegation (ARC-005 §12, 1 to 4), Mobile Money (STR-004, six questions), Zebron Games (STR-003 §12, what is left) | Several | Owner | Only the work named | When the subject comes up | Open | 2 Jan 2027 | [ARC-002](../01-platform/ZEB-PLT-ARC-002-separate-application-databases.md), [ARC-005](../01-platform/ZEB-PLT-ARC-005-access-switches-and-delegation.md), [STR-004](../01-platform/ZEB-PLT-STR-004-mobile-money.md), [STR-003](../01-platform/ZEB-PLT-STR-003-zebron-games.md) |
 | C36 | **Test.** Import a question file saved by real Excel and by Google Sheets | Quiz of the Week | Owner or tester | Nothing | Low | Open | 2 Jan 2027 | [RN-179](../01-platform/release-notes/ZEB-PLT-RN-179-2027-01-01.md) |
@@ -119,9 +119,9 @@ Nothing here is forgotten or broken. Each one starts again when its condition is
 | P03 | Till: **My reports**, equipment link, photo, French emails for problem reports | During the pilots, and if they ask | [POS-ARC-004](../02-applications/pos/ZEB-POS-ARC-004-report-a-problem.md) |
 | P04 | Till: best products and profit, then figures in Zebron's dashboards | The owner's word | [POS-ARC-003](../02-applications/pos/ZEB-POS-ARC-003-sales-performance.md) |
 | P05 | Till: sending and keeping the day's figures (file, WhatsApp button, email, drive) | Its condition, phase 1 of till security, is met since 31 December 2026. The owner's word | ZEB-POS-ARC-002, branch `claude/episode-1-merge` |
-| P06 | Shop orders: the till part, delivery, real customers. The shop page and orders are being built for staging | Two pilot shops ask for it, and C28 | [STR-005](../01-platform/ZEB-PLT-STR-005-shop-orders-and-delivery.md) |
+| P06 | Shop orders: the till part, delivery, real customers. The shop page and orders are built, on staging only, with an invented shop | Two pilot shops ask for it, and C28 | [STR-005](../01-platform/ZEB-PLT-STR-005-shop-orders-and-delivery.md) |
 | P07 | A page to find shops and products; later, independent riders | About five shops in one town take orders; riders need a new decision | [STR-005](../01-platform/ZEB-PLT-STR-005-shop-orders-and-delivery.md) |
-| P08 | Demo till on zebron.org; then demos of the other applications | The owner's word; EduCore with the first school and C22 | [ARC-011](../01-platform/ZEB-PLT-ARC-011-demo-space.md) |
+| P08 | Demos of the other applications. The demo till was released on 2 January 2027; customers see it after **Zebron POS** is ticked under **Admin → Control Center → Applications → Demo space** | The owner's word; EduCore with the first school and C22 | [ARC-011](../01-platform/ZEB-PLT-ARC-011-demo-space.md) |
 | P09 | Automatic Mobile Money; payouts last | A provider's written yes, C15, C16 and C19 | [STR-004](../01-platform/ZEB-PLT-STR-004-mobile-money.md) |
 | P10 | EduCore for real schools, with export and deletion of a school's data, which must be built first | A school is interested, and C22 | [EDU-ARC-002](../02-applications/educore/ZEB-EDU-ARC-002-school-home-and-portals.md) |
 | P11 | EduCore: attendance and timetable, reporting a concern, awards, online payment | A school asks; some also need C22 or P09 | [EDU-ARC-002](../02-applications/educore/ZEB-EDU-ARC-002-school-home-and-portals.md) |
@@ -157,3 +157,4 @@ Technical work still open (security, speed, calls) is not repeated here: see `do
 | --- | --- | --- | --- |
 | 0.1 | 2027-01-02 | Zebron platform team (written with Claude) | First list, asked for by the owner, from the documents, release notes, memory notes and unmerged branches |
 | 0.2 | 2027-01-02 | Zebron platform team (written with Claude) | The owner accepted the rule in `CLAUDE.md` ("Yes, add the rule") |
+| 0.3 | 2027-01-02 | Zebron platform team (written with Claude) | C31, P06 and P08 follow the demo till release and the shop orders on staging. On `master`, on the owner's word |
