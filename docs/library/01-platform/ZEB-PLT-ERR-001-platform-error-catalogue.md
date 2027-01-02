@@ -3,13 +3,13 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.21
+version: 0.22
 status: Draft
 owner: Zebron platform team
 approved_by:
 approved_on:
 created: 2026-12-22
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 next_review: 2027-06-22
 classification: Internal
 language: en
@@ -67,6 +67,7 @@ Rules: ZEB-GOV-STD-001 §11. Add platform errors here as they get IDs.
 | ZPLT-QUZ-001 to 025 | Quiz of the Week: what a member cannot do, and why | Low |
 | ZPLT-QUZ-030 to 058 | Admin → Pick a Number: what an administrator cannot do, and why | Low |
 | ZPLT-RSK-001 to 024 | Risk It or Keep It: what a player or administrator cannot do, and why | Low |
+| ZORD-ACC-001 to 006, ZORD-SET-001 to 013, ZORD-ORD-001 to 021 | Shop orders: what a customer or a shop cannot do, and why | Low |
 | ZPLT-EMP-001 | An employee document's file did not finish uploading | Low |
 | ZPLT-EMP-002 | An employee document is not a PDF or picture, or is over 10 MB | Low |
 | ZPLT-EMP-003 | Employee documents or the onboarding checklist cannot be loaded | Medium |
@@ -999,6 +1000,64 @@ ZEB-PLT-UM-002 §15.
 
 ---
 
+## ZORD-ACC, ZORD-SET and ZORD-ORD: shop orders
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (shop orders, ZEB-PLT-ARC-012) |
+| Severity | Low: nothing was ordered or changed when one of these is shown |
+| Where | /shop/{address}, /orders, /partner/org/{id}/shop-orders |
+| Since | 2027-01-02 (**staging only**) |
+
+| Error ID | Message shown | What to do |
+| --- | --- | --- |
+| ZORD-ACC-001 | "This shop does not take orders on Zebron." | The shop is off, or the link is wrong. On zebron.org: always, shop orders are not released |
+| ZORD-ACC-002 | "Only managers, administrators and owners of the shop can do this." | Correct. The organization may also have limited Zebron POS (Administration → application access) |
+| ZORD-ACC-003 | "Online orders are not switched on for this organization. Ask Zebron Support." | A Zebron administrator opens the organization's Online orders page and presses **Switch on** |
+| ZORD-ACC-004 | "Online orders need Zebron POS switched on, in a real organization without a database of its own." | Switch Zebron POS on first. A demo space and an organization with its own database cannot take orders |
+| ZORD-ACC-005 | "Confirm that you are 18 or older." | Tick **I am 18 or older** in the basket |
+| ZORD-ACC-006 | "You must be 18 or older to order." | The date of birth in the profile says under 18. Correct |
+| ZORD-ORD-001 | "The shop is closed now…" or "The shop takes no orders at the moment…" | Nothing was ordered. Order during opening hours, or call the shop |
+| ZORD-ORD-002 | "Some products are no longer available in this quantity. Nothing was ordered: check your basket." | The basket shows which: take fewer, or remove them. Stock waiting in other open orders counts as taken |
+| ZORD-ORD-003 | "A price changed while you were choosing. Nothing was ordered: look at the new total, then send again." | Send again if the new total is fine |
+| ZORD-ORD-004 | "You already have 3 open orders. Wait until one is finished." | Counted in all shops together |
+| ZORD-ORD-005 | "This shop does not take orders from you on Zebron…" | The shop blocked this customer. Only the shop can undo it: Online orders → Finished orders → **Unblock** |
+| ZORD-ORD-006 | "Write your telephone number: the shop calls it about your order." | 8 to 15 digits |
+| ZORD-ORD-007 | "This shop has no pickup now. Choose delivery." | The shop changed its settings: choose again |
+| ZORD-ORD-008 | "This shop does not deliver to this district. Choose another one, or pickup." | As above |
+| ZORD-ORD-009 | "Your basket is empty or cannot be read. Choose the products again." | Choose the products again |
+| ZORD-ORD-010 | "An order has at most 30 products, and at most 50 of each. Call the shop for more." | Call the shop |
+| ZORD-ORD-011 | "Write a landmark, so that the delivery person finds you." | Write one |
+| ZORD-ORD-012 | "The smallest order for {district} is {minimum} FCFA, without the delivery." | Add products, or choose pickup |
+| ZORD-ORD-013 | "Say why: the customer reads it." | Choose a reason; **Another reason** needs words |
+| ZORD-ORD-014 | "This order has changed meanwhile. Look at it again." | The customer cancelled, or another manager answered. The list is already up to date |
+| ZORD-ORD-015 | "The shop has already answered: call it to cancel your order." | After Accepted only the shop can cancel |
+| ZORD-ORD-016 | "This order was not found." | Another account is signed in, or the details were removed after 90 days |
+| ZORD-ORD-017 | "You sent 10 orders in the last 24 hours. Call the shop instead." | Correct |
+| ZORD-ORD-018 | "Say in how many minutes the order is ready (5 or more)." | 5 to 1,440 |
+| ZORD-ORD-019 | "Write the first name of the person who delivers." | Write it |
+| ZORD-ORD-020 | "This is not the customer's code. They find it in My orders." | Ask the customer to open **My orders** and read the four digits again |
+| ZORD-ORD-021 | "Nobody answered this order within 15 minutes of opening hours, so it was cancelled. The customer knows." | Too late: call the customer if the shop still wants to deliver; they order again |
+| ZORD-SET-001 | "Write the name of the shop." | Write it, then **Save** |
+| ZORD-SET-002 | "Write the shop's telephone number: customers call it about their order." | 8 to 15 digits |
+| ZORD-SET-003 | "Write the town of the shop." | Write it |
+| ZORD-SET-004 | "Check the opening hours: at least one day, and each closing time after its opening time." | A shop open past midnight writes 23:59 at first |
+| ZORD-SET-005 | "Each district needs a name, a fee and a smallest order, in whole francs (0 is allowed)." | Fill in the three boxes |
+| ZORD-SET-006 | "Write each district once, 30 at most." | Remove the second one |
+| ZORD-SET-007 | "Choose pickup at the shop, or add at least one district you deliver to." | Do one of the two |
+| ZORD-SET-008 | "Choose 300 products at most." | Take some off the list |
+| ZORD-SET-009 | "Choose at least one product before you receive orders." | Choose products |
+| ZORD-SET-010 | "Confirm that none of the chosen products is alcohol, tobacco or a medicine." | Tick the sentence under the products. It is asked again after each change |
+| ZORD-SET-011 | "These products cannot be ordered online at first (…): {names}. Take them off the list." | Correct for alcohol, tobacco, medicines and products by weight. If a word is misread, note the product's name for the Zebron team |
+| ZORD-SET-012 | "No free address was found for this name. Write the name of the shop with its district." | Fifty shops already have this name: add the district |
+| ZORD-SET-013 | "Save the settings of the shop first." | Press **Save** once, then pause |
+
+Without an error ID: "The connection was lost, and we do not know whether the
+shop has your order." The customer presses **Send** again: the order has the
+same number inside, so it never becomes two orders.
+
+---
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -1023,4 +1082,5 @@ ZEB-PLT-UM-002 §15.
 | 0.18 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-DEM-001 to 007: the demo space (staging only) |
 | 0.19 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-DEM-001 to 007 are on zebron.org |
 | 0.20 | 2027-01-02 | Zebron platform team (written with Claude) | ZPLT-RSK-001 to 024: Risk It or Keep It (staging only) |
-| 0.21 | 2027-01-02 | Zebron platform team (written with Claude) | ZPLT-DEM-001: also when posting a job from a demo |
+| 0.21 | 2027-01-02 | Zebron platform team (written with Claude) | ZORD-ACC, ZORD-SET and ZORD-ORD: shop orders (staging only) |
+| 0.22 | 2027-01-02 | Zebron platform team (written with Claude) | ZPLT-DEM-001: also when posting a job from a demo |

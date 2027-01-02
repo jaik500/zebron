@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.119
+version: 1.120
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-05
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -469,6 +469,41 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
   jours plus tard.
 - Pas encore : paiement, livraison ou protection de l’acheteur via Zebron,
   notes des vendeurs et mise en avant payante.
+
+### Commander dans une boutique (en staging seulement)
+
+Une boutique qui utilise Zebron POS peut avoir sa page avec ses produits. Vous
+l’ouvrez avec le lien ou le code QR de la boutique ; il n’y a pas encore de liste des
+boutiques. Vous achetez à la boutique, pas à Zebron, et Zebron ne prend aucun paiement.
+
+1. Appuyez sur **+** pour chaque produit, puis sur **Voir mon panier**.
+2. Choisissez **Livraison** ou **Retrait à la boutique**. Pour une livraison,
+   choisissez votre **Quartier** et écrivez un **Point de repère**.
+3. Écrivez **Votre numéro de téléphone** et choisissez **Espèces** ou **Mobile
+   Money**. Vous payez la boutique quand vous recevez la commande.
+4. Connectez-vous si la page le demande, cochez **J’ai 18 ans ou plus**, puis
+   appuyez sur **Envoyer la commande**.
+
+![Le panier avec une livraison, le total et le bouton Envoyer la commande](/images/guide/shop-orders/basket.fr.png)
+
+**Mes commandes** (`/orders`) montre chaque commande et ses étapes : envoyée,
+acceptée, prête, en route, livrée ou retirée. Vous recevez une notification à chaque
+étape.
+
+![Une commande en route, avec le code à 4 chiffres et les étapes](/images/guide/shop-orders/order.fr.png)
+
+- **Votre code** : 4 chiffres, dès que la boutique accepte. Donnez-le seulement quand
+  la commande est dans vos mains.
+- **Pas de réponse** : après 15 minutes d’ouverture de la boutique, la commande
+  s’annule toute seule et vous ne devez rien.
+- **Annuler la commande** : possible jusqu’à la réponse de la boutique. Ensuite,
+  appelez la boutique.
+- **Connexion coupée pendant l’envoi** : appuyez de nouveau sur **Envoyer la
+  commande**. Rien n’est commandé deux fois.
+- **Limites** : 3 commandes en cours à la fois et 10 par jour ; pas d’alcool, de
+  tabac, de médicaments ni de produits vendus au poids.
+- **Vos coordonnées** : seuls les gérants de cette boutique voient votre numéro et
+  votre point de repère. Ils sont retirés de la commande 90 jours après sa fin.
 
 ## 8. Apprentissage
 
@@ -1173,3 +1208,4 @@ reste, demandez à votre organisation.
 | 1.117 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.118 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
 | 1.119 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : Tu gardes ou tu risques ? (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.120 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : commander dans une boutique (staging seulement). Approbation du propriétaire nécessaire |

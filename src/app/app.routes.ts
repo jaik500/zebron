@@ -13,6 +13,7 @@ import { leaveCourseBuilderGuard } from './features/courses/builder/leave-course
 import { leaveDashboardsGuard } from './features/dashboards/leave-dashboards.guard';
 import { leaveDocumentReaderGuard } from './features/documents/leave-document-reader.guard';
 import { legacyJobSearch } from './features/jobs/job-search-params';
+import { shopOrdersOpen } from './features/shop-orders/shop-open';
 import { storiesOpen } from './features/stories/stories';
 import { storyExists } from './features/stories/story-exists.guard';
 import { resolveWithPage } from './core/performance/resolve-with-page';
@@ -582,6 +583,30 @@ export const routes: Routes = [
         pathMatch: 'full',
         data: { title: 'Zebron | Market', header: 'Market' },
         loadComponent: () => import('./features/market/market.component').then((m) => m.MarketComponent),
+    },
+    // -----------------------------------------------------
+    // SHOP ORDERS (ZEB-PLT-ARC-012): not on zebron.org yet, so these pages do not exist there.
+    // -----------------------------------------------------
+    {
+        path: 'shop/:address',
+        canMatch: [() => shopOrdersOpen()],
+        data: { title: 'Zebron | Shop' },
+        loadComponent: () => import('./features/shop-orders/shop-page.component').then((m) => m.ShopPageComponent),
+    },
+    {
+        path: 'orders',
+        pathMatch: 'full',
+        canMatch: [() => shopOrdersOpen()],
+        canActivate: [authGuard],
+        data: { title: 'Zebron | My orders' },
+        loadComponent: () => import('./features/shop-orders/my-orders.component').then((m) => m.MyOrdersComponent),
+    },
+    {
+        path: 'orders/:orderId',
+        canMatch: [() => shopOrdersOpen()],
+        canActivate: [authGuard],
+        data: { title: 'Zebron | My orders' },
+        loadComponent: () => import('./features/shop-orders/order.component').then((m) => m.OrderComponent),
     },
     {
         path: 'market/sell',
@@ -1890,6 +1915,25 @@ export const routes: Routes = [
             minimumOrganizationRole: 'org_staff',
         },
         loadComponent: () => import('./features/pos/pos-home.component').then((m) => m.PosHomeComponent),
+    },
+    {
+        path: 'partner/org/:organizationId/shop-orders',
+        canMatch: [() => shopOrdersOpen()],
+        canActivate: [
+            authGuard,
+            partnerOrganizationGuard,
+            applicationAccessGuard,
+            partnerRoleGuard,
+            featureGuard,
+        ],
+        data: {
+            applicationId: 'pos',
+            featureKey: 'pos',
+            title: 'Partner | Online orders',
+            organizationHeader: true,
+            minimumOrganizationRole: 'org_manager',
+        },
+        loadComponent: () => import('./features/shop-orders/manage/shop-manage.component').then((m) => m.ShopManageComponent),
     },
     // -----------------------------------------------------
     // ASSETS & INVENTORY (ZEB-INV-ARC-001): every member (My equipment);

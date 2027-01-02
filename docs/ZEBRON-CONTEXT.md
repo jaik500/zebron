@@ -770,6 +770,15 @@ screenshot is fine).
 
 ## 12. Known issues and backlog
 
+- Shop orders (ZEB-PLT-ARC-012, plan ZEB-PLT-STR-005), **staging only, off for
+  every organization**: a shop's page (`/shop/{address}`), orders (`/orders`), and
+  the manager's page (`/partner/org/{id}/shop-orders`). One callable
+  `shopAction`, `shopOrdersTick` every 5 minutes, `src/server/shop.ts` for
+  `/api/shop/{address}`; data in `zebron-pos`, read and written by functions only.
+  A Zebron administrator switches it on for an organization
+  (`tenants/{org}.shopOrders`). Not built: orders in the till and the sale made from
+  an order (C), the delivery person's page (D). Before zebron.org: the lawyer and the
+  accountant, the privacy policy, and `shopOrdersOpen()` in three places.
 - Demo space (ZEB-PLT-ARC-011, phase 1 on zebron.org since 1 January 2027, off until opened in the Control Center):
   an organization's own demo with invented data. Its id is `demo_` + the real
   id; `isDemoOrganization(id)` (`functions/src/demo/demo-core.ts`,

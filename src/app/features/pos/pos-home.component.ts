@@ -5,6 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PartnerAccessService } from '../../core/services/partner-access.service';
+import { shopOrdersOpen } from '../shop-orders/shop-open';
 import { posAddress } from './pos-address';
 
 /**
@@ -68,6 +69,17 @@ import { posAddress } from './pos-address';
           }
         </section>
 
+        @if (onlineOrders && access.isManagerOrAbove()) {
+          <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 class="text-lg font-semibold text-slate-900">{{ 'Online orders' | t }}</h2>
+            <p class="mt-1 text-sm text-slate-600">{{ 'Customers choose your products on their phone, and you deliver or they pick up. You are paid directly.' | t }}</p>
+            <a mat-stroked-button class="mt-3" [routerLink]="['/partner/org', organizationId, 'shop-orders']" data-testid="online-orders">
+              <mat-icon>shopping_cart</mat-icon>
+              {{ 'Online orders' | t }}
+            </a>
+          </section>
+        }
+
         <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <h2 class="text-lg font-semibold text-slate-900">{{ 'Who can use it' | t }}</h2>
           <p class="mt-1 text-sm text-slate-600">{{ 'The POS uses your organization’s roles. Add people, set their roles and switch on “Can use the till” for your cashiers in Settings.' | t }}</p>
@@ -104,6 +116,7 @@ export class PosHomeComponent {
 
   protected readonly organizationId = this.route.snapshot.paramMap.get('organizationId') ?? '';
 
+  protected readonly onlineOrders = shopOrdersOpen();
   protected readonly openUrl = computed(() => posAddress(this.organizationId));
   protected readonly address = computed(() => {
     const url = this.openUrl();
