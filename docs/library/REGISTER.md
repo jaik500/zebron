@@ -256,6 +256,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-POS-UM-001 | Cashier and manager manual | 1.20 | Approved (1.20 awaiting approval) | Public | en, fr | 2027-06-05 | `02-applications/pos/ZEB-POS-UM-001-user-manual.md`, `.fr.md` |
 | ZEB-POS-ARC-001 | Securing the tills: approved devices and people (plan) | 0.7 | Draft (decisions accepted 25 and 26 December 2026; phase 1 released) | Internal | en | — | `02-applications/pos/ZEB-POS-ARC-001-till-security.md` |
+| ZEB-POS-ARC-002 | Sending and keeping the day's figures: computer, email, WhatsApp, drive (plan) | 0.2 | Draft (decisions accepted 26 December 2026; not built) | Internal | en | — | `02-applications/pos/ZEB-POS-ARC-002-day-reports-and-copies.md` |
 | ZEB-POS-ARC-003 | Sales performance: the shop's key figures over time (design) | 0.2 | Approved (phase 1 released) | Internal | en | — | `02-applications/pos/ZEB-POS-ARC-003-sales-performance.md` |
 | ZEB-POS-ARC-004 | Report a problem from the till (plan) | 0.4 | Draft (decisions accepted 26 December 2026; phase 1 live) | Internal | en | — | `02-applications/pos/ZEB-POS-ARC-004-report-a-problem.md` |
 | ZEB-POS-ERR-001 | Error catalogue (approved tills, demo till, sales sync, printer, connection) | 0.4 | Draft | Internal | en | — | `02-applications/pos/ZEB-POS-ERR-001-error-catalogue.md` |
