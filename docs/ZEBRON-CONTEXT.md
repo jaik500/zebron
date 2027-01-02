@@ -787,9 +787,9 @@ screenshot is fine).
   switch in `platformConfig/demoSpace`. A new application adds its example set
   to `DEMO_SETS`. **Any new feature that lists, counts, charges, emails or
   publishes organizations must leave demos out.** The till (phase 2)
-  is on staging only: the demo till has its own web address
-  (`zebron-pos-demo-staging.web.app`), refuses real organizations, and the real
-  till refuses demos. `DEMO_POS_URL` is null for zebron.org.
+  has its own web address (`zebron-pos-demo.web.app`, on staging
+  `zebron-pos-demo-staging.web.app`), refuses real organizations, and the real
+  till refuses demos. Customers get it when Zebron POS is ticked in the Control Center.
   Employees and My work (`demo-work.ts`, sets marked `everywhere`) are on
   staging only too; `offeredSets()` keeps them from zebron.org.
 - Organization configuration (found 23 Dec 2026, not fixed): the page

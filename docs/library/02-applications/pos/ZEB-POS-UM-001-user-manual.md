@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.21
+version: 1.22
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -141,9 +141,7 @@ The till remembers its store: the next person only signs in.
 > On your real till every sale is real. Practise with a manager, who then refunds
 > the sale, or in the demo till (below).
 
-### Practising in the demo till (being tested)
-
-> Being tested on Zebron's test site. It is not on zebron.org yet.
+### Practising in the demo till
 
 Your organization's demo (Zebron, **Administration → Demo**) has a till of its own,
 with an invented shop, prices and 30 days of sales. Nothing in it is real, and it
@@ -705,4 +703,5 @@ click **Send now**.
 | 1.18 | 2026-12-31 | Zebron platform team (written with Claude) | §5 and §17: **Report a problem** from the till (being tested). Approved by the Zebron owner on 31 December 2026 |
 | 1.19 | 2026-12-31 | Zebron platform team (written with Claude) | §17: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.20 | 2027-01-02 | Zebron platform team (written with Claude) | §4: practising in the demo till (being tested). Owner approval needed |
-| 1.21 | 2027-01-02 | Zebron platform team (written with Claude) | §6: selling an online order (staging only). Owner approval needed |
+| 1.21 | 2027-01-02 | Zebron platform team (written with Claude) | §4: the demo till is on zebron.org. Owner approval needed |
+| 1.22 | 2027-01-02 | Zebron platform team (written with Claude) | §6: selling an online order (staging only). Owner approval needed |

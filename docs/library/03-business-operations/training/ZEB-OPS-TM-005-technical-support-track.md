@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.52
+version: 1.53
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -429,8 +429,8 @@ contact to the Zebron owner.
 | Staff do not see what was written on About our school | It is a draft: the editor presses **Publish**. Or the section is hidden or for the editors only, or the whole page is switched off (**Show this page to staff**) |
 | My stock is gone, or my sales are wrong, and there is a yellow band | They are in the demo. **Go to my organization**. What they typed in the demo cannot be moved |
 | The demo says ZPLT-DEM-002, 003 or 004 | 002: wait a minute. 003: **Switch on** again. 004: the demo space is off in the Control Center |
-| The demo till says ZPOS-DEM-001, 002 or 003 (staging only) | 001: the wrong address; use the button under the message. 002: the demo is off, or staff may not use it. 003: wait a minute, then reload |
-| My practice sales are gone from the demo till (staging only) | Someone chose **Start again** or **Switch off**. Ask whether the screen had the yellow band. Without the band it is the real till: treat it as urgent |
+| The demo till says ZPOS-DEM-001, 002 or 003 | 001: the wrong address; use the button under the message. 002: the demo is off, or staff may not use it. 003: wait a minute, then reload |
+| My practice sales are gone from the demo till | Someone chose **Start again** or **Switch off**. Ask whether the screen had the yellow band. Without the band it is the real till: treat it as urgent |
 | A shop's link says it does not take orders now (staging only) | The manager did not tick **Receive orders**, or Zebron switched online orders off |
 | A customer cannot send an order (staging only) | The message says why, with a number ZORD-… (ZEB-PLT-ERR-001): closed or paused, product gone, price changed, 3 open orders, blocked by the shop. Nothing was ordered |
 | An order disappeared before the shop answered (staging only) | No answer within 15 minutes of opening hours: **Finished orders**. Check that the managers receive notifications |
@@ -1016,4 +1016,5 @@ number of sales, exact message, and "nothing was cleared".
 | 1.49 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |
 | 1.50 | 2027-01-02 | Zebron platform team (written with Claude) | The demo till (staging only). Owner approval needed |
 | 1.51 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |
-| 1.52 | 2027-01-02 | Zebron platform team (written with Claude) | Online orders of a shop (staging only). Owner approval needed |
+| 1.52 | 2027-01-02 | Zebron platform team (written with Claude) | The demo till is on zebron.org. Owner approval needed |
+| 1.53 | 2027-01-02 | Zebron platform team (written with Claude) | Online orders of a shop (staging only). Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-011
 title: "Demo space: example data in every application, switched on and off (plan)"
 application: Platform
 type: Architecture
-version: 0.9
+version: 0.10
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Demo space: example data in every application, switched on and off (plan)
 
-**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is on zebron.org since 1 January 2027 (ZEB-PLT-RN-183), switched off until a platform administrator opens it; section 14 says where it differs from the plan and what was checked. Phase 2, the till, is on staging only since 2 January 2027 (section 15); the owner tested it on a real tablet the same day and reported that it works. Employees and My work, the first part of phase 3, are on staging only since 2 January 2027 (section 16).
+**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is on zebron.org since 1 January 2027 (ZEB-PLT-RN-183), switched off until a platform administrator opens it; section 14 says where it differs from the plan and what was checked. Phase 2, the till, is built since 2 January 2027 (section 15); the owner tested it on a real tablet the same day, reported that it works, and approved its release on zebron.org (ZEB-PLT-RN-188). Employees and My work, the first part of phase 3, are on staging only since 2 January 2027 (section 16).
 
 ## 1. The goal
 
@@ -238,7 +238,7 @@ What the check found, all corrected:
 
 **Not checked:** a real phone; a manager's and a staff member's own sign-in (covered by the automatic tests only); the card in the Control Center as an administrator (the switch was set directly in the staging database); the daily switching off and deletion on staging (automatic tests only).
 
-## 15. Phase 2 as built: the till (2 January 2027, staging only)
+## 15. Phase 2 as built: the till (2 January 2027)
 
 ### What the till keeps on a device
 
@@ -265,7 +265,7 @@ A browser keeps all of this separately for each web address, with and without a 
 | Papers and files | DEMO above and below every receipt, refund and report; `demo-` in front of files; no tax number, whatever is typed | DEMO across the paper: the till prints text only |
 | Screen | The yellow band, a brown bar, another name and icon on the home screen | |
 | Currency | CFA francs, as everywhere in the till | The organization's currency |
-| zebron.org | Not offered: `offeredSets()` leaves the till out and `DEMO_POS_URLS` has no address, until its own release | |
+| zebron.org | https://zebron-pos-demo.web.app (Hosting site `zebron-pos-demo`). Customers get it when a platform administrator ticks **Zebron POS** in the Control Center | |
 
 ### Section 6 for the till
 
@@ -307,7 +307,7 @@ Found and corrected: a demo that was switched off was called "not switched on â€
 
 ### For its release on zebron.org
 
-Each needs the owner's word: a free hosting site there, its address in `DEMO_HOSTS`, `DEMO_POS_URLS`, `rightAddress`, `offeredSets()` and `storage.cors.json`; the two demo functions and `syncClaimsOnMembershipWrite`; then the tick for Zebron POS in the Control Center.
+The owner approved it on 2 January 2027 ("yes", "Go ahead"; ZEB-PLT-RN-188). The address is in `DEMO_HOSTS` and `PRODUCTION_HOSTS` (without the second, the demo till would use staging), `rightAddress`, `DEMO_POS_URLS` and `storage.cors.json`. The real till gets the same build first: the one before does not know demos and would list them. Last, the tick for Zebron POS in the Control Center.
 
 ## 16. Employees and My work as built (2 January 2027, staging only)
 
@@ -349,4 +349,5 @@ The first part of phase 3, asked for by the owner on 2 January 2027. Appointment
 | 0.6 | 2027-01-02 | Zebron platform team (written with Claude) | Section 7: the owner decided on a web address of its own for the demo till. Section 15: phase 2 as built, checked and measured on staging |
 | 0.7 | 2027-01-02 | Zebron platform team (written with Claude) | Section 14: the demo page names the applications (ZEB-PLT-RN-186) |
 | 0.8 | 2027-01-02 | Zebron platform team (written with Claude) | Section 15: the owner's test on a real tablet |
-| 0.9 | 2027-01-02 | Zebron platform team (written with Claude) | Section 16: Employees and My work as built (staging only) |
+| 0.9 | 2027-01-02 | Zebron platform team (written with Claude) | Phase 2 released on zebron.org: the demo till's address there |
+| 0.10 | 2027-01-02 | Zebron platform team (written with Claude) | Section 16: Employees and My work as built (staging only) |

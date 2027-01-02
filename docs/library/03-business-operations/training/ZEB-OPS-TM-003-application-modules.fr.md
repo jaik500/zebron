@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.103
+version: 1.104
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1020,10 +1020,9 @@ connectée. 2. Internet est coupé et l'équipe change. Que conseillez-vous ? Ne
 déconnecter : chaque connexion demande internet. 3. Un magasin vous demande de créer le
 mot de passe d'un caissier. Que répondez-vous ? Non : le caissier le choisit, et Zebron
 ne le demande jamais. 4. Y a-t-il un mode d'entraînement ? Pas sur la vraie
-caisse : chaque vente est réelle. La caisse de démo sert à s’exercer (staging seulement,
-ci-dessous).
+caisse : chaque vente est réelle. La caisse de démo sert à s’exercer (ci-dessous).
 
-**La caisse de démo (staging seulement, 20 minutes)**
+**La caisse de démo (20 minutes)**
 
 *Pour :* les formateurs et l’assistance. À la fin, vous pouvez montrer la caisse de démo à
 un client, et dire quelle caisse il a devant lui.
@@ -2338,5 +2337,6 @@ school, from the switch to the class lists (whole process) ».
 | 1.99 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
 | 1.100 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : la caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.101 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |
-| 1.102 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : les commandes en ligne (staging seulement). Approbation du propriétaire nécessaire |
-| 1.103 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : les employés et les tâches dans la démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.102 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | La caisse de démo est sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.103 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : les commandes en ligne (staging seulement). Approbation du propriétaire nécessaire |
+| 1.104 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : les employés et les tâches dans la démo (staging seulement). Approbation du propriétaire nécessaire |

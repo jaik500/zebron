@@ -54,13 +54,10 @@ export const DEMO_SETS: Record<string, {version: number; everywhere?: true; fill
   "work": {version: WORK_SET_VERSION, everywhere: true, fill: fillWork},
 };
 
-/**
- * Not on zebron.org yet: the demo till has no web address there (pos-address.ts, DEMO_POS_URLS);
- * Employees and My work wait for the owner's word.
- */
-const STAGING_ONLY = ["pos", "employees", "work"];
+/** Example sets that wait for the owner's word on zebron.org: an id leaves this list with its own release. */
+export const STAGING_ONLY: readonly string[] = ["employees", "work"];
 
-/** The applications this environment offers. */
+/** The applications a demo can have here. The till opens at an address of its own (pos-address.ts, DEMO_POS_URLS). */
 export const offeredSets = (production = isProduction()): string[] => Object.keys(DEMO_SETS).filter((id) => !(production && STAGING_ONLY.includes(id)));
 
 /** Documents outside the demo's own folders that carry its organizationId. */
