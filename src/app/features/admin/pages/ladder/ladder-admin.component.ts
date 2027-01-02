@@ -76,7 +76,7 @@ interface Overview { open: boolean; checkedBy: string; perRound: number[]; minPe
                   <li class="py-3" [class.opacity-60]="item.withdrawn">
                     <p class="text-xs text-gray-500">{{ item.id }} · {{ subjects[item.subject] }}{{ item.withdrawn ? ' · WITHDRAWN' : '' }}</p>
                     @for (key of languages; track key) {
-                      <p class="mt-1 break-words"><b class="text-[#032D42]">{{ item.text[key] }}</b> <span class="font-semibold text-emerald-800">{{ item.choices[0][key] }}</span> <span class="text-gray-600">({{ wrong(item, key) }})</span> <span class="text-gray-600">{{ item.why[key] }}</span></p>
+                      <p class="mt-2 break-words"><b class="block text-[#032D42]">{{ item.text[key] }}</b><span class="block text-gray-600"><span class="mr-1 font-semibold text-emerald-800">{{ item.choices[0][key] }}</span>({{ wrong(item, key) }})</span><span class="block text-gray-600">{{ item.why[key] }}</span></p>
                     }
                     <button mat-stroked-button type="button" class="!mt-2" (click)="withdraw(item.id, !!item.withdrawn)" [disabled]="busy()">{{ item.withdrawn ? 'Use again' : 'Withdraw' }}</button>
                   </li>
