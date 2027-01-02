@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.117
+version: 1.118
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -501,7 +501,7 @@ each, 100 documents, 500 MB in all).
 
 Six small free games for children of 4 to 12, at **/kids** (or **/cm/jeux**,
 French first): counting, first letters, a tour of Cameroon, market sums in
-FCFA, a jigsaw puzzle and riddles (staging only). No account is needed, there are no
+FCFA, a jigsaw puzzle and riddles. No account is needed, there are no
 ads and nothing is sent.
 
 - **Search the games**, at the top, finds a game by its name or a word on its
@@ -513,7 +513,7 @@ ads and nothing is sent.
   place, or tap the piece and then its place. **Show the picture** helps. On a
   phone, a new piece comes each time one is placed. **The map of Cameroon** is a
   puzzle of the 10 regions; it tells the capital of each one.
-- **Riddles** (staging only): choose the age, then **10 riddles** or **Riddle of the
+- **Riddles**: choose the age, then **10 riddles** or **Riddle of the
   day**. After a wrong answer, **A hint** helps. The explanation comes with the
   answer. For ages 4 to 7 each answer has a picture.
 - The stars won stay on this device;
@@ -1044,3 +1044,4 @@ a few seconds, then press **Try Again**. If it stays, ask your organization.
 | 1.115 | 2027-01-01 | Zebron platform team (written with Claude) | §9: the page Quizzes, and quizzes with a sponsor (staging only). Owner approval needed |
 | 1.116 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
 | 1.117 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
+| 1.118 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |

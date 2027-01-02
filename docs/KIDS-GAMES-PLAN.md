@@ -1,6 +1,6 @@
 # Zebron Kids: educational games plan
 
-- **Status:** on zebron.org with 5 games (Market sums added 6 December 2026; the jigsaw puzzle with the map of Cameroon, 27 December 2026). Written 6 December 2026.
+- **Status:** on zebron.org with 6 games (riddles added 2 January 2027; Market sums added 6 December 2026; the jigsaw puzzle with the map of Cameroon, 27 December 2026). Written 6 December 2026.
 - **Owner decisions pending:** see "Open questions" at the end. Everything
   else below is a default chosen while the owner was away; change it freely.
 
@@ -116,7 +116,7 @@ taken from any existing game.
 | 8 | **Petit à grand / Small to big**: put 3–5 numbers or animals in order. | 4–7 | Numbers | Idea |
 | 9 | **Les tables / Times tables**: a calm practice of one table at a time, with stars. | 8–12 | Arithmetic | Idea |
 | 11 | **Puzzle / Jigsaw puzzle**: 4, 9, 16 or 25 interlocking pieces; six drawings by category (Cameroon, nature, school and sport). See §12. | 4–12 | Shapes, observation | **Live** |
-| 12 | **Devinettes / Riddles**: 30 riddles for each age group, a hint after a wrong answer, an explanation, a riddle of the day. Plan: ZEB-PLT-STR-003, section 4. | 4–12 | Thinking, reading | **Built**, staging only; a person must check the riddles first |
+| 12 | **Devinettes / Riddles**: 30 riddles for each age group, a hint after a wrong answer, an explanation, a riddle of the day. Plan: ZEB-PLT-STR-003, section 4. | 4–12 | Thinking, reading | **Live** |
 | 10 | **Syllabes / Syllables**: build a word from two or three syllable tiles. | 4–7 | Reading | Idea |
 
 ## 10. How a game is built (for developers)
@@ -146,7 +146,7 @@ taken from any existing game.
 3. **Name:** "Zebron Kids" / "Zebron Jeunes"? (Used now: *Zebron Kids* and
    *Jeux Zebron*.)
 4. **Addresses:** keep `/kids` and `/cm/jeux`, or one address for both?
-5. **Production:** the games are on staging only until you say so.
+5. **Production:** answered. The games are on zebron.org.
 6. **Sound and read-aloud:** wanted for the 4–7 games? (Needs recorded or
    browser voices in both languages.)
 7. **Next games:** which of ideas 5–10 next? (4, Market sums, was chosen and

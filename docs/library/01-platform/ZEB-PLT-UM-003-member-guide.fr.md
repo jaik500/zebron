@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.117
+version: 1.118
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -554,8 +554,7 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
 
 Six petits jeux gratuits pour les enfants de 4 à 12 ans, sur **/cm/jeux** (ou
 **/kids**, dans la langue du site) : compter, la première lettre, le tour du
-Cameroun, les comptes au marché en FCFA, un puzzle et des devinettes (en staging
-seulement). Aucun compte n’est nécessaire, il n’y a pas de publicité et rien n’est envoyé.
+Cameroun, les comptes au marché en FCFA, un puzzle et des devinettes. Aucun compte n’est nécessaire, il n’y a pas de publicité et rien n’est envoyé.
 
 - **Chercher un jeu**, en haut, trouve un jeu par son nom ou un mot de sa carte,
   en français ou en anglais. Sur un téléphone, touchez d’abord la loupe.
@@ -566,7 +565,7 @@ seulement). Aucun compte n’est nécessaire, il n’y a pas de publicité et ri
   place, ou touchez la pièce, puis sa place. **Voir l’image** aide. Sur un
   téléphone, une nouvelle pièce arrive chaque fois qu’une pièce est placée. **La
   carte du Cameroun** est un puzzle des 10 régions ; il dit la capitale de chacune.
-- **Devinettes** (en staging seulement) : choisissez l’âge, puis **10 devinettes** ou
+- **Devinettes** : choisissez l’âge, puis **10 devinettes** ou
   **Devinette du jour**. Après une erreur, **Un indice** aide. L’explication vient avec
   la réponse. Pour les 4 à 7 ans, chaque réponse a une image.
 - Les étoiles gagnées
@@ -1139,3 +1138,4 @@ reste, demandez à votre organisation.
 | 1.115 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : la page Quiz et les quiz avec un sponsor (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.116 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Plusieurs quiz et les quiz avec un sponsor sont sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-180). Approbation du propriétaire nécessaire |
 | 1.117 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.118 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |

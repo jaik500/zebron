@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.99
+version: 1.100
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -129,7 +129,7 @@ responsable.
 
    ![Le puzzle de la carte sur un téléphone, avec cinq régions en place](/images/guide/kids/map.fr.png)
 
-   Devinettes (en staging seulement) : ouvrez /cm/jeux/devinettes, touchez
+   Devinettes : ouvrez /cm/jeux/devinettes, touchez
    **10 devinettes** sous **4 à 7 ans**, donnez exprès une mauvaise réponse, touchez
    **Un indice**, puis trouvez la réponse et lisez l’explication. Revenez et ouvrez la
    **Devinette du jour** : elle est la même pour tous et ne donne pas d’étoiles.
@@ -2238,4 +2238,5 @@ school, from the switch to the class lists (whole process) ».
 | 1.96 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : la démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.97 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.98 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |
-| 1.99 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : la caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.99 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
+| 1.100 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : la caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
