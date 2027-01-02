@@ -10,6 +10,7 @@
 import {FieldPath, FieldValue} from "firebase-admin/firestore";
 import {onCall} from "firebase-functions/v2/https";
 
+import {renameInLadder} from "./ladder-store";
 import {requirePlatformAdministrator} from "./platform-admin-authorization";
 import {forgetCache, askPayment, publicWinner, renameInLists} from "./weekly-quiz";
 import {
@@ -669,6 +670,7 @@ async function replaceNickname(by: Admin, data: Data) {
     playerRef(uid).set({nickname: "", nicknameAt: 0}, {merge: true}),
   ]);
   await renameInLists(uid, player.wonWeeks, "");
+  await renameInLadder(uid, "");
   await audit(by, "replaceNickname", "", {member: uid, nickname: player.nickname, reason});
   return {saved: true};
 }

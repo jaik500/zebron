@@ -948,6 +948,14 @@ export class AdminDashboardComponent {
     },
 
     {
+      title: 'Risk It or Keep It',
+      description: 'The game in RondConnect with a ranking each week: open or close it, its questions, reports and figures.',
+      route: '/admin/risk-it',
+      actionLabel: 'Open the game',
+      icon: 'trending_up',
+    },
+
+    {
       title: 'Groups',
       description: 'Groups members made in RondConnect: reported groups, close or reopen them, and set a member\'s group limit.',
       route: '/admin/groups',

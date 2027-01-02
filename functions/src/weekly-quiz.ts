@@ -10,6 +10,7 @@
 import {FieldValue} from "firebase-admin/firestore";
 import {onCall} from "firebase-functions/v2/https";
 
+import {ladderSettings, renameInLadder} from "./ladder-store";
 import {directoryCountry} from "./people-directory-policy";
 import {ageOn, checkJoin} from "./rewards-policy";
 import {
@@ -51,9 +52,9 @@ export const weeklyQuizAction = onCall({region: "us-central1"}, async (request) 
   if (!uid) throw refuse("002", "Sign in to take part in the quiz.", "unauthenticated");
   const data = (request.data ?? {}) as Data;
   switch (data.action) {
-  case "home": return home(uid);
-  case "list": return list(uid);
-  case "one": return one(uid, data);
+  case "home": return withLadder(home(uid));
+  case "list": return withLadder(list(uid));
+  case "one": return withLadder(one(uid, data));
   // "state" and "past" are for pages opened before there were several quizzes.
   case "state": return state(uid, data.fresh === true);
   case "past": return past(uid, data);
@@ -68,6 +69,12 @@ export const weeklyQuizAction = onCall({region: "us-central1"}, async (request) 
   default: throw refuse("003", "Unknown quiz action.", "invalid-argument");
   }
 });
+
+/** Whether the page may also show the way to Risk It or Keep It. */
+async function withLadder<T extends object>(reply: Promise<T>): Promise<T & {ladder: boolean}> {
+  const [value, settings] = await Promise.all([reply, ladderSettings()]);
+  return {...value, ladder: settings.open};
+}
 
 // ---------------------------------------------------------------------------
 // What the page shows
@@ -341,6 +348,7 @@ async function saveDetails(uid: string, data: Data) {
   if (outcome.young) throw refuse("012", "You can pick a number from the day you turn 15. Your badge stays.");
   if (outcome.message) throw refuse("013", outcome.message, "invalid-argument");
   await renameInLists(uid, outcome.renamed ?? [], outcome.nickname ?? "");
+  if (outcome.nickname) await renameInLadder(uid, outcome.nickname);
   return {saved: true};
 }
 
@@ -368,6 +376,7 @@ async function setNickname(uid: string, value: unknown) {
     return player.wonWeeks;
   });
   await renameInLists(uid, weeks, checked.value);
+  await renameInLadder(uid, checked.value);
   return {saved: true};
 }
 

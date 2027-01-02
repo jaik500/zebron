@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, signal, untracked } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -28,7 +28,7 @@ import { QuizWinnersComponent } from './quiz-winners.component';
 @Component({
   selector: 'app-weekly-quiz',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DecimalPipe, FormsModule, RouterLink, MatIconModule, LocalDatePipe, TranslatePipe, QuizDetailsComponent, QuizListComponent, QuizSponsorComponent, QuizWinnersComponent],
+  imports: [DecimalPipe, NgTemplateOutlet, FormsModule, RouterLink, MatIconModule, LocalDatePipe, TranslatePipe, QuizDetailsComponent, QuizListComponent, QuizSponsorComponent, QuizWinnersComponent],
   template: `
     <div class="mt-16">
       <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
@@ -49,6 +49,7 @@ import { QuizWinnersComponent } from './quiz-winners.component';
             <button type="button" (click)="load()" class="mt-3 h-10 rounded-full border border-brand-line px-4 text-sm font-semibold text-brand">{{ 'Try again' | t }}</button>
           </div>
         } @else if (lists(); as all) {
+          <ng-container [ngTemplateOutlet]="ladderCard" />
           <app-quiz-list [quizzes]="all" />
         } @else {
           @if (next(); as coming) {
@@ -263,6 +264,7 @@ import { QuizWinnersComponent } from './quiz-winners.component';
             </section>
           }
 
+          <ng-container [ngTemplateOutlet]="ladderCard" />
           <a routerLink="/community/quiz/all" class="inline-flex min-h-8 items-center text-sm font-semibold text-brand hover:underline" data-testid="quiz-all">{{ 'All quizzes' | t }}</a>
           @if (quiz()?.kind === 'weekly') {
             <section class="min-w-0 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6">
@@ -287,6 +289,19 @@ import { QuizWinnersComponent } from './quiz-winners.component';
         }
       </div>
     </div>
+
+    <ng-template #ladderCard>
+      @if (ladder()) {
+        <a routerLink="/community/risk-it" class="flex items-center gap-3 rounded-2xl border border-brand-line-soft bg-white p-4 hover:bg-brand-soft" data-testid="quiz-ladder">
+          <mat-icon aria-hidden="true" class="shrink-0 !text-brand">trending_up</mat-icon>
+          <span class="min-w-0 flex-1">
+            <span class="block font-semibold text-navy">{{ 'Risk It or Keep It' | t }}</span>
+            <span class="block text-sm text-slate-600">{{ 'Eight questions. After each right answer, keep your points or risk them all.' | t }}</span>
+          </span>
+          <mat-icon aria-hidden="true" class="shrink-0 text-slate-400">chevron_right</mat-icon>
+        </a>
+      }
+    </ng-template>
   `,
 })
 export class WeeklyQuizComponent {
@@ -312,6 +327,8 @@ export class WeeklyQuizComponent {
   protected readonly error = signal('');
   protected readonly quiz = signal<QuizView | null>(null);
   protected readonly lists = signal<QuizLists | null>(null);
+  /** Risk It or Keep It is open. */
+  protected readonly ladder = signal(false);
   /** The title of a quiz that is not the Quiz of the Week. */
   protected readonly otherTitle = computed(() => {
     const quiz = this.quiz();
@@ -376,6 +393,7 @@ export class WeeklyQuizComponent {
       const reply = wanted === 'all' ? { quizzes: await this.service.list() } : weekId ? await this.service.one(weekId, fresh) : await this.service.home();
       // The member has opened another quiz in the meantime.
       if (wanted !== this.wanted()) return;
+      this.ladder.set(('quizzes' in reply && reply.quizzes.ladder) || reply.ladder === true);
       if ('quizzes' in reply) {
         this.lists.set(reply.quizzes);
         return;

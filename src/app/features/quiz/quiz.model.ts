@@ -36,7 +36,8 @@ export interface QuizCard {
   score: number | null;
   mayPick: boolean;
 }
-export interface QuizLists { now: number; open: QuizCard[]; soon: QuizCard[]; finished: QuizCard[] }
+/** ladder: Risk It or Keep It is open too. */
+export interface QuizLists { now: number; open: QuizCard[]; soon: QuizCard[]; finished: QuizCard[]; ladder?: boolean }
 
 /** The title in the reader's language; empty for the Quiz of the Week. */
 export const quizTitle = (quiz: { kind: QuizKind; title: Text2 }, language: string): string =>
@@ -100,9 +101,9 @@ export interface QuizMe {
   asked: number;
 }
 
-export interface QuizState { now: number; quiz: QuizView | null; next: { opensAt: number } | null; me: QuizMe }
+export interface QuizState { now: number; quiz: QuizView | null; next: { opensAt: number } | null; me: QuizMe; ladder?: boolean }
 /** What the Quiz button opens: one quiz, or the list when there are several to play. */
-export type QuizHome = QuizState | { quizzes: QuizLists };
+export type QuizHome = QuizState | { quizzes: QuizLists; ladder?: boolean };
 
 export interface PastQuiz {
   weekId: string;
