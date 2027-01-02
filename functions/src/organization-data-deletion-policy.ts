@@ -35,8 +35,8 @@ const POS_STORE_COLLECTIONS = ["products", "sales", "stockMovements", "registers
   "online", "shopOrders"];
 /** The ones Zebron Assets & Inventory works with too: its stock and the stock's history. */
 export const SHARED_WITH_INVENTORY = ["products", "stockMovements"];
-/** The till's own records: a store that has any of them is in use by the till. */
-export const TILL_COLLECTIONS = ["sales", "registers", "tillDevices", "tillEvents", "dayCloses", "refunds", "settings"];
+/** The till's own records, online orders included: a store that has any of them is in use by the till. */
+export const TILL_COLLECTIONS = ["sales", "registers", "tillDevices", "tillEvents", "dayCloses", "refunds", "settings", "shopOrders"];
 
 /** Assets & Inventory's collections inside documents: tenants/{id}/{collection}/{document}/{these}. */
 export const INVENTORY_NESTED: Readonly<Record<string, readonly string[]>> = {

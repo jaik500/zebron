@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.65
+version: 1.66
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -491,13 +491,19 @@ cochez **Le personnel peut aussi utiliser la démo**. Plus : le manuel Zebron PO
 encore sur zebron.org) : le magasin inventé a six employés et leurs tâches. Dans
 **Administration → Démo**, appuyez sur **Employés** ou **Mon travail**.
 
+![Mon travail dans la démo : une tâche est en retard, une est pour aujourd’hui](/images/guide/demo/work-today.fr.png)
+
 - **Employés :** une personne est dans sa première semaine et une autre commence bientôt ;
-  vous pouvez donc cocher des étapes d’intégration. Elles n’ont ni salaire, ni pièce
-  d’identité, ni adresse, ni compte : des chiffres inventés pourraient passer pour un conseil.
+  vous pouvez donc cocher des étapes d’intégration. Appuyez sur **Arrive bientôt** pour voir
+  la seconde. Elles n’ont ni salaire, ni pièce d’identité, ni téléphone, ni e-mail, ni
+  compte : des chiffres inventés pourraient passer pour un conseil.
 - **Mon travail → Aujourd’hui :** cinq tâches pour vous, dont une en retard.
 - **Mon travail → Mon équipe :** qui a quoi, ce qui est en retard et ce qui est bloqué. Vous
   pouvez donner des tâches aux personnes inventées.
 - Personne n’est prévenu : dans la démo, les tâches ne font sonner aucune cloche.
+- Les exemples sont dans la langue de votre organisation, pas dans celle de la page.
+
+![Mon équipe dans la démo : une personne est bloquée, une autre est en retard](/images/guide/demo/work-team.fr.png)
 
 **L’école dans la démo** (en test sur le site d’essai de Zebron, pas encore sur
 zebron.org) : une école inventée avec deux classes, 20 élèves, des frais, des paiements
@@ -1128,3 +1134,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.63 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : la carte Vos données s’ouvre et se ferme. Approbation du propriétaire nécessaire |
 | 1.64 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Employés et Mon travail dans la démo (en test). Approbation du propriétaire nécessaire |
 | 1.65 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : l’école dans la démo (en test). Approbation du propriétaire nécessaire |
+| 1.66 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : images de Mon travail dans la démo ; la langue des exemples. Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.106
+version: 1.107
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -876,7 +876,9 @@ quoi servent Employés et Mon travail, sans les données d’une vraie personne.
 2. **Mon équipe** : Issa Exemple est bloqué ; lisez pourquoi. Donnez une tâche à Awa Exemple
    pour demain.
 3. **Administration → Démo → Employés** : ouvrez Mireille Exemple et cochez **Point de fin de
-   première semaine**. Appuyez sur **Intégration** pour voir qui commence bientôt.
+   première semaine**. Fermez-la et appuyez sur **Arrive bientôt** : Paul Exemple.
+
+![Mon équipe dans la démo : une personne est bloquée, une autre est en retard](/images/guide/demo/work-team.fr.png)
 
 *Exercice :* passez la tâche bloquée d’Issa à Bruno Exemple, puis **Recommencer**. Qui l’a
 maintenant ? (De nouveau Issa.)
@@ -2371,3 +2373,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.104 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire, septième partie : appuyer sur la carte Vos données pour l’ouvrir. Approbation du propriétaire nécessaire |
 | 1.105 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : les employés et les tâches dans la démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.106 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, septième partie : l’école de démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.107 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : image de Mon équipe dans la démo ; le bon bouton pour voir qui commence bientôt. Approbation du propriétaire nécessaire |

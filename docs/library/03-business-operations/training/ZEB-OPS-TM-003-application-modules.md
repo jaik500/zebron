@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.106
+version: 1.107
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -825,7 +825,9 @@ under **Admin → Control Center → Applications → Demo space**.
    it and mark it as done.
 2. **My team**: Issa Exemple is blocked; read why. Give a task to Awa Exemple for tomorrow.
 3. **Administration → Demo → Employees**: open Mireille Exemple and tick **First-week
-   check-in**. Press **Onboarding** to see who starts soon.
+   check-in**. Close it and press **Starting soon**: Paul Exemple.
+
+![My team in the demo: one person is blocked, one is late](/images/guide/demo/work-team.en.png)
 
 *Exercise:* move the blocked task from Issa to Bruno Exemple, then **Start again**. Who has it
 now? (Issa again.)
@@ -2244,3 +2246,4 @@ switch to the class lists (whole process)".
 | 1.104 | 2027-01-02 | Zebron platform team (written with Claude) | Assets & Inventory, seventh part: press the card Your data to open it. Owner approval needed |
 | 1.105 | 2027-01-02 | Zebron platform team (written with Claude) | Module 11: employees and tasks in the demo (staging only). Owner approval needed |
 | 1.106 | 2027-01-02 | Zebron platform team (written with Claude) | Module 18, seventh part: the demo school (staging only). Owner approval needed |
+| 1.107 | 2027-01-02 | Zebron platform team (written with Claude) | Module 11: picture of My team in the demo; the right button for who starts soon. Owner approval needed |

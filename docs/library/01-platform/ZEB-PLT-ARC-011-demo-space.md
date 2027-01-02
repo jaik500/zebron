@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-011
 title: "Demo space: example data in every application, switched on and off (plan)"
 application: Platform
 type: Architecture
-version: 0.11
+version: 0.12
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -336,7 +336,26 @@ The first part of phase 3, asked for by the owner on 2 January 2027. Appointment
 | Be charged, count in figures | The shared checks of phase 1; neither has a counter of its own | |
 | Daily jobs | The 7:00 message: left out. The deletion of old employee records finds none: nobody in the example has left | `demo-space.test.ts` |
 
-@@CHECKED@@
+### What was checked, and what was not
+
+On staging, 2 January 2027, signed in as the owner of three test organizations (Douala Supermarket, Boutique Essai Départ, Training Test Boutique):
+
+| Checked | Result |
+| --- | --- |
+| Switch on, with the four examples; both links in **Administration → Demo** | Right. Under a minute and a half each time |
+| Today, My team and Employees at 375 pixels; the same pages at 1280 pixels | Right, nothing wider than the screen. Today was seen at 1280 in English, My team and Employees in French |
+| Examples in English and in French | Right. They follow the organization's default language, not the page's |
+| Steps of the lesson: finish the late task, give Awa a task, move the blocked task to Bruno, tick a step for Mireille | Right. The lesson named a wrong button (**Onboarding** instead of **Starting soon**): corrected |
+| Post a job from the demo | Not possible. The page said that only owners may do it, also to the owner: it now says ZPLT-DEM-001 (the new text was not seen on staging when this was written) |
+| **Start again** | The examples came back; the task given to Awa was gone |
+| **Switch off** | Off in two organizations; kept for 30 days |
+| The real organization | No invented person in its My team or Employees |
+| The bell of the person who did all this | The same number before and after |
+
+Automatic: 33 integration tests (demo, with EduCore, and My work) with the emulator, and the unit tests.
+
+Not checked by a person: an account that is only a manager or staff, and a demo that is off seen by an owner who is not a platform administrator (the account used is one, and still sees it); the 7:00 message on a real morning; the deletion after 30 days; a real phone; dark mode; 320 pixels. Integration tests cover the message, the deletion and the members.
+
 ## 17. EduCore as built (2 January 2027, staging only)
 
 The owner asked for the school's examples now, before the rest of phases 3 and 4. `functions/src/demo/demo-educore.ts`.
@@ -377,3 +396,4 @@ The owner asked for the school's examples now, before the rest of phases 3 and 4
 | 0.9 | 2027-01-02 | Zebron platform team (written with Claude) | Phase 2 released on zebron.org: the demo till's address there |
 | 0.10 | 2027-01-02 | Zebron platform team (written with Claude) | Section 16: Employees and My work as built (staging only) |
 | 0.11 | 2027-01-02 | Zebron platform team (written with Claude) | Section 17: the school, built on staging on the owner's word, before phases 3 and 4 |
+| 0.12 | 2027-01-02 | Zebron platform team (written with Claude) | Section 16: what was checked on staging, and what was not |
