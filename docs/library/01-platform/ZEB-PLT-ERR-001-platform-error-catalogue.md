@@ -1081,7 +1081,7 @@ same number inside, so it never becomes two orders.
 | 0.17 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-QUZ-057 and 058 are on zebron.org (ZEB-PLT-RN-180) |
 | 0.18 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-DEM-001 to 007: the demo space (staging only) |
 | 0.19 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-DEM-001 to 007 are on zebron.org |
-| 0.20 | 2027-01-02 | Zebron platform team (written with Claude) | ZPLT-RSK-001 to 024: Risk It or Keep It (staging only) |
+| 0.20 | 2027-01-02 | Zebron platform team (written with Claude) | ZPLT-RSK-001 to 024: Risk It or Keep It (closed until its questions are checked) |
 | 0.21 | 2027-01-02 | Zebron platform team (written with Claude) | ZORD-ACC, ZORD-SET and ZORD-ORD: shop orders (staging only) |
 | 0.22 | 2027-01-02 | Zebron platform team (written with Claude) | ZPLT-DEM-001: also when posting a job from a demo |
 | 0.23 | 2027-01-02 | Zebron platform team (written with Claude) | ZPLT-DEM-001: also for the invitation of a parent in the demo school (staging only) |

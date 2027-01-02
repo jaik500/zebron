@@ -17,7 +17,7 @@ language: en
 
 # Zebron Games: question bank, riddles, Risk It or Keep It, and live games (plan)
 
-**Status:** a plan. Built so far: sections 4.1 and 4.2 (released), the riddles of section 4 (released), and Risk It or Keep It (section 5, staging only). The decisions are in section 12.
+**Status:** a plan. Built so far: sections 4.1 and 4.2 (released), the riddles of section 4 (released), and Risk It or Keep It (section 5, on zebron.org, closed until its questions are checked). The decisions are in section 12.
 
 ## 1. Summary for the owner
 

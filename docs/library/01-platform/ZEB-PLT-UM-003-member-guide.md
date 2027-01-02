@@ -805,7 +805,7 @@ week; the page says when the next one opens.
 
 ![The winners, shown by nickname, with their numbers](/images/guide/quiz/winners.en.png)
 
-### Risk It or Keep It (staging only)
+### Risk It or Keep It (closed until its questions are checked)
 
 A game of eight questions, each harder than the one before, for people of 15 and
 over. Open the **Quizzes** page (`/community/quiz/all`) and press **Risk It or
@@ -1104,5 +1104,5 @@ a few seconds, then press **Try Again**. If it stays, ask your organization.
 | 1.116 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
 | 1.117 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
 | 1.118 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
-| 1.119 | 2027-01-02 | Zebron platform team (written with Claude) | §9: Risk It or Keep It (staging only). Owner approval needed |
+| 1.119 | 2027-01-02 | Zebron platform team (written with Claude) | §9: Risk It or Keep It (closed until its questions are checked). Owner approval needed |
 | 1.120 | 2027-01-02 | Zebron platform team (written with Claude) | §7: ordering from a shop (staging only). Owner approval needed |

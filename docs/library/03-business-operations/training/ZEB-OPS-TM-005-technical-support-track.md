@@ -446,7 +446,7 @@ contact to the Zebron owner.
 | Delete a pupil | Not possible from the screen. **Mark as left**, reason **Added by mistake** |
 | A teacher sees another class | Escalate as urgent (security), with the school and the class, without names of pupils |
 
-### Risk It or Keep It questions (staging only)
+### Risk It or Keep It questions (closed until its questions are checked)
 
 | Question | Answer |
 | --- | --- |
@@ -1016,7 +1016,7 @@ number of sales, exact message, and "nothing was cleared".
 | 1.48 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space (staging only). Owner approval needed |
 | 1.49 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |
 | 1.50 | 2027-01-02 | Zebron platform team (written with Claude) | The demo till (staging only). Owner approval needed |
-| 1.51 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |
+| 1.51 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (closed until its questions are checked). Owner approval needed |
 | 1.52 | 2027-01-02 | Zebron platform team (written with Claude) | The demo till is on zebron.org. Owner approval needed |
 | 1.53 | 2027-01-02 | Zebron platform team (written with Claude) | Online orders of a shop (staging only). Owner approval needed |
 | 1.54 | 2027-01-02 | Zebron platform team (written with Claude) | The demo school (staging only). Owner approval needed |

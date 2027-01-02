@@ -458,7 +458,7 @@ transmettez le contact au propriétaire de Zebron.
 | Supprimer un élève | Impossible à l’écran. **Marquer comme parti**, raison **Ajouté par erreur** |
 | Un enseignant voit une autre classe | Transmettez en urgence (sécurité), avec l’école et la classe, sans noms d’élèves |
 
-### Questions sur Tu gardes ou tu risques ? (staging seulement)
+### Questions sur Tu gardes ou tu risques ? (fermé tant que ses questions ne sont pas vérifiées)
 
 | Question | Réponse |
 | --- | --- |
@@ -1048,7 +1048,7 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.48 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.49 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.50 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | La caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
-| 1.51 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |
+| 1.51 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (fermé tant que ses questions ne sont pas vérifiées). Approbation du propriétaire nécessaire |
 | 1.52 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | La caisse de démo est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.53 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Commandes en ligne d’une boutique (staging seulement). Approbation du propriétaire nécessaire |
 | 1.54 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | L’école de démo (staging seulement). Approbation du propriétaire nécessaire |

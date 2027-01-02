@@ -225,7 +225,7 @@ security.
 - Weekly quiz (`functions/src/weekly-quiz*.ts`), all server-only: `pickSettings`,
   `pickWeekly/{id}` (+ private, entries, numbers, opens), `pickPlayers`, `pickNames`,
   `pickPrizePoints`, `pickTotals`, `pickReports`, `pickAudit`
-- Risk It or Keep It (`functions/src/ladder*.ts`, staging only), all server-only:
+- Risk It or Keep It (`functions/src/ladder*.ts`, on zebron.org, closed until the questions are checked), all server-only:
   `ladderSettings`, `ladderBank` (the questions; **never in the code, which is
   public**), `ladderPlayers`, `ladderWeeks/{week}/ladderPlaces` (90 days),
   `ladderStats`, `ladderReports`; nickname and age in `pickPlayers`
