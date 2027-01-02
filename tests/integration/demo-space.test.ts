@@ -31,6 +31,8 @@ const code = (promise: Promise<unknown>) => promise.then(() => "allowed", (error
 const db = () => getFirestore();
 const pos = () => getFirestore("zebron-pos");
 const member = async (uid: string) => (await db().doc(`organizationMemberships/${uid}_${DEMO}`).get()).data() as Result | undefined;
+/** The demo's shop: a new id at every filling. */
+const shopId = async () => (await pos().collection(`tenants/${DEMO}/stores`).get()).docs.map((item) => item.id).find((id) => id.startsWith("demo-shop-")) as string;
 const bells = async () => (await db().collectionGroup("notifications").get()).size;
 /** Every document below a document. */
 async function everything(path: any): Promise<string[]> {
@@ -86,8 +88,9 @@ describe("demo space", () => {
     const orders = (await pos().collection(`tenants/${DEMO}/purchaseOrders`).get()).docs.map((item) => item.get("status")).sort();
     expect(orders).toEqual(["issued", "partly_received"]);
     // The application works on it like on any other organization.
-    const rice = (await pos().doc(`tenants/${DEMO}/items/rice`).get()).get("stocked")["demo-shop"];
-    await stock("manager", "stockMove", { kind: "damaged", storeId: "demo-shop", requestId: "x1", note: "Broken", lines: [{ productId: rice, qty: 1 }] });
+    const shop = await shopId();
+    const rice = (await pos().doc(`tenants/${DEMO}/items/rice`).get()).get("stocked")[shop];
+    await stock("manager", "stockMove", { kind: "damaged", storeId: shop, requestId: "x1", note: "Broken", lines: [{ productId: rice, qty: 1 }] });
     // Nobody's bell rang, and the real stock is as it was.
     expect(await bells()).toBe(0);
     expect(await everything(pos().doc(`tenants/${ORG}`))).toEqual([`tenants/${ORG}/items/real`]);
@@ -173,6 +176,82 @@ describe("demo space", () => {
     expect((await pos().doc(`tenants/${ORG}/items/real`).get()).exists).toBe(true);
     expect((await db().collection("organizationMemberships").where("organizationId", "==", ORG).get()).size).toBe(5);
   }, 90_000);
+
+  describe("with the till", () => {
+    beforeEach(() => db().doc("platformConfig/demoSpace").set({ on: true, applications: ["pos", "assets-inventory"] }));
+
+    it("fills a shop that has sold for 30 days, and the figures agree", async () => {
+      const started = Date.now();
+      await call("owner", "on");
+      console.log("with the till, filled in ms:", Date.now() - started);
+      const documents = await everything(pos().doc(`tenants/${DEMO}`));
+      console.log("with the till, documents:", documents.length);
+      const shop = await shopId();
+      const store = pos().doc(`tenants/${DEMO}/stores/${shop}`);
+      const own = documents.filter((path) => /\/(sales|stockMovements|refunds|tillEvents|dayCloses|registers|settings)\//.test(path));
+      expect(own.length).toBeGreaterThan(600);
+      expect(own.length).toBeLessThan(1500);
+      expect((await pos().doc(`tenants/${DEMO}`).get()).data()).toMatchObject({ active: true, inventory: true, tillCheckOff: [shop] });
+      expect((await db().doc(`organizations/${DEMO}/applications/pos`).get()).get("status")).toBe("active");
+      expect((await store.collection("settings").doc("store").get()).data()).toMatchObject({ code: "DEMO", niu: "", rccm: "" });
+
+      // The ledger and the stock agree for every product.
+      const change = new Map<string, number>();
+      for (const item of (await store.collection("stockMovements").get()).docs) change.set(item.get("productId"), (change.get(item.get("productId")) ?? 0) + item.get("change"));
+      for (const product of (await store.collection("products").get()).docs) {
+        expect(product.get("stock"), product.id).toBeCloseTo(change.get(product.id) as number, 3);
+        expect(product.get("price"), product.id).toBeGreaterThan(0);
+        expect(product.get("active")).toBe(true);
+      }
+
+      // The Performance page counts the same sales.
+      const sales = (await store.collection("sales").get()).docs;
+      const to = new Date(Date.now() - DAY).toISOString().slice(0, 10);
+      const from = new Date(Date.now() - 20 * DAY).toISOString().slice(0, 10);
+      const figures = await stock("manager", "salesFigures", { period: "custom", from, to });
+      const shown = (figures.stores[0].figures.now as Result[]).length;
+      expect(figures.preparing).toBe(false);
+      expect(shown).toBeGreaterThan(0);
+      expect(sales.length).toBeGreaterThan(200);
+      expect(await bells()).toBe(0);
+      expect(await everything(pos().doc(`tenants/${ORG}`))).toEqual([`tenants/${ORG}/items/real`]);
+    }, 90_000);
+
+    it("gives the shop a new id at every start, and deletes the till's records with the demo", async () => {
+      await call("owner", "on");
+      const first = await shopId();
+      await pos().doc(`tenants/${DEMO}/stores/${first}/sales/mine`).set({ total: 1 });
+      await call("owner", "restart");
+      const second = await shopId();
+      expect(second).not.toBe(first);
+      expect(await everything(pos().doc(`tenants/${DEMO}/stores/${first}`))).toEqual([]);
+      expect((await pos().doc(`tenants/${DEMO}`).get()).get("tillCheckOff")).toEqual([second]);
+
+      await call("owner", "off");
+      expect((await pos().doc(`tenants/${DEMO}`).get()).get("active")).toBe(false);
+      expect(await runDemoSpaceDaily(Date.now() + 31 * DAY)).toMatchObject({ deleted: 1 });
+      expect(await everything(pos().doc(`tenants/${DEMO}`))).toEqual([]);
+    }, 90_000);
+
+    it("works without Assets & Inventory, and lets staff sell when they may enter", async () => {
+      await db().doc("platformConfig/demoSpace").set({ on: true, applications: ["pos"] });
+      await call("owner", "allowStaff", { allow: true });
+      await call("owner", "on");
+      expect((await pos().doc(`tenants/${DEMO}`).get()).data()).toMatchObject({ active: true, inventory: false });
+      expect((await pos().collection(`tenants/${DEMO}/stores/${await shopId()}/products`).get()).size).toBe(26);
+      expect(await member("staff")).toMatchObject({ active: true, canUseTill: true });
+      expect((await member("manager"))?.canUseTill).toBeUndefined();
+    }, 90_000);
+
+    it("asks for a refill when the till is added to a demo that was filled without it", async () => {
+      await db().doc("platformConfig/demoSpace").set({ on: true, applications: ["assets-inventory"] });
+      await call("owner", "on");
+      await call("owner", "off");
+      await db().doc("platformConfig/demoSpace").set({ on: true, applications: ["assets-inventory", "pos"] });
+      await call("owner", "on");
+      expect((await pos().collection(`tenants/${DEMO}/stores/${await shopId()}/sales`).limit(1).get()).empty).toBe(false);
+    }, 90_000);
+  });
 
   it("deletes nothing that is not marked as a demo", async () => {
     await call("owner", "on");
