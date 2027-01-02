@@ -298,7 +298,7 @@ With the owner of the demo school in the demo till, and at the same time the own
 | Database work to prepare it | About 1,300 writes and a few hundred reads, counted from the code and the records: well under one US cent |
 | Hosting site | Free |
 
-Found and corrected: a demo that was switched off was called "not switched on … Contract & Billing". It now says ZPOS-DEM-002, and the page looks again by itself for two minutes, so a demo that is being filled opens alone.
+Found and corrected: a demo that was switched off was called "not switched on … Contract & Billing". It now says ZPOS-DEM-002. The page also looks again by itself for two minutes, with the person's newest roles, so a demo that is switched on or filled meanwhile opens alone (checked on staging).
 
 **Not checked:** a real tablet; opening the demo till without any connection (the test browser cannot keep a site for offline use, and offline was simulated in the page); the final press on **Close the day** (the test browser cannot answer its question; the figures before it, and the report of a closed day, were right); a real receipt printer; a cashier's own sign-in (automatic tests only).
 
