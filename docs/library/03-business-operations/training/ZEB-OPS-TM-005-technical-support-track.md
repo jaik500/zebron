@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.49
+version: 1.52
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -429,6 +429,8 @@ contact to the Zebron owner.
 | Staff do not see what was written on About our school | It is a draft: the editor presses **Publish**. Or the section is hidden or for the editors only, or the whole page is switched off (**Show this page to staff**) |
 | My stock is gone, or my sales are wrong, and there is a yellow band | They are in the demo. **Go to my organization**. What they typed in the demo cannot be moved |
 | The demo says ZPLT-DEM-002, 003 or 004 | 002: wait a minute. 003: **Switch on** again. 004: the demo space is off in the Control Center |
+| The demo till says ZPOS-DEM-001, 002 or 003 | 001: the wrong address; use the button under the message. 002: the demo is off, or staff may not use it. 003: wait a minute, then reload |
+| My practice sales are gone from the demo till | Someone chose **Start again** or **Switch off**. Ask whether the screen had the yellow band. Without the band it is the real till: treat it as urgent |
 | I cannot change About our school (ZPLT-ABT-001) | The owner or an administrator names the person under **Who may edit this page** |
 | I do not see the card **My work** | It needs the Staff role or higher in that organization |
 | A colleague is not in the list when I give a task | The person is a member, not staff. A manager gives them the Staff role, if they work there |
@@ -437,6 +439,19 @@ contact to the Zebron owner.
 | Staff: no reminder before my appointment | It comes 15 to 20 minutes before, only for **confirmed** appointments, to the person booked, and not once **Arrived** is pressed. Check the sign-in email under **Staff** and that the person still has the Staff role. On the phone: phone notifications on, **Bookings** on |
 | Delete a pupil | Not possible from the screen. **Mark as left**, reason **Added by mistake** |
 | A teacher sees another class | Escalate as urgent (security), with the school and the class, without names of pupils |
+
+### Risk It or Keep It questions (staging only)
+
+| Question | Answer |
+| --- | --- |
+| My connection failed and I lost | The clock is on the server and goes on. Support cannot give a game or points back |
+| I closed the page while choosing. Are my points gone? | No. They are kept and count in the ranking |
+| I cannot start a fourth game (ZPLT-RSK-006) | Three games a day. The new day begins at midnight, Cameroon time |
+| "This game is for people of 15 and over" (ZPLT-RSK-004) | The age given once stays. Support does not change it |
+| I scored in every game, why is my total lower? | Only the best game of each day counts, and the four best days of the week |
+| I have seen this question before | After about ten days of playing every day, the easy questions begin to come back |
+| What can I win? | A place in the ranking. The points are worth no money |
+| A question is wrong | **Report this question**, under the answer. Tell a platform administrator the same day |
 
 ### Quiz of the Week questions
 
@@ -994,3 +1009,6 @@ number of sales, exact message, and "nothing was cleared".
 | 1.47 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
 | 1.48 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space (staging only). Owner approval needed |
 | 1.49 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |
+| 1.50 | 2027-01-02 | Zebron platform team (written with Claude) | The demo till (staging only). Owner approval needed |
+| 1.51 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |
+| 1.52 | 2027-01-02 | Zebron platform team (written with Claude) | The demo till is on zebron.org. Owner approval needed |

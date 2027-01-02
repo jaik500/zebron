@@ -28,7 +28,6 @@ import {getStorage} from "firebase-admin/storage";
 import * as logger from "firebase-functions/logger";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
 import {onSchedule} from "firebase-functions/v2/scheduler";
-import {isProduction} from "../environment";
 import {Home, dataHome} from "../inventory/inventory-store";
 import {OrganizationCaller, loadOrganizationCaller, recordOrganizationEvent} from "../organization-caller";
 import {requirePlatformAdministrator} from "../platform-admin-authorization";
@@ -48,8 +47,8 @@ export const DEMO_SETS: Record<string, {version: number; fill: (home: Home, lang
   "pos": {version: POS_SET_VERSION, fill: fillPos},
 };
 
-/** The applications this environment offers. The demo till has no web address on zebron.org yet, so it is not offered there (pos-address.ts, DEMO_POS_URLS). */
-export const offeredSets = (production = isProduction()): string[] => Object.keys(DEMO_SETS).filter((id) => !(production && id === "pos"));
+/** The applications a demo can have. The till opens at an address of its own (pos-address.ts, DEMO_POS_URLS). */
+export const offeredSets = (): string[] => Object.keys(DEMO_SETS);
 
 /** Documents outside the demo's own folders that carry its organizationId. */
 const LOOSE_COLLECTIONS = ["organizationMemberships", "organizationInvitations", "organizationServiceRequests", "supportTickets"];

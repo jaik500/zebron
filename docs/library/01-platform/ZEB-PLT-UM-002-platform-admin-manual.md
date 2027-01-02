@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.54
+version: 1.57
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -105,7 +105,10 @@ address that you can bookmark.
   closed: tick at least one application with examples." Then owners and administrators find **Administration →
   Demo**. Switched off here, nobody can start a demo; demos already on stay
   open. The card also counts the demos. Demos are not in Admin → Organizations,
-  nor in the numbers of organizations and use.
+  nor in the numbers of organizations and use. **Zebron POS** is in the list
+  too, unticked at first: the till of the demos opens at
+  https://zebron-pos-demo.web.app. Ticking it does not offer the real till to
+  anybody. A demo already on gets a new application at its next **Start again**.
 - **Settings**: one card for every admin page, grouped by application. Search
   or filter.
 - **Operational Monitoring**: system health, operational events (acknowledge
@@ -637,6 +640,28 @@ once (**Settings**). Members who have two or more to play see the page
   member under **Prizes** → **One member**, then **Pay everything** or
   **Points given up**, and delete the account afterwards.
 
+### Risk It or Keep It (staging only)
+
+**Admin → Risk It or Keep It** (`/admin/risk-it`) runs the game of ZEB-PLT-UM-003 §9.
+
+1. **Load a file**: the questions are in a spreadsheet saved as **CSV UTF-8**, in
+   English and French, with a number (`R1-01`), a round from 1 to 8 and a subject.
+   The new list takes the place of the old one, and the game closes.
+2. A person other than the writer, ideally a teacher, checks every question in
+   both languages.
+3. Write that person's name under **Who checked the questions?** and press
+   **Open the game**. Each round needs at least 10 questions in use.
+4. Read **Reports** the same day. **Withdraw the question** stops it at once.
+   After a correction, load the file again with the same number, then **Use again**.
+5. **Close the game** stops new games; a game already begun can be finished.
+
+![Admin: the game is closed until the name of the person who checked the questions is written](/images/guide/risk-it/admin.en.png)
+
+Whoever shows, downloads or loads the questions, or opens the game, can still play but has no place in
+the ranking. **Keep the file private**: it holds the answers. Never put it in the
+code, a post or a shared folder. **Figures** shows each week's people, games, and
+where players kept or lost.
+
 ## 12. Resource listings
 
 **Admin → Resources**:
@@ -948,3 +973,6 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.52 | 2027-01-01 | Zebron platform team (written with Claude) | §4: the switch of the demo space (staging only). Owner approval needed |
 | 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §4: the switch of the demo space is on zebron.org. Owner approval needed |
 | 1.54 | 2027-01-02 | Zebron platform team (written with Claude) | §4: the demo space card warns when no application is ticked. Owner approval needed |
+| 1.55 | 2027-01-02 | Zebron platform team (written with Claude) | §4: Zebron POS in the demo space (staging only). Owner approval needed |
+| 1.56 | 2027-01-02 | Zebron platform team (written with Claude) | §11: Admin → Risk It or Keep It (staging only). Owner approval needed |
+| 1.57 | 2027-01-02 | Zebron platform team (written with Claude) | §4: Zebron POS in the demo space, on zebron.org. Owner approval needed |
