@@ -263,6 +263,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | ZEB-POS-ARC-004 | Report a problem from the till (plan) | 0.4 | Draft (decisions accepted 26 December 2026; phase 1 live) | Internal | en | — | `02-applications/pos/ZEB-POS-ARC-004-report-a-problem.md` |
 | ZEB-POS-ERR-001 | Error catalogue (approved tills, demo till, sales sync, printer, connection) | 0.5 | Draft | Internal | en | — | `02-applications/pos/ZEB-POS-ERR-001-error-catalogue.md` |
 | ZEB-POS-SOP-001 | Opening a store for the day | — | Planned | Public | fr, en | — | — |
+| ZEB-POS-COM-001 | Zebron POS: letter to the lawyer about the data of shops | 0.1 | Draft (not sent; the owner signs and sends it) | Internal | fr, en | — | `02-applications/pos/ZEB-POS-COM-001-letter-to-the-lawyer.md` |
 
 ### RondConnect
 
@@ -305,6 +306,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | ZEB-OPS-SOP-002 | Incident management | 1.3 | Approved | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-002-incident-management.md` |
 | ZEB-OPS-SOP-004 | Set up a company laptop or tablet | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-004-set-up-company-device.md`, `.fr.md` |
 | ZEB-OPS-SOP-005 | When an employee leaves (access and devices) | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-005-employee-leaves.md`, `.fr.md` |
+| ZEB-OPS-SOP-006 | Choose and start the first pilot shop (one-page checklist) | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-006-first-pilot-shop.md`, `.fr.md` |
 
 ### Staff training kit
 
