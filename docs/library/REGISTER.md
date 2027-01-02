@@ -301,6 +301,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | ZEB-OPS-SOP-002 | Incident management | 1.3 | Approved | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-002-incident-management.md` |
 | ZEB-OPS-SOP-004 | Set up a company laptop or tablet | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-004-set-up-company-device.md`, `.fr.md` |
 | ZEB-OPS-SOP-005 | When an employee leaves (access and devices) | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-005-employee-leaves.md`, `.fr.md` |
+| ZEB-OPS-SOP-006 | Choose and start the first pilot shop (one-page checklist) | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-006-first-pilot-shop.md`, `.fr.md` |
 
 ### Staff training kit
 
