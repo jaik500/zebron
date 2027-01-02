@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.66
+version: 1.68
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -92,6 +92,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Communities and groups | Official hubs, and circles made by members | Signed-in people | /community/groups | ✔ | 9 | UM-003 §9 |
 | Rewards | Points campaign for Cameroon, only while one is open | Members in Cameroon | /rewards | ✔ | 9 | UM-003 §9 |
 | Quiz of the Week | A few questions, one try, badges; prizes are not switched on. 3 to 20 questions, True or false; several quizzes, some with a sponsor | Signed-in people | /community/quiz | ✔ | 9 | UM-003 §9 |
+| Risk It or Keep It | Eight questions, each harder; keep the points or risk them; a ranking each week. 15 and over | Signed-in people | /community/risk-it | S | 9 | UM-003 §9 |
 | Market | Members sell goods; no payment on Zebron | Sellers 18+ | /market | ✔ | 10 | UM-003 §7 |
 | Adjust photo (Market) | Crop, zoom, turn or show the whole photo of an item, before or after publishing | Sellers 18+ | /market/sell, My items → Edit | ✔ | 10 | UM-003 §7 |
 | Services | Members offer services; no payment on Zebron | Sellers 15+ in Cameroon, 18+ elsewhere | /services | ✔ | 10 | UM-003 §7 |
@@ -122,6 +123,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Supplier invoices, saved pictures of the map, "Found this item?" | Compare an invoice with the order and delivery; see what changed; a public page for whoever finds an item | Managers; administrators accept and save pictures; the owner switches the page on | A purchase order; an item → **Map**; **Found items** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §13, §15, §16 |
 | Your data: export and delete the inventory (POS had it already) | A zip of everything with the photos; deletion after 30 days, cancelled at any time before | Owner and administrators export; only an owner deletes | **Administration → Your data** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §14 |
 | Demo space | A second organization with invented data to try Assets & Inventory; on, off, start again; free | Owner, administrators; managers may enter, staff if the owner allows it | **Administration → Demo** | ✔ | 11 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
+| Demo till | The demo's own till at its own web address: prices, 30 days of sales; works offline; never touches the real shop | The same people as the demo space; staff when the owner allows it | In the demo: **Zebron POS → Open Zebron POS** | **S** | 13 | POS manual §4 |
 | Application access | Choose the lowest role that may see, open, change and delete in Zebron POS and Assets & Inventory; stricter than the role rules, never wider | Owner, administrators | **Administration → Application access** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Approved tills and **Can use the till** | One approved device per till; a tick for each Staff person who sells; late sales are marked for review | Managers approve; owner and administrators switch the check on | Till: **Tills**; **Administration → Staff & Access Management** | ✔ | 13 | POS manual §10 |
 | Report a problem from the till | Printer, scanner, payment, price: a ticket to the shop's managers without losing the sale; waits on the till without internet | Everyone at the till; managers answer, or choose Zebron Support | Till: **⋮ → Report a problem**; **Administration → Support Tickets** | ✔ | 13 | POS manual §17 |
@@ -153,6 +155,7 @@ For organizations:
 | Moderation | Reports on posts, groups, services, items | Platform administrators | RondConnect, Groups, Services, Market cards | ✔ | 15 | UM-002 §11 |
 | Control Center, country profiles | Status, switches, security, emergency numbers | Platform administrators | /admin/configuration | ✔ | 15 | UM-002 §4, §5 |
 | Pick a Number (weekly quiz) | Prepare quizzes, see who qualified, answer reports; number of questions and choices, corrections, past quizzes; import from a spreadsheet; other quizzes and sponsors | Platform administrators | /admin/quiz | ✔ | 15 | UM-002 §11 |
+| Risk It or Keep It | Load the questions, say who checked them, open or close the game, answer reports, read the figures | Platform administrators | /admin/risk-it | S | 15 | UM-002 §11 |
 | Subscriptions | Start a subscription, record a payment received outside Zebron, invoices and receipts, pause after 7 extra days | Platform administrators | /admin/subscriptions | S | 15 | UM-002 §6 |
 | Prices | Packages and prices on the public page /pricing: draft, preview, publish | Platform administrators; the Zebron owner decides the prices | /admin/pricing | ✔ | 15 | UM-002 §4 |
 | Resources, jobs, content | Listings, jobs, blog, articles, home page look | Platform administrators | Admin dashboard | ✔ | 15 | UM-002 §8, §9, §12 |
@@ -247,3 +250,5 @@ For organizations:
 | 1.64 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |
 | 1.65 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
 | 1.66 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
+| 1.67 | 2027-01-02 | Zebron platform team (written with Claude) | Demo till (staging only). Owner approval needed |
+| 1.68 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |

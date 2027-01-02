@@ -547,6 +547,38 @@ bien réagir à un signalement.
 
    ![Une question du quiz avec quatre choix ; le choix fait est en vert](/images/guide/quiz/play.fr.png)
 
+**Formation : Tu gardes ou tu risques ? (staging seulement, 15 minutes)**
+
+**Pour :** l’assistance et les administrateurs de la plateforme. **Ensuite, vous
+saurez** expliquer le jeu, charger ses questions, l’ouvrir, le fermer et traiter un
+signalement. **Il faut :** le site de staging et le fichier privé des questions.
+
+1. Admin → **Risk It or Keep It** → **Load a file**. La page indique **The game is closed**.
+2. Sous **Who checked the questions?**, écrivez le nom de la personne qui les a
+   vraiment vérifiées, puis **Open the game**.
+3. Comme membre : page **Quiz** → **Tu gardes ou tu risques ?** → votre âge →
+   **Commencer la partie**. 30 secondes par question, puis **Garder mes points** ou
+   **Risquer**.
+
+   ![Après une bonne réponse : 400 points, la matière de la question suivante, et les deux boutons pour garder ou risquer](/images/guide/risk-it/choice.fr.png)
+
+4. Sous la réponse, appuyez sur **Signaler cette question**. Dans Admin → **Reports** →
+   **Withdraw the question** → **Close the report**.
+5. **Close the game**. La carte disparaît de la page **Quiz** en une demi-minute environ.
+
+**Exercice (staging), à deux :** votre binôme joue trois parties : une gardée, une
+perdue, une quittée pendant le choix. Dites avant de regarder quels points montre le
+classement. Fermez ensuite le jeu et regardez ce que voit votre binôme.
+
+**Erreurs fréquentes :** ouvrir le jeu avec des questions que personne n’a
+vérifiées ; envoyer le fichier des questions par email ou messagerie ; attendre sa
+place dans le classement après avoir vu les réponses.
+
+**Vérifiez-vous :** 1. Que se passe-t-il si l’on part pendant le choix ? *Les points
+sont gardés.* 2. Quelle partie du jour compte ? *La meilleure.* 3. Pourquoi le jeu se
+ferme-t-il quand on charge un fichier ? *Quelqu’un doit d’abord vérifier les nouvelles
+questions.* 4. Les points s’échangent-ils contre de l’argent ? *Non, jamais.*
+
 **Exercice (staging)**, à deux
 
 1. Publiez, commentez, connectez-vous et écrivez un message à votre binôme.
@@ -960,8 +992,38 @@ caissiers ? Il ne le faut pas : les ventes sont enregistrées au nom de la perso
 connectée. 2. Internet est coupé et l'équipe change. Que conseillez-vous ? Ne pas se
 déconnecter : chaque connexion demande internet. 3. Un magasin vous demande de créer le
 mot de passe d'un caissier. Que répondez-vous ? Non : le caissier le choisit, et Zebron
-ne le demande jamais. 4. Y a-t-il un mode d'entraînement ? Non. Sur zebron.org, chaque
-vente est réelle.
+ne le demande jamais. 4. Y a-t-il un mode d'entraînement ? Pas sur la vraie
+caisse : chaque vente est réelle. La caisse de démo sert à s’exercer (ci-dessous).
+
+**La caisse de démo (20 minutes)**
+
+*Pour :* les formateurs et l’assistance. À la fin, vous pouvez montrer la caisse de démo à
+un client, et dire quelle caisse il a devant lui.
+
+*Il faut :* une organisation de démonstration dont la démo est activée, avec Zebron POS
+coché sous **Admin → Control Center → Applications → Espace de démo**.
+
+*Démonstration :* dans la démo, **Zebron POS → Ouvrir Zebron POS** ; connectez-vous encore
+une fois. Montrez la bande jaune et la barre brune. Vendez du riz en espèces : le reçu
+porte le mot DEMO. Coupez le Wi-Fi, vendez, rallumez-le. Comme gérant : **Mobile money**
+(deux jours attendent), **Clôturer la journée** avec 20000 comme fonds de caisse,
+**Performance**. Ouvrez ensuite la vraie caisse à côté : aucune de ces ventes n’y est.
+
+![Une vente dans la caisse de démo, sous la bande jaune](/images/guide/demo/till-sale.fr.png)
+
+*Exercice :* laissez la caisse de démo ouverte et faites une vente sans connexion. Dans
+une autre fenêtre, **Administration → Démo → Recommencer**. Reconnectez la caisse. Que
+devient la vente ? Ouvrez ensuite l’adresse du vrai magasin avec la démo, et l’adresse de
+la démo avec le vrai magasin : lisez les deux messages.
+
+*Vérification :* 1. La démo utilise-t-elle un nom de caisse ou un numéro de reçu du
+magasin ? Non. 2. Où est passée la vente de démo non envoyée ? Elle a été refusée et
+supprimée de la tablette. 3. Pourquoi une deuxième connexion ? La caisse de démo a sa
+propre adresse web, qui sépare les deux sur la même tablette. 4. Un caissier a vendu à un
+vrai client dans la démo. Que conseillez-vous ? Refaire la vente sur la vraie caisse avec
+le gérant, et donner au client le vrai reçu.
+
+*Erreur fréquente :* dire qu’elle est sur zebron.org. Elle n’y est pas encore.
 
 **Remboursements et corrections de stock**
 
@@ -2208,4 +2270,7 @@ school, from the switch to the class lists (whole process) ».
 | 1.97 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.98 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.99 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
+| 1.100 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : la caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.101 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |
+| 1.102 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | La caisse de démo est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.104 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire, septième partie : appuyer sur la carte Vos données pour l’ouvrir. Approbation du propriétaire nécessaire |

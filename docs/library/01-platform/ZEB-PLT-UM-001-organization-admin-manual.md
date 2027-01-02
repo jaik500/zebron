@@ -412,6 +412,13 @@ is sent to anyone, and it is free.
 - A demo nobody opens for 60 days is switched off; the owner gets a notice in
   the bell a week before.
 
+**The till in the demo** (when **Administration → Demo** names Zebron POS):
+the invented shop also has a till with prices and 30 days of sales. Open **Zebron POS**
+in the demo. It opens at its own web address and asks you to sign in once more. **Start
+again** and **Switch off** also remove what each tablet kept of the demo, when it is
+online. To let cashiers practise, tick **Staff may use the demo too**. More: the Zebron
+POS manual, §4.
+
 ## 7. Branding (owners and administrators)
 
 1. Open **Administration**, then **Appearance → Show**.
@@ -967,4 +974,6 @@ reason on that page; contact Zebron.
 | 1.57 | 2027-01-01 | Zebron platform team (written with Claude) | §6: two pictures of the demo; its place in the list. Owner approval needed |
 | 1.58 | 2027-01-01 | Zebron platform team (written with Claude) | §6: the demo is on zebron.org, once Zebron has opened it. Owner approval needed |
 | 1.59 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the demo page names its applications. Owner approval needed |
+| 1.60 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the till in the demo (being tested). Owner approval needed |
+| 1.61 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the till in the demo is on zebron.org. Owner approval needed |
 | 1.63 | 2027-01-02 | Zebron platform team (written with Claude) | §14: the card Your data opens and closes. Owner approval needed |

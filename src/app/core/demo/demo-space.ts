@@ -16,6 +16,8 @@ export const realOrganizationId = (id: string | null | undefined): string => (id
 /** The applications with examples: their name, and their first page inside an organization. */
 export const DEMO_APPLICATIONS: Readonly<Record<string, { name: string; path?: string }>> = {
   'assets-inventory': { name: 'Assets & Inventory', path: 'inventory' },
+  // Opens at an address of its own (pos-address.ts), from the demo's dashboard.
+  pos: { name: 'Zebron POS' },
 };
 
 /** What demoSpaceAction answers to an administrator. */

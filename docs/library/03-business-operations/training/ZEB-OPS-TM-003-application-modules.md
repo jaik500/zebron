@@ -517,6 +517,37 @@ correctly to a report.
 
    ![A quiz question with four choices; the chosen one is green](/images/guide/quiz/play.en.png)
 
+**Training: Risk It or Keep It (staging only, 15 minutes)**
+
+**For:** support and platform administrators. **Afterwards you can** explain the game,
+load its questions, open and close it, and answer a report. **You need:** the staging
+site and the private file of questions.
+
+1. Admin → **Risk It or Keep It** → **Load a file**. The game says **The game is closed**.
+2. Under **Who checked the questions?** write the name of the person who really
+   checked them, then **Open the game**.
+3. As a member: **Quizzes** → **Risk It or Keep It** → your age → **Start the game**.
+   30 seconds for a question; then **Keep my points** or **Risk it**.
+
+   ![After a right answer: 400 points, the subject of the next question, and the two buttons to keep or to risk](/images/guide/risk-it/choice.en.png)
+
+4. Under the answer press **Report this question**. Back in Admin → **Reports** →
+   **Withdraw the question** → **Close the report**.
+5. **Close the game**. The card disappears from the **Quizzes** page within about half a minute.
+
+**Exercise (staging), in pairs:** the partner plays three games: one kept, one lost,
+one left during the choice. Say before looking which points the ranking shows. Then
+close the game and check what the partner sees.
+
+**Common mistakes:** opening the game with questions nobody has checked; sending the
+file of questions by email or chat; expecting your own place in the ranking after
+seeing the answers.
+
+**Check yourself:** 1. What happens when somebody leaves during the choice? *The
+points are kept.* 2. Which game of the day counts? *The best one.* 3. Why does the
+game close when a file is loaded? *Somebody must check the new questions first.*
+4. Can points be exchanged for money? *No, never.*
+
 **Exercise (staging)**, in pairs
 
 1. Publish a post, comment, connect, and send a message to your partner.
@@ -902,8 +933,37 @@ show the name in the top bar (on a phone, under the page's name). Then
 recorded under the person signed in. 2. The internet is down and the shift changes.
 What do you advise? Do not sign out: every sign-in needs internet. 3. A shop asks you
 to create a cashier's password. What do you say? No: the cashier chooses it, and
-Zebron never asks for it. 4. Is there a practice mode? No. On zebron.org every sale is
-real.
+Zebron never asks for it. 4. Is there a practice mode? Not on the real till: every sale is
+real. The demo till is for practising (below).
+
+**The demo till (20 minutes)**
+
+*For:* trainers and support. At the end you can show a customer the demo till, and say
+which till they are looking at.
+
+*Needs:* a demo organization whose demo is on, with Zebron POS ticked under **Admin →
+Control Center → Applications → Demo space**.
+
+*Demonstrate:* in the demo, **Zebron POS → Open Zebron POS**; sign in once more. Show the
+yellow band and the brown bar. Sell rice for cash: the receipt says DEMO. Switch the
+Wi-Fi off, sell, switch it on. As manager: **Mobile money** (two days wait), **Close the
+day** with 20000 as the opening float, **Performance**. Then open the real till beside
+it: none of these sales is there.
+
+![A sale in the demo till, under the yellow band](/images/guide/demo/till-sale.en.png)
+
+*Exercise:* leave the demo till open and make one sale without connection. In another
+window, **Administration → Demo → Start again**. Connect the till. What happens to the
+sale? Then open the real shop's address with the demo, and the demo's address with the
+real shop: read both messages.
+
+*Check:* 1. Does the demo use a till name or receipt number of the shop? No. 2. Where did
+the unsent demo sale go? It was refused and removed from the tablet. 3. Why a second
+sign-in? The demo till has its own web address, which keeps both apart on the same tablet.
+4. A cashier sold to a real customer in the demo. What do you advise? Make the sale again
+on the real till with the manager, and give the customer the real receipt.
+
+*Common mistake:* saying that it is on zebron.org. It is not yet.
 
 **Refunds and stock corrections**
 
@@ -2091,4 +2151,7 @@ switch to the class lists (whole process)".
 | 1.97 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |
 | 1.98 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
 | 1.99 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
+| 1.100 | 2027-01-02 | Zebron platform team (written with Claude) | Module 13: the demo till (staging only). Owner approval needed |
+| 1.101 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |
+| 1.102 | 2027-01-02 | Zebron platform team (written with Claude) | The demo till is on zebron.org. Owner approval needed |
 | 1.104 | 2027-01-02 | Zebron platform team (written with Claude) | Assets & Inventory, seventh part: press the card Your data to open it. Owner approval needed |

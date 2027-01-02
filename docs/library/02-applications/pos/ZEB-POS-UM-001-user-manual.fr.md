@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.19
+version: 1.21
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -147,8 +147,42 @@ connecter.
 - **Quand un caissier part**, un gérant le déconnecte de la caisse et désactive
   son accès dans Zebron le jour même.
 
-> La caisse n'a pas de mode d'entraînement : chaque vente est réelle.
-> Entraînez-vous avec un gérant, qui rembourse ensuite la vente.
+> Sur votre vraie caisse, chaque vente est réelle. Entraînez-vous avec un gérant,
+> qui rembourse ensuite la vente, ou dans la caisse de démo (ci-dessous).
+
+### S'entraîner dans la caisse de démo
+
+La démo de votre organisation (Zebron, **Administration → Démo**) a sa propre caisse,
+avec un magasin inventé, des prix et 30 jours de ventes. Rien n’y est réel, et elle ne
+change jamais votre magasin.
+
+1. Dans Zebron, ouvrez l’organisation dont le nom porte **(Démo)**, puis
+   **Zebron POS → Ouvrir Zebron POS**.
+2. Connectez-vous encore une fois : la caisse de démo a **sa propre adresse web**. Le
+   magasin inventé s’ouvre tout seul.
+3. Cherchez la bande jaune : **Démo : rien ici n’est réel. Ne vendez pas à des clients
+   ici.** La barre du haut est brune. Votre vraie caisse n’a pas de bande.
+
+![Une vente dans la caisse de démo, sous la bande jaune](/images/guide/demo/till-sale.fr.png)
+
+- Les reçus et les rapports portent le mot **DEMO**, sans numéro fiscal.
+- Vous pouvez utiliser une tablette de votre vrai magasin. La démo ne lui prend ni nom
+  de caisse ni numéro de reçu. Fermez la démo **avant de servir un client**.
+- Elle marche sans internet, comme la vraie caisse. Les ventes de la démo n’arrivent
+  jamais dans votre magasin, et celles du magasin n’arrivent jamais dans la démo.
+- Quand un administrateur choisit **Recommencer** ou **Désactiver**, chaque tablette
+  supprime ce qu’elle gardait de la démo dès qu’elle est en ligne, même les ventes de
+  démo pas encore envoyées.
+- Le personnel peut l’ouvrir seulement si **Le personnel peut aussi utiliser la démo**
+  est coché.
+
+> **En cas de problème :**
+>
+> - « Cette adresse est réservée aux démos. Votre vraie caisse a sa propre adresse
+>   (ZPOS-DEM-001). » Utilisez le bouton sous le message.
+> - « Il n’y a pas de démo pour vous ici. … (ZPOS-DEM-002). » La démo est désactivée, ou
+>   le personnel n’y a pas accès. Demandez à un administrateur.
+> - « La démo est en préparation. … (ZPOS-DEM-003). » Attendez une minute, puis rechargez.
 
 ### Si votre organisation a limité la caisse
 
@@ -714,3 +748,5 @@ collègue peut cliquer sur **Envoyer maintenant**.
 | 1.17 | 2026-12-31 | Propriétaire de Zebron | Approuvé de 1.15 à 1.17 (« approve the updated manual and staff training ») |
 | 1.18 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 et §17 : **Signaler un problème** depuis la caisse (en test). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.19 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §17 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
+| 1.20 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : s’entraîner dans la caisse de démo (en test). Approbation du propriétaire nécessaire |
+| 1.21 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : la caisse de démo est sur zebron.org. Approbation du propriétaire nécessaire |

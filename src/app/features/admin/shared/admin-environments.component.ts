@@ -16,8 +16,10 @@ interface EnvironmentLink {
  */
 export const ENVIRONMENT_LINKS: readonly EnvironmentLink[] = [
   { label: 'Live Zebron', url: 'https://zebron.org', note: 'Production, real organizations' },
+  { label: 'Live Zebron POS demo', url: 'https://zebron-pos-demo.web.app', note: 'The till of demos on zebron.org' },
   { label: 'Staging Zebron', url: 'https://zebron--zebron-staging.us-east4.hosted.app', note: 'Test data only; builds from master' },
   { label: 'Staging Zebron POS', url: 'https://zebron-pos-staging.web.app', note: 'The till on staging' },
+  { label: 'Staging Zebron POS demo', url: 'https://zebron-pos-demo-staging.web.app', note: 'The till of demos on staging' },
   { label: 'Firebase: production', url: 'https://console.firebase.google.com/project/zebron-2b49f/overview', note: 'Project zebron-2b49f' },
   { label: 'Firebase: staging', url: 'https://console.firebase.google.com/project/zebron-staging/overview', note: 'Project zebron-staging' },
 ];
