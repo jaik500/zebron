@@ -3,7 +3,7 @@ id: ZEB-OPS-STR-003
 title: "Open checks: what Zebron has skipped or postponed"
 application: Business operations
 type: Strategy
-version: 0.7
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -64,7 +64,7 @@ These five are **suggestions**. The facts behind them are in the items named.
 | C07 | **Accountant.** Cameroon's tax on foreign digital companies, which our reading says can depend on the number of accounts in Cameroon, even before the first payment; and United States taxes, not studied | Whole platform | Accountant | Nothing known today | Medium: count the accounts in Cameroon now and then | Open | 2 Jan 2027 | [STR-004 §7.3](../01-platform/ZEB-PLT-STR-004-mobile-money.md) |
 | C08 | **Academic.** A French speaker reads the French courses, the stories and the main pages. A human check of machine drafts was recommended | Courses, Stories, whole site | French speaker | Nothing technically: they are published | Medium | Open. No record found, except the riddles, which are done (section 7) | 2 Jan 2027 | [French courses proposal](../../FRENCH-COURSES-PROPOSAL.md), [RN-081](../01-platform/release-notes/ZEB-PLT-RN-081-2026-12-22.md) |
 | C09 | **Legal.** The United States rule on consumer reviews, and the position in Cameroon | Reviews of courses, sellers and services | Lawyer | Nothing today | Low: add it to another letter | Open. Live since December 2026 | 2 Jan 2027 | [ARC-006](../01-platform/ZEB-PLT-ARC-006-shared-reviews-and-feedback.md) |
-| C34 | **Test.** Recent pages on a real phone: many release notes say "not tried on a real phone". Also the appointment reminder and the sound of **Listen** in the stories | Whole site, Appointments, Stories | Owner or tester, one iPhone and one Android | Nothing | Medium | Open. The demo till was tried on a real tablet on 2 January 2027 | 2 Jan 2027 | [RN-158](../01-platform/release-notes/ZEB-PLT-RN-158-2026-12-31.md), [RN-137](../01-platform/release-notes/ZEB-PLT-RN-137-2026-12-26.md), [RN-187](../01-platform/release-notes/ZEB-PLT-RN-187-2027-01-02.md) |
+| C34 | **Test.** Recent pages on a real phone: many release notes say "not tried on a real phone". Also the appointment reminder, the sound of **Listen** in the stories, and **Administration → Your data**: start an export, close the card while it runs, open it again | Whole site, Appointments, Stories | Owner or tester, one iPhone and one Android | Nothing | Medium | Open. The demo till was tried on a real tablet on 2 January 2027 | 2 Jan 2027 | [RN-158](../01-platform/release-notes/ZEB-PLT-RN-158-2026-12-31.md), [RN-137](../01-platform/release-notes/ZEB-PLT-RN-137-2026-12-26.md), [RN-187](../01-platform/release-notes/ZEB-PLT-RN-187-2027-01-02.md) |
 | C35 | **Test.** The pages signed in as manager, staff and member, and an approval by a second person. Automatic tests cover them; no person has tried them | Assets & Inventory | Tester with three accounts | Nothing | Before the first customer uses it | Open | 2 Jan 2027 | [RN-100](../01-platform/release-notes/ZEB-PLT-RN-100-2026-12-23.md), [RN-102](../01-platform/release-notes/ZEB-PLT-RN-102-2026-12-23.md), [RN-103](../01-platform/release-notes/ZEB-PLT-RN-103-2026-12-23.md) |
 
 ## 3. Before the first pilot shop
@@ -165,3 +165,4 @@ Technical work still open (security, speed, calls) is not repeated here: see `do
 | 0.5 | 2027-01-02 | Zebron platform team (written with Claude) | C39: Employees and My work in the demo; C31 and P08 follow |
 | 0.6 | 2027-01-02 | Zebron platform team (written with Claude) | C39 and P08: the demo school of EduCore |
 | 0.7 | 2027-01-02 | Zebron platform team (written with Claude) | C40: a first sale on the live demo till; P08: Zebron POS ticked for demos on the owner's word |
+| 0.8 | 2027-01-02 | Zebron platform team (written with Claude) | C34: an export with the card Your data closed (ZEB-PLT-RN-189) |
