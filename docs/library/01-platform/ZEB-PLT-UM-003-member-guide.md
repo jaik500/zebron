@@ -434,7 +434,7 @@ with the shop's link or QR code; there is no list of shops yet. You buy from the
 shop, not from Zebron, and Zebron takes no payment.
 
 1. Press **+** on the products, then **See my basket**.
-2. Choose **Delivery** or **Pickup at the shop**. For a delivery, choose your
+2. Choose **Delivery** or **Pickup**. For a delivery, choose your
    **District** and write a **Landmark**.
 3. Write **Your telephone number** and choose **Cash** or **Mobile Money**. You pay
    the shop when you receive the order.

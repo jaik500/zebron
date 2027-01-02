@@ -178,7 +178,7 @@ export const FR_SHOP: Readonly<Record<string, string>> = {
   'Customers may pick up their order at the shop': 'Les clients peuvent venir chercher leur commande à la boutique',
   'Districts where your own people deliver, in FCFA:': 'Quartiers où vos propres livreurs livrent, en FCFA\u00a0:',
   'Delivery fee': 'Prix de la livraison',
-  'Smallest order': 'Plus petite commande',
+  'Smallest order': 'Commande minimum',
   'Add a district': 'Ajouter un quartier',
   'Products customers can order': 'Produits que les clients peuvent commander',
   'Names, prices and pictures come from Zebron POS. Customers see whether a product is available, never how many you have.':
