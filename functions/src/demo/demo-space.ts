@@ -28,6 +28,7 @@ import {getStorage} from "firebase-admin/storage";
 import * as logger from "firebase-functions/logger";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
 import {onSchedule} from "firebase-functions/v2/scheduler";
+import {isProduction} from "../environment";
 import {Home, dataHome} from "../inventory/inventory-store";
 import {OrganizationCaller, loadOrganizationCaller, recordOrganizationEvent} from "../organization-caller";
 import {requirePlatformAdministrator} from "../platform-admin-authorization";
@@ -47,6 +48,9 @@ export const DEMO_SETS: Record<string, {version: number; fill: (home: Home, lang
   "pos": {version: POS_SET_VERSION, fill: fillPos},
 };
 
+/** The applications this environment offers. The demo till has no web address on zebron.org yet, so it is not offered there (pos-address.ts, DEMO_POS_URLS). */
+export const offeredSets = (production = isProduction()): string[] => Object.keys(DEMO_SETS).filter((id) => !(production && id === "pos"));
+
 /** Documents outside the demo's own folders that carry its organizationId. */
 const LOOSE_COLLECTIONS = ["organizationMemberships", "organizationInvitations", "organizationServiceRequests", "supportTickets"];
 
@@ -57,7 +61,7 @@ const iso = (value: unknown): string | null => (value instanceof Timestamp ? val
 /** The platform's switch: off until a platform administrator turns it on. */
 async function released(): Promise<{on: boolean; applications: string[]}> {
   const data = (await platformRef().get()).data() ?? {};
-  const applications = (Array.isArray(data.applications) ? data.applications : []).filter((id): id is string => typeof id === "string" && id in DEMO_SETS)
+  const applications = (Array.isArray(data.applications) ? data.applications : []).filter((id): id is string => typeof id === "string" && offeredSets().includes(id))
     .sort((a, b) => Object.keys(DEMO_SETS).indexOf(a) - Object.keys(DEMO_SETS).indexOf(b));
   return {on: data.on === true, applications};
 }
@@ -235,7 +239,7 @@ export const demoSpaceAction = onCall({region: "us-central1", memory: "512MiB", 
   if (op === "platform" || op === "savePlatform") {
     await requirePlatformAdministrator(request);
     if (op === "savePlatform") {
-      const applications = (Array.isArray(input.applications) ? input.applications : []).filter((id): id is string => typeof id === "string" && id in DEMO_SETS);
+      const applications = (Array.isArray(input.applications) ? input.applications : []).filter((id): id is string => typeof id === "string" && offeredSets().includes(id));
       await platformRef().set({on: input.on === true, applications, updatedAt: FieldValue.serverTimestamp(), updatedBy: request.auth?.uid ?? ""});
     }
     const [platform, on, off] = await Promise.all([
@@ -243,7 +247,7 @@ export const demoSpaceAction = onCall({region: "us-central1", memory: "512MiB", 
       getFirestore().collection("demoSpaces").where("status", "==", "on").count().get(),
       getFirestore().collection("demoSpaces").where("status", "==", "off").count().get(),
     ]);
-    return {...platform, sets: Object.keys(DEMO_SETS), demosOn: on.data().count, demosOff: off.data().count};
+    return {...platform, sets: offeredSets(), demosOn: on.data().count, demosOff: off.data().count};
   }
 
   const organizationId = typeof input.organizationId === "string" && ID.test(input.organizationId) ? input.organizationId : "";

@@ -105,8 +105,8 @@ address that you can bookmark.
   Demo**. Switched off here, nobody can start a demo; demos already on stay
   open. The card also counts the demos. Demos are not in Admin → Organizations,
   nor in the numbers of organizations and use. **Zebron POS** is in the list on
-  staging only: on zebron.org leave it unticked until the demo till has its own
-  address there. A demo already on gets a new application at its next **Start again**.
+  staging only: on zebron.org it appears once the demo till has its own address
+  there, unticked. A demo already on gets a new application at its next **Start again**.
 - **Settings**: one card for every admin page, grouped by application. Search
   or filter.
 - **Operational Monitoring**: system health, operational events (acknowledge
