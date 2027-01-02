@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.107
+version: 1.108
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -2232,6 +2232,10 @@ Control Center → Applications → Espace de démo**.
 4. **Notes → Bulletins** : la 6e A est publiée, la 2nde A attend. **Aperçu**, puis **Publier**.
 5. **Paramètres → Portails → Voir comme un parent**. Puis la page d’un élève → **Faire l’invitation** : lisez le refus (ZPLT-DEM-001).
 
+![L’accueil de l’école de démo, sous la bande jaune](/images/guide/demo/school-home.fr.png)
+
+![Les bulletins de la 2nde A, prêts pour l’aperçu et la publication](/images/guide/demo/school-cards.fr.png)
+
 **Exercice (staging)**
 
 1. Trouvez l’élève qui n’a rien payé, et le paiement annulé. Quelle était la raison ?
@@ -2374,3 +2378,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.105 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : les employés et les tâches dans la démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.106 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, septième partie : l’école de démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.107 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : image de Mon équipe dans la démo ; le bon bouton pour voir qui commence bientôt. Approbation du propriétaire nécessaire |
+| 1.108 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, septième partie : images de l’école de démo. Approbation du propriétaire nécessaire |

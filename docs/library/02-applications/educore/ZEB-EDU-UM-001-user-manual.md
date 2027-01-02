@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.17
+version: 0.18
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -372,7 +372,9 @@ A parent reads the report cards, fees, receipts, announcements, dates, clubs and
 **What the parent sees** (owner, head), on the pupil's page, is written in the audit log each time.
 
 **In the demo** no invitation can be made: "This is the demo: nothing is sent from here. Open your own
-organization to do this (ZPLT-DEM-001)."
+organization to do this. (ZPLT-DEM-001)"
+
+![A pupil of the demo school: what is left to pay, what is late, and the three parts of the fees](/images/guide/demo/school-fees.en.png)
 
 ## 14. When something goes wrong
 
@@ -408,3 +410,4 @@ yourself.
 | 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | Chapters 11 to 13: checked on staging with each role; pictures of the home, the teacher’s home, the calendar, the invitation and My school |
 | 0.16 | 2027-01-01 | Zebron platform team (written with Claude) | Chapter 11: the card of an open portal on the home can be pressed |
 | 0.17 | 2027-01-02 | Zebron platform team (written with Claude) | Chapters 2 and 13: practising in the demo (staging only) |
+| 0.18 | 2027-01-02 | Zebron platform team (written with Claude) | Chapter 13: the message as on screen; picture of the demo school |

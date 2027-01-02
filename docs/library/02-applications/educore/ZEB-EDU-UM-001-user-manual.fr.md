@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.17
+version: 0.18
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -387,7 +387,9 @@ Un parent lit les bulletins, frais, reçus, annonces, dates, clubs et la bibliot
 **Ce que voit le parent** (propriétaire, chef d’établissement), sur la page de l’élève, est inscrit à chaque fois dans le journal d’audit.
 
 **Dans la démo**, aucune invitation n’est possible : « Ceci est la démo : rien n’est envoyé d’ici. Ouvrez votre
-propre organisation pour le faire (ZPLT-DEM-001). »
+propre organisation pour le faire. (ZPLT-DEM-001) »
+
+![Un élève de l’école de démo : le reste à payer, le retard et les trois parties des frais](/images/guide/demo/school-fees.fr.png)
 
 ## 14. En cas de problème
 
@@ -423,3 +425,4 @@ la suppression des données de l’école par vous-même.
 | 0.15 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 11 à 13 : vérifiés en staging avec chaque rôle ; images de l’accueil, de l’accueil de l’enseignant, du calendrier, de l’invitation et de Mon école |
 | 0.16 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : la carte d’un portail ouvert est cliquable sur l’accueil |
 | 0.17 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 2 et 13 : s’exercer dans la démo (staging seulement) |
+| 0.18 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 13 : le message comme à l’écran ; image de l’école de démo |

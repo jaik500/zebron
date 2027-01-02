@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.107
+version: 1.108
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -2107,6 +2107,10 @@ Applications → Demo space**.
 4. **Marks → Report cards**: Form 1 A is published, Form 5 A waits. **Preview**, then **Publish**.
 5. **Settings → Portals → See as a parent**. Then a pupil's page → **Make the invitation**: read the refusal (ZPLT-DEM-001).
 
+![The home of the demo school, under the yellow band](/images/guide/demo/school-home.en.png)
+
+![Report cards of Form 5 A, ready to preview and publish](/images/guide/demo/school-cards.en.png)
+
 **Exercise (staging)**
 
 1. Find the pupil who has paid nothing, and the payment that was cancelled. What was the reason?
@@ -2247,3 +2251,4 @@ switch to the class lists (whole process)".
 | 1.105 | 2027-01-02 | Zebron platform team (written with Claude) | Module 11: employees and tasks in the demo (staging only). Owner approval needed |
 | 1.106 | 2027-01-02 | Zebron platform team (written with Claude) | Module 18, seventh part: the demo school (staging only). Owner approval needed |
 | 1.107 | 2027-01-02 | Zebron platform team (written with Claude) | Module 11: picture of My team in the demo; the right button for who starts soon. Owner approval needed |
+| 1.108 | 2027-01-02 | Zebron platform team (written with Claude) | Module 18, seventh part: pictures of the demo school. Owner approval needed |

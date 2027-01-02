@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.66
+version: 1.67
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -469,6 +469,8 @@ zebron.org yet): the invented shop has six employees and their tasks. In
 - The examples are in the language of your organization, not in the language of the page.
 
 ![My team in the demo: one person is blocked, one is late](/images/guide/demo/work-team.en.png)
+
+![The home of the demo school, under the yellow band](/images/guide/demo/school-home.en.png)
 
 **The school in the demo** (being tested on Zebron's test site, not on zebron.org yet):
 an invented school with two classes, 20 pupils, fees, payments with receipts, the marks
@@ -1039,3 +1041,4 @@ reason on that page; contact Zebron.
 | 1.64 | 2027-01-02 | Zebron platform team (written with Claude) | §6: Employees and My work in the demo (being tested). Owner approval needed |
 | 1.65 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the school in the demo (being tested). Owner approval needed |
 | 1.66 | 2027-01-02 | Zebron platform team (written with Claude) | §6: pictures of My work in the demo; the language of the examples. Owner approval needed |
+| 1.67 | 2027-01-02 | Zebron platform team (written with Claude) | §6: picture of the demo school. Owner approval needed |

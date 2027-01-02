@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.66
+version: 1.67
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -504,6 +504,8 @@ encore sur zebron.org) : le magasin inventé a six employés et leurs tâches. D
 - Les exemples sont dans la langue de votre organisation, pas dans celle de la page.
 
 ![Mon équipe dans la démo : une personne est bloquée, une autre est en retard](/images/guide/demo/work-team.fr.png)
+
+![L’accueil de l’école de démo, sous la bande jaune](/images/guide/demo/school-home.fr.png)
 
 **L’école dans la démo** (en test sur le site d’essai de Zebron, pas encore sur
 zebron.org) : une école inventée avec deux classes, 20 élèves, des frais, des paiements
@@ -1135,3 +1137,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.64 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Employés et Mon travail dans la démo (en test). Approbation du propriétaire nécessaire |
 | 1.65 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : l’école dans la démo (en test). Approbation du propriétaire nécessaire |
 | 1.66 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : images de Mon travail dans la démo ; la langue des exemples. Approbation du propriétaire nécessaire |
+| 1.67 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : image de l’école de démo. Approbation du propriétaire nécessaire |

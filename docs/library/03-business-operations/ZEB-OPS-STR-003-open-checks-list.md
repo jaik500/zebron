@@ -3,7 +3,7 @@ id: ZEB-OPS-STR-003
 title: "Open checks: what Zebron has skipped or postponed"
 application: Business operations
 type: Strategy
-version: 0.5
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -108,7 +108,7 @@ These five are **suggestions**. The facts behind them are in the items named.
 | C36 | **Test.** Import a question file saved by real Excel and by Google Sheets | Quiz of the Week | Owner or tester | Nothing | Low | Open | 2 Jan 2027 | [RN-179](../01-platform/release-notes/ZEB-PLT-RN-179-2027-01-01.md) |
 | C37 | **Owner.** Try the smaller blog pictures as a signed-in blog editor | Blog | Owner or blog editor | Releasing that change | Low | Waiting on branch `Jaik/blog-picture-upload` | 2 Jan 2027 | Memory note `zebron-cost-performance` |
 | C38 | **Test.** Shop orders tried by two people on their own phones: the alert when an order arrives and when it is answered, the printed QR code, and a slow connection in Cameroon | Shop orders and delivery | Owner and a tester, on staging | Real customers' orders | Before the first pilot shop | Open. Tried in a computer's browser at phone size, and by a script with invented people | 2 Jan 2027 | [PLT-ARC-012 §7](../01-platform/ZEB-PLT-ARC-012-shop-orders.md) |
-| C39 | **Test.** Employees and My work in the demo: signed in as a manager and as staff only, on a real phone, and one morning after 7:00 without a message from the demo | Demo space | Owner or tester, on staging | Nothing technically; its release to zebron.org also waits for the owner's word | Before the release | Open. Tried in a computer's browser as an owner; automatic tests cover the rest | 2 Jan 2027 | [ARC-011 §16](../01-platform/ZEB-PLT-ARC-011-demo-space.md) |
+| C39 | **Test.** Employees and My work in the demo: signed in as a manager and as staff only, on a real phone, and one morning after 7:00 without a message from the demo. The demo school of EduCore: signed in as a manager and as staff only, on a real phone, and a head, bursar or teacher says whether the example is like a real school | Demo space | Owner or tester, on staging | Nothing technically; its release to zebron.org also waits for the owner's word | Before the release | Open. Tried in a computer's browser as an owner; automatic tests cover the rest | 2 Jan 2027 | [ARC-011 §16](../01-platform/ZEB-PLT-ARC-011-demo-space.md) |
 
 ## 6. Features postponed on purpose
 
@@ -123,7 +123,7 @@ Nothing here is forgotten or broken. Each one starts again when its condition is
 | P05 | Till: sending and keeping the day's figures (file, WhatsApp button, email, drive) | Its condition, phase 1 of till security, is met since 31 December 2026. The owner's word | ZEB-POS-ARC-002, branch `claude/episode-1-merge` |
 | P06 | Shop orders: the till part, delivery, real customers. The shop page and orders are built, on staging only, with an invented shop | Two pilot shops ask for it, and C28 | [STR-005](../01-platform/ZEB-PLT-STR-005-shop-orders-and-delivery.md) |
 | P07 | A page to find shops and products; later, independent riders | About five shops in one town take orders; riders need a new decision | [STR-005](../01-platform/ZEB-PLT-STR-005-shop-orders-and-delivery.md) |
-| P08 | Demos of the other applications. Employees and My work are on staging only since 2 January 2027 and wait for the owner's word. The demo till was released on 2 January 2027; customers see it after **Zebron POS** is ticked under **Admin → Control Center → Applications → Demo space** | The owner's word; EduCore with the first school and C22 | [ARC-011](../01-platform/ZEB-PLT-ARC-011-demo-space.md) |
+| P08 | Demos of the other applications. Employees, My work and the school of EduCore are on staging only since 2 January 2027 and wait for the owner's word. The demo till was released on 2 January 2027; customers see it after **Zebron POS** is ticked under **Admin → Control Center → Applications → Demo space** | The owner's word; EduCore with the first school and C22 | [ARC-011](../01-platform/ZEB-PLT-ARC-011-demo-space.md) |
 | P09 | Automatic Mobile Money; payouts last | A provider's written yes, C15, C16 and C19 | [STR-004](../01-platform/ZEB-PLT-STR-004-mobile-money.md) |
 | P10 | EduCore for real schools, with export and deletion of a school's data, which must be built first | A school is interested, and C22 | [EDU-ARC-002](../02-applications/educore/ZEB-EDU-ARC-002-school-home-and-portals.md) |
 | P11 | EduCore: attendance and timetable, reporting a concern, awards, online payment | A school asks; some also need C22 or P09 | [EDU-ARC-002](../02-applications/educore/ZEB-EDU-ARC-002-school-home-and-portals.md) |
@@ -162,3 +162,4 @@ Technical work still open (security, speed, calls) is not repeated here: see `do
 | 0.3 | 2027-01-02 | Zebron platform team (written with Claude) | C31, P06 and P08 follow the demo till release and the shop orders on staging. On `master`, on the owner's word |
 | 0.4 | 2027-01-02 | Zebron platform team (written with Claude) | C38: shop orders on real phones |
 | 0.5 | 2027-01-02 | Zebron platform team (written with Claude) | C39: Employees and My work in the demo; C31 and P08 follow |
+| 0.6 | 2027-01-02 | Zebron platform team (written with Claude) | C39 and P08: the demo school of EduCore |

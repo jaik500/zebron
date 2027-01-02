@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-011
 title: "Demo space: example data in every application, switched on and off (plan)"
 application: Platform
 type: Architecture
-version: 0.12
+version: 0.13
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -369,9 +369,10 @@ The owner asked for the school's examples now, before the rest of phases 3 and 4
 | School life and portals | Hours, a day off, four events, three announcements, two clubs, three library entries, an arranged home. Both portals are open to **See as a parent**. One parent is linked, one waits to be confirmed, one is not invited | |
 | How it is made | Through EduCore's own actions. Payments are written directly, in one batch: the action dates them today, and 30 one after the other are slow. A test compares their form with a payment made by the action | |
 | Roles | EduCore gives a role by itself to the organization's owner only. In the demo, managers and administrators become head, bursar and registrar, and staff become the teacher of the younger class | Otherwise everyone but the owner would read "You have no role" |
+| The staff | Four invented people without an account. On **Settings → People** they count as people of the demo, and their roles can be changed | Found on staging: the page called them "No longer in the organization" |
 | zebron.org | `offeredSets()` leaves it out on production, with a test. EduCore itself stays for platform administrators there | |
 
-**Section 6 for the school:** the invitation of a parent or a pupil is refused on the server (ZPLT-DEM-001), so nobody from outside comes in and nothing is written outside the demo's own records. EduCore sends no email and no notice. The audit log leaves demos out (phase 1). Everything of the school lies below the demo's own tenant, so **Start again** and **Switch off** delete it with the rest. No access rule was changed.
+**Section 6 for the school:** the invitation of a parent or a pupil is refused on the server (ZPLT-DEM-001), so nobody from outside comes in and nothing is written outside the demo's own records. EduCore sends no email and no notice. The audit log leaves demos out (phase 1). Everything of the school lies below the demo's own tenant, so it is deleted with the rest: by **Start again** at once, and 30 days after **Switch off**. No access rule was changed.
 
 | Measured (test database, 2 January 2027) | Result |
 | --- | --- |
@@ -380,6 +381,21 @@ The owner asked for the school's examples now, before the rest of phases 3 and 4
 | Access rules | Unchanged, so the compiled size too |
 
 **Checked automatically:** filling, with fees, receipts, marks and ranks that agree; nothing changed outside the demo, in both databases; a payment, publishing and the parent's page work in it; the invitation is refused; the role of each person; start again, switch off and deletion leave nothing of the school.
+
+**Checked on staging, on screen, as an owner** (2 January 2027; Boutique Essai Départ in English, Douala Supermarket in French):
+
+| Checked | Result |
+| --- | --- |
+| EduCore ticked in the Control Center; **Switch on** | The five sets are named on the demo page; 1,326 records, 174 of them the school |
+| **Start again** | 49 and 51 seconds for all five sets. A payment, a publication and a confirmed parent were gone afterwards |
+| The pages of the school, 375 pixels wide in English | Filled, nothing wider than the screen: home, pupils, classes, marks, averages, report cards, fees, payments of a day, announcements, calendar, clubs, library, people, portals, links to confirm |
+| Main pages in French: at desktop width, and home, a pupil's fees and report cards at 375 pixels | The same; announcements and dates are in French too |
+| Record a payment; enter marks; publish report cards; **See as a parent**; confirm a parent | Work. The receipt is numbered DEMO-R… |
+| **Make the invitation** | Refused (ZPLT-DEM-001) |
+| **Switch off** | The demo is off and the school no longer opens; kept until 1 February 2027 |
+| The real organization | Compared record by record before and after: only lines in its audit log were added |
+
+**Not checked:** a real phone; a manager's or staff member's own sign-in and the deletion after 30 days (automatic tests only); printing on paper; no teacher, head or bursar has judged the example.
 
 ## Revision history
 
@@ -397,3 +413,4 @@ The owner asked for the school's examples now, before the rest of phases 3 and 4
 | 0.10 | 2027-01-02 | Zebron platform team (written with Claude) | Section 16: Employees and My work as built (staging only) |
 | 0.11 | 2027-01-02 | Zebron platform team (written with Claude) | Section 17: the school, built on staging on the owner's word, before phases 3 and 4 |
 | 0.12 | 2027-01-02 | Zebron platform team (written with Claude) | Section 16: what was checked on staging, and what was not |
+| 0.13 | 2027-01-02 | Zebron platform team (written with Claude) | Section 17: the school checked on staging, with the staff on the People page corrected |
