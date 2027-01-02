@@ -47,5 +47,7 @@ export const FR_DEMO: Readonly<Record<string, string>> = {
     'Permet au propriétaire et aux administrateurs de chaque organisation d’activer une démo avec des données inventées, dans Administration → Démo. Désactivé ici, personne ne peut commencer une démo ; celles qui sont déjà activées restent ouvertes.',
   'Customers may use the demo space': 'Les clients peuvent utiliser la démo',
   'Applications with examples': 'Applications avec des exemples',
+  'The demo is still closed: tick at least one application with examples.':
+    'La démo est encore fermée : cochez au moins une application avec des exemples.',
   'Demos on: {on}. Switched off, waiting to be deleted: {off}.': 'Démos activées : {on}. Désactivées, en attente de suppression : {off}.',
 };

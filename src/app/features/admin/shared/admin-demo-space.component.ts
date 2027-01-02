@@ -37,6 +37,11 @@ const NAMES: Record<string, string> = { 'assets-inventory': 'Zebron Assets & Inv
             {{ names[id] || id }}
           </label>
         }
+        @if (now.on && !now.applications.length) {
+          <p class="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 font-semibold text-amber-900" role="status" data-testid="admin-demo-none">
+            {{ 'The demo is still closed: tick at least one application with examples.' | t }}
+          </p>
+        }
         <p class="mt-3">{{ 'Demos on: {on}. Switched off, waiting to be deleted: {off}.' | t: { on: now.demosOn, off: now.demosOff } }}</p>
       }
       @if (error()) {
