@@ -61,9 +61,11 @@ describe('shop orders', () => {
   });
   beforeEach(async () => {
     const db = getFirestore();
+    // The project these tests really run in, whatever --project said.
+    const project = (db as unknown as { projectId: string }).projectId;
     // The emulator empties a database in one call, much faster than document by document.
     await Promise.all(['(default)', 'zebron-pos'].map((database) =>
-      fetch(`http://${process.env['FIRESTORE_EMULATOR_HOST']}/emulator/v1/projects/zebron-test/databases/${database}/documents`, { method: 'DELETE' }).then((answer) => {
+      fetch(`http://${process.env['FIRESTORE_EMULATOR_HOST']}/emulator/v1/projects/${project}/databases/${database}/documents`, { method: 'DELETE' }).then((answer) => {
         if (!answer.ok) throw new Error(`The emulator did not empty ${database}: ${answer.status}`);
       })));
     await Promise.all([

@@ -34,6 +34,7 @@ import {OrganizationCaller, loadOrganizationCaller, recordOrganizationEvent} fro
 import {requirePlatformAdministrator} from "../platform-admin-authorization";
 import {syncPosTenant} from "../pos-tenants";
 import {DEMO_KEEP_DAYS, DEMO_UNUSED_DAYS, dailyStep, demoIdOf, isBusy, isDemoOrganization, realIdOf, statusOf} from "./demo-core";
+import {EDUCORE_SET_VERSION, fillEducore} from "./demo-educore";
 import {DemoLanguage, INVENTORY_SET_VERSION, fillInventory} from "./demo-inventory";
 import {POS_SET_VERSION, fillPos} from "./demo-pos";
 import {EMPLOYEES_SET_VERSION, WORK_SET_VERSION, fillEmployees, fillWork, giveOwnTasks} from "./demo-work";
@@ -52,10 +53,11 @@ export const DEMO_SETS: Record<string, {version: number; everywhere?: true; fill
   "pos": {version: POS_SET_VERSION, fill: fillPos},
   "employees": {version: EMPLOYEES_SET_VERSION, everywhere: true, fill: fillEmployees},
   "work": {version: WORK_SET_VERSION, everywhere: true, fill: fillWork},
+  "educore": {version: EDUCORE_SET_VERSION, fill: fillEducore},
 };
 
 /** Example sets that wait for the owner's word on zebron.org: an id leaves this list with its own release. */
-export const STAGING_ONLY: readonly string[] = ["employees", "work"];
+export const STAGING_ONLY: readonly string[] = ["employees", "work", "educore"];
 
 /** The applications a demo can have here. The till opens at an address of its own (pos-address.ts, DEMO_POS_URLS). */
 export const offeredSets = (production = isProduction()): string[] => Object.keys(DEMO_SETS).filter((id) => !(production && STAGING_ONLY.includes(id)));

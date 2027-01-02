@@ -40,13 +40,14 @@ import {PUPIL_ACTIONS} from "./educore-pupils";
 import {SCHOOL_ACTIONS, createSchool} from "./educore-school";
 import {ID, educoreHome, gone, id, rolesOf} from "./educore-store";
 
-const ACTIONS = {...SCHOOL_ACTIONS, ...PUPIL_ACTIONS, ...FEE_ACTIONS, ...MARK_ACTIONS, ...CARD_ACTIONS, ...HOME_ACTIONS, ...LIFE_ACTIONS, ...LINK_ACTIONS, ...PREVIEW_ACTIONS};
+/** Also for the example school of the demo (demo/demo-educore.ts). */
+export const EDUCORE_ACTIONS = {...SCHOOL_ACTIONS, ...PUPIL_ACTIONS, ...FEE_ACTIONS, ...MARK_ACTIONS, ...CARD_ACTIONS, ...HOME_ACTIONS, ...LIFE_ACTIONS, ...LINK_ACTIONS, ...PREVIEW_ACTIONS};
 
 export async function runEducoreAction(request: CallableRequest<unknown>): Promise<Data> {
   const data = (request.data ?? {}) as Data;
   const organizationId = typeof data.organizationId === "string" && ID.test(data.organizationId) ? data.organizationId : "";
   const op = String(data.op);
-  const action = Object.prototype.hasOwnProperty.call(ACTIONS, op) ? ACTIONS[op] : null;
+  const action = Object.prototype.hasOwnProperty.call(EDUCORE_ACTIONS, op) ? EDUCORE_ACTIONS[op] : null;
   if (!organizationId || (!action && op !== "createSchool")) throw new HttpsError("invalid-argument", "Unknown action.");
   if (!request.auth) throw new HttpsError("unauthenticated", "You must be signed in.");
   try {

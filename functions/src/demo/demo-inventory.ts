@@ -68,7 +68,7 @@ const BISCUITS_DAMAGED = 4;
 const day = (from: number, now: number): string => new Date(now + from * 86_400_000).toISOString().slice(0, 10);
 
 /** The same work for many, a few at a time. */
-async function each<T>(items: readonly T[], work: (item: T, index: number) => Promise<unknown>, atOnce = 6): Promise<void> {
+export async function each<T>(items: readonly T[], work: (item: T, index: number) => Promise<unknown>, atOnce = 6): Promise<void> {
   for (let start = 0; start < items.length; start += atOnce) {
     await Promise.all(items.slice(start, start + atOnce).map((item, index) => work(item, start + index)));
   }

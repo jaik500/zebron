@@ -23,7 +23,8 @@ export const isDemoOrganization = (organizationId: unknown): boolean =>
   typeof organizationId === "string" && organizationId.startsWith(DEMO_PREFIX);
 
 /** What a person reads when a demo would send something or ask Zebron for something (ZPLT-DEM-001). */
-export const DEMO_NOT_SENT = "This is the demo: nothing is sent from here. Open your own organization to do this (ZPLT-DEM-001).";
+export const DEMO_NOTHING_SENT = "This is the demo: nothing is sent from here. Open your own organization to do this.";
+export const DEMO_NOT_SENT = DEMO_NOTHING_SENT.replace(/\.$/, " (ZPLT-DEM-001).");
 
 export const demoIdOf = (organizationId: string): string => `${DEMO_PREFIX}${organizationId}`;
 

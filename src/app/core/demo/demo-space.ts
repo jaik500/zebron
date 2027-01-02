@@ -4,6 +4,7 @@
  */
 import { httpsCallable } from 'firebase/functions';
 
+import { EDUCORE_NAME } from '../config/educore-name';
 import { firebaseFunctions } from '../services/firebase-config';
 
 import { DEMO_PREFIX, isDemoOrganization } from './demo-page';
@@ -20,6 +21,7 @@ export const DEMO_APPLICATIONS: Readonly<Record<string, { name: string; path?: s
   pos: { name: 'Zebron POS' },
   employees: { name: 'Employees', address: (demoId) => `/companies/${demoId}/employees` },
   work: { name: 'My work', path: 'work' },
+  educore: { name: EDUCORE_NAME, path: 'educore' },
 };
 
 /** What demoSpaceAction answers to an administrator. */
