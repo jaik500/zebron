@@ -33,6 +33,8 @@ export const FR_LADDER: Readonly<Record<string, string>> = {
   'Three games a day. Your best game of the day counts, and your four best days make your points of the week.':
     'Trois parties par jour. La meilleure partie du jour compte, et vos quatre meilleurs jours font vos points de la semaine.',
   'It is free. The points are for the ranking only: they are worth no money.': 'C’est gratuit. Les points servent seulement au classement : ils ne valent pas d’argent.',
+  'Play again': 'Rejouer',
+  'Nickname': 'Pseudo',
   'Start the game': 'Commencer la partie',
   '1 game left today. The clock starts at once.': 'Il vous reste 1 partie aujourd’hui. Le chronomètre démarre tout de suite.',
   '{n} games left today. The clock starts at once.': 'Il vous reste {n} parties aujourd’hui. Le chronomètre démarre tout de suite.',

@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal, untracked } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
 import { HotToastService } from '@ngxpert/hot-toast';
 
 import { I18nService } from '../../core/i18n/i18n.service';
@@ -14,14 +13,14 @@ import { LadderService } from './ladder.service';
   selector: 'app-ladder-ranking',
   host: { class: 'block' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DecimalPipe, LocalDatePipe, TranslatePipe],
+  imports: [LocalDatePipe, TranslatePipe],
   template: `
     <section class="min-w-0 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6" data-testid="ladder-ranking">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-lg font-semibold text-navy">{{ 'Ranking' | t }}</h2>
         <div class="flex gap-1">
           @for (choice of [false, true]; track choice) {
-            <button type="button" (click)="earlier.set(choice)" [attr.aria-pressed]="earlier() === choice" class="h-9 rounded-full border px-3 text-sm font-semibold" [class]="earlier() === choice ? 'border-brand bg-brand text-white' : 'border-brand-line bg-white text-brand'">{{ (choice ? 'Last week' : 'This week') | t }}</button>
+            <button type="button" (click)="earlier.set(choice)" [attr.aria-pressed]="earlier() === choice" class="h-9 whitespace-nowrap rounded-full border px-3 text-sm font-semibold" [class]="earlier() === choice ? 'border-brand bg-brand text-white' : 'border-brand-line bg-white text-brand'">{{ (choice ? 'Last week' : 'This week') | t }}</button>
           }
         </div>
       </div>
@@ -34,7 +33,7 @@ import { LadderService } from './ladder.service';
             <li class="flex min-h-11 items-center gap-3 py-1 text-sm" [class]="item.me ? 'rounded-lg bg-brand-soft px-2 font-semibold' : ''">
               <span class="w-7 shrink-0 text-right font-semibold text-slate-500">{{ item.place }}</span>
               <span class="min-w-0 flex-1 truncate text-navy">{{ item.nickname || ('Player {n}' | t: { n: item.neutral }) }}{{ item.me ? ' · ' + ('you' | t) : '' }}</span>
-              <span class="shrink-0 font-semibold text-navy">{{ item.points | number }}</span>
+              <span class="shrink-0 font-semibold text-navy">{{ num(item.points) }}</span>
               @if (item.nickname && !item.me) {
                 <button type="button" (click)="report(item)" class="min-h-9 shrink-0 text-xs text-slate-500 underline" [attr.aria-label]="('Report this nickname' | t) + ': ' + item.nickname">{{ 'Report' | t }}</button>
               }
@@ -67,6 +66,11 @@ export class LadderRankingComponent {
       const earlier = this.earlier();
       untracked(() => void this.load(earlier));
     });
+  }
+
+  /** 3,200 in English, 3 200 in French. */
+  protected num(value: number): string {
+    return value.toLocaleString(this.i18n.language() === 'fr' ? 'fr-FR' : 'en-US');
   }
 
   private async load(earlier: boolean): Promise<void> {

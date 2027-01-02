@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -24,7 +23,7 @@ import { LadderService } from './ladder.service';
 @Component({
   selector: 'app-ladder',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DecimalPipe, FormsModule, RouterLink, MatIconModule, LocalDatePipe, TranslatePipe, LadderRankingComponent],
+  imports: [FormsModule, RouterLink, MatIconModule, LocalDatePipe, TranslatePipe, LadderRankingComponent],
   template: `
     <div class="mt-16">
       <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
@@ -78,12 +77,12 @@ import { LadderService } from './ladder.service';
                 @if (game(); as g) {
                   @if (g.state === 'choice') {
                     <p class="mt-3 flex items-center gap-1 text-sm font-semibold text-emerald-800"><mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">check_circle</mat-icon>{{ 'Right!' | t }}</p>
-                    <h2 class="text-3xl font-bold text-navy" data-testid="ladder-points">{{ '{n} points' | t: { n: (g.points | number) } }}</h2>
+                    <h2 class="text-3xl font-bold text-navy" data-testid="ladder-points">{{ '{n} points' | t: { n: num(g.points) } }}</h2>
                   } @else if (g.end === 'lost') {
                     <h2 class="mt-3 text-xl font-bold text-navy" data-testid="ladder-over">{{ (g.last?.mine === -1 ? 'The time is over' : 'That was not the right answer') | t }}</h2>
                     <p class="mt-1 text-sm text-slate-600">{{ 'The points of this game are lost. Points of your other games stay.' | t }}</p>
                   } @else {
-                    <h2 class="mt-3 text-2xl font-bold text-navy" data-testid="ladder-over">{{ (g.end === 'top' ? 'All eight right: {n} points!' : 'You keep {n} points') | t: { n: (g.points | number) } }}</h2>
+                    <h2 class="mt-3 text-2xl font-bold text-navy" data-testid="ladder-over">{{ (g.end === 'top' ? 'All eight right: {n} points!' : 'You keep {n} points') | t: { n: num(g.points) } }}</h2>
                   }
                   @if (!g.ranked) {
                     <p class="mt-1 text-sm text-slate-600">{{ 'You have seen the questions in Admin, so your games have no place in the ranking.' | t }}</p>
@@ -94,11 +93,11 @@ import { LadderService } from './ladder.service';
               @if (game()?.next; as next) {
                 <div class="mt-3 rounded-xl bg-canvas p-3 text-sm text-slate-700">
                   <p><span class="font-semibold text-navy">{{ 'Next: {subject}' | t: { subject: say(next.subject) } }}</span> · {{ 'difficulty {n} of {total}' | t: { n: game()!.round + 1, total: rounds } }}</p>
-                  <p class="mt-1">{{ 'Right: {n} points. Wrong or too late: 0.' | t: { n: (next.points | number) } }}</p>
+                  <p class="mt-1">{{ 'Right: {n} points. Wrong or too late: 0.' | t: { n: num(next.points) } }}</p>
                 </div>
                 <div class="mt-3 grid gap-2 sm:grid-cols-2">
-                  <button type="button" (click)="act('keep')" [disabled]="busy()" [class]="choiceButton" data-testid="ladder-keep">{{ 'Keep my {n} points' | t: { n: (game()!.points | number) } }}</button>
-                  <button type="button" (click)="act('risk')" [disabled]="busy()" [class]="choiceButton" data-testid="ladder-risk">{{ 'Risk it for {n}' | t: { n: (next.points | number) } }}</button>
+                  <button type="button" (click)="act('keep')" [disabled]="busy()" [class]="choiceButton" data-testid="ladder-keep">{{ 'Keep my {n} points' | t: { n: num(game()!.points) } }}</button>
+                  <button type="button" (click)="act('risk')" [disabled]="busy()" [class]="choiceButton" data-testid="ladder-risk">{{ 'Risk it for {n}' | t: { n: num(next.points) } }}</button>
                 </div>
                 <p class="mt-2 text-xs text-slate-500">{{ 'Take your time: there is no clock here. If you leave now, your points are kept.' | t }}</p>
               }
@@ -161,11 +160,11 @@ import { LadderService } from './ladder.service';
 
           @if (game()?.state !== 'question') {
             <section class="min-w-0 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6" data-testid="ladder-week">
-              <h2 class="text-lg font-semibold text-navy">{{ 'My week: {n} points' | t: { n: (state()!.week.points | number) } }}</h2>
+              <h2 class="text-lg font-semibold text-navy">{{ 'My week: {n} points' | t: { n: num(state()!.week.points) } }}</h2>
               @if (state()!.week.days.length) {
                 <ul class="mt-2 flex flex-wrap gap-2 text-sm">
                   @for (day of state()!.week.days; track day.day) {
-                    <li class="rounded-full bg-canvas px-3 py-1 text-slate-700">{{ day.day + 'T12:00' | date: 'EEE' }} <span class="font-semibold text-navy">{{ day.points | number }}</span></li>
+                    <li class="rounded-full bg-canvas px-3 py-1 text-slate-700">{{ day.day + 'T12:00' | date: 'EEE' }} <span class="font-semibold text-navy">{{ num(day.points) }}</span></li>
                   }
                 </ul>
               } @else {
@@ -244,6 +243,11 @@ export class LadderComponent {
       const timer = window.setInterval(() => this.watch(), 250);
       inject(DestroyRef).onDestroy(() => window.clearInterval(timer));
     }
+  }
+
+  /** 3,200 in English, 3 200 in French. */
+  protected num(value: number): string {
+    return value.toLocaleString(this.i18n.language() === 'fr' ? 'fr-FR' : 'en-US');
   }
 
   protected say(text: Text2 | undefined): string {
