@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.60
+version: 1.62
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-05
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-02
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -225,6 +225,39 @@ when you entered one: the gear on the **Appointments** card → **Booking page**
 
 ![The booking page on a phone: the menu ⋮ with Call and the list Language](/images/guide/appointments/booking-phone-menu.en.png)
 
+### Online orders (managers and above, staging only)
+
+Customers choose products of your shop on their phone; you deliver with your own
+people or they pick up, and they pay you directly. Zebron switches this on for each
+organization. Zebron POS must be in use.
+
+**Set it up:** **Zebron POS → Online orders → Settings**.
+
+1. Name, telephone, district and town of the shop, and the opening hours for orders.
+2. **Pickup and delivery**: allow pickup, and add each district with its delivery fee
+   and its smallest order.
+3. **Products customers can order**: at most 300. Names, prices and pictures come from
+   Zebron POS. Products by weight, without a price, and alcohol, tobacco and medicines
+   are not possible. Tick the sentence under the list.
+4. Tick **Receive orders**, then **Save**. Share the link, or print the QR code.
+
+![The districts where the shop delivers, with fee and smallest order](/images/guide/shop-orders/settings.en.png)
+
+**Answer:** under **Orders to handle**, **Accept** with the minutes you need or
+**Refuse** with a reason, within 15 minutes of your opening hours. Otherwise the order
+is cancelled by itself. Then **The order is ready**, **It leaves with…** for a delivery,
+and **Delivered: type the code** with the customer's 4 digits.
+
+![A new order with the buttons Accept and Refuse](/images/guide/shop-orders/answer.en.png)
+
+- **Ring the sale up at the till** when you hand the order over: an order does not
+  change stock or sales by itself yet.
+- **Pause the orders** stops new ones at once.
+- **Block this customer** is under **Finished orders**.
+- Customers see **Available** or not, never how many you have.
+- An accepted order nobody finishes is cancelled after 7 days. The customer's details
+  are removed 90 days after the end.
+
 ### The page About us (About our school)
 
 Every organization has one page for its **mission, vision, motto, values, team
@@ -412,7 +445,7 @@ is sent to anyone, and it is free.
 - A demo nobody opens for 60 days is switched off; the owner gets a notice in
   the bell a week before.
 
-**The till in the demo** (being tested on Zebron's test site, not on zebron.org yet):
+**The till in the demo** (when **Administration → Demo** names Zebron POS):
 the invented shop also has a till with prices and 30 days of sales. Open **Zebron POS**
 in the demo. It opens at its own web address and asks you to sign in once more. **Start
 again** and **Switch off** also remove what each tablet kept of the demo, when it is
@@ -969,3 +1002,5 @@ reason on that page; contact Zebron.
 | 1.58 | 2027-01-01 | Zebron platform team (written with Claude) | §6: the demo is on zebron.org, once Zebron has opened it. Owner approval needed |
 | 1.59 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the demo page names its applications. Owner approval needed |
 | 1.60 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the till in the demo (being tested). Owner approval needed |
+| 1.61 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the till in the demo is on zebron.org. Owner approval needed |
+| 1.62 | 2027-01-02 | Zebron platform team (written with Claude) | §5: online orders of a shop (staging only). Owner approval needed |

@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.101
+version: 1.103
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -934,9 +934,9 @@ recorded under the person signed in. 2. The internet is down and the shift chang
 What do you advise? Do not sign out: every sign-in needs internet. 3. A shop asks you
 to create a cashier's password. What do you say? No: the cashier chooses it, and
 Zebron never asks for it. 4. Is there a practice mode? Not on the real till: every sale is
-real. The demo till is for practising (staging only, below).
+real. The demo till is for practising (below).
 
-**The demo till (staging only, 20 minutes)**
+**The demo till (20 minutes)**
 
 *For:* trainers and support. At the end you can show a customer the demo till, and say
 which till they are looking at.
@@ -964,6 +964,41 @@ sign-in? The demo till has its own web address, which keeps both apart on the sa
 on the real till with the manager, and give the customer the real receipt.
 
 *Common mistake:* saying that it is on zebron.org. It is not yet.
+
+**Online orders of a shop (staging only, 30 minutes)**
+
+*For:* trainers and support. At the end you can set a shop up, take an order through
+every step, and say what the till does not do yet.
+
+*Needs:* Douala Supermarket on staging, with online orders switched on (UM-002 §6), a
+manager's account on a computer and a customer's account on a phone.
+
+*Demonstrate:*
+
+1. Manager: **Zebron POS → Online orders → Settings**. Show hours, one district with its
+   fee, ten products, the sentence about alcohol, **Receive orders**, **Save**.
+2. Customer: open the link. Put two products in the basket, choose delivery, then pickup:
+   the total changes. Send a delivery.
+3. Manager: **Accept** with 20 minutes. Customer: the code is there. Manager: **The order
+   is ready**, **It leaves with…**, **Delivered: type the code**, first with a wrong code.
+4. Send a second order and refuse it. Send a third and cancel it as the customer.
+5. Press **Pause the orders** and reload the customer's page.
+
+![A new order with the buttons Accept and Refuse](/images/guide/shop-orders/answer.en.png)
+
+![An order on its way, with the 4-digit code and the steps](/images/guide/shop-orders/order.en.png)
+
+*Exercise:* order the last piece of a product from two phones at the same moment. What
+does the second one read, and what was ordered? Then leave one order without an answer
+for 15 minutes and look at both sides.
+
+*Check:* 1. Who is paid? The shop, directly. 2. Does an order change the stock? No: the
+sale is made at the till when the order is handed over. 3. What does the customer see of
+the stock? Available or not. 4. Who sees the code? Only the customer. 5. When do the
+customer's details leave the order? 90 days after it ends.
+
+*Common mistakes:* offering it to a real shop: it is not on zebron.org, and the lawyer
+and the accountant have not answered. Forgetting the sale at the till.
 
 **Refunds and stock corrections**
 
@@ -2153,3 +2188,5 @@ switch to the class lists (whole process)".
 | 1.99 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
 | 1.100 | 2027-01-02 | Zebron platform team (written with Claude) | Module 13: the demo till (staging only). Owner approval needed |
 | 1.101 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |
+| 1.102 | 2027-01-02 | Zebron platform team (written with Claude) | The demo till is on zebron.org. Owner approval needed |
+| 1.103 | 2027-01-02 | Zebron platform team (written with Claude) | Module 13: online orders (staging only). Owner approval needed |

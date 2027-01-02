@@ -29,6 +29,7 @@ import { registerCameroonFeed, registerHomeFeed } from './server/home-feed';
 import { registerJobLists } from './server/job-lists';
 import { pageCache } from './server/page-cache';
 import { registerPricing } from './server/pricing';
+import { registerShop } from './server/shop';
 import { registerSiteStatus } from './server/site-status';
 import { refuseBadAddress } from './server/bad-address';
 import { STORIES, shelfPath, storiesOpen, storyPath } from './app/features/stories/stories';
@@ -481,6 +482,8 @@ app.use(VITALS_ENDPOINT, (_error: unknown, _req: express.Request, res: express.R
  */
 const pricing = registerPricing(app, adminFirestore);
 registerSiteStatus(app, adminFirestore, () => pricing.published());
+/** Shops that take orders (src/server/shop.ts): staging only until the owner opens them. */
+registerShop(app, (id) => getFirestore(adminApp, id), projectId !== 'zebron-2b49f');
 /** The numbers and newest lines of the home page (src/server/home-feed.ts). */
 registerHomeFeed(app, adminFirestore);
 registerCameroonFeed(app, adminFirestore, { openJobs, directory });

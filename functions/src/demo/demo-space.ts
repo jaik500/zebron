@@ -50,8 +50,11 @@ export const DEMO_SETS: Record<string, {version: number; fill: (home: Home, lang
   "educore": {version: EDUCORE_SET_VERSION, fill: fillEducore},
 };
 
-/** The applications this environment offers. The demo till has no web address on zebron.org yet, so it is not offered there (pos-address.ts, DEMO_POS_URLS). EduCore is a preview for Zebron's administrators there (ZEB-EDU-ARC-001 section 7): no customer gets its demo before the owner releases it. */
-export const offeredSets = (production = isProduction()): string[] => Object.keys(DEMO_SETS).filter((id) => !(production && ["pos", "educore"].includes(id)));
+/** Example sets that wait for the owner's word on zebron.org: an id leaves this list with its own release. */
+export const STAGING_ONLY: readonly string[] = ["educore"];
+
+/** The applications a demo can have here. The till opens at an address of its own (pos-address.ts, DEMO_POS_URLS). */
+export const offeredSets = (production = isProduction()): string[] => Object.keys(DEMO_SETS).filter((id) => !(production && STAGING_ONLY.includes(id)));
 
 /** Documents outside the demo's own folders that carry its organizationId. */
 const LOOSE_COLLECTIONS = ["organizationMemberships", "organizationInvitations", "organizationServiceRequests", "supportTickets"];

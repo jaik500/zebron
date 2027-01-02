@@ -9,7 +9,10 @@ import { ZEBRON_ENVIRONMENT } from '../../core/environment/environments';
  *   production  https://zebron-pos-app.web.app
  *
  * The till of a demo (ZEB-PLT-ARC-011) has an address of its own, so the
- * browser keeps demo sales and real sales apart. Production has none yet.
+ * browser keeps demo sales and real sales apart:
+ *
+ *   staging     https://zebron-pos-demo-staging.web.app
+ *   production  https://zebron-pos-demo.web.app
  */
 const POS_URLS: Record<string, string | null> = {
   staging: 'https://zebron-pos-staging.web.app',
@@ -18,7 +21,7 @@ const POS_URLS: Record<string, string | null> = {
 
 const DEMO_POS_URLS: Record<string, string | null> = {
   staging: 'https://zebron-pos-demo-staging.web.app',
-  production: null,
+  production: 'https://zebron-pos-demo.web.app',
 };
 
 export const POS_URL: string | null = POS_URLS[ZEBRON_ENVIRONMENT.name] ?? null;
