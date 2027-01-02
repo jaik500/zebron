@@ -54,7 +54,7 @@ export interface School { id: string; name: string; town: string; language: stri
   /** What parents and pupils may open, and read. */
   portals: PortalSettings;
   /** Copied from the page About our school. */
-  about: { motto: TwoNames; photo: string };
+  about: { motto: TwoNames; photo: string; rules: TwoNames; rulesSection: string };
 }
 export interface Term extends TwoNames { id: string; startsOn: string; endsOn: string }
 export interface Year { id: string; name: string; startsOn: string; endsOn: string; terms: Term[] }

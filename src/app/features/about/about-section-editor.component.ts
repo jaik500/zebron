@@ -7,7 +7,7 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { MarkdownFieldComponent } from '../courses/builder/markdown-field.component';
 import { FIELD_STYLES } from '../inventory/inventory-ui';
 import { AboutContentComponent } from './about-content.component';
-import { Content, EditorPage, KIND_LABELS, LIMITS, Language, Section, Version, hintOf, inLanguage, other, same } from './about-model';
+import { Content, EXAMPLE_RULES, EditorPage, KIND_LABELS, LIMITS, Language, Section, Version, hintOf, inLanguage, other, same } from './about-model';
 import { AboutPeopleFieldComponent } from './about-people-field.component';
 import { AboutPhotosFieldComponent } from './about-photos-field.component';
 import { AboutService } from './about.service';
@@ -43,6 +43,13 @@ import { AboutService } from './about.service';
         <label class="field mb-4">{{ (section().kind === 'list' ? 'One point on each line' : 'Lines and verses') | t }}
           <textarea rows="8" [attr.lang]="language()" [value]="content().text[language()]" (input)="text(value($event))" data-testid="section-lines"></textarea>
         </label>
+        @if (section().id === 'schoolrules') {
+          @if (!content().text.en && !content().text.fr) {
+            <p class="-mt-2 mb-4 text-sm"><button type="button" class="btn btn-small" (click)="change({ text: example })" data-testid="section-example"><mat-icon aria-hidden="true">edit_note</mat-icon>{{ 'Start from an example' | t }}</button>
+              <span class="mt-1 block text-xs text-slate-500">{{ 'Four short rules in English and French. Change them as you like: nobody sees them before you publish.' | t }}</span></p>
+          }
+          <p class="-mt-2 mb-4 text-xs text-slate-500">{{ 'If your school uses the school application, the first rules also show on its home page, in the order you write them.' | t }}</p>
+        }
       }
       @if (missing(); as language) {
         <p class="-mt-2 mb-4 text-xs text-slate-500" data-testid="one-language">{{ (language === 'fr' ? 'No French text yet: people who read in French see the English text.' : 'No English text yet: people who read in English see the French text.') | t }}</p>
@@ -86,6 +93,7 @@ export class AboutSectionEditorComponent {
   private readonly about = inject(AboutService);
   private readonly i18n = inject(I18nService);
   protected readonly limits = LIMITS;
+  protected readonly example = EXAMPLE_RULES;
   protected readonly textLabel = KIND_LABELS.text;
   protected readonly languages = [{ key: 'fr', label: 'Français' }, { key: 'en', label: 'English' }] as const;
   protected readonly language = signal<Language>(this.i18n.language() === 'fr' ? 'fr' : 'en');

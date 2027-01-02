@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import * as server from '../../functions/src/educore/educore-home-core';
 import { FRENCH } from '../../src/app/core/i18n/fr';
 import { FeeLine, MAY, ROLES, Role, feeState } from '../../src/app/features/educore/educore-model';
+import { EXAMPLE_RULES } from '../../src/app/features/about/about-model';
 import * as web from '../../src/app/features/educore/home/home-model';
 
 const french = FRENCH as Record<string, string>;
@@ -145,7 +146,24 @@ describe('EduCore home: the numbers', () => {
 
   it('takes the motto and first photo from the page About our school', () => {
     const view = { tabs: [{ sections: [{ id: 'mission', content: { text: { en: 'x' } } }] }, { sections: [{ id: 'motto', content: { text: { en: 'Work', fr: 'Travail' }, photos: [] } }, { id: 'photos', content: { photos: [{ file: 'photos__a.jpeg' }, { file: 'b' }] } }] }] };
-    expect(server.aboutCopy(view)).toEqual({ motto: { en: 'Work', fr: 'Travail' }, photo: 'photos__a.jpeg' });
-    expect(server.aboutCopy(undefined)).toEqual({ motto: { en: '', fr: '' }, photo: '' });
+    expect(server.aboutCopy(view)).toEqual({ motto: { en: 'Work', fr: 'Travail' }, photo: 'photos__a.jpeg', rules: { en: '', fr: '' }, rulesSection: '' });
+    expect(server.aboutCopy(undefined)).toEqual({ motto: { en: '', fr: '' }, photo: '', rules: { en: '', fr: '' }, rulesSection: '' });
+  });
+
+  it('takes the rules from the page About our school, in their order and nothing of its own', () => {
+    const list = (id: string, en: string, extra = {}) => ({ id, kind: 'list', rules: true, content: { text: { en, fr: '' } }, ...extra });
+    const copy = (...sections: object[]) => { const { rules, rulesSection } = server.aboutCopy({ tabs: [{ sections }] }); return [rules.en, rulesSection]; };
+    expect(copy(list('s1', 'Mine'), list('schoolrules', '1. Be **on time**\n\n- Respect\n  2) Care  '))).toEqual(['Be on time\nRespect\nCare', 'schoolrules']);
+    // A list of rules of the school's own; never work rules, values or a text.
+    expect(copy(list('workrules', 'Staff'), list('values', 'Kind', { rules: false }), list('conduct', 'Text', { kind: 'text' }), list('s1', 'Mine'))).toEqual(['Mine', 's1']);
+    expect(copy(list('workrules', 'Staff'))).toEqual(['', '']);
+    const [long] = copy(list('schoolrules', Array.from({ length: 80 }, () => 'x'.repeat(300)).join('\n')));
+    expect([long.split('\n').length, long.split('\n')[0].length]).toEqual([server.RULE_LIMITS.rules, server.RULE_LIMITS.letters]);
+  });
+
+  it('writes no words in the name of the school on its home', () => {
+    const source = readFileSync('src/app/features/educore/home/home-block.component.ts', 'utf8');
+    for (const words of Object.values(EXAMPLE_RULES).flatMap((text) => text.split('\n'))) expect(source).not.toContain(words);
+    expect(web.TEXT_LIMITS.rules).toBeUndefined();
   });
 });

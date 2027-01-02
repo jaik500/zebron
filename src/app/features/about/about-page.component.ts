@@ -45,7 +45,7 @@ import { AboutService } from './about.service';
             } @else {
             @if (view()?.tabs; as tabs) {
               @if (tabs.length) {
-                <app-about-tabs [organizationId]="organizationId()" [organization]="organization()?.name ?? ''" [heading]="heading() | t" [tabs]="tabs" />
+                <app-about-tabs [organizationId]="organizationId()" [organization]="organization()?.name ?? ''" [heading]="heading() | t" [tabs]="tabs" [start]="start()" />
               } @else {
                 <ng-container [ngTemplateOutlet]="empty" />
               }
@@ -83,7 +83,11 @@ export class AboutPageComponent {
   private readonly access = inject(PartnerAccessService);
   private readonly about = inject(AboutService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly params = toSignal(inject(ActivatedRoute).paramMap);
+  private readonly route = inject(ActivatedRoute);
+  private readonly params = toSignal(this.route.paramMap);
+  private readonly fragment = toSignal(this.route.fragment);
+  /** /about#about-schoolrules opens the tab with that section. */
+  protected readonly start = computed(() => this.fragment()?.replace(/^about-/, '') ?? '');
 
   protected readonly organizationId = computed(() => this.params()?.get('organizationId') ?? '');
   protected readonly state = signal<'loading' | 'failed' | 'ready'>('loading');

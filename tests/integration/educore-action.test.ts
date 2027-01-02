@@ -362,14 +362,18 @@ describe("educoreAction", () => {
     });
 
     it("shows the motto and photo of the page About our school", async () => {
-      const view = (motto: string) => ({ tabs: [{ sections: [{ id: "motto", content: { text: { en: motto, fr: "" } } }, { id: "photos", content: { photos: [{ file: "photos__1.jpeg" }] } }] }] });
+      const view = (motto: string) => ({ tabs: [{ sections: [{ id: "motto", content: { text: { en: motto, fr: "" } } }, { id: "photos", content: { photos: [{ file: "photos__1.jpeg" }] } }, { id: "schoolrules", kind: "list", rules: true, content: { text: { en: `${motto} hard\nBe on time`, fr: "" } } }] }] });
       await getFirestore().doc(`organizations/${ORG}/aboutViews/staff`).set(view("Work"));
       await call("head", "saveHome", { home: { widgets: [widget("welcome")] } });
-      expect(await field("about")).toEqual({ motto: { en: "Work", fr: "" }, photo: "photos__1.jpeg" });
+      expect(await field("about")).toEqual({ motto: { en: "Work", fr: "" }, photo: "photos__1.jpeg", rules: { en: "Work hard\nBe on time", fr: "" }, rulesSection: "schoolrules" });
+      // A school opened after the page was written has them at once.
+      const { schoolId } = await call("owner", "createSchool", { requestId: "second", school: { name: "Second", town: "", language: "en", numberPrefix: "SEC" }, year: YEAR });
+      expect((await school().parent.doc(schoolId).get()).get("about.rules.en")).toBe("Work hard\nBe on time");
+      await school().parent.doc(schoolId).delete();
       await aboutChanged(ORG, view("Effort"));
-      expect((await field("about")).motto.en).toBe("Effort");
+      expect(await field("about")).toMatchObject({ motto: { en: "Effort" }, rules: { en: "Effort hard\nBe on time" } });
       await aboutChanged(ORG, { tabs: [] });
-      expect(await field("about")).toEqual({ motto: { en: "", fr: "" }, photo: "" });
+      expect(await field("about")).toEqual({ motto: { en: "", fr: "" }, photo: "", rules: { en: "", fr: "" }, rulesSection: "" });
       // An organization without a school, or that does not exist, is no error.
       await aboutChanged(OTHER, view("x"));
       await aboutChanged("nobody", view("x"));

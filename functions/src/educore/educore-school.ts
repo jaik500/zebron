@@ -6,7 +6,7 @@ import {OrganizationCaller} from "../organization-caller";
 import {
   Data, EducoreError, LIMITS, Role, STARTING_PARTS, STARTING_SCALE, STARTING_SUBJECTS, Scale, Teaching, checkClass, checkRoles, checkScale, checkSchool, checkSubject, checkTeaching, checkYear, markKeys, mayGive,
 } from "./educore-core";
-import {countTeachers} from "./educore-home";
+import {countTeachers, readAbout} from "./educore-home";
 import {Context, Home, audit, gone, id, need, newId, rolesOf} from "./educore-store";
 
 const now = () => FieldValue.serverTimestamp();
@@ -19,6 +19,7 @@ export async function createSchool(home: Home, caller: OrganizationCaller, data:
   const schools = home.tenant.collection("schools");
   // The same request sent twice opens one school.
   const ref = schools.doc(id(data.requestId));
+  const about = await readAbout(home.organizationId);
   const created = await home.db.runTransaction(async (transaction) => {
     const [existing, all] = [await transaction.get(ref), await transaction.get(schools.select())];
     if (existing.exists) return false;
@@ -26,7 +27,7 @@ export async function createSchool(home: Home, caller: OrganizationCaller, data:
     const firstYear = ref.collection("years").doc();
     transaction.set(firstYear, {...year, updatedAt: now()});
     transaction.set(ref, {
-      ...school, scale: STARTING_SCALE, markParts: STARTING_PARTS, currentYearId: firstYear.id, nextNumber: 1, pupilCount: 0, teacherCount: 0, memberUids: [],
+      ...school, scale: STARTING_SCALE, markParts: STARTING_PARTS, currentYearId: firstYear.id, nextNumber: 1, pupilCount: 0, teacherCount: 0, memberUids: [], about,
       createdBy: caller.uid, createdAt: now(), updatedAt: now(),
     });
     STARTING_SUBJECTS.forEach((subject, index) => transaction.set(ref.collection("subjects").doc(`start-${index + 1}`), {...subject, active: true, updatedAt: now()}));

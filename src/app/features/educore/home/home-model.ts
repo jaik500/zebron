@@ -30,7 +30,7 @@ export type WidgetType = keyof typeof WIDGET_ROLES;
 export const WIDGET_TYPES = Object.keys(WIDGET_ROLES) as WidgetType[];
 export const OWN_WIDGETS: readonly WidgetType[] = ['note'];
 /** Blocks with words of the school, and how long these may be. */
-export const TEXT_LIMITS: Partial<Record<WidgetType, number>> = { welcome: 300, today: 60, rules: 400, note: 600 };
+export const TEXT_LIMITS: Partial<Record<WidgetType, number>> = { welcome: 300, today: 60, note: 600 };
 export const WIDGET_SIZES = ['s', 'm', 'l', 'f'] as const;
 export type WidgetSize = (typeof WIDGET_SIZES)[number];
 export const WIDGET_LINES = [5, 10, 20, 0] as const;
@@ -56,7 +56,7 @@ export const WIDGET_INFO: Record<WidgetType, { label: string; text: string; icon
   moneyToday: { label: 'Money of today', text: 'What was received today, by way of paying.', icon: 'payments', size: 's' },
   levels: { label: 'Pupils by level', text: 'How many pupils there are in each level.', icon: 'stacked_bar_chart', size: 's', lines: true },
   clubs: { label: 'Clubs and activities', text: 'The clubs of the school and how many pupils they have.', icon: 'diversity_3', size: 's' },
-  rules: { label: 'Discipline and conduct', text: 'The main rules in a few lines, with a link to all of them.', icon: 'verified_user', size: 's' },
+  rules: { label: 'Discipline and conduct', text: 'The first rules of the page About our school, with a link to all of them.', icon: 'verified_user', size: 's', lines: true },
   library: { label: 'School library', text: 'How many textbooks, past papers and documents the school has.', icon: 'local_library', size: 's' },
   note: { label: 'Note of the school', text: 'Your own text, for example your steps at the end of a term.', icon: 'sticky_note_2', size: 's' },
 };

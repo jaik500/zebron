@@ -9,7 +9,7 @@ import {DocumentReference, DocumentSnapshot, FieldValue, Timestamp, Transaction,
 import {getStorage} from "firebase-admin/storage";
 import {readPhoto} from "../inventory/inventory-core";
 import {Data, EducoreError, FeeLine} from "./educore-core";
-import {ClassSummary, aboutCopy, checkHome, classSummary, feesSummary} from "./educore-home-core";
+import {AboutCopy, ClassSummary, aboutCopy, checkHome, classSummary, feesSummary} from "./educore-home-core";
 import {TermResults} from "./educore-results";
 import {Context, Home, audit, educoreHome, id, need, newId, rolesOf, today} from "./educore-store";
 
@@ -22,7 +22,7 @@ const summaryRef = (school: DocumentReference, name: string) => school.collectio
 
 export const countTeachers = (staff: readonly DocumentSnapshot[]): number => staff.filter((person) => rolesOf(person).includes("teacher")).length;
 
-/** The page About our school is the organization's: its motto and photo are copied to each of its schools. */
+/** The page About our school is the organization's: its motto, photo and school rules are copied to each of its schools. */
 async function copyAbout(home: Home, view: Data): Promise<void> {
   const about = aboutCopy(view);
   const schools = await home.tenant.collection("schools").select().get();
@@ -35,8 +35,13 @@ export async function aboutChanged(organizationId: string, view: Data): Promise<
     const home = await educoreHome(organizationId);
     if (home) await copyAbout(home, view);
   } catch (error) {
-    console.warn("EduCore: motto and photo not copied.", error);
+    console.warn("EduCore: motto, photo and rules not copied.", error);
   }
+}
+
+/** For a school opened after the page was written. */
+export async function readAbout(organizationId: string): Promise<AboutCopy> {
+  return aboutCopy((await getFirestore().doc(`organizations/${organizationId}/aboutViews/staff`).get()).data());
 }
 
 async function saveHome(context: Context, data: Data): Promise<Data> {
@@ -45,9 +50,9 @@ async function saveHome(context: Context, data: Data): Promise<Data> {
   // Also brings a school opened before the home page up to date.
   const [staff, about] = await Promise.all([
     context.school.collection("staff").select("roles").get(),
-    getFirestore().doc(`organizations/${context.home.organizationId}/aboutViews/staff`).get(),
+    readAbout(context.home.organizationId),
   ]);
-  await context.school.update({home, teacherCount: countTeachers(staff.docs), about: aboutCopy(about.data()), updatedAt: now()});
+  await context.school.update({home, teacherCount: countTeachers(staff.docs), about, updatedAt: now()});
   await audit(context.home, context.caller, "updated", "home", context.school.id, String(context.schoolData.name), `School home arranged: ${home.widgets.length} blocks`);
   return {ok: true};
 }

@@ -120,6 +120,11 @@ export const HINTS: Record<string, string> = {
   calendar: 'Start and end of the terms, holidays and exams.',
   admissions: 'Who can join, when, with which documents, and whom to ask.',
 };
+/** Offered to a school that has no rule yet. Nothing is saved or shown before the school publishes it. */
+export const EXAMPLE_RULES: Names = {
+  en: 'Respect and courtesy\nOn time and present every day\nResponsible behaviour\nCare for the property of the school',
+  fr: 'Respect et politesse\nÀ l’heure et présent chaque jour\nUn comportement responsable\nLe soin des biens de l’école',
+};
 const KIND_HINTS: Record<Kind, string> = {
   text: 'Write the text. The buttons add headings, lists and tables.',
   list: 'Write one point on each line.',

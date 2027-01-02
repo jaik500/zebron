@@ -43,7 +43,7 @@ const toSchool = (id: string, data: DocumentData): School => ({
   home: list((data['home'] as Data | undefined)?.['widgets']).length ? (data['home'] as HomeLayout) : null,
   image: text(data['image']),
   portals: portalSettings(data['portals']),
-  about: { motto: { en: text(data['about']?.motto?.en), fr: text(data['about']?.motto?.fr) }, photo: text(data['about']?.photo) },
+  about: { motto: { en: text(data['about']?.motto?.en), fr: text(data['about']?.motto?.fr) }, photo: text(data['about']?.photo), rules: { en: text(data['about']?.rules?.en), fr: text(data['about']?.rules?.fr) }, rulesSection: text(data['about']?.rulesSection) },
 });
 const toClass = (id: string, data: DocumentData): SchoolClass => ({
   id, yearId: text(data['yearId']), name: text(data['name']), sortName: text(data['sortName']), subjects: list(data['subjects']), pupilCount: number(data['pupilCount']),

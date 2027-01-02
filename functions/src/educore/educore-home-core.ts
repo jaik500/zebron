@@ -36,7 +36,7 @@ export type WidgetType = keyof typeof WIDGET_ROLES;
 /** The school's own widgets: there may be several. */
 export const OWN_WIDGETS: readonly WidgetType[] = ["note"];
 /** Widgets with words of the school, and how long these may be. */
-export const TEXT_LIMITS: Partial<Record<WidgetType, number>> = {welcome: 300, today: 60, rules: 400, note: 600};
+export const TEXT_LIMITS: Partial<Record<WidgetType, number>> = {welcome: 300, today: 60, note: 600};
 
 export const WIDGET_SIZES = ["s", "m", "l", "f"] as const;
 export type WidgetSize = (typeof WIDGET_SIZES)[number];
@@ -144,12 +144,26 @@ export function feesSummary(
 
 // ------------------------------------------------------------ the page About our school
 
-/** The motto and the first photo of the school, from the page as staff read it. */
-export function aboutCopy(view: Data | undefined): {motto: {en: string; fr: string}; photo: string} {
-  const sections = ((view?.tabs ?? []) as {sections?: {id: string; content: {text?: Data; photos?: {file: string}[]}}[]}[]).flatMap((tab) => tab.sections ?? []);
-  const motto = sections.find((section) => section.id === "motto")?.content.text;
+/** How much of the rules is copied to the school: the card shows the first ones, the page has all of them. */
+export const RULE_LIMITS = {rules: 50, letters: 200} as const;
+/** One rule on each line, without the signs of a list or of bold text. */
+const ruleLines = (text: unknown): string => (typeof text === "string" ? text : "").split("\n")
+  .map((line) => line.trim().replace(/^([-*•]|\d+[.)])\s+/, "").replace(/\*\*/g, "").slice(0, RULE_LIMITS.letters).trim())
+  .filter(Boolean).slice(0, RULE_LIMITS.rules).join("\n");
+
+/** What the school home shows of the page About our school. `rulesSection`: where the rules are on that page. */
+export interface AboutCopy {motto: {en: string; fr: string}; photo: string; rules: {en: string; fr: string}; rulesSection: string}
+interface Part {id: string; kind?: string; rules?: boolean; content: {text?: Data; photos?: {file: string}[]}}
+
+/** The motto, the first photo and the rules for pupils, from the page as staff read it: only what is published. */
+export function aboutCopy(view: Data | undefined): AboutCopy {
+  const sections = ((view?.tabs ?? []) as {sections?: Part[]}[]).flatMap((tab) => tab.sections ?? []);
+  // "School rules"; a school that deleted it may have a list of rules of its own. Work rules are for the staff.
+  const lists = sections.filter((section) => section.kind === "list" && section.rules === true && section.id !== "workrules");
+  const rules = lists.find((section) => section.id === "schoolrules") ?? lists[0];
   return {
-    motto: pair(motto, (text) => cleanNote(text, 200)),
+    motto: pair(sections.find((section) => section.id === "motto")?.content.text, (text) => cleanNote(text, 200)),
     photo: String(sections.find((section) => section.id === "photos")?.content.photos?.[0]?.file ?? ""),
+    rules: pair(rules?.content.text, ruleLines), rulesSection: rules?.id ?? "",
   };
 }

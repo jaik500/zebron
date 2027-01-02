@@ -105,7 +105,7 @@ async function change(context: Context, edit: (page: Page, transaction: Transact
     }
     return {page, dropped, event, view: same(staffView(before.setup, before.sections), view) ? null : view};
   });
-  // The school home shows the motto and a photo.
+  // The school home shows the motto, a photo and the school rules.
   if (result.view) await aboutChanged(organizationId, result.view as unknown as Data);
   if (result.event) {
     const {event} = result;

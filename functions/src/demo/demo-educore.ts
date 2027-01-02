@@ -11,6 +11,7 @@
  * Amounts, marks and rules are invented: no advice.
  */
 import {FieldValue, Timestamp, getFirestore} from "firebase-admin/firestore";
+import {Names, staffView, startPage} from "../about-page-core";
 import {EDUCORE_ACTIONS} from "../educore/educore-action";
 import {Data, FeeLine, PAY_METHODS, Role, feeTotal, markKeys, pupilNumber, receiptNumber} from "../educore/educore-core";
 import {countTeachers} from "../educore/educore-home";
@@ -23,7 +24,7 @@ import {OrganizationCaller} from "../organization-caller";
 import {DemoLanguage, each} from "./demo-inventory";
 
 /** Bump when the examples change: a demo says which one filled it. */
-export const EDUCORE_SET_VERSION = 1;
+export const EDUCORE_SET_VERSION = 2;
 export const DEMO_SCHOOL = "demo-school";
 const PREFIX = "DEMO";
 
@@ -104,6 +105,34 @@ const both = (en: string, fr: string) => ({en, fr});
 const now = () => FieldValue.serverTimestamp();
 const invented = ({uid, name}: {uid: string; name: string}): OrganizationCaller => ({uid, name, email: "", role: "org_staff", isPlatformAdmin: false});
 
+/** The page About our school of the demo, with a motto and the school rules: the school home copies both. */
+async function writeAbout(organizationId: string): Promise<void> {
+  const organization = getFirestore().doc(`organizations/${organizationId}`);
+  const page = startPage("school");
+  const at = Date.now();
+  const words: Record<string, Names> = {
+    motto: both("Learn, share, grow.", "Apprendre, partager, grandir."),
+    schoolrules: both("Be on time.\nRespect everyone.\nTake care of the books.", "Arriver à l’heure.\nRespecter chacun.\nPrendre soin des livres."),
+  };
+  const batch = getFirestore().batch();
+  for (const section of page.sections) {
+    if (words[section.id]) {
+      section.draft.text = words[section.id];
+      Object.assign(section, {published: structuredClone(section.draft), publishedAt: at, version: 1});
+      if (section.rules) {
+        batch.set(organization.collection("aboutVersions").doc(`${section.id}__1`), {
+          sectionId: section.id, version: 1, content: section.published, publishedAt: at, publishedBy: HEAD.uid, publishedByName: HEAD.name,
+        });
+      }
+    }
+    batch.set(organization.collection("aboutSections").doc(section.id), section);
+  }
+  batch.set(organization.collection("aboutViews").doc("setup"), page.setup);
+  batch.set(organization.collection("aboutViews").doc("staff"), {...staffView(page.setup, page.sections), updatedAt: at});
+  batch.update(organization, {aboutPage: "on", aboutPageKind: "school"});
+  await batch.commit();
+}
+
 /** Writes the school. The demo must be empty, with its tenant document written (syncPosTenant). */
 export async function fillEducore({organizationId, db, tenant}: Home, language: DemoLanguage): Promise<void> {
   const say = (fr: string, en: string) => (language === "fr" ? fr : en);
@@ -111,6 +140,8 @@ export async function fillEducore({organizationId, db, tenant}: Home, language: 
   const day = today();
   const {at, year} = schoolDays(day);
   const school = tenant.collection("schools").doc(DEMO_SCHOOL);
+  // First: a new school copies the motto and the rules.
+  await writeAbout(organizationId);
   await createSchool(home, invented(HEAD), {
     requestId: DEMO_SCHOOL, year, school: {name: say("Collège de l’Exemple (Démo)", "Example College (Demo)"), town: say("Ville-Exemple", "Exampletown"), language, numberPrefix: PREFIX},
   });
@@ -301,7 +332,6 @@ async function writeLife({context: {school}, say, at, yearId, classIds, head}: E
   const roles: Role[] = ["owner", "head", "bursar", "registrar", "teacher"];
   const texts: Record<string, {en: string; fr: string}> = {
     welcome: both("An invented school to try everything: pupils, fees, marks and report cards.", "Une école inventée pour tout essayer : élèves, frais, notes et bulletins."),
-    rules: both("Be on time.\nRespect everyone.\nTake care of the books.", "Arriver à l’heure.\nRespecter chacun.\nPrendre soin des livres."),
   };
   // The blocks of a new school (STARTING_LAYOUTS in home-model.ts), with words of their own.
   const types = ["welcome", "today", "numbers", "portals", "myClasses", "feesYear", "announcements", "results", "events", "progress", "moneyToday", "clubs", "rules", "library"];

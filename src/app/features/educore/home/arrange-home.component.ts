@@ -158,7 +158,6 @@ export class ArrangeHomeComponent {
   /** What the words of a block are for. */
   protected words(type: WidgetType): { en: string; fr: string } {
     if (type === 'today') return { en: 'Hours of the school, in English', fr: 'Hours of the school, in French' };
-    if (type === 'rules') return { en: 'One rule on each line, in English', fr: 'One rule on each line, in French' };
     return { en: 'Text in English', fr: 'Text in French' };
   }
 

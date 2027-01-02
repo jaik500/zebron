@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Injector, afterNextRender, computed, effect, inject, input, signal, untracked } from '@angular/core';
 
 import { I18nService } from '../../core/i18n/i18n.service';
 import { LocalDatePipe } from '../../core/i18n/local-date.pipe';
@@ -54,10 +54,21 @@ export class AboutTabsComponent {
   readonly organization = input('');
   readonly heading = input('');
   readonly tabs = input.required<ViewTab[]>();
+  /** The section to open first, when a link leads to it. */
+  readonly start = input('');
 
   private readonly i18n = inject(I18nService);
   protected readonly chosen = signal('');
-  protected readonly open = computed(() => this.tabs().find((tab) => tab.id === this.chosen()) ?? this.tabs()[0] ?? null);
+  private readonly injector = inject(Injector);
+  private readonly wanted = computed(() => this.tabs().find((tab) => tab.sections.some((section) => section.id === this.start())));
+  protected readonly open = computed(() => this.tabs().find((tab) => tab.id === this.chosen()) ?? this.wanted() ?? this.tabs()[0] ?? null);
+
+  constructor() {
+    effect(() => {
+      const start = this.start();
+      if (start && this.wanted()) untracked(() => afterNextRender(() => this.go(start), { injector: this.injector }));
+    });
+  }
 
   protected say(names: Names): string {
     return inLanguage(names, this.i18n.language() as Language);

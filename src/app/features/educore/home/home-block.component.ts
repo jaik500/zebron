@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { PartnerAccessService } from '../../../core/services/partner-access.service';
 import { PartnerOrganizationContextService } from '../../../core/services/partner-organization-context.service';
 import { AboutService } from '../../about/about.service';
 import { CardState, MAY, PAY_LABELS, Role, currentTerm, dayTotals, levelsOf, schoolDay } from '../educore-model';
@@ -20,8 +21,8 @@ const PORTALS = [
   { key: 'parents', kind: 'parent', label: 'Parent portal', text: 'Report cards, fees and news of their child', icon: 'family_restroom', color: '#0b57a4' },
   { key: 'pupils', kind: 'pupil', label: 'Student portal', text: 'Their results, dates, clubs and books', icon: 'school', color: '#6b2fa8' },
 ] as const;
-/** Until the school writes its own. */
-const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present every day' }, { label: 'Responsible behaviour' }, { label: 'Care for the property of the school' }];
+/** Where a card leads; `section`: the part of the page About our school to open. */
+interface Way { path: string[]; fragment?: string; query?: Record<string, string> }
 
 /**
  * One block of the school home. It reads its own data when it comes into view,
@@ -42,7 +43,8 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
         </div>
         <div class="flex min-w-0 flex-1 flex-col justify-center p-4 sm:p-6 md:pl-2">
           <h2 class="!text-xl !leading-tight sm:!text-2xl">@if (title()) { <span translate="no">{{ title() }}</span> } @else { <span class="block text-base font-semibold sm:text-lg">{{ 'Welcome to' | t }}</span><span translate="no">{{ educore.school()?.name }}</span> }</h2>
-          <p class="m-0 mt-2 whitespace-pre-line text-sm text-slate-100" data-testid="welcome-text">{{ either(widget().text) || ('We are glad to have you in our school community.' | t) }}</p>
+          @if (either(widget().text); as words) { <p class="m-0 mt-2 whitespace-pre-line text-sm text-slate-100" translate="no" data-testid="welcome-text">{{ words }}</p> }
+          @else if (leads()) { <a class="mt-2 self-start text-sm font-semibold text-white underline" [routerLink]="[educore.base(), 'arrange']" data-testid="welcome-write">{{ 'Write your words of welcome' | t }}</a> }
           @if (motto()) { <span class="mt-3 h-1 w-14 rounded-full bg-amber-400" aria-hidden="true"></span><p class="m-0 mt-2 whitespace-pre-line text-sm font-semibold italic text-amber-300 sm:text-base" translate="no">{{ motto() }}</p> }
         </div>
       </section>
@@ -76,7 +78,7 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
         <div class="mb-3 flex items-center gap-2">
           <mat-icon class="shrink-0 text-brand" aria-hidden="true">{{ info().icon }}</mat-icon>
           <h2 class="min-w-0 flex-1 text-navy">{{ title() || (info().label | t) }}</h2>
-          @if (more(); as link) { <a class="inline-flex min-h-9 shrink-0 items-center gap-0.5 text-sm font-semibold text-brand hover:underline" [routerLink]="link.path" data-testid="block-link">{{ link.label | t }}<mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">arrow_forward</mat-icon></a> }
+          @if (more(); as link) { <a class="inline-flex min-h-9 shrink-0 items-center gap-0.5 text-sm font-semibold text-brand hover:underline" [routerLink]="link.path" [fragment]="link.fragment" data-testid="block-link">{{ link.label | t }}<mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">arrow_forward</mat-icon></a> }
         </div>
           @if (widget().type === 'results' && terms().length > 1 && !missing()) {
             <select class="mb-2 h-9 max-w-[12rem] self-start rounded-lg border border-slate-300 bg-white px-2 text-sm" [ngModel]="termId()" (ngModelChange)="showTerm($event)" [attr.aria-label]="'Term' | t" data-testid="block-term">
@@ -90,7 +92,7 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
           <div class="h-20 animate-pulse rounded-xl bg-slate-100" aria-hidden="true"></div>
         } @else if (missing(); as hint) {
           <p class="m-0 text-sm text-slate-600" data-testid="block-missing">{{ hint.text | t }}
-            @if (hint.link) { <a class="font-semibold text-brand hover:underline" [routerLink]="hint.link">{{ 'Open' | t }}</a> }
+            @if (hint.link) { <a class="font-semibold text-brand hover:underline" [routerLink]="hint.link" [queryParams]="hint.query" data-testid="block-open">{{ 'Open' | t }}</a> }
           </p>
         } @else {
           @switch (widget().type) {
@@ -100,7 +102,7 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
               </p>
               <dl class="m-0 my-3 grid gap-2 text-sm">
                 <div class="flex justify-between gap-3"><dt class="shrink-0 font-semibold">{{ 'Today' | t }}</dt><dd class="m-0 text-right">{{ longDay(today) }}</dd></div>
-                <div class="flex justify-between gap-3"><dt class="shrink-0 font-semibold">{{ 'Hours' | t }}</dt><dd class="m-0 text-right" data-testid="today-hours">@if (now().hours; as at) { {{ at.open }}–{{ at.close }} } @else if (now().state === 'closed' && calendar().week) { – } @else if (either(widget().text); as hours) { <span translate="no">{{ hours }}</span> } @else { <span class="text-slate-500">{{ 'Not given yet' | t }}</span> }</dd></div>
+                <div class="flex justify-between gap-3"><dt class="shrink-0 font-semibold">{{ 'Hours' | t }}</dt><dd class="m-0 text-right" data-testid="today-hours">@if (now().hours; as at) { {{ at.open }}–{{ at.close }} } @else if (now().state === 'closed' && calendar().week) { – } @else if (either(widget().text); as hours) { <span translate="no">{{ hours }}</span> } @else { <span class="text-slate-500">{{ 'Not given yet' | t }}</span> @if (writes()) { <a class="font-semibold text-brand hover:underline" [routerLink]="[educore.base(), 'life', 'calendar']" data-testid="hours-open">{{ 'Open' | t }}</a> } }</dd></div>
                 @if (now().next) { <div class="flex justify-between gap-3"><dt class="font-semibold">{{ 'Next school day' | t }}</dt><dd class="m-0 text-right">{{ longDay(now().next) }}</dd></div> }
               </dl>
               @if (place(); as at) {
@@ -216,7 +218,7 @@ const RULES = [{ label: 'Respect and courtesy' }, { label: 'On time and present 
             @case ('rules') {
               <div class="flex items-center gap-3">
                 <ul class="m-0 grid min-w-0 flex-1 list-none gap-2 p-0 text-sm" data-testid="rules-lines">
-                  @for (line of rules(); track $index) { <li class="flex gap-2"><mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-emerald-700" aria-hidden="true">check</mat-icon><span class="min-w-0">{{ line }}</span></li> }
+                  @for (line of cut(rules()); track $index) { <li class="flex gap-2"><mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-emerald-700" aria-hidden="true">check</mat-icon><span class="min-w-0 [overflow-wrap:anywhere]" translate="no">{{ line }}</span></li> }
                 </ul>
                 <span class="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-emerald-50 text-emerald-700" aria-hidden="true"><mat-icon class="!h-11 !w-11 !text-[44px]">handshake</mat-icon></span>
               </div>
@@ -235,6 +237,7 @@ export class HomeBlockComponent {
   private readonly about = inject(AboutService);
   private readonly i18n = inject(I18nService);
   private readonly organization = inject(PartnerOrganizationContextService).organization;
+  private readonly access = inject(PartnerAccessService);
 
   readonly widget = input.required<HomeWidget>();
   /** The roles the page is shown for: the person's own, or the one being tried out. */
@@ -272,10 +275,8 @@ export class HomeBlockComponent {
   protected readonly place = computed(() => placeInYear(this.educore.year(), this.today));
   protected readonly now = computed(() => todayAt(this.educore.year()?.terms ?? [], this.calendar(), this.today, clockInCameroon()));
   protected readonly dates = computed(() => datesFrom(this.educore.year(), this.calendar(), this.today));
-  protected readonly rules = computed(() => {
-    const own = this.either(this.widget().text).split('\n').map((line) => line.trim()).filter(Boolean);
-    return own.length ? own : RULES.map((rule) => this.i18n.t(rule.label));
-  });
+  /** Written and published on the page About our school; the server copies them to the school. */
+  protected readonly rules = computed(() => this.either(this.educore.school()?.about.rules).split('\n').filter(Boolean));
   protected readonly rate = computed(() => {
     const sum = this.fees();
     return sum?.due ? Math.max(0, Math.min(100, Math.floor((sum.paid / sum.due) * 100))) : 0;
@@ -286,7 +287,7 @@ export class HomeBlockComponent {
   private readonly image = computed(() => `${this.educore.school()?.id}/${this.educore.school()?.image}/${this.educore.school()?.about.photo}`);
   private readonly office = computed(() => this.roles().some((role) => role !== 'teacher'));
   /** Who writes the calendar, announcements, clubs and library. */
-  private readonly writes = computed(() => this.roles().some((role) => (MAY.news as readonly Role[]).includes(role)));
+  protected readonly writes = computed(() => this.roles().some((role) => (MAY.news as readonly Role[]).includes(role)));
   protected readonly portalLink = computed(() => {
     const base = this.educore.base();
     return this.leads() ? { label: 'Settings', path: [base, 'settings', 'portals'] } : this.writes() ? { label: 'Links to confirm', path: [base, 'families'] } : null;
@@ -342,7 +343,7 @@ export class HomeBlockComponent {
   protected readonly aboutLink = computed(() => ['/partner/org', this.educore.organizationId(), 'about']);
 
   /** Where to read more about what the block shows. */
-  protected readonly more = computed((): { label: string; path: string[] } | null => {
+  protected readonly more = computed((): (Way & { label: string }) | null => {
     const base = this.educore.base();
     switch (this.widget().type) {
       case 'myClasses': return { label: 'View pupils', path: [base, 'pupils'] };
@@ -356,19 +357,19 @@ export class HomeBlockComponent {
       case 'announcements': return { label: 'View all', path: [base, 'life', 'announcements'] };
       case 'clubs': return { label: 'View clubs', path: [base, 'life', 'clubs'] };
       case 'library': return { label: 'View library', path: [base, 'life', 'library'] };
-      case 'rules': return this.organization()?.aboutPage === 'on' ? { label: 'View all rules', path: this.aboutLink() } : null;
+      case 'rules': return this.rules().length && this.organization()?.aboutPage === 'on' ? { label: 'View all rules', path: this.aboutLink(), fragment: `about-${this.educore.school()?.about.rulesSection}` } : null;
       default: return null;
     }
   });
   /** How many lines there are when some are left out. */
   protected readonly hidden = computed(() => {
-    const lists: Partial<Record<WidgetType, () => unknown[]>> = { progress: this.progress, results: this.classResults, levels: this.levels, announcements: this.news, events: this.dates };
+    const lists: Partial<Record<WidgetType, () => unknown[]>> = { progress: this.progress, results: this.classResults, levels: this.levels, announcements: this.news, events: this.dates, rules: this.rules };
     const lines = lists[this.widget().type]?.().length ?? 0;
     return !this.all() && this.widget().lines && lines > this.widget().lines ? lines : 0;
   });
 
   /** What to do first, for those who can; null when there is something to show. */
-  private readonly lack = computed((): { text: string; link?: string[] } | null => {
+  private readonly lack = computed((): { text: string; link?: string[]; query?: Record<string, string> } | null => {
     const base = this.educore.base();
     const noClass = this.educore.classes().length ? null : { text: 'Add a class first.', link: [base, 'classes'] };
     switch (this.widget().type) {
@@ -388,6 +389,12 @@ export class HomeBlockComponent {
         return this.news().length ? null : { text: 'No announcement now.', link: this.writes() ? [base, 'life', 'announcements'] : undefined };
       case 'clubs':
         return this.clubs().length ? null : { text: 'No club yet.', link: this.writes() ? [base, 'life', 'clubs'] : undefined };
+      case 'rules':
+        if (this.rules().length) return null;
+        // The page belongs to the organization: its owner, administrators and the editors they name write it.
+        return this.access.can('organization.configure')
+          ? { text: 'No school rules published yet.', link: [...this.aboutLink(), 'edit'], query: { section: 'schoolrules' } }
+          : { text: 'No school rules published yet. The owner or an administrator of the organization writes them on the page About our school.' };
       case 'library':
         return this.shelves().length ? null : { text: 'The library is still empty.', link: this.writes() ? [base, 'life', 'library'] : undefined };
       default:
