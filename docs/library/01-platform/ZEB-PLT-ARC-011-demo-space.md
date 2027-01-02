@@ -352,7 +352,7 @@ On staging, 2 January 2027, signed in as the owner of three test organizations (
 | The real organization | No invented person in its My team or Employees |
 | The bell of the person who did all this | The same number before and after |
 
-Automatic: 28 integration tests (demo and My work) with the emulator, and the unit tests.
+Automatic: 33 integration tests (demo, with EduCore, and My work) with the emulator, and the unit tests.
 
 Not checked by a person: an account that is only a manager or staff, and a demo that is off seen by an owner who is not a platform administrator (the account used is one, and still sees it); the 7:00 message on a real morning; the deletion after 30 days; a real phone; dark mode; 320 pixels. Integration tests cover the message, the deletion and the members.
 
