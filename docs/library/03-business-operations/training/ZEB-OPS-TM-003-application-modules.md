@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.99
+version: 1.100
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -516,6 +516,34 @@ correctly to a report.
    ![The card on RondConnect's home page with Photo, Resource, Poll and Quiz](/images/guide/quiz/home-button.en.png)
 
    ![A quiz question with four choices; the chosen one is green](/images/guide/quiz/play.en.png)
+
+**Training: Risk It or Keep It (staging only, 15 minutes)**
+
+**For:** support and platform administrators. **Afterwards you can** explain the game,
+load its questions, open and close it, and answer a report. **You need:** the staging
+site and the private file of questions.
+
+1. Admin → **Risk It or Keep It** → **Load a file**. The game says **The game is closed**.
+2. Under **Who checked the questions?** write the name of the person who really
+   checked them, then **Open the game**.
+3. As a member: **Quizzes** → **Risk It or Keep It** → your age → **Start the game**.
+   30 seconds for a question; then **Keep my points** or **Risk it**.
+4. Under the answer press **Report this question**. Back in Admin → **Reports** →
+   **Withdraw the question** → **Close the report**.
+5. **Close the game**. The card disappears from the **Quizzes** page within about half a minute.
+
+**Exercise (staging), in pairs:** the partner plays three games: one kept, one lost,
+one left during the choice. Say before looking which points the ranking shows. Then
+close the game and check what the partner sees.
+
+**Common mistakes:** opening the game with questions nobody has checked; sending the
+file of questions by email or chat; expecting your own place in the ranking after
+seeing the answers.
+
+**Check yourself:** 1. What happens when somebody leaves during the choice? *The
+points are kept.* 2. Which game of the day counts? *The best one.* 3. Why does the
+game close when a file is loaded? *Somebody must check the new questions first.*
+4. Can points be exchanged for money? *No, never.*
 
 **Exercise (staging)**, in pairs
 
@@ -2091,3 +2119,4 @@ switch to the class lists (whole process)".
 | 1.97 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |
 | 1.98 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
 | 1.99 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
+| 1.100 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |

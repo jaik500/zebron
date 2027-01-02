@@ -225,6 +225,10 @@ security.
 - Weekly quiz (`functions/src/weekly-quiz*.ts`), all server-only: `pickSettings`,
   `pickWeekly/{id}` (+ private, entries, numbers, opens), `pickPlayers`, `pickNames`,
   `pickPrizePoints`, `pickTotals`, `pickReports`, `pickAudit`
+- Risk It or Keep It (`functions/src/ladder*.ts`, staging only), all server-only:
+  `ladderSettings`, `ladderBank` (the questions; **never in the code, which is
+  public**), `ladderPlayers`, `ladderWeeks/{week}/ladderPlaces` (90 days),
+  `ladderStats`, `ladderReports`; nickname and age in `pickPlayers`
 - `organizations/{id}` (+ applications, announcements, auditLogs,
   knowledgeArticles, inboundMessages, sentMessages, mailboxes, mailboxUsage,
   contract, stats, groups, trainingGroups)
@@ -336,6 +340,8 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   attachInvite, activeDay), rewardsAdminAction (Admin → Rewards) and the
   nightly computeRewardPoints (01:30 Douala), rules in `rewards-policy.ts`;
   `recordCommunityPostView` keeps `authorId` on view records for it
+- **Risk It or Keep It:** ladderAction (members, /community/risk-it),
+  ladderAdminAction (/admin/risk-it); closed until the checker's name is given
 - **Weekly quiz:** weeklyQuizAction (members), weeklyQuizAdminAction (Admin →
   Pick a Number), weeklyQuizTick (every 10 minutes, one read when idle);
   3 to 20 questions of 2 to 6 choices, corrected (`editQuiz`, `version`) until

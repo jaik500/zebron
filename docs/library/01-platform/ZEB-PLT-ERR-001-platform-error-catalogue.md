@@ -3,7 +3,7 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.19
+version: 0.20
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -66,6 +66,7 @@ Rules: ZEB-GOV-STD-001 §11. Add platform errors here as they get IDs.
 | ZPLT-ABT-001 to 021 | About us / About our school: what cannot be done, and why | Low |
 | ZPLT-QUZ-001 to 025 | Quiz of the Week: what a member cannot do, and why | Low |
 | ZPLT-QUZ-030 to 058 | Admin → Pick a Number: what an administrator cannot do, and why | Low |
+| ZPLT-RSK-001 to 024 | Risk It or Keep It: what a player or administrator cannot do, and why | Low |
 | ZPLT-EMP-001 | An employee document's file did not finish uploading | Low |
 | ZPLT-EMP-002 | An employee document is not a PDF or picture, or is over 10 MB | Low |
 | ZPLT-EMP-003 | Employee documents or the onboarding checklist cannot be loaded | Medium |
@@ -868,6 +869,41 @@ ZEB-PLT-UM-002 §15.
 
 ---
 
+## ZPLT-RSK-001 to 024: Risk It or Keep It
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (RondConnect → Quizzes → Risk It or Keep It; Admin → Risk It or Keep It) |
+| Severity | Low |
+| Where | /community/risk-it, /admin/risk-it |
+| Since | 2027-01-02 (staging only) |
+
+| Error ID | Message shown | What to do |
+| --- | --- | --- |
+| ZPLT-RSK-001 | "Sign in to play." | Sign in |
+| ZPLT-RSK-002 | "Unknown action." | Reload: an old page is open |
+| ZPLT-RSK-003 | "The game is not open at the moment." | Correct while the game is closed in Admin |
+| ZPLT-RSK-004 | "This game is for people of 15 and over." | Correct. Support does not change an age |
+| ZPLT-RSK-005 | "Say whether you are 15 or older." | Choose one of the two lines |
+| ZPLT-RSK-006 | "You have played your 3 games of today. Come back tomorrow." | The new day begins at midnight, Cameroon time |
+| ZPLT-RSK-007 | "This game has moved on. Reload the page to see where it stands." | The game is open on another page or phone, or the time was over. The page reloads by itself |
+| ZPLT-RSK-008 | "Choose one of the answers." | Choose an answer |
+| ZPLT-RSK-009 | "This was not found." | Reload, then report again |
+| ZPLT-RSK-010 | "Say in a few words what is wrong." | Write at least 5 letters |
+| ZPLT-RSK-020 | "Write the name of the person who checked the questions." | At least 3 letters |
+| ZPLT-RSK-021 | "This question was not found." | The list has changed: reload |
+| ZPLT-RSK-022 | "This report was not found." | Somebody has already closed it: reload |
+| ZPLT-RSK-023 | "Each round needs at least 10 questions in use." | Load more questions, or use withdrawn ones again after a correction |
+| ZPLT-RSK-024 | The questions cannot be loaded; the page lists each problem | Correct the lines named in the spreadsheet and load it again. Nothing was changed |
+
+**Diagnostic steps (support):** Cloud Logging for `ladderAction` and `ladderAdminAction`.
+
+**Must never happen:** a right answer sent to the phone before the question is over; points from a question answered after its time; a real name in the ranking; the questions in the code, which is public.
+
+**Related:** articles `rondconnect-risk-it`, `admin-risk-it` and `dev-risk-it`.
+
+---
+
 ## ZPLT-QUZ-001 to 058: the quizzes
 
 | Field | Value |
@@ -986,3 +1022,4 @@ ZEB-PLT-UM-002 §15.
 | 0.17 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-QUZ-057 and 058 are on zebron.org (ZEB-PLT-RN-180) |
 | 0.18 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-DEM-001 to 007: the demo space (staging only) |
 | 0.19 | 2027-01-01 | Zebron platform team (written with Claude) | ZPLT-DEM-001 to 007 are on zebron.org |
+| 0.20 | 2027-01-02 | Zebron platform team (written with Claude) | ZPLT-RSK-001 to 024: Risk It or Keep It (staging only) |
