@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-011
 title: "Demo space: example data in every application, switched on and off (plan)"
 application: Platform
 type: Architecture
-version: 0.5
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -208,6 +208,7 @@ Read in the code on 1 January 2027: how an organization reaches the applications
 | Empty pages | **See an example** where the stock application is not set up yet, and at the end of the first set-up | On every empty page |
 | The organization list | The word (Demo) in the name, always last | Another color |
 | Papers | DEMO across printed pages; "DEMO" in the title of an order's PDF; `demo-` in front of CSV files. Labels have no mark of their own; their numbers start with DEMO | DEMO across everything |
+| The demo page | Names the applications a demo was filled with, and those offered since; **Start again** brings them in | Not mentioned |
 | Audit log | None for a demo: deleting it would write new entries | Not mentioned |
 | Cost of demos in Usage | Left out of the figures | A line of its own |
 
@@ -245,3 +246,4 @@ What the check found, all corrected:
 | 0.3 | 2027-01-01 | Zebron platform team (written with Claude) | Section 14: phase 1 as built, with its differences from the plan |
 | 0.4 | 2027-01-01 | Zebron platform team (written with Claude) | Section 14: on staging, what was checked, measured and corrected |
 | 0.5 | 2027-01-01 | Zebron platform team (written with Claude) | Phase 1 is on zebron.org, switched off |
+| 0.6 | 2027-01-02 | Zebron platform team (written with Claude) | Section 14: the demo page names the applications (ZEB-PLT-RN-186) |

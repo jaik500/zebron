@@ -34,7 +34,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-ARC-009 | My work: tasks, customer service, objectives and performance (plan) | 0.6 | Draft (phase 1 live) | Internal | en | — | `01-platform/ZEB-PLT-ARC-009-my-work.md` (drawings: `preview/my-work-preview.html`) |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.2 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
 | ZEB-PLT-ARC-010 | Subscriptions paid by hand: invoices, receipts, reminders and pauses | 0.3 | Draft (on zebron.org, no real customer yet) | Internal | en | — | `01-platform/ZEB-PLT-ARC-010-subscriptions.md` |
-| ZEB-PLT-ARC-011 | Demo space: example data in every application, switched on and off (plan) | 0.5 | Draft (decisions accepted 1 January 2027; phase 1 on zebron.org, switched off) | Internal | en | — | `01-platform/ZEB-PLT-ARC-011-demo-space.md` |
+| ZEB-PLT-ARC-011 | Demo space: example data in every application, switched on and off (plan) | 0.6 | Draft (decisions accepted 1 January 2027; phase 1 on zebron.org) | Internal | en | — | `01-platform/ZEB-PLT-ARC-011-demo-space.md` |
 | ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.59 | Approved (1.54 to 1.59 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
 | ZEB-PLT-UM-002 | Platform administrator manual | 1.54 | Approved (1.46 to 1.54 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
 | ZEB-PLT-UM-003 | Member guide | 1.118 | Approved (1.114, 1.115, 1.116, 1.117 and 1.118 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
@@ -241,6 +241,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-182 | 2027-01-01: smaller first download | `556a7756` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-182-2027-01-01.md` |
 | ZEB-PLT-RN-183 | 2027-01-01: demo space, phase 1 | `0b2754f0` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-183-2027-01-01.md` |
 | ZEB-PLT-RN-184 | 2027-01-02: Zebron Kids, riddles | `167243d0` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-184-2027-01-02.md` |
+| ZEB-PLT-RN-186 | 2027-01-02: demo space, names of the applications | `dc748dca` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-186-2027-01-02.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
