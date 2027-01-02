@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.60
+version: 1.67
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-05
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-02
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -248,6 +248,41 @@ de la carte **Rendez-vous** → **Page de réservation** → **Site web (faculta
 
 ![La page de réservation sur téléphone : le menu ⋮ avec Appeler et la liste Langue](/images/guide/appointments/booking-phone-menu.fr.png)
 
+### Commandes en ligne (gestionnaires et au-dessus, en staging seulement)
+
+Les clients choisissent les produits de votre boutique sur leur téléphone ; vous livrez
+avec vos propres livreurs ou ils viennent les chercher, et ils vous paient directement.
+Zebron active cette fonction pour chaque organisation. Zebron POS doit être utilisé.
+
+**Préparer :** **Zebron POS → Commandes en ligne → Paramètres**.
+
+1. Le nom, le téléphone, le quartier et la ville de la boutique, et les heures
+   d’ouverture pour les commandes.
+2. **Retrait et livraison** : permettez le retrait, et ajoutez chaque quartier avec le
+   prix de la livraison et la plus petite commande.
+3. **Produits que les clients peuvent commander** : 300 au plus. Les noms, les prix et
+   les images viennent de Zebron POS. Les produits au poids, sans prix, l’alcool, le
+   tabac et les médicaments ne sont pas possibles. Cochez la phrase sous la liste.
+4. Cochez **Recevoir des commandes**, puis **Enregistrer**. Partagez le lien, ou
+   imprimez le code QR.
+
+![Les quartiers où la boutique livre, avec le prix et la plus petite commande](/images/guide/shop-orders/settings.fr.png)
+
+**Répondre :** dans **À traiter**, **Accepter** avec les minutes nécessaires ou
+**Refuser** avec une raison, dans les 15 minutes de vos heures d’ouverture. Sinon la
+commande s’annule toute seule. Ensuite **La commande est prête**, **Elle part avec…**
+pour une livraison, et **Remise : taper le code** avec les 4 chiffres du client.
+
+![Une nouvelle commande avec les boutons Accepter et Refuser](/images/guide/shop-orders/answer.fr.png)
+
+- **Enregistrez la vente à la caisse** quand vous remettez la commande : une commande
+  ne change pas encore le stock ni les ventes toute seule.
+- **Mettre en pause** arrête tout de suite les nouvelles commandes.
+- **Bloquer ce client** se trouve dans **Commandes terminées**.
+- Les clients voient **Disponible** ou non, jamais combien vous en avez.
+- Une commande acceptée que personne ne termine s’annule après 7 jours. Les
+  coordonnées du client sont supprimées 90 jours après la fin.
+
 ### La page À propos de nous (À propos de notre école)
 
 Chaque organisation a une page pour sa **mission, sa vision, sa devise, ses
@@ -437,20 +472,49 @@ gratuit.
 - **Nouveaux exemples : ...** sur la page veut dire qu’une application a été ajoutée
   après la préparation de votre démo. **Recommencer** la fait entrer.
 - Chacun a dans la démo le même rôle que dans votre organisation.
-- Depuis la démo, vous ne pouvez pas envoyer d’e-mail, inviter quelqu’un ni
-  demander un service à Zebron.
+- Depuis la démo, vous ne pouvez pas envoyer d’e-mail, inviter quelqu’un,
+  publier une offre d’emploi ni demander un service à Zebron.
 - Les papiers et fichiers faits dans la démo portent le mot DEMO.
 - N’y saisissez pas de vrais noms, prix ou clients. Rien ne peut passer de la
   démo à votre propre organisation.
 - Une démo que personne n’ouvre pendant 60 jours est désactivée ; le propriétaire
   reçoit un avis dans la cloche une semaine avant.
 
-**La caisse dans la démo** (en test sur le site d’essai de Zebron, pas encore sur
-zebron.org) : le magasin inventé a aussi une caisse, avec des prix et 30 jours de ventes.
+**La caisse dans la démo** (quand **Administration → Démo** nomme Zebron POS) :
+le magasin inventé a aussi une caisse, avec des prix et 30 jours de ventes.
 Ouvrez **Zebron POS** dans la démo. Elle s’ouvre à sa propre adresse web et demande une
 connexion de plus. **Recommencer** et **Désactiver** suppriment aussi ce que chaque
 tablette gardait de la démo, quand elle est en ligne. Pour que les caissiers s’exercent,
 cochez **Le personnel peut aussi utiliser la démo**. Plus : le manuel Zebron POS, §4.
+
+**Employés et Mon travail dans la démo** (en test sur le site d’essai de Zebron, pas
+encore sur zebron.org) : le magasin inventé a six employés et leurs tâches. Dans
+**Administration → Démo**, appuyez sur **Employés** ou **Mon travail**.
+
+![Mon travail dans la démo : une tâche est en retard, une est pour aujourd’hui](/images/guide/demo/work-today.fr.png)
+
+- **Employés :** une personne est dans sa première semaine et une autre commence bientôt ;
+  vous pouvez donc cocher des étapes d’intégration. Appuyez sur **Arrive bientôt** pour voir
+  la seconde. Elles n’ont ni salaire, ni pièce d’identité, ni téléphone, ni e-mail, ni
+  compte : des chiffres inventés pourraient passer pour un conseil.
+- **Mon travail → Aujourd’hui :** cinq tâches pour vous, dont une en retard.
+- **Mon travail → Mon équipe :** qui a quoi, ce qui est en retard et ce qui est bloqué. Vous
+  pouvez donner des tâches aux personnes inventées.
+- Personne n’est prévenu : dans la démo, les tâches ne font sonner aucune cloche.
+- Les exemples sont dans la langue de votre organisation, pas dans celle de la page.
+
+![Mon équipe dans la démo : une personne est bloquée, une autre est en retard](/images/guide/demo/work-team.fr.png)
+
+![L’accueil de l’école de démo, sous la bande jaune](/images/guide/demo/school-home.fr.png)
+
+**L’école dans la démo** (en test sur le site d’essai de Zebron, pas encore sur
+zebron.org) : une école inventée avec deux classes, 20 élèves, des frais, des paiements
+avec reçus, les notes et les bulletins d’un trimestre clôturé, un calendrier, des annonces,
+des clubs et une bibliothèque. Ouvrez **Zebron EduCore** dans la démo. Les gestionnaires et
+les administrateurs y sont chef d’établissement, intendant et secrétaire ; le personnel,
+si **Le personnel peut aussi utiliser la démo** est coché, est l’enseignant de la classe
+des plus jeunes. Aucun parent ne peut être invité depuis la démo. Plus : le manuel Zebron
+EduCore, chapitre 2.
 
 ## 7. Personnalisation (propriétaires et administrateurs)
 
@@ -878,6 +942,12 @@ e-mails ne sont jamais enregistrés.
 
 ### Exporter vos données
 
+La carte **Vos données** est fermée quand vous ouvrez Administration. Appuyez
+dessus (**Développer** ; sur un téléphone, la flèche) pour afficher son contenu,
+et de nouveau (**Réduire**) pour le masquer. La fermer n’arrête rien : un export
+en cours continue. La carte s’ouvre d’elle-même quand une suppression est
+prévue, en cours ou a échoué.
+
 **Administration → Vos données → Exporter les données du POS** (propriétaires et
 administrateurs ; la carte apparaît quand votre organisation a Zebron POS) télécharge un fichier zip avec tous vos enregistrements de
 Zebron POS : magasins, produits, ventes, mouvements de stock, clôtures de
@@ -1061,3 +1131,10 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.58 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la démo est sur zebron.org, une fois ouverte par Zebron. Approbation du propriétaire nécessaire |
 | 1.59 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la page de la démo nomme ses applications. Approbation du propriétaire nécessaire |
 | 1.60 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la caisse dans la démo (en test). Approbation du propriétaire nécessaire |
+| 1.61 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la caisse dans la démo est sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.62 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : les commandes en ligne d’une boutique (staging seulement). Approbation du propriétaire nécessaire |
+| 1.63 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : la carte Vos données s’ouvre et se ferme. Approbation du propriétaire nécessaire |
+| 1.64 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Employés et Mon travail dans la démo (en test). Approbation du propriétaire nécessaire |
+| 1.65 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : l’école dans la démo (en test). Approbation du propriétaire nécessaire |
+| 1.66 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : images de Mon travail dans la démo ; la langue des exemples. Approbation du propriétaire nécessaire |
+| 1.67 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : image de l’école de démo. Approbation du propriétaire nécessaire |

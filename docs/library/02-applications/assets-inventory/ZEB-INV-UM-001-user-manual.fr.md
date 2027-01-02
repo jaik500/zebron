@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.9
+version: 1.10
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -855,7 +855,7 @@ lien depuis l'envoi. Regardez la nouvelle liste, puis approuvez.
 commandez de nouveau depuis la demande.
 
 **Nous arrêtons d'utiliser Équipements et inventaire. Comment récupérer nos données et
-les faire supprimer ?** **Administration → Vos données**. Les propriétaires et
+les faire supprimer ?** **Administration → Vos données** (appuyez sur la carte pour l’ouvrir). Les propriétaires et
 administrateurs appuient sur **Exporter l’inventaire** (un fichier zip
 avec tout et les photos). Un propriétaire peut appuyer sur **Supprimer
 l’inventaire…** : l'application est désactivée tout de suite et les données sont
@@ -901,3 +901,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 1.7 | 2026-12-26 | Zebron owner | Approuvé 1.7, avec les changements de 1.4 à 1.6 ("approve") |
 | 1.8 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §2 : Voir d’abord un exemple, la démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.9 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §2 : la démo est sur zebron.org, une fois ouverte par Zebron. Approbation du propriétaire nécessaire |
+| 1.10 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Questions : appuyer sur la carte Vos données pour l’ouvrir. Approbation du propriétaire nécessaire |

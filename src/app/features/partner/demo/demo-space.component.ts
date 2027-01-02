@@ -28,8 +28,8 @@ const PLAIN = 'rounded-lg border border-gray-300 px-4 py-2 font-semibold text-gr
           <p class="mt-2" data-testid="demo-applications">
             {{ (now.status === 'on' ? 'With examples in:' : 'It comes with examples in:') | t }}
             @for (application of included(); track application.id; let last = $last) {
-              @if (now.status === 'on' && !busy() && application.path) {
-                <a class="font-semibold text-brand underline" [href]="'/partner/org/' + now.demoId + '/' + application.path" [attr.data-testid]="'demo-go-' + application.id">{{ application.name | t }}</a>
+              @if (now.status === 'on' && !busy() && application.link) {
+                <a class="font-semibold text-brand underline" [href]="application.link" [attr.data-testid]="'demo-go-' + application.id">{{ application.name | t }}</a>
               } @else {
                 <span class="font-semibold text-gray-900">{{ application.name | t }}</span>
               }{{ last ? '.' : ', ' }}
@@ -103,7 +103,12 @@ export class DemoSpaceComponent {
     return status === 'filling' || status === 'deleting' ? 'The demo is being prepared. Wait a moment and try again.' : 'Your demo is off.';
   });
 
-  private readonly list = (ids: readonly string[]) => ids.map((id) => ({ id, name: DEMO_APPLICATIONS[id]?.name ?? id, path: DEMO_APPLICATIONS[id]?.path }));
+  private readonly list = (ids: readonly string[]) =>
+    ids.map((id) => {
+      const { name = id, path, address } = DEMO_APPLICATIONS[id] ?? {};
+      const demoId = this.demo()?.demoId ?? '';
+      return { id, name, link: address ? address(demoId) : path ? `/partner/org/${demoId}/${path}` : '' };
+    });
   protected readonly included = computed(() => {
     const now = this.demo();
     // Starting (again) fills everything that is offered now.

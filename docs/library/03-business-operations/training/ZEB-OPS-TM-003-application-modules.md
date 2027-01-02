@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.101
+version: 1.108
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -813,6 +813,32 @@ owner ticks it.) Can a customer move a product from the demo to the real shop?
 *Common mistake:* setting up the real shop inside the demo. Show the yellow band
 first, every time.
 
+**Fourth part: employees and tasks in the demo (staging only, 10 minutes)**
+
+*For:* trainers and support. At the end you can show a manager how Employees and My work
+help, without a real person's data.
+
+*Needs:* a demo organization whose demo is on, with **Employees** and **My work** ticked
+under **Admin → Control Center → Applications → Demo space**.
+
+1. As owner: **Administration → Demo → My work**. Under **Today**, show the late task, open
+   it and mark it as done.
+2. **My team**: Issa Exemple is blocked; read why. Give a task to Awa Exemple for tomorrow.
+3. **Administration → Demo → Employees**: open Mireille Exemple and tick **First-week
+   check-in**. Close it and press **Starting soon**: Paul Exemple.
+
+![My team in the demo: one person is blocked, one is late](/images/guide/demo/work-team.en.png)
+
+*Exercise:* move the blocked task from Issa to Bruno Exemple, then **Start again**. Who has it
+now? (Issa again.)
+
+*Check:* 1. Does Awa get a message? (No. She is invented, and a demo tells nobody.) 2. Why
+is there no pay? (Invented figures could be taken for advice.) 3. Who would see pay on a real
+record? (Owners and administrators only.) 4. Can the customer post a job from the demo? (No:
+ZPLT-DEM-001. The job board is public.)
+
+*Common mistake:* typing a real colleague as an employee of the demo. Use invented names.
+
 ## Module 12. Appointments
 
 **Goal:** set up online booking and help a customer who booked without an
@@ -934,9 +960,9 @@ recorded under the person signed in. 2. The internet is down and the shift chang
 What do you advise? Do not sign out: every sign-in needs internet. 3. A shop asks you
 to create a cashier's password. What do you say? No: the cashier chooses it, and
 Zebron never asks for it. 4. Is there a practice mode? Not on the real till: every sale is
-real. The demo till is for practising (staging only, below).
+real. The demo till is for practising (below).
 
-**The demo till (staging only, 20 minutes)**
+**The demo till (20 minutes)**
 
 *For:* trainers and support. At the end you can show a customer the demo till, and say
 which till they are looking at.
@@ -964,6 +990,41 @@ sign-in? The demo till has its own web address, which keeps both apart on the sa
 on the real till with the manager, and give the customer the real receipt.
 
 *Common mistake:* saying that it is on zebron.org. It is not yet.
+
+**Online orders of a shop (staging only, 30 minutes)**
+
+*For:* trainers and support. At the end you can set a shop up, take an order through
+every step, and say what the till does not do yet.
+
+*Needs:* Douala Supermarket on staging, with online orders switched on (UM-002 §6), a
+manager's account on a computer and a customer's account on a phone.
+
+*Demonstrate:*
+
+1. Manager: **Zebron POS → Online orders → Settings**. Show hours, one district with its
+   fee, ten products, the sentence about alcohol, **Receive orders**, **Save**.
+2. Customer: open the link. Put two products in the basket, choose delivery, then pickup:
+   the total changes. Send a delivery.
+3. Manager: **Accept** with 20 minutes. Customer: the code is there. Manager: **The order
+   is ready**, **It leaves with…**, **Delivered: type the code**, first with a wrong code.
+4. Send a second order and refuse it. Send a third and cancel it as the customer.
+5. Press **Pause the orders** and reload the customer's page.
+
+![A new order with the buttons Accept and Refuse](/images/guide/shop-orders/answer.en.png)
+
+![An order on its way, with the 4-digit code and the steps](/images/guide/shop-orders/order.en.png)
+
+*Exercise:* order the last piece of a product from two phones at the same moment. What
+does the second one read, and what was ordered? Then leave one order without an answer
+for 15 minutes and look at both sides.
+
+*Check:* 1. Who is paid? The shop, directly. 2. Does an order change the stock? No: the
+sale is made at the till when the order is handed over. 3. What does the customer see of
+the stock? Available or not. 4. Who sees the code? Only the customer. 5. When do the
+customer's details leave the order? 90 days after it ends.
+
+*Common mistakes:* offering it to a real shop: it is not on zebron.org, and the lawyer
+and the accountant have not answered. Forgetting the sale at the till.
 
 **Refunds and stock corrections**
 
@@ -1805,8 +1866,8 @@ About 15 minutes. You need an owner and an administrator of a demo organization
 
 **Demonstrate** (staging)
 
-1. As administrator: **Administration → Your data → Export inventory data**. Open the
-   zip: the README, one CSV file for each kind of record, the photos.
+1. As administrator: **Administration → Your data** (press the card to open it) **→
+   Export inventory data**. Open the zip: the README, one CSV file for each kind of record, the photos.
 2. As owner: **Delete the inventory data…**, type a wrong name (the button stays grey),
    then the right one. Press **Delete in 30 days**.
 3. Open **Assets and inventory**: it is switched off. The card shows the date.
@@ -2032,6 +2093,37 @@ look? (d) Does Zebron tell parents when something is new?
 only the school decides who sees a child. Send the person to the school. (c) The head published it but did not press **Show to
 parents**. (d) No.
 
+**Seventh part: the demo school** (20 minutes)
+
+**Who:** support and trainers. At the end you can show EduCore with the demo school, and put it back for the
+next person. It needs an organization on staging with Zebron EduCore ticked under **Admin → Control Center →
+Applications → Demo space**.
+
+**Demonstrate**
+
+1. As owner: **Administration → Demo → Switch on**, or **Start again** when the demo is older than the school. Then **Zebron EduCore**.
+2. **Home**: the numbers, today, the announcements. Point at the yellow band first.
+3. **Fees → Who owes → Late**: open a pupil, record a payment, show the receipt number DEMO-….
+4. **Marks → Report cards**: Form 1 A is published, Form 5 A waits. **Preview**, then **Publish**.
+5. **Settings → Portals → See as a parent**. Then a pupil's page → **Make the invitation**: read the refusal (ZPLT-DEM-001).
+
+![The home of the demo school, under the yellow band](/images/guide/demo/school-home.en.png)
+
+![Report cards of Form 5 A, ready to preview and publish](/images/guide/demo/school-cards.en.png)
+
+**Exercise (staging)**
+
+1. Find the pupil who has paid nothing, and the payment that was cancelled. What was the reason?
+2. Enter the marks of one subject in the second term for Form 1 A.
+3. Publish the report cards of Form 5 A. Then **Administration → Demo → Start again**. What happened to your cards?
+
+**Check:** (a) A manager opens the demo school. Which roles do they have, and who gave them? (b) Can a teacher of a
+customer invite a real parent to look at it? (c) A head wants to keep the school they set up in the demo. What do you say?
+
+**Answers:** exercise 1: GARDENIA Franck; "Entered for the wrong pupil". Exercise 3: they are deleted, and Form 5 A
+waits again. (a) Head, bursar and registrar; the demo gives them by itself. (b) No, nobody from outside comes in. (c)
+Nothing can be moved out of a demo. Set up the real school in the real organization, once EduCore is offered.
+
 **Read more:** [the manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md),
 [error catalogue](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
 Articles (staging): "EduCore: announcements, calendar, clubs and library", "EduCore: open the parent and student portals", "My school: read the page of your child, or your own", "Training: the parent portal, from the switch to the first report card (whole process)", "EduCore: the home of your school, and how to arrange it", "Training: arrange the home of your school in EduCore (owner, head)", "EduCore: report cards, comments, publishing and printing", "Training: report cards in EduCore,
@@ -2153,3 +2245,10 @@ switch to the class lists (whole process)".
 | 1.99 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
 | 1.100 | 2027-01-02 | Zebron platform team (written with Claude) | Module 13: the demo till (staging only). Owner approval needed |
 | 1.101 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |
+| 1.102 | 2027-01-02 | Zebron platform team (written with Claude) | The demo till is on zebron.org. Owner approval needed |
+| 1.103 | 2027-01-02 | Zebron platform team (written with Claude) | Module 13: online orders (staging only). Owner approval needed |
+| 1.104 | 2027-01-02 | Zebron platform team (written with Claude) | Assets & Inventory, seventh part: press the card Your data to open it. Owner approval needed |
+| 1.105 | 2027-01-02 | Zebron platform team (written with Claude) | Module 11: employees and tasks in the demo (staging only). Owner approval needed |
+| 1.106 | 2027-01-02 | Zebron platform team (written with Claude) | Module 18, seventh part: the demo school (staging only). Owner approval needed |
+| 1.107 | 2027-01-02 | Zebron platform team (written with Claude) | Module 11: picture of My team in the demo; the right button for who starts soon. Owner approval needed |
+| 1.108 | 2027-01-02 | Zebron platform team (written with Claude) | Module 18, seventh part: pictures of the demo school. Owner approval needed |

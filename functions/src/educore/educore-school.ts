@@ -1,6 +1,7 @@
 /* eslint-disable max-len */
 /** Zebron EduCore: a school, its years, subjects, classes, marking scale and people. */
 import {DocumentSnapshot, FieldPath, FieldValue, getFirestore} from "firebase-admin/firestore";
+import {isDemoOrganization} from "../demo/demo-core";
 import {OrganizationCaller} from "../organization-caller";
 import {
   Data, EducoreError, LIMITS, Role, STARTING_PARTS, STARTING_SCALE, STARTING_SUBJECTS, Scale, Teaching, checkClass, checkRoles, checkScale, checkSchool, checkSubject, checkTeaching, checkYear, markKeys, mayGive,
@@ -166,6 +167,9 @@ async function deleteClass(context: Context, data: Data): Promise<Data> {
 
 // ------------------------------------------------------------ people
 
+/** The staff a demo is filled with (demo-educore.ts): they have no account, so they are no members. */
+const isInvented = (context: Context, uid: string): boolean => uid.startsWith("demo-") && isDemoOrganization(context.home.organizationId);
+
 /** The organization's active members, to give a role to: name and account only. */
 async function people(context: Context): Promise<Data> {
   need(context, "people");
@@ -176,6 +180,13 @@ async function people(context: Context): Promise<Data> {
   for (let start = 0; start < uids.length; start += 30) {
     const users = await platform.collection("users").where(FieldPath.documentId(), "in", uids.slice(start, start + 30)).select("displayName", "firstName", "lastName").get();
     for (const user of users.docs) names.set(user.id, nameOf(user.data()));
+  }
+  if (isDemoOrganization(context.home.organizationId)) {
+    for (const item of (await context.school.collection("staff").select("name").get()).docs) {
+      if (!isInvented(context, item.id)) continue;
+      uids.push(item.id);
+      names.set(item.id, String(item.get("name") ?? ""));
+    }
   }
   return {people: uids.map((uid) => ({uid, name: names.get(uid) ?? ""})).filter((person) => person.name).sort((a, b) => a.name.localeCompare(b.name))};
 }
@@ -188,8 +199,9 @@ async function saveStaff(context: Context, data: Data): Promise<Data> {
   const roles = checkRoles(data.roles);
   const platform = getFirestore();
   const [membership, user] = await platform.getAll(platform.doc(`organizationMemberships/${uid}_${context.home.organizationId}`), platform.doc(`users/${uid}`));
-  if (membership.get("active") !== true) throw new EducoreError("ZEDU-ACC-003", "This person is not an active member of your organization. Invite them first, under Organization Management.", "failed-precondition");
-  const name = nameOf(user.data() ?? {});
+  const invented = isInvented(context, uid) ? await context.school.collection("staff").doc(uid).get() : null;
+  if (membership.get("active") !== true && !invented?.exists) throw new EducoreError("ZEDU-ACC-003", "This person is not an active member of your organization. Invite them first, under Organization Management.", "failed-precondition");
+  const name = invented ? String(invented.get("name") ?? "") : nameOf(user.data() ?? {});
   const ref = context.school.collection("staff").doc(uid);
   await context.home.db.runTransaction(async (transaction) => {
     const [before, all, classes] = [

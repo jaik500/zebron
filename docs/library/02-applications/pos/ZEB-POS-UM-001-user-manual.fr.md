@@ -3,13 +3,13 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.20
+version: 1.22
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-31
 created: 2026-12-05
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-02
 next_review: 2027-06-05
 classification: Public
 language: fr
@@ -150,9 +150,7 @@ connecter.
 > Sur votre vraie caisse, chaque vente est réelle. Entraînez-vous avec un gérant,
 > qui rembourse ensuite la vente, ou dans la caisse de démo (ci-dessous).
 
-### S'entraîner dans la caisse de démo (en test)
-
-> En test sur le site d’essai de Zebron. Elle n’est pas encore sur zebron.org.
+### S'entraîner dans la caisse de démo
 
 La démo de votre organisation (Zebron, **Administration → Démo**) a sa propre caisse,
 avec un magasin inventé, des prix et 30 jours de ventes. Rien n’y est réel, et elle ne
@@ -264,6 +262,14 @@ code-barres et son PLU. **Retour à la caisse** ramène à votre vente, qui est 
 Pour arrêter une vente, cliquez sur **Annuler la vente** et confirmez. Les
 ventes annulées et les lignes retirées sont notées dans le **Journal** du
 gérant.
+
+### Une commande de votre page en ligne (en test)
+
+Certaines boutiques reçoivent des commandes sur leur page dans Zebron. La caisse ne les
+montre pas encore. Quand le gérant remet une commande, **vendez-la à la caisse comme une
+autre vente** : les mêmes produits, et le paiement que fait le client. Ajoutez le prix de
+la livraison seulement si votre gérant vous dit comment. Sans cette vente, le stock et
+l'argent du jour sont faux. La réponse aux commandes est dans ZEB-PLT-UM-001 §5.
 
 ## 7. Encaisser
 
@@ -751,3 +757,5 @@ collègue peut cliquer sur **Envoyer maintenant**.
 | 1.18 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 et §17 : **Signaler un problème** depuis la caisse (en test). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.19 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §17 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.20 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : s’entraîner dans la caisse de démo (en test). Approbation du propriétaire nécessaire |
+| 1.21 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : la caisse de démo est sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.22 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : vendre une commande en ligne (staging seulement). Approbation du propriétaire nécessaire |

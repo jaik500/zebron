@@ -770,6 +770,15 @@ screenshot is fine).
 
 ## 12. Known issues and backlog
 
+- Shop orders (ZEB-PLT-ARC-012, plan ZEB-PLT-STR-005), **staging only, off for
+  every organization**: a shop's page (`/shop/{address}`), orders (`/orders`), and
+  the manager's page (`/partner/org/{id}/shop-orders`). One callable
+  `shopAction`, `shopOrdersTick` every 5 minutes, `src/server/shop.ts` for
+  `/api/shop/{address}`; data in `zebron-pos`, read and written by functions only.
+  A Zebron administrator switches it on for an organization
+  (`tenants/{org}.shopOrders`). Not built: orders in the till and the sale made from
+  an order (C), the delivery person's page (D). Before zebron.org: the lawyer and the
+  accountant, the privacy policy, and `shopOrdersOpen()` in three places.
 - Demo space (ZEB-PLT-ARC-011, phase 1 on zebron.org since 1 January 2027, off until opened in the Control Center):
   an organization's own demo with invented data. Its id is `demo_` + the real
   id; `isDemoOrganization(id)` (`functions/src/demo/demo-core.ts`,
@@ -778,9 +787,13 @@ screenshot is fine).
   switch in `platformConfig/demoSpace`. A new application adds its example set
   to `DEMO_SETS`. **Any new feature that lists, counts, charges, emails or
   publishes organizations must leave demos out.** The till (phase 2)
-  is on staging only: the demo till has its own web address
-  (`zebron-pos-demo-staging.web.app`), refuses real organizations, and the real
-  till refuses demos. `DEMO_POS_URL` is null for zebron.org.
+  has its own web address (`zebron-pos-demo.web.app`, on staging
+  `zebron-pos-demo-staging.web.app`), refuses real organizations, and the real
+  till refuses demos. Customers get it when Zebron POS is ticked in the Control Center.
+  Employees and My work (`demo-work.ts`, sets marked `everywhere`) are on
+  staging only too; `offeredSets()` keeps them from zebron.org. The school
+  (`demo-educore.ts`) is on staging only too; `joinDemoSchool` gives everyone
+  who may enter a role in it, and invitations of parents are refused in demos.
 - Organization configuration (found 23 Dec 2026, not fixed): the page
   `/partner/dashboard/settings` (Country and business, Members, Notifications)
   has no link and its address opens the organization chooser; the onboarding

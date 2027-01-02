@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.16
+version: 0.18
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -52,6 +52,22 @@ of 20. All of it can be changed.
 organization, 10 at most). Choose the school at the top right.
 
 The band with the school's name, the school year and your role stays at the top while you scroll.
+
+**Practise first in the demo** (staging only). In **Administration → Demo**, an owner or administrator
+presses **Switch on**, then **Zebron EduCore**. "Example College (Demo)" is invented: two classes, 20 pupils
+with plant names, fees, about 30 payments, a closed first term, and a second term that has begun.
+
+| You try | Where |
+| --- | --- |
+| Record a payment, and print the receipt (it says DEMO-…) | **Fees → Who owes → Late** |
+| Enter marks of the second term | **Marks** |
+| Publish the report cards of Form 5 A. Those of Form 1 A are already published | **Marks → Report cards** |
+| See what a parent sees | **Settings → Portals → See as a parent** |
+| Confirm a parent who waits | **Pupils → Links to confirm** |
+
+Everyone who may open the demo has a role there by itself: managers and administrators are head, bursar
+and registrar; staff are the teacher of Form 1 A. **Start again** puts everything back. Never type a real
+pupil there.
 
 ## 3. Settings
 
@@ -355,6 +371,11 @@ A parent reads the report cards, fees, receipts, announcements, dates, clubs and
 
 **What the parent sees** (owner, head), on the pupil's page, is written in the audit log each time.
 
+**In the demo** no invitation can be made: "This is the demo: nothing is sent from here. Open your own
+organization to do this. (ZPLT-DEM-001)"
+
+![A pupil of the demo school: what is left to pay, what is late, and the three parts of the fees](/images/guide/demo/school-fees.en.png)
+
 ## 14. When something goes wrong
 
 Every message ends with an error ID, for example (ZEDU-PUP-002). Do what the
@@ -388,3 +409,5 @@ yourself.
 | 0.14 | 2027-01-01 | Zebron platform team (written with Claude) | Chapters 12 (school life) and 13 (parent and student portals); chapter 11 without "Coming soon". Not on staging yet; pictures follow |
 | 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | Chapters 11 to 13: checked on staging with each role; pictures of the home, the teacher’s home, the calendar, the invitation and My school |
 | 0.16 | 2027-01-01 | Zebron platform team (written with Claude) | Chapter 11: the card of an open portal on the home can be pressed |
+| 0.17 | 2027-01-02 | Zebron platform team (written with Claude) | Chapters 2 and 13: practising in the demo (staging only) |
+| 0.18 | 2027-01-02 | Zebron platform team (written with Claude) | Chapter 13: the message as on screen; picture of the demo school |

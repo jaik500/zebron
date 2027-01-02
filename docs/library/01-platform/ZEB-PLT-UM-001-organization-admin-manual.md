@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.60
+version: 1.67
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-05
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-02
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -225,6 +225,39 @@ when you entered one: the gear on the **Appointments** card → **Booking page**
 
 ![The booking page on a phone: the menu ⋮ with Call and the list Language](/images/guide/appointments/booking-phone-menu.en.png)
 
+### Online orders (managers and above, staging only)
+
+Customers choose products of your shop on their phone; you deliver with your own
+people or they pick up, and they pay you directly. Zebron switches this on for each
+organization. Zebron POS must be in use.
+
+**Set it up:** **Zebron POS → Online orders → Settings**.
+
+1. Name, telephone, district and town of the shop, and the opening hours for orders.
+2. **Pickup and delivery**: allow pickup, and add each district with its delivery fee
+   and its smallest order.
+3. **Products customers can order**: at most 300. Names, prices and pictures come from
+   Zebron POS. Products by weight, without a price, and alcohol, tobacco and medicines
+   are not possible. Tick the sentence under the list.
+4. Tick **Receive orders**, then **Save**. Share the link, or print the QR code.
+
+![The districts where the shop delivers, with fee and smallest order](/images/guide/shop-orders/settings.en.png)
+
+**Answer:** under **Orders to handle**, **Accept** with the minutes you need or
+**Refuse** with a reason, within 15 minutes of your opening hours. Otherwise the order
+is cancelled by itself. Then **The order is ready**, **It leaves with…** for a delivery,
+and **Delivered: type the code** with the customer's 4 digits.
+
+![A new order with the buttons Accept and Refuse](/images/guide/shop-orders/answer.en.png)
+
+- **Ring the sale up at the till** when you hand the order over: an order does not
+  change stock or sales by itself yet.
+- **Pause the orders** stops new ones at once.
+- **Block this customer** is under **Finished orders**.
+- Customers see **Available** or not, never how many you have.
+- An accepted order nobody finishes is cancelled after 7 days. The customer's details
+  are removed 90 days after the end.
+
 ### The page About us (About our school)
 
 Every organization has one page for its **mission, vision, motto, values, team
@@ -405,19 +438,46 @@ is sent to anyone, and it is free.
 - **New examples: ...** on the page means that an application was added after your
   demo was prepared. **Start again** brings it in.
 - Everyone has the same role in the demo as in your organization.
-- From the demo you cannot send email, invite people or ask Zebron for a service.
+- From the demo you cannot send email, invite people, post a job or ask Zebron for a service.
 - Papers and files made in the demo say DEMO.
 - Do not type real names, prices or customers there. Nothing can be moved from
   the demo to your own organization.
 - A demo nobody opens for 60 days is switched off; the owner gets a notice in
   the bell a week before.
 
-**The till in the demo** (being tested on Zebron's test site, not on zebron.org yet):
+**The till in the demo** (when **Administration → Demo** names Zebron POS):
 the invented shop also has a till with prices and 30 days of sales. Open **Zebron POS**
 in the demo. It opens at its own web address and asks you to sign in once more. **Start
 again** and **Switch off** also remove what each tablet kept of the demo, when it is
 online. To let cashiers practise, tick **Staff may use the demo too**. More: the Zebron
 POS manual, §4.
+
+**Employees and My work in the demo** (being tested on Zebron's test site, not on
+zebron.org yet): the invented shop has six employees and their tasks. In
+**Administration → Demo**, press **Employees** or **My work**.
+
+![My work in the demo: one task is late, one is for today](/images/guide/demo/work-today.en.png)
+
+- **Employees:** one person is in their first week and one starts soon, so you can tick
+  onboarding steps. Press **Starting soon** for the second one. They have no pay,
+  no ID document, no phone, no email and no account: invented figures could be taken for
+  advice.
+- **My work → Today:** five tasks of your own, one of them late.
+- **My work → My team:** who has what, what is late and what is blocked. You can give
+  tasks to the invented people.
+- Nobody is told anything: in the demo, tasks ring no bell.
+- The examples are in the language of your organization, not in the language of the page.
+
+![My team in the demo: one person is blocked, one is late](/images/guide/demo/work-team.en.png)
+
+![The home of the demo school, under the yellow band](/images/guide/demo/school-home.en.png)
+
+**The school in the demo** (being tested on Zebron's test site, not on zebron.org yet):
+an invented school with two classes, 20 pupils, fees, payments with receipts, the marks
+and report cards of a closed term, a calendar, announcements, clubs and a library. Open
+**Zebron EduCore** in the demo. Managers and administrators are head, bursar and registrar
+there; staff, when **Staff may use the demo too** is ticked, are the teacher of the younger
+class. No parent can be invited from it. More: the Zebron EduCore manual, chapter 2.
 
 ## 7. Branding (owners and administrators)
 
@@ -796,6 +856,12 @@ and email contents are never stored.
 
 ### Exporting your data
 
+The card **Your data** is closed when you open Administration. Press it
+(**Expand**; on a phone, the arrow) to show what is in it, and again
+(**Collapse**) to hide it. Closing it stops nothing: an export that is running
+goes on. The card opens by itself when a deletion is planned, running or has
+failed.
+
 **Administration → Your data → Export POS data** (owners and administrators; the card appears when your organization has Zebron POS)
 downloads a zip file with all your Zebron POS records: stores, products,
 sales, stock movements, day closes and till events. It holds one JSON file
@@ -969,3 +1035,10 @@ reason on that page; contact Zebron.
 | 1.58 | 2027-01-01 | Zebron platform team (written with Claude) | §6: the demo is on zebron.org, once Zebron has opened it. Owner approval needed |
 | 1.59 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the demo page names its applications. Owner approval needed |
 | 1.60 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the till in the demo (being tested). Owner approval needed |
+| 1.61 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the till in the demo is on zebron.org. Owner approval needed |
+| 1.62 | 2027-01-02 | Zebron platform team (written with Claude) | §5: online orders of a shop (staging only). Owner approval needed |
+| 1.63 | 2027-01-02 | Zebron platform team (written with Claude) | §14: the card Your data opens and closes. Owner approval needed |
+| 1.64 | 2027-01-02 | Zebron platform team (written with Claude) | §6: Employees and My work in the demo (being tested). Owner approval needed |
+| 1.65 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the school in the demo (being tested). Owner approval needed |
+| 1.66 | 2027-01-02 | Zebron platform team (written with Claude) | §6: pictures of My work in the demo; the language of the examples. Owner approval needed |
+| 1.67 | 2027-01-02 | Zebron platform team (written with Claude) | §6: picture of the demo school. Owner approval needed |

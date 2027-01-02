@@ -4,6 +4,7 @@
  */
 import { httpsCallable } from 'firebase/functions';
 
+import { EDUCORE_NAME } from '../config/educore-name';
 import { firebaseFunctions } from '../services/firebase-config';
 
 import { DEMO_PREFIX, isDemoOrganization } from './demo-page';
@@ -13,11 +14,14 @@ export { isDemoOrganization } from './demo-page';
 /** The real organization of a demo; '' when it is not one. */
 export const realOrganizationId = (id: string | null | undefined): string => (id && isDemoOrganization(id) ? id.slice(DEMO_PREFIX.length) : '');
 
-/** The applications with examples: their name, and their first page inside an organization. */
-export const DEMO_APPLICATIONS: Readonly<Record<string, { name: string; path?: string }>> = {
+/** The applications with examples: their name, and their first page inside an organization (`path`) or elsewhere (`address`). */
+export const DEMO_APPLICATIONS: Readonly<Record<string, { name: string; path?: string; address?: (demoId: string) => string }>> = {
   'assets-inventory': { name: 'Assets & Inventory', path: 'inventory' },
   // Opens at an address of its own (pos-address.ts), from the demo's dashboard.
   pos: { name: 'Zebron POS' },
+  employees: { name: 'Employees', address: (demoId) => `/companies/${demoId}/employees` },
+  work: { name: 'My work', path: 'work' },
+  educore: { name: EDUCORE_NAME, path: 'educore' },
 };
 
 /** What demoSpaceAction answers to an administrator. */
