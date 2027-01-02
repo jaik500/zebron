@@ -244,7 +244,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-185 | 2027-01-02: two display fixes, blog and Knowledge Center | `a09f19e9` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-185-2027-01-02.md` |
 | ZEB-PLT-RN-186 | 2027-01-02: demo space, names of the applications | `dc748dca` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-186-2027-01-02.md` |
 | ZEB-PLT-RN-187 | 2027-01-02: job board on phones, filters on two lines | `4f9485bd` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-187-2027-01-02.md` |
-| ZEB-PLT-RN-188 | 2027-01-02: the demo till | `LIVE_COMMIT` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-188-2027-01-02.md` |
+| ZEB-PLT-RN-188 | 2027-01-02: the demo till | `6d3f851e` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-188-2027-01-02.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
