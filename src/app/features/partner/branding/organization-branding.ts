@@ -2,13 +2,15 @@ import { Injectable, signal } from '@angular/core';
 import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
 
 import { firestore, firebaseAuth } from '../../../core/services/firebase-config';
+import { DEFAULT_HOME_DESIGN, HomeDesignKey, homeDesign } from './home-designs';
 
 /**
  * Organization branding: one accent color, a page background and an optional logo that an
  * organization's owners and administrators choose for their dashboard.
  *
  * Stored at organizations/{organizationId}/settings/branding as
- * { accent, background, logoUrl, logoPath, appIconUrl, appIconPath, updatedAt, updatedBy }.
+ * { accent, background, logoUrl, logoPath, appIconUrl, appIconPath, homeDesign?, updatedAt, updatedBy }.
+ * homeDesign: how the organization's home page is arranged (home-designs.ts); absent for Cards.
  * appIcon: a 512 × 512 PNG made from the logo when it is uploaded, used as the
  * icon of the organization's installable apps (shared/app-install). The logo file lives
  * in Cloud Storage at organizations/{organizationId}/branding/{file}.
@@ -89,6 +91,8 @@ export const LOGO_MAX_INPUT_BYTES = 5 * 1024 * 1024;
 export interface OrganizationBranding {
   accent: string;
   background: string;
+  /** The arrangement of the home page (home-designs.ts). */
+  homeDesign: HomeDesignKey;
   logoUrl: string | null;
   logoPath: string | null;
   /** Square app icon made from the logo (installable apps), or null. */
@@ -99,6 +103,7 @@ export interface OrganizationBranding {
 const DEFAULT_BRANDING: OrganizationBranding = {
   accent: DEFAULT_ACCENT,
   background: DEFAULT_BACKGROUND,
+  homeDesign: DEFAULT_HOME_DESIGN,
   logoUrl: null,
   logoPath: null,
   appIconUrl: null,
@@ -140,6 +145,10 @@ export class OrganizationBrandingService {
   readonly logoUrl = signal<string | null>(null);
   /** The page background of the organization last loaded. */
   readonly background = signal<string>(DEFAULT_BACKGROUND);
+  /** The home page design of the organization last loaded. */
+  readonly homeDesign = signal<HomeDesignKey>(DEFAULT_HOME_DESIGN);
+  /** The organization the values above belong to, once read (or failed to read). */
+  readonly loadedFor = signal<string | null>(null);
   /** The installable app icon of the organization last loaded (null: Zebron's). */
   readonly appIconUrl = signal<string | null>(null);
 
@@ -150,11 +159,13 @@ export class OrganizationBrandingService {
     return doc(firestore, 'organizations', organizationId, 'settings', 'branding');
   }
 
-  private publish(branding: OrganizationBranding): void {
+  private publish(organizationId: string, branding: OrganizationBranding): void {
     this.accent.set(branding.accent);
     this.logoUrl.set(branding.logoUrl);
     this.background.set(branding.background);
     this.appIconUrl.set(branding.appIconUrl ?? null);
+    this.homeDesign.set(branding.homeDesign);
+    this.loadedFor.set(organizationId);
   }
 
   /**
@@ -195,7 +206,7 @@ export class OrganizationBrandingService {
   async loadBranding(organizationId: string): Promise<OrganizationBranding> {
     const cached = this.cache.get(organizationId);
     if (cached) {
-      this.publish(cached);
+      this.publish(organizationId, cached);
       return cached;
     }
     let branding = DEFAULT_BRANDING;
@@ -206,6 +217,7 @@ export class OrganizationBrandingService {
         branding = {
           accent: accentPreset(typeof data['accent'] === 'string' ? data['accent'] : null).key,
           background: backgroundPreset(typeof data['background'] === 'string' ? data['background'] : null).key,
+          homeDesign: homeDesign(data['homeDesign']).key,
           logoUrl: typeof data['logoUrl'] === 'string' ? data['logoUrl'] : null,
           logoPath: typeof data['logoPath'] === 'string' ? data['logoPath'] : null,
           appIconUrl: typeof data['appIconUrl'] === 'string' ? data['appIconUrl'] : null,
@@ -217,7 +229,7 @@ export class OrganizationBrandingService {
       // Branding is cosmetic: fall back to Zebron teal and no logo. Not
       // cached, so it is read again once the person is signed in.
     }
-    this.publish(branding);
+    this.publish(organizationId, branding);
     return branding;
   }
 
@@ -238,23 +250,31 @@ export class OrganizationBrandingService {
       logoPath: branding.logoPath,
       appIconUrl: branding.appIconUrl ?? null,
       appIconPath: branding.appIconPath ?? null,
+      // Left out for Cards, the default.
+      ...(branding.homeDesign === DEFAULT_HOME_DESIGN ? {} : { homeDesign: branding.homeDesign }),
       updatedAt: serverTimestamp(),
       updatedBy: user.uid,
     });
     this.cache.set(organizationId, branding);
-    this.publish(branding);
+    this.publish(organizationId, branding);
     if (this.themedOrganizationId === organizationId) {
       this.setThemeVariables(branding);
     }
   }
 
-  /** Saves the accent color, and the background when given. */
-  async save(organizationId: string, key: string, background?: string): Promise<void> {
+  /** Saves how the home page is arranged, for everyone in the organization. */
+  async saveHomeDesign(organizationId: string, key: HomeDesignKey): Promise<void> {
+    await this.write(organizationId, { ...(await this.loadBranding(organizationId)), homeDesign: key });
+  }
+
+  /** Saves the accent color, and the background and home page design when given. */
+  async save(organizationId: string, key: string, background?: string, design?: HomeDesignKey): Promise<void> {
     const current = await this.loadBranding(organizationId);
     await this.write(organizationId, {
       ...current,
       accent: accentPreset(key).key,
       background: background === undefined ? current.background : backgroundPreset(background).key,
+      homeDesign: design ?? current.homeDesign,
     });
   }
 

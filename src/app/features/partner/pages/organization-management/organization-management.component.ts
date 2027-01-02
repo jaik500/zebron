@@ -84,6 +84,8 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { invitationAcceptUrl, whatsappShareUrl } from '../../../../shared/whatsapp/whatsapp-share';
 import { GroupFilter, TrainingGroupService } from '../../../training-groups/training-group.service';
 import { ACCENT_PRESETS, BACKGROUND_PRESETS, DEFAULT_ACCENT, DEFAULT_BACKGROUND, LOGO_TYPES, OrganizationBrandingService, accentPreset, accentStyle, backgroundPreset, pageBackground } from '../../branding/organization-branding';
+import { HomeDesignDrawingComponent } from '../../branding/home-design-drawing.component';
+import { DEFAULT_HOME_DESIGN, HOME_DESIGNS, HomeDesignKey, homeDesign } from '../../branding/home-designs';
 
 /** One thing the page search can find. */
 interface PageSearchTarget {
@@ -115,7 +117,7 @@ interface PageSearchItem {
   selector: 'app-organization-management',
   standalone: true,
   imports: [
-    TranslatePipe,RouterLink, FormsModule, MatButtonModule, MatCheckboxModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, AnnouncementManagerComponent, OrganizationAuditLogComponent, OrganizationDataExportComponent, SentInvitationsComponent, WorkspaceNavComponent, ApplicationAccessComponent, DemoSpaceComponent],
+    TranslatePipe,RouterLink, FormsModule, MatButtonModule, MatCheckboxModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, AnnouncementManagerComponent, OrganizationAuditLogComponent, OrganizationDataExportComponent, SentInvitationsComponent, WorkspaceNavComponent, ApplicationAccessComponent, DemoSpaceComponent, HomeDesignDrawingComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="min-h-screen bg-gray-50 pt-16" [style]="accentStyle()">
@@ -306,6 +308,7 @@ interface PageSearchItem {
                     <span class="mt-0.5 block text-sm text-gray-500">
                       {{ 'Color: {0}' | t: [(accentPreset(savedAccent()).label | t)] }} ·
                       {{ 'Background: {0}' | t: [(backgroundPreset(savedBackground()).label | t)] }} ·
+                      {{ 'Home page: {0}' | t: [(homeDesign(savedHomeDesign()).label | t)] }} ·
                       {{ (branding.logoUrl() ? 'Logo uploaded' : 'No logo') | t }}
                     </span>
                   </span>
@@ -365,7 +368,7 @@ interface PageSearchItem {
                   mat-flat-button
                   type="button"
                   class="!bg-[color:var(--zb-accent,#007979)] !text-white"
-                  [disabled]="(accent() === savedAccent() && background() === savedBackground()) || savingAccent()"
+                  [disabled]="(accent() === savedAccent() && background() === savedBackground() && design() === savedHomeDesign()) || savingAccent()"
                   (click)="saveAccent()"
                 >
                   {{ savingAccent() ? ('Saving...' | t) : ('Save' | t) }}
@@ -432,6 +435,46 @@ interface PageSearchItem {
                   </span>
                   <span class="text-sm font-semibold" [style.color]="accentPreview().base">{{ 'Learning' | t }}</span>
                 </div>
+                </div>
+              </div>
+
+              <!-- Home page design: the same information and buttons in each, arranged differently -->
+              <div class="mt-5 border-t border-gray-100 pt-5">
+                <p class="text-sm font-semibold text-gray-900">{{ 'Home page design' | t }}</p>
+                <p class="mt-1 text-sm text-gray-500">{{ 'How your organization\\u0027s home page is arranged, for everyone. Every design shows the same information and buttons.' | t }}</p>
+                <div role="radiogroup" [attr.aria-label]="'Home page design' | t" class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  @for (option of homeDesigns; track option.key) {
+                    <button
+                      type="button"
+                      role="radio"
+                      [attr.aria-checked]="design() === option.key"
+                      [attr.data-testid]="'home-design-' + option.key"
+                      (click)="design.set(option.key)"
+                      class="flex flex-col items-stretch rounded-xl border p-2.5 text-left text-sm transition"
+                      [class]="design() === option.key ? 'border-gray-900 ring-2 ring-gray-900/20' : 'border-gray-200 hover:border-gray-400'"
+                    >
+                      <app-home-design-drawing [design]="option.key" />
+                      <span class="mt-2 flex items-center gap-1">
+                        <span class="min-w-0 flex-1 font-medium text-gray-800">{{ option.label | t }}</span>
+                        @if (design() === option.key) {
+                          <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-gray-900" aria-hidden="true">check_circle</mat-icon>
+                        }
+                      </span>
+                      <span class="mt-0.5 block text-xs leading-5 text-gray-500">{{ option.description | t }}</span>
+                    </button>
+                  }
+                </div>
+                <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <a
+                    mat-stroked-button
+                    [routerLink]="['/partner/org', organizationStore.selectedOrganizationId(), 'dashboard']"
+                    [queryParams]="{ design: design() }"
+                    data-testid="home-design-open-preview"
+                  >
+                    <mat-icon aria-hidden="true">visibility</mat-icon>
+                    {{ 'Preview' | t }}
+                  </a>
+                  <p class="min-w-0 flex-1 basis-60 text-sm text-gray-500">{{ 'The preview is for you only. Press Save at the top of this card to show the design to everyone.' | t }}</p>
                 </div>
               </div>
 
@@ -1292,7 +1335,7 @@ export class OrganizationManagementComponent implements OnInit {
     if (this.canManageOrganization()) {
       section('setup', 'Organization Setup', 'Profile, owner, invitations and configuration steps.', 'task_alt', 'onboarding setup profile owner steps', { scroll: 'organization-setup' });
       section('configuration', 'Configuration', 'Organization settings.', 'settings', 'configuration settings preferences', { scroll: 'organization-configuration' });
-      section('appearance', 'Appearance', 'Dashboard accent color.', 'palette', 'appearance color colour accent theme branding', { scroll: 'organization-appearance', expand: 'appearance' });
+      section('appearance', 'Appearance', 'Color, background, logo and home page design.', 'palette', 'appearance color colour accent theme branding logo background home page design layout menu icons list', { scroll: 'organization-appearance', expand: 'appearance' });
       section('application-access', 'Application access', 'Choose which roles see, open, change and delete in each application.', 'lock_person', 'application access roles permissions hide card open edit delete pos inventory', { scroll: 'organization-application-access', expand: 'application-access' });
     }
     if (this.canUseDemo()) {
@@ -1492,6 +1535,10 @@ export class OrganizationManagementComponent implements OnInit {
   protected readonly backgroundPresets = BACKGROUND_PRESETS;
   protected readonly background = signal<string>(DEFAULT_BACKGROUND);
   protected readonly savedBackground = signal<string>(DEFAULT_BACKGROUND);
+  protected readonly homeDesigns = HOME_DESIGNS;
+  protected readonly homeDesign = homeDesign;
+  protected readonly design = signal<HomeDesignKey>(DEFAULT_HOME_DESIGN);
+  protected readonly savedHomeDesign = signal<HomeDesignKey>(DEFAULT_HOME_DESIGN);
   protected backgroundColor(key: string): string {
     return pageBackground(this.accent(), key);
   }
@@ -1530,6 +1577,8 @@ export class OrganizationManagementComponent implements OnInit {
         this.accent.set(branding.accent);
         this.savedBackground.set(branding.background);
         this.background.set(branding.background);
+        this.savedHomeDesign.set(branding.homeDesign);
+        this.design.set(branding.homeDesign);
       });
     });
   });
@@ -1540,9 +1589,10 @@ export class OrganizationManagementComponent implements OnInit {
     this.savingAccent.set(true);
     this.accentMessage.set(null);
     try {
-      await this.branding.save(organizationId, this.accent(), this.background());
+      await this.branding.save(organizationId, this.accent(), this.background(), this.design());
       this.savedAccent.set(this.accent());
       this.savedBackground.set(this.background());
+      this.savedHomeDesign.set(this.design());
       this.accentMessage.set({ text: 'Saved. Your organization pages use it now.', error: false });
     } catch {
       this.accentMessage.set({ text: 'The appearance could not be saved. Try again.', error: true });

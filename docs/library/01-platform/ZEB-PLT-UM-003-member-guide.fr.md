@@ -898,7 +898,7 @@ a pas de quiz chaque semaine ; la page indique quand le prochain ouvre.
 
 ![Les gagnants, affichés par leur pseudo, avec leur numéro](/images/guide/quiz/winners.fr.png)
 
-### Tu gardes ou tu risques ? (en staging seulement)
+### Tu gardes ou tu risques ? (fermé tant que ses questions ne sont pas vérifiées)
 
 Un jeu de huit questions, de plus en plus difficiles, pour les personnes de
 15 ans et plus. Ouvrez la page **Quiz** (`/community/quiz/all`) et appuyez sur
@@ -1207,5 +1207,5 @@ reste, demandez à votre organisation.
 | 1.116 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Plusieurs quiz et les quiz avec un sponsor sont sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-180). Approbation du propriétaire nécessaire |
 | 1.117 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.118 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
-| 1.119 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : Tu gardes ou tu risques ? (en staging seulement). Approbation du propriétaire nécessaire |
+| 1.119 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : Tu gardes ou tu risques ? (fermé tant que ses questions ne sont pas vérifiées). Approbation du propriétaire nécessaire |
 | 1.120 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : commander dans une boutique (staging seulement). Approbation du propriétaire nécessaire |

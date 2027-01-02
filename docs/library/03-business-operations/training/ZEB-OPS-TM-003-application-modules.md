@@ -517,7 +517,7 @@ correctly to a report.
 
    ![A quiz question with four choices; the chosen one is green](/images/guide/quiz/play.en.png)
 
-**Training: Risk It or Keep It (staging only, 15 minutes)**
+**Training: Risk It or Keep It (practise on staging, 15 minutes)**
 
 **For:** support and platform administrators. **Afterwards you can** explain the game,
 load its questions, open and close it, and answer a report. **You need:** the staging
@@ -2244,7 +2244,7 @@ switch to the class lists (whole process)".
 | 1.98 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
 | 1.99 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
 | 1.100 | 2027-01-02 | Zebron platform team (written with Claude) | Module 13: the demo till (staging only). Owner approval needed |
-| 1.101 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |
+| 1.101 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (closed until its questions are checked). Owner approval needed |
 | 1.102 | 2027-01-02 | Zebron platform team (written with Claude) | The demo till is on zebron.org. Owner approval needed |
 | 1.103 | 2027-01-02 | Zebron platform team (written with Claude) | Module 13: online orders (staging only). Owner approval needed |
 | 1.104 | 2027-01-02 | Zebron platform team (written with Claude) | Assets & Inventory, seventh part: press the card Your data to open it. Owner approval needed |

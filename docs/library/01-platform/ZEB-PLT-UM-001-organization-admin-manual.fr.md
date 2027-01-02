@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.67
+version: 1.68
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -35,7 +35,7 @@ ZEB-PLT-UM-003 (Guide du membre). La version anglaise de ce manuel est
 
 - Déposer la demande, terminer l’intégration et inviter votre équipe
 - Donner à chacun le bon rôle, le changer ou retirer l’accès
-- Personnaliser l’organisation (couleur, fond, logo)
+- Personnaliser l’organisation (couleur, fond, logo, présentation de la page d’accueil)
 - Demander, suspendre et retirer des applications ; suivre les demandes et le
   contrat
 - Publier des bannières et créer des tableaux de bord
@@ -528,6 +528,23 @@ EduCore, chapitre 2.
    s’enregistre aussitôt.
 
 Seules ces couleurs sont proposées, car chacune garde le texte lisible.
+
+**Présentation de la page d’accueil (en test).** Dans la même carte, choisissez
+la disposition de la page d’accueil de votre organisation, pour tout le monde :
+
+- **Cartes** : de grandes cartes, ce que vous avez tant que vous ne choisissez pas.
+- **Liste** : une ligne par application.
+- **Icônes** : de grandes icônes, comme sur un téléphone. Le petit **i** ouvre la
+  description.
+- **Menu latéral** : les liens rapides à gauche sur un ordinateur.
+- **Bannière d’accueil** : votre logo, votre nom et votre couleur d’abord.
+- **Menu en haut** : une barre avec un menu par catégorie. Les applications sont
+  sous **Espace de travail**.
+
+Chaque présentation montre les mêmes informations et les mêmes boutons. Appuyez sur
+une présentation, puis sur **Aperçu** : vous seul la voyez. Appuyez sur **Utiliser
+cette présentation** pour la montrer à tout le monde, ou sur **Retour à Apparence**.
+Pour revenir en arrière, choisissez **Cartes** et appuyez sur **Enregistrer**.
 
 > **En cas de problème :** si l’apparence ou le logo ne s’enregistre pas, c’est
 > en général que vous n’êtes pas propriétaire ou administrateur de cette
@@ -1138,3 +1155,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.65 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : l’école dans la démo (en test). Approbation du propriétaire nécessaire |
 | 1.66 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : images de Mon travail dans la démo ; la langue des exemples. Approbation du propriétaire nécessaire |
 | 1.67 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : image de l’école de démo. Approbation du propriétaire nécessaire |
+| 1.68 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : présentation de la page d’accueil (en test). Approbation du propriétaire nécessaire |

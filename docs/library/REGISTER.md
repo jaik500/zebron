@@ -36,10 +36,10 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-ARC-010 | Subscriptions paid by hand: invoices, receipts, reminders and pauses | 0.3 | Draft (on zebron.org, no real customer yet) | Internal | en | — | `01-platform/ZEB-PLT-ARC-010-subscriptions.md` |
 | ZEB-PLT-ARC-011 | Demo space: example data in every application, switched on and off (plan) | 0.13 | Draft (decisions accepted 1 January 2027; phase 1 on zebron.org; phase 2, the till, on zebron.org, waiting for its tick in the Control Center; Employees, My work and EduCore on staging) | Internal | en | — | `01-platform/ZEB-PLT-ARC-011-demo-space.md` |
 | ZEB-PLT-ARC-012 | Shop orders: settings, shop page and orders (parts A and B) | 0.2 | Draft (staging only) | Internal | en | — | `01-platform/ZEB-PLT-ARC-012-shop-orders.md` |
-| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.67 | Approved (1.54 to 1.67 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
+| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.68 | Approved (1.54 to 1.68 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
 | ZEB-PLT-UM-002 | Platform administrator manual | 1.60 | Approved (1.46 to 1.60 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
 | ZEB-PLT-UM-003 | Member guide | 1.120 | Approved (1.114, 1.115, 1.116, 1.117, 1.118, 1.119 and 1.120 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
-| ZEB-PLT-TM-001 | Training: Configure your organization from start to finish | 1.0 | Approved | Public | en, fr | 2027-06-23 | `01-platform/ZEB-PLT-TM-001-configure-your-organization.md`, `.fr.md` |
+| ZEB-PLT-TM-001 | Training: Configure your organization from start to finish | 1.1 | Approved (1.1 awaiting approval) | Public | en, fr | 2027-06-23 | `01-platform/ZEB-PLT-TM-001-configure-your-organization.md`, `.fr.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |
 | ZEB-PLT-STR-002 | Pick a Number / Choisis ton numéro: educational quiz game, and a weekly quiz in RondConnect (plan) | 0.21 | Draft (weekly quiz built, prizes off; the game is for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-STR-002-pick-a-number-quiz-game.md` |
 | ZEB-PLT-STR-003 | Zebron Games: question bank, riddles, Risk It or Keep It, and live games (plan) | 0.9 | Draft (sections 4, 4.1, 4.2 and 5 accepted and built; the rest is for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-STR-003-zebron-games.md` |
@@ -247,6 +247,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-187 | 2027-01-02: job board on phones, filters on two lines | `4f9485bd` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-187-2027-01-02.md` |
 | ZEB-PLT-RN-188 | 2027-01-02: the demo till | `6d3f851e` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-188-2027-01-02.md` |
 | ZEB-PLT-RN-189 | 2027-01-02: Your data opens and closes | `450e65f5` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-189-2027-01-02.md` |
+| ZEB-PLT-RN-190 | 2027-01-02: Risk It or Keep It, closed | `9002ae22` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-190-2027-01-02.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
@@ -308,7 +309,8 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | ZEB-OPS-SOP-004 | Set up a company laptop or tablet | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-004-set-up-company-device.md`, `.fr.md` |
 | ZEB-OPS-SOP-005 | When an employee leaves (access and devices) | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-005-employee-leaves.md`, `.fr.md` |
 | ZEB-OPS-SOP-006 | Choose and start the first pilot shop (one-page checklist) | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-006-first-pilot-shop.md`, `.fr.md` |
-| ZEB-OPS-STR-003 | Open checks: what Zebron has skipped or postponed (lawyer, accountant, teacher, tests, approvals) | 0.8 | Draft (for the owner; kept current) | Internal | en | — | `03-business-operations/ZEB-OPS-STR-003-open-checks-list.md` |
+| ZEB-OPS-SOP-007 | Test the till and the stock together (half a day, in the demo) | 0.1 | Draft (for the owner's review; not run yet) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-007-till-and-stock-test.md`, `.fr.md` |
+| ZEB-OPS-STR-003 | Open checks: what Zebron has skipped or postponed (lawyer, accountant, teacher, tests, approvals) | 0.10 | Draft (for the owner; kept current) | Internal | en | — | `03-business-operations/ZEB-OPS-STR-003-open-checks-list.md` |
 
 ### Staff training kit
 
@@ -316,7 +318,7 @@ For Zebron employees. Start with the training plan (TM-002).
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-OPS-TM-001 | Zebron staff training: Feature map | 1.71 | Approved (1.57 to 1.71 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-001-feature-map.md`, `.fr.md` |
+| ZEB-OPS-TM-001 | Zebron staff training: Feature map | 1.72 | Approved (1.57 to 1.72 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-001-feature-map.md`, `.fr.md` |
 | ZEB-OPS-TM-002 | Zebron staff training: Training plan by role | 1.2 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-002-training-plan.md`, `.fr.md` |
 | ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.108 | Approved (1.89 to 1.108 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
 | ZEB-OPS-TM-004 | Zebron staff training: Trainer guide and sign-off checklist | 1.0 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-004-trainer-guide.md`, `.fr.md` |

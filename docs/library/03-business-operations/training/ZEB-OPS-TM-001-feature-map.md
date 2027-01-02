@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.71
+version: 1.72
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -92,7 +92,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Communities and groups | Official hubs, and circles made by members | Signed-in people | /community/groups | ✔ | 9 | UM-003 §9 |
 | Rewards | Points campaign for Cameroon, only while one is open | Members in Cameroon | /rewards | ✔ | 9 | UM-003 §9 |
 | Quiz of the Week | A few questions, one try, badges; prizes are not switched on. 3 to 20 questions, True or false; several quizzes, some with a sponsor | Signed-in people | /community/quiz | ✔ | 9 | UM-003 §9 |
-| Risk It or Keep It | Eight questions, each harder; keep the points or risk them; a ranking each week. 15 and over | Signed-in people | /community/risk-it | S | 9 | UM-003 §9 |
+| Risk It or Keep It | Eight questions, each harder; keep the points or risk them; a ranking each week. 15 and over | Signed-in people | /community/risk-it | ✔ | 9 | UM-003 §9 |
 | Market | Members sell goods; no payment on Zebron | Sellers 18+ | /market | ✔ | 10 | UM-003 §7 |
 | Adjust photo (Market) | Crop, zoom, turn or show the whole photo of an item, before or after publishing | Sellers 18+ | /market/sell, My items → Edit | ✔ | 10 | UM-003 §7 |
 | Order from a shop, **My orders** | Basket, delivery or pickup, steps, 4-digit code; no payment on Zebron | Signed-in people of 18+ | The shop's link; /orders | **S** | 13 | UM-003 §7 |
@@ -105,6 +105,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | --- | --- | --- | --- | --- | --- | --- |
 | Application and onboarding | An organization joins Zebron and says which package or applications it wants | Applicant, then owner | /organizations/apply | ✔ | 11 | [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md) |
 | Partner Portal, Administration | Dashboard, people, roles, branding | Members; managers and above | /partner | ✔ | 11 | UM-001 §5 to §7 |
+| Home page designs | Six arrangements to choose from, with a preview (Administration → Appearance) | Owners and administrators | /partner | **S** | 11 | UM-001 §7 |
 | Contract & Billing | Applications, requests, agreement | Managers and above | Administration | ✔ | 11 | UM-001 §8 |
 | Banners, dashboards, mailbox | Tools to run the organization | Managers and above | Dashboard cards | ✔ | 11 | UM-001 §9 to §11 |
 | My work, My team | What a person has to do from every application in one list; tasks, repeating tasks, comments; teams with a lead | Staff and above; My team: managers and above, and team leads | First dashboard card; Workspace menu | ✔ | 11 | UM-001 §5, UM-003 §6 |
@@ -159,7 +160,7 @@ For organizations:
 | Moderation | Reports on posts, groups, services, items | Platform administrators | RondConnect, Groups, Services, Market cards | ✔ | 15 | UM-002 §11 |
 | Control Center, country profiles | Status, switches, security, emergency numbers | Platform administrators | /admin/configuration | ✔ | 15 | UM-002 §4, §5 |
 | Pick a Number (weekly quiz) | Prepare quizzes, see who qualified, answer reports; number of questions and choices, corrections, past quizzes; import from a spreadsheet; other quizzes and sponsors | Platform administrators | /admin/quiz | ✔ | 15 | UM-002 §11 |
-| Risk It or Keep It | Load the questions, say who checked them, open or close the game, answer reports, read the figures | Platform administrators | /admin/risk-it | S | 15 | UM-002 §11 |
+| Risk It or Keep It | Load the questions, say who checked them, open or close the game, answer reports, read the figures | Platform administrators | /admin/risk-it | ✔ | 15 | UM-002 §11 |
 | Subscriptions | Start a subscription, record a payment received outside Zebron, invoices and receipts, pause after 7 extra days | Platform administrators | /admin/subscriptions | S | 15 | UM-002 §6 |
 | Prices | Packages and prices on the public page /pricing: draft, preview, publish | Platform administrators; the Zebron owner decides the prices | /admin/pricing | ✔ | 15 | UM-002 §4 |
 | Resources, jobs, content | Listings, jobs, blog, articles, home page look | Platform administrators | Admin dashboard | ✔ | 15 | UM-002 §8, §9, §12 |
@@ -255,7 +256,8 @@ For organizations:
 | 1.65 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
 | 1.66 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
 | 1.67 | 2027-01-02 | Zebron platform team (written with Claude) | Demo till (staging only). Owner approval needed |
-| 1.68 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |
+| 1.68 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (closed until its questions are checked). Owner approval needed |
 | 1.69 | 2027-01-02 | Zebron platform team (written with Claude) | Online orders of a shop (staging only). Owner approval needed |
 | 1.70 | 2027-01-02 | Zebron platform team (written with Claude) | Employees and My work in the demo (staging only). Owner approval needed |
 | 1.71 | 2027-01-02 | Zebron platform team (written with Claude) | Demo school (staging only). Owner approval needed |
+| 1.72 | 2027-01-02 | Zebron platform team (written with Claude) | Home page designs (staging only). Owner approval needed |

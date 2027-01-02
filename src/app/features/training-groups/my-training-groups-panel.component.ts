@@ -28,7 +28,7 @@ import { MyAssignment, SUBMISSION_STATUS_LABELS, TrainingGroupAssignmentService 
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (groups().length) {
-      <section class="mb-8 rounded-xl border border-gray-200 bg-white p-5 shadow-sm" aria-labelledby="dashboard-my-groups-title">
+      <section [class.mb-8]="spaced()" class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm" aria-labelledby="dashboard-my-groups-title">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 id="dashboard-my-groups-title" class="flex items-center gap-2 text-lg font-bold text-gray-900">
             <mat-icon class="text-[color:var(--zb-accent,#007979)]" aria-hidden="true">groups</mat-icon>
@@ -41,7 +41,7 @@ import { MyAssignment, SUBMISSION_STATUS_LABELS, TrainingGroupAssignmentService 
           }
         </div>
 
-        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="mt-3 grid gap-2" [class]="spaced() ? 'sm:grid-cols-2 lg:grid-cols-3' : 'grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))]'">
           @for (group of groups(); track group.id) {
             <li>
               <a
@@ -103,6 +103,8 @@ import { MyAssignment, SUBMISSION_STATUS_LABELS, TrainingGroupAssignmentService 
 export class MyTrainingGroupsPanelComponent {
   /** The organization whose dashboard is showing. */
   readonly organizationId = input.required<string>();
+  /** Space under the panel; off where the page's design spaces its parts itself. */
+  readonly spaced = input(true);
 
   private readonly auth = inject(AuthService);
   private readonly i18n = inject(I18nService);

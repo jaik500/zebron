@@ -3,7 +3,7 @@ id: ZEB-PLT-TM-001
 title: "Zebron training: Configure your organization from start to finish"
 application: Platform
 type: Training workbook
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -137,11 +137,14 @@ Show**.
    **Gray**, **Dark gray**). Look at the preview.
 2. Press **Save**. You read "Saved. Your organization pages use it now."
 3. **Upload logo**. It saves at once.
+4. **Home page design** (being tested): press a design, then **Preview**. Only you see
+   it. **Use this design** shows it to everyone; **Back to Appearance** changes nothing.
 
 - **Who sees it:** everyone in your organization, on all its pages. Your logo is also
   on your company page.
 - **Check:** go back to the dashboard: the color has changed.
-- **Undo:** choose **Zebron teal** and **Plain**, **Save**; **Remove** the logo.
+- **Undo:** choose **Zebron teal** and **Plain**, **Save**; **Remove** the logo; choose the
+  **Cards** design, **Save**.
 
 > "The appearance could not be saved" usually means that you are not an owner or
 > administrator of this organization.
@@ -368,3 +371,4 @@ what you were doing, the exact message, and add a picture.
 | 0.4 | 2026-12-25 | Zebron platform team (written with Claude) | Part 1: choosing a package in the application form. Approved by the Zebron owner on 1 January 2027 |
 | 0.5 | 2026-12-25 | Zebron platform team (written with Claude) | Part 6: the invitation form stays open, Close when finished. Approved by the Zebron owner on 1 January 2027 |
 | 1.0 | 2027-01-01 | Zebron platform team (written with Claude) | Approved by the Zebron owner |
+| 1.1 | 2027-01-02 | Zebron platform team (written with Claude) | Part 3: home page design (being tested). Owner approval needed |

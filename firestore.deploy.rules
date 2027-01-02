@@ -691,9 +691,10 @@ isText(url, 0, 2048)
 }
 function validBranding() {
 let rd = request.resource.data;
-return rd.keys().hasOnly(['accent', 'background', 'logoUrl', 'logoPath', 'appIconUrl', 'appIconPath', 'updatedAt', 'updatedBy'])
+return rd.keys().hasOnly(['accent', 'background', 'homeDesign', 'logoUrl', 'logoPath', 'appIconUrl', 'appIconPath', 'updatedAt', 'updatedBy'])
 && rd.accent in ['teal', 'blue', 'cyan', 'purple', 'rose', 'orange', 'green', 'brown']
 && rd.get('background', 'plain') in ['plain', 'tinted', 'gray', 'dark-gray']
+&& rd.get('homeDesign', 'cards') in ['cards', 'list', 'icons', 'side', 'banner', 'top']
 && validBrandFile(rd.get('logoUrl', null), rd.get('logoPath', null))
 && validBrandFile(rd.get('appIconUrl', null), rd.get('appIconPath', null))
 && rd.updatedAt == request.time
