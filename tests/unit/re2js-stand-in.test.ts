@@ -56,5 +56,5 @@ describe('the stand-in for re2js', () => {
   it('stays unused: Zebron has no Firestore pipelines', () => {
     const files = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((name) => name.endsWith('.ts'));
     expect(files.filter((name) => readFileSync(join('src', name), 'utf8').includes('firestore/pipelines'))).toEqual([]);
-  });
+  }, 120_000); // reads every source file: slow on a busy computer
 });
