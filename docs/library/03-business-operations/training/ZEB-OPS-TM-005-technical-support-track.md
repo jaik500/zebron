@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.50
+version: 1.51
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -429,6 +429,8 @@ contact to the Zebron owner.
 | Staff do not see what was written on About our school | It is a draft: the editor presses **Publish**. Or the section is hidden or for the editors only, or the whole page is switched off (**Show this page to staff**) |
 | My stock is gone, or my sales are wrong, and there is a yellow band | They are in the demo. **Go to my organization**. What they typed in the demo cannot be moved |
 | The demo says ZPLT-DEM-002, 003 or 004 | 002: wait a minute. 003: **Switch on** again. 004: the demo space is off in the Control Center |
+| The demo till says ZPOS-DEM-001, 002 or 003 (staging only) | 001: the wrong address; use the button under the message. 002: the demo is off, or staff may not use it. 003: wait a minute, then reload |
+| My practice sales are gone from the demo till (staging only) | Someone chose **Start again** or **Switch off**. Ask whether the screen had the yellow band. Without the band it is the real till: treat it as urgent |
 | I cannot change About our school (ZPLT-ABT-001) | The owner or an administrator names the person under **Who may edit this page** |
 | I do not see the card **My work** | It needs the Staff role or higher in that organization |
 | A colleague is not in the list when I give a task | The person is a member, not staff. A manager gives them the Staff role, if they work there |
@@ -1007,4 +1009,5 @@ number of sales, exact message, and "nothing was cleared".
 | 1.47 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
 | 1.48 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space (staging only). Owner approval needed |
 | 1.49 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |
-| 1.50 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |
+| 1.50 | 2027-01-02 | Zebron platform team (written with Claude) | The demo till (staging only). Owner approval needed |
+| 1.51 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.19
+version: 1.20
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -138,8 +138,42 @@ The till remembers its store: the next person only signs in.
 - **When a cashier leaves**, a manager signs them out of the till and chooses
   **Deactivate** in **Administration** the same day.
 
-> The till has no practice mode: every sale is real. Practise with a manager, who
-> then refunds the sale.
+> On your real till every sale is real. Practise with a manager, who then refunds
+> the sale, or in the demo till (below).
+
+### Practising in the demo till (being tested)
+
+> Being tested on Zebron's test site. It is not on zebron.org yet.
+
+Your organization's demo (Zebron, **Administration → Demo**) has a till of its own,
+with an invented shop, prices and 30 days of sales. Nothing in it is real, and it
+never changes your shop.
+
+1. In Zebron, open the organization with **(Demo)** in its name, then
+   **Zebron POS → Open Zebron POS**.
+2. Sign in once more: the demo till has **its own web address**. The invented shop
+   opens by itself.
+3. Look for the yellow band: **Demo: nothing here is real. Do not sell to customers
+   here.** The top bar is brown. Your real till has no band.
+
+![A sale in the demo till, under the yellow band](/images/guide/demo/till-sale.en.png)
+
+- Receipts and reports say **DEMO** and carry no tax number.
+- You can use a tablet of your real shop. The demo takes no till name and no receipt
+  number from it. Close the demo **before you serve a customer**.
+- It works without internet as the real till does. Demo sales never reach your shop,
+  and your shop's sales never reach the demo.
+- When an administrator chooses **Start again** or **Switch off**, each tablet removes
+  what it kept of the demo as soon as it is online, including demo sales not sent yet.
+- Staff can open it only when **Staff may use the demo too** is ticked.
+
+> **If something goes wrong:**
+>
+> - "This address is for demos only. Your real till has its own address
+>   (ZPOS-DEM-001)." Use the button under the message.
+> - "There is no demo for you here. …  (ZPOS-DEM-002)." The demo is switched off, or
+>   staff may not use it. Ask an administrator.
+> - "The demo is being prepared. … (ZPOS-DEM-003)." Wait a minute, then reload.
 
 ### If your organization limited the till
 
@@ -662,3 +696,4 @@ click **Send now**.
 | 1.17 | 2026-12-31 | Zebron owner | Approved 1.15 to 1.17 ("approve the updated manual and staff training") |
 | 1.18 | 2026-12-31 | Zebron platform team (written with Claude) | §5 and §17: **Report a problem** from the till (being tested). Approved by the Zebron owner on 31 December 2026 |
 | 1.19 | 2026-12-31 | Zebron platform team (written with Claude) | §17: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
+| 1.20 | 2027-01-02 | Zebron platform team (written with Claude) | §4: practising in the demo till (being tested). Owner approval needed |
