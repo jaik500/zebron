@@ -764,7 +764,7 @@ screenshot is fine).
 
 ## 12. Known issues and backlog
 
-- Demo space (ZEB-PLT-ARC-011, phase 1 on staging since 1 January 2027, not on zebron.org):
+- Demo space (ZEB-PLT-ARC-011, phase 1 on zebron.org since 1 January 2027, off until opened in the Control Center):
   an organization's own demo with invented data. Its id is `demo_` + the real
   id; `isDemoOrganization(id)` (`functions/src/demo/demo-core.ts`,
   `src/app/core/demo/demo-page.ts`) needs no read. `demoSpaceAction` and
