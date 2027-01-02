@@ -952,7 +952,7 @@ export class AdminDashboardComponent {
       description: 'The game in RondConnect with a ranking each week: open or close it, its questions, reports and figures.',
       route: '/admin/risk-it',
       actionLabel: 'Open the game',
-      icon: 'stairs',
+      icon: 'trending_up',
     },
 
     {

@@ -293,7 +293,7 @@ import { QuizWinnersComponent } from './quiz-winners.component';
     <ng-template #ladderCard>
       @if (ladder()) {
         <a routerLink="/community/risk-it" class="flex items-center gap-3 rounded-2xl border border-brand-line-soft bg-white p-4 hover:bg-brand-soft" data-testid="quiz-ladder">
-          <mat-icon aria-hidden="true" class="shrink-0 text-brand">stairs</mat-icon>
+          <mat-icon aria-hidden="true" class="shrink-0 text-brand">trending_up</mat-icon>
           <span class="min-w-0 flex-1">
             <span class="block font-semibold text-navy">{{ 'Risk It or Keep It' | t }}</span>
             <span class="block text-sm text-slate-600">{{ 'Eight questions. After each right answer, keep your points or risk them all.' | t }}</span>
