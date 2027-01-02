@@ -368,6 +368,15 @@ describe("demo space", () => {
       const person = async (uid: string) => (await at().collection("staff").doc(uid).get()).data() as Result | undefined;
       expect(await person("manager")).toMatchObject({ name: "The manager", roles: ["head", "bursar", "registrar"] });
       expect((await at().get()).get("memberUids")).toEqual(expect.arrayContaining(["admin", "manager"]));
+      // The invented staff have no account; the page must not call them people who left, and their classes can be changed.
+      const { people } = await school("owner", "people");
+      const invented = (await all("staff")).filter((item) => item.id.startsWith("demo-"));
+      expect(invented).toHaveLength(4);
+      for (const item of invented) expect(people).toContainEqual({ uid: item.id, name: item.get("name") });
+      const before = (await person("demo-teacher-1")) as Result;
+      await school("owner", "saveStaff", { uid: "demo-teacher-1", roles: ["teacher"], teaching: before["teaching"].slice(0, 1) });
+      expect(await person("demo-teacher-1")).toMatchObject({ name: before["name"], classIds: [before["classIds"][0]] });
+      expect(await code(school("owner", "saveStaff", { uid: "demo-nobody", roles: ["teacher"], teaching: [] }))).toBe("failed-precondition");
       expect(await person("owner")).toBeUndefined();
       expect(await person("staff")).toBeUndefined();
       expect(await code(school("staff", "people"))).toBe("permission-denied");
