@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-002
 title: "Zebron EduCore: school home, parent portal and student portal (plan)"
 application: Zebron EduCore
 type: Architecture
-version: 1.4
+version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -69,7 +69,7 @@ Checked in the code on 31 December 2026: EduCore has **no** attendance, timetabl
 | Academic snapshot | Small | The results of closed terms exist, but are large: one full list for each class. Needs a small summary, written when a term is closed | A |
 | Fees at a glance (not in the picture, useful to an owner) | Small | Accounts and fee lists exist; needs a summary | A |
 | Clubs | New | Clubs with places and a teacher in charge (accepted in ZEB-EDU-STR-001, section 10) | F |
-| Discipline and conduct | Exists as text | The rules are on About our school: a link is enough. **Records about a pupil's conduct are not planned** | A |
+| Discipline and conduct | Exists as text | The rules are on About our school: a link is enough. Records about a pupil's conduct: planned for later, not built (ZEB-EDU-ARC-003) | A |
 | School library | New | The organization library (ZEB-PLT-ARC-007), not built | F |
 | Search, bell, language | Exists | Zebron's own | – |
 
@@ -485,3 +485,4 @@ How it is built: ZEB-EDU-ARC-001, sections 15 and 16.
 | 1.2 | 2026-12-31 | Zebron platform team (written with Claude) | Owner's change: snapshots with a link instead of shortcuts, image of the school, examples for what is not built |
 | 1.3 | 2027-01-01 | Zebron platform team (written with Claude) | Owner's change: phases B, C, E and clubs and library built before awards and the pilot; the gate before real families stays. Not on staging yet |
 | 1.4 | 2027-01-01 | Zebron platform team (written with Claude) | The portals, announcements, calendar, clubs and library are on staging and, for platform administrators only, on zebron.org. No decision changed |
+| 1.5 | 2027-01-01 | Zebron platform team (written with Claude) | Section 4.1: discipline records have their own accepted plan, ZEB-EDU-ARC-003. No decision changed |
