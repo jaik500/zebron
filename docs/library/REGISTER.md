@@ -307,7 +307,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | ZEB-OPS-SOP-004 | Set up a company laptop or tablet | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-004-set-up-company-device.md`, `.fr.md` |
 | ZEB-OPS-SOP-005 | When an employee leaves (access and devices) | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-005-employee-leaves.md`, `.fr.md` |
 | ZEB-OPS-SOP-006 | Choose and start the first pilot shop (one-page checklist) | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-006-first-pilot-shop.md`, `.fr.md` |
-| ZEB-OPS-STR-003 | Open checks: what Zebron has skipped or postponed (lawyer, accountant, teacher, tests, approvals) | 0.7 | Draft (for the owner; kept current) | Internal | en | — | `03-business-operations/ZEB-OPS-STR-003-open-checks-list.md` |
+| ZEB-OPS-STR-003 | Open checks: what Zebron has skipped or postponed (lawyer, accountant, teacher, tests, approvals) | 0.8 | Draft (for the owner; kept current) | Internal | en | — | `03-business-operations/ZEB-OPS-STR-003-open-checks-list.md` |
 
 ### Staff training kit
 
