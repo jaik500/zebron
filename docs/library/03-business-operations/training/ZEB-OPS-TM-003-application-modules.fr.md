@@ -547,7 +547,7 @@ bien réagir à un signalement.
 
    ![Une question du quiz avec quatre choix ; le choix fait est en vert](/images/guide/quiz/play.fr.png)
 
-**Formation : Tu gardes ou tu risques ? (staging seulement, 15 minutes)**
+**Formation : Tu gardes ou tu risques ? (exercice sur staging, 15 minutes)**
 
 **Pour :** l’assistance et les administrateurs de la plateforme. **Ensuite, vous
 saurez** expliquer le jeu, charger ses questions, l’ouvrir, le fermer et traiter un
@@ -2371,7 +2371,7 @@ school, from the switch to the class lists (whole process) ».
 | 1.98 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.99 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
 | 1.100 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : la caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
-| 1.101 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |
+| 1.101 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (fermé tant que ses questions ne sont pas vérifiées). Approbation du propriétaire nécessaire |
 | 1.102 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | La caisse de démo est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.103 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : les commandes en ligne (staging seulement). Approbation du propriétaire nécessaire |
 | 1.104 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire, septième partie : appuyer sur la carte Vos données pour l’ouvrir. Approbation du propriétaire nécessaire |

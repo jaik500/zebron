@@ -654,7 +654,7 @@ once (**Settings**). Members who have two or more to play see the page
   member under **Prizes** → **One member**, then **Pay everything** or
   **Points given up**, and delete the account afterwards.
 
-### Risk It or Keep It (staging only)
+### Risk It or Keep It (closed until its questions are checked)
 
 **Admin → Risk It or Keep It** (`/admin/risk-it`) runs the game of ZEB-PLT-UM-003 §9.
 
@@ -988,7 +988,7 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §4: the switch of the demo space is on zebron.org. Owner approval needed |
 | 1.54 | 2027-01-02 | Zebron platform team (written with Claude) | §4: the demo space card warns when no application is ticked. Owner approval needed |
 | 1.55 | 2027-01-02 | Zebron platform team (written with Claude) | §4: Zebron POS in the demo space (staging only). Owner approval needed |
-| 1.56 | 2027-01-02 | Zebron platform team (written with Claude) | §11: Admin → Risk It or Keep It (staging only). Owner approval needed |
+| 1.56 | 2027-01-02 | Zebron platform team (written with Claude) | §11: Admin → Risk It or Keep It (closed until its questions are checked). Owner approval needed |
 | 1.57 | 2027-01-02 | Zebron platform team (written with Claude) | §4: Zebron POS in the demo space, on zebron.org. Owner approval needed |
 | 1.58 | 2027-01-02 | Zebron platform team (written with Claude) | §6: online orders for an organization (staging only). Owner approval needed |
 | 1.59 | 2027-01-02 | Zebron platform team (written with Claude) | §4: Employees and My work in the demo space (staging only). Owner approval needed |
