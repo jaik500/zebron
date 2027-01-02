@@ -120,7 +120,8 @@ export async function showPage(data: Data, now = Date.now()): Promise<Data> {
 /** setup {storeId?}: the stores, and the settings of one of them. */
 export async function setup(request: CallableRequest<unknown>, data: Data): Promise<Data> {
   const organizationId = idOf(data.organizationId);
-  if (await isPlatformAdministrator(request)) {
+  const canAllow = await isPlatformAdministrator(request);
+  if (canAllow) {
     const tenant = await tenantRef(organizationId).get();
     const isManager = await managerOf(request, organizationId).then(() => true, () => false);
     if (!isManager) return {canAllow: true, allowed: tenant.get("shopOrders") === true, till: tenant.get("active") === true, stores: [], settings: null};
@@ -131,7 +132,7 @@ export async function setup(request: CallableRequest<unknown>, data: Data): Prom
   const storeId = stores.find((store) => store.id === data.storeId)?.id ?? stores[0]?.id ?? "";
   const page = storeId ? (await pageRef(organizationId, storeId).get()).data() as ShopPage | undefined : undefined;
   const settings = page ? {...publicPage(organizationId, storeId, page), goods: undefined, products: page.products} : null;
-  return {canAllow: false, allowed: true, till: true, stores, storeId, settings};
+  return {canAllow, allowed: true, till: true, stores, storeId, settings};
 }
 
 /** products {storeId}: every product of the store, and why some cannot be shown. */

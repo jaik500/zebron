@@ -248,7 +248,8 @@ export function priceOrder(input: OrderInput, shop: Pick<ShopSettings, "pickup" 
   }
   const total = goods + fee;
   if (total !== input.total) {
-    throw new ShopError("ZORD-ORD-003", "A price changed while you were choosing. Nothing was ordered: look at the new total, then send again.", {}, {total});
+    throw new ShopError("ZORD-ORD-003", "A price changed while you were choosing. Nothing was ordered: look at the new total, then send again.", {},
+      {total, prices: Object.fromEntries(lines.map((line) => [line.productId, line.price]))});
   }
   return {lines, goods, fee, total};
 }

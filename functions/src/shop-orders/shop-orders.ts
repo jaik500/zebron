@@ -106,7 +106,7 @@ export async function send(request: CallableRequest<unknown>, data: Data, now = 
     return {order, isNew: true};
   });
   if (made.isNew) await tellShop(orderId, made.order);
-  return {order: forCustomer(orderId, made.order)};
+  return {order: forCustomer(orderId, made.order), again: !made.isNew};
 }
 
 // ------------------------------------------------------------ one change of an order
