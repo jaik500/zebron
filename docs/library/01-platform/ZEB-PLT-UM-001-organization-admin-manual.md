@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.63
+version: 1.64
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -841,6 +841,12 @@ and email contents are never stored.
 
 ### Exporting your data
 
+The card **Your data** is closed when you open Administration. Press it
+(**Expand**; on a phone, the arrow) to show what is in it, and again
+(**Collapse**) to hide it. Closing it stops nothing: an export that is running
+goes on. The card opens by itself when a deletion is planned, running or has
+failed.
+
 **Administration → Your data → Export POS data** (owners and administrators; the card appears when your organization has Zebron POS)
 downloads a zip file with all your Zebron POS records: stores, products,
 sales, stock movements, day closes and till events. It holds one JSON file
@@ -1016,4 +1022,5 @@ reason on that page; contact Zebron.
 | 1.60 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the till in the demo (being tested). Owner approval needed |
 | 1.61 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the till in the demo is on zebron.org. Owner approval needed |
 | 1.62 | 2027-01-02 | Zebron platform team (written with Claude) | §5: online orders of a shop (staging only). Owner approval needed |
-| 1.63 | 2027-01-02 | Zebron platform team (written with Claude) | §6: Employees and My work in the demo (being tested). Owner approval needed |
+| 1.63 | 2027-01-02 | Zebron platform team (written with Claude) | §14: the card Your data opens and closes. Owner approval needed |
+| 1.64 | 2027-01-02 | Zebron platform team (written with Claude) | §6: Employees and My work in the demo (being tested). Owner approval needed |
