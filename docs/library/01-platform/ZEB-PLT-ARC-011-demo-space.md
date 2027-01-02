@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-011
 title: "Demo space: example data in every application, switched on and off (plan)"
 application: Platform
 type: Architecture
-version: 0.7
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Demo space: example data in every application, switched on and off (plan)
 
-**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is on zebron.org since 1 January 2027 (ZEB-PLT-RN-183), switched off until a platform administrator opens it; section 14 says where it differs from the plan and what was checked. Phase 2, the till, is on staging only since 2 January 2027 (section 15); its test on a real tablet by the owner is not done yet.
+**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is on zebron.org since 1 January 2027 (ZEB-PLT-RN-183), switched off until a platform administrator opens it; section 14 says where it differs from the plan and what was checked. Phase 2, the till, is on staging only since 2 January 2027 (section 15); the owner tested it on a real tablet the same day and reported that it works.
 
 ## 1. The goal
 
@@ -301,7 +301,9 @@ With the owner of the demo school in the demo till, and at the same time the own
 
 Found and corrected: a demo that was switched off was called "not switched on … Contract & Billing". It now says ZPOS-DEM-002. The page also looks again by itself for two minutes, with the person's newest roles, so a demo that is switched on or filled meanwhile opens alone (checked on staging).
 
-**Not checked:** a real tablet; opening the demo till without any connection (the test browser cannot keep a site for offline use, and offline was simulated in the page); the final press on **Close the day** (the test browser cannot answer its question; the figures before it, and the report of a closed day, were right); a real receipt printer; a cashier's own sign-in (automatic tests only).
+**Tested by the owner on a real tablet (2 January 2027), reported as "It works":** the steps given were to open the till again without internet, sell offline and reconnect, start again while an offline sale waits, close the day, and switch off and on. The test browser could not do the first and the closing of the day.
+
+**Not checked:** a real receipt printer; a cashier's own sign-in (automatic tests only).
 
 ### For its release on zebron.org
 
@@ -318,3 +320,4 @@ Each needs the owner's word: a free hosting site there, its address in `DEMO_HOS
 | 0.5 | 2027-01-01 | Zebron platform team (written with Claude) | Phase 1 is on zebron.org, switched off |
 | 0.6 | 2027-01-02 | Zebron platform team (written with Claude) | Section 7: the owner decided on a web address of its own for the demo till. Section 15: phase 2 as built, checked and measured on staging |
 | 0.7 | 2027-01-02 | Zebron platform team (written with Claude) | Section 14: the demo page names the applications (ZEB-PLT-RN-186) |
+| 0.8 | 2027-01-02 | Zebron platform team (written with Claude) | Section 15: the owner's test on a real tablet |
