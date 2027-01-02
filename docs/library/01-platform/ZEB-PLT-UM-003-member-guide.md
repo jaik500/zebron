@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.118
+version: 1.119
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -773,6 +773,31 @@ week; the page says when the next one opens.
 
 ![The winners, shown by nickname, with their numbers](/images/guide/quiz/winners.en.png)
 
+### Risk It or Keep It (staging only)
+
+A game of eight questions, each harder than the one before, for people of 15 and
+over. Open the **Quizzes** page (`/community/quiz/all`) and press **Risk It or
+Keep It**, or go to `/community/risk-it`. When the game is closed, the card is not
+there.
+
+1. Say your age once, then press **Start the game**. The clock starts at once.
+2. You have 30 seconds for each question. Choose, then press **This is my answer**.
+3. You begin with 100 points, and each right answer doubles them: 200, 400, up
+   to 25,600.
+4. After a right answer, choose: **Keep my points** ends the game and the points
+   count; **Risk it** asks the next question. You see its subject before you
+   choose. There is no clock here, and if you leave now your points are kept.
+5. A wrong answer, or none in time, and the points of this game are lost.
+
+- **Three games a day.** The best game of the day counts, and your four best days
+  make your points of the week. The week goes from Monday to Sunday, Cameroon time.
+- **Ranking**: the first 50 of this week and last week, by nickname or by player
+  number, never by real name. Equal points share a place.
+- **If the connection fails** the clock goes on. Open the page again: the
+  question is still there if its time is not over.
+- **A wrong question**: **Report this question**, under the answer.
+- It is free, and the points are worth no money.
+
 ## 10. The blog
 
 **Blog** in the header menu, or `/blog`. Search or pick a topic (**All** stays at the start; press **›** to see more topics); **Read next**
@@ -1045,3 +1070,4 @@ a few seconds, then press **Try Again**. If it stays, ask your organization.
 | 1.116 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
 | 1.117 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
 | 1.118 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
+| 1.119 | 2027-01-02 | Zebron platform team (written with Claude) | §9: Risk It or Keep It (staging only). Owner approval needed |

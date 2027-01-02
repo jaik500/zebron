@@ -46,6 +46,7 @@ import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "./form-guard";
 import { platformMailboxSender } from "./inbound-email";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { deleteReviewsOf } from "./reviews";
+import { forgetLadderPlayer } from "./ladder-store";
 import { checkQuizPointsSettled, forgetQuizPlayer } from "./weekly-quiz";
 import { isPlatformAdminProfile } from "./user-claims";
 import { cleanWhatsAppNumber, whatsappNumberOf } from "./push-notifications";
@@ -725,6 +726,7 @@ export const deleteUser = onCall(
        */
       await deleteReviewsOf(userId);
       await forgetQuizPlayer(userId);
+      await forgetLadderPlayer(userId);
 
       /**
        * Delete the Firebase Authentication account.
@@ -2986,6 +2988,9 @@ export {computeRewardPoints, rewardsAction, rewardsAdminAction} from "./rewards"
 export {weeklyQuizAction} from "./weekly-quiz";
 export {weeklyQuizAdminAction} from "./weekly-quiz-admin";
 export {weeklyQuizTick} from "./weekly-quiz-job";
+// Risk It or Keep It (ZEB-PLT-STR-003, section 5).
+export {ladderAction} from "./ladder";
+export {ladderAdminAction} from "./ladder-admin";
 export {aboutPageAction} from "./about-page";
 // My work: tasks and teams (ZEB-PLT-ARC-009, phase 1).
 export {tellLateWork, workAction} from "./work";

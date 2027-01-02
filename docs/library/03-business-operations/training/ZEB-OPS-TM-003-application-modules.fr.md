@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.100
+version: 1.101
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -546,6 +546,35 @@ bien réagir à un signalement.
    ![La carte de l’accueil de RondConnect avec Photo, Ressource, Sondage et Quiz](/images/guide/quiz/home-button.fr.png)
 
    ![Une question du quiz avec quatre choix ; le choix fait est en vert](/images/guide/quiz/play.fr.png)
+
+**Formation : Tu gardes ou tu risques ? (staging seulement, 15 minutes)**
+
+**Pour :** l’assistance et les administrateurs de la plateforme. **Ensuite, vous
+saurez** expliquer le jeu, charger ses questions, l’ouvrir, le fermer et traiter un
+signalement. **Il faut :** le site de staging et le fichier privé des questions.
+
+1. Admin → **Risk It or Keep It** → **Load a file**. La page indique **The game is closed**.
+2. Sous **Who checked the questions?**, écrivez le nom de la personne qui les a
+   vraiment vérifiées, puis **Open the game**.
+3. Comme membre : page **Quiz** → **Tu gardes ou tu risques ?** → votre âge →
+   **Commencer la partie**. 30 secondes par question, puis **Garder mes points** ou
+   **Risquer**.
+4. Sous la réponse, appuyez sur **Signaler cette question**. Dans Admin → **Reports** →
+   **Withdraw the question** → **Close the report**.
+5. **Close the game**. La carte disparaît de la page **Quiz** en une demi-minute environ.
+
+**Exercice (staging), à deux :** votre binôme joue trois parties : une gardée, une
+perdue, une quittée pendant le choix. Dites avant de regarder quels points montre le
+classement. Fermez ensuite le jeu et regardez ce que voit votre binôme.
+
+**Erreurs fréquentes :** ouvrir le jeu avec des questions que personne n’a
+vérifiées ; envoyer le fichier des questions par email ou messagerie ; attendre sa
+place dans le classement après avoir vu les réponses.
+
+**Vérifiez-vous :** 1. Que se passe-t-il si l’on part pendant le choix ? *Les points
+sont gardés.* 2. Quelle partie du jour compte ? *La meilleure.* 3. Pourquoi le jeu se
+ferme-t-il quand on charge un fichier ? *Quelqu’un doit d’abord vérifier les nouvelles
+questions.* 4. Les points s’échangent-ils contre de l’argent ? *Non, jamais.*
 
 **Exercice (staging)**, à deux
 
@@ -2240,3 +2269,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.98 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.99 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
 | 1.100 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : la caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.101 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |

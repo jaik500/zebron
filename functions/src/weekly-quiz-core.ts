@@ -108,7 +108,7 @@ export function checkSettings(input: Record<string, unknown>): Checked<QuizSetti
 export interface Text2 { en: string; fr: string }
 export interface Question { text: Text2; choices: Text2[]; answer: number; explanation: Text2 }
 
-const text2 = (value: unknown, max: number): Text2 => {
+export const text2 = (value: unknown, max: number): Text2 => {
   const data = (value ?? {}) as Record<string, unknown>;
   const clean = (item: unknown) => typeof item === "string" ? item.replace(/\s+/g, " ").trim().slice(0, max) : "";
   return {en: clean(data.en), fr: clean(data.fr)};

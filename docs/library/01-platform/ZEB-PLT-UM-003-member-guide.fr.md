@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.118
+version: 1.119
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -863,6 +863,36 @@ a pas de quiz chaque semaine ; la page indique quand le prochain ouvre.
 
 ![Les gagnants, affichés par leur pseudo, avec leur numéro](/images/guide/quiz/winners.fr.png)
 
+### Tu gardes ou tu risques ? (en staging seulement)
+
+Un jeu de huit questions, de plus en plus difficiles, pour les personnes de
+15 ans et plus. Ouvrez la page **Quiz** (`/community/quiz/all`) et appuyez sur
+**Tu gardes ou tu risques ?**, ou allez à `/community/risk-it`. Quand le jeu est
+fermé, la carte n’y est pas.
+
+1. Dites votre âge une seule fois, puis appuyez sur **Commencer la partie**. Le
+   chronomètre démarre tout de suite.
+2. Vous avez 30 secondes par question. Choisissez, puis appuyez sur **C’est ma
+   réponse**.
+3. Vous commencez avec 100 points et chaque bonne réponse les double : 200, 400,
+   jusqu’à 25 600.
+4. Après une bonne réponse, choisissez : **Garder mes points** termine la partie et
+   les points comptent ; **Risquer** pose la question suivante. Vous voyez sa
+   matière avant de choisir. Ici, pas de chronomètre ; si vous partez, vos points
+   sont gardés.
+5. Une mauvaise réponse, ou aucune réponse à temps, et les points de cette partie
+   sont perdus.
+
+- **Trois parties par jour.** La meilleure partie du jour compte, et vos quatre
+  meilleurs jours font vos points de la semaine, du lundi au dimanche, heure du
+  Cameroun.
+- **Classement** : les 50 premiers de cette semaine et de la semaine dernière, par
+  pseudo ou numéro de joueur, jamais par vrai nom. À égalité, même place.
+- **Si la connexion coupe**, le chronomètre continue. Rouvrez la page : la
+  question est encore là si le temps n’est pas écoulé.
+- **Une question fausse** : **Signaler cette question**, sous la réponse.
+- C’est gratuit, et les points ne valent pas d’argent.
+
 ## 10. Le blog
 
 **Blog** dans le menu, ou `/blog`. Cherchez ou choisissez un sujet (**Tous** reste au début ; touchez **›** pour voir plus de sujets) ; **Read
@@ -1139,3 +1169,4 @@ reste, demandez à votre organisation.
 | 1.116 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Plusieurs quiz et les quiz avec un sponsor sont sur zebron.org depuis le 1er janvier 2027 (ZEB-PLT-RN-180). Approbation du propriétaire nécessaire |
 | 1.117 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.118 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
+| 1.119 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §9 : Tu gardes ou tu risques ? (en staging seulement). Approbation du propriétaire nécessaire |

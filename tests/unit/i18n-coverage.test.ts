@@ -28,7 +28,8 @@ const MAX_HARD_CODED_OUTSIDE_ADMIN = 17;
 // 2640: +68 for Admin → Subscriptions (1 January 2027), English like the other admin pages.
 // 2683: +43 for Import questions in Admin → Pick a Number (1 January 2027), English like the other admin pages.
 // 2722: +39 for other quizzes and their sponsors in Admin → Pick a Number (1 January 2027), English like the other admin pages.
-const MAX_UNTRANSLATED_IN_ADMIN = 2722;
+// 2765: +43 for Admin → Risk It or Keep It (2 January 2027), English like the other admin pages.
+const MAX_UNTRANSLATED_IN_ADMIN = 2765;
 
 const { rows } = scanApp(process.cwd()) as { rows: Row[] };
 const isAdmin = (row: Row) => row.area === 'Platform admin';

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.67
+version: 1.68
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -94,6 +94,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Communautés et groupes | Espaces officiels, et cercles créés par les membres | Personnes connectées | /community/groups | ✔ | 9 | UM-003 §9 |
 | Récompenses | Campagne de points au Cameroun, seulement quand elle est ouverte | Membres au Cameroun | /rewards | ✔ | 9 | UM-003 §9 |
 | Quiz de la semaine | Quelques questions, un seul essai, des badges ; les prix ne sont pas activés. 3 à 20 questions, vrai ou faux ; plusieurs quiz, parfois avec un sponsor | Personnes connectées | /community/quiz | ✔ | 9 | UM-003 §9 |
+| Tu gardes ou tu risques ? | Huit questions, de plus en plus difficiles ; garder ses points ou les risquer ; un classement chaque semaine. 15 ans et plus | Personnes connectées | /community/risk-it | S | 9 | UM-003 §9 |
 | Marché | Des membres vendent des biens ; aucun paiement sur Zebron | Vendeurs de 18 ans et plus | /market | ✔ | 10 | UM-003 §7 |
 | Ajuster la photo (Marché) | Recadrer, zoomer, tourner ou montrer toute la photo d’un article, avant ou après la publication | Vendeurs de 18 ans et plus | /market/sell, Mes articles → Modifier | ✔ | 10 | UM-003 §7 |
 | Services | Des membres proposent des services ; aucun paiement sur Zebron | Vendeurs de 15 ans et plus au Cameroun, 18 ailleurs | /services | ✔ | 10 | UM-003 §7 |
@@ -163,6 +164,7 @@ les organisations :
 | Activité d’apprentissage | Données des apprenants en direct | Administrateurs de la plateforme | /admin/learning-activity | ✔ | 15 | UM-002 §16 |
 | Usage, coûts, sauvegardes | E-mails, IA, stockage ; sauvegarde hebdomadaire | Administrateurs de la plateforme | /admin/usage, /admin/backups | ✔ | 15 | UM-002 §14, §15 |
 | Pick a Number (quiz de la semaine) | Préparer les quiz, voir qui est qualifié, traiter les signalements ; nombre de questions et de choix, corrections, anciens quiz ; import depuis un tableur ; autres quiz et sponsors | Administrateurs de la plateforme | /admin/quiz | ✔ | 15 | UM-002 §11 |
+| Risk It or Keep It (Tu gardes ou tu risques ?) | Charger les questions, dire qui les a vérifiées, ouvrir ou fermer le jeu, traiter les signalements, lire les chiffres | Administrateurs de la plateforme | /admin/risk-it | S | 15 | UM-002 §11 |
 | Management dashboard (tableau de bord de direction) | Visites, résultats, vitesse ; dates au choix, Comparer des périodes, Voir les enregistrements | Administrateurs de la plateforme | /admin/insights | ✔ | 16 | UM-002 §15 |
 
 ## Pas construit ✖ : ne jamais le promettre
@@ -252,3 +254,4 @@ les organisations :
 | 1.65 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.66 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
 | 1.67 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.68 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |

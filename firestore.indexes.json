@@ -1752,6 +1752,12 @@
   ],
   "fieldOverrides": [
     {
+      "collectionGroup": "ladderPlaces",
+      "fieldPath": "expireAt",
+      "ttl": true,
+      "indexes": []
+    },
+    {
       "collectionGroup": "workTasks",
       "fieldPath": "expireAt",
       "ttl": true,

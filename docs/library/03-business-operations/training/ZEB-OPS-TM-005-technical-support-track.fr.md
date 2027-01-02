@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.50
+version: 1.51
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -451,6 +451,19 @@ transmettez le contact au propriétaire de Zebron.
 | Il n’y a pas de bouton **Publier** | Le trimestre est ouvert, ou rien n’a changé depuis la dernière version |
 | Supprimer un élève | Impossible à l’écran. **Marquer comme parti**, raison **Ajouté par erreur** |
 | Un enseignant voit une autre classe | Transmettez en urgence (sécurité), avec l’école et la classe, sans noms d’élèves |
+
+### Questions sur Tu gardes ou tu risques ? (staging seulement)
+
+| Question | Réponse |
+| --- | --- |
+| Ma connexion a coupé et j’ai perdu | Le chronomètre est sur le serveur et continue. L’assistance ne peut rendre ni partie ni points |
+| J’ai fermé la page pendant le choix. Mes points sont perdus ? | Non. Ils sont gardés et comptent dans le classement |
+| Je ne peux pas commencer une quatrième partie (ZPLT-RSK-006) | Trois parties par jour. Le nouveau jour commence à minuit, heure du Cameroun |
+| « Ce jeu est réservé aux personnes de 15 ans et plus » (ZPLT-RSK-004) | L’âge donné une fois reste. L’assistance ne le change pas |
+| J’ai des points à chaque partie, pourquoi mon total est-il plus bas ? | Seule la meilleure partie de chaque jour compte, et les quatre meilleurs jours de la semaine |
+| J’ai déjà vu cette question | Après environ dix jours de jeu quotidien, les questions faciles commencent à revenir |
+| Que puis-je gagner ? | Une place dans le classement. Les points ne valent pas d’argent |
+| Une question est fausse | **Signaler cette question**, sous la réponse. Prévenez un administrateur de la plateforme le jour même |
 
 ### Questions sur le Quiz de la semaine
 
@@ -1029,3 +1042,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.48 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.49 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.50 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | La caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.51 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |
