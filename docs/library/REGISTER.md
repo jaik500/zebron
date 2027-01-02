@@ -34,7 +34,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-ARC-009 | My work: tasks, customer service, objectives and performance (plan) | 0.6 | Draft (phase 1 live) | Internal | en | — | `01-platform/ZEB-PLT-ARC-009-my-work.md` (drawings: `preview/my-work-preview.html`) |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.2 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
 | ZEB-PLT-ARC-010 | Subscriptions paid by hand: invoices, receipts, reminders and pauses | 0.3 | Draft (on zebron.org, no real customer yet) | Internal | en | — | `01-platform/ZEB-PLT-ARC-010-subscriptions.md` |
-| ZEB-PLT-ARC-011 | Demo space: example data in every application, switched on and off (plan) | 0.7 | Draft (decisions accepted 1 January 2027; phase 1 on zebron.org; phase 2, the till, on staging) | Internal | en | — | `01-platform/ZEB-PLT-ARC-011-demo-space.md` |
+| ZEB-PLT-ARC-011 | Demo space: example data in every application, switched on and off (plan) | 0.8 | Draft (decisions accepted 1 January 2027; phase 1 on zebron.org; phase 2, the till, on staging, tested by the owner on a tablet) | Internal | en | — | `01-platform/ZEB-PLT-ARC-011-demo-space.md` |
 | ZEB-PLT-ARC-012 | Shop orders: settings, shop page and orders (parts A and B) | 0.1 | Draft (staging only) | Internal | en | — | `01-platform/ZEB-PLT-ARC-012-shop-orders.md` |
 | ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.60 | Approved (1.54 to 1.60 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
 | ZEB-PLT-UM-002 | Platform administrator manual | 1.56 | Approved (1.46 to 1.56 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
@@ -244,6 +244,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-184 | 2027-01-02: Zebron Kids, riddles | `167243d0` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-184-2027-01-02.md` |
 | ZEB-PLT-RN-185 | 2027-01-02: two display fixes, blog and Knowledge Center | `a09f19e9` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-185-2027-01-02.md` |
 | ZEB-PLT-RN-186 | 2027-01-02: demo space, names of the applications | `dc748dca` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-186-2027-01-02.md` |
+| ZEB-PLT-RN-187 | 2027-01-02: job board on phones, filters on two lines | `4f9485bd` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-187-2027-01-02.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).

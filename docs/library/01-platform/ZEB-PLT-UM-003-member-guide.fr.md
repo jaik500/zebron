@@ -883,11 +883,14 @@ fermé, la carte n’y est pas.
 5. Une mauvaise réponse, ou aucune réponse à temps, et les points de cette partie
    sont perdus.
 
+![Après une bonne réponse : 400 points, la matière de la question suivante, et les deux boutons pour garder ou risquer](/images/guide/risk-it/choice.fr.png)
+
 - **Trois parties par jour.** La meilleure partie du jour compte, et vos quatre
   meilleurs jours font vos points de la semaine, du lundi au dimanche, heure du
   Cameroun.
 - **Classement** : les 50 premiers de cette semaine et de la semaine dernière, par
-  pseudo ou numéro de joueur, jamais par vrai nom. À égalité, même place.
+  pseudo ou numéro de joueur, jamais par vrai nom. À égalité, même place. La
+  liste peut avoir une demi-minute de retard.
 - **Si la connexion coupe**, le chronomètre continue. Rouvrez la page : la
   question est encore là si le temps n’est pas écoulé.
 - **Une question fausse** : **Signaler cette question**, sous la réponse.

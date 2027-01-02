@@ -528,6 +528,9 @@ site and the private file of questions.
    checked them, then **Open the game**.
 3. As a member: **Quizzes** → **Risk It or Keep It** → your age → **Start the game**.
    30 seconds for a question; then **Keep my points** or **Risk it**.
+
+   ![After a right answer: 400 points, the subject of the next question, and the two buttons to keep or to risk](/images/guide/risk-it/choice.en.png)
+
 4. Under the answer press **Report this question**. Back in Admin → **Reports** →
    **Withdraw the question** → **Close the report**.
 5. **Close the game**. The card disappears from the **Quizzes** page within about half a minute.

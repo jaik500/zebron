@@ -29,6 +29,7 @@ rules_version = '2';
 //   organizations/{organizationId}/inventory/{itemId}/{personId}/{file}
 //                                                       condition photos in Assets & Inventory
 //   organizations/{organizationId}/products/{file}      pictures of products (Zebron POS, Assets & Inventory)
+//   shopPictures/{organizationId}/{file}               copies of product pictures on a shop's public page (functions write)
 //   organizations/{organizationId}/about/staff/{file}   photos on the About page, for staff
 //   organizations/{organizationId}/schools/{file}       image on the home of a school (Zebron EduCore)
 service firebase.storage {

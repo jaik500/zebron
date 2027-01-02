@@ -559,6 +559,9 @@ signalement. **Il faut :** le site de staging et le fichier privé des questions
 3. Comme membre : page **Quiz** → **Tu gardes ou tu risques ?** → votre âge →
    **Commencer la partie**. 30 secondes par question, puis **Garder mes points** ou
    **Risquer**.
+
+   ![Après une bonne réponse : 400 points, la matière de la question suivante, et les deux boutons pour garder ou risquer](/images/guide/risk-it/choice.fr.png)
+
 4. Sous la réponse, appuyez sur **Signaler cette question**. Dans Admin → **Reports** →
    **Withdraw the question** → **Close the report**.
 5. **Close the game**. La carte disparaît de la page **Quiz** en une demi-minute environ.

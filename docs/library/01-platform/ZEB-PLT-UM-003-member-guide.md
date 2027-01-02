@@ -789,10 +789,12 @@ there.
    choose. There is no clock here, and if you leave now your points are kept.
 5. A wrong answer, or none in time, and the points of this game are lost.
 
+![After a right answer: 400 points, the subject of the next question, and the two buttons to keep or to risk](/images/guide/risk-it/choice.en.png)
+
 - **Three games a day.** The best game of the day counts, and your four best days
   make your points of the week. The week goes from Monday to Sunday, Cameroon time.
 - **Ranking**: the first 50 of this week and last week, by nickname or by player
-  number, never by real name. Equal points share a place.
+  number, never by real name. Equal points share a place. The list can be half a minute behind.
 - **If the connection fails** the clock goes on. Open the page again: the
   question is still there if its time is not over.
 - **A wrong question**: **Report this question**, under the answer.

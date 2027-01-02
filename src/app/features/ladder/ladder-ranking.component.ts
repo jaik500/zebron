@@ -27,7 +27,7 @@ import { LadderService } from './ladder.service';
       @if (failure()) {
         <p class="mt-3 text-sm text-rose-800" role="alert">{{ failure() }}</p>
       } @else if (ranking(); as r) {
-        <p class="mt-1 text-sm text-slate-600">{{ (earlier() ? 'It ended on {date}.' : 'It ends on {date}.') | t: { date: (r.endsAt | date: 'EEEE d MMMM, HH:mm') } }}</p>
+        <p class="mt-1 text-sm text-slate-600">{{ (earlier() ? 'It ended on {date}.' : 'It ends on {date}.') | t: { date: (r.endsAt | date: 'EEEE d MMMM, HH:mm') } }}{{ earlier() ? '' : ' ' + ('The list can be half a minute behind.' | t) }}</p>
         <ol class="mt-2 divide-y divide-brand-line-soft">
           @for (item of r.places; track item.line) {
             <li class="flex min-h-11 items-center gap-3 py-1 text-sm" [class]="item.me ? 'rounded-lg bg-brand-soft px-2 font-semibold' : ''">

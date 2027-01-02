@@ -654,6 +654,8 @@ once (**Settings**). Members who have two or more to play see the page
    After a correction, load the file again with the same number, then **Use again**.
 5. **Close the game** stops new games; a game already begun can be finished.
 
+![Admin: the game is closed until the name of the person who checked the questions is written](/images/guide/risk-it/admin.en.png)
+
 Whoever shows, downloads or loads the questions, or opens the game, can still play but has no place in
 the ranking. **Keep the file private**: it holds the answers. Never put it in the
 code, a post or a shared folder. **Figures** shows each week's people, games, and
