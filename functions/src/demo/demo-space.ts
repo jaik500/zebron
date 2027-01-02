@@ -183,6 +183,8 @@ async function statusFor(organizationId: string): Promise<Record<string, unknown
   const status = statusOf(record);
   return {
     available: platform.on && platform.applications.length > 0, applications: platform.applications, demoId: demoIdOf(organizationId),
+    // What this demo was filled with: an application opened later comes in with Start again.
+    included: status === "on" ? Object.keys(data?.sets ?? {}) : platform.applications,
     // A filling that stopped half way shows as off: switching on again starts it from the beginning.
     status: status === "filling" && !isBusy(record, Date.now()) ? "off" : status,
     filledAt: iso(data?.filledAt), allowStaff: data?.allowStaff === true, offAt: iso(data?.offAt),

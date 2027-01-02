@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.58
+version: 1.59
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -415,8 +415,10 @@ Vos propres données ne changent jamais, rien n’est envoyé à personne, et c�
 gratuit.
 
 1. Ouvrez **Administration** et dépliez **Démo**.
-2. Choisissez **Activer**. La préparation peut prendre une minute.
-3. Choisissez **Ouvrir la démo**. Elle est aussi dans la liste de vos
+2. La page nomme les applications avec des exemples ; les autres n’en ont pas
+   encore. Choisissez **Activer**. La préparation peut prendre une minute.
+3. Choisissez **Ouvrir la démo**, ou le nom d’une application pour y aller
+   directement. Elle est aussi dans la liste de vos
    organisations, après la vôtre, sous le nom « Mon magasin (Démo) ».
 4. Une bande jaune sur chaque page dit **Démo : rien ici n’est réel.** Pour
    revenir, choisissez **Aller à mon organisation** (sur un téléphone :
@@ -432,6 +434,8 @@ gratuit.
 | Fermer la démo | **Désactiver**. Elle est gardée 30 jours, puis supprimée. **Activer** la fait revenir |
 | Laisser le personnel s’exercer | Cochez **Le personnel peut aussi utiliser la démo**. Sinon, seuls les gestionnaires, les administrateurs et les propriétaires la voient |
 
+- **Nouveaux exemples : ...** sur la page veut dire qu’une application a été ajoutée
+  après la préparation de votre démo. **Recommencer** la fait entrer.
 - Chacun a dans la démo le même rôle que dans votre organisation.
 - Depuis la démo, vous ne pouvez pas envoyer d’e-mail, inviter quelqu’un ni
   demander un service à Zebron.
@@ -1048,3 +1052,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.56 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Essayer Zebron avec une démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.57 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : deux images de la démo ; sa place dans la liste. Approbation du propriétaire nécessaire |
 | 1.58 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la démo est sur zebron.org, une fois ouverte par Zebron. Approbation du propriétaire nécessaire |
+| 1.59 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la page de la démo nomme ses applications. Approbation du propriétaire nécessaire |
