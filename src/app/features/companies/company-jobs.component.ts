@@ -9,7 +9,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PageTitleService } from '../../core/services/page-title.service';
 import { CompanyFollowService, CompanyPage, CompanyPageService } from './company-page.service';
-import { CompanyJobsService, ManagedJob } from './company-jobs.service';
+import { CompanyJobsService, ManagedJob, jobsRefusal } from './company-jobs.service';
 
 /**
  * /companies/:key/jobs (network plan 2e): the company's jobs for its owners
@@ -32,7 +32,7 @@ import { CompanyJobsService, ManagedJob } from './company-jobs.service';
       } @else if (!organizationId()) {
         <section class="mt-4 rounded-2xl border border-brand-line-soft bg-white p-6 text-center">
           <h1 class="text-lg font-semibold text-navy">{{ 'Manage jobs' | t }}</h1>
-          <p class="mt-1 text-sm text-slate-500">{{ "Only the organization's owners and administrators can manage its jobs." | t }}</p>
+          <p class="mt-1 text-sm text-slate-500">{{ refusal(key()) | t }}</p>
         </section>
       } @else {
         <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
@@ -112,6 +112,7 @@ export class CompanyJobsComponent {
   private readonly toast = inject(HotToastService);
   private readonly pageTitle = inject(PageTitleService);
 
+  protected readonly refusal = jobsRefusal;
   protected readonly loading = signal(true);
   protected readonly company = signal<CompanyPage | null>(null);
   protected readonly organizationId = signal<string | null>(null);

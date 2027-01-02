@@ -7,6 +7,8 @@ describe("the applications offered in a demo", () => {
   it("are all on staging, and on zebron.org those the owner released", () => {
     expect(offeredSets(false)).toEqual(Object.keys(DEMO_SETS));
     expect(offeredSets(true)).toEqual(["assets-inventory", "pos"]);
+    // EduCore is a preview for Zebron's administrators there: no customer gets a demo school.
+    expect(offeredSets(true)).not.toContain("educore");
     expect(offeredSets(true).some((id) => STAGING_ONLY.includes(id))).toBe(false);
   });
 });

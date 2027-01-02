@@ -19,6 +19,7 @@ import {CallableRequest, HttpsError, onCall} from "firebase-functions/v2/https";
 import {onSchedule} from "firebase-functions/v2/scheduler";
 
 import {staffIdsOf} from "./appointments/staff-reminders";
+import {isDemoLink, isDemoOrganization} from "./demo/demo-core";
 import type {ChecklistItem} from "./employees-core";
 import {myEmployment} from "./employees-onboarding";
 import {inventoryHome} from "./inventory/inventory-store";
@@ -47,6 +48,8 @@ interface Context {
   timeZone: unknown;
   today: string;
   french: boolean;
+  /** The invented people of a demo (demo/demo-work.ts), who are no members. */
+  invented: Person[];
 }
 type SavedTask = Task & {id: string};
 /** One line of Today that another application keeps. */
@@ -75,18 +78,20 @@ const toTask = (id: string, saved: Data): SavedTask => {
 };
 const pageOf = (organizationId: string) => `/partner/org/${organizationId}/work`;
 
-/** Everybody with the Staff role or higher, by name. */
-async function staffOf(organizationId: string): Promise<Person[]> {
+/** Everybody with the Staff role or higher, and the invented people of a demo, by name. */
+export async function staffOf(organizationId: string, invented: readonly Person[] = []): Promise<Person[]> {
   const db = getFirestore();
   const found = await db.collection("organizationMemberships").where("organizationId", "==", organizationId).where("role", "in", STAFF_ROLES).limit(500).get();
   const uids = found.docs.filter(staffRole).map((doc) => String(doc.get("userId")));
-  if (!uids.length) return [];
+  if (!uids.length) return [...invented];
   const users = await db.getAll(...uids.map((uid) => db.doc(`users/${uid}`)), {fieldMask: ["displayName", "firstName", "lastName", "email"]});
-  return users.map((user) => ({uid: user.id, name: nameOf(user.data() ?? {})})).sort((a, b) => a.name.localeCompare(b.name));
+  return [...users.map((user) => ({uid: user.id, name: nameOf(user.data() ?? {})})), ...invented].sort((a, b) => a.name.localeCompare(b.name));
 }
 
-async function staffMember({organizationId, me}: Context, uid: string): Promise<Person> {
+async function staffMember({organizationId, me, invented}: Context, uid: string): Promise<Person> {
   if (uid === me.uid) return me;
+  const example = invented.find((person) => person.uid === uid);
+  if (example) return example;
   const db = getFirestore();
   if (ID.test(uid)) {
     const [membership, user] = await db.getAll(db.doc(`organizationMemberships/${uid}_${organizationId}`), db.doc(`users/${uid}`));
@@ -95,8 +100,9 @@ async function staffMember({organizationId, me}: Context, uid: string): Promise<
   throw new WorkError("ZPLT-WRK-016", "This person does not have the Staff role any more. Choose somebody else.", "failed-precondition");
 }
 
-/** Never throws: a notification must not undo the task that caused it. */
+/** Never throws: a notification must not undo the task that caused it. A demo tells nobody. */
 async function tell(uid: string, id: string, title: string, body: string, link: string): Promise<void> {
+  if (isDemoLink(link)) return;
   const now = FieldValue.serverTimestamp();
   // emailedAt is set, so the learners' summary email leaves it out.
   await getFirestore().doc(`users/${uid}/notifications/${id}`).set({kind: "work", title, body: body.slice(0, 300), link, read: false, emailedAt: now, createdAt: now})
@@ -222,11 +228,11 @@ async function load(context: Context, request: CallableRequest<unknown>): Promis
 }
 
 /** Managers: everybody. A lead: the people of their teams. What people wrote down for themselves is not here. */
-async function readTeamPage({organization, organizationId, me, who, teams, today}: Context): Promise<unknown> {
+async function readTeamPage({organization, organizationId, me, who, teams, today, invented}: Context): Promise<unknown> {
   const manager = isManager(who);
   const led = teams.filter((team) => team.leadUid === me.uid);
   if (!manager && !led.length) throw refuse();
-  const staff = await staffOf(organizationId);
+  const staff = await staffOf(organizationId, invented);
   const open = tasksOf(organization).where("open", "==", true);
   const uids = [...who.led, me.uid];
   const chunks = Array.from({length: Math.ceil(uids.length / 30)}, (_, index) => uids.slice(index * 30, index * 30 + 30));
@@ -349,7 +355,7 @@ const ACTIONS: Record<string, (context: Context, data: Data) => Promise<unknown>
 
   saveTeam: async (context, data) => {
     if (!isManager(context.who)) throw refuse();
-    const saved = readTeam(data.team, await staffOf(context.organizationId));
+    const saved = readTeam(data.team, await staffOf(context.organizationId, context.invented));
     const existing = context.teams.find((team) => team.id === data.teamId);
     if (data.teamId && !existing) throw gone();
     if (!existing && context.teams.length >= LIMITS.teams) throw new WorkError("ZPLT-WRK-021", "An organization has at most {max} teams.", "resource-exhausted", {max: LIMITS.teams});
@@ -389,6 +395,7 @@ export async function runWorkAction(request: CallableRequest<unknown>): Promise<
     const teams = saved.docs.map((doc) => ({...doc.data(), id: doc.id} as Team)).sort((a, b) => a.name.localeCompare(b.name));
     const context: Context = {
       organizationId, organization, caller, teams, timeZone: found.get("timeZone"), today: dayIn(found.get("timeZone")), french: isFrench(found),
+      invented: isDemoOrganization(organizationId) ? (found.get("demoPeople") ?? []) as Person[] : [],
       me: {uid: caller.uid, name: caller.name || caller.email},
       who: {
         uid: caller.uid, rank: caller.isPlatformAdmin ? RANK.manager : ORGANIZATION_ROLE_RANK[caller.role] ?? 0,
@@ -414,6 +421,7 @@ export async function tellLate(now = Date.now()): Promise<number> {
   const people = new Map<string, {uid: string; organizationId: string; titles: string[]}>();
   for (const doc of late.docs) {
     const organizationId = doc.ref.parent.parent?.id ?? "";
+    if (isDemoOrganization(organizationId)) continue;
     const uid = String(doc.get("assigneeUid"));
     const entry = people.get(`${organizationId}/${uid}`) ?? {uid, organizationId, titles: []};
     entry.titles.push(String(doc.get("title")));

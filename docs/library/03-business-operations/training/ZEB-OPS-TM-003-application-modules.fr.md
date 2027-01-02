@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.103
+version: 1.108
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -862,6 +862,35 @@ est-elle gardée après **Désactiver** ? (30 jours.)
 
 *Erreur fréquente :* configurer le vrai magasin dans la démo. Montrez d’abord la
 bande jaune, à chaque fois.
+
+**Quatrième partie : les employés et les tâches dans la démo (staging seulement, 10 minutes)**
+
+*Pour :* les formateurs et l’assistance. À la fin, vous pouvez montrer à un gestionnaire à
+quoi servent Employés et Mon travail, sans les données d’une vraie personne.
+
+*Il faut :* une organisation de démonstration dont la démo est activée, avec **Employés** et
+**Mon travail** cochés sous **Admin → Control Center → Applications → Espace de démo**.
+
+1. Comme propriétaire : **Administration → Démo → Mon travail**. Sous **Aujourd’hui**,
+   montrez la tâche en retard, ouvrez-la et marquez-la comme faite.
+2. **Mon équipe** : Issa Exemple est bloqué ; lisez pourquoi. Donnez une tâche à Awa Exemple
+   pour demain.
+3. **Administration → Démo → Employés** : ouvrez Mireille Exemple et cochez **Point de fin de
+   première semaine**. Fermez-la et appuyez sur **Arrive bientôt** : Paul Exemple.
+
+![Mon équipe dans la démo : une personne est bloquée, une autre est en retard](/images/guide/demo/work-team.fr.png)
+
+*Exercice :* passez la tâche bloquée d’Issa à Bruno Exemple, puis **Recommencer**. Qui l’a
+maintenant ? (De nouveau Issa.)
+
+*Vérification :* 1. Awa reçoit-elle un message ? (Non. Elle est inventée, et une démo ne
+prévient personne.) 2. Pourquoi n’y a-t-il pas de salaire ? (Des chiffres inventés pourraient
+passer pour un conseil.) 3. Qui verrait le salaire sur une vraie fiche ? (Seulement les
+propriétaires et les administrateurs.) 4. Le client peut-il publier une offre d’emploi depuis
+la démo ? (Non : ZPLT-DEM-001. Les offres sont publiques.)
+
+*Erreur fréquente :* saisir un vrai collègue comme employé de la démo. Utilisez des noms
+inventés.
 
 ## Module 12. Rendez-vous
 
@@ -1963,8 +1992,8 @@ organisation de démonstration **créée pour cette leçon**, jamais Douala Supe
 
 **Démonstration** (site d’essai)
 
-1. Administrateur : **Administration → Vos données → Exporter
-   l’inventaire**. Ouvrir le zip : le README, un fichier CSV par type d’enregistrement,
+1. Administrateur : **Administration → Vos données** (appuyer sur la carte pour
+   l’ouvrir) **→ Exporter l’inventaire**. Ouvrir le zip : le README, un fichier CSV par type d’enregistrement,
    les photos.
 2. Propriétaire : **Supprimer l’inventaire…**, taper un mauvais nom (le
    bouton reste gris), puis le bon. Appuyer sur **Supprimer dans 30 jours**.
@@ -2189,6 +2218,39 @@ confirmer son compte, ou de bloquer le père. Que faites-vous ? (c) Un parent ne
 seule l’école décide qui voit un enfant. Envoyez la personne à l’école. (c) Le chef d’établissement l’a publié sans appuyer sur **Montrer
 aux parents**. (d) Non.
 
+**Septième partie : l’école de démo** (20 minutes)
+
+**Pour :** l’assistance et les formateurs. À la fin, vous pouvez montrer EduCore avec l’école de démo, et la remettre
+en place pour la personne suivante. Il faut une organisation en staging avec Zebron EduCore coché sous **Admin →
+Control Center → Applications → Espace de démo**.
+
+**Montrer**
+
+1. Comme propriétaire : **Administration → Démo → Activer**, ou **Recommencer** si la démo est plus ancienne que l’école. Puis **Zebron EduCore**.
+2. **Accueil** : les chiffres, aujourd’hui, les annonces. Montrez d’abord la bande jaune.
+3. **Frais → Qui doit → En retard** : ouvrez un élève, enregistrez un paiement, montrez le numéro de reçu DEMO-….
+4. **Notes → Bulletins** : la 6e A est publiée, la 2nde A attend. **Aperçu**, puis **Publier**.
+5. **Paramètres → Portails → Voir comme un parent**. Puis la page d’un élève → **Faire l’invitation** : lisez le refus (ZPLT-DEM-001).
+
+![L’accueil de l’école de démo, sous la bande jaune](/images/guide/demo/school-home.fr.png)
+
+![Les bulletins de la 2nde A, prêts pour l’aperçu et la publication](/images/guide/demo/school-cards.fr.png)
+
+**Exercice (staging)**
+
+1. Trouvez l’élève qui n’a rien payé, et le paiement annulé. Quelle était la raison ?
+2. Saisissez les notes d’une matière du deuxième trimestre pour la 6e A.
+3. Publiez les bulletins de la 2nde A. Ensuite **Administration → Démo → Recommencer**. Que sont devenus vos bulletins ?
+
+**Vérifier :** (a) Un gestionnaire ouvre l’école de démo. Quels rôles a-t-il, et qui les a donnés ? (b) Un enseignant d’un
+client peut-il inviter un vrai parent à regarder ? (c) Un chef d’établissement veut garder l’école préparée dans la démo.
+Que dites-vous ?
+
+**Réponses :** exercice 1 : GARDENIA Franck ; « Saisi pour le mauvais élève ». Exercice 3 : ils sont supprimés, et la 2nde A
+attend de nouveau. (a) Chef d’établissement, intendant et secrétaire ; la démo les donne elle-même. (b) Non, personne de
+l’extérieur n’entre. (c) Rien ne peut sortir d’une démo. La vraie école se prépare dans la vraie organisation, quand
+EduCore sera proposé.
+
 **En savoir plus :** [le manuel](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.fr.md),
 [catalogue des erreurs](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
 Articles (staging, en anglais) : « EduCore: the home of your school, and how to arrange it », « Training: arrange the home of your school in EduCore (owner, head) », « EduCore: report cards, comments, publishing and printing », « Training: report
@@ -2312,3 +2374,8 @@ school, from the switch to the class lists (whole process) ».
 | 1.101 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |
 | 1.102 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | La caisse de démo est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.103 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : les commandes en ligne (staging seulement). Approbation du propriétaire nécessaire |
+| 1.104 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire, septième partie : appuyer sur la carte Vos données pour l’ouvrir. Approbation du propriétaire nécessaire |
+| 1.105 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : les employés et les tâches dans la démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.106 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, septième partie : l’école de démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.107 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : image de Mon équipe dans la démo ; le bon bouton pour voir qui commence bientôt. Approbation du propriétaire nécessaire |
+| 1.108 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, septième partie : images de l’école de démo. Approbation du propriétaire nécessaire |

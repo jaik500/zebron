@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 
+import { EDUCORE_NAME } from '../../../core/config/educore-name';
 import { demoAction } from '../../../core/demo/demo-space';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 
@@ -12,7 +13,7 @@ interface PlatformDemo {
   demosOff: number;
 }
 
-const NAMES: Record<string, string> = { 'assets-inventory': 'Zebron Assets & Inventory', pos: 'Zebron POS' };
+const NAMES: Record<string, string> = { 'assets-inventory': 'Zebron Assets & Inventory', pos: 'Zebron POS', employees: 'Employees', work: 'My work', educore: EDUCORE_NAME };
 
 /** Control Center → Applications: may customers use the demo space, and with which applications (platformConfig/demoSpace). */
 @Component({
@@ -34,7 +35,7 @@ const NAMES: Record<string, string> = { 'assets-inventory': 'Zebron Assets & Inv
         @for (id of now.sets; track id) {
           <label class="mt-1 flex items-center gap-2">
             <input type="checkbox" class="h-4 w-4" [checked]="now.applications.includes(id)" [disabled]="busy()" (change)="toggle(id, $any($event.target).checked)" [attr.data-testid]="'admin-demo-' + id" />
-            {{ names[id] || id }}
+            {{ names[id] || id | t }}
           </label>
         }
         @if (now.on && !now.applications.length) {

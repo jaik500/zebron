@@ -5,6 +5,7 @@
  */
 import {FieldValue, Timestamp, getFirestore} from "firebase-admin/firestore";
 import {DemoRecord, demoIdOf, isDemoOrganization, mayEnter, statusOf} from "./demo-core";
+import {joinDemoSchool} from "./demo-educore";
 
 export const spaceRef = (organizationId: string) => getFirestore().doc(`demoSpaces/${organizationId}`);
 export const millis = (value: unknown): number | undefined => (value instanceof Timestamp ? value.toMillis() : undefined);
@@ -32,6 +33,7 @@ export async function syncMembers(organizationId: string, allowStaff: boolean, o
   }
   for (const [uid, role] of wanted) void writer.set(db.doc(`organizationMemberships/${uid}_${demoId}`), membership(uid, demoId, role));
   await writer.close();
+  await joinDemoSchool(demoId, wanted);
 }
 
 const membership = (uid: string, demoId: string, role: string) => ({
@@ -49,7 +51,10 @@ export async function syncDemoMember(uid: string, organizationId: string): Promi
   const demoId = demoIdOf(organizationId);
   const [real, demo] = await db.getAll(db.doc(`organizationMemberships/${uid}_${organizationId}`), db.doc(`organizationMemberships/${uid}_${demoId}`));
   if (mayEnter(real.get("role"), real.get("active"), space.get("allowStaff") === true)) {
-    if (demo.get("active") !== true || demo.get("role") !== real.get("role")) await demo.ref.set(membership(uid, demoId, String(real.get("role"))));
+    if (demo.get("active") === true && demo.get("role") === real.get("role")) return;
+    const role = String(real.get("role"));
+    await demo.ref.set(membership(uid, demoId, role));
+    await joinDemoSchool(demoId, new Map([[uid, role]]), demo.get("role") !== role);
   } else if (demo.get("active") === true) {
     await demo.ref.update({active: false, updatedAt: FieldValue.serverTimestamp()});
   }

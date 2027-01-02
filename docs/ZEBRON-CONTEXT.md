@@ -791,6 +791,10 @@ screenshot is fine).
   has its own web address (`zebron-pos-demo.web.app`, on staging
   `zebron-pos-demo-staging.web.app`), refuses real organizations, and the real
   till refuses demos. Customers get it when Zebron POS is ticked in the Control Center.
+  Employees and My work (`demo-work.ts`, sets marked `everywhere`) are on
+  staging only too; `offeredSets()` keeps them from zebron.org. The school
+  (`demo-educore.ts`) is on staging only too; `joinDemoSchool` gives everyone
+  who may enter a role in it, and invitations of parents are refused in demos.
 - Organization configuration (found 23 Dec 2026, not fixed): the page
   `/partner/dashboard/settings` (Country and business, Members, Notifications)
   has no link and its address opens the organization chooser; the onboarding

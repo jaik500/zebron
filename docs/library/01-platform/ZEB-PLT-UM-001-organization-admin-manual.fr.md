@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.63
+version: 1.68
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -472,8 +472,8 @@ gratuit.
 - **Nouveaux exemples : ...** sur la page veut dire qu’une application a été ajoutée
   après la préparation de votre démo. **Recommencer** la fait entrer.
 - Chacun a dans la démo le même rôle que dans votre organisation.
-- Depuis la démo, vous ne pouvez pas envoyer d’e-mail, inviter quelqu’un ni
-  demander un service à Zebron.
+- Depuis la démo, vous ne pouvez pas envoyer d’e-mail, inviter quelqu’un,
+  publier une offre d’emploi ni demander un service à Zebron.
 - Les papiers et fichiers faits dans la démo portent le mot DEMO.
 - N’y saisissez pas de vrais noms, prix ou clients. Rien ne peut passer de la
   démo à votre propre organisation.
@@ -486,6 +486,35 @@ Ouvrez **Zebron POS** dans la démo. Elle s’ouvre à sa propre adresse web et 
 connexion de plus. **Recommencer** et **Désactiver** suppriment aussi ce que chaque
 tablette gardait de la démo, quand elle est en ligne. Pour que les caissiers s’exercent,
 cochez **Le personnel peut aussi utiliser la démo**. Plus : le manuel Zebron POS, §4.
+
+**Employés et Mon travail dans la démo** (en test sur le site d’essai de Zebron, pas
+encore sur zebron.org) : le magasin inventé a six employés et leurs tâches. Dans
+**Administration → Démo**, appuyez sur **Employés** ou **Mon travail**.
+
+![Mon travail dans la démo : une tâche est en retard, une est pour aujourd’hui](/images/guide/demo/work-today.fr.png)
+
+- **Employés :** une personne est dans sa première semaine et une autre commence bientôt ;
+  vous pouvez donc cocher des étapes d’intégration. Appuyez sur **Arrive bientôt** pour voir
+  la seconde. Elles n’ont ni salaire, ni pièce d’identité, ni téléphone, ni e-mail, ni
+  compte : des chiffres inventés pourraient passer pour un conseil.
+- **Mon travail → Aujourd’hui :** cinq tâches pour vous, dont une en retard.
+- **Mon travail → Mon équipe :** qui a quoi, ce qui est en retard et ce qui est bloqué. Vous
+  pouvez donner des tâches aux personnes inventées.
+- Personne n’est prévenu : dans la démo, les tâches ne font sonner aucune cloche.
+- Les exemples sont dans la langue de votre organisation, pas dans celle de la page.
+
+![Mon équipe dans la démo : une personne est bloquée, une autre est en retard](/images/guide/demo/work-team.fr.png)
+
+![L’accueil de l’école de démo, sous la bande jaune](/images/guide/demo/school-home.fr.png)
+
+**L’école dans la démo** (en test sur le site d’essai de Zebron, pas encore sur
+zebron.org) : une école inventée avec deux classes, 20 élèves, des frais, des paiements
+avec reçus, les notes et les bulletins d’un trimestre clôturé, un calendrier, des annonces,
+des clubs et une bibliothèque. Ouvrez **Zebron EduCore** dans la démo. Les gestionnaires et
+les administrateurs y sont chef d’établissement, intendant et secrétaire ; le personnel,
+si **Le personnel peut aussi utiliser la démo** est coché, est l’enseignant de la classe
+des plus jeunes. Aucun parent ne peut être invité depuis la démo. Plus : le manuel Zebron
+EduCore, chapitre 2.
 
 ## 7. Personnalisation (propriétaires et administrateurs)
 
@@ -930,6 +959,12 @@ e-mails ne sont jamais enregistrés.
 
 ### Exporter vos données
 
+La carte **Vos données** est fermée quand vous ouvrez Administration. Appuyez
+dessus (**Développer** ; sur un téléphone, la flèche) pour afficher son contenu,
+et de nouveau (**Réduire**) pour le masquer. La fermer n’arrête rien : un export
+en cours continue. La carte s’ouvre d’elle-même quand une suppression est
+prévue, en cours ou a échoué.
+
 **Administration → Vos données → Exporter les données du POS** (propriétaires et
 administrateurs ; la carte apparaît quand votre organisation a Zebron POS) télécharge un fichier zip avec tous vos enregistrements de
 Zebron POS : magasins, produits, ventes, mouvements de stock, clôtures de
@@ -1115,4 +1150,9 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.60 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la caisse dans la démo (en test). Approbation du propriétaire nécessaire |
 | 1.61 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la caisse dans la démo est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.62 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : les commandes en ligne d’une boutique (staging seulement). Approbation du propriétaire nécessaire |
-| 1.63 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : présentation de la page d’accueil (en test). Approbation du propriétaire nécessaire |
+| 1.63 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : la carte Vos données s’ouvre et se ferme. Approbation du propriétaire nécessaire |
+| 1.64 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Employés et Mon travail dans la démo (en test). Approbation du propriétaire nécessaire |
+| 1.65 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : l’école dans la démo (en test). Approbation du propriétaire nécessaire |
+| 1.66 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : images de Mon travail dans la démo ; la langue des exemples. Approbation du propriétaire nécessaire |
+| 1.67 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : image de l’école de démo. Approbation du propriétaire nécessaire |
+| 1.68 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : présentation de la page d’accueil (en test). Approbation du propriétaire nécessaire |

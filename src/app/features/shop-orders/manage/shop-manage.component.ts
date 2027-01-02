@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -19,7 +20,7 @@ type Tab = 'orders' | 'ended' | 'settings';
 @Component({
   selector: 'app-shop-manage',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatIconModule, RouterLink, ShopAnswerComponent, ShopSettingsComponent, TranslatePipe],
+  imports: [MatIconModule, NgTemplateOutlet, RouterLink, ShopAnswerComponent, ShopSettingsComponent, TranslatePipe],
   template: `
     <main class="mt-16 min-h-screen bg-canvas pb-24">
       <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
@@ -31,14 +32,14 @@ type Tab = 'orders' | 'ended' | 'settings';
 
       <div class="mx-auto max-w-4xl px-3 py-4 sm:px-6">
         @if (setup(); as now) {
-          @if (now.canAllow) {
-            <section class="mb-4 rounded-xl border border-slate-200 bg-white p-4" data-testid="allow-orders">
+          <ng-template #switch>
+            <section class="mt-4 rounded-xl border border-slate-200 bg-white p-4" data-testid="allow-orders">
               <h2 class="font-semibold text-navy">{{ 'For Zebron administrators' | t }}</h2>
               <p class="mt-1 text-sm text-slate-700">{{ (now.allowed ? 'Online orders are switched on for this organization.' : 'Online orders are switched off for this organization.') | t }}</p>
               @if (!now.till) { <p class="mt-1 text-sm text-amber-900">{{ 'Zebron POS is not switched on here. Switch it on first.' | t }}</p> }
               <button type="button" class="mt-3 min-h-11 rounded-full border border-brand px-5 text-sm font-semibold text-brand disabled:opacity-50" [disabled]="busy() || (!now.till && !now.allowed)" (click)="allow(!now.allowed)" data-testid="allow-button">{{ (now.allowed ? 'Switch off' : 'Switch on') | t }}</button>
             </section>
-          }
+          </ng-template>
           @if (now.stores.length) {
             @if (now.stores.length > 1) {
               <label class="mb-3 block text-sm font-semibold text-navy">{{ 'Store' | t }}
@@ -54,9 +55,9 @@ type Tab = 'orders' | 'ended' | 'settings';
                   <button type="button" class="min-h-11 rounded-full border border-slate-300 px-4 text-sm font-semibold text-navy" [disabled]="busy()" (click)="pause(!s.paused)" data-testid="pause-button">{{ (s.paused ? 'Take orders again' : 'Pause the orders') | t }}</button>
                 }
               </div>
-              <div class="mb-4 flex gap-2 overflow-x-auto" role="tablist">
+              <div class="mb-4 grid grid-cols-3 gap-2" role="tablist">
                 @for (entry of tabs; track entry.id) {
-                  <button type="button" role="tab" [attr.aria-selected]="tab() === entry.id" (click)="tab.set(entry.id)" class="min-h-11 whitespace-nowrap rounded-full border px-4 text-sm font-semibold" [class]="tab() === entry.id ? 'border-brand bg-brand text-white' : 'border-slate-300 bg-white text-navy'" [attr.data-testid]="'tab-' + entry.id">{{ entry.label | t }}</button>
+                  <button type="button" role="tab" [attr.aria-selected]="tab() === entry.id" (click)="tab.set(entry.id)" class="min-h-11 rounded-2xl border px-2 text-sm font-semibold leading-tight" [class]="tab() === entry.id ? 'border-brand bg-brand text-white' : 'border-slate-300 bg-white text-navy'" [attr.data-testid]="'tab-' + entry.id">{{ entry.label | t }}</button>
                 }
               </div>
             }
@@ -70,6 +71,8 @@ type Tab = 'orders' | 'ended' | 'settings';
           } @else if (now.allowed && !now.canAllow) {
             <p class="text-sm text-slate-700">{{ 'Create a store in Zebron POS first.' | t }}</p>
           }
+          <!-- Under the work of the shop, for an administrator who also manages it. -->
+          @if (now.canAllow && (tab() === 'settings' || !now.settings)) { <ng-container [ngTemplateOutlet]="switch" /> }
         } @else if (!failed()) {
           <p class="text-sm text-slate-600" aria-busy="true">{{ 'Loading…' | t }}</p>
         }

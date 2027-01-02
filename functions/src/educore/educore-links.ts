@@ -9,6 +9,7 @@
  *   portalPeople/{uid}                 where a person's links are, and their wrong codes
  */
 import {DocumentSnapshot, FieldValue, Timestamp, getFirestore} from "firebase-admin/firestore";
+import {DEMO_NOTHING_SENT, isDemoOrganization} from "../demo/demo-core";
 import {Data, EducoreError, may, refuseRole} from "./educore-core";
 import {LinkState, PORTAL_LIMITS, addDays, ageOn, checkGuardian, checkPortals, codeHash, newCode} from "./educore-portal-core";
 import {notClosed, readPlace} from "./educore-marks";
@@ -27,6 +28,8 @@ export const stateOf = (guardian: DocumentSnapshot): LinkState => (["waiting", "
 
 /** Takes the link out of the account, and an unused code out of use. */
 async function unhook(context: Context, guardian: DocumentSnapshot): Promise<void> {
+  // The accounts of a demo are invented: nothing of them stands outside it.
+  if (isDemoOrganization(context.home.organizationId)) return;
   const [uid, hash] = [String(guardian.get("uid") ?? ""), String(guardian.get("codeHash") ?? "")];
   await Promise.all([
     uid ? personRef(uid).set({links: FieldValue.arrayRemove(keyOf(context, guardian.id))}, {merge: true}) : null,
@@ -97,6 +100,8 @@ async function saveGuardian(context: Context, data: Data): Promise<Data> {
 /** Makes a code for a paper, shown once. An older code and an older account stop working. */
 async function inviteGuardian(context: Context, data: Data): Promise<Data> {
   need(context, "pupils");
+  // A code would let somebody from outside into a demo.
+  if (isDemoOrganization(context.home.organizationId)) throw new EducoreError("ZPLT-DEM-001", DEMO_NOTHING_SENT, "failed-precondition");
   const ref = guardianRef(context, data.guardianId);
   const guardian = await ref.get();
   if (!guardian.exists) throw gone();

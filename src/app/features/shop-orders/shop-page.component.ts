@@ -69,17 +69,18 @@ const SEARCH_FROM = 12;
                     @if (good.h) {
                       <img [src]="picture(good)" alt="" loading="lazy" decoding="async" class="h-full w-full object-contain" />
                     } @else {
-                      <mat-icon aria-hidden="true" class="!h-9 !w-9 !text-[36px] text-brand">shopping_cart</mat-icon>
+                      <mat-icon aria-hidden="true" class="!h-9 !w-9 !text-[36px] !text-brand">shopping_cart</mat-icon>
                     }
                   </div>
                   <div class="flex flex-1 flex-col p-2.5">
                     <h2 class="break-words text-sm font-semibold text-navy">{{ label(good) }}</h2>
                     <p class="text-xs" [class]="good.a ? 'text-slate-600' : 'text-amber-900'">{{ (good.a ? 'Available' : 'Not available today') | t }}</p>
-                    <div class="mt-auto flex flex-wrap items-center justify-between gap-1 pt-2">
-                      <strong class="whitespace-nowrap text-sm text-navy">{{ price(good.p) }}</strong>
+                    <strong class="mt-1 whitespace-nowrap text-sm text-navy">{{ price(good.p) }}</strong>
+                    <!-- The same height with and without a quantity: nothing moves under the thumb. -->
+                    <div class="mt-auto flex min-h-12 items-end justify-end">
                       @if (good.a) {
                         @if (quantity(good.i); as qty) {
-                          <span class="flex items-center gap-1">
+                          <span class="flex flex-1 items-center justify-between gap-1">
                             <button type="button" class="round" (click)="change(good.i, qty - 1)" [attr.aria-label]="'One less: {name}' | t: { name: label(good) }"><mat-icon aria-hidden="true">remove</mat-icon></button>
                             <span class="min-w-5 text-center text-sm font-semibold text-navy" aria-live="polite">{{ qty }}</span>
                             <button type="button" class="round" (click)="change(good.i, qty + 1)" [attr.aria-label]="'One more: {name}' | t: { name: label(good) }"><mat-icon aria-hidden="true">add</mat-icon></button>
@@ -99,7 +100,7 @@ const SEARCH_FROM = 12;
           </div>
 
           @if (count()) {
-            <div class="basket-bar fixed inset-x-0 z-20 border-t border-slate-200 bg-white p-3">
+            <div class="basket-bar fixed inset-x-0 z-20 border-t border-slate-200 bg-white py-3 pl-3 pr-20">
               <div class="mx-auto max-w-xl">
                 <a [routerLink]="[]" [queryParams]="{ basket: 1 }" class="main" data-testid="see-basket">{{ (count() === 1 ? 'See my basket · 1 item · {total}' : 'See my basket · {n} items · {total}') | t: { n: count(), total: price(sum().goods) } }}</a>
               </div>
@@ -216,17 +217,17 @@ const SEARCH_FROM = 12;
   styles: `
     /* Above the bottom bar of phones while it shows. */
     .basket-bar { bottom: var(--zb-app-nav-offset, 0px); transition: bottom 0.3s ease-out; }
-    .chip { min-height: 2.5rem; white-space: nowrap; border: 1px solid var(--color-slate-300); border-radius: 999px; background: var(--color-white); padding: 0 1rem; font-size: 0.875rem; font-weight: 600; color: var(--color-navy); }
+    .chip { min-height: 2.5rem; white-space: nowrap; border: 1px solid var(--border-color-slate-300, var(--color-slate-300)); border-radius: 999px; background: var(--background-color-white, var(--color-white)); padding: 0 1rem; font-size: 0.875rem; font-weight: 600; color: var(--text-color-navy, var(--color-navy)); }
     .chip.on { border-color: var(--color-brand); background: var(--color-brand); color: #fff; }
-    .round { display: inline-flex; height: 2.5rem; width: 2.5rem; align-items: center; justify-content: center; border: 1px solid var(--color-slate-300); border-radius: 999px; color: var(--color-navy); }
+    .round { display: inline-flex; height: 2.5rem; width: 2.5rem; align-items: center; justify-content: center; border: 1px solid var(--border-color-slate-300, var(--color-slate-300)); border-radius: 999px; color: var(--text-color-navy, var(--color-navy)); }
     .round.full { border-color: var(--color-brand); background: var(--color-brand); color: #fff; }
-    .pick { min-height: 2.75rem; border: 1px solid var(--color-slate-300); border-radius: 0.75rem; background: var(--color-white); font-weight: 600; color: var(--color-navy); }
+    .pick { min-height: 2.75rem; border: 1px solid var(--border-color-slate-300, var(--color-slate-300)); border-radius: 0.75rem; background: var(--background-color-white, var(--color-white)); font-weight: 600; color: var(--text-color-navy, var(--color-navy)); }
     .pick.on { border-color: var(--color-brand); background: var(--color-brand-soft); box-shadow: inset 0 0 0 1px var(--color-brand); }
     .main { display: flex; min-height: 3rem; width: 100%; align-items: center; justify-content: center; border-radius: 999px; background: var(--color-brand); padding: 0 1rem; text-align: center; font-weight: 600; color: #fff; }
     .main:disabled { opacity: 0.55; }
     .field { display: block; }
-    .field > span { display: block; margin-bottom: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--color-navy); }
-    .field > input, .field > select { min-height: 2.75rem; width: 100%; border: 1px solid var(--color-slate-300); border-radius: 0.75rem; background: var(--color-white); padding: 0 0.75rem; color: var(--color-navy); }
+    .field > span { display: block; margin-bottom: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--text-color-navy, var(--color-navy)); }
+    .field > input, .field > select { min-height: 2.75rem; width: 100%; border: 1px solid var(--border-color-slate-300, var(--color-slate-300)); border-radius: 0.75rem; background: var(--background-color-white, var(--color-white)); padding: 0 0.75rem; color: var(--text-color-navy, var(--color-navy)); }
   `,
 })
 export class ShopPageComponent {
@@ -331,6 +332,10 @@ export class ShopPageComponent {
 
   private keep(basket: Basket): void {
     this.basket.set(basket);
+    this.store(basket);
+  }
+
+  private store(basket: Basket): void {
     try {
       localStorage.setItem(basketKey(this.address), JSON.stringify(basket));
     } catch {
@@ -365,7 +370,8 @@ export class ShopPageComponent {
         total: this.sum().total, language: this.i18n.language() === 'fr' ? 'fr' : 'en',
       });
       if (again && first !== content) this.toast.info(this.i18n.t('Your first order had already arrived. This is what the shop received.'), { duration: 10_000 });
-      this.keep(emptyBasket());
+      // Only the saved basket: the page still says Sending until the order opens, never that the basket is empty.
+      this.store(emptyBasket());
       await this.router.navigate(['/orders', order.id], { replaceUrl: true });
     } catch (error) {
       const { id, message } = error as ShopFailure;

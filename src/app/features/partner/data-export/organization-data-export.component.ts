@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -135,6 +135,9 @@ export class OrganizationDataExportComponent {
   /** Owners (and platform administrators) may ask for deletion or cancel it. */
   readonly canDelete = input(false);
 
+  /** The page loaded with a deletion planned, running or failed: the card must not stay closed on it. */
+  readonly deletionPending = output<void>();
+
   protected readonly deletion = signal<DeletionState | null>(null);
   protected readonly confirming = signal(false);
   protected readonly typedName = signal('');
@@ -151,7 +154,12 @@ export class OrganizationDataExportComponent {
 
   private readonly loadDeletion = effect(() => {
     const organizationId = this.organizationId();
-    void this.callDeletion({ organizationId, application: this.application(), action: 'status' }).catch(() => this.deletion.set(null));
+    void this.callDeletion({ organizationId, application: this.application(), action: 'status' })
+      .then(() => {
+        const status = this.deletion()?.status;
+        if (status === 'scheduled' || status === 'running' || status === 'failed') this.deletionPending.emit();
+      })
+      .catch(() => this.deletion.set(null));
   });
 
   private readonly toast = inject(HotToastService);

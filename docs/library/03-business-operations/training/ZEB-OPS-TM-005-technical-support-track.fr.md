@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.53
+version: 1.54
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -447,6 +447,7 @@ transmettez le contact au propriétaire de Zebron.
 | Le code du client est refusé (staging seulement) | Il le relit dans **Mes commandes**. Seul le client le voit ; l’assistance ne peut pas le donner |
 | Un client veut être remboursé d’une commande (staging seulement) | Zebron n’a rien encaissé. La boutique et le client s’arrangent |
 | La démo affiche ZPLT-DEM-002, 003 ou 004 | 002 : attendre une minute. 003 : **Activer** de nouveau. 004 : la démo est désactivée dans le Control Center |
+| La démo n’a pas d’école, ou un parent ne peut pas y être invité (EduCore, staging seulement) | Pas d’école : la démo est plus ancienne ; **Administration → Démo → Recommencer**. Inviter est toujours refusé dans une démo (ZPLT-DEM-001) |
 | Je ne peux pas modifier À propos de notre école (ZPLT-ABT-001) | Le propriétaire ou un administrateur désigne la personne dans **Qui peut modifier cette page** |
 | Je ne vois pas la carte **Mon travail** | Il faut le rôle Personnel ou un rôle supérieur dans cette organisation |
 | Un collègue n’est pas dans la liste quand je donne une tâche | La personne est membre, pas personnel. Un gestionnaire lui donne le rôle Personnel, si elle y travaille |
@@ -1050,3 +1051,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.51 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |
 | 1.52 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | La caisse de démo est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.53 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Commandes en ligne d’une boutique (staging seulement). Approbation du propriétaire nécessaire |
+| 1.54 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | L’école de démo (staging seulement). Approbation du propriétaire nécessaire |

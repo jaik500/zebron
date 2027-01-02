@@ -37,6 +37,8 @@ export const FR_DEMO: Readonly<Record<string, string>> = {
   'Would you like to see an example first?': 'Voulez-vous d’abord voir un exemple ?',
   'A free demo with invented data, apart from yours.': 'Une démo gratuite avec des données inventées, séparée des vôtres.',
   'See an example': 'Voir un exemple',
+  'This is the demo: nothing is sent from here. Open your own organization to do this.':
+    'Ceci est la démo : rien n’est envoyé d’ici. Ouvrez votre propre organisation pour le faire.',
   'This is the demo: nothing is sent from here. Open your own organization to do this (ZPLT-DEM-001).':
     'Ceci est la démo : rien n’est envoyé d’ici. Ouvrez votre propre organisation pour le faire (ZPLT-DEM-001).',
   'The demo could not be prepared. Your own data is not affected. Try again in a few minutes (ZPLT-DEM-003).':

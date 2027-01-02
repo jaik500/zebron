@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.70
+version: 1.72
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -128,6 +128,8 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Vos données : exporter et supprimer l’inventaire (le POS l’avait déjà) | Un zip avec tout et les photos ; suppression après 30 jours, annulable jusque-là | Propriétaire et administrateurs exportent ; seul un propriétaire supprime | **Administration → Vos données** | ✔ | 17 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §14 |
 | Démo | Une deuxième organisation avec des données inventées pour essayer Équipements et inventaire ; activer, désactiver, recommencer ; gratuit | Propriétaire, administrateurs ; les gestionnaires peuvent y entrer, le personnel si le propriétaire le permet | **Administration → Démo** | ✔ | 11 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §6 |
 | Caisse de démo | La caisse de la démo, à sa propre adresse web : des prix, 30 jours de ventes ; marche hors ligne ; ne touche jamais le vrai magasin | Les mêmes personnes que la démo ; le personnel si le propriétaire le permet | Dans la démo : **Zebron POS → Ouvrir Zebron POS** | **S** | 13 | Manuel POS §4 |
+| École de démo | L’école de la démo : deux classes, 20 élèves inventés, frais, notes, un trimestre clôturé, bulletins, vie de l’école, les deux portails à regarder ; aucun parent ne peut être invité | Les mêmes personnes que la démo, chacune avec un rôle dans l’école sans rien faire ; le personnel si le propriétaire le permet | Dans la démo : **Zebron EduCore** | **S** | 18 | Manuel EduCore, chapitre 2 |
+| Employés et Mon travail dans la démo | Six employés inventés et leurs tâches ; cinq tâches pour la personne qui ouvre la démo ; personne n’est prévenu | Les mêmes personnes que la démo | **Administration → Démo → Employés** ou **Mon travail** | **S** | 11 | UM-001 §6 |
 | Commandes en ligne d’une boutique | La boutique choisit produits, heures et quartiers ; les clients commandent sur leur téléphone ; accepter, refuser, prête, code. Payée directement à la boutique | Gestionnaires et au-dessus ; Zebron l’active | **Zebron POS → Commandes en ligne** | **S** | 13 | UM-001 §5 |
 | Accès aux applications | Choisir le rôle le plus bas qui peut voir, ouvrir, modifier et supprimer dans Zebron POS et Équipements et inventaire ; plus strict que les rôles, jamais plus large | Propriétaire, administrateurs | **Administration → Accès aux applications** | ✔ | 17 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §6 |
 | Caisses approuvées et **Peut utiliser la caisse** | Un appareil approuvé par caisse ; une coche pour chaque membre du personnel qui vend ; les ventes tardives sont à vérifier | Les gestionnaires approuvent ; propriétaire et administrateurs activent le contrôle | Caisse : **Caisses** ; **Administration → Personnel et accès** | ✔ | 13 | Manuel POS §10 |
@@ -259,4 +261,6 @@ les organisations :
 | 1.67 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.68 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |
 | 1.69 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Commandes en ligne d’une boutique (staging seulement). Approbation du propriétaire nécessaire |
-| 1.70 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Présentation de la page d’accueil (test seulement). Approbation du propriétaire nécessaire |
+| 1.70 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Employés et Mon travail dans la démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.71 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | École de démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.72 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Présentation de la page d’accueil (test seulement). Approbation du propriétaire nécessaire |

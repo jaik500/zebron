@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.70
+version: 1.72
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -126,6 +126,8 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Your data: export and delete the inventory (POS had it already) | A zip of everything with the photos; deletion after 30 days, cancelled at any time before | Owner and administrators export; only an owner deletes | **Administration → Your data** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §14 |
 | Demo space | A second organization with invented data to try Assets & Inventory; on, off, start again; free | Owner, administrators; managers may enter, staff if the owner allows it | **Administration → Demo** | ✔ | 11 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Demo till | The demo's own till at its own web address: prices, 30 days of sales; works offline; never touches the real shop | The same people as the demo space; staff when the owner allows it | In the demo: **Zebron POS → Open Zebron POS** | **S** | 13 | POS manual §4 |
+| Demo school | The demo's own school: two classes, 20 invented pupils, fees, marks, a closed term, report cards, school life, both portals to look at; no parent can be invited | The same people as the demo space, each with a role in the school by itself; staff when the owner allows it | In the demo: **Zebron EduCore** | **S** | 18 | EduCore manual, chapter 2 |
+| Employees and My work in the demo | Six invented employees and their tasks; five tasks for whoever opens the demo; nobody is notified | The same people as the demo space | **Administration → Demo → Employees** or **My work** | **S** | 11 | UM-001 §6 |
 | Online orders of a shop | The shop chooses products, hours and districts; customers order on their phone; accept, refuse, ready, code. Paid directly to the shop | Managers and above; Zebron switches it on | **Zebron POS → Online orders** | **S** | 13 | UM-001 §5 |
 | Application access | Choose the lowest role that may see, open, change and delete in Zebron POS and Assets & Inventory; stricter than the role rules, never wider | Owner, administrators | **Administration → Application access** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Approved tills and **Can use the till** | One approved device per till; a tick for each Staff person who sells; late sales are marked for review | Managers approve; owner and administrators switch the check on | Till: **Tills**; **Administration → Staff & Access Management** | ✔ | 13 | POS manual §10 |
@@ -256,4 +258,6 @@ For organizations:
 | 1.67 | 2027-01-02 | Zebron platform team (written with Claude) | Demo till (staging only). Owner approval needed |
 | 1.68 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |
 | 1.69 | 2027-01-02 | Zebron platform team (written with Claude) | Online orders of a shop (staging only). Owner approval needed |
-| 1.70 | 2027-01-02 | Zebron platform team (written with Claude) | Home page designs (staging only). Owner approval needed |
+| 1.70 | 2027-01-02 | Zebron platform team (written with Claude) | Employees and My work in the demo (staging only). Owner approval needed |
+| 1.71 | 2027-01-02 | Zebron platform team (written with Claude) | Demo school (staging only). Owner approval needed |
+| 1.72 | 2027-01-02 | Zebron platform team (written with Claude) | Home page designs (staging only). Owner approval needed |

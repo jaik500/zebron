@@ -2,6 +2,13 @@ import { Injectable } from '@angular/core';
 import { httpsCallable } from 'firebase/functions';
 
 import { firebaseFunctions } from '../../core/services/firebase-config';
+import { isDemoOrganization } from '../../core/demo/demo-page';
+
+/** Why somebody cannot manage the jobs of this organization. A demo has no company page and posts nothing (ZEB-PLT-ARC-011). */
+export const jobsRefusal = (key: string): string =>
+  isDemoOrganization(key)
+    ? 'This is the demo: nothing is sent from here. Open your own organization to do this (ZPLT-DEM-001).'
+    : "Only the organization's owners and administrators can manage its jobs.";
 
 /**
  * Company jobs (network plan 2e): an organization's owners and
