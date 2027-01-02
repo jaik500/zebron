@@ -457,8 +457,9 @@ zebron.org yet): the invented shop has six employees and their tasks. In
 **Administration → Demo**, press **Employees** or **My work**.
 
 - **Employees:** one person is in their first week and one starts soon, so you can tick
-  onboarding steps. They have no pay, no ID, no address and no account: invented figures
-  could be taken for advice.
+  onboarding steps. Press **Starting soon** for the second one. They have no pay,
+  no ID document, no phone, no email and no account: invented figures could be taken for
+  advice.
 - **My work → Today:** five tasks of your own, one of them late.
 - **My work → My team:** who has what, what is late and what is blocked. You can give
   tasks to the invented people.

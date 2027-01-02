@@ -876,7 +876,7 @@ quoi servent Employés et Mon travail, sans les données d’une vraie personne.
 2. **Mon équipe** : Issa Exemple est bloqué ; lisez pourquoi. Donnez une tâche à Awa Exemple
    pour demain.
 3. **Administration → Démo → Employés** : ouvrez Mireille Exemple et cochez **Point de fin de
-   première semaine**. Appuyez sur **Intégration** pour voir qui commence bientôt.
+   première semaine**. Fermez-la et appuyez sur **Arrive bientôt** : Paul Exemple.
 
 *Exercice :* passez la tâche bloquée d’Issa à Bruno Exemple, puis **Recommencer**. Qui l’a
 maintenant ? (De nouveau Issa.)

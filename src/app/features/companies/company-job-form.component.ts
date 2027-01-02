@@ -15,6 +15,7 @@ import {
   CompanyJobInput,
   CompanyJobsService,
   jobToInput,
+  jobsRefusal,
 } from './company-jobs.service';
 
 /**
@@ -35,7 +36,7 @@ import {
       @if (loading()) {
         <p class="mt-6 text-sm text-slate-500">{{ 'Loading…' | t }}</p>
       } @else if (!organizationId()) {
-        <p class="mt-6 rounded-2xl border border-brand-line-soft bg-white p-6 text-center text-sm text-slate-500">{{ "Only the organization's owners and administrators can manage its jobs." | t }}</p>
+        <p class="mt-6 rounded-2xl border border-brand-line-soft bg-white p-6 text-center text-sm text-slate-500">{{ refusal(key()) | t }}</p>
       } @else {
         <h1 class="mt-3 text-xl font-semibold text-navy sm:text-2xl">{{ (jobId() ? 'Edit job' : 'Post a job') | t }}</h1>
         <p class="text-sm text-slate-500">{{ company()?.name }}</p>
@@ -155,6 +156,7 @@ export class CompanyJobFormComponent {
   protected readonly categories = COMPANY_JOB_CATEGORIES;
   protected readonly today = new Date().toISOString().slice(0, 10);
 
+  protected readonly refusal = jobsRefusal;
   protected readonly loading = signal(true);
   protected readonly saving = signal(false);
   protected readonly error = signal('');

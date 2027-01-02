@@ -825,7 +825,7 @@ under **Admin → Control Center → Applications → Demo space**.
    it and mark it as done.
 2. **My team**: Issa Exemple is blocked; read why. Give a task to Awa Exemple for tomorrow.
 3. **Administration → Demo → Employees**: open Mireille Exemple and tick **First-week
-   check-in**. Press **Onboarding** to see who starts soon.
+   check-in**. Close it and press **Starting soon**: Paul Exemple.
 
 *Exercise:* move the blocked task from Issa to Bruno Exemple, then **Start again**. Who has it
 now? (Issa again.)

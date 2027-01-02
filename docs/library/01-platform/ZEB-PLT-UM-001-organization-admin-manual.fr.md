@@ -492,8 +492,9 @@ encore sur zebron.org) : le magasin inventé a six employés et leurs tâches. D
 **Administration → Démo**, appuyez sur **Employés** ou **Mon travail**.
 
 - **Employés :** une personne est dans sa première semaine et une autre commence bientôt ;
-  vous pouvez donc cocher des étapes d’intégration. Elles n’ont ni salaire, ni pièce
-  d’identité, ni adresse, ni compte : des chiffres inventés pourraient passer pour un conseil.
+  vous pouvez donc cocher des étapes d’intégration. Appuyez sur **Arrive bientôt** pour voir
+  la seconde. Elles n’ont ni salaire, ni pièce d’identité, ni téléphone, ni e-mail, ni
+  compte : des chiffres inventés pourraient passer pour un conseil.
 - **Mon travail → Aujourd’hui :** cinq tâches pour vous, dont une en retard.
 - **Mon travail → Mon équipe :** qui a quoi, ce qui est en retard et ce qui est bloqué. Vous
   pouvez donner des tâches aux personnes inventées.
