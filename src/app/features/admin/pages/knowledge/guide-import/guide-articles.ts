@@ -1,5 +1,5 @@
 /**
- * Articles drawn from the Zebron Platform Guide (sixth edition, 1 November 2026; updated 1 January 2027).
+ * Articles drawn from the Zebron Platform Guide (sixth edition, 1 November 2026; updated 2 January 2027).
  * Imported into the Zebron Knowledge Center by KnowledgeGuideImportComponent.
  *
  * Audiences: user = organization members and staff, admin = managers and above,
@@ -24,7 +24,7 @@ export interface GuideArticle {
   stagingOnly?: true;
 }
 
-export const GUIDE_EDITION = 578;
+export const GUIDE_EDITION = 579;
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
@@ -3916,6 +3916,17 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     audience: ["admin"],
     tags: ["training","lesson","demo","practice","inventory","owner","administrator","formation","démo"],
     content: "> If **Administration → Demo** says \"The demo is not available yet.\", Zebron has not opened it yet.\n\n**Who it is for:** owners and administrators. **Time:** 15 minutes.\n\n**At the end you can** switch a demo on and off, practice a purchase from request to delivery, and give your staff a safe place to learn.\n\n# What you need\n\nThe role owner or administrator in an organization whose set-up is finished. Nothing else: you cannot break anything.\n\n# Steps\n\n**1. Switch it on.** Open **Administration**, expand **Demo**, choose **Switch on**, wait, then choose **Open the demo**. Find the yellow band: **Demo: nothing here is real.** From now on, look for it first.\n\n![The stock in the demo, under the yellow band](/images/guide/demo/demo-band.en.png)\n\n**2. Look around.** Open **Assets and inventory**. Under **Stock**, find the products that are low: oil, milk powder and candles.\n\n**3. Approve a purchase.** Open **Requests**, then **My approvals**. A request for oil and milk powder waits. Open it, read it and choose **Approve**.\n\n**4. Receive a delivery.** Open **Stock**, then **Purchase orders**, and the order that is **Partly received**. The sugar came, the flour did not. Choose **Receive a delivery**: the 20 bags of flour are already filled in. Choose **Save the delivery**, then look at the stock of flour: it went from 30 to 50.\n\n**5. Go back.** Choose **Go to my organization** (on a phone: **Leave the demo**). Look at your own stock: nothing changed.\n\n**6. Start again.** **Administration → Demo → Start again**, and confirm. The request waits once more: the next person can do the same lesson.\n\n# Practice\n\nGive one person of your staff ten minutes in it. Tick **Staff may use the demo too**, and ask them to record two broken packets of biscuits. Then choose **Start again**, and take the tick away if they no longer need it.\n\n# Common mistakes\n\n- **Setting up the real shop in the demo.** Nothing can be moved out of it. If you see the yellow band, you are in the wrong place.\n- **Typing real prices or names.** Use invented ones: the demo is deleted.\n- **Looking for Demo inside the demo.** The switch is in **Administration** of your own organization.\n\n# Check yourself\n\n- Who can switch the demo on? The owner and administrators.\n- What happens to your own stock when you start again? Nothing.\n- You switched it off yesterday by mistake. Is your practice lost? No, it is kept for 30 days: **Switch on**.\n- Can you email a supplier from the demo? No, nothing is sent from it.\n\nMore: the article **Demo: try Zebron with invented data**.",
+  },
+  {
+    slug: "open-demo-space",
+    title: "Open or close the demo space for customers (platform administrators)",
+    summary: "In Control Center → Applications → Demo space, tick Customers may use the demo space and at least one application; both are needed.",
+    applicationKey: "platform",
+    contentType: "how-to",
+    category: "Platform Administration",
+    audience: ["support"],
+    tags: ["demo","demo space","control center","applications","switch on","not available yet","examples","open","close","démo"],
+    content: "The demo space lets customers try Zebron with invented data. You decide for the whole platform whether it is open.\n\n# Open it\n\n1. Open **Control Center → Applications** and scroll down to **Demo space**.\n2. Tick **Customers may use the demo space**.\n3. Under **Applications with examples**, tick at least one application, for example **Zebron Assets & Inventory**.\n\nEach tick is saved at once; there is no Save button. **Both are needed.** While no application is ticked, the card says \"The demo is still closed: tick at least one application with examples.\"\n\nFrom then on, every organization can use the demo, not only yours.\n\n# What the customer does\n\n1. An owner or administrator opens **Administration** and expands **Demo**. A page that was already open must be reloaded.\n2. **Switch on**, and wait about 30 seconds while the examples are prepared.\n3. **Open the demo**. A yellow band says \"Demo: nothing here is real.\" **Leave the demo** goes back.\n\n# Close it\n\nUntick **Customers may use the demo space**. Nobody can start a demo any more; demos that are already on stay open. The card shows how many demos are on, and how many are switched off and waiting to be deleted.\n\n# A customer still reads \"The demo is not available yet.\"\n\n1. Look at the card: both the first box and at least one application must be ticked.\n2. Ask them to reload the page.\n3. Only owners and administrators can switch a demo on."
   },
   {
     slug: "dev-demo-space",
