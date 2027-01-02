@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.99
+version: 1.100
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -902,8 +902,37 @@ show the name in the top bar (on a phone, under the page's name). Then
 recorded under the person signed in. 2. The internet is down and the shift changes.
 What do you advise? Do not sign out: every sign-in needs internet. 3. A shop asks you
 to create a cashier's password. What do you say? No: the cashier chooses it, and
-Zebron never asks for it. 4. Is there a practice mode? No. On zebron.org every sale is
-real.
+Zebron never asks for it. 4. Is there a practice mode? Not on the real till: every sale is
+real. The demo till is for practising (staging only, below).
+
+**The demo till (staging only, 20 minutes)**
+
+*For:* trainers and support. At the end you can show a customer the demo till, and say
+which till they are looking at.
+
+*Needs:* a demo organization whose demo is on, with Zebron POS ticked under **Admin →
+Control Center → Applications → Demo space**.
+
+*Demonstrate:* in the demo, **Zebron POS → Open Zebron POS**; sign in once more. Show the
+yellow band and the brown bar. Sell rice for cash: the receipt says DEMO. Switch the
+Wi-Fi off, sell, switch it on. As manager: **Mobile money** (two days wait), **Close the
+day** with 20000 as the opening float, **Performance**. Then open the real till beside
+it: none of these sales is there.
+
+![A sale in the demo till, under the yellow band](/images/guide/demo/till-sale.en.png)
+
+*Exercise:* leave the demo till open and make one sale without connection. In another
+window, **Administration → Demo → Start again**. Connect the till. What happens to the
+sale? Then open the real shop's address with the demo, and the demo's address with the
+real shop: read both messages.
+
+*Check:* 1. Does the demo use a till name or receipt number of the shop? No. 2. Where did
+the unsent demo sale go? It was refused and removed from the tablet. 3. Why a second
+sign-in? The demo till has its own web address, which keeps both apart on the same tablet.
+4. A cashier sold to a real customer in the demo. What do you advise? Make the sale again
+on the real till with the manager, and give the customer the real receipt.
+
+*Common mistake:* saying that it is on zebron.org. It is not yet.
 
 **Refunds and stock corrections**
 
@@ -2091,3 +2120,4 @@ switch to the class lists (whole process)".
 | 1.97 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |
 | 1.98 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
 | 1.99 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
+| 1.100 | 2027-01-02 | Zebron platform team (written with Claude) | Module 13: the demo till (staging only). Owner approval needed |

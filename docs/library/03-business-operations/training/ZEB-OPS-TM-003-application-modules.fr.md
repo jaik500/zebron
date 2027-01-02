@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.99
+version: 1.100
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -960,8 +960,39 @@ caissiers ? Il ne le faut pas : les ventes sont enregistrées au nom de la perso
 connectée. 2. Internet est coupé et l'équipe change. Que conseillez-vous ? Ne pas se
 déconnecter : chaque connexion demande internet. 3. Un magasin vous demande de créer le
 mot de passe d'un caissier. Que répondez-vous ? Non : le caissier le choisit, et Zebron
-ne le demande jamais. 4. Y a-t-il un mode d'entraînement ? Non. Sur zebron.org, chaque
-vente est réelle.
+ne le demande jamais. 4. Y a-t-il un mode d'entraînement ? Pas sur la vraie
+caisse : chaque vente est réelle. La caisse de démo sert à s’exercer (staging seulement,
+ci-dessous).
+
+**La caisse de démo (staging seulement, 20 minutes)**
+
+*Pour :* les formateurs et l’assistance. À la fin, vous pouvez montrer la caisse de démo à
+un client, et dire quelle caisse il a devant lui.
+
+*Il faut :* une organisation de démonstration dont la démo est activée, avec Zebron POS
+coché sous **Admin → Control Center → Applications → Espace de démo**.
+
+*Démonstration :* dans la démo, **Zebron POS → Ouvrir Zebron POS** ; connectez-vous encore
+une fois. Montrez la bande jaune et la barre brune. Vendez du riz en espèces : le reçu
+porte le mot DEMO. Coupez le Wi-Fi, vendez, rallumez-le. Comme gérant : **Mobile money**
+(deux jours attendent), **Clôturer la journée** avec 20000 comme fonds de caisse,
+**Performance**. Ouvrez ensuite la vraie caisse à côté : aucune de ces ventes n’y est.
+
+![Une vente dans la caisse de démo, sous la bande jaune](/images/guide/demo/till-sale.fr.png)
+
+*Exercice :* laissez la caisse de démo ouverte et faites une vente sans connexion. Dans
+une autre fenêtre, **Administration → Démo → Recommencer**. Reconnectez la caisse. Que
+devient la vente ? Ouvrez ensuite l’adresse du vrai magasin avec la démo, et l’adresse de
+la démo avec le vrai magasin : lisez les deux messages.
+
+*Vérification :* 1. La démo utilise-t-elle un nom de caisse ou un numéro de reçu du
+magasin ? Non. 2. Où est passée la vente de démo non envoyée ? Elle a été refusée et
+supprimée de la tablette. 3. Pourquoi une deuxième connexion ? La caisse de démo a sa
+propre adresse web, qui sépare les deux sur la même tablette. 4. Un caissier a vendu à un
+vrai client dans la démo. Que conseillez-vous ? Refaire la vente sur la vraie caisse avec
+le gérant, et donner au client le vrai reçu.
+
+*Erreur fréquente :* dire qu’elle est sur zebron.org. Elle n’y est pas encore.
 
 **Remboursements et corrections de stock**
 
@@ -2208,3 +2239,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.97 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.98 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.99 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
+| 1.100 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : la caisse de démo (staging seulement). Approbation du propriétaire nécessaire |

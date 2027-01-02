@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-011
 title: "Demo space: example data in every application, switched on and off (plan)"
 application: Platform
 type: Architecture
-version: 0.6
+version: 0.7
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Demo space: example data in every application, switched on and off (plan)
 
-**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is on zebron.org since 1 January 2027 (ZEB-PLT-RN-183), switched off until a platform administrator opens it; section 14 says where it differs from the plan and what was checked.
+**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is on zebron.org since 1 January 2027 (ZEB-PLT-RN-183), switched off until a platform administrator opens it; section 14 says where it differs from the plan and what was checked. Phase 2, the till, is on staging only since 2 January 2027 (section 15); its test on a real tablet by the owner is not done yet.
 
 ## 1. The goal
 
@@ -128,6 +128,7 @@ Zebron POS needs more care than the others, because it also works without a conn
 - **The device.** Trying the demo must not register the tablet as a till of the real shop, and must not use up a till name.
 - **Receipts.** Another number series, **DEMO** across the paper, and no tax numbers.
 - **Clearly another screen.** A cashier who sells to a real customer in the demo loses that sale. The band, another color, and a question when the demo is opened on a device that is a till of the real shop.
+- **Answer (2 January 2027): the demo till has its own web address.** The owner decided "yes separate". Section 15 lists what the till keeps on the device and why this is enough.
 - **Work in two places.** The till's screens and access rules are in the zebron-pos repository; each release there is asked for separately.
 
 ## 8. Cost, size and keeping
@@ -193,7 +194,7 @@ All eight recommendations were accepted on 1 January 2027.
 
 Read in the code on 1 January 2027: how an organization reaches the applications' database (`pos-tenants.ts`), deletion, public company pages, email sending, roles on the sign-in token, the list of applications, and the till's store of sales on the device (`journal.ts` in the zebron-pos repository).
 
-**Not checked yet:** every page that lists organizations; the cost of one demo; whether each application can be filled without its own functions; the rest of what the till keeps on the device (Firestore's own copy, the till's registration). Phase 1 starts with the first three, phase 2 with the last.
+**Not checked yet:** every page that lists organizations; the cost of one demo; whether each application can be filled without its own functions; the rest of what the till keeps on the device (Firestore's own copy, the till's registration). Phase 1 starts with the first three, phase 2 with the last. All four are answered: sections 14 and 15.
 
 ## 14. Phase 1 as built (1 January 2027)
 
@@ -237,6 +238,75 @@ What the check found, all corrected:
 
 **Not checked:** a real phone; a manager's and a staff member's own sign-in (covered by the automatic tests only); the card in the Control Center as an administrator (the switch was set directly in the staging database); the daily switching off and deletion on staging (automatic tests only).
 
+## 15. Phase 2 as built: the till (2 January 2027, staging only)
+
+### What the till keeps on a device
+
+| Kept | Before: one for the whole device | With a web address of its own |
+| --- | --- | --- |
+| Chosen organization and shop, till name, printer | Opening the demo would change what the real till opens next | Apart |
+| Receipt counter and last sale | Demo sales would move the real numbers forward; a demo receipt could be printed again in the real shop | Apart |
+| Sales and problem reports not sent yet | One list, one export, one "send again" for both | Apart |
+| Firestore's own copy, and what it still has to write | In one database; the demo's part could not be deleted alone | Apart, deleted whole |
+| The lock for one selling window at a time | The demo could push the real till aside | Apart |
+| The sign-in | Shared | Apart: one more sign-in on that device |
+
+A browser keeps all of this separately for each web address, with and without a connection, and also whatever the till will keep later. The two other ways were a demo inside the same till (every item above needs its own copy, and every later feature must remember it) and no demo on a real shop's tablet (safest, but a shop with one tablet could not practise).
+
+### As built
+
+| Subject | As built | Instead of |
+| --- | --- | --- |
+| The address | The same build on a second, free hosting site. It opens demos only; the real till opens real organizations only (ZPOS-DEM-001) | A second store of sales in the same till |
+| A device that is a till of the real shop | No question is needed: the demo takes no till name, no receipt number and no approval from it | A question when the demo is opened |
+| Example | The shop of the stock example with prices, 30 days and about 240 sales of two invented cashiers, one refund, a few cancelled lines, every day closed until yesterday with two cash differences, mobile payments of two days to check | |
+| A new shop at every filling | The shop's id carries the time it was filled. A sale that waited on a tablet since the last demo finds neither its products nor its till and is refused whole by the existing access rules. No rule was added | |
+| Start again, switch off | The tablet watches its shop. When it is gone or refused, it deletes its sales (sent or not), the offline copy, pictures and settings of the demo, and keeps the sign-in and the language. Offline, this waits until it is online | |
+| Papers and files | DEMO above and below every receipt, refund and report; `demo-` in front of files; no tax number, whatever is typed | DEMO across the paper: the till prints text only |
+| Screen | The yellow band, a brown bar, another name and icon on the home screen | |
+| Currency | CFA francs, as everywhere in the till | The organization's currency |
+| zebron.org | Not offered: `offeredSets()` leaves the till out and `DEMO_POS_URLS` has no address, until its own release | |
+
+### Section 6 for the till
+
+| Never | Why it holds | Test |
+| --- | --- | --- |
+| Show publicly | The till has no public page; the demo organization has none (phase 1) | `demo-core.test.ts` |
+| Send email, invite | The till does neither. A problem report makes a support ticket, which is allowed | `demo-space.test.ts` (phase 1) |
+| Notify people | No function runs when a sale arrives; the stock application's notices leave demos out | Read in the code on 2 January 2027; shared check of phase 1 |
+| Be charged, count in figures | The same shared checks as phase 1; the till has no counter of its own | `demo-space.test.ts` |
+| Take money | The till records a reference; nothing is connected | |
+| Sign people out | Switching off keeps the sign-in of the till too | `demo.test.ts` (zebron-pos), and on staging |
+| Reach the real shop, or the other way round | Another address, another organization in every path | `demo.rules.test.ts` (zebron-pos): online, offline in both directions, started again meanwhile, switched off meanwhile, a role in one of the two only |
+
+### Checked on staging (2 January 2027)
+
+With the owner of the demo school in the demo till, and at the same time the owner of Douala Supermarket in the real till, in one browser.
+
+| Checked | Result |
+| --- | --- |
+| Sold online (cash) and offline (mobile money) in the demo, and offline in the real till at the same moment; then reconnected | Each till kept and sent its own sale only |
+| The real organization of the demo, record for record (215 records), after selling, refunding, starting again and switching off | No difference |
+| Started again while a demo sale waited offline | The sale never arrived; the tablet was emptied and opened the new shop by itself |
+| Switched off while a demo sale waited offline | The same; the till then says that there is no demo |
+| Receipt, refund, report of a closed day, journal, mobile money, performance, tills | Right, and DEMO on every paper |
+| English and French at 320, 375, 768 and 1280 pixels | Right. The till has no dark mode, in the demo either |
+
+| Measured | Result |
+| --- | --- |
+| Time to start a demo again, with both applications | About 35 seconds |
+| Records in one demo | About 1,120, of which about 890 for the till (limit 1,500) |
+| Database work to prepare it | About 1,300 writes and a few hundred reads, counted from the code and the records: well under one US cent |
+| Hosting site | Free |
+
+Found and corrected: a demo that was switched off was called "not switched on … Contract & Billing". It now says ZPOS-DEM-002. The page also looks again by itself for two minutes, with the person's newest roles, so a demo that is switched on or filled meanwhile opens alone (checked on staging).
+
+**Not checked:** a real tablet; opening the demo till without any connection (the test browser cannot keep a site for offline use, and offline was simulated in the page); the final press on **Close the day** (the test browser cannot answer its question; the figures before it, and the report of a closed day, were right); a real receipt printer; a cashier's own sign-in (automatic tests only).
+
+### For its release on zebron.org
+
+Each needs the owner's word: a free hosting site there, its address in `DEMO_HOSTS`, `DEMO_POS_URLS`, `rightAddress`, `offeredSets()` and `storage.cors.json`; the two demo functions and `syncClaimsOnMembershipWrite`; then the tick for Zebron POS in the Control Center.
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -246,4 +316,5 @@ What the check found, all corrected:
 | 0.3 | 2027-01-01 | Zebron platform team (written with Claude) | Section 14: phase 1 as built, with its differences from the plan |
 | 0.4 | 2027-01-01 | Zebron platform team (written with Claude) | Section 14: on staging, what was checked, measured and corrected |
 | 0.5 | 2027-01-01 | Zebron platform team (written with Claude) | Phase 1 is on zebron.org, switched off |
-| 0.6 | 2027-01-02 | Zebron platform team (written with Claude) | Section 14: the demo page names the applications (ZEB-PLT-RN-186) |
+| 0.6 | 2027-01-02 | Zebron platform team (written with Claude) | Section 7: the owner decided on a web address of its own for the demo till. Section 15: phase 2 as built, checked and measured on staging |
+| 0.7 | 2027-01-02 | Zebron platform team (written with Claude) | Section 14: the demo page names the applications (ZEB-PLT-RN-186) |
