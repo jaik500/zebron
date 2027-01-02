@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.108
+version: 1.109
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -2172,6 +2172,9 @@ d’établissement. (c) Non, l’école remet le papier.
 3. Ouvrez **Élèves par niveau** : changez le titre et décochez **Secrétaire**.
 4. **Voir la page comme** → **Enseignant**, puis **Intendant** : d’autres blocs. **Enregistrer**.
 5. En enseignant : **Accueil** montre **Mes classes**, avec **Saisir les notes**. Ni argent, ni moyennes.
+6. En propriétaire : **À propos de notre école → Modifier → Règlement intérieur**. Mettez la dernière ligne en premier, **Publier**, puis **Accueil** : **Discipline et conduite** a le nouvel ordre. **Voir tout le règlement** ouvre la section.
+
+![Le bloc Discipline et conduite avec les règles de l’école](/images/guide/educore/home-rules.fr.png)
 
 **Exercice (staging)**
 
@@ -2183,13 +2186,16 @@ d’établissement. (c) Non, l’école remet le papier.
 **Contrôle :** (a) Une école veut que les enseignants voient l’argent. Possible ? (b) La moyenne
 de la page n’est pas celle que le chef d’établissement attendait. Que regardez-vous d’abord ?
 (c) L’intendant a pris un paiement il y a une minute et **Frais de l’année scolaire** n’a pas
-changé. Une erreur ?
+changé. Une erreur ? (d) Un chef d’établissement dit : « Discipline et conduite est vide et je
+n’ai pas de bouton. » Pourquoi ?
 
 **Réponses :** exercice 2 : l’école dessinée revient. (a) Non. Une
 école peut montrer un bloc à moins de rôles, jamais à plus. (b) Combien de classes ont clôturé le
 trimestre : elles seules comptent, et chaque élève compte une fois. (c) Non. Le calcul se fait au
 plus une fois par heure ; l’heure est sous les chiffres. **Argent du jour** contient le paiement
-quand on rouvre la page.
+quand on rouvre la page. (d) Aucun règlement n’est publié, et il n’est pas administrateur de
+l’organisation : le propriétaire le désigne dans **À propos de notre école → Modifier → Qui peut
+modifier cette page**.
 
 **Sixième partie : la vie de l’école et les portails** (35 minutes)
 
@@ -2379,3 +2385,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.106 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, septième partie : l’école de démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.107 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : image de Mon équipe dans la démo ; le bon bouton pour voir qui commence bientôt. Approbation du propriétaire nécessaire |
 | 1.108 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, septième partie : images de l’école de démo. Approbation du propriétaire nécessaire |
+| 1.109 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, cinquième partie : d’où viennent les règles de l’accueil de l’école (staging seulement). Approbation du propriétaire nécessaire |

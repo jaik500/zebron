@@ -3,6 +3,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { AboutService } from '../../about/about.service';
 import { EDUCORE_STYLES } from '../educore-ui';
 import { EducoreService } from '../educore.service';
 import { HomeGridComponent } from './home-grid.component';
@@ -34,4 +35,12 @@ export class EducoreHomeComponent {
   protected readonly widgets = computed(() => savedWidgets(this.educore.school()?.home ?? null));
   protected readonly any = computed(() => visibleWidgets(this.widgets(), this.educore.roles()).length > 0);
   protected readonly fresh = computed(() => newTypes(this.educore.school()?.home ?? null).length);
+
+  constructor() {
+    // Back from writing the page About our school: its motto and rules are on the school's record.
+    const about = inject(AboutService);
+    if (!about.changed) return;
+    about.changed = false;
+    void this.educore.loadSchools().catch(() => (about.changed = true));
+  }
 }

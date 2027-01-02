@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.108
+version: 1.109
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -2049,6 +2049,9 @@ of the card; the newest counts. (b) The owner and the head. (c) No, the school h
 3. Open **Pupils by level**: change the title and untick **Registrar**.
 4. **See the page as** → **Teacher**, then **Bursar**: other blocks. **Save**.
 5. As teacher: **Home** shows **My classes**, with **Enter marks**. No money, no averages.
+6. As owner: **About our school → Edit → School rules**. Move the last line to the top, **Publish**, then **Home**: **Discipline and conduct** has the new order. **View all rules** opens the section.
+
+![The block Discipline and conduct with the school's own rules](/images/guide/educore/home-rules.en.png)
 
 **Exercise (staging)**
 
@@ -2059,12 +2062,15 @@ of the card; the newest counts. (b) The owner and the head. (c) No, the school h
 
 **Check:** (a) A school wants teachers to see the money. Possible? (b) The average on the page
 is not the one the head expected. What do you look at first? (c) The bursar took a payment a
-minute ago and **Fees of the school year** did not change. An error?
+minute ago and **Fees of the school year** did not change. An error? (d) A head says: "Discipline and
+conduct is empty and I have no button." Why?
 
 **Answers:** exercise 2: the drawn school comes back. (a) No. A school can
 show a block to fewer roles, never to more. (b) How many classes have closed the term: only those
 count, and each pupil counts once. (c) No. It is worked out once an hour at most; the time is
-under the numbers. **Money of today** has the payment when the page is opened again.
+under the numbers. **Money of today** has the payment when the page is opened again. (d) No rule
+is published, and the head is not an administrator of the organization: the owner names them under
+**About our school → Edit → Who may edit this page**.
 
 **Sixth part: school life and the portals** (35 minutes)
 
@@ -2252,3 +2258,4 @@ switch to the class lists (whole process)".
 | 1.106 | 2027-01-02 | Zebron platform team (written with Claude) | Module 18, seventh part: the demo school (staging only). Owner approval needed |
 | 1.107 | 2027-01-02 | Zebron platform team (written with Claude) | Module 11: picture of My team in the demo; the right button for who starts soon. Owner approval needed |
 | 1.108 | 2027-01-02 | Zebron platform team (written with Claude) | Module 18, seventh part: pictures of the demo school. Owner approval needed |
+| 1.109 | 2027-01-02 | Zebron platform team (written with Claude) | Module 18, fifth part: where the rules on the home of the school come from (staging only). Owner approval needed |

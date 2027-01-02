@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-011
 title: "Demo space: example data in every application, switched on and off (plan)"
 application: Platform
 type: Architecture
-version: 0.13
+version: 0.14
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -362,7 +362,7 @@ The owner asked for the school's examples now, before the rest of phases 3 and 4
 
 | Subject | As built | Instead of, or why |
 | --- | --- | --- |
-| The school | "Example College (Demo)" or "Collège de l’Exemple (Démo)", in the demo's language: Form 1 A and Form 5 A (6e A and 2nde A), 20 pupils whose family names are plants, numbers DEMO-0001 and following. No telephone number, no email address | The file of pupils of the tests: plants are seen at once to be invented |
+| The school | "Example College (Demo)" or "Collège de l’Exemple (Démo)", in the demo's language: Form 1 A and Form 5 A (6e A and 2nde A), 20 pupils whose family names are plants, numbers DEMO-0001 and following. A page About our school with a motto and three school rules. No telephone number, no email address | The file of pupils of the tests: plants are seen at once to be invented |
 | The dates | Counted from today: the first term is over and the second has begun, in every month | Fixed dates would be wrong after a few weeks |
 | Fees | 70,000 and 90,000 FCFA in three parts, about 30 payments by all four ways of paying, one cancelled, two today, one discount, several families late, one that paid nothing | |
 | Marks | The first term of both classes, closed, with remarks and comments. Form 1 A has its report cards, shown to parents; Form 5 A waits for somebody to publish them. Three subjects of the second term have begun | |
@@ -414,3 +414,4 @@ The owner asked for the school's examples now, before the rest of phases 3 and 4
 | 0.11 | 2027-01-02 | Zebron platform team (written with Claude) | Section 17: the school, built on staging on the owner's word, before phases 3 and 4 |
 | 0.12 | 2027-01-02 | Zebron platform team (written with Claude) | Section 16: what was checked on staging, and what was not |
 | 0.13 | 2027-01-02 | Zebron platform team (written with Claude) | Section 17: the school checked on staging, with the staff on the People page corrected |
+| 0.14 | 2027-01-02 | Zebron platform team (written with Claude) | The demo school has a page About our school with a motto and three rules (set 2) |

@@ -27,6 +27,8 @@ export class AboutService {
   private readonly i18n = inject(I18nService);
   /** Photos already opened, by file: their names never change. */
   private readonly photos = new Map<string, Promise<string>>();
+  /** This person changed the page since EduCore last read its copy of the motto and rules. */
+  changed = false;
 
   async read(organizationId: string): Promise<View | null> {
     if (!(await this.direct(organizationId))) return (await this.call<{ view: View | null }>(organizationId, 'read')).view;
@@ -55,7 +57,9 @@ export class AboutService {
 
   async call<T>(organizationId: string, op: string, data: Data = {}): Promise<T> {
     try {
-      return (await httpsCallable<Data, T>(firebaseFunctions, 'aboutPageAction')({ organizationId, op, ...data })).data;
+      const answer = (await httpsCallable<Data, T>(firebaseFunctions, 'aboutPageAction')({ organizationId, op, ...data })).data;
+      if (!['load', 'read', 'photo', 'versions', 'people', 'addPhoto'].includes(op)) this.changed = true;
+      return answer;
     } catch (error) {
       const { code, details } = (error ?? {}) as { code?: string; details?: { id?: string; template?: string; params?: Record<string, string | number> } };
       if (details?.id && details.template) throw new AboutFailure(`${this.i18n.t(details.template, details.params ?? {})} (${details.id})`, details.id);

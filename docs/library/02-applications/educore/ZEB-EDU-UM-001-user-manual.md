@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.18
+version: 0.19
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -311,7 +311,19 @@ A block never shows anybody more than their role allows. You can show it to fewe
 
 **Note of the school** is your own text, for example "Before closing the term: 1. all marks, 2. remarks, 3. tell the head". **Never write about a pupil in it.**
 
-**Your own words.** Open a block on the page Arrange to write the welcome, a word about the hours (Today at school) and the main rules, one on each line (Discipline and conduct). Until you do, Zebron shows a short welcome and four general rules. The hours of each day are set in the calendar (chapter 12).
+**Your own words.** Open a block on the page Arrange to write the welcome or a word about the hours (Today at school). Without a welcome of your own, the block shows only the name and the motto. The hours of each day are set in the calendar (chapter 12).
+
+**The school rules** on **Discipline and conduct** come from the page **About our school**, section **School rules**: what is published there shows here, in the same order, the first five lines at once. **View all rules** opens that section. To write or change them (owner or administrator of the organization, and the people they name as editors):
+
+1. While there are no rules, press **Open** on the block. Later: **About our school → Edit → School rules**.
+2. Write one rule on each line. To change the order, move the lines; to take a rule away, delete its line. **Start from an example** puts four short rules in the box, in English and French: change them as you like.
+3. Press **Publish**. **Save as draft** does not change the home page.
+
+A head who is not an administrator of the organization asks to be named under **Who may edit this page**. Parents and pupils do not see the rules in their portal.
+
+![The block Discipline and conduct on a phone, with the school's own rules and View all rules](/images/guide/educore/home-rules.en.png)
+
+![Writing the school rules: one on each line, with Start from an example](/images/guide/educore/rules-write.en.png)
 
 **View …** at the top right of a block opens the page with all the details.
 
@@ -327,7 +339,7 @@ A block never shows anybody more than their role allows. You can show it to fewe
 - **Today at school** follows the hours and days off of the calendar. Until they are entered, it counts Monday to Friday inside a term.
 - **Next dates** shows terms, days off and events.
 - **Fees of the school year**: the percentage is what is paid of all that is to be received.
-- The motto comes from **About our school**.
+- The motto and the school rules come from **About our school**.
 
 When Zebron makes a new block, the owner and the head see **New blocks** beside the button. It is not on your page until you add it.
 
@@ -411,3 +423,4 @@ yourself.
 | 0.16 | 2027-01-01 | Zebron platform team (written with Claude) | Chapter 11: the card of an open portal on the home can be pressed |
 | 0.17 | 2027-01-02 | Zebron platform team (written with Claude) | Chapters 2 and 13: practising in the demo (staging only) |
 | 0.18 | 2027-01-02 | Zebron platform team (written with Claude) | Chapter 13: the message as on screen; picture of the demo school |
+| 0.19 | 2027-01-02 | Zebron platform team (written with Claude) | Chapter 11: the rules on the home come from About our school; no welcome or rules written by Zebron; two pictures |

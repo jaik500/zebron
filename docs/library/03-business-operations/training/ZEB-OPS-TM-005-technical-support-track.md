@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.54
+version: 1.55
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -419,6 +419,7 @@ contact to the Zebron owner.
 | A mark on a printed report card is wrong | The head opens the term again with a reason, the mark is corrected, the term closed, and the class published again: version 2. Support never changes a card |
 | There is no button **Publish** | The term is open, or nothing changed since the last version |
 | Announcements, clubs or the library are empty on Home (EduCore) | Nothing is entered yet. The owner, head or registrar does it under **School life** |
+| Discipline and conduct says "No school rules published yet." (EduCore) | The rules come from **About our school → School rules**. The owner, an administrator or a named editor writes one on each line and presses **Publish**; a draft does not show |
 | A parent's code does not work (ZEDU-POR-002, EduCore) | Check code and number on the paper, then a new invitation from the school. Never ask for the code, never say which of the two is wrong |
 | A parent waits after typing the code (ZEDU-POR-005, EduCore) | The office confirms under **Pupils → Links to confirm**. Support never confirms |
 | A parent asks why they no longer see their child (ZEDU-POR-004, -011, EduCore) | Only the school decides. Do not say why; send them to its office |
@@ -1020,3 +1021,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.52 | 2027-01-02 | Zebron platform team (written with Claude) | The demo till is on zebron.org. Owner approval needed |
 | 1.53 | 2027-01-02 | Zebron platform team (written with Claude) | Online orders of a shop (staging only). Owner approval needed |
 | 1.54 | 2027-01-02 | Zebron platform team (written with Claude) | The demo school (staging only). Owner approval needed |
+| 1.55 | 2027-01-02 | Zebron platform team (written with Claude) | EduCore: a question about the school rules on the home (staging only). Owner approval needed |

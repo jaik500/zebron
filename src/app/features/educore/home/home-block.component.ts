@@ -21,8 +21,8 @@ const PORTALS = [
   { key: 'parents', kind: 'parent', label: 'Parent portal', text: 'Report cards, fees and news of their child', icon: 'family_restroom', color: '#0b57a4' },
   { key: 'pupils', kind: 'pupil', label: 'Student portal', text: 'Their results, dates, clubs and books', icon: 'school', color: '#6b2fa8' },
 ] as const;
-/** Where a card leads; `section`: the part of the page About our school to open. */
-interface Way { path: string[]; fragment?: string; query?: Record<string, string> }
+/** Where a card leads; `fragment`: the part of that page to open. */
+interface Way { path: string[]; fragment?: string }
 
 /**
  * One block of the school home. It reads its own data when it comes into view,

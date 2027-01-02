@@ -150,7 +150,7 @@ export class EducoreService {
     return this.loadSchool(this.schools().find((school) => school.id === last)?.id ?? this.schools()[0].id);
   }
 
-  private async loadSchools(): Promise<void> {
+  async loadSchools(): Promise<void> {
     const schools = collection(this.db, 'tenants', this.organizationId(), 'schools');
     const found = await getDocs(this.organizationOwner() ? schools : query(schools, where('memberUids', 'array-contains', this.uid)));
     this.schools.set(byName(found.docs.map((item) => toSchool(item.id, item.data()))));

@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.18
+version: 0.19
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -326,7 +326,19 @@ Un bloc ne montre jamais à quelqu’un plus que son rôle ne permet. Vous pouve
 
 **Note de l’école** est votre propre texte, par exemple « Avant la clôture : 1. toutes les notes, 2. les appréciations, 3. prévenir le chef d’établissement ». **N’y écrivez jamais rien sur un élève.**
 
-**Vos propres mots.** Ouvrez un bloc sur la page Organiser pour écrire l’accueil, un mot sur les heures (Aujourd’hui à l’école) et les règles principales, une par ligne (Discipline et conduite). En attendant, Zebron montre un court mot de bienvenue et quatre règles générales. Les heures de chaque jour se règlent dans le calendrier (chapitre 12).
+**Vos propres mots.** Ouvrez un bloc sur la page Organiser pour écrire l’accueil ou un mot sur les heures (Aujourd’hui à l’école). Sans mot de bienvenue de votre école, le bloc montre seulement le nom et la devise. Les heures de chaque jour se règlent dans le calendrier (chapitre 12).
+
+**Le règlement** dans **Discipline et conduite** vient de la page **À propos de notre école**, section **Règlement intérieur** : ce qui y est publié s’affiche ici, dans le même ordre, les cinq premières lignes tout de suite. **Voir tout le règlement** ouvre cette section. Pour l’écrire ou le changer (propriétaire ou administrateur de l’organisation, et les personnes qu’ils désignent) :
+
+1. Tant qu’il n’y a pas de règles, appuyez sur **Ouvrir** dans le bloc. Plus tard : **À propos de notre école → Modifier → Règlement intérieur**.
+2. Écrivez une règle par ligne. Pour changer l’ordre, déplacez les lignes ; pour retirer une règle, effacez sa ligne. **Partir d’un exemple** met quatre règles courtes dans la case, en anglais et en français : changez-les comme vous voulez.
+3. Appuyez sur **Publier**. **Enregistrer comme brouillon** ne change pas l’accueil.
+
+Un chef d’établissement qui n’est pas administrateur de l’organisation demande à être désigné dans **Qui peut modifier cette page**. Les parents et les élèves ne voient pas le règlement dans leur portail.
+
+![Le bloc Discipline et conduite sur un téléphone, avec les règles de l’école et Voir tout le règlement](/images/guide/educore/home-rules.fr.png)
+
+![Écrire le règlement : une règle par ligne, avec Partir d’un exemple](/images/guide/educore/rules-write.fr.png)
 
 **Voir …** en haut à droite d’un bloc ouvre la page avec tous les détails.
 
@@ -342,7 +354,7 @@ Un bloc ne montre jamais à quelqu’un plus que son rôle ne permet. Vous pouve
 - **Aujourd’hui à l’école** suit les heures et les jours sans école du calendrier. Tant qu’ils ne sont pas saisis, il compte du lundi au vendredi pendant un trimestre.
 - **Prochaines dates** montre les trimestres, les jours sans école et les événements.
 - **Frais de l’année scolaire** : le pourcentage est ce qui est payé sur tout ce qui est à recevoir.
-- La devise vient de **À propos de notre école**.
+- La devise et le règlement viennent de **À propos de notre école**.
 
 Quand Zebron crée un nouveau bloc, le propriétaire et le chef d’établissement voient **Nouveaux blocs** à côté du bouton. Il n’est sur votre page que si vous l’ajoutez.
 
@@ -426,3 +438,4 @@ la suppression des données de l’école par vous-même.
 | 0.16 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : la carte d’un portail ouvert est cliquable sur l’accueil |
 | 0.17 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 2 et 13 : s’exercer dans la démo (staging seulement) |
 | 0.18 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 13 : le message comme à l’écran ; image de l’école de démo |
+| 0.19 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : le règlement de l’accueil vient de À propos de notre école ; plus de bienvenue ni de règles écrites par Zebron ; deux images |

@@ -303,6 +303,10 @@ describe("demo space", () => {
 
       const now = (await at().get()).data() as Result;
       expect(now).toMatchObject({ name: "Collège de l’Exemple (Démo)", pupilCount: 20, nextNumber: 21, numberPrefix: "DEMO", portals: { parents: true, pupils: true } });
+      // The motto and the rules come from the demo's own page About our school.
+      expect(now["about"]).toMatchObject({ motto: { en: "Learn, share, grow." }, rulesSection: "schoolrules" });
+      expect(now["about"].rules.fr.split("\n")).toHaveLength(3);
+      expect((await db().doc(`organizations/${DEMO}`).get()).get("aboutPage")).toBe("on");
       expect((await pos().doc(`tenants/${DEMO}`).get()).get("educore")).toBe(true);
       expect((await all("classes")).map((item) => item.get("pupilCount"))).toEqual([10, 10]);
       expect((await all("pupils")).map((item) => item.get("number")).sort()).toEqual(Array.from({ length: 20 }, (_, index) => `DEMO-${String(index + 1).padStart(4, "0")}`));

@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-001
 title: "Zebron EduCore (design)"
 application: Zebron EduCore
 type: Architecture
-version: 0.16
+version: 0.17
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -465,7 +465,7 @@ that the owner and the head choose, put in order, size, name and give to roles.
 | --- | --- |
 | the school: `home` | `widgets` (at most 20: `id`, `type`, `size`, `roles`, `lines`, `title`, and `text` for the blocks in `TEXT_LIMITS`) and `known`: the kinds of blocks that existed at that moment. Missing: the starting page Balanced |
 | the school: `image` | File name of the image the school uploaded, in Storage under `organizations/{org}/schools/`; empty: the drawing. Written by `saveImage` |
-| the school: `teacherCount`, `about` | Teachers, kept by `saveStaff` and `removeStaff`; motto and first photo of About our school, copied by `aboutPageAction` when that page changes. `saveHome` brings both up to date |
+| the school: `teacherCount`, `about` | Teachers, kept by `saveStaff` and `removeStaff`; motto, first photo and school rules (`about.rules`, `about.rulesSection`) of About our school, copied by `aboutPageAction` when that page changes and by `createSchool`. `saveHome` brings both up to date |
 | `…/summaries/results_{year}_{term}` | For each closed class: average, highest, lowest, ranked, passed, and the sum of the averages in hundredths |
 | `…/summaries/fees_{year}` | To receive, received, left, late, pupils, who still owe, pupils without a fee list, and when it was worked out |
 
@@ -603,3 +603,4 @@ Rules of zebron-pos (calendar, announcements, clubs, library), then the function
 | 0.14 | 2026-12-31 | Zebron platform team (written with Claude) | Section 14.5: the second version is on staging; what was checked as owner, teacher and bursar |
 | 0.15 | 2027-01-01 | Zebron platform team (written with Claude) | Sections 15 (school life) and 16 (portals); the blocks marked Coming soon are built. Not on staging yet |
 | 0.16 | 2027-01-01 | Zebron platform team (written with Claude) | Sections 15 and 16: checked on staging with each role; on zebron.org for platform administrators only. An open portal or access is called **Now open** |
+| 0.17 | 2027-01-02 | Zebron platform team (written with Claude) | School record: `about` also holds the published school rules; the home shows no rules or welcome written by Zebron |

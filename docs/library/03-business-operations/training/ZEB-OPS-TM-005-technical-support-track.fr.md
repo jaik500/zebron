@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.54
+version: 1.55
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -430,6 +430,7 @@ transmettez le contact au propriétaire de Zebron.
 | Je ne peux pas changer une note (ZEDU-MRK-002) | Le trimestre est clôturé. Le chef d’établissement le rouvre, avec une raison. L’assistance ne change jamais une note |
 | Une note est fausse sur un bulletin imprimé | Le chef d’établissement rouvre le trimestre avec une raison, la note est corrigée, le trimestre clôturé et la classe publiée de nouveau : version 2. L’assistance ne change jamais un bulletin |
 | Les annonces, les clubs ou la bibliothèque sont vides sur l’Accueil (EduCore) | Rien n’est encore saisi. Le propriétaire, le chef d’établissement ou le secrétaire le fait dans **Vie de l’école** |
+| Discipline et conduite dit « Aucun règlement publié pour le moment. » (EduCore) | Les règles viennent de **À propos de notre école → Règlement intérieur**. Le propriétaire, un administrateur ou un rédacteur désigné en écrit une par ligne et appuie sur **Publier** ; un brouillon ne s’affiche pas |
 | Le code d’un parent ne marche pas (ZEDU-POR-002, EduCore) | Vérifier le code et le matricule sur le papier, puis une nouvelle invitation de l’école. Ne jamais demander le code, ne jamais dire lequel des deux est faux |
 | Un parent attend après avoir saisi le code (ZEDU-POR-005, EduCore) | Le secrétariat confirme dans **Élèves → Liens à confirmer**. L’assistance ne confirme jamais |
 | Un parent demande pourquoi il ne voit plus son enfant (ZEDU-POR-004, -011, EduCore) | Seule l’école décide. Ne dites pas pourquoi ; envoyez-le au secrétariat |
@@ -1052,3 +1053,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.52 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | La caisse de démo est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.53 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Commandes en ligne d’une boutique (staging seulement). Approbation du propriétaire nécessaire |
 | 1.54 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | L’école de démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.55 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : une question sur le règlement dans l’accueil (staging seulement). Approbation du propriétaire nécessaire |
