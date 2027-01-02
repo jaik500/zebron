@@ -3,13 +3,13 @@ id: ZEB-PLT-STR-005
 title: "Shop orders and delivery (plan)"
 application: Zebron platform, Zebron POS
 type: Strategy
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
 approved_on:
 created: 2027-01-01
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 next_review:
 classification: Internal
 language: en
@@ -84,6 +84,14 @@ The order code is kept apart from the rest of Zebron from the first day, so that
 6. **Not accepted at the door:** the order is cancelled with a reason. No sale was made, so there is nothing to refund, and the products are no longer set aside.
 7. **No internet at the shop:** orders cannot arrive. The customer's page says that the shop has not answered yet, and rule 2 protects them.
 
+**Finding a shop (proposal of 2 January 2027, asked for by the owner, not decided yet; drawings A and B).** Before the page of one shop, the customer sees the shops that serve their district, and can search for a shop or a product.
+
+- Each shop shows its name, district, rating, whether it is open, the delivery fee and the smallest order for the customer's district, or **Pickup only**.
+- A product search shows each shop that has the product available, with its price and delivery fee. Pressing it opens that shop.
+- One basket is for one shop. Shops that are open come first. No shop can pay for a better place.
+- Anyone may look; signing in is needed only to order.
+- Until several shops take part, the list would look empty: with one or two pilot shops, their own link and QR code are enough. Build this page when about five shops in one town take orders.
+
 **What the shop sets up:** orders on or off, opening hours, districts it delivers to with a fee in FCFA for each, smallest order, pickup on or off, which products are shown, who delivers.
 
 ## 6. Rules
@@ -97,7 +105,7 @@ The order code is kept apart from the rest of Zebron from the first day, so that
 
 ## 7. How it works (for developers)
 
-- **Public copy of the products:** a function writes the products a shop chose to one or a few compact documents for each shop, after changes and at most every few minutes. A customer then reads a few documents, not hundreds. The exact stock number is never shown, only available or not.
+- **Public copy of the products:** a function writes the products a shop chose to one or a few compact documents for each shop, after changes and at most every few minutes. A customer then reads a few documents, not hundreds. The exact stock number is never shown, only available or not. The list of shops (proposal) needs one compact document for each town; the search for a product across shops should run on the server, so that a phone does not download the products of every shop. Its cost is not measured yet.
 - **Orders:** written only by functions, with an ID from the phone, so that sending twice makes one order. They are kept in the shop's data home with its other data, so export and deletion cover them.
 - **The till** listens only to the open orders of its shop. It rings until somebody opens the new order.
 - **The sale** keeps the order's ID. One order can become one sale only, also when two tills try.
@@ -151,3 +159,4 @@ They are built in this order, on staging, with an invented shop. C touches the t
 | --- | --- | --- | --- |
 | 0.1 | 2027-01-01 | Zebron platform team (written with Claude) | First version, with drawings of the screens. Nine decisions for the owner |
 | 0.2 | 2027-01-01 | Zebron platform team (written with Claude) | The owner accepted the nine recommendations ("Accept all"). Nothing is built |
+| 0.3 | 2027-01-02 | Zebron platform team (written with Claude) | Proposal added in §5 and §7: finding a shop, and searching shops and products, with drawings A and B. Nothing is built |
