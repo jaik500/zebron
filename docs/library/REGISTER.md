@@ -259,6 +259,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | ZEB-POS-ARC-004 | Report a problem from the till (plan) | 0.4 | Draft (decisions accepted 26 December 2026; phase 1 live) | Internal | en | — | `02-applications/pos/ZEB-POS-ARC-004-report-a-problem.md` |
 | ZEB-POS-ERR-001 | Error catalogue (approved tills, demo till, sales sync, printer, connection) | 0.4 | Draft | Internal | en | — | `02-applications/pos/ZEB-POS-ERR-001-error-catalogue.md` |
 | ZEB-POS-SOP-001 | Opening a store for the day | — | Planned | Public | fr, en | — | — |
+| ZEB-POS-COM-001 | Zebron POS: letter to the lawyer about the data of shops | 0.1 | Draft (not sent; the owner signs and sends it) | Internal | fr, en | — | `02-applications/pos/ZEB-POS-COM-001-letter-to-the-lawyer.md` |
 
 ### RondConnect
 
