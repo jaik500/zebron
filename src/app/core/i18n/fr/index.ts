@@ -36,10 +36,12 @@ import { FR_REVIEWS } from './reviews';
 import { FR_REWARDS } from './rewards';
 import { FR_SERVICES } from './services';
 import { FR_SHARED } from './shared';
+import { FR_SHOP } from './shop';
 import { FR_TEST_CENTER } from './test-center';
 
 export const FRENCH: Readonly<Record<string, string>> = {
   // First, so the shared words elsewhere win.
+  ...FR_SHOP,
   ...FR_ABOUT,
   ...FR_WORK,
   ...FR_EDUCORE,

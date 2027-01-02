@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-005
 title: "Shop orders and delivery (plan)"
 application: Zebron platform, Zebron POS
 type: Strategy
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Shop orders and delivery (plan)
 
-**Status:** the owner accepted the nine recommendations in §10 on 1 January 2027 ("Accept all"). Building waits for decision 9: two pilot shops that use the till and ask for it. The owner asked on 1 January 2027 whether Zebron can support a delivery app like DoorDash, whether it can have its own address like the till, and for this plan with drawings. Nothing is built.
+**Status:** the owner accepted the nine recommendations in §10 on 1 January 2027 ("Accept all"). On 2 January 2027 the owner said "start building": parts A and B of step 1 (§8) are built on staging only, with an invented shop (technical design: ZEB-PLT-ARC-012). Everything else still waits for decision 9: two pilot shops that use the till and ask for it. Nothing is offered to real customers before the lawyer and the accountant have answered (§8). The owner asked on 1 January 2027 whether Zebron can support a delivery app like DoorDash, whether it can have its own address like the till, and for this plan with drawings.
 
 **Drawings of the screens:** `preview/shop-orders-preview.html` (invented shop and people).
 
@@ -151,7 +151,7 @@ They are built in this order, on staging, with an invented shop. C touches the t
 | 6 | Leave out alcohol, tobacco, medicines and products by weight at first? | Yes |
 | 7 | Remove the customer's details from an order after 90 days? | Yes, unless the lawyer says otherwise |
 | 8 | What does it cost the shop? | Nothing during the pilot; decide the price after it, as an add-on and not a share of each sale |
-| 9 | When to build? | After two pilot shops use the till and say they want it |
+| 9 | When to build? | After two pilot shops use the till and say they want it. **Changed by the owner on 2 January 2027 ("start building") for parts A and B only,** on staging, with an invented shop. C, D, E and zebron.org still wait |
 | 10 | Keep a page to find shops and search products (§5, drawings A and B)? Accepted on 2 January 2027 | Yes, built when about five shops in one town take orders |
 
 ## Revision history
@@ -162,3 +162,4 @@ They are built in this order, on staging, with an invented shop. C touches the t
 | 0.2 | 2027-01-01 | Zebron platform team (written with Claude) | The owner accepted the nine recommendations ("Accept all"). Nothing is built |
 | 0.3 | 2027-01-02 | Zebron platform team (written with Claude) | Proposal added in §5 and §7: finding a shop, and searching shops and products, with drawings A and B. Nothing is built |
 | 0.4 | 2027-01-02 | Zebron platform team (written with Claude) | The owner accepted the page to find a shop ("Yes, keep it"): decision 10. Nothing is built |
+| 0.5 | 2027-01-02 | Zebron platform team (written with Claude) | The owner's word "start building" changes decision 9 for parts A and B, on staging only with an invented shop. Technical design: ZEB-PLT-ARC-012 |

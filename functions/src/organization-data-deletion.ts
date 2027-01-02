@@ -42,6 +42,7 @@ import {
 } from "./organization-data-deletion-policy";
 import {deleteInventory, hasInventoryData, hasSchools, productPictureFolder} from "./organization-data-inventory";
 import {POS_DATABASE_ID, syncPosTenant} from "./pos-tenants";
+import {deleteShopPages} from "./shop-orders/shop-setup";
 
 const REGION = "us-central1";
 const ADMIN_RANK = 4;
@@ -224,6 +225,7 @@ async function deletePos(database: Firestore, organizationId: string): Promise<{
     deleted++;
   });
   const tenant = database.doc(`tenants/${organizationId}`);
+  await deleteShopPages(organizationId);
   const [everything, schools] = [!await hasInventoryData(tenant), await hasSchools(tenant)];
   if (everything) {
     await database.recursiveDelete(schools ? tenant.collection("stores") : tenant, writer);

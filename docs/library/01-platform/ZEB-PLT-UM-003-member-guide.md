@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.119
+version: 1.120
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-05
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -426,6 +426,38 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
   days later.
 - Not yet: payment, delivery or buyer protection through Zebron, seller
   ratings and paid promotion.
+
+### Ordering from a shop (staging only)
+
+A shop that uses Zebron POS can have its own page with its products. You open it
+with the shop's link or QR code; there is no list of shops yet. You buy from the
+shop, not from Zebron, and Zebron takes no payment.
+
+1. Press **+** on the products, then **See my basket**.
+2. Choose **Delivery** or **Pickup at the shop**. For a delivery, choose your
+   **District** and write a **Landmark**.
+3. Write **Your telephone number** and choose **Cash** or **Mobile Money**. You pay
+   the shop when you receive the order.
+4. Sign in if the page asks, tick **I am 18 or older**, and press **Send the order**.
+
+![The basket with a delivery, the total and the button Send the order](/images/guide/shop-orders/basket.en.png)
+
+**My orders** (`/orders`) shows every order and its steps: sent, accepted, ready, on
+the way, delivered or picked up. You get a notification at each step.
+
+![An order on its way, with the 4-digit code and the steps](/images/guide/shop-orders/order.en.png)
+
+- **Your code**: 4 digits, from the moment the shop accepts. Give it only when the
+  order is in your hands.
+- **No answer**: after 15 minutes of the shop's opening hours the order is cancelled
+  by itself and you owe nothing.
+- **Cancel the order**: possible until the shop answers. Afterwards call the shop.
+- **Connection lost while sending**: press **Send the order** again. It is never
+  ordered twice.
+- **Limits**: 3 open orders at a time and 10 a day; no alcohol, tobacco, medicines or
+  products sold by weight.
+- **Your details**: only the managers of that shop see your number and landmark. They
+  are removed from the order 90 days after it ends.
 
 ## 8. Learning
 
@@ -1073,3 +1105,4 @@ a few seconds, then press **Try Again**. If it stays, ask your organization.
 | 1.117 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
 | 1.118 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
 | 1.119 | 2027-01-02 | Zebron platform team (written with Claude) | §9: Risk It or Keep It (staging only). Owner approval needed |
+| 1.120 | 2027-01-02 | Zebron platform team (written with Claude) | §7: ordering from a shop (staging only). Owner approval needed |

@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.102
+version: 1.103
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -1024,6 +1024,44 @@ vrai client dans la démo. Que conseillez-vous ? Refaire la vente sur la vraie c
 le gérant, et donner au client le vrai reçu.
 
 *Erreur fréquente :* dire qu’elle est sur zebron.org. Elle n’y est pas encore.
+
+**Commandes en ligne d’une boutique (staging seulement, 30 minutes)**
+
+*Pour :* les formateurs et l’assistance. À la fin, vous pouvez préparer une boutique,
+mener une commande par toutes ses étapes, et dire ce que la caisse ne fait pas encore.
+
+*Il faut :* Douala Supermarket sur staging, avec les commandes en ligne activées
+(UM-002 §6), un compte de gérant sur un ordinateur et un compte de client sur un
+téléphone.
+
+*Démonstration :*
+
+1. Gérant : **Zebron POS → Commandes en ligne → Paramètres**. Montrez les heures, un
+   quartier avec son prix, dix produits, la phrase sur l’alcool, **Recevoir des
+   commandes**, **Enregistrer**.
+2. Client : ouvrez le lien. Mettez deux produits au panier, choisissez la livraison, puis
+   le retrait : le total change. Envoyez une livraison.
+3. Gérant : **Accepter** avec 20 minutes. Client : le code est là. Gérant : **La commande
+   est prête**, **Elle part avec…**, **Remise : taper le code**, d’abord avec un code faux.
+4. Envoyez une deuxième commande et refusez-la. Envoyez-en une troisième et annulez-la
+   comme client.
+5. Appuyez sur **Mettre en pause** et rechargez la page du client.
+
+![Une nouvelle commande avec les boutons Accepter et Refuser](/images/guide/shop-orders/answer.fr.png)
+
+![Une commande en route, avec le code à 4 chiffres et les étapes](/images/guide/shop-orders/order.fr.png)
+
+*Exercice :* commandez la dernière pièce d’un produit depuis deux téléphones au même
+moment. Que lit le deuxième, et qu’est-ce qui a été commandé ? Laissez ensuite une
+commande sans réponse pendant 15 minutes et regardez des deux côtés.
+
+*Vérification :* 1. Qui est payé ? La boutique, directement. 2. Une commande change-t-elle
+le stock ? Non : la vente se fait à la caisse quand la commande est remise. 3. Que voit
+le client du stock ? Disponible ou non. 4. Qui voit le code ? Seulement le client.
+5. Quand les coordonnées du client quittent-elles la commande ? 90 jours après sa fin.
+
+*Erreurs fréquentes :* la proposer à une vraie boutique : elle n’est pas sur zebron.org,
+et l’avocat et le comptable n’ont pas répondu. Oublier la vente à la caisse.
 
 **Remboursements et corrections de stock**
 
@@ -2273,3 +2311,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.100 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : la caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.101 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |
 | 1.102 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | La caisse de démo est sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.103 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : les commandes en ligne (staging seulement). Approbation du propriétaire nécessaire |

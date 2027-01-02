@@ -41,14 +41,14 @@ export const APPEARANCE_ACCENTS: readonly { key: string; label: string; color: s
  * in the script in src/index.html (tests/unit/appearance.test.ts checks it).
  * Never the public homepage.
  */
-export const CONVERTED_PATHS = /^\/(community|market|companies|services|rewards|notifications|profile|courses|test-center|verify|jobs|find|resources|bootcamps|submit|knowledge|blog|support|contact|tax-calculator|kids|cm|apps|pricing|about|donate|search|faq|privacy|terms|policies|accessibility|login|register|organizations|admin\/insights)(?=[/?#]|$)/;
+export const CONVERTED_PATHS = /^\/(community|market|shop|orders|companies|services|rewards|notifications|profile|courses|test-center|verify|jobs|find|resources|bootcamps|submit|knowledge|blog|support|contact|tax-calculator|kids|cm|apps|pricing|about|donate|search|faq|privacy|terms|policies|accessibility|login|register|organizations|admin\/insights)(?=[/?#]|$)/;
 
 /**
  * Converted organization pages: they follow light and dark, and keep the
  * organization's color (_appearance.scss, html.zb-dark.zb-org-theme). The
  * same in src/index.html.
  */
-export const CONVERTED_ORGANIZATION_PATHS = /^\/partner\/org\/[^/?#]+\/(?:inventory|work)(?=[/?#]|$)/;
+export const CONVERTED_ORGANIZATION_PATHS = /^\/partner\/org\/[^/?#]+\/(?:inventory|work|shop-orders)(?=[/?#]|$)/;
 
 export function followsAppearance(url: string): boolean {
   return CONVERTED_PATHS.test(url) || CONVERTED_ORGANIZATION_PATHS.test(url);
