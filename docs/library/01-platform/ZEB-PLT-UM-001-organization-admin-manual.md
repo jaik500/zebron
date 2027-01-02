@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.56
+version: 1.57
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -385,10 +385,14 @@ is sent to anyone, and it is free.
 
 1. Open **Administration** and expand **Demo**.
 2. Choose **Switch on**. Preparing it can take a minute.
-3. Choose **Open the demo**. It is also in your list of organizations, as
-   "My shop (Demo)".
+3. Choose **Open the demo**. It is also in your list of organizations, after
+   your own, as "My shop (Demo)".
 4. A yellow band on every page says **Demo: nothing here is real.** To go back,
    choose **Go to my organization** (on a phone: **Leave the demo**).
+
+![Administration → Demo: the demo is on](/images/guide/demo/demo-switch.en.png)
+
+![The stock in the demo, under the yellow band](/images/guide/demo/demo-band.en.png)
 
 | You want to | Do this in **Administration → Demo** of your own organization |
 | --- | --- |
@@ -950,3 +954,4 @@ reason on that page; contact Zebron.
 | 1.54 | 2027-01-01 | Zebron platform team (written with Claude) | §8: the Subscription card, invoices, receipts, reminders and pauses (staging only). Owner approval needed |
 | 1.55 | 2027-01-01 | Zebron platform team (written with Claude) | §8: Subscriptions are on zebron.org since 1 January 2027. Owner approval needed |
 | 1.56 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Trying Zebron with a demo (staging only). Owner approval needed |
+| 1.57 | 2027-01-01 | Zebron platform team (written with Claude) | §6: two pictures of the demo; its place in the list. Owner approval needed |

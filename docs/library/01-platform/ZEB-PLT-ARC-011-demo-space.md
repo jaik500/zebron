@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-011
 title: "Demo space: example data in every application, switched on and off (plan)"
 application: Platform
 type: Architecture
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Demo space: example data in every application, switched on and off (plan)
 
-**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is built and tested on the local test database; section 14 says where it differs from the plan. It is not on staging yet.
+**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is on staging since 1 January 2027, not on zebron.org; section 14 says where it differs from the plan and what was checked.
 
 ## 1. The goal
 
@@ -213,7 +213,28 @@ Read in the code on 1 January 2027: how an organization reaches the applications
 
 Support tickets are not blocked: a person in the demo may need help with it.
 
-**Not checked yet:** the pages in a browser and on a phone, the sign-in roles with a real account, the cost on staging.
+### Checked on staging (1 January 2027)
+
+With the owner of the demo school, in English and French, at 320, 375 and 1280 pixels, light and dark: switch on, open, start again, switch off and on again, the tick for staff, the stock application, and the steps of the training lesson (approve a request, receive a delivery).
+
+| Measured | Result |
+| --- | --- |
+| Time to prepare a demo | About 30 seconds |
+| Records in one demo | About 230 |
+| Database work to prepare it | About 390 writes and a few hundred reads: well under one US cent |
+| Public page, audit log, server errors | None |
+
+What the check found, all corrected:
+
+| Found | Correction |
+| --- | --- |
+| The dashboard of the demo showed no application: it waits for a finished first set-up | The demo gets a finished set-up record, deleted with it |
+| The demo stood before the real organization in the list and the header menu | Demos last, by their id (`demosLast`); the card says "Demo: nothing here is real." |
+| The band could not be read in dark mode, and was cut at 320 pixels | A fixed dark color; no lightbulb below 360 pixels |
+| Nine audit log entries were written by the filling | `recordOrganizationEvent` leaves demos out |
+| A delivery was refused (ZINV-RCV-004) when the device was a day behind the shop. This could happen in any organization | The form never suggests a day before the order |
+
+**Not checked:** a real phone; a manager's and a staff member's own sign-in (covered by the automatic tests only); the card in the Control Center as an administrator (the switch was set directly in the staging database); the daily switching off and deletion on staging (automatic tests only).
 
 ## Revision history
 
@@ -222,3 +243,4 @@ Support tickets are not blocked: a person in the demo may need help with it.
 | 0.1 | 2027-01-01 | Zebron platform team (written with Claude) | First draft, from the owner's request of 1 January 2027 |
 | 0.2 | 2027-01-01 | Zebron platform team (written with Claude) | The owner accepted the eight recommendations; phase 1 begins |
 | 0.3 | 2027-01-01 | Zebron platform team (written with Claude) | Section 14: phase 1 as built, with its differences from the plan |
+| 0.4 | 2027-01-01 | Zebron platform team (written with Claude) | Section 14: on staging, what was checked, measured and corrected |

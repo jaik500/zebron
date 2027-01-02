@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.56
+version: 1.57
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -417,10 +417,14 @@ gratuit.
 1. Ouvrez **Administration** et dépliez **Démo**.
 2. Choisissez **Activer**. La préparation peut prendre une minute.
 3. Choisissez **Ouvrir la démo**. Elle est aussi dans la liste de vos
-   organisations, sous le nom « Mon magasin (Démo) ».
+   organisations, après la vôtre, sous le nom « Mon magasin (Démo) ».
 4. Une bande jaune sur chaque page dit **Démo : rien ici n’est réel.** Pour
    revenir, choisissez **Aller à mon organisation** (sur un téléphone :
    **Quitter la démo**).
+
+![Administration → Démo : la démo est activée](/images/guide/demo/demo-switch.fr.png)
+
+![Le stock dans la démo, sous la bande jaune](/images/guide/demo/demo-band.fr.png)
 
 | Vous voulez | Faites ceci dans **Administration → Démo** de votre propre organisation |
 | --- | --- |
@@ -1042,3 +1046,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.54 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la carte Abonnement, factures, reçus, rappels et pauses (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.55 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : Les abonnements sont sur zebron.org depuis le 1er janvier 2027. Approbation du propriétaire nécessaire |
 | 1.56 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Essayer Zebron avec une démo (staging seulement). Approbation du propriétaire nécessaire |
+| 1.57 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : deux images de la démo ; sa place dans la liste. Approbation du propriétaire nécessaire |
