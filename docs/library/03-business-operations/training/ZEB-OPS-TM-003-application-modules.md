@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.99
+version: 1.103
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1745,8 +1745,8 @@ About 15 minutes. You need an owner and an administrator of a demo organization
 
 **Demonstrate** (staging)
 
-1. As administrator: **Administration → Your data → Export inventory data**. Open the
-   zip: the README, one CSV file for each kind of record, the photos.
+1. As administrator: **Administration → Your data** (press the card to open it) **→
+   Export inventory data**. Open the zip: the README, one CSV file for each kind of record, the photos.
 2. As owner: **Delete the inventory data…**, type a wrong name (the button stays grey),
    then the right one. Press **Delete in 30 days**.
 3. Open **Assets and inventory**: it is switched off. The card shows the date.
@@ -2091,3 +2091,4 @@ switch to the class lists (whole process)".
 | 1.97 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |
 | 1.98 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
 | 1.99 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
+| 1.103 | 2027-01-02 | Zebron platform team (written with Claude) | Assets & Inventory, seventh part: press the card Your data to open it. Owner approval needed |

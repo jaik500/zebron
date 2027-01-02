@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.59
+version: 1.62
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -871,6 +871,12 @@ e-mails ne sont jamais enregistrés.
 
 ### Exporter vos données
 
+La carte **Vos données** est fermée quand vous ouvrez Administration. Appuyez
+dessus (**Développer** ; sur un téléphone, la flèche) pour afficher son contenu,
+et de nouveau (**Réduire**) pour le masquer. La fermer n’arrête rien : un export
+en cours continue. La carte s’ouvre d’elle-même quand une suppression est
+prévue, en cours ou a échoué.
+
 **Administration → Vos données → Exporter les données du POS** (propriétaires et
 administrateurs ; la carte apparaît quand votre organisation a Zebron POS) télécharge un fichier zip avec tous vos enregistrements de
 Zebron POS : magasins, produits, ventes, mouvements de stock, clôtures de
@@ -1053,3 +1059,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.57 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : deux images de la démo ; sa place dans la liste. Approbation du propriétaire nécessaire |
 | 1.58 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la démo est sur zebron.org, une fois ouverte par Zebron. Approbation du propriétaire nécessaire |
 | 1.59 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la page de la démo nomme ses applications. Approbation du propriétaire nécessaire |
+| 1.62 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : la carte Vos données s’ouvre et se ferme. Approbation du propriétaire nécessaire |

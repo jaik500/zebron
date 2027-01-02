@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.99
+version: 1.103
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1863,8 +1863,8 @@ organisation de démonstration **créée pour cette leçon**, jamais Douala Supe
 
 **Démonstration** (site d’essai)
 
-1. Administrateur : **Administration → Vos données → Exporter
-   l’inventaire**. Ouvrir le zip : le README, un fichier CSV par type d’enregistrement,
+1. Administrateur : **Administration → Vos données** (appuyer sur la carte pour
+   l’ouvrir) **→ Exporter l’inventaire**. Ouvrir le zip : le README, un fichier CSV par type d’enregistrement,
    les photos.
 2. Propriétaire : **Supprimer l’inventaire…**, taper un mauvais nom (le
    bouton reste gris), puis le bon. Appuyer sur **Supprimer dans 30 jours**.
@@ -2208,3 +2208,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.97 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.98 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.99 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
+| 1.103 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire, septième partie : appuyer sur la carte Vos données pour l’ouvrir. Approbation du propriétaire nécessaire |
