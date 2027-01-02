@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-012
 title: "Shop orders: settings, shop page and orders (parts A and B)"
 application: Zebron platform, Zebron POS
 type: Architecture
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -95,7 +95,26 @@ Demo organizations cannot use orders. Cashiers and delivery people answer orders
 
 ## 7. Measured on staging
 
-Not measured yet.
+Checked on 2 January 2027 with the invented shop Kolaba Market (13 products), by `scripts/staging-shop-orders-test.mjs`.
+
+| Action | Reads | Writes | Time from the United States |
+| --- | --- | --- | --- |
+| Open the shop's page | 3, at most once a minute for each web server, however many visitors | 0 | |
+| The same, when the copy is older than its time: the function makes a new one | 5 in the function, and the products changed since (1 when none) | 1 | |
+| Send an order of 3 products | 8 (5 and one for each product) | 4 | 974 ms |
+| Accept | 4 | 3 | 964 ms |
+| Ready, or On the way | 4 | 2 | 797 ms |
+| Delivered, picked up, refused or cancelled | 4 (3 when the customer cancels, and 1 to find the order) | 4 | 774 ms |
+| Customer opens an order | 2 | 0 | 954 ms |
+| My orders, whatever their number | 1 | 0 | 419 ms |
+| The shop opens its list | 1, and one for each order to handle | 0 | 377 ms |
+| The timer, every 5 minutes, for all shops together | 1 when nothing is due, otherwise 4 for each order it cancels | 4 for each | |
+
+A whole delivery costs about 24 reads and 15 writes in `zebron-pos`, before anybody looks at a page again. Sending and answering also read the person, the shop's managers and their notification choices, and write the notifications, in the main database: not in this table.
+
+The numbers are counted in the code. Cloud Monitoring confirmed the one for Accept (4 and 3); in the other minutes other tests were using the same database, so their counts say nothing about one action. The times are one call each, not an average, and not from Cameroon.
+
+An order without an answer was cancelled 66 seconds after its 15 minutes: the timer runs every 5 minutes, so up to 5 minutes late is normal.
 
 ## 8. Not built
 
@@ -106,3 +125,4 @@ Not measured yet.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2027-01-02 | Zebron platform team (written with Claude) | First version, for building parts A and B on staging |
+| 0.2 | 2027-01-02 | Zebron platform team (written with Claude) | Section 7: what each action costs, measured on staging |

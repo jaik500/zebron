@@ -39,7 +39,7 @@ import { ShopOrdersService } from './shop-orders.service';
           <ol class="space-y-3" data-testid="order-steps">
             @for (step of steps(); track $index) {
               <li class="flex gap-3" [class.opacity-60]="!step.at">
-                <mat-icon aria-hidden="true" [class]="step.at ? 'text-brand' : 'text-slate-400'">{{ step.at ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
+                <mat-icon aria-hidden="true" [class]="step.at ? '!text-brand' : '!text-slate-400'">{{ step.at ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
                 <span class="text-sm"><span class="block font-semibold text-navy">{{ step.label }}</span>@if (step.at) { <span class="text-slate-600">{{ time(step.at) }}</span> }</span>
               </li>
             }
@@ -77,8 +77,8 @@ import { ShopOrdersService } from './shop-orders.service';
     </main>
   `,
   styles: `
-    .button { display: inline-flex; min-height: 2.75rem; flex: 1 1 9rem; align-items: center; justify-content: center; border: 1px solid var(--color-slate-300); border-radius: 999px; background: var(--color-white); padding: 0 1rem; font-size: 0.875rem; font-weight: 600; }
-    .button:not(.main):not(.text-red-800) { color: var(--color-navy); }
+    .button { display: inline-flex; min-height: 2.75rem; flex: 1 1 9rem; align-items: center; justify-content: center; border: 1px solid var(--border-color-slate-300, var(--color-slate-300)); border-radius: 999px; background: var(--background-color-white, var(--color-white)); padding: 0 1rem; font-size: 0.875rem; font-weight: 600; }
+    .button:not(.main):not(.text-red-800) { color: var(--text-color-navy, var(--color-navy)); }
     .button.main { border-color: var(--color-brand); background: var(--color-brand); color: #fff; }
     .button:disabled { opacity: 0.55; }
   `,
