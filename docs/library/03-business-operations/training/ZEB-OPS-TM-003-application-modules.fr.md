@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.101
+version: 1.102
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -862,6 +862,35 @@ est-elle gardée après **Désactiver** ? (30 jours.)
 
 *Erreur fréquente :* configurer le vrai magasin dans la démo. Montrez d’abord la
 bande jaune, à chaque fois.
+
+**Quatrième partie : les employés et les tâches dans la démo (staging seulement, 10 minutes)**
+
+*Pour :* les formateurs et l’assistance. À la fin, vous pouvez montrer à un gestionnaire à
+quoi servent Employés et Mon travail, sans les données d’une vraie personne.
+
+*Il faut :* une organisation de démonstration dont la démo est activée, avec **Employés** et
+**Mon travail** cochés sous **Admin → Control Center → Applications → Espace de démo**.
+
+1. Comme propriétaire : **Administration → Démo → Mon travail**. Sous **Aujourd’hui**,
+   montrez la tâche en retard, ouvrez-la et marquez-la comme faite.
+2. **Mon équipe** : Issa Exemple est bloqué ; lisez pourquoi. Donnez une tâche à Awa Exemple
+   pour demain.
+3. **Administration → Démo → Employés** : ouvrez Mireille Exemple et cochez **Point de fin de
+   première semaine**. Appuyez sur **Intégration** pour voir qui commence bientôt.
+
+![Mon équipe dans la démo : une personne est bloquée, une autre est en retard](/images/guide/demo/work-team.fr.png)
+
+*Exercice :* passez la tâche bloquée d’Issa à Bruno Exemple, puis **Recommencer**. Qui l’a
+maintenant ? (De nouveau Issa.)
+
+*Vérification :* 1. Awa reçoit-elle un message ? (Non. Elle est inventée, et une démo ne
+prévient personne.) 2. Pourquoi n’y a-t-il pas de salaire ? (Des chiffres inventés pourraient
+passer pour un conseil.) 3. Qui verrait le salaire sur une vraie fiche ? (Seulement les
+propriétaires et les administrateurs.) 4. Le client peut-il publier une offre d’emploi depuis
+la démo ? (Non : ZPLT-DEM-001. Les offres sont publiques.)
+
+*Erreur fréquente :* saisir un vrai collègue comme employé de la démo. Utilisez des noms
+inventés.
 
 ## Module 12. Rendez-vous
 
@@ -2273,3 +2302,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.99 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
 | 1.100 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : la caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.101 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |
+| 1.102 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11 : les employés et les tâches dans la démo (staging seulement). Approbation du propriétaire nécessaire |

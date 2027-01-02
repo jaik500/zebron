@@ -36,20 +36,32 @@ import {syncPosTenant} from "../pos-tenants";
 import {DEMO_KEEP_DAYS, DEMO_UNUSED_DAYS, dailyStep, demoIdOf, isBusy, isDemoOrganization, realIdOf, statusOf} from "./demo-core";
 import {DemoLanguage, INVENTORY_SET_VERSION, fillInventory} from "./demo-inventory";
 import {POS_SET_VERSION, fillPos} from "./demo-pos";
+import {EMPLOYEES_SET_VERSION, WORK_SET_VERSION, fillEmployees, fillWork, giveOwnTasks} from "./demo-work";
 import {millis, recordOf, spaceRef, syncMembers} from "./demo-members";
 
 const ADMIN_RANK = 4;
 const ID = /^[A-Za-z0-9_-]{1,120}$/;
 const DAY = 86_400_000;
 
-/** One example set for each application, in the order they are filled: the only place a new one is added. */
-export const DEMO_SETS: Record<string, {version: number; fill: (home: Home, language: DemoLanguage, currency: string, shopId: string) => Promise<void>}> = {
+/**
+ * One example set for each application, in the order they are filled: the only place a new one is added.
+ * `everywhere`: a page every organization has, so there is no application to switch on.
+ */
+export const DEMO_SETS: Record<string, {version: number; everywhere?: true; fill: (home: Home, language: DemoLanguage, currency: string, shopId: string) => Promise<void>}> = {
   "assets-inventory": {version: INVENTORY_SET_VERSION, fill: fillInventory},
   "pos": {version: POS_SET_VERSION, fill: fillPos},
+  "employees": {version: EMPLOYEES_SET_VERSION, everywhere: true, fill: fillEmployees},
+  "work": {version: WORK_SET_VERSION, everywhere: true, fill: fillWork},
 };
 
-/** The applications this environment offers. The demo till has no web address on zebron.org yet, so it is not offered there (pos-address.ts, DEMO_POS_URLS). */
-export const offeredSets = (production = isProduction()): string[] => Object.keys(DEMO_SETS).filter((id) => !(production && id === "pos"));
+/**
+ * Not on zebron.org yet: the demo till has no web address there (pos-address.ts, DEMO_POS_URLS);
+ * Employees and My work wait for the owner's word.
+ */
+const STAGING_ONLY = ["pos", "employees", "work"];
+
+/** The applications this environment offers. */
+export const offeredSets = (production = isProduction()): string[] => Object.keys(DEMO_SETS).filter((id) => !(production && STAGING_ONLY.includes(id)));
 
 /** Documents outside the demo's own folders that carry its organizationId. */
 const LOOSE_COLLECTIONS = ["organizationMemberships", "organizationInvitations", "organizationServiceRequests", "supportTickets"];
@@ -102,7 +114,7 @@ async function writeOrganization(organizationId: string, demoId: string, languag
 
 async function writeApplications(demoId: string, applications: string[]): Promise<void> {
   const batch = getFirestore().batch();
-  for (const applicationId of ["core", ...applications]) {
+  for (const applicationId of ["core", ...applications.filter((id) => !DEMO_SETS[id].everywhere)]) {
     batch.set(organizationRef(demoId).collection("applications").doc(applicationId), {
       applicationId, organizationId: demoId, status: "active", version: 1, provisioningStrategy: "default", configuration: {}, provisioningError: null,
       activatedAt: FieldValue.serverTimestamp(), activatedBy: "demo", provisionedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp(),
@@ -192,7 +204,7 @@ async function statusFor(organizationId: string): Promise<Record<string, unknown
   return {
     available: platform.on && platform.applications.length > 0, applications: platform.applications, demoId: demoIdOf(organizationId),
     // What this demo was filled with: an application opened later comes in with Start again.
-    included: status === "on" ? Object.keys(data?.sets ?? {}) : platform.applications,
+    included: status === "on" ? Object.keys(DEMO_SETS).filter((id) => id in (data?.sets ?? {})) : platform.applications,
     // A filling that stopped half way shows as off: switching on again starts it from the beginning.
     status: status === "filling" && !isBusy(record, Date.now()) ? "off" : status,
     filledAt: iso(data?.filledAt), allowStaff: data?.allowStaff === true, offAt: iso(data?.offAt),
@@ -289,7 +301,11 @@ export const demoSpaceAction = onCall({region: "us-central1", memory: "512MiB", 
   case "allowStaff": {
     const allowStaff = input.allow === true;
     await spaceRef(organizationId).set({organizationId, allowStaff}, {merge: true});
-    if (statusOf(recordOf((await spaceRef(organizationId).get()).data())) === "on") await syncMembers(organizationId, allowStaff, true);
+    if (statusOf(recordOf((await spaceRef(organizationId).get()).data())) === "on") {
+      await syncMembers(organizationId, allowStaff, true);
+      const space = await spaceRef(organizationId).get();
+      if (allowStaff && space.get("sets.work")) await giveOwnTasks(demoIdOf(organizationId), space.get("language") === "fr" ? "fr" : "en");
+    }
     await note(organizationId, caller, "staff", `Staff ${allowStaff ? "may" : "may no longer"} enter the demo`);
     break;
   }

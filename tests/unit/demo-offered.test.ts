@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { DEMO_SETS, offeredSets } from "../../functions/src/demo/demo-space";
 
 describe("the applications offered in a demo", () => {
-  it("leaves the till out on zebron.org, and offers everything on staging", () => {
+  it("leaves the till, Employees and My work out on zebron.org, and offers everything on staging", () => {
     expect(offeredSets(true)).toEqual(["assets-inventory"]);
     expect(offeredSets(false)).toEqual(Object.keys(DEMO_SETS));
   });

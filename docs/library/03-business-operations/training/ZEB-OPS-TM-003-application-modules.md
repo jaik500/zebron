@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.101
+version: 1.102
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -812,6 +812,32 @@ owner ticks it.) Can a customer move a product from the demo to the real shop?
 
 *Common mistake:* setting up the real shop inside the demo. Show the yellow band
 first, every time.
+
+**Fourth part: employees and tasks in the demo (staging only, 10 minutes)**
+
+*For:* trainers and support. At the end you can show a manager how Employees and My work
+help, without a real person's data.
+
+*Needs:* a demo organization whose demo is on, with **Employees** and **My work** ticked
+under **Admin → Control Center → Applications → Demo space**.
+
+1. As owner: **Administration → Demo → My work**. Under **Today**, show the late task, open
+   it and mark it as done.
+2. **My team**: Issa Exemple is blocked; read why. Give a task to Awa Exemple for tomorrow.
+3. **Administration → Demo → Employees**: open Mireille Exemple and tick **First-week
+   check-in**. Press **Onboarding** to see who starts soon.
+
+![My team in the demo: one person is blocked, one is late](/images/guide/demo/work-team.en.png)
+
+*Exercise:* move the blocked task from Issa to Bruno Exemple, then **Start again**. Who has it
+now? (Issa again.)
+
+*Check:* 1. Does Awa get a message? (No. She is invented, and a demo tells nobody.) 2. Why
+is there no pay? (Invented figures could be taken for advice.) 3. Who would see pay on a real
+record? (Owners and administrators only.) 4. Can the customer post a job from the demo? (No:
+ZPLT-DEM-001. The job board is public.)
+
+*Common mistake:* typing a real colleague as an employee of the demo. Use invented names.
 
 ## Module 12. Appointments
 
@@ -2153,3 +2179,4 @@ switch to the class lists (whole process)".
 | 1.99 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
 | 1.100 | 2027-01-02 | Zebron platform team (written with Claude) | Module 13: the demo till (staging only). Owner approval needed |
 | 1.101 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |
+| 1.102 | 2027-01-02 | Zebron platform team (written with Claude) | Module 11: employees and tasks in the demo (staging only). Owner approval needed |
