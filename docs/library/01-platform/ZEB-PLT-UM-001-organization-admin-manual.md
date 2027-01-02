@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.62
+version: 1.63
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -967,4 +967,4 @@ reason on that page; contact Zebron.
 | 1.57 | 2027-01-01 | Zebron platform team (written with Claude) | §6: two pictures of the demo; its place in the list. Owner approval needed |
 | 1.58 | 2027-01-01 | Zebron platform team (written with Claude) | §6: the demo is on zebron.org, once Zebron has opened it. Owner approval needed |
 | 1.59 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the demo page names its applications. Owner approval needed |
-| 1.62 | 2027-01-02 | Zebron platform team (written with Claude) | §14: the card Your data opens and closes. Owner approval needed |
+| 1.63 | 2027-01-02 | Zebron platform team (written with Claude) | §14: the card Your data opens and closes. Owner approval needed |
