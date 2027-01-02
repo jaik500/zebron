@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.69
+version: 1.70
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -95,6 +95,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Risk It or Keep It | Eight questions, each harder; keep the points or risk them; a ranking each week. 15 and over | Signed-in people | /community/risk-it | S | 9 | UM-003 §9 |
 | Market | Members sell goods; no payment on Zebron | Sellers 18+ | /market | ✔ | 10 | UM-003 §7 |
 | Adjust photo (Market) | Crop, zoom, turn or show the whole photo of an item, before or after publishing | Sellers 18+ | /market/sell, My items → Edit | ✔ | 10 | UM-003 §7 |
+| Order from a shop, **My orders** | Basket, delivery or pickup, steps, 4-digit code; no payment on Zebron | Signed-in people of 18+ | The shop's link; /orders | **S** | 13 | UM-003 §7 |
 | Services | Members offer services; no payment on Zebron | Sellers 15+ in Cameroon, 18+ elsewhere | /services | ✔ | 10 | UM-003 §7 |
 | Reviews of Market sellers and services | Stars and texts from buyers and clients; the seller says who bought an item; replies, reports | People who bought, or wrote and got an answer; sellers reply; Zebron moderates | Seller's shop, service page, Messages; /admin/reviews | ✔ | 10 | UM-003 §7, UM-001 §12, UM-002 §10 |
 
@@ -125,6 +126,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Your data: export and delete the inventory (POS had it already) | A zip of everything with the photos; deletion after 30 days, cancelled at any time before | Owner and administrators export; only an owner deletes | **Administration → Your data** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §14 |
 | Demo space | A second organization with invented data to try Assets & Inventory; on, off, start again; free | Owner, administrators; managers may enter, staff if the owner allows it | **Administration → Demo** | ✔ | 11 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Demo till | The demo's own till at its own web address: prices, 30 days of sales; works offline; never touches the real shop | The same people as the demo space; staff when the owner allows it | In the demo: **Zebron POS → Open Zebron POS** | **S** | 13 | POS manual §4 |
+| Online orders of a shop | The shop chooses products, hours and districts; customers order on their phone; accept, refuse, ready, code. Paid directly to the shop | Managers and above; Zebron switches it on | **Zebron POS → Online orders** | **S** | 13 | UM-001 §5 |
 | Application access | Choose the lowest role that may see, open, change and delete in Zebron POS and Assets & Inventory; stricter than the role rules, never wider | Owner, administrators | **Administration → Application access** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Approved tills and **Can use the till** | One approved device per till; a tick for each Staff person who sells; late sales are marked for review | Managers approve; owner and administrators switch the check on | Till: **Tills**; **Administration → Staff & Access Management** | ✔ | 13 | POS manual §10 |
 | Report a problem from the till | Printer, scanner, payment, price: a ticket to the shop's managers without losing the sale; waits on the till without internet | Everyone at the till; managers answer, or choose Zebron Support | Till: **⋮ → Report a problem**; **Administration → Support Tickets** | ✔ | 13 | POS manual §17 |
@@ -253,4 +255,5 @@ For organizations:
 | 1.66 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
 | 1.67 | 2027-01-02 | Zebron platform team (written with Claude) | Demo till (staging only). Owner approval needed |
 | 1.68 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |
-| 1.69 | 2027-01-02 | Zebron platform team (written with Claude) | Home page designs (staging only). Owner approval needed |
+| 1.69 | 2027-01-02 | Zebron platform team (written with Claude) | Online orders of a shop (staging only). Owner approval needed |
+| 1.70 | 2027-01-02 | Zebron platform team (written with Claude) | Home page designs (staging only). Owner approval needed |

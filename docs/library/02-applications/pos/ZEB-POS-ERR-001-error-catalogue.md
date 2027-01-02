@@ -3,7 +3,7 @@ id: ZEB-POS-ERR-001
 title: "Zebron POS: Error catalogue"
 application: Zebron POS
 type: Error catalogue
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -145,7 +145,7 @@ clear the browser's data on a till with unsent sales.**
 
 ## ZPOS-DEM-001 to 003: The demo till
 
-On staging only (ZEB-PLT-ARC-011, phase 2). The demo till has its own web address.
+ZEB-PLT-ARC-011, phase 2. The demo till has its own web address: https://zebron-pos-demo.web.app.
 
 | ID | Message | Cause | What to do |
 | --- | --- | --- | --- |
@@ -212,3 +212,4 @@ On staging only (ZEB-PLT-ARC-011, phase 2). The demo till has its own web addres
 | 0.2 | 2026-12-28 | Zebron platform team (written with Claude) | The messages of the approved tills are on the live till |
 | 0.3 | 2026-12-31 | Zebron platform team (written with Claude) | ZPOS-SYNC-001, ZPOS-SYNC-002, ZPOS-PRN-001 and ZPOS-NET-001: messages that had no ID, for reports of a problem (ZEB-POS-ARC-004), on staging |
 | 0.4 | 2027-01-02 | Zebron platform team (written with Claude) | ZPOS-DEM-001 to 003: the demo till, on staging |
+| 0.5 | 2027-01-02 | Zebron platform team (written with Claude) | ZPOS-DEM-001 to 003 are on zebron.org (ZEB-PLT-RN-188) |

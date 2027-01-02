@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.69
+version: 1.70
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-23
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -97,6 +97,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Tu gardes ou tu risques ? | Huit questions, de plus en plus difficiles ; garder ses points ou les risquer ; un classement chaque semaine. 15 ans et plus | Personnes connectées | /community/risk-it | S | 9 | UM-003 §9 |
 | Marché | Des membres vendent des biens ; aucun paiement sur Zebron | Vendeurs de 18 ans et plus | /market | ✔ | 10 | UM-003 §7 |
 | Ajuster la photo (Marché) | Recadrer, zoomer, tourner ou montrer toute la photo d’un article, avant ou après la publication | Vendeurs de 18 ans et plus | /market/sell, Mes articles → Modifier | ✔ | 10 | UM-003 §7 |
+| Commander dans une boutique, **Mes commandes** | Panier, livraison ou retrait, étapes, code à 4 chiffres ; aucun paiement sur Zebron | Personnes connectées de 18 ans et plus | Le lien de la boutique ; /orders | **S** | 13 | UM-003 §7 |
 | Services | Des membres proposent des services ; aucun paiement sur Zebron | Vendeurs de 15 ans et plus au Cameroun, 18 ailleurs | /services | ✔ | 10 | UM-003 §7 |
 | Avis sur les vendeurs du Marché et les services | Étoiles et textes des acheteurs et des clients ; le vendeur indique qui a acheté ; réponses, signalements | Personnes qui ont acheté, ou écrit et reçu une réponse ; les vendeurs répondent ; Zebron modère | Boutique du vendeur, page du service, Messages ; /admin/reviews | ✔ | 10 | UM-003 §7, UM-001 §12, UM-002 §10 |
 
@@ -127,6 +128,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Vos données : exporter et supprimer l’inventaire (le POS l’avait déjà) | Un zip avec tout et les photos ; suppression après 30 jours, annulable jusque-là | Propriétaire et administrateurs exportent ; seul un propriétaire supprime | **Administration → Vos données** | ✔ | 17 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §14 |
 | Démo | Une deuxième organisation avec des données inventées pour essayer Équipements et inventaire ; activer, désactiver, recommencer ; gratuit | Propriétaire, administrateurs ; les gestionnaires peuvent y entrer, le personnel si le propriétaire le permet | **Administration → Démo** | ✔ | 11 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §6 |
 | Caisse de démo | La caisse de la démo, à sa propre adresse web : des prix, 30 jours de ventes ; marche hors ligne ; ne touche jamais le vrai magasin | Les mêmes personnes que la démo ; le personnel si le propriétaire le permet | Dans la démo : **Zebron POS → Ouvrir Zebron POS** | **S** | 13 | Manuel POS §4 |
+| Commandes en ligne d’une boutique | La boutique choisit produits, heures et quartiers ; les clients commandent sur leur téléphone ; accepter, refuser, prête, code. Payée directement à la boutique | Gestionnaires et au-dessus ; Zebron l’active | **Zebron POS → Commandes en ligne** | **S** | 13 | UM-001 §5 |
 | Accès aux applications | Choisir le rôle le plus bas qui peut voir, ouvrir, modifier et supprimer dans Zebron POS et Équipements et inventaire ; plus strict que les rôles, jamais plus large | Propriétaire, administrateurs | **Administration → Accès aux applications** | ✔ | 17 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §6 |
 | Caisses approuvées et **Peut utiliser la caisse** | Un appareil approuvé par caisse ; une coche pour chaque membre du personnel qui vend ; les ventes tardives sont à vérifier | Les gestionnaires approuvent ; propriétaire et administrateurs activent le contrôle | Caisse : **Caisses** ; **Administration → Personnel et accès** | ✔ | 13 | Manuel POS §10 |
 | Signaler un problème depuis la caisse | Imprimante, lecteur, paiement, prix : un ticket aux gestionnaires du magasin sans perdre la vente ; il attend sur la caisse sans internet | Tout le monde à la caisse ; les gestionnaires répondent, ou choisissent Zebron Support | Caisse : **⋮ → Signaler un problème** ; **Administration → Demandes d’assistance** | ✔ | 13 | Manuel POS §17 |
@@ -256,4 +258,5 @@ les organisations :
 | 1.66 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
 | 1.67 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.68 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |
-| 1.69 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Présentation de la page d’accueil (test seulement). Approbation du propriétaire nécessaire |
+| 1.69 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Commandes en ligne d’une boutique (staging seulement). Approbation du propriétaire nécessaire |
+| 1.70 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Présentation de la page d’accueil (test seulement). Approbation du propriétaire nécessaire |
