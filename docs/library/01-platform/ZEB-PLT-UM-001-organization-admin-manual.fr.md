@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.60
+version: 1.61
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2027-01-01
 created: 2026-12-05
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-02
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -247,6 +247,41 @@ de la carte **Rendez-vous** → **Page de réservation** → **Site web (faculta
 ![Une page de réservation vue par une personne connectée : la barre de Zebron, puis l'entreprise](/images/guide/appointments/booking-signed-in.fr.png)
 
 ![La page de réservation sur téléphone : le menu ⋮ avec Appeler et la liste Langue](/images/guide/appointments/booking-phone-menu.fr.png)
+
+### Commandes en ligne (gestionnaires et au-dessus, en staging seulement)
+
+Les clients choisissent les produits de votre boutique sur leur téléphone ; vous livrez
+avec vos propres livreurs ou ils viennent les chercher, et ils vous paient directement.
+Zebron active cette fonction pour chaque organisation. Zebron POS doit être utilisé.
+
+**Préparer :** **Zebron POS → Commandes en ligne → Paramètres**.
+
+1. Le nom, le téléphone, le quartier et la ville de la boutique, et les heures
+   d’ouverture pour les commandes.
+2. **Retrait et livraison** : permettez le retrait, et ajoutez chaque quartier avec le
+   prix de la livraison et la plus petite commande.
+3. **Produits que les clients peuvent commander** : 300 au plus. Les noms, les prix et
+   les images viennent de Zebron POS. Les produits au poids, sans prix, l’alcool, le
+   tabac et les médicaments ne sont pas possibles. Cochez la phrase sous la liste.
+4. Cochez **Recevoir des commandes**, puis **Enregistrer**. Partagez le lien, ou
+   imprimez le code QR.
+
+![Les quartiers où la boutique livre, avec le prix et la plus petite commande](/images/guide/shop-orders/settings.fr.png)
+
+**Répondre :** dans **À traiter**, **Accepter** avec les minutes nécessaires ou
+**Refuser** avec une raison, dans les 15 minutes de vos heures d’ouverture. Sinon la
+commande s’annule toute seule. Ensuite **La commande est prête**, **Elle part avec…**
+pour une livraison, et **Remise : taper le code** avec les 4 chiffres du client.
+
+![Une nouvelle commande avec les boutons Accepter et Refuser](/images/guide/shop-orders/answer.fr.png)
+
+- **Enregistrez la vente à la caisse** quand vous remettez la commande : une commande
+  ne change pas encore le stock ni les ventes toute seule.
+- **Mettre en pause** arrête tout de suite les nouvelles commandes.
+- **Bloquer ce client** se trouve dans **Commandes terminées**.
+- Les clients voient **Disponible** ou non, jamais combien vous en avez.
+- Une commande acceptée que personne ne termine s’annule après 7 jours. Les
+  coordonnées du client sont supprimées 90 jours après la fin.
 
 ### La page À propos de nous (À propos de notre école)
 
@@ -1061,3 +1096,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.58 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la démo est sur zebron.org, une fois ouverte par Zebron. Approbation du propriétaire nécessaire |
 | 1.59 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la page de la démo nomme ses applications. Approbation du propriétaire nécessaire |
 | 1.60 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la caisse dans la démo (en test). Approbation du propriétaire nécessaire |
+| 1.61 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : les commandes en ligne d’une boutique (staging seulement). Approbation du propriétaire nécessaire |

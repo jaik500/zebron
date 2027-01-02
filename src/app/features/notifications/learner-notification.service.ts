@@ -76,7 +76,7 @@ export const NOTIFICATION_KINDS: Record<LearnerNotificationKind, { icon: string;
   quiz: { icon: 'quiz', classes: 'bg-teal-50 text-brand' },
   work: { icon: 'task_alt', classes: 'bg-teal-50 text-brand' },
   // Shop orders: for the customer, and for the shop's managers.
-  orders: { icon: 'shopping_basket', classes: 'bg-amber-50 text-amber-700' },
+  orders: { icon: 'shopping_cart', classes: 'bg-amber-50 text-amber-700' },
   other: { icon: 'notifications', classes: 'bg-slate-100 text-slate-700' },
 };
 

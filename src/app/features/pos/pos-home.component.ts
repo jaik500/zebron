@@ -74,7 +74,7 @@ import { posAddress } from './pos-address';
             <h2 class="text-lg font-semibold text-slate-900">{{ 'Online orders' | t }}</h2>
             <p class="mt-1 text-sm text-slate-600">{{ 'Customers choose your products on their phone, and you deliver or they pick up. You are paid directly.' | t }}</p>
             <a mat-stroked-button class="mt-3" [routerLink]="['/partner/org', organizationId, 'shop-orders']" data-testid="online-orders">
-              <mat-icon>shopping_basket</mat-icon>
+              <mat-icon>shopping_cart</mat-icon>
               {{ 'Online orders' | t }}
             </a>
           </section>

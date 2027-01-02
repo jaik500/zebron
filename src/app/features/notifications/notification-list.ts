@@ -22,7 +22,7 @@ export const NOTIFICATION_APPS: readonly { key: NotificationSource; label: strin
   { key: 'helpdesk', label: 'Help desk', icon: 'support_agent' },
   { key: 'support', label: 'Support requests', icon: 'contact_support' },
   { key: 'appointments', label: 'Appointments', icon: 'event' },
-  { key: 'orders', label: 'Shop orders', icon: 'shopping_basket' },
+  { key: 'orders', label: 'Shop orders', icon: 'shopping_cart' },
   { key: 'other', label: 'Zebron', icon: 'notifications' },
 ];
 

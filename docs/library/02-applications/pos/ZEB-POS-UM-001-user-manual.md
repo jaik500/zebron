@@ -3,13 +3,13 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.20
+version: 1.21
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-31
 created: 2026-12-05
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-02
 next_review: 2027-06-05
 classification: Public
 language: en
@@ -249,6 +249,14 @@ till** returns to your sale, which is kept.
 
 To stop a sale, click **Cancel sale** and confirm. Cancelled sales and removed
 lines are recorded in the manager's **Journal**.
+
+### An order from your online page (being tested)
+
+Some shops receive orders on their page in Zebron. The till does not show them yet. When
+the manager hands an order over, **sell it at the till like any other sale**: the same
+products, and the payment the customer makes. Add the delivery fee only if your manager
+tells you how. Without this sale, stock and money of the day are wrong. How managers
+answer orders is in ZEB-PLT-UM-001 §5.
 
 ## 7. Taking payment
 
@@ -697,3 +705,4 @@ click **Send now**.
 | 1.18 | 2026-12-31 | Zebron platform team (written with Claude) | §5 and §17: **Report a problem** from the till (being tested). Approved by the Zebron owner on 31 December 2026 |
 | 1.19 | 2026-12-31 | Zebron platform team (written with Claude) | §17: **Report a problem** from the till is released (ZEB-PLT-RN-161). Approved by the Zebron owner on 31 December 2026 |
 | 1.20 | 2027-01-02 | Zebron platform team (written with Claude) | §4: practising in the demo till (being tested). Owner approval needed |
+| 1.21 | 2027-01-02 | Zebron platform team (written with Claude) | §6: selling an online order (staging only). Owner approval needed |

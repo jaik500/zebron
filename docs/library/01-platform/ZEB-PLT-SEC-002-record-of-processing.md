@@ -3,7 +3,7 @@ id: ZEB-PLT-SEC-002
 title: "Record of processing: what Zebron stores, where, why and for how long"
 application: Platform
 type: Security
-version: 0.18
+version: 0.19
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -82,6 +82,7 @@ facts to confirm in the Google Cloud console before the record is approved.
 | Demo space (`demoSpaces`; an organization `demo_…` with its own records and files) | Invented people and products. The accounts of the owner, administrators and managers (and staff, if the owner allows it) with their role; whatever somebody types there, which the page asks not to be real | `(default)` and `zebron-pos` | 30 days after it is switched off; switched off after 60 days without use. Then deleted completely, with its files. The demo till (staging only) also keeps its sales and a copy of its data on each tablet, at its own web address; they are removed when that tablet is next online after **Start again** or **Switch off** |
 | About us / About our school (`aboutSections`, `aboutVersions`, `aboutViews` of the organization; photos in Storage `organizations/{id}/about/staff/`) | Names, jobs, responsibilities and photos of staff, as the organization writes them; names of the editors and of who published. No pupil's name and no photo in which a pupil can be recognized: the page says so, Zebron does not check it | `(default)`, US, and Storage | While the organization uses Zebron. A deleted section, with its photos and versions: 30 days, then removed the next time an editor opens the page |
 | Zebron POS (`stores`, `registers`, `products`, `sales`, `stockMovements`, `dayCloses`, `tillEvents`, `tillDevices`) | Cashier names; a random number and a name for each device used as a till, who approved it and when it was last online; customer name or phone if the cashier records them on a sale | `zebron-pos`, Paris | Until an owner asks for deletion (Administration → Your data), then 30 days; export files 7 days. The deletion record (who, when, how many) is kept as proof |
+| Shop orders (`shopOrders`, `shopCustomers`, `shopTimers`; staging only) | The customer's name, telephone number, district, landmark and note; what they ordered, when, and how they pay; that they said they are 18 or older; first name of the delivery person; first name of a blocked customer. Seen by the customer and the shop's managers; not by Zebron administrators in the application | `zebron-pos`, Paris. Notifications under the bell, in `(default)`, US, name the order and the shop, and for managers the district and total | Name, number, district of the customer, landmark, note and account leave the order 90 days after it ends, or when the account is deleted (an open order is then cancelled). Products and amounts stay with the shop. A blocked customer: until unblocked |
 | Zebron Assets & Inventory (`cis` with their history, `returns`, `requests`, orders, counts and the other collections of `tenants/{org}`; photos in Storage) | Names of employees who have equipment, of people who ask, approve and count, and of supplier contacts; photos of equipment | `zebron-pos`, Paris; photos in Storage | Until an owner asks for deletion (Administration → Your data), then 30 days; export files 7 days. A former employee's name is removed with their employee record. The deletion record is kept as proof |
 | Appointments, Mailbox and business records (`requests`, `registrations`, `businesses`, `businessTransactions`, `businessDocuments`, `businessCompliance`, mail) | Customers' names, contact details, appointment and message contents, documents | `(default)`, US, and Storage | As the organization decides (phase 4) |
 
@@ -140,3 +141,4 @@ an authorization), and should more of the data move to europe-west9?
 | 0.16 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space (staging only) |
 | 0.17 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org |
 | 0.18 | 2027-01-02 | Zebron platform team (written with Claude) | The demo till keeps its data on the tablet (staging only) |
+| 0.19 | 2027-01-02 | Zebron platform team (written with Claude) | Shop orders (staging only). Owner approval needed |

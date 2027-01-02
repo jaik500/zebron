@@ -69,7 +69,7 @@ const SEARCH_FROM = 12;
                     @if (good.h) {
                       <img [src]="picture(good)" alt="" loading="lazy" decoding="async" class="h-full w-full object-contain" />
                     } @else {
-                      <mat-icon aria-hidden="true" class="!h-9 !w-9 !text-[36px] text-brand">shopping_basket</mat-icon>
+                      <mat-icon aria-hidden="true" class="!h-9 !w-9 !text-[36px] text-brand">shopping_cart</mat-icon>
                     }
                   </div>
                   <div class="flex flex-1 flex-col p-2.5">

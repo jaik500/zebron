@@ -109,7 +109,7 @@ export class NotificationSettingsComponent implements OnInit {
     { key: 'messages', icon: 'chat', label: 'Messages', hint: 'New chat messages.' },
     { key: 'support', icon: 'support_agent', label: 'Support requests', hint: 'Replies and status changes on your requests.' },
     { key: 'bookings', icon: 'event', label: 'Bookings', hint: 'New, cancelled or moved appointments, and a reminder before yours (staff).' },
-    ...(shopOrdersOpen() ? [{ key: 'orders' as const, icon: 'shopping_basket', label: 'Shop orders', hint: 'Each step of your orders, and new orders for your shop (managers).' }] : []),
+    ...(shopOrdersOpen() ? [{ key: 'orders' as const, icon: 'shopping_cart', label: 'Shop orders', hint: 'Each step of your orders, and new orders for your shop (managers).' }] : []),
     { key: 'learning', icon: 'school', label: 'Learning', hint: 'Courses assigned, assignments, feedback, due dates and group invitations.' },
     { key: 'community', icon: 'forum', label: 'RondConnect', hint: 'Comments, replies and mentions.' },
     { key: 'jobs', icon: 'work', label: 'Job alerts', hint: 'New jobs matching your saved alerts, once a day.' },
