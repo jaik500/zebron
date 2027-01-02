@@ -133,6 +133,16 @@ const CARDS: Omit<ConfigurationFeature, 'applicationName'>[] = [
     keywords: ['quiz', 'pick a number', 'numero', 'questions', 'winners', 'gagnants', 'prize points', 'badges', 'airtime', 'rondconnect'],
   },
   {
+    key: 'risk-it',
+    applicationKey: 'core',
+    name: 'Risk It or Keep It',
+    description: 'The game in RondConnect with a ranking each week: open or close it, its questions, reports and figures.',
+    icon: 'stairs',
+    type: 'settings',
+    route: '/admin/risk-it',
+    keywords: ['game', 'jeu', 'risk it', 'risques', 'questions', 'ranking', 'classement', 'rondconnect'],
+  },
+  {
     key: 'groups-moderation',
     applicationKey: 'core',
     name: 'Groups',
