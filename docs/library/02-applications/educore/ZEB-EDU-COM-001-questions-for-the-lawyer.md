@@ -3,7 +3,7 @@ id: ZEB-EDU-COM-001
 title: "Zebron EduCore: questions for the lawyer / questions pour l’avocat"
 application: Zebron EduCore
 type: External communication
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -19,11 +19,11 @@ language: fr, en
 
 For the Zebron owner, who sends it themself. Copy the text in one language and add the greeting and
 your name. **Nothing has been sent to anyone.** The questions are those of
-ZEB-EDU-ARC-002, section 8.
+ZEB-EDU-ARC-002, section 8; questions 11 to 14 come from ZEB-EDU-ARC-003 (discipline, not built).
 
 ## Français
 
-**Objet : une application pour les écoles et les données des élèves mineurs. Dix questions**
+**Objet : une application pour les écoles et les données des élèves mineurs. Quatorze questions**
 
 Zebron prépare une application pour les écoles au Cameroun. Une école y garde ses élèves (nom, classe, matricule, date de naissance, sexe), un parent et son téléphone, les frais payés, les notes et les bulletins. Plus tard, les parents pourraient consulter les bulletins et les soldes de leurs enfants. Aujourd’hui, l’application ne contient que des élèves inventés. Aucun élève réel n’y sera inscrit avant votre avis.
 
@@ -40,11 +40,18 @@ Zebron prépare une application pour les écoles au Cameroun. Une école y garde
 9. Une école peut-elle retenir un bulletin parce que des frais sont impayés ?
 10. Si un élève signale un harcèlement : l’école ou Zebron doit-il prévenir les autorités, dans quel délai, et le signalement peut-il être anonyme ?
 
+**Plus tard, une école pourrait aussi noter la discipline : ce qui s’est passé, la mesure décidée, et si les parents ont été informés. Rien de cela n’existe aujourd’hui dans l’application.**
+
+11. Ces données sont-elles « sensibles » au sens de la loi ? Faut-il une autorisation ou l’accord d’un parent pour les conserver ?
+12. Combien de temps une école peut-elle ou doit-elle les garder ? Nous pensons à la fin de l’année scolaire pour une mesure légère, et à la fin de l’année suivante pour une mesure grave.
+13. Quels textes fixent les mesures permises, le conseil de discipline, la durée d’une exclusion et l’information des parents ? Sont-ils les mêmes pour les écoles publiques et privées ?
+14. Que peut-on écrire sur la conduite dans un bulletin, et que doit-on montrer à une famille qui demande à voir ou à corriger ces données ?
+
 Les questions 1 à 5 sont les plus urgentes. Merci d’indiquer aussi les articles de loi sur lesquels vous vous appuyez, vos honoraires et le délai de votre réponse.
 
 ## English
 
-**Subject: an application for schools and the data of pupils who are minors. Ten questions**
+**Subject: an application for schools and the data of pupils who are minors. Fourteen questions**
 
 Zebron is preparing an application for schools in Cameroon. In it a school keeps its pupils (name, class, number, date of birth, sex), one parent and their telephone, the fees paid, the marks and the report cards. Later, parents could look at their children's report cards and balances. Today the application holds invented pupils only. No real pupil will be entered before your opinion.
 
@@ -61,6 +68,13 @@ Zebron is preparing an application for schools in Cameroon. In it a school keeps
 9. May a school hold back a report card because fees are unpaid?
 10. If a pupil reports harassment: must the school or Zebron tell the authorities, within what time, and may the report be anonymous?
 
+**Later, a school could also record discipline: what happened, the measure decided, and whether the parents were told. None of this exists in the application today.**
+
+11. Is this data "sensitive" under the law? Is an authorization or a parent's agreement needed to keep it?
+12. How long may or must a school keep it? We are thinking of the end of the school year for a light measure, and the end of the next year for a serious one.
+13. Which texts set the permitted measures, the discipline council, the length of an exclusion and informing the parents? Are they the same for public and private schools?
+14. What may a report card say about conduct, and what must be shown to a family that asks to see or correct this data?
+
 Questions 1 to 5 are the most urgent. Please also name the articles of law you rely on, your fee and when you can answer.
 
 ## Articles used
@@ -72,3 +86,4 @@ Read on 31 December 2026: [Techhive Advisory](https://techhiveadvisory.africa/in
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-31 | Zebron platform team (written with Claude) | First text, after the owner accepted decision 4 of ZEB-EDU-ARC-002 |
+| 0.2 | 2027-01-01 | Zebron platform team (written with Claude) | Questions 11 to 14: discipline (plan ZEB-EDU-ARC-003). Not sent |

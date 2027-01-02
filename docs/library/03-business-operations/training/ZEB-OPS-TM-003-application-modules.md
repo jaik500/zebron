@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.97
+version: 1.99
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -113,6 +113,13 @@ notifications and your WhatsApp number".
    Cameroon**: after each region Zebron tells its capital.
 
    ![The map puzzle on a phone, with five regions in place](/images/guide/kids/map.en.png)
+
+   Riddles: open /kids/riddles, tap **10 riddles** under **Ages 4 to 7**,
+   give a wrong answer on purpose, tap **A hint**, then find the answer and read the
+   explanation. Go back and open the **Riddle of the day**: it is the same for
+   everyone and gives no stars.
+
+   ![A riddle on a phone: a picture on each answer, and the hint after a wrong one](/images/guide/kids/riddles.en.png)
 
    Zebron Stories: open /stories, find a story with **Search the stories**
    (on a phone, the magnifier), read it, tap **Listen** (it needs a
@@ -2082,3 +2089,5 @@ switch to the class lists (whole process)".
 | 1.95 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
 | 1.96 | 2027-01-01 | Zebron platform team (written with Claude) | Module 11: the demo space (staging only). Owner approval needed |
 | 1.97 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |
+| 1.98 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
+| 1.99 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |

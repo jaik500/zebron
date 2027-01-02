@@ -391,7 +391,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   letter (ages 4–7), Cameroon tour and Market sums in FCFA (8–12), and a
   jigsaw puzzle with a map of the 10 regions for both (`puzzle.ts`,
   `cameroon-map.ts`, `kids-puzzle.component.ts`,
-  drawings in `public/images/puzzle`). Children's privacy rule: no
+  drawings in `public/images/puzzle`) and riddles for both (`riddles.ts`). Children's privacy rule: no
   accounts, no typing in the games, no server calls (the search box of the
   landing page filters in the browser; `HeaderSearchComponent`, shared with
   Zebron Stories), no ads or trackers, the help
@@ -764,7 +764,7 @@ screenshot is fine).
 
 ## 12. Known issues and backlog
 
-- Demo space (ZEB-PLT-ARC-011, phase 1 on staging since 1 January 2027, not on zebron.org):
+- Demo space (ZEB-PLT-ARC-011, phase 1 on zebron.org since 1 January 2027, off until opened in the Control Center):
   an organization's own demo with invented data. Its id is `demo_` + the real
   id; `isDemoOrganization(id)` (`functions/src/demo/demo-core.ts`,
   `src/app/core/demo/demo-page.ts`) needs no read. `demoSpaceAction` and
@@ -818,7 +818,7 @@ the organization role gives nothing, except to the owner. The displayed name is 
 production the web registry and the provisioning policy keep it switched off, `adminPreview` opens it
 to platform administrators, `educoreAction` refuses everyone else, and `stagingOnly` keeps its help
 articles out. Before the first real pupil: the lawyer's opinion on Law No. 2024/017, and export and
-deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001, school home and portals ZEB-EDU-ARC-002 (accepted; attendance, timetable, reporting a concern and payment not built).
+deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001, school home and portals ZEB-EDU-ARC-002 (accepted; attendance, timetable, reporting a concern and payment not built), discipline records ZEB-EDU-ARC-003 (accepted plan, not built).
 **My work** (phase 1, live since 31 December 2026): staff and above see what they have to do at `/partner/org/{org}/work`; managers and
 team leads give tasks at `/work/team`; `/work/me` is the person's job. Pages `src/app/features/work/`; one callable
 `workAction` reads and writes `organizations/{org}/workTasks` and `workTeams` (no access rule) and gathers courses,

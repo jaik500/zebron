@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-011
 title: "Demo space: example data in every application, switched on and off (plan)"
 application: Platform
 type: Architecture
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Demo space: example data in every application, switched on and off (plan)
 
-**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is on staging since 1 January 2027, not on zebron.org; section 14 says where it differs from the plan and what was checked.
+**Status:** on 1 January 2027 the owner accepted all eight recommendations of section 10 ("Accept all"). Phase 1 is on zebron.org since 1 January 2027 (ZEB-PLT-RN-183), switched off until a platform administrator opens it; section 14 says where it differs from the plan and what was checked.
 
 ## 1. The goal
 
@@ -244,3 +244,4 @@ What the check found, all corrected:
 | 0.2 | 2027-01-01 | Zebron platform team (written with Claude) | The owner accepted the eight recommendations; phase 1 begins |
 | 0.3 | 2027-01-01 | Zebron platform team (written with Claude) | Section 14: phase 1 as built, with its differences from the plan |
 | 0.4 | 2027-01-01 | Zebron platform team (written with Claude) | Section 14: on staging, what was checked, measured and corrected |
+| 0.5 | 2027-01-01 | Zebron platform team (written with Claude) | Phase 1 is on zebron.org, switched off |
