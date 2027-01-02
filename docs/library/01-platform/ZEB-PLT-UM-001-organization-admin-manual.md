@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.63
+version: 1.64
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -438,7 +438,7 @@ is sent to anyone, and it is free.
 - **New examples: ...** on the page means that an application was added after your
   demo was prepared. **Start again** brings it in.
 - Everyone has the same role in the demo as in your organization.
-- From the demo you cannot send email, invite people or ask Zebron for a service.
+- From the demo you cannot send email, invite people, post a job or ask Zebron for a service.
 - Papers and files made in the demo say DEMO.
 - Do not type real names, prices or customers there. Nothing can be moved from
   the demo to your own organization.
@@ -451,6 +451,18 @@ in the demo. It opens at its own web address and asks you to sign in once more. 
 again** and **Switch off** also remove what each tablet kept of the demo, when it is
 online. To let cashiers practise, tick **Staff may use the demo too**. More: the Zebron
 POS manual, §4.
+
+**Employees and My work in the demo** (being tested on Zebron's test site, not on
+zebron.org yet): the invented shop has six employees and their tasks. In
+**Administration → Demo**, press **Employees** or **My work**.
+
+- **Employees:** one person is in their first week and one starts soon, so you can tick
+  onboarding steps. They have no pay, no ID, no address and no account: invented figures
+  could be taken for advice.
+- **My work → Today:** five tasks of your own, one of them late.
+- **My work → My team:** who has what, what is late and what is blocked. You can give
+  tasks to the invented people.
+- Nobody is told anything: in the demo, tasks ring no bell.
 
 ## 7. Branding (owners and administrators)
 
@@ -1011,3 +1023,4 @@ reason on that page; contact Zebron.
 | 1.61 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the till in the demo is on zebron.org. Owner approval needed |
 | 1.62 | 2027-01-02 | Zebron platform team (written with Claude) | §5: online orders of a shop (staging only). Owner approval needed |
 | 1.63 | 2027-01-02 | Zebron platform team (written with Claude) | §14: the card Your data opens and closes. Owner approval needed |
+| 1.64 | 2027-01-02 | Zebron platform team (written with Claude) | §6: Employees and My work in the demo (being tested). Owner approval needed |

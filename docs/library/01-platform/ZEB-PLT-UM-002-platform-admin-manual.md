@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.58
+version: 1.59
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -108,7 +108,8 @@ address that you can bookmark.
   nor in the numbers of organizations and use. **Zebron POS** is in the list
   too, unticked at first: the till of the demos opens at
   https://zebron-pos-demo.web.app. Ticking it does not offer the real till to
-  anybody. A demo already on gets a new application at its next **Start again**.
+  anybody. **Employees** and **My work**
+  are in the list on staging only too. A demo already on gets a new application at its next **Start again**.
 - **Settings**: one card for every admin page, grouped by application. Search
   or filter.
 - **Operational Monitoring**: system health, operational events (acknowledge
@@ -988,3 +989,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.56 | 2027-01-02 | Zebron platform team (written with Claude) | §11: Admin → Risk It or Keep It (staging only). Owner approval needed |
 | 1.57 | 2027-01-02 | Zebron platform team (written with Claude) | §4: Zebron POS in the demo space, on zebron.org. Owner approval needed |
 | 1.58 | 2027-01-02 | Zebron platform team (written with Claude) | §6: online orders for an organization (staging only). Owner approval needed |
+| 1.59 | 2027-01-02 | Zebron platform team (written with Claude) | §4: Employees and My work in the demo space (staging only). Owner approval needed |

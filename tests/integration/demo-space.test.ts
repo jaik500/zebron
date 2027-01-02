@@ -9,10 +9,13 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { deleteApp, getApps } from "../../functions/node_modules/firebase-admin/lib/app";
 import { Timestamp, getFirestore } from "../../functions/node_modules/firebase-admin/lib/firestore";
+import { companyJobAction } from "../../functions/src/company-jobs";
 import { syncDemoMember } from "../../functions/src/demo/demo-members";
 import { demoFiles, demoSpaceAction, runDemoSpaceDaily } from "../../functions/src/demo/demo-space";
+import { employeeAction } from "../../functions/src/employees";
 import { inventoryAction } from "../../functions/src/inventory/inventory-action";
 import { syncPosTenant } from "../../functions/src/pos-tenants";
+import { tellLate, workAction } from "../../functions/src/work";
 
 const deletedFiles: string[] = [];
 demoFiles.remove = async (demoId) => void deletedFiles.push(demoId);
@@ -250,6 +253,128 @@ describe("demo space", () => {
       await db().doc("platformConfig/demoSpace").set({ on: true, applications: ["assets-inventory", "pos"] });
       await call("owner", "on");
       expect((await pos().collection(`tenants/${DEMO}/stores/${await shopId()}/sales`).limit(1).get()).empty).toBe(false);
+    }, 90_000);
+  });
+
+  describe("with Employees and My work", () => {
+    /** Every record of the real organization, without its audit log (the demo's switch is noted there). */
+    const real = async () => {
+      const paths = (await everything(db().doc(`organizations/${ORG}`))).filter((path) => !path.includes("/auditLogs/")).sort();
+      return JSON.stringify(await Promise.all(paths.map(async (path) => [path, (await db().doc(path).get()).data()])));
+    };
+    const ask = (action: any, uid: string, data: Record<string, unknown>) =>
+      action.run({ auth: { uid, token: { name: uid, email: `${uid}@shop.test`, email_verified: true } }, data: { organizationId: DEMO, ...data }, rawRequest: {} }) as Promise<Result>;
+    const work = (uid: string, op: string, data: Record<string, unknown> = {}) => ask(workAction, uid, { op, ...data });
+    const employees = (uid: string, action: string, data: Record<string, unknown> = {}) => ask(employeeAction, uid, { action, ...data });
+    const keys = (value: Result) => Object.keys(value).sort();
+
+    beforeEach(async () => {
+      await Promise.all([
+        db().doc("platformConfig/demoSpace").set({ on: true, applications: ["employees", "work"] }),
+        db().doc(`organizations/${ORG}/employees/real`).set({ name: "Real person", email: "manager@shop.test", userId: "manager", jobTitle: "Real job", startDate: Timestamp.fromMillis(0), checklist: [] }),
+        db().doc(`organizations/${ORG}/workTasks/real`).set({ title: "Real task", assigneeUid: "owner", open: false, closedOn: "2020-01-01" }),
+        ...["owner", "admin", "manager", "staff", "member"].map((uid) => db().doc(`users/${uid}`).set({ displayName: `Name ${uid}` })),
+      ]);
+    });
+
+    it("fills both pages, alone and small, and switches no application on", async () => {
+      const before = await real();
+      const started = Date.now();
+      expect(await call("owner", "on")).toMatchObject({ status: "on", included: ["employees", "work"] });
+      const documents = await everything(db().doc(`organizations/${DEMO}`));
+      console.log("Employees and My work, filled in ms:", Date.now() - started, "documents:", documents.length);
+      expect(documents.length).toBeLessThan(100);
+      expect(documents.filter((path) => path.includes("/applications/"))).toEqual([`organizations/${DEMO}/applications/core`]);
+
+      const list = await employees("owner", "list");
+      expect(list.employees).toHaveLength(6);
+      expect(list.employees.map((item: Result) => item.pay)).toEqual(Array(6).fill(null));
+      // For a manager the answer has no pay at all.
+      expect((await employees("manager", "list")).employees.map((item: Result) => item.pay)).toEqual(Array(6).fill(undefined));
+
+      for (const uid of ["owner", "admin", "manager"]) {
+        const page = await work(uid, "load");
+        expect(page.missing).toEqual([]);
+        expect(page.tasks).toHaveLength(5);
+        expect(page.tasks.filter((task: Result) => task.open && task.due < page.today)).toHaveLength(1);
+        expect(page.tasks.filter((task: Result) => task.open && task.due === page.today)).toHaveLength(1);
+      }
+      const team = await work("manager", "team");
+      expect(team.teams).toHaveLength(2);
+      expect(team.people).toHaveLength(8);
+      // Nobody in the example looks like somebody who left.
+      expect(team.tasks.filter((task: Result) => task.left)).toEqual([]);
+      expect(await real()).toBe(before);
+      expect(await bells()).toBe(0);
+    }, 60_000);
+
+    it("writes the same form as the applications", async () => {
+      await call("owner", "on");
+      const saved = async (path: string) => (await db().doc(`organizations/${DEMO}/${path}`).get()).data() as Result;
+      const { employeeId } = await employees("owner", "create", { employee: { name: "New person", jobTitle: "Cashier", type: "employee", startDate: Date.now() } });
+      expect(keys(await saved("employees/demo-staff"))).toEqual(keys(await saved(`employees/${employeeId}`)));
+
+      const { task } = await work("owner", "giveTask", { assigneeUid: "demo-cashier", task: { title: "Clean the counter" } });
+      await work("owner", "editTask", { taskId: task.id, task: { title: "Clean the counters" } });
+      expect(keys(await saved("workTasks/demo-count"))).toEqual(keys(await saved(`workTasks/${task.id}`)));
+      const { team } = await work("owner", "saveTeam", { team: { name: "Mine", leadUid: "demo-staff", memberUids: ["demo-intern", "manager"] } });
+      expect(keys(await saved("workTeams/demo-till"))).toEqual(keys(await saved(`workTeams/${team.id}`)));
+    }, 60_000);
+
+    it("tells nobody, whatever is tried, and reaches nobody outside", async () => {
+      await call("owner", "on");
+      const mine = (await work("owner", "load")).tasks.find((task: Result) => task.open);
+      await work("owner", "giveTask", { assigneeUid: "manager", task: { title: "For a real colleague" } });
+      await work("owner", "giveTask", { assigneeUid: "demo-driver", task: { title: "For Issa" } });
+      await work("manager", "comment", { taskId: mine.id, text: "Hello" });
+      await work("owner", "moveTask", { taskId: mine.id, state: "blocked", reason: "No answer" });
+      // The mornings on which the example tasks become late.
+      for (const days of [-2, -1, 0, 1, 2, 3, 4, 5]) expect(await tellLate(Date.now() + days * DAY)).toBe(0);
+      expect(await bells()).toBe(0);
+
+      // A real person's address typed into the demo does not show that person a job.
+      await employees("owner", "create", { employee: { name: "Typed", jobTitle: "Cashier", type: "employee", startDate: Date.now(), email: "member@shop.test" } });
+      expect((await ask(employeeAction, "member", { action: "mine", organizationId: undefined })).records).toEqual([]);
+      expect((await ask(employeeAction, "manager", { action: "mine", organizationId: undefined })).records).toMatchObject([{ organizationId: ORG }]);
+      // Nor does the demo post on the public job board.
+      await expect(ask(companyJobAction, "owner", { action: "save", job: {} })).rejects.toThrow("ZPLT-DEM-001");
+    }, 60_000);
+
+    it("gives staff their own tasks when they are let in later, once", async () => {
+      await call("owner", "on");
+      await call("owner", "allowStaff", { allow: true });
+      const { tasks } = await work("staff", "load");
+      expect(tasks).toHaveLength(5);
+      const first = tasks.find((task: Result) => task.open && task.repeat === "none");
+      await work("staff", "moveTask", { taskId: first.id, state: "done" });
+      await call("owner", "allowStaff", { allow: false });
+      await call("owner", "allowStaff", { allow: true });
+      expect((await work("staff", "load")).tasks.find((task: Result) => task.id === first.id).state).toBe("done");
+      expect(await code(work("member", "load"))).toBe("permission-denied");
+      expect(await code(employees("staff", "list"))).toBe("permission-denied");
+    }, 60_000);
+
+    it("starts again from the examples, closes when switched off, and is deleted whole", async () => {
+      const before = await real();
+      await call("owner", "on");
+      await work("owner", "giveTask", { task: { title: "Tried it" } });
+      await work("owner", "deleteTeam", { teamId: "demo-till" });
+      const { employeeId } = await employees("owner", "create", { employee: { name: "Tried", jobTitle: "Cashier", type: "employee", startDate: Date.now() } });
+      await call("owner", "restart");
+      expect((await work("owner", "load")).tasks).toHaveLength(5);
+      expect((await work("owner", "team")).teams).toHaveLength(2);
+      const after = (await employees("owner", "list")).employees.map((item: Result) => item.id);
+      expect(after).toHaveLength(6);
+      expect(after).not.toContain(employeeId);
+
+      await call("owner", "off");
+      expect(await code(work("owner", "load"))).toBe("permission-denied");
+      expect(await code(employees("owner", "list"))).toBe("permission-denied");
+      expect(await runDemoSpaceDaily(Date.now() + 31 * DAY)).toMatchObject({ deleted: 1 });
+      expect(await everything(db().doc(`organizations/${DEMO}`))).toEqual([]);
+      expect((await db().doc(`organizations/${DEMO}`).get()).exists).toBe(false);
+      expect(await real()).toBe(before);
+      expect(await bells()).toBe(0);
     }, 90_000);
   });
 
