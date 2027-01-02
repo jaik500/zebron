@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.66
+version: 1.67
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -124,6 +124,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Factures du fournisseur, images enregistrées de la carte, « Vous avez trouvé cet objet ? » | Comparer une facture avec la commande et la livraison ; voir ce qui a changé ; page publique pour qui trouve un objet | Gestionnaires ; administrateurs pour accepter et enregistrer une image ; le propriétaire active la page | Un bon de commande ; un élément → **Carte** ; **Objets trouvés** | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §13, §15, §16 |
 | Vos données : exporter et supprimer l’inventaire (le POS l’avait déjà) | Un zip avec tout et les photos ; suppression après 30 jours, annulable jusque-là | Propriétaire et administrateurs exportent ; seul un propriétaire supprime | **Administration → Vos données** | ✔ | 17 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §14 |
 | Démo | Une deuxième organisation avec des données inventées pour essayer Équipements et inventaire ; activer, désactiver, recommencer ; gratuit | Propriétaire, administrateurs ; les gestionnaires peuvent y entrer, le personnel si le propriétaire le permet | **Administration → Démo** | ✔ | 11 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §6 |
+| Caisse de démo | La caisse de la démo, à sa propre adresse web : des prix, 30 jours de ventes ; marche hors ligne ; ne touche jamais le vrai magasin | Les mêmes personnes que la démo ; le personnel si le propriétaire le permet | Dans la démo : **Zebron POS → Ouvrir Zebron POS** | **S** | 13 | Manuel POS §4 |
 | Accès aux applications | Choisir le rôle le plus bas qui peut voir, ouvrir, modifier et supprimer dans Zebron POS et Équipements et inventaire ; plus strict que les rôles, jamais plus large | Propriétaire, administrateurs | **Administration → Accès aux applications** | ✔ | 17 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §6 |
 | Caisses approuvées et **Peut utiliser la caisse** | Un appareil approuvé par caisse ; une coche pour chaque membre du personnel qui vend ; les ventes tardives sont à vérifier | Les gestionnaires approuvent ; propriétaire et administrateurs activent le contrôle | Caisse : **Caisses** ; **Administration → Personnel et accès** | ✔ | 13 | Manuel POS §10 |
 | Signaler un problème depuis la caisse | Imprimante, lecteur, paiement, prix : un ticket aux gestionnaires du magasin sans perdre la vente ; il attend sur la caisse sans internet | Tout le monde à la caisse ; les gestionnaires répondent, ou choisissent Zebron Support | Caisse : **⋮ → Signaler un problème** ; **Administration → Demandes d’assistance** | ✔ | 13 | Manuel POS §17 |
@@ -250,3 +251,4 @@ les organisations :
 | 1.64 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.65 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : les devinettes de Zebron Kids (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.66 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Les devinettes de Zebron Kids sont sur zebron.org (ZEB-PLT-RN-184). Approbation du propriétaire nécessaire |
+| 1.67 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Caisse de démo (staging seulement). Approbation du propriétaire nécessaire |

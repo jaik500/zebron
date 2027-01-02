@@ -12,7 +12,7 @@ interface PlatformDemo {
   demosOff: number;
 }
 
-const NAMES: Record<string, string> = { 'assets-inventory': 'Zebron Assets & Inventory' };
+const NAMES: Record<string, string> = { 'assets-inventory': 'Zebron Assets & Inventory', pos: 'Zebron POS' };
 
 /** Control Center → Applications: may customers use the demo space, and with which applications (platformConfig/demoSpace). */
 @Component({
