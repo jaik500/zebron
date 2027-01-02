@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.60
+version: 1.61
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -445,8 +445,8 @@ gratuit.
 - Une démo que personne n’ouvre pendant 60 jours est désactivée ; le propriétaire
   reçoit un avis dans la cloche une semaine avant.
 
-**La caisse dans la démo** (en test sur le site d’essai de Zebron, pas encore sur
-zebron.org) : le magasin inventé a aussi une caisse, avec des prix et 30 jours de ventes.
+**La caisse dans la démo** (quand **Administration → Démo** nomme Zebron POS) :
+le magasin inventé a aussi une caisse, avec des prix et 30 jours de ventes.
 Ouvrez **Zebron POS** dans la démo. Elle s’ouvre à sa propre adresse web et demande une
 connexion de plus. **Recommencer** et **Désactiver** suppriment aussi ce que chaque
 tablette gardait de la démo, quand elle est en ligne. Pour que les caissiers s’exercent,
@@ -1061,3 +1061,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.58 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la démo est sur zebron.org, une fois ouverte par Zebron. Approbation du propriétaire nécessaire |
 | 1.59 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la page de la démo nomme ses applications. Approbation du propriétaire nécessaire |
 | 1.60 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la caisse dans la démo (en test). Approbation du propriétaire nécessaire |
+| 1.61 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la caisse dans la démo est sur zebron.org. Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.101
+version: 1.102
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -934,9 +934,9 @@ recorded under the person signed in. 2. The internet is down and the shift chang
 What do you advise? Do not sign out: every sign-in needs internet. 3. A shop asks you
 to create a cashier's password. What do you say? No: the cashier chooses it, and
 Zebron never asks for it. 4. Is there a practice mode? Not on the real till: every sale is
-real. The demo till is for practising (staging only, below).
+real. The demo till is for practising (below).
 
-**The demo till (staging only, 20 minutes)**
+**The demo till (20 minutes)**
 
 *For:* trainers and support. At the end you can show a customer the demo till, and say
 which till they are looking at.
@@ -2153,3 +2153,4 @@ switch to the class lists (whole process)".
 | 1.99 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |
 | 1.100 | 2027-01-02 | Zebron platform team (written with Claude) | Module 13: the demo till (staging only). Owner approval needed |
 | 1.101 | 2027-01-02 | Zebron platform team (written with Claude) | Risk It or Keep It (staging only). Owner approval needed |
+| 1.102 | 2027-01-02 | Zebron platform team (written with Claude) | The demo till is on zebron.org. Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.51
+version: 1.52
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -439,8 +439,8 @@ transmettez le contact au propriétaire de Zebron.
 | Où l’école écrit-elle sa mission et sa vision ? | **À propos de notre école**, sur le tableau de bord et dans les onglets d’EduCore. Le propriétaire, les administrateurs et les rédacteurs désignés l’écrivent |
 | Le personnel ne voit pas ce qui est écrit dans À propos de notre école | C’est un brouillon : le rédacteur appuie sur **Publier**. Ou la section est masquée ou réservée aux rédacteurs, ou toute la page est désactivée (**Montrer cette page au personnel**) |
 | Mon stock a disparu, ou mes chiffres sont faux, et il y a une bande jaune | La personne est dans la démo. **Aller à mon organisation**. Ce qui a été saisi dans la démo ne peut pas être déplacé |
-| La caisse de démo affiche ZPOS-DEM-001, 002 ou 003 (staging seulement) | 001 : mauvaise adresse ; utiliser le bouton sous le message. 002 : la démo est désactivée, ou le personnel n’y a pas accès. 003 : attendre une minute, puis recharger |
-| Mes ventes d’exercice ont disparu de la caisse de démo (staging seulement) | Quelqu’un a choisi **Recommencer** ou **Désactiver**. Demander si l’écran avait la bande jaune. Sans la bande, c’est la vraie caisse : à traiter en urgence |
+| La caisse de démo affiche ZPOS-DEM-001, 002 ou 003 | 001 : mauvaise adresse ; utiliser le bouton sous le message. 002 : la démo est désactivée, ou le personnel n’y a pas accès. 003 : attendre une minute, puis recharger |
+| Mes ventes d’exercice ont disparu de la caisse de démo | Quelqu’un a choisi **Recommencer** ou **Désactiver**. Demander si l’écran avait la bande jaune. Sans la bande, c’est la vraie caisse : à traiter en urgence |
 | La démo affiche ZPLT-DEM-002, 003 ou 004 | 002 : attendre une minute. 003 : **Activer** de nouveau. 004 : la démo est désactivée dans le Control Center |
 | Je ne peux pas modifier À propos de notre école (ZPLT-ABT-001) | Le propriétaire ou un administrateur désigne la personne dans **Qui peut modifier cette page** |
 | Je ne vois pas la carte **Mon travail** | Il faut le rôle Personnel ou un rôle supérieur dans cette organisation |
@@ -1043,3 +1043,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.49 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | La démo est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.50 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | La caisse de démo (staging seulement). Approbation du propriétaire nécessaire |
 | 1.51 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Tu gardes ou tu risques ? (staging seulement). Approbation du propriétaire nécessaire |
+| 1.52 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | La caisse de démo est sur zebron.org. Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.20
+version: 1.21
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -150,9 +150,7 @@ connecter.
 > Sur votre vraie caisse, chaque vente est réelle. Entraînez-vous avec un gérant,
 > qui rembourse ensuite la vente, ou dans la caisse de démo (ci-dessous).
 
-### S'entraîner dans la caisse de démo (en test)
-
-> En test sur le site d’essai de Zebron. Elle n’est pas encore sur zebron.org.
+### S'entraîner dans la caisse de démo
 
 La démo de votre organisation (Zebron, **Administration → Démo**) a sa propre caisse,
 avec un magasin inventé, des prix et 30 jours de ventes. Rien n’y est réel, et elle ne
@@ -751,3 +749,4 @@ collègue peut cliquer sur **Envoyer maintenant**.
 | 1.18 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §5 et §17 : **Signaler un problème** depuis la caisse (en test). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.19 | 2026-12-31 | Équipe plateforme Zebron (rédigé avec Claude) | §17 : **Signaler un problème** depuis la caisse est publié (ZEB-PLT-RN-161). Approuvé par le propriétaire de Zebron le 31 décembre 2026 |
 | 1.20 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : s’entraîner dans la caisse de démo (en test). Approbation du propriétaire nécessaire |
+| 1.21 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : la caisse de démo est sur zebron.org. Approbation du propriétaire nécessaire |
