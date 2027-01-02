@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.98
+version: 1.99
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -114,7 +114,7 @@ notifications and your WhatsApp number".
 
    ![The map puzzle on a phone, with five regions in place](/images/guide/kids/map.en.png)
 
-   Riddles (staging only): open /kids/riddles, tap **10 riddles** under **Ages 4 to 7**,
+   Riddles: open /kids/riddles, tap **10 riddles** under **Ages 4 to 7**,
    give a wrong answer on purpose, tap **A hint**, then find the answer and read the
    explanation. Go back and open the **Riddle of the day**: it is the same for
    everyone and gives no stars.
@@ -2090,3 +2090,4 @@ switch to the class lists (whole process)".
 | 1.96 | 2027-01-01 | Zebron platform team (written with Claude) | Module 11: the demo space (staging only). Owner approval needed |
 | 1.97 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |
 | 1.98 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
+| 1.99 | 2027-01-01 | Zebron platform team (written with Claude) | The riddles of Zebron Kids are on zebron.org (ZEB-PLT-RN-184). Owner approval needed |

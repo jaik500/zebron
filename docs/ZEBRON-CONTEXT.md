@@ -391,8 +391,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   letter (ages 4–7), Cameroon tour and Market sums in FCFA (8–12), and a
   jigsaw puzzle with a map of the 10 regions for both (`puzzle.ts`,
   `cameroon-map.ts`, `kids-puzzle.component.ts`,
-  drawings in `public/images/puzzle`) and riddles for both (`riddles.ts`,
-  staging only since 1 January 2027). Children's privacy rule: no
+  drawings in `public/images/puzzle`) and riddles for both (`riddles.ts`). Children's privacy rule: no
   accounts, no typing in the games, no server calls (the search box of the
   landing page filters in the browser; `HeaderSearchComponent`, shared with
   Zebron Stories), no ads or trackers, the help
