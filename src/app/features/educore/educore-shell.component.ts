@@ -6,6 +6,7 @@ import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterOutlet } from 
 import { filter, map } from 'rxjs';
 
 import { EDUCORE_NAME } from '../../core/config/educore-name';
+import { isDemoOrganization } from '../../core/demo/demo-page';
 import { isProductionEnvironment } from '../../core/environment/environments';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
@@ -26,10 +27,14 @@ import { SchoolFormComponent } from './settings/school-form.component';
   template: `
     <div class="mt-16 min-h-screen bg-gray-50 pb-24">
       <app-page-bar icon="school" [title]="name" [text]="name" />
-      @if (preview) {
+      @if (preview()) {
         <p class="m-0 border-b border-amber-300 bg-amber-50 px-3 py-2 text-center text-sm text-amber-900 print:hidden" role="note" data-testid="preview-note">
           <strong>{{ 'Preview for Zebron administrators only.' | t }}</strong>
           {{ 'Customers cannot see or use it. Enter invented pupils only, never a real one.' | t }}
+        </p>
+      } @else if (demo() && open() === 'pupils') {
+        <p class="m-0 border-b border-amber-300 bg-amber-50 px-3 py-2 text-center text-sm text-amber-900 print:hidden" role="note" data-testid="demo-pupils-note">
+          {{ 'Enter invented pupils only, never a real one.' | t }}
         </p>
       }
       @if (educore.state() === 'ready' && educore.school(); as school) {
@@ -113,11 +118,12 @@ export class EducoreShellComponent {
   /** The term of today; none between terms. */
   protected readonly term = computed(() => this.educore.year()?.terms.find((term) => term.startsOn <= schoolDay() && schoolDay() <= term.endsOn));
   protected readonly name = EDUCORE_NAME;
-  /** On zebron.org it is not released: only Zebron's administrators open it. */
-  protected readonly preview = isProductionEnvironment();
   private readonly i18n = inject(I18nService);
   protected readonly myRoles = computed(() => this.educore.roles().map((role) => this.i18n.t(ROLE_LABELS[role])).join(', '));
   private readonly organizationId = computed(() => this.params()?.get('organizationId') ?? '');
+  protected readonly demo = computed(() => isDemoOrganization(this.organizationId()));
+  /** On zebron.org it is not released: only Zebron's administrators open it, and customers in their demo. */
+  protected readonly preview = computed(() => isProductionEnvironment() && !this.demo());
 
   protected readonly tabs = computed(() => [
     { path: '', label: 'Home', icon: 'home' },

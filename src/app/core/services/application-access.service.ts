@@ -103,7 +103,7 @@ export class ApplicationAccessService {
     // APPLICATION ENABLEMENT
     // ----------------------------------------------------------
 
-    if (!this.applicationRegistry.isOpen(application)) {
+    if (!this.applicationRegistry.isOpen(application, normalizedOrganizationId)) {
       return this.deny(
         'application-disabled',
         application,

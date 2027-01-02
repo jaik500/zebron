@@ -3,7 +3,7 @@ id: ZEB-OPS-STR-003
 title: "Open checks: what Zebron has skipped or postponed"
 application: Business operations
 type: Strategy
-version: 0.8
+version: 0.9
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -64,7 +64,7 @@ These five are **suggestions**. The facts behind them are in the items named.
 | C07 | **Accountant.** Cameroon's tax on foreign digital companies, which our reading says can depend on the number of accounts in Cameroon, even before the first payment; and United States taxes, not studied | Whole platform | Accountant | Nothing known today | Medium: count the accounts in Cameroon now and then | Open | 2 Jan 2027 | [STR-004 §7.3](../01-platform/ZEB-PLT-STR-004-mobile-money.md) |
 | C08 | **Academic.** A French speaker reads the French courses, the stories and the main pages. A human check of machine drafts was recommended | Courses, Stories, whole site | French speaker | Nothing technically: they are published | Medium | Open. No record found, except the riddles, which are done (section 7) | 2 Jan 2027 | [French courses proposal](../../FRENCH-COURSES-PROPOSAL.md), [RN-081](../01-platform/release-notes/ZEB-PLT-RN-081-2026-12-22.md) |
 | C09 | **Legal.** The United States rule on consumer reviews, and the position in Cameroon | Reviews of courses, sellers and services | Lawyer | Nothing today | Low: add it to another letter | Open. Live since December 2026 | 2 Jan 2027 | [ARC-006](../01-platform/ZEB-PLT-ARC-006-shared-reviews-and-feedback.md) |
-| C34 | **Test.** Recent pages on a real phone: many release notes say "not tried on a real phone". Also the appointment reminder and the sound of **Listen** in the stories | Whole site, Appointments, Stories | Owner or tester, one iPhone and one Android | Nothing | Medium | Open. The demo till was tried on a real tablet on 2 January 2027 | 2 Jan 2027 | [RN-158](../01-platform/release-notes/ZEB-PLT-RN-158-2026-12-31.md), [RN-137](../01-platform/release-notes/ZEB-PLT-RN-137-2026-12-26.md), [RN-187](../01-platform/release-notes/ZEB-PLT-RN-187-2027-01-02.md) |
+| C34 | **Test.** Recent pages on a real phone: many release notes say "not tried on a real phone". Also the appointment reminder, the sound of **Listen** in the stories, and **Administration → Your data**: start an export, close the card while it runs, open it again | Whole site, Appointments, Stories | Owner or tester, one iPhone and one Android | Nothing | Medium | Open. The demo till was tried on a real tablet on 2 January 2027 | 2 Jan 2027 | [RN-158](../01-platform/release-notes/ZEB-PLT-RN-158-2026-12-31.md), [RN-137](../01-platform/release-notes/ZEB-PLT-RN-137-2026-12-26.md), [RN-187](../01-platform/release-notes/ZEB-PLT-RN-187-2027-01-02.md) |
 | C35 | **Test.** The pages signed in as manager, staff and member, and an approval by a second person. Automatic tests cover them; no person has tried them | Assets & Inventory | Tester with three accounts | Nothing | Before the first customer uses it | Open | 2 Jan 2027 | [RN-100](../01-platform/release-notes/ZEB-PLT-RN-100-2026-12-23.md), [RN-102](../01-platform/release-notes/ZEB-PLT-RN-102-2026-12-23.md), [RN-103](../01-platform/release-notes/ZEB-PLT-RN-103-2026-12-23.md) |
 
 ## 3. Before the first pilot shop
@@ -91,7 +91,7 @@ These five are **suggestions**. The facts behind them are in the items named.
 
 | No. | What is open | Application | Who | What it blocks | Urgency | State | Last checked | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C20 | **Academic.** A person checks all 320 questions, in English and French: the first 240 and 80 new ones | Risk It or Keep It | The owner chose to do it personally | Opening the game to players | When the owner wants the game | In progress; the owner has not said that the questions are checked. The owner agreed to release the game to zebron.org **closed**: nobody can play until the name of a real checker is entered. Not released yet when this was written | 2 Jan 2027 | [STR-003](../01-platform/ZEB-PLT-STR-003-zebron-games.md), branch `release/risk-it`, memory note `zebron-risk-it` |
+| C20 | **Academic.** A person checks all 320 questions, in English and French: the first 240 and 80 new ones | Risk It or Keep It | The owner chose to do it personally | Opening the game to players | When the owner wants the game | In progress; the owner has not said that the questions are checked. The game is on zebron.org since 2 January 2027 (ZEB-PLT-RN-190), **closed**, with all 320 questions loaded: nobody can play until the name of a real checker is entered | 2 Jan 2027 | [STR-003](../01-platform/ZEB-PLT-STR-003-zebron-games.md), branch `release/risk-it`, memory note `zebron-risk-it` |
 | C21 | **Academic.** A French speaker reads the French text aloud | Video "Three mistakes we made" | French speaker | Recording the video | Before recording | Open. The owner approved the script | 2 Jan 2027 | `docs/course-videos/building-zebron-episode-1.md`, branch `claude/episode-1-merge` |
 | C22 | **Legal.** Pupils' data: 14 questions | Zebron EduCore | Lawyer in Cameroon; the owner sends the letter | The first real pupil, parents' access, recognizable pupils in photos, discipline records | When a school shows interest | Waiting, by the owner's decision of 1 January 2027. Not sent | 2 Jan 2027 | [EDU-COM-001](../02-applications/educore/ZEB-EDU-COM-001-questions-for-the-lawyer.md) |
 | C23 | **Legal.** Is the name EduCore free to use? Other school products have it | Zebron EduCore | Owner, then a lawyer if needed | Printing, registering or advertising the name | Before advertising | Open | 2 Jan 2027 | [EDU-STR-001](../02-applications/educore/ZEB-EDU-STR-001-educore-plan.md) |
@@ -165,4 +165,5 @@ Technical work still open (security, speed, calls) is not repeated here: see `do
 | 0.5 | 2027-01-02 | Zebron platform team (written with Claude) | C39: Employees and My work in the demo; C31 and P08 follow |
 | 0.6 | 2027-01-02 | Zebron platform team (written with Claude) | C39 and P08: the demo school of EduCore |
 | 0.7 | 2027-01-02 | Zebron platform team (written with Claude) | C40: a first sale on the live demo till; P08: Zebron POS ticked for demos on the owner's word |
-| 0.8 | 2027-01-02 | Zebron platform team (written with Claude) | C20: 320 questions, and a release that stays closed. C02: 20 quiz drafts to check |
+| 0.8 | 2027-01-02 | Zebron platform team (written with Claude) | C34: an export with the card Your data closed (ZEB-PLT-RN-189) |
+| 0.9 | 2027-01-02 | Zebron platform team (written with Claude) | C20: 320 questions; the game is on zebron.org, closed (ZEB-PLT-RN-190). C02: 20 quiz drafts to check |

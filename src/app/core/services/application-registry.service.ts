@@ -6,6 +6,7 @@ import {
   ApplicationDefinition,
 } from '../models/application-definition.model';
 
+import { isDemoOrganization } from '../demo/demo-page';
 import { APPLICATION_DEFINITIONS, isApplicationOpen } from '../registries/application.registry';
 import { AuthService } from './auth.service';
 
@@ -70,9 +71,9 @@ export class ApplicationRegistryService {
   // ENABLED APPLICATIONS
   // ============================================================
 
-  /** Enabled, or a preview that the signed-in platform administrator may open. */
-  isOpen(application: ApplicationDefinition): boolean {
-    return isApplicationOpen(application, this.auth.isAdmin);
+  /** Enabled, or a preview that the signed-in platform administrator may open, or anyone in a demo. */
+  isOpen(application: ApplicationDefinition, organizationId = ''): boolean {
+    return isApplicationOpen(application, this.auth.isAdmin, isDemoOrganization(organizationId));
   }
 
   /**

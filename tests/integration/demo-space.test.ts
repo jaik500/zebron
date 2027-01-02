@@ -394,6 +394,22 @@ describe("demo space", () => {
       expect((await at().get()).get("teacherCount")).toBe(2);
     }, 90_000);
 
+    it("opens on zebron.org to customers in their demo, and a real school stays closed", async () => {
+      await call("owner", "on");
+      const project = process.env["GCLOUD_PROJECT"];
+      const real = (op: string) => (educoreAction as any).run({ auth: { uid: "owner", token: {} }, data: { op, organizationId: ORG, schoolId: "demo-school" }, rawRequest: {} });
+      try {
+        process.env["GCLOUD_PROJECT"] = "zebron-2b49f";
+        expect((await school("owner", "people")).people.length).toBeGreaterThan(4);
+        expect((await school("manager", "people")).people.length).toBeGreaterThan(4);
+        expect(await code(school("stranger", "people"))).toBe("permission-denied");
+        await expect(real("people")).rejects.toThrow("ZEDU-ACC-005");
+        await expect((educorePortal as any).run({ auth: { uid: "owner", token: {} }, data: { op: "people" }, rawRequest: {} })).rejects.toThrow("ZEDU-ACC-005");
+      } finally {
+        process.env["GCLOUD_PROJECT"] = project;
+      }
+    }, 90_000);
+
     it("starts again, switches off and is deleted without leaving anything", async () => {
       await db().doc(`organizations/${ORG}`).update({ defaultLanguage: "en" });
       const before = await outside();
