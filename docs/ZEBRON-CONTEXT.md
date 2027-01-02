@@ -818,7 +818,7 @@ the organization role gives nothing, except to the owner. The displayed name is 
 production the web registry and the provisioning policy keep it switched off, `adminPreview` opens it
 to platform administrators, `educoreAction` refuses everyone else, and `stagingOnly` keeps its help
 articles out. Before the first real pupil: the lawyer's opinion on Law No. 2024/017, and export and
-deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001, school home and portals ZEB-EDU-ARC-002 (accepted; attendance, timetable, reporting a concern and payment not built).
+deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001, school home and portals ZEB-EDU-ARC-002 (accepted; attendance, timetable, reporting a concern and payment not built), discipline records ZEB-EDU-ARC-003 (draft plan, not built).
 **My work** (phase 1, live since 31 December 2026): staff and above see what they have to do at `/partner/org/{org}/work`; managers and
 team leads give tasks at `/work/team`; `/work/me` is the person's job. Pages `src/app/features/work/`; one callable
 `workAction` reads and writes `organizations/{org}/workTasks` and `workTeams` (no access rule) and gathers courses,

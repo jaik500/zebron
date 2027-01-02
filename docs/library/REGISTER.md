@@ -274,10 +274,11 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 
 | ID | Title | Version | Status | Classification | Language | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-EDU-STR-001 | Zebron EduCore: school management application (plan) | 0.9 | Draft (for the owner's review) | Internal | en | — | `02-applications/educore/ZEB-EDU-STR-001-educore-plan.md` (clickable preview: `preview/educore-preview.html`) |
+| ZEB-EDU-STR-001 | Zebron EduCore: school management application (plan) | 0.10 | Draft (for the owner's review) | Internal | en | — | `02-applications/educore/ZEB-EDU-STR-001-educore-plan.md` (clickable preview: `preview/educore-preview.html`) |
 | ZEB-EDU-ARC-001 | Zebron EduCore (design, steps 1 to 4: schools, roles, pupils, fees, marks, report cards; school home, school life, portals) | 0.16 | Draft (staging; preview on zebron.org) | Internal | en | — | `02-applications/educore/ZEB-EDU-ARC-001-educore-design.md` |
 | ZEB-EDU-ARC-002 | Zebron EduCore: school home, parent portal and student portal (plan) | 1.4 | Approved (ten decisions accepted 2026-12-31; phases A, B, C and E, clubs and library on staging and, for platform administrators only, on zebron.org) | Internal | en | 2027-12-31 | `02-applications/educore/ZEB-EDU-ARC-002-school-home-and-portals.md` |
-| ZEB-EDU-COM-001 | Zebron EduCore: questions for the lawyer (children's data) | 0.1 | Draft (for the owner to send; not sent) | Internal | fr, en | — | `02-applications/educore/ZEB-EDU-COM-001-questions-for-the-lawyer.md` |
+| ZEB-EDU-ARC-003 | Zebron EduCore: discipline records (plan) | 0.1 | Draft (for the owner's decision; not built) | Internal | en | — | `02-applications/educore/ZEB-EDU-ARC-003-discipline-records.md` |
+| ZEB-EDU-COM-001 | Zebron EduCore: questions for the lawyer (children's data) | 0.2 | Draft (for the owner to send; not sent) | Internal | fr, en | — | `02-applications/educore/ZEB-EDU-COM-001-questions-for-the-lawyer.md` |
 | ZEB-EDU-UM-001 | User manual | 0.16 | Draft (staging only; Public when released) | Internal | en, fr | — | `02-applications/educore/ZEB-EDU-UM-001-user-manual.md`, `.fr.md` |
 | ZEB-EDU-ERR-001 | Error catalogue (`ZEDU-…`) | 0.8 | Draft (staging; preview on zebron.org) | Internal | en | — | `02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md` |
 
