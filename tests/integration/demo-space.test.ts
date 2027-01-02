@@ -67,7 +67,7 @@ describe("demo space", () => {
 
   it("fills a working example and copies nothing of the real organization", async () => {
     const started = Date.now();
-    expect(await call("owner", "on")).toMatchObject({ status: "on", demoId: DEMO, allowStaff: false });
+    expect(await call("owner", "on")).toMatchObject({ status: "on", demoId: DEMO, allowStaff: false, included: ["assets-inventory"] });
     console.log("filled in ms:", Date.now() - started);
 
     const demo = (await db().doc(`organizations/${DEMO}`).get()).data() as Result;

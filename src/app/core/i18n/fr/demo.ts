@@ -13,7 +13,12 @@ export const FR_DEMO: Readonly<Record<string, string>> = {
     'La démo n’est pas encore disponible (ZPLT-DEM-004).',
   'Your demo is on.': 'Votre démo est activée.',
   'Your demo is off.': 'Votre démo est désactivée.',
-  'Preparing your demo. This can take a minute.': 'Préparation de votre démo. Cela peut prendre une minute.',
+  'Preparing your demo with {applications}. This can take a minute.': 'Préparation de votre démo avec {applications}. Cela peut prendre une minute.',
+  'With examples in:': 'Avec des exemples dans :',
+  'It comes with examples in:': 'Elle contient des exemples dans :',
+  'The other applications have no examples yet.': 'Les autres applications n’ont pas encore d’exemples.',
+  'New examples: {applications}. To get them, press Start again; what you did in the demo is then deleted.':
+    'Nouveaux exemples : {applications}. Pour les obtenir, appuyez sur Recommencer ; ce que vous avez fait dans la démo est alors supprimé.',
   'The demo is being prepared. Wait a moment and try again.': 'La démo est en préparation. Attendez un moment et réessayez.',
   'The demo is being prepared. Wait a moment and try again (ZPLT-DEM-002).':
     'La démo est en préparation. Attendez un moment et réessayez (ZPLT-DEM-002).',
