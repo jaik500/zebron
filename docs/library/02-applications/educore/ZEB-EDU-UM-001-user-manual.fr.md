@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.16
+version: 0.17
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -53,6 +53,23 @@ des notes sur 20. Tout peut être modifié.
 (propriétaire de l’organisation, 10 au maximum). Choisissez l’école en haut à droite.
 
 La bande avec le nom de l’école, l’année scolaire et votre rôle reste en haut quand vous faites défiler la page.
+
+**S’exercer d’abord dans la démo** (staging seulement). Dans **Administration → Démo**, un propriétaire ou un
+administrateur appuie sur **Activer**, puis sur **Zebron EduCore**. Le « Collège de l’Exemple (Démo) » est
+inventé : deux classes, 20 élèves aux noms de plantes, des frais, environ 30 paiements, un premier trimestre
+clôturé et un deuxième déjà commencé.
+
+| Vous essayez | Où |
+| --- | --- |
+| Enregistrer un paiement et imprimer le reçu (il porte DEMO-…) | **Frais → Qui doit → En retard** |
+| Saisir des notes du deuxième trimestre | **Notes** |
+| Publier les bulletins de la 2nde A. Ceux de la 6e A le sont déjà | **Notes → Bulletins** |
+| Voir ce que voit un parent | **Paramètres → Portails → Voir comme un parent** |
+| Confirmer un parent qui attend | **Élèves → Liens à confirmer** |
+
+Chaque personne qui peut ouvrir la démo y a un rôle sans rien faire : les gestionnaires et les administrateurs
+sont chef d’établissement, intendant et secrétaire ; le personnel est l’enseignant de la 6e A. **Recommencer**
+remet tout en place. N’y saisissez jamais un vrai élève.
 
 ## 3. Paramètres
 
@@ -369,6 +386,9 @@ Un parent lit les bulletins, frais, reçus, annonces, dates, clubs et la bibliot
 
 **Ce que voit le parent** (propriétaire, chef d’établissement), sur la page de l’élève, est inscrit à chaque fois dans le journal d’audit.
 
+**Dans la démo**, aucune invitation n’est possible : « Ceci est la démo : rien n’est envoyé d’ici. Ouvrez votre
+propre organisation pour le faire (ZPLT-DEM-001). »
+
 ## 14. En cas de problème
 
 Chaque message se termine par un code d’erreur, par exemple (ZEDU-PUP-002).
@@ -402,3 +422,4 @@ la suppression des données de l’école par vous-même.
 | 0.14 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 12 (vie de l’école) et 13 (portails des parents et des élèves) ; chapitre 11 sans « Bientôt disponible ». Pas encore en staging ; les images suivent |
 | 0.15 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 11 à 13 : vérifiés en staging avec chaque rôle ; images de l’accueil, de l’accueil de l’enseignant, du calendrier, de l’invitation et de Mon école |
 | 0.16 | 2027-01-01 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 11 : la carte d’un portail ouvert est cliquable sur l’accueil |
+| 0.17 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 2 et 13 : s’exercer dans la démo (staging seulement) |

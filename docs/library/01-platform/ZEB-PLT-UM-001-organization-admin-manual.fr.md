@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.64
+version: 1.65
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -498,6 +498,15 @@ encore sur zebron.org) : le magasin inventé a six employés et leurs tâches. D
 - **Mon travail → Mon équipe :** qui a quoi, ce qui est en retard et ce qui est bloqué. Vous
   pouvez donner des tâches aux personnes inventées.
 - Personne n’est prévenu : dans la démo, les tâches ne font sonner aucune cloche.
+
+**L’école dans la démo** (en test sur le site d’essai de Zebron, pas encore sur
+zebron.org) : une école inventée avec deux classes, 20 élèves, des frais, des paiements
+avec reçus, les notes et les bulletins d’un trimestre clôturé, un calendrier, des annonces,
+des clubs et une bibliothèque. Ouvrez **Zebron EduCore** dans la démo. Les gestionnaires et
+les administrateurs y sont chef d’établissement, intendant et secrétaire ; le personnel,
+si **Le personnel peut aussi utiliser la démo** est coché, est l’enseignant de la classe
+des plus jeunes. Aucun parent ne peut être invité depuis la démo. Plus : le manuel Zebron
+EduCore, chapitre 2.
 
 ## 7. Personnalisation (propriétaires et administrateurs)
 
@@ -1118,3 +1127,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.62 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : les commandes en ligne d’une boutique (staging seulement). Approbation du propriétaire nécessaire |
 | 1.63 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : la carte Vos données s’ouvre et se ferme. Approbation du propriétaire nécessaire |
 | 1.64 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : Employés et Mon travail dans la démo (en test). Approbation du propriétaire nécessaire |
+| 1.65 | 2027-01-02 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : l’école dans la démo (en test). Approbation du propriétaire nécessaire |
