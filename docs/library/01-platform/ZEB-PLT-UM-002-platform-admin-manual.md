@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.53
+version: 1.54
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -104,7 +104,9 @@ address that you can bookmark.
   both are needed. Then owners and administrators find **Administration →
   Demo**. Switched off here, nobody can start a demo; demos already on stay
   open. The card also counts the demos. Demos are not in Admin → Organizations,
-  nor in the numbers of organizations and use.
+  nor in the numbers of organizations and use. **Zebron POS** is in the list on
+  staging only: on zebron.org leave it unticked until the demo till has its own
+  address there. A demo already on gets a new application at its next **Start again**.
 - **Settings**: one card for every admin page, grouped by application. Search
   or filter.
 - **Operational Monitoring**: system health, operational events (acknowledge
@@ -946,3 +948,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.51 | 2027-01-01 | Zebron platform team (written with Claude) | Several quizzes and quizzes with a sponsor are on zebron.org since 1 January 2027 (ZEB-PLT-RN-180). Owner approval needed |
 | 1.52 | 2027-01-01 | Zebron platform team (written with Claude) | §4: the switch of the demo space (staging only). Owner approval needed |
 | 1.53 | 2027-01-01 | Zebron platform team (written with Claude) | §4: the switch of the demo space is on zebron.org. Owner approval needed |
+| 1.54 | 2027-01-02 | Zebron platform team (written with Claude) | §4: Zebron POS in the demo space (staging only). Owner approval needed |

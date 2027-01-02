@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.65
+version: 1.66
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -122,6 +122,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Supplier invoices, saved pictures of the map, "Found this item?" | Compare an invoice with the order and delivery; see what changed; a public page for whoever finds an item | Managers; administrators accept and save pictures; the owner switches the page on | A purchase order; an item → **Map**; **Found items** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §13, §15, §16 |
 | Your data: export and delete the inventory (POS had it already) | A zip of everything with the photos; deletion after 30 days, cancelled at any time before | Owner and administrators export; only an owner deletes | **Administration → Your data** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §14 |
 | Demo space | A second organization with invented data to try Assets & Inventory; on, off, start again; free | Owner, administrators; managers may enter, staff if the owner allows it | **Administration → Demo** | ✔ | 11 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
+| Demo till | The demo's own till at its own web address: prices, 30 days of sales; works offline; never touches the real shop | The same people as the demo space; staff when the owner allows it | In the demo: **Zebron POS → Open Zebron POS** | **S** | 13 | POS manual §4 |
 | Application access | Choose the lowest role that may see, open, change and delete in Zebron POS and Assets & Inventory; stricter than the role rules, never wider | Owner, administrators | **Administration → Application access** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Approved tills and **Can use the till** | One approved device per till; a tick for each Staff person who sells; late sales are marked for review | Managers approve; owner and administrators switch the check on | Till: **Tills**; **Administration → Staff & Access Management** | ✔ | 13 | POS manual §10 |
 | Report a problem from the till | Printer, scanner, payment, price: a ticket to the shop's managers without losing the sale; waits on the till without internet | Everyone at the till; managers answer, or choose Zebron Support | Till: **⋮ → Report a problem**; **Administration → Support Tickets** | ✔ | 13 | POS manual §17 |
@@ -246,3 +247,4 @@ For organizations:
 | 1.63 | 2027-01-01 | Zebron platform team (written with Claude) | Demo space (staging only). Owner approval needed |
 | 1.64 | 2027-01-01 | Zebron platform team (written with Claude) | The demo space is on zebron.org. Owner approval needed |
 | 1.65 | 2027-01-01 | Zebron platform team (written with Claude) | Learning games: the riddles of Zebron Kids (staging only). Owner approval needed |
+| 1.66 | 2027-01-02 | Zebron platform team (written with Claude) | Demo till (staging only). Owner approval needed |

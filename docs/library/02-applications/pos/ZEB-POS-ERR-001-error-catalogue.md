@@ -3,7 +3,7 @@ id: ZEB-POS-ERR-001
 title: "Zebron POS: Error catalogue"
 application: Zebron POS
 type: Error catalogue
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -45,6 +45,9 @@ clear the browser's data on a till with unsent sales.**
 | ZPOS-DEV-015 | No approved device yet | Low |
 | ZPOS-DEV-016 | The sale does not wait for a review | Low |
 | ZPOS-DEV-017 | Refund away from the till | Medium |
+| ZPOS-DEM-001 | The organization belongs to the other address | Low |
+| ZPOS-DEM-002 | No demo for this person | Low |
+| ZPOS-DEM-003 | The demo is being prepared | Low |
 | ZPOS-SYNC-001 | The server refused a sale | High |
 | ZPOS-SYNC-002 | The till cannot keep its own copy of sales | High |
 | ZPOS-PRN-001 | The receipt printer did not print | Medium |
@@ -140,6 +143,20 @@ clear the browser's data on a till with unsent sales.**
 
 **Diagnostic steps (support):** these come from the function `inventoryAction` (operations `approveTill`, `blockTill`, `acceptSale`, `checkTills`, `refundSale`). Every change is in the history of the organization (`tenants/{org}/audit`).
 
+## ZPOS-DEM-001 to 003: The demo till
+
+On staging only (ZEB-PLT-ARC-011, phase 2). The demo till has its own web address.
+
+| ID | Message | Cause | What to do |
+| --- | --- | --- | --- |
+| ZPOS-DEM-001 | "This address is for demos only. Your real till has its own address." At the real till: "This is a demo. It opens at its own address, never on the real till." | A link or bookmark opened an organization at the wrong address. Nothing was read or written | Use the button under the message |
+| ZPOS-DEM-002 | "There is no demo for you here. An administrator switches it on in Zebron: Administration → Demo." | The demo is off, its 30 days are over, or a staff member may not use it | The owner or an administrator chooses **Switch on**, or ticks **Staff may use the demo too**. Then sign in again |
+| ZPOS-DEM-003 | "The demo is being prepared. Wait a minute, then reload this page." | Someone chose **Switch on** or **Start again** a moment ago | Wait, reload. After 10 minutes: **Switch on** again, and look for ZPLT-DEM-003 |
+
+**Not an error:** the demo till goes back to choosing a shop and its earlier sales are gone. The demo was started again or switched off; the tablet removed what it kept.
+
+---
+
 ## ZPOS-SYNC-001: The server refused a sale
 
 | Field | Value |
@@ -194,3 +211,4 @@ clear the browser's data on a till with unsent sales.**
 | 0.1 | 2026-12-27 | Zebron platform team (written with Claude) | First draft: the messages of the approved tills (ZEB-POS-ARC-001, phase 1), on staging |
 | 0.2 | 2026-12-28 | Zebron platform team (written with Claude) | The messages of the approved tills are on the live till |
 | 0.3 | 2026-12-31 | Zebron platform team (written with Claude) | ZPOS-SYNC-001, ZPOS-SYNC-002, ZPOS-PRN-001 and ZPOS-NET-001: messages that had no ID, for reports of a problem (ZEB-POS-ARC-004), on staging |
+| 0.4 | 2027-01-02 | Zebron platform team (written with Claude) | ZPOS-DEM-001 to 003: the demo till, on staging |
