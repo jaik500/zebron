@@ -28,7 +28,7 @@ export type PushState =
   | 'off'
   | 'on';
 
-export type PushCategory = 'messages' | 'support' | 'bookings' | 'learning' | 'community' | 'jobs' | 'admin';
+export type PushCategory = 'messages' | 'support' | 'bookings' | 'learning' | 'community' | 'jobs' | 'orders' | 'admin';
 
 export interface NotificationSettings {
   push: Record<PushCategory, boolean>;

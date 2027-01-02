@@ -549,6 +549,13 @@ service firebase.storage {
       allow list, write: if false;
     }
 
+    // Pictures of the products a shop shows for online orders (ZEB-PLT-ARC-012):
+    // copies written by shopAction, open to everybody like the shop's page.
+    match /shopPictures/{organizationId}/{fileName} {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
     // Everything else is closed.
     match /{allPaths=**} {
       allow read, write: if false;
