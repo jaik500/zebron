@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop orders and delivery: drawings of the screens</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#e8eef1;color:#032d42;font:14px/1.45 Inter,system-ui,"Segoe UI",sans-serif}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:16px;margin:28px 0 12px}
+.intro{margin:0;color:#475569;max-width:760px}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+figure{margin:0;width:340px}
+figcaption{font-weight:600;margin-bottom:8px}
+.phone{background:#f8fafc;border:1px solid #94a3b8;border-radius:18px;overflow:hidden;min-height:650px;display:flex;flex-direction:column}
+.top{background:#032d42;color:#fff;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between}
+.bar{background:#007a78;color:#fff;padding:10px 14px}
+.bar b{display:block;font-size:16px}
+.in{padding:12px;flex:1}
+.h{font-size:13px;font-weight:600;margin:14px 0 6px}
+.h:first-child{margin-top:0}
+.card{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.line{display:flex;gap:10px;align-items:center}
+.line>.g{flex:1;min-width:0}
+.t{font-weight:600}
+.s{font-size:12px;color:#475569}
+.chips{display:flex;gap:6px;overflow:hidden;margin-bottom:10px}
+.chip{border:1px solid #cbd5e1;background:#fff;border-radius:20px;padding:5px 11px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip.on{background:#007a78;border-color:#007a78;color:#fff}
+.goods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.good{background:#fff;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden}
+.pic{height:74px;display:flex;align-items:center;justify-content:center;font-size:36px;background:#dff1f0}
+.good>div:last-child{padding:8px 10px}
+.buy{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.plus{width:28px;height:28px;border-radius:50%;background:#007a78;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600}
+.qty{display:flex;gap:8px;align-items:center;font-weight:600}
+.qty i{font-style:normal;width:24px;height:24px;border:1px solid #64748b;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.foot{padding:12px;background:#fff;border-top:1px solid #cbd5e1}
+.btn{display:block;text-align:center;background:#007a78;color:#fff;border-radius:22px;padding:11px 14px;font-weight:600}
+.btn.sm{display:inline-block;padding:7px 14px;font-size:13px}
+.btn2{display:inline-block;text-align:center;border:1px solid #64748b;border-radius:22px;padding:6px 13px;font-weight:600;font-size:13px;background:#fff}
+.split{display:flex;justify-content:space-between;padding:3px 0}
+.total{font-weight:700;font-size:16px;border-top:1px solid #e2e8f0;margin-top:4px;padding-top:7px}
+.field{border:1px solid #94a3b8;border-radius:9px;padding:8px 11px;background:#fff;margin-bottom:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pick{border:1px solid #94a3b8;border-radius:10px;padding:9px;text-align:center;font-weight:600;background:#fff}
+.pick.on{border:2px solid #007a78;background:#dff1f0;padding:8px}
+.pill{font-size:11px;font-weight:600;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.red{background:#fee2e2;color:#991b1b}.amber{background:#fef3c7;color:#78350f}.green{background:#dcfce7;color:#14532d}.teal{background:#dff1f0;color:#00504e}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{position:relative;padding:0 0 16px 30px}
+.steps li:before{content:"";position:absolute;left:4px;top:3px;width:14px;height:14px;border-radius:50%;border:2px solid #94a3b8;background:#fff;z-index:1}
+.steps li:after{content:"";position:absolute;left:10px;top:17px;bottom:-3px;width:2px;background:#cbd5e1}
+.steps li:last-child:after{display:none}
+.steps li:last-child{padding-bottom:0}
+.steps .ok:before{background:#007a78;border-color:#007a78}
+.steps .now:before{background:#fff;border:5px solid #007a78}
+.code{text-align:center;font-size:32px;font-weight:700;letter-spacing:10px;color:#00504e;padding-left:10px}
+.note{background:#fffbeb;border-color:#fcd34d}
+.wide{width:1068px;max-width:100%}
+.wide .phone{min-height:0;border-radius:12px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.col{background:#e2e8f0;border-radius:10px;padding:8px}
+.col .h{margin:2px 4px 8px}
+.new{border:2px solid #b45309}
+.half{width:704px;max-width:100%}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e2e8f0}
+th{font-size:12px;color:#475569}
+.sw{display:inline-block;width:36px;height:20px;border-radius:20px;background:#007a78;position:relative;flex:none}
+.sw:after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.map{aspect-ratio:340/250;background:#dbe7e4;position:relative;overflow:hidden;border-bottom:1px solid #cbd5e1}
+.map svg{width:100%;height:100%;display:block}
+@media(max-width:900px){.cols{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){body{padding:12px}figure,.wide,.half{width:100%}.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Shop orders and delivery: drawings of the screens</h1>
+<p class="intro">For the plan ZEB-PLT-STR-005. Invented shop, people and prices. Nothing here is built, and nothing can be pressed. Every screen would also exist in French.</p>
+
+<h2>The customer, on zebron.org</h2>
+<div class="row">
+
+<figure><figcaption>1. The shop's page</figcaption><div class="phone">
+<div class="top"><span>Zebron</span><span>EN</span></div>
+<div class="bar"><b>Kolaba Market</b>Akwa, Douala · Open until 20:00 · ★ 4.6</div>
+<div class="in">
+<div class="chips"><span class="chip on">All</span><span class="chip">Groceries</span><span class="chip">Drinks</span><span class="chip">Home</span><span class="chip">Baby</span></div>
+<div class="goods">
+<div class="good"><div class="pic">🍚</div><div><div class="t">Rice, 5 kg</div><div class="s">Available</div><div class="buy"><b>3,500</b><span class="qty"><i>−</i>1<i>+</i></span></div></div></div>
+<div class="good"><div class="pic">🫙</div><div><div class="t">Palm oil, 1 L</div><div class="s">Available</div><div class="buy"><b>1,300</b><span class="qty"><i>−</i>2<i>+</i></span></div></div></div>
+<div class="good"><div class="pic">🧼</div><div><div class="t">Soap, 400 g</div><div class="s">Available</div><div class="buy"><b>450</b><span class="plus">+</span></div></div></div>
+<div class="good"><div class="pic">🥛</div><div><div class="t">Milk powder</div><div class="s">Not available today</div><div class="buy"><b>2,800</b></div></div></div>
+<div class="good"><div class="pic">💧</div><div><div class="t">Water, 6 × 1.5 L</div><div class="s">Available</div><div class="buy"><b>2,000</b><span class="plus">+</span></div></div></div>
+<div class="good"><div class="pic">🍞</div><div><div class="t">Sliced bread</div><div class="s">Available</div><div class="buy"><b>700</b><span class="plus">+</span></div></div></div>
+</div></div>
+<div class="foot"><span class="btn">See my basket · 3 items · 6,100 FCFA</span></div>
+</div></figure>
+
+<figure><figcaption>2. The basket</figcaption><div class="phone">
+<div class="top"><span>← My basket</span></div>
+<div class="in">
+<div class="two"><div class="pick on">Delivery</div><div class="pick">Pickup</div></div>
+<div class="card"><div class="split"><span>1 × Rice, 5 kg</span><span>3,500</span></div><div class="split"><span>2 × Palm oil, 1 L</span><span>2,600</span></div><div class="split s"><span>Delivery to Bonapriso</span><span>1,000</span></div><div class="split total"><span>Total</span><span>7,100 FCFA</span></div></div>
+<div class="h">Where?</div>
+<div class="field"><div class="s">District</div>Bonapriso</div>
+<div class="field"><div class="s">Landmark</div>Blue gate behind the pharmacy</div>
+<div class="field"><div class="s">Telephone</div>6XX XX XX XX</div>
+<div class="h">How will you pay?</div>
+<div class="two" style="margin-bottom:6px"><div class="pick on">Cash</div><div class="pick">Mobile Money</div></div>
+<div class="s">You pay Kolaba Market when you receive your order. Zebron takes no payment.</div>
+</div>
+<div class="foot"><span class="btn">Send the order · 7,100 FCFA</span></div>
+</div></figure>
+
+<figure><figcaption>3. Following the order</figcaption><div class="phone">
+<div class="top"><span>← Order 0147</span></div>
+<div class="bar"><b>On the way</b>At about 14:30</div>
+<div class="in">
+<div class="card"><ul class="steps">
+<li class="ok"><div class="t">Sent</div><div class="s">13:42</div></li>
+<li class="ok"><div class="t">Accepted by Kolaba Market</div><div class="s">13:46</div></li>
+<li class="ok"><div class="t">Ready</div><div class="s">14:05</div></li>
+<li class="now"><div class="t">On the way with Serge</div><div class="s">14:11</div></li>
+<li><div class="s">Delivered</div></li></ul></div>
+<div class="card"><div class="s" style="text-align:center">Give this code to Serge when you have your order</div><div class="code">4827</div></div>
+<div class="card"><div class="split"><span>To pay, in cash</span><b>7,100 FCFA</b></div></div>
+<div class="two"><span class="btn2">Call the shop</span><span class="btn2">Write to the shop</span></div>
+</div></div></figure>
+</div>
+
+<h2>The shop, inside the till</h2>
+<div class="row">
+<figure class="wide"><figcaption>4. Online orders: it rings until somebody opens the new order</figcaption><div class="phone">
+<div class="top"><span>Kolaba Market · Till C1</span><span>Sell &nbsp; <u>Online orders (1 new)</u> &nbsp; Journal &nbsp; ⋮</span></div>
+<div class="in">
+<div class="line" style="margin-bottom:12px"><div class="g t">Friday · 5 open orders</div><span class="s">Orders are open</span><span class="btn2">Pause orders</span></div>
+<div class="cols">
+<div class="col"><div class="h">New (1)</div><div class="card new"><div class="line"><div class="g t">0149</div><span class="pill amber">2 minutes</span></div><div class="s">Mireille · Delivery, Bonapriso</div><div style="margin:6px 0">1 × Rice, 5 kg<br>3 × Water, 6 × 1.5 L</div><div class="split"><span>Cash</span><b>10,500</b></div><div class="h">Ready in</div><div class="chips" style="margin-bottom:8px"><span class="chip">20</span><span class="chip on">40</span><span class="chip">60 min</span></div><span class="btn">Accept</span><div style="text-align:center;margin-top:8px"><span class="btn2">Change</span> <span class="btn2">Refuse</span></div></div></div>
+<div class="col"><div class="h">Preparing (2)</div><div class="card"><div class="line"><div class="g t">0148</div><span class="pill teal">for 14:50</span></div><div class="s">Paul · Pickup</div><div style="margin:6px 0">☑ 2 × Sliced bread<br>☐ 1 × Soap, 400 g</div><div class="split"><span>MTN</span><b>1,850</b></div><span class="btn">Ready</span></div><div class="card"><div class="line"><div class="g t">0146</div><span class="pill red">late</span></div><div class="s">Awa · Delivery, Deïdo</div><div style="margin:6px 0">☐ 4 × Palm oil, 1 L</div><div class="split"><span>Cash</span><b>6,200</b></div><span class="btn">Ready</span></div></div>
+<div class="col"><div class="h">Ready (1)</div><div class="card"><div class="line"><div class="g t">0145</div><span class="pill green">Ready</span></div><div class="s">Jules · Pickup</div><div class="split" style="margin:6px 0"><span>Cash</span><b>3,950</b></div><span class="btn">Open as a sale</span><div class="s" style="margin-top:6px">The normal receipt is printed.</div></div></div>
+<div class="col"><div class="h">On the way (1)</div><div class="card"><div class="line"><div class="g t">0147</div><span class="pill teal">Serge</span></div><div class="s">Bonapriso · left at 14:11</div><div class="split" style="margin:6px 0"><span>Cash to bring back</span><b>7,100</b></div></div><div class="card note"><div class="s"><b>When Serge is back:</b> open the order as a sale and put the money in the drawer.</div></div></div>
+</div></div></div></figure>
+</div>
+
+<h2>The delivery person and the manager</h2>
+<div class="row">
+<figure><figcaption>5. The shop's delivery person, on their phone</figcaption><div class="phone">
+<div class="top"><span>My deliveries</span></div>
+<div class="bar"><b>Serge · Kolaba Market</b>2 deliveries · 13,300 FCFA to collect</div>
+<div class="in">
+<div class="h">Now</div>
+<div class="card" style="border:2px solid #007a78"><div class="line"><div class="g t">0147 · Bonapriso</div><span class="pill teal">On the way</span></div><div style="margin:6px 0">Blue gate behind the pharmacy</div><div class="split"><span>To collect, in cash</span><b>7,100 FCFA</b></div><div class="two" style="margin:8px 0"><span class="btn2">Call</span><span class="btn2">Problem</span></div><div class="field"><div class="s">The customer's code</div>4 8 2 7</div><span class="btn">Delivered and paid</span></div>
+<div class="h">Next</div>
+<div class="card"><div class="line"><div class="g t">0146 · Deïdo</div><span class="pill amber">Being prepared</span></div><div class="s">Yellow house next to the school</div><div class="split"><span>To collect, in cash</span><b>6,200 FCFA</b></div></div>
+<div class="card note"><div class="s"><b>No internet?</b> Write the code anyway. It is sent when the internet returns.</div></div>
+</div></div></figure>
+
+<figure class="half"><figcaption>6. The manager sets up the orders</figcaption><div class="phone">
+<div class="top"><span>Kolaba Market · Online orders</span></div>
+<div class="in">
+<div class="card line"><div class="g"><div class="t">Receive orders</div><div class="s">Monday to Saturday, 8:00 to 20:00</div></div><span class="sw"></span></div>
+<div class="card line"><div class="g"><div class="t">Pickup at the shop</div><div class="s">Free</div></div><span class="sw"></span></div>
+<div class="h">Where we deliver</div>
+<div class="card" style="padding:0;overflow:hidden"><table><tr><th>District</th><th>Fee</th><th>Smallest order</th></tr><tr><td>Akwa</td><td>500 FCFA</td><td>2,000 FCFA</td></tr><tr><td>Bonapriso</td><td>1,000 FCFA</td><td>3,000 FCFA</td></tr><tr><td>Deïdo</td><td>1,000 FCFA</td><td>3,000 FCFA</td></tr></table></div>
+<div class="card line"><div class="g"><div class="t">Products shown to customers</div><div class="s">86 of 412. Prices and stock come from the till.</div></div><span class="btn2">Choose</span></div>
+<div class="card line"><div class="g"><div class="t">Who delivers</div><div class="s">Serge, Aline</div></div><span class="btn2">Change</span></div>
+<div class="card line"><div class="g"><div class="t">Share my shop</div><div class="s">A link for WhatsApp and a QR code to print</div></div><span class="btn sm">Share</span></div>
+</div></div></figure>
+</div>
+
+<h2>Later, only if you decide it: independent riders, at their own address</h2>
+<div class="row">
+<figure><figcaption>7. The rider's app</figcaption><div class="phone">
+<div class="top"><span>Zebron Delivery</span><span class="pill green">Working</span></div>
+<div class="in">
+<div class="h">A delivery near you</div>
+<div class="card" style="border:2px solid #007a78"><div class="line"><div class="g"><div class="t">Kolaba Market → Bonapriso</div><div class="s">About 3 km · ready at 14:05</div></div><b style="font-size:18px">900 FCFA</b></div><div class="two" style="margin:10px 0 0"><span class="btn">Accept</span><span class="btn2" style="padding:10px">No, thanks</span></div></div>
+<div class="h">Today</div>
+<div class="goods"><div class="card"><div class="t" style="font-size:20px">6</div><div class="s">deliveries</div></div><div class="card"><div class="t" style="font-size:20px">5,400</div><div class="s">FCFA earned</div></div></div>
+<div class="card note"><div class="s">This step needs checks of riders, insurance, a way to pay them, legal advice and people who answer when something goes wrong.</div></div>
+</div></div></figure>
+
+<figure><figcaption>8. The customer follows the rider on a map</figcaption><div class="phone">
+<div class="top"><span>← Order 0147</span></div>
+<div class="map"><svg viewBox="0 0 340 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a map with the shop, the rider and the customer"><g stroke="#fff" stroke-width="11" fill="none"><path d="M-10 70H350M-10 175H350M70-10V260M190-10V260M285-10V260"/></g><path d="M70 205V175H190V70H285V45" stroke="#007a78" stroke-width="5" fill="none" stroke-dasharray="9 6"/><circle cx="70" cy="205" r="11" fill="#032d42"/><circle cx="190" cy="120" r="14" fill="#007a78" stroke="#fff" stroke-width="4"/><circle cx="285" cy="45" r="11" fill="#b45309"/><g font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="600" fill="#032d42"><text x="88" y="222">Shop</text><text x="212" y="127">Rider</text><text x="258" y="26">You</text></g></svg></div>
+<div class="in"><div class="card"><div class="t">The rider is about 6 minutes away</div><div class="s">Serge · ★ 4.8</div></div><div class="card"><div class="s" style="text-align:center">Your code</div><div class="code">4827</div></div><div class="two"><span class="btn2">Call</span><span class="btn2">Write</span></div></div>
+</div></figure>
+</div>
+</body>
+</html>

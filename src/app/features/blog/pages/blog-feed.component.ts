@@ -92,7 +92,8 @@ export { publicBlogFeedResolver } from '../blog-public.resolvers';
               }
 
               @if (store.otherPosts().length) {
-                <div class="grid gap-4 sm:grid-cols-2">
+                <!-- grid-cols-1: without it one long author line makes every card wider than the phone. -->
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   @for (post of store.otherPosts(); track post.id) {
                     <app-blog-card [post]="post" [basePath]="context.basePath" />
                   }

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.58
+version: 1.59
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -384,8 +384,10 @@ press, change and delete everything in it. Your own data never changes, nothing
 is sent to anyone, and it is free.
 
 1. Open **Administration** and expand **Demo**.
-2. Choose **Switch on**. Preparing it can take a minute.
-3. Choose **Open the demo**. It is also in your list of organizations, after
+2. The page names the applications with examples; the others have none yet.
+   Choose **Switch on**. Preparing it can take a minute.
+3. Choose **Open the demo**, or the name of an application to go straight to it.
+   It is also in your list of organizations, after
    your own, as "My shop (Demo)".
 4. A yellow band on every page says **Demo: nothing here is real.** To go back,
    choose **Go to my organization** (on a phone: **Leave the demo**).
@@ -400,6 +402,8 @@ is sent to anyone, and it is free.
 | Close the demo | **Switch off**. It is kept for 30 days, then deleted. **Switch on** brings it back |
 | Let staff practice | Tick **Staff may use the demo too**. Otherwise only managers, administrators and owners see it |
 
+- **New examples: ...** on the page means that an application was added after your
+  demo was prepared. **Start again** brings it in.
 - Everyone has the same role in the demo as in your organization.
 - From the demo you cannot send email, invite people or ask Zebron for a service.
 - Papers and files made in the demo say DEMO.
@@ -956,3 +960,4 @@ reason on that page; contact Zebron.
 | 1.56 | 2027-01-01 | Zebron platform team (written with Claude) | §6: Trying Zebron with a demo (staging only). Owner approval needed |
 | 1.57 | 2027-01-01 | Zebron platform team (written with Claude) | §6: two pictures of the demo; its place in the list. Owner approval needed |
 | 1.58 | 2027-01-01 | Zebron platform team (written with Claude) | §6: the demo is on zebron.org, once Zebron has opened it. Owner approval needed |
+| 1.59 | 2027-01-02 | Zebron platform team (written with Claude) | §6: the demo page names its applications. Owner approval needed |
